@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy notice · Vidyavana</title>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbf9f4,#0b1813);--ink:light-dark(#13221c,#eee8db);--mut:light-dark(#5b6a62,#9fb1a6);--line:light-dark(#e4ddcd,#22362d);--gold:#b0802a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Mukta,system-ui,sans-serif}
@@ -25,7 +25,7 @@ h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}h1{fo
 <div class="box">In short: we save only what is needed to teach each learner, we never sell data or show advertising, a parent or guardian must consent before any child’s data is saved, and you can delete everything at any time from your account.</div>
 
 <h2>Who we are</h2>
-<p><b class="org">Vidyavana Online Gurukul</b> runs this website and decides how your data is used. You can reach us at <span class="mail">the email address shown in the website footer</span> for any privacy question or complaint.</p>
+<p><b class="org">Vidyavana Online Gurukul</b> runs this website and decides how your data is used<span class="legal"></span>. You can reach us at <span class="mail">the email address shown in the website footer</span> for any privacy question or complaint.</p>
 
 <h2>What we collect</h2>
 <ul>
@@ -51,19 +51,23 @@ h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}h1{fo
 <ul>
 <li>You, for your own account and learners.</li>
 <li>Vidyavana’s Acharya and gurus, to teach and guide learners.</li>
-<li>Our service provider Google Firebase, which stores the data for us under strict security rules.</li>
+<li>Our service providers: Google Firebase, which stores the data for us in India (Mumbai) under strict security rules, and GitHub Pages, which hosts the website’s pages (it does not receive learners’ data).</li>
 </ul>
 
 <h2>How long we keep it</h2>
 <p>We keep your data while your account is active. When you delete your account, we delete your account and all your learners’ data from our database. You may also ask us to delete inactive accounts at any time.</p>
 
 <h2>Your rights</h2>
+<p>You can use most of these rights yourself, any time, from <b>Account → Your data and rights</b>:</p>
 <ul>
-<li>See what data we hold about you and your learners.</li>
-<li>Correct or update it.</li>
-<li>Withdraw consent and erase all data: use <b>Account → Delete account</b>, or write to us.</li>
+<li>See what data we hold about you and your learners, and download it as a file.</li>
+<li>Correct or update it, for example a learner’s name or age group.</li>
+<li>Erase one learner’s data, or withdraw consent and erase everything by deleting your account.</li>
 <li>Raise a complaint with us, and if you are not satisfied with our response, with the Data Protection Board of India.</li>
 </ul>
+
+<h2>Grievance officer</h2>
+<p>If you have a question or complaint about your data, contact our grievance officer: <span class="gname">the Vidyavana team</span>, <span class="gmail">at the email address in the website footer</span><span class="gphone"></span>. We will acknowledge your complaint and respond as soon as possible, within the time the law requires.</p>
 
 <h2>Information stored on your device</h2>
 <p>The website stores your progress and settings in your browser’s local storage so that it works smoothly, including offline. Signing out clears learners’ progress from the device.</p>
@@ -73,7 +77,11 @@ h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.15}h1{fo
 </main>
 <script>
 (function(){var C=window.VV_CONFIG||{};if(C.orgName)document.querySelectorAll('.org').forEach(function(e){e.textContent=C.orgName});
-if(C.contactEmail)document.querySelectorAll('.mail').forEach(function(e){e.textContent=C.contactEmail});})();
+if(C.contactEmail)document.querySelectorAll('.mail').forEach(function(e){e.textContent=C.contactEmail});
+if(C.legalName)document.querySelectorAll('.legal').forEach(function(e){e.textContent=' (operated by '+C.legalName+(C.address?', '+C.address:'')+')'});
+var g=C.grievance||{};if(g.name)document.querySelectorAll('.gname').forEach(function(e){e.textContent=g.name});
+if(g.email||C.contactEmail)document.querySelectorAll('.gmail').forEach(function(e){e.textContent='email '+(g.email||C.contactEmail)});
+if(g.phone)document.querySelectorAll('.gphone').forEach(function(e){e.textContent=', phone '+g.phone});})();
 </script>
 </body>
 </html>

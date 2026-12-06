@@ -6,7 +6,7 @@
 <title>Vidyavana Online Gurukul</title>
 <meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 60 illustrated chapters, daily sadhana and guru mentorship.">
 <meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
@@ -298,10 +298,13 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .kid{width:100%;justify-content:space-between;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;transform:none!important}
 .kid.on{border-color:var(--saf)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--saf) 35%,transparent)!important}.kid span{color:var(--mut);font-size:14px}
 .addk summary{cursor:pointer;font-weight:600;color:var(--saf);padding:8px 0}
+.kidrow{display:flex;gap:8px;align-items:stretch}.kidrow .kid{flex:1}.kedit{flex:none;min-height:44px;padding:8px 14px;font-size:14px}
+.rights{display:grid;gap:12px;margin-top:6px}.rights>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.rights b{font-weight:600}.rights p{margin:.25em 0 .6em;font-size:14px;color:var(--mut)}.rights button{min-height:40px;padding:8px 14px;font-size:14px}
+.dangerline{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 45%,var(--line))!important}
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
-<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a><span id="fMail"></span></p><p style="margin:0">Lessons are for learning and are reviewed by our teachers. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a> · <a href="terms.html" style="color:var(--gold)">Terms of use</a><span id="fMail"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are reviewed by our teachers. Ayurveda and yoga content is not medical advice.</p></div></footer>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
@@ -330,8 +333,8 @@ input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!
 .chip{border-bottom:1px solid var(--line);transform:none!important;box-shadow:none!important;min-height:44px}.chip:hover{color:var(--saf)}
 footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
 </style>
-<script src="anim.js?v=3"></script>
-<script type="module" src="fb.js?v=3"></script>
+<script src="anim.js?v=4"></script>
+<script type="module" src="fb.js?v=4"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -771,7 +774,7 @@ function drawQuiz(d){
  const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
 }
 
-{const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
+{const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 draw();drawSubs();render();show('pariksha');route();connect();
 
 }

@@ -3,7 +3,10 @@
    Firestore security rules (firestore.rules), not by hiding these values. */
 window.VV_CONFIG = {
   orgName: 'Vidyavana Online Gurukul',
-  contactEmail: 'vidyavana.gurukul@gmail.com',                       // shown in the footer and privacy notice
+  contactEmail: 'vidyavana.gurukul@gmail.com',
+  legalName: '',                          // registered business name, e.g. the Pvt Ltd company that runs Vidyavana
+  address: '',                            // registered office address
+  grievance: { name: '', email: 'vidyavana.gurukul@gmail.com', phone: '' },  // grievance officer for privacy complaints                       // shown in the footer and privacy notice
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
   firebase: {                             // paste the firebaseConfig values from the Firebase console
     apiKey: 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',

@@ -45,7 +45,7 @@ async function boot() {
       <form id="aPf"><label for="aP">Mobile number</label><div class="phone"><span>+91</span><input id="aP" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98XXXXXXXX" maxlength="10" required></div><button class="ghost abtn2" id="aPb">Send OTP</button></form>
       <div id="aOtp" hidden><label for="aC">Enter the 6-digit OTP</label><input id="aC" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="abtn2" id="aCb">Verify and sign in</button></div>
       <div id="recap"></div><p id="aMsg" class="amsg" role="status"></p>
-      <p class="note">By continuing you agree to our <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>`);
+      <p class="note">By continuing you agree to our <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>`);
     wireX();
     $('aG').onclick = async () => { msg('Opening Google…'); const p = new A.GoogleAuthProvider();
       try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { await A.signInWithRedirect(auth, p); } catch (e2) { msg(nice(e2), 1); } } else msg(nice(e), 1); } };
@@ -88,7 +88,7 @@ async function boot() {
       <p class="note"><button class="linkbtn" id="aOut">Sign out instead</button></p>`);
     wireX(); $('aOut').onclick = () => out();
     $('aCf').onsubmit = async e => { e.preventDefault(); msg('Saving…');
-      const p = { name: $('aN').value.trim(), email: user.email || '', phone: user.phoneNumber || '', consent: { at: Date.now(), version: CONSENT_VERSION, adult: true, guardian: true }, children: (parent && parent.children) || [], created: (parent && parent.created) || Date.now() };
+      const p = { name: $('aN').value.trim(), email: user.email || '', phone: user.phoneNumber || '', consent: { at: Date.now(), version: CONSENT_VERSION, adult: true, guardian: true }, consentHistory: ((parent && parent.consentHistory) || []).concat([{ at: Date.now(), version: CONSENT_VERSION, action: 'given' }]), children: (parent && parent.children) || [], created: (parent && parent.created) || Date.now() };
       try { await F.setDoc(F.doc(fs, 'parents', user.uid), p); parent = p; learnersView(); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
   }
 
@@ -98,19 +98,66 @@ async function boot() {
   function learnersView(first) {
     const list = kids(), cur = active();
     open(head(list.length ? 'Who is learning today?' : 'Add your first learner', list.length ? '' : 'Add each child who will use Vidyavana. Adults learning for themselves can add their own name.') + `
-      ${list.length ? `<div class="kids">${list.map(c => `<button class="kid${cur && cur.id === c.id ? ' on' : ''}" data-k="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.grp)}</span></button>`).join('')}</div>` : ''}
+      ${list.length ? `<div class="kids">${list.map(c => `<div class="kidrow"><button class="kid${cur && cur.id === c.id ? ' on' : ''}" data-k="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.grp)}</span></button><button class="ghost kedit" data-e="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>` : ''}
       <details ${list.length ? '' : 'open'} class="addk"><summary>＋ Add a learner</summary>
       <form id="aAf"><label for="aKn">First name</label><input id="aKn" required maxlength="30">
       <label for="aKg">Age group</label><select id="aKg">${GRPS.map(g => `<option>${g}</option>`).join('')}</select>
       <button class="abtn2" style="margin-top:12px">Add learner</button></form></details>
       <p id="aMsg" class="amsg" role="status"></p>
-      <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : ''}</span><span><button class="linkbtn" id="aOut">Sign out</button> · <button class="linkbtn danger" id="aDel">Delete account</button></span></div>`);
-    wireX(); $('aOut').onclick = () => out(); $('aDel').onclick = delView;
+      <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : ''}</span><span><button class="linkbtn" id="aData">Your data and rights</button> · <button class="linkbtn" id="aOut">Sign out</button></span></div>`);
+    wireX(); $('aOut').onclick = () => out(); $('aData').onclick = rightsView;
+    body.querySelectorAll('[data-e]').forEach(b => b.onclick = () => editKid(b.dataset.e));
     body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
     $('aAf').onsubmit = async e => { e.preventDefault(); const n = $('aKn').value.trim(); if (!n) return;
       const c = { id: 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, grp: $('aKg').value };
       const next = Object.assign({}, parent, { children: kids().concat([c]) }); msg('Saving…');
       try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; pick(c.id); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
+  }
+  function editKid(id) {
+    const c = kids().find(k => k.id === id); if (!c) return learnersView();
+    open(head('Edit learner') + `<form id="aKe"><label for="aKen">First name</label><input id="aKen" required maxlength="30" value="${esc(c.name)}">
+      <label for="aKeg">Age group</label><select id="aKeg">${GRPS.map(g => `<option${g === c.grp ? ' selected' : ''}>${g}</option>`).join('')}</select>
+      <button class="abtn2" style="margin-top:12px">Save changes</button></form>
+      <p id="aMsg" class="amsg" role="status"></p>
+      <div class="afoot"><button class="linkbtn" id="aBack">← Back</button><button class="linkbtn danger" id="aRm">Remove ${esc(c.name)} and all their data</button></div>`);
+    wireX(); $('aBack').onclick = () => learnersView();
+    $('aKe').onsubmit = async e => { e.preventDefault(); const n = $('aKen').value.trim(); if (!n) return; msg('Saving…');
+      const next = Object.assign({}, parent, { children: kids().map(k => k.id === id ? Object.assign({}, k, { name: n, grp: $('aKeg').value }) : k) });
+      try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; const a = LS.get('vv-active');
+        if (a && a.uid === user.uid && a.id === id) { clearLocal(); LS.set('vv-active', a); location.reload(); return; }
+        learnersView(); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
+    $('aRm').onclick = () => {
+      open(head(`Remove ${esc(c.name)}?`, `This permanently erases ${esc(c.name)}’s results, progress and guru feedback. It cannot be undone.`) + `<button class="abtn2 dangerbg" id="aRy">Yes, remove</button> <button class="ghost" id="aRn">Cancel</button><p id="aMsg" class="amsg" role="status"></p>`);
+      wireX(); $('aRn').onclick = () => editKid(id);
+      $('aRy').onclick = async () => { msg('Removing…'); const k = user.uid + '_' + id;
+        try { for (const col of ['shishyas', 'progress', 'notes']) { try { await F.deleteDoc(F.doc(fs, col, k)); } catch (e) {} }
+          const next = Object.assign({}, parent, { children: kids().filter(x => x.id !== id) }); await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next;
+          const a = LS.get('vv-active'); if (a && a.uid === user.uid && a.id === id) { clearLocal(); LS.del('vv-active'); location.reload(); return; }
+          learnersView(); } catch (er) { msg('Could not remove. Please try again.', 1); } };
+    };
+  }
+  function rightsView() {
+    const C = window.VV_CONFIG || {}, g = C.grievance || {};
+    const since = parent && parent.consent ? new Date(parent.consent.at).toLocaleDateString() : '';
+    open(head('Your data and rights', 'Under India’s data protection law you can see, correct and erase your family’s data, and withdraw consent at any time.') + `
+      <div class="rights">
+      <div><b>See your data</b><p>Download everything we hold about you and your learners as a file.</p><button class="ghost" id="aDl">Download my data</button></div>
+      <div><b>Correct it</b><p>Change a learner’s name or age group with <i>Edit</i> on the learners list.</p></div>
+      <div><b>Erase it</b><p>Remove one learner from their <i>Edit</i> page, or delete your whole account below.</p></div>
+      <div><b>Withdraw consent</b><p>${since ? `You gave consent on ${esc(since)}. ` : ''}Withdrawing consent deletes your account and all learners’ data.</p><button class="ghost dangerline" id="aDel">Withdraw consent and delete account</button></div>
+      <div><b>Questions or complaints</b><p>${g.name ? `Grievance officer: ${esc(g.name)}` : 'Contact us'}${g.email || C.contactEmail ? ` · ${esc(g.email || C.contactEmail)}` : ''}${g.phone ? ` · ${esc(g.phone)}` : ''}. You can also complain to the Data Protection Board of India.</p></div>
+      </div><p id="aMsg" class="amsg" role="status"></p>
+      <div class="afoot"><button class="linkbtn" id="aBack">← Back</button><a class="linkbtn" href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></div>`);
+    wireX(); $('aBack').onclick = () => learnersView(); $('aDel').onclick = delView;
+    $('aDl').onclick = async () => { msg('Preparing your file…');
+      try { const out = { exported: new Date().toISOString(), account: { uid: user.uid, email: user.email || '', phone: user.phoneNumber || '' }, parent, learners: [] };
+        for (const c of kids()) { const k = user.uid + '_' + c.id, one = { learner: c };
+          for (const col of ['shishyas', 'progress', 'notes']) { try { const s = await F.getDoc(F.doc(fs, col, k)); one[col === 'shishyas' ? 'pathFinderResult' : col === 'notes' ? 'guruFeedback' : 'progress'] = s.exists() ? s.data() : null; } catch (e) {} }
+          out.learners.push(one); }
+        const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'vidyavana-my-data.json'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg('Downloaded vidyavana-my-data.json.'); }
+      catch (er) { msg('Could not prepare the file. Please try again.', 1); } };
   }
   function pick(id) {
     const a = LS.get('vv-active'), same = a && a.uid === user.uid && a.id === id;
