@@ -1,0 +1,15 @@
+VIDYAVANA - HOW TO PUBLISH
+
+1. Unzip this file. You get a folder with index.html, anim.js and a "content" folder.
+2. Go to https://app.netlify.com/drop and sign up free (Google login works).
+3. Drag the whole unzipped folder onto the page. Your site is live in a few seconds
+   at an address like random-name.netlify.app.
+4. To use your own domain: in Netlify open your site > Domain management >
+   Add a domain. Netlify shows the DNS records to add. Add them at the place you
+   bought the domain (GoDaddy, Hostinger etc). It can take up to 24 hours.
+5. To update later: Netlify > your site > Deploys > drag the new folder onto
+   the deploy box. The site updates in seconds.
+
+Note: on your own domain, progress is saved on each student's phone. The
+Acharya class view, logins and the Claude voice need a database, which can be
+added later. Narration uses the phone's own voice.

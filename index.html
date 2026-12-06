@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidyavana Online Gurukul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured heritage luxury — a premium ashram, not a cartoon school.
+   IDEA: the page is a temple jharokha (arched window) looking onto the forest of learning (vana) at dawn.
+   PICTURE: arched dawn scene — layered forest hills, a great banyan, guru and shishyas in silhouette, gold frame.
+   COLOUR/TYPE: deep vana green and ivory, gold hairlines, kumkum red for the one thing that matters; Marcellus display, Mukta body, Tiro Devanagari.
+   LAYOUT: green hero with arch picture, ivory content bands, jewel-toned kula cards, a calm app panel, green footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f4,#0b1813);--ink:light-dark(#13221c,#eee8db);--mut:light-dark(#5b6a62,#9fb1a6);--saf:light-dark(#b0802a,#d8ab52);--saf2:light-dark(#f2ede1,#11221b);--blue:light-dark(#1c3a6b,#93b4ec);--card:light-dark(#ffffff,#10211a);--line:light-dark(#e4ddcd,#22362d);--ok:light-dark(#2a6b44,#7fcf99);--bad:light-dark(#b23a28,#ff9384);--vana:#0f2a22;--gold:#d6ae5c;--kum:light-dark(#b8341f,#ff7a63);--btn:light-dark(#0f2a22,#d6ae5c);--btnInk:light-dark(#f6f1e6,#13221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:22px}
+.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+.band{padding:clamp(36px,6vw,96px) max(5vw,18px)}.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--mut);max-width:60ch;margin:0 0 1.8em;font-size:18px}
+button,.btn{font:500 16px/1 Mukta,sans-serif;min-height:46px;padding:13px 24px;border-radius:999px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnInk);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s,box-shadow .15s}
+button:hover:not(:disabled),.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,42,34,.18)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button.ghost:hover:not(:disabled){border-color:var(--saf)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--saf);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--vana) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(214,174,92,.28)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px)}
+nav .brand{font:22px Marcellus,serif;color:#f6f1e6;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+nav .brand i{font:normal 20px "Tiro Devanagari Sanskrit",serif;color:var(--gold);width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;padding-top:4px}
+nav .links{display:flex;gap:22px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;white-space:nowrap;flex:none}nav .links a:hover{color:var(--gold)}
+@media(max-width:760px){nav .wrap{flex-wrap:wrap;gap:4px}nav .links{margin-left:0;width:100%;gap:18px}}
+.hero{background:var(--vana);color:#f6f1e6;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(214,174,92,.16),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero .eyebrow{font-size:22px;color:var(--gold);margin:0 0 14px}
+.hero h1{font-size:clamp(40px,5.8vw,68px);color:#fbf6ea}
+.hero p.intro{font-size:18px;max-width:50ch;color:#c9d6ce;margin:0 0 28px}
+.hero .btn{background:var(--gold);border-color:var(--gold);color:#13221c}
+.hero .btn.ghost{background:transparent;color:#f6f1e6;border-color:rgba(246,241,230,.4)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(214,174,92,.3);max-width:540px}
+.facts b{display:block;font:400 clamp(30px,4vw,40px)/1 Marcellus,serif;color:var(--gold)}.facts span{font-size:14px;color:#a9bcb1}
+.scene{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .scene{order:-1;width:min(100%,290px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><div class="links"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#pariksha">Path finder</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div></div></nav>
+<header class="hero band" id="top"><div class="wrap">
+ <div>
+  <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
+  <h1>The gurukul, reimagined for the modern shishya</h1>
+  <p class="intro">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so the Acharya can place every shishya in the kula, batch and guru that suit them.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Begin the path finder</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
+  <div class="facts"><div><b>15</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>45</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
+ </div>
+ <svg class="scene" viewBox="0 0 400 500" role="img" aria-label="A guru and students under a great banyan tree at dawn, seen through a temple arch">
+  <defs>
+   <clipPath id="arch"><path d="M24 500V214A176 176 0 0 1 376 214V500Z"/></clipPath>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14382d"/><stop offset=".42" stop-color="#3d6a54"/><stop offset=".68" stop-color="#e2ae66"/><stop offset=".8" stop-color="#f3d39c"/></linearGradient>
+   <radialGradient id="glow"><stop offset="0" stop-color="#ffe7ad" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7ad" stop-opacity="0"/></radialGradient>
+   <g id="kid"><circle cx="0" cy="-17" r="5"/><path d="M-10 0C-9 -10 -5 -12 0 -12S9 -10 10 0Z"/></g>
+  </defs>
+  <g clip-path="url(#arch)">
+   <rect width="400" height="500" fill="url(#sky)"/>
+   <circle cx="232" cy="330" r="130" fill="url(#glow)"/>
+   <circle cx="232" cy="330" r="56" fill="#f8dc9a"/>
+   <g stroke="#0f2a22" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"><path d="M262 236q5-5 10 0q5-5 10 0"/><path d="M292 254q4-4 8 0q4-4 8 0"/><path d="M238 262q3-3 6 0q3-3 6 0"/></g>
+   <path d="M0 352C70 318 130 332 200 340S330 312 400 330V500H0Z" fill="#6e8f70"/>
+   <path d="M0 380C90 352 170 372 250 366S350 350 400 362V500H0Z" fill="#3f654f"/>
+   <path d="M0 418C110 396 230 410 400 400V500H0Z" fill="#163a2d"/>
+   <g fill="#0c241b">
+    <path d="M120 420C122 380 116 330 104 300L132 300C138 340 140 384 150 420Z"/>
+    <ellipse cx="118" cy="262" rx="112" ry="52"/><ellipse cx="60" cy="236" rx="66" ry="40"/><ellipse cx="168" cy="230" rx="72" ry="42"/><ellipse cx="112" cy="206" rx="70" ry="38"/>
+   </g>
+   <g stroke="#0c241b" stroke-width="2" fill="none"><path d="M40 286V404M66 292V410M176 292V406M200 284V396M22 278V398"/></g>
+   <g fill="#0c241b"><g transform="translate(166 424)"><circle cx="0" cy="-30" r="7"/><path d="M-18 0C-16 -18 -10 -22 0 -22S16 -18 18 0Z"/></g>
+    <use href="#kid" x="212" y="430"/><use href="#kid" x="240" y="432"/><use href="#kid" x="268" y="430"/><use href="#kid" x="296" y="433"/></g>
+   <rect y="440" width="400" height="60" fill="#0f2a22"/>
+  </g>
+  <path d="M24 500V214A176 176 0 0 1 376 214V500" fill="none" stroke="#d6ae5c" stroke-width="1.6"/>
+  <path d="M10 500V214A190 190 0 0 1 390 214V500" fill="none" stroke="#d6ae5c" stroke-width=".8" opacity=".5"/>
+  <path d="M200 16l8 14h-16z" fill="#d6ae5c"/>
+ </svg>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));background:var(--card);border:1px solid var(--line);margin-right:0;border-radius:20px;overflow:hidden}
+button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:0;background:var(--card);color:var(--ink);border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:22px 22px 18px;font:inherit;line-height:1.6;text-align:left;transition:background .2s;box-shadow:none!important;transform:none!important}
+.sfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:auto}.rs{font-size:13px;color:var(--saf);font-weight:500;white-space:nowrap}.rs.done{color:var(--ok)}
+.sub:hover{background:var(--saf2)}
+.sub .dv{font-size:30px;color:var(--saf);line-height:1.3;display:block}.sub b{font:400 19px Marcellus,serif;display:block;margin-top:4px}.sub p{margin:.3em 0 .8em;color:var(--mut);font-size:15px}
+.kt{font-size:13px;color:var(--mut);display:inline-flex;align-items:center;gap:7px}.kt i{width:8px;height:8px;border-radius:50%}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:3px 12px;border-radius:99px;color:#fff;margin-top:8px}
+</style>
+<section class="band" id="subjects"><div class="wrap">
+ <h2>Fifteen subjects of the ashram</h2>
+ <p class="lead">Tap any subject to read a short introduction: six key ideas, a worked example, something to try and a three-question quiz. In the path finder, every subject has an opening riddle, and each student's three strongest get harder riddles in round two.</p>
+ <div class="grid" id="subGrid"></div>
+</div></section>
+
+<style>
+.kulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kula{border-radius:20px;padding:26px 24px 24px;color:#fff;position:relative;overflow:hidden;min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.kula::after{content:"";position:absolute;inset:10px;border:1px solid rgba(214,174,92,.35);border-radius:14px;pointer-events:none}
+.kula .dv{position:absolute;right:16px;top:-6px;font-size:96px;line-height:1.3;opacity:.12}.kula>*:not(.dv){position:relative}
+.kula h3{margin:0 0 2px;font-size:26px}.kula b{font-weight:500;color:var(--gold)}.kula p{margin:.5em 0 0;font-size:15px;opacity:.88}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.lv div{border-top:1px solid var(--saf);padding:14px 4px 0}.lv b{font:400 19px Marcellus,serif}
+</style>
+<section class="band" id="kulas" style="background:var(--saf2)"><div class="wrap">
+ <h2>Six kulas, three batches</h2>
+ <p class="lead">After the test, each student joins the kula of the subject where their ability and interest are strongest together. Inside each kula, students are placed in a batch by their overall score.</p>
+ <div class="kulas" id="kulaGrid"></div>
+ <div class="lv">
+  <div><b>Prarambha batch</b><br><span style="color:var(--mut)">Beginners, under 40% correct. Foundation lessons and stories.</span></div>
+  <div><b>Madhyama batch</b><br><span style="color:var(--mut)">40–74% correct. Regular study with weekly guru reviews.</span></div>
+  <div><b>Uttama batch</b><br><span style="color:var(--mut)">75% or more. Deep texts, debate and personal mentorship.</span></div>
+ </div>
+</div></section>
+
+<style>
+#shishya .wrap{max-width:820px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px}
+.tabs button{flex:none;background:transparent;color:var(--ink);border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-panel][hidden]{display:none}
+.ls{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.ls.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}.ls.lock{opacity:.5}
+.ls h4{margin:0;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.task{display:flex;align-items:center;gap:12px;width:100%;justify-content:flex-start;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:400;margin:8px 0;line-height:1.3}
+.task b{display:block}.task small{color:var(--mut)}
+.task .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--mut)}
+.task.on{border-color:var(--ok)}.task.on .bx{background:var(--ok);border-color:var(--ok)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin:8px 0 4px}
+.days i{display:block;aspect-ratio:1;border-radius:5px;background:var(--line)}
+.days i.p{background:color-mix(in srgb,var(--saf) 45%,var(--line))}.days i.f{background:var(--saf)}
+.stat{display:flex;flex-wrap:wrap;gap:12px 28px;margin:6px 0 12px}.stat div{display:grid}
+.stat b{font:800 34px/1 Marcellus,serif}.stat span{font-size:14px;color:var(--mut)}
+.sl{font-size:22px;line-height:1.7;margin:10px 0}
+.words{line-height:2;font-size:17px}.words span{padding:1px 4px;border-radius:5px;margin-right:2px}
+.words .y{background:color-mix(in srgb,var(--ok) 22%,transparent)}.words .n{background:color-mix(in srgb,var(--bad) 18%,transparent);text-decoration:line-through}
+textarea{font:16px Mukta,sans-serif;width:100%;min-height:110px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.chips button{flex:none}
+.chips button.on{background:var(--saf);border-color:var(--saf);color:#26170a}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 18px}.bar i{display:block;height:100%;background:var(--saf);transition:width .4s}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;color:var(--mut)}
+.q{font-size:20px;font-weight:600;margin:10px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{justify-content:flex-start;text-align:left;line-height:1.35;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:400;width:100%}
+.opt:hover:not(:disabled){border-color:var(--saf)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));opacity:1}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg));opacity:1}
+.hint{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--saf2);font-size:15px}
+.fb{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.rate button{flex:1 1 150px;justify-content:center}
+.rate button.on{background:var(--saf);border-color:var(--saf);color:#26170a}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px;margin:10px 0}
+.duo{display:grid;gap:3px}.duo span{display:block;height:10px;border-radius:6px}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.big{font:800 clamp(34px,7vw,52px)/1 Marcellus,serif}
+.note{font-size:14px;color:var(--mut)}
+</style>
+<section class="band" id="shishya"><div class="wrap">
+ <h2>Shishya space</h2>
+ <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div data-panel="pariksha" id="pariksha"><p class="lead">Round one has one riddle in each of the 15 subjects. Round two goes deeper into your three strongest. After each riddle, say honestly whether it interested you: speed, hints and curiosity all count, just as a guru would watch them.</p><div class="panel" id="test" aria-live="polite"></div></div>
+ <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
+ <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
+ <div data-panel="recite" id="recite" hidden><p class="lead">Recite aloud and the page listens, or write the shloka from memory. Words you missed are marked so you know what to practise.</p><div class="panel" id="rec"></div></div>
+ <div data-panel="guru" id="guru" hidden><p class="lead">Your batch, your guru, your class link and the guru's latest feedback on your progress.</p><div class="panel" id="gur"></div></div>
+</div></section>
+
+<style>
+#acharya{background:var(--saf2)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.col{background:var(--bg);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.col header{color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col header b{font:800 20px Marcellus,serif}
+.batch{padding:10px 16px;border-top:1px solid var(--line)}.batch h4{margin:0 0 6px;font-size:14px;color:var(--mut)}
+.chip{display:flex;width:100%;justify-content:space-between;gap:8px;padding:8px 0;min-height:40px;font:400 15px Mukta,sans-serif;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;color:var(--ink);text-align:left}.chip>span:last-child{white-space:nowrap;color:var(--mut)}
+.ginfo{font-size:13px;color:var(--mut);margin:-2px 0 6px}
+#detail:empty{display:none}#detail{margin-top:18px}
+.empty{color:var(--mut);font-size:14px;padding:10px 16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+</style>
+<section class="band" id="acharya"><div class="wrap">
+ <h2>Acharya view: students grouped by kula</h2>
+ <p class="lead" id="acNote">Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and write feedback; set a guru and class link for each batch. Only you, the owner, and editors you invite can see the whole class.</p>
+ <div class="tools"><button class="ghost" id="sampleBtn">Show a sample class</button><span class="note" id="acStatus">Loading students…</span></div>
+ <div class="board" id="board"></div>
+ <div class="panel" id="detail"></div>
+</div></section>
+
+<style>
+.reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;--kc:#1d4a35}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);background:var(--vana);color:#f6f1e6;border-bottom:1px solid rgba(214,174,92,.3)}
+.rbar button{background:transparent;border-color:rgba(246,241,230,.35);color:#f6f1e6;min-height:40px;padding:8px 16px;flex:none}
+.rbar span{font:18px Marcellus,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rdBody{max-width:760px;margin:0 auto;padding:20px max(5vw,18px) 72px}
+.rhero{background:var(--kc);color:#fff;border-radius:22px;padding:34px 26px 26px;position:relative;overflow:hidden}
+.rhero::after{content:"";position:absolute;inset:10px;border:1px solid rgba(214,174,92,.35);border-radius:16px;pointer-events:none}
+.rhero .dv{position:absolute;right:22px;top:-14px;font-size:120px;line-height:1.3;opacity:.15}
+.rhero>*:not(.dv){position:relative}.rhero h2{color:#fff;margin:6px 0 8px}.rhero .note{color:rgba(255,255,255,.8);margin:0}.rmeta{margin:0;color:rgba(255,255,255,.88);font-size:15px}
+.rnav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;position:sticky;top:61px;background:var(--bg);z-index:1;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.rnav button{flex:none;min-height:36px;padding:7px 14px;font-size:14px}
+.rsec{padding-top:30px}.rsec h3{font-size:26px}
+.rlead{font-size:18px;line-height:1.75;margin:0 0 1em}
+.rnote{background:color-mix(in srgb,var(--kum) 7%,var(--card));border:1px solid color-mix(in srgb,var(--kum) 28%,var(--line));border-radius:14px;padding:14px 16px;font-size:15px}
+.ideas{display:grid;gap:12px}
+.idea{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--kc);border-radius:6px 16px 16px 6px;padding:16px 18px}
+.idea b{font:400 19px Marcellus,serif}.idea p{margin:.35em 0 0}
+.rex{margin:0;padding:22px 24px;background:var(--saf2);border-radius:18px;border:1px solid var(--line)}
+.rsl{font-size:24px;margin:0 0 4px;color:var(--saf);line-height:1.5}.rro{font-style:italic;color:var(--mut);margin:0 0 12px}.rex p:last-child{margin-bottom:0}
+.rtry{background:var(--vana);color:#e6eee8;border-radius:18px;padding:22px 24px}.rtry h3{color:var(--gold);font-size:22px}.rtry p{margin:0}
+.rqq{margin-bottom:20px}.rqt{font-weight:600;margin:0 0 8px}
+.rdone{padding:14px 16px;background:var(--saf2);border-radius:14px}
+.rmore{list-style:none;padding:0;margin:0}.rmore li{padding:14px 0;border-bottom:1px solid var(--line)}.rmore b{display:block;font-weight:600}.rmore span{color:var(--mut)}
+.rend{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:36px}
+</style>
+<style>
+.ax{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 12px;box-shadow:0 14px 40px -28px rgba(15,42,34,.35)}
+.ax svg{display:block;width:100%;height:auto;overflow:visible}
+.ax .chip.on .icon *{fill:#fff;stroke:#fff}
+.ax text{font-family:Mukta,sans-serif;fill:var(--ink);font-size:19px}
+.ax .huge{font:400 44px Marcellus,serif}.ax .big{font:400 30px Marcellus,serif}.ax .big2{font:600 26px Mukta,sans-serif}.ax .mid{font-size:22px}.ax .sm{font-size:19px}.ax .xs{font-size:17px}.ax .b{font-weight:600}
+.ax .dvt{font-family:"Tiro Devanagari Sanskrit",serif}
+.ax .wt{fill:#fff}.ax .mutfill{fill:var(--mut)}.ax .kfill{fill:var(--kc)}
+.ax .k{fill:var(--kc)}.ax .gd{fill:var(--gold)}.ax .ks{stroke:var(--kc)}.ax .gdS{stroke:var(--gold)}.ax .ln{stroke:var(--line)}.ax .inkS{stroke:var(--ink)}.ax .inkF{fill:var(--ink)}
+.ax .crd{fill:var(--bg);stroke:var(--line);stroke-width:2;transition:fill .35s,stroke .35s}.ax .crd.dash{stroke-dasharray:4 4;stroke:var(--mut)}
+.ax .chip.on .crd,.ax .chip.on rect.crd{fill:var(--kc);stroke:var(--kc)}.ax .chip.on text{fill:#fff}
+.ax .dashS{stroke-dasharray:6 6}
+.ax .hl{stroke:var(--gold)}.ax .ball{fill:var(--gold)}
+.ax .cell{fill:var(--saf2);stroke:var(--line);transition:fill .5s}.ax .cell.on{fill:var(--gold)}
+.ax .sun{fill:#f2b33d;filter:drop-shadow(0 0 6px rgba(242,179,61,.8))}.ax .earth{fill:#2f7fbf}
+.ax .moonD{fill:light-dark(#3a4741,#26332d)}.ax .moonL{fill:#f4ead2}
+.ax .hill{fill:light-dark(#5f7f63,#3f5f48)}.ax .flame{fill:#e8742c}.ax .fireGlow{fill:#f2a03d;filter:blur(14px)}
+.ax .smoke{fill:light-dark(#9aa39e,#6d7772);animation:axrise 2.4s linear infinite}
+@keyframes axrise{from{transform:translateY(0) scale(.6);opacity:.85}to{transform:translateY(-70px) scale(1.5);opacity:0}}
+.ax .skin{fill:light-dark(#f3dcc0,#d9b893);stroke:var(--ink);stroke-width:2}.ax .eyeW{fill:#fff;stroke:var(--ink);stroke-width:1.5}.ax .blush{fill:#e88a8a;opacity:.6}.ax .tear{fill:#6fb3e8}
+.ax .ring{fill:transparent;stroke:transparent;stroke-width:3}.ax .pick{cursor:pointer}.ax .pick.on .ring{stroke:var(--gold)}.ax .pick:focus{outline:none}.ax .pick:focus-visible .ring{stroke:var(--saf)}
+.ax .breathGlow{fill:var(--kc);opacity:.12}
+.ax .ring2.bad{stroke:color-mix(in srgb,var(--kum) 40%,transparent)}.ax .ring2.good{stroke:color-mix(in srgb,var(--ok) 40%,transparent)}
+.cpath{display:flex;align-items:center;gap:0;margin:18px 0 4px}
+.cp{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:none!important;border:0;color:var(--mut);padding:4px 2px;min-height:0;box-shadow:none!important;transform:none!important;font-size:13px}
+.cp b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}
+.cp.done b{background:var(--kc);border-color:var(--kc);color:#fff}.cp.cur b{box-shadow:0 0 0 3px color-mix(in srgb,var(--kc) 35%,transparent)}.cp.cur span{color:var(--ink);font-weight:600}
+.cp:disabled{opacity:.6;cursor:default}.cpl{flex:1;height:2px;background:var(--line);margin:0 4px 20px}
+.pbar{display:flex;gap:4px;margin:-4px 0 10px}.pbar i{width:22px;height:4px;border-radius:2px;background:var(--line)}.pbar i.on{background:var(--ok)}
+.ax .tdot{fill:var(--kc)}.ax .tl.on .tdot{fill:var(--gold)}.ax .tl.on text{font-weight:600}
+#rdNext:disabled{opacity:.55}
+.seeh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.seeh h3{margin:0}.narr{min-height:40px;padding:8px 16px;font-size:15px}.narr.on{background:var(--saf2);border-color:var(--saf)}
+.axcap{margin:10px 4px 10px;min-height:3.3em;font-size:16px;line-height:1.5}
+.axbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.axbar button{min-height:42px;padding:9px 18px;font-size:15px}
+.axdots{display:flex;gap:6px;margin-left:auto}.axdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.axdots i.on{background:var(--kc)}
+.axrange{display:flex;align-items:center;gap:10px;font-size:15px;flex:1 1 200px}.axrange input{flex:1;accent-color:var(--kc);min-height:32px;border:0!important;padding:0}
+</style>
+<div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdTitle"><div class="rbar"><button id="rdClose">← Subjects</button><span id="rdTitle"></span></div><div id="rdBody"></div></div>
+
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p>Vidyavana Online Gurukul · a first version for review. Riddle content is original and can be edited or extended by subject teachers.</div></footer>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
+.tabs{gap:4px;padding:4px;background:var(--saf2);border:1px solid var(--line);border-radius:999px;margin-bottom:20px;scrollbar-width:none}
+.tabs button{border:0;background:transparent;color:var(--mut);min-height:40px;padding:10px 18px;box-shadow:none;transform:none}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(15,42,34,.12)}
+.bar{height:4px;background:var(--line)}.bar i{background:linear-gradient(90deg,var(--saf),var(--gold))}
+.q{font:400 clamp(21px,2.6vw,25px)/1.35 Marcellus,serif}
+.opt{border:1px solid var(--line);border-radius:14px;padding:15px 18px;min-height:54px;transform:none!important}
+.opt:hover:not(:disabled){border-color:var(--saf);box-shadow:0 4px 14px rgba(15,42,34,.08)}
+.hint{background:var(--saf2);border-left:2px solid var(--saf);border-radius:4px 12px 12px 4px}
+.rate button.on,.chips button.on{background:var(--vana);border-color:var(--vana);color:#f6f1e6}
+input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!important;background:var(--bg)}
+.big{font:400 clamp(36px,6vw,54px)/1 Marcellus,serif}
+.stat b{font:400 38px/1 Marcellus,serif;color:var(--saf)}
+.ls{border:1px solid var(--line);border-radius:16px;padding:16px 18px}.ls h4{font:400 18px Marcellus,serif}
+.task{border:1px solid var(--line);border-radius:14px;padding:14px 16px;transform:none!important}
+.task .bx{border-radius:50%;border:1.5px solid var(--saf)}.task.on .bx{background:var(--saf);border-color:var(--saf);box-shadow:inset 0 0 0 4px var(--card)}
+.task.on{border-color:var(--saf);background:var(--saf2)}
+.days i{border-radius:50%}.days i.f{background:var(--saf)}
+.sl{font-size:24px;color:var(--ink)}
+#acharya{background:var(--saf2)}
+.col{border-radius:20px;background:var(--card);box-shadow:0 14px 40px -26px rgba(15,42,34,.25)}
+.col header{padding:16px 18px}.col header b{font:400 21px Marcellus,serif}
+.batch h4{font-weight:500;color:var(--saf)}
+.chip{border-bottom:1px solid var(--line);transform:none!important;box-shadow:none!important;min-height:44px}.chip:hover{color:var(--saf)}
+footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
+</style>
+<script src="anim.js"></script>
+<script>
+{
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S={
+ veda:{n:'Veda path',d:'वेद',k:'veda',p:'Vedic chanting, memory and ritual'},
+ sanskrit:{n:'Sanskrit & Vyakarana',d:'संस्कृत',k:'veda',p:'Language, grammar and the sound of words'},
+ dharma:{n:'Dharma Shastra',d:'धर्म',k:'veda',p:'Duty, ethics, law and the stages of life'},
+ sangeeta:{n:'Sangeeta',d:'संगीत',k:'kala',p:'Swara, raga and tala, rooted in the Samaveda'},
+ natya:{n:'Natya',d:'नाट्य',k:'kala',p:'Dance, drama and the theory of rasa'},
+ kavya:{n:'Kavya',d:'काव्य',k:'kala',p:'Poetry and literature, from Valmiki to Kalidasa'},
+ vastu:{n:'Vastu & Shilpa',d:'वास्तु',k:'kala',p:'Architecture, sculpture, metalwork and crafts'},
+ ganita:{n:'Vedic Ganita',d:'गणित',k:'ganita',p:'Fast mental maths and number puzzles'},
+ jyotisha:{n:'Jyotisha',d:'ज्योतिष',k:'ganita',p:'Ancient astronomy: Sun, Moon and nakshatras'},
+ darshana:{n:'Darshana & Tarka',d:'दर्शन',k:'darshana',p:'Philosophy, logic and the art of debate'},
+ itihasa:{n:'Itihasa',d:'इतिहास',k:'darshana',p:'The epics, their heroes and their lessons'},
+ ayurveda:{n:'Ayurveda',d:'आयुर्वेद',k:'ayu',p:'Herbs, doshas and the science of healthy living'},
+ yoga:{n:'Yoga & Dhyana',d:'योग',k:'ayu',p:'Asana, breath and the stilling of the mind'},
+ dhanurveda:{n:'Dhanurveda',d:'धनुर्वेद',k:'kshatra',p:'Archery, martial arts and physical training'},
+ artha:{n:'Arthashastra & Niti',d:'अर्थ',k:'kshatra',p:'Economics, statecraft and leadership'}};
+const K={
+ veda:{n:'Veda Kula',d:'वेद',t:'Sacred word',c:'#8e2a1c',w:'For students drawn to chanting, scripture, language and dharma.'},
+ kala:{n:'Kala Kula',d:'कला',t:'Arts & making',c:'#6e2244',w:'For musicians, dancers, poets and makers.'},
+ ganita:{n:'Ganita Kula',d:'गणित',t:'Number & sky',c:'#1b355f',w:'For quick, precise minds drawn to patterns and the stars.'},
+ darshana:{n:'Darshana Kula',d:'दर्शन',t:'Mind & story',c:'#3f2f5c',w:'For thinkers and storytellers who ask “why?”.'},
+ ayu:{n:'Ayu Kula',d:'आयु',t:'Body & breath',c:'#1d4a35',w:'For students drawn to health, healing and inner calm.'},
+ kshatra:{n:'Kshatra Kula',d:'क्षात्र',t:'Strength & leadership',c:'#6b4513',w:'For future protectors, planners and leaders.'}};
+const ORDER=Object.keys(S);
+Object.values(K).forEach(k=>k.s=[]);ORDER.forEach(s=>K[S[s].k].s.push(s));
+const Q=(s,t,q,o,a,h,e)=>({s,t,q,o,a,h,e});
+const R=[
+ Q('veda',1,'How many Vedas are there, and which is the oldest?',['Four, and the Rigveda is oldest','Three, and the Samaveda is oldest','Four, and the Atharvaveda is oldest','Five, and the Yajurveda is oldest'],0,'Its hymns praise Agni in the very first verse.','Rig, Yajur, Sama and Atharva; the Rigveda is the oldest.'),
+ Q('veda',2,'The Gayatri mantra, taught to every student at upanayana, first appears in which Veda?',['Yajurveda','Rigveda','Samaveda','Atharvaveda'],1,'It is in the third mandala, by the sage Vishwamitra.','Rigveda 3.62.10, composed by Vishwamitra.'),
+ Q('veda',3,'To keep every syllable exact, students chanted in patterns like pada, krama, jata and ghana. What does the krama pattern do?',['Recites the hymn backwards','Sets each word to a raga','Recites words in overlapping pairs: 1-2, 2-3, 3-4','Skips every other word'],2,'Each word is chanted twice, joined to its neighbours.','Krama links words in overlapping pairs, so any error is caught.'),
+ Q('sanskrit',1,'I wrote nearly 4,000 sutras so short that grammarians said saving half a syllable felt like celebrating the birth of a son. Who am I?',['Patanjali','Panini','Kalidasa','Katyayana'],1,'My work is called the Ashtadhyayi, “eight chapters”.','Panini’s Ashtadhyayi is the foundation of Sanskrit grammar.'),
+ Q('sanskrit',2,'Join with sandhi: deva + ālaya (a house of the gods). What word is formed?',['Devoalaya','Devālaya','Develaya','Devayālaya'],1,'Two “a” sounds side by side merge into one long ā.','a + ā = ā (savarna dirgha sandhi), giving devālaya, a temple.'),
+ Q('sanskrit',3,'Rāma + īśvara joins into one word (a famous temple town). Which form is correct?',['Rāmīśvara','Rāmaiśvara','Rāmeśvara','Rāmayeśvara'],2,'a + ī does not lengthen; it becomes a guna vowel.','a + ī = e (guna sandhi), giving Rāmeśvara.'),
+ Q('dharma',1,'A gurukul student lives in the first of the four ashramas (stages of life). Which one?',['Grihastha','Vanaprastha','Sannyasa','Brahmacharya'],3,'It is the stage of study and self-discipline.','Brahmacharya (student), grihastha (householder), vanaprastha (retreat), sannyasa (renunciation).'),
+ Q('dharma',2,'The four purusharthas, the aims of life, are dharma, artha, kama and…?',['Moksha','Karma','Bhakti','Shanti'],0,'It means liberation.','Dharma (duty), artha (wealth), kama (desire) and moksha (liberation).'),
+ Q('dharma',3,'Before “dharma” became a central word, the Rigveda spoke of a cosmic order that keeps the sun rising and rivers flowing. What is it called?',['Maya','Rta','Shakti','Lila'],1,'Its opposite, disorder, is anrta.','Rta is the Vedic cosmic order from which the idea of dharma grew.'),
+ Q('sangeeta',1,'Which Veda is sung rather than recited, and is called the root of Indian music?',['Rigveda','Samaveda','Yajurveda','Atharvaveda'],1,'Its name comes from “saman”, meaning song.','The Samaveda sets Rigvedic verses to melody, the root of Indian music.'),
+ Q('sangeeta',2,'I have 16 beats in four equal parts, and my third part begins with an empty wave (khali). Which tala am I?',['Dadra','Keherwa','Rupak','Teentaal'],3,'My name means “three claps”.','Teentaal: 4+4+4+4 beats, claps on 1, 5 and 13, khali on 9.'),
+ Q('sangeeta',3,'Two swaras are “achala”: they never become komal (flat) or tivra (sharp). Which two?',['Sa and Pa','Re and Dha','Ga and Ni','Ma and Sa'],0,'They are the drone notes of the tanpura.','Sa and Pa are fixed; the other five swaras have altered forms.'),
+ Q('natya',1,'Which text by Bharata Muni is called the “fifth Veda” and is the root of Indian dance and drama?',['Natyashastra','Abhinaya Darpana','Gita Govinda','Sangeeta Ratnakara'],0,'Its name joins natya (drama) and shastra (science).','Bharata’s Natyashastra, open to all, was called the fifth Veda.'),
+ Q('natya',2,'A performance should awaken “rasa” in the audience. How many rasas did Bharata first name?',['Six','Eight','Nine','Twelve'],1,'Later scholars added shanta (peace) to make one more.','Bharata named eight; shanta was added later, making the famous nine.'),
+ Q('natya',3,'Dance gestures made with one hand and with two hands have different names. Which name is for one-hand gestures?',['Samyuta hasta','Asamyuta hasta','Adavu','Tirmanam'],1,'“Samyuta” means joined; add the prefix that means “not”.','Asamyuta hastas use one hand; samyuta hastas use both.'),
+ Q('kavya',1,'Grief at seeing a bird shot by a hunter made me speak the first shloka ever. Who am I?',['Vyasa','Valmiki','Kalidasa','Tulsidas'],1,'I am called the adi kavi, the first poet.','Valmiki’s sorrow (shoka) for the krauncha bird became the first shloka.'),
+ Q('kavya',2,'In which Kalidasa poem does an exiled yaksha send a message to his wife through a cloud?',['Raghuvamsha','Meghaduta','Kumarasambhava','Abhijnana Shakuntalam'],1,'Megha means cloud; duta means messenger.','Meghaduta, “the cloud messenger”.'),
+ Q('kavya',3,'The anushtubh metre, used in most of the Ramayana and the Gita, has how many syllables per line, and how many lines?',['11 syllables × 4 lines','12 syllables × 4 lines','8 syllables × 4 lines','6 syllables × 4 lines'],2,'The whole verse has 32 syllables.','Anushtubh: four padas of eight syllables each.'),
+ Q('vastu',1,'In Vastu Shastra, which direction is most favoured for a home’s main entrance, facing the rising Sun?',['North-west','South','East','West'],2,'Think of morning light entering the house.','East is traditionally favoured for entrances and morning light.'),
+ Q('vastu',2,'The open centre of the Vastu Purusha Mandala, kept as a courtyard in traditional homes, is called…?',['Garbhagriha','Brahmasthana','Mandapa','Shikhara'],1,'It is the place of the creator.','The Brahmasthana is the sacred centre, kept open and light.'),
+ Q('vastu',3,'The Iron Pillar in Delhi is over 1,600 years old and has barely rusted. Why?',['It is plated with gold','It is modern chromium steel','Its pure, phosphorus-rich iron formed a protective layer','It is coated every year with lacquer'],2,'The secret is in how the iron itself was made.','High-phosphorus wrought iron forms a thin protective film that resists rust.'),
+ Q('ganita',1,'Ekadhikena Purvena: “one more than the one before.” Using it, what is 65 × 65?',['4225','4325','3625','4125'],0,'Multiply 6 by one more than 6, then write 25 after it.','6 × 7 = 42, then add 25: 4225. It works for any number ending in 5.'),
+ Q('ganita',2,'Nikhilam: “all from 9, the last from 10.” Use it to find 98 × 97.',['9606','9416','9506','9516'],2,'Deficits from 100 are 2 and 3. Cross-subtract, then multiply the deficits.','98 − 3 = 95, and 2 × 3 = 06, so the answer is 9506.'),
+ Q('ganita',3,'Of a guru’s cows, half went to the river, a third to the forest, a ninth to the hill, and 4 stayed at the ashram. How many cows?',['36','54','72','81'],2,'Add the fractions first. What part is left?','1/2 + 1/3 + 1/9 = 17/18, so 4 cows are 1/18 of the herd: 72.'),
+ Q('jyotisha',1,'In the Puranas the Moon has 27 wives, daughters of Daksha, and spends one night with each. What are they in the sky?',['The rashis','The grahas','The nakshatras','The tithis'],2,'They are lunar mansions, not zodiac signs.','The 27 nakshatras are star groups the Moon passes through, about one per day.'),
+ Q('jyotisha',2,'Aryabhata explained that the stars seem to move westward each night. What was his reason?',['The stars orbit the Earth','The Earth spins on its axis','The Sun pulls the stars','Winds in the sky carry them'],1,'He compared it to a man in a boat who sees the shore moving.','Aryabhata (499 CE) taught that the Earth rotates, making the sky appear to turn.'),
+ Q('jyotisha',3,'Rahu and Ketu are called shadow planets. In astronomy, what are they really?',['Two dark moons','The points where the Moon’s path crosses the Sun’s path','Two comets','Dwarf planets beyond Saturn'],1,'Eclipses happen only near them.','They are the lunar nodes; eclipses occur when the Sun and Moon are near them.'),
+ Q('darshana',1,'“The hill has fire, because it has smoke.” In Nyaya logic, which part of this is the hetu (the reason)?',['The hill','The fire','The smoke','The kitchen'],2,'The hetu is the sign you can see that proves what you can’t.','Smoke is the hetu; fire is what is proved (sadhya); the hill is the subject (paksha).'),
+ Q('darshana',2,'All Vedantis are thinkers. Some thinkers are poets. So some Vedantis must be poets. Is this reasoning sound?',['Yes, always','No, the poets may be other thinkers','Yes, if there are many Vedantis','Only if all poets are thinkers'],1,'Draw circles: must the poet circle touch the Vedanti circle?','The poets could all be thinkers who are not Vedantis, so it does not follow.'),
+ Q('darshana',3,'In dim light a rope is mistaken for a snake. Which school uses this to teach that the world we see is an appearance over one deeper reality?',['Charvaka','Mimamsa','Advaita Vedanta','Vaisheshika'],2,'Adi Shankaracharya taught this school.','Advaita Vedanta: the world (snake) is superimposed on Brahman (rope).'),
+ Q('itihasa',1,'I spoke the Mahabharata without pause while Ganesha wrote it down. Who am I?',['Valmiki','Vyasa','Vashishtha','Narada'],1,'I am also said to have arranged the Vedas.','Ved Vyasa narrated the Mahabharata; Ganesha was his scribe.'),
+ Q('itihasa',2,'I was refused as a student, yet I learned archery before the guru’s image, and gave my thumb as gurudakshina. Who am I?',['Karna','Ekalavya','Abhimanyu','Barbarika'],1,'I was a Nishada prince of the forest.','Ekalavya practised before an image of Drona and gave his right thumb when asked.'),
+ Q('itihasa',3,'On the way to protect his yagna, which sage taught Rama and Lakshmana the Bala and Atibala mantras that free one from hunger and tiredness?',['Vashishtha','Vishwamitra','Agastya','Bharadwaja'],1,'He was a king before he became a brahmarishi.','Vishwamitra taught them Bala and Atibala in the Bala Kanda of the Ramayana.'),
+ Q('ayurveda',1,'I am golden, I live in every Indian kitchen, and Ayurveda calls me haridra. What am I?',['Saffron','Ginger','Turmeric','Mustard'],2,'I stain your fingers yellow.','Haridra is turmeric, valued in Ayurveda for healing and immunity.'),
+ Q('ayurveda',2,'Which dosha is made of space and air, and governs all movement in the body?',['Pitta','Kapha','Vata','Ojas'],2,'Its name comes from “va”, to move like the wind.','Vata (space + air) governs movement; Pitta is fire + water; Kapha is earth + water.'),
+ Q('ayurveda',3,'Ayurveda names six tastes (rasa). Which list is complete?',['Sweet, sour, salty, pungent, bitter, astringent','Sweet, sour, salty, spicy, bitter, umami','Sweet, sour, salty, bitter, cold, hot','Sweet, salty, pungent, bitter, oily, dry'],0,'Think of raw banana or unripe fruit for the last one.','Madhura, amla, lavana, katu, tikta and kashaya: the six rasas.'),
+ Q('yoga',1,'I am counted but never seen. Slow me down and the mind follows. What am I?',['The heartbeat','The breath','A thought','Time'],1,'Pranayama is the practice of controlling me.','The breath: slowing it calms the mind, the basis of pranayama.'),
+ Q('yoga',2,'Patanjali’s second sutra defines yoga as “yogaś citta-vṛtti-nirodhaḥ”. What does it mean?',['Yoga is bending the body','Yoga is the stilling of the mind’s movements','Yoga is union with nature','Yoga is control of food'],1,'Citta is mind; vritti are its waves.','Yoga is the stilling of the fluctuations of the mind (Yoga Sutra 1.2).'),
+ Q('yoga',3,'In Patanjali’s eight limbs, which limb comes right after pranayama?',['Dharana','Asana','Pratyahara','Dhyana'],2,'It means drawing the senses inward, like a tortoise pulling in its limbs.','Yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi.'),
+ Q('dhanurveda',1,'My guru asked what I could see on the tree. I said, “Only the eye of the bird.” Who am I?',['Bhima','Arjuna','Karna','Yudhishthira'],1,'My guru was Drona.','Arjuna saw only his target, so Drona let him shoot.'),
+ Q('dhanurveda',2,'Kalaripayattu, one of the oldest martial arts in the world, comes from which state?',['Punjab','Manipur','Kerala','Rajasthan'],2,'It is practised in a pit-like arena called a kalari.','Kalaripayattu comes from Kerala.'),
+ Q('dhanurveda',3,'On flat ground and ignoring air, at what angle should an arrow leave the bow to fly the farthest?',['30°','45°','60°','90°'],1,'Too low and it lands early; too high and it only goes up.','45° gives the best balance of height and forward speed.'),
+ Q('artha',1,'I wrote the Arthashastra and was guru and minister to Chandragupta Maurya. Who am I?',['Chanakya','Bhartrihari','Vidura','Shukracharya'],0,'I am also called Kautilya and Vishnugupta.','Chanakya (Kautilya) wrote the Arthashastra.'),
+ Q('artha',2,'Chanakya’s four upayas for handling a rival go from gentlest to harshest. Which order is right?',['Danda, bheda, dana, sama','Sama, dana, bheda, danda','Bheda, sama, danda, dana','Dana, sama, danda, bheda'],1,'Talk first, punish last.','Sama (persuasion), dana (gifts), bheda (division), danda (force).'),
+ Q('artha',3,'A merchant buys cloth for ₹80, sells it for ₹100, and pays a tax of one-tenth of the selling price. What is his profit as a percentage of cost?',['25%','20%','12.5%','10%'],2,'Profit is 100 − 80 − 10. Compare that to 80.','₹10 profit on ₹80 cost is 12.5%.')];
+const LV=p=>p>=75?'Uttama':p>=40?'Madhyama':'Prarambha';
+const first=s=>R.findIndex(x=>x.s===s&&x.t===1),deep=s=>[2,3].map(t=>R.findIndex(x=>x.s===s&&x.t===t));
+
+document.getElementById('kulaGrid').innerHTML=Object.values(K).map(k=>`<div class="kula" style="background:${k.c}"><div class="dv">${k.d}</div><h3>${k.n}</h3><b>${k.t}</b><p>${k.s.map(s=>S[s].n).join(', ')}. ${k.w}</p></div>`).join('');
+
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>({name:'',grp:'',q:ORDER.map(first),i:0,ans:{},top3:null,brk:false});
+let st=store.get('vv2-state')||fresh();
+let ph='ask',pick=-1,hint=false,t0=Date.now(),tick=null;
+const box=document.getElementById('test');
+const N1=ORDER.length;
+
+function round1Top(){
+ return ORDER.map((s,o)=>{const a=st.ans[first(s)]||{c:false,int:0,h:false,ms:99999};return [s,(a.c?(a.h?1.2:2):0)+(a.c&&a.ms<25000?.3:0)+a.int*1.5-o/1000]}).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+}
+function calc(){
+ const sub={};ORDER.forEach(k=>sub[k]={pts:0,max:0,int:0,n:0,c:0});
+ let P=0,M=0,C=0,A=0;
+ Object.entries(st.ans).forEach(([id,a])=>{const r=R[id],x=sub[r.s];x.n++;x.max+=r.t;x.int+=a.int;A++;M+=r.t;if(a.c){x.c++;C++;const p=r.t*(a.h?.6:1)*(a.ms<25000?1.15:1);x.pts+=p;P+=Math.min(p,r.t)}});
+ const out={};ORDER.forEach(k=>{const x=sub[k];out[k]=[Math.min(100,Math.round(x.pts/Math.max(1,x.max)*100)),Math.round(x.int/(2*Math.max(1,x.n))*100)]});
+ const rank=ORDER.slice().sort((a,b)=>(.55*out[b][0]+.45*out[b][1])-(.55*out[a][0]+.45*out[a][1]));
+ const pct=Math.round(C/Math.max(1,A)*100);
+ return {subj:out,top:rank[0],second:rank[1],kula:S[rank[0]].k,level:LV(pct),pct,prajna:Math.round(P/Math.max(1,M)*100)};
+}
+function save(){store.set('vv2-state',st)}
+function render(){
+ clearInterval(tick);
+ if(!st.name){box.innerHTML=`<h3>Begin as a shishya</h3><p class="note">2 rounds · 21 riddles · about 12 minutes · your progress is kept on this device if you leave.</p>
+ <form id="f">${nameFields()}<p style="margin-top:18px"><button>Start round one</button></p></form>`;
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();if(!takeName())return;st=fresh();st.name=prof.name;st.grp=prof.grp;save();t0=Date.now();ph='ask';render()};return}
+ if(st.brk){box.innerHTML=`<p class="note">Round one complete</p><h3>The guru sees promise in three subjects</h3>
+  <p>From your answers and your curiosity, round two will go deeper into:</p>
+  <div style="display:grid;gap:10px;margin:12px 0 18px">${st.top3.map(s=>`<div class="sub" style="border-left:6px solid ${K[S[s].k].c}"><span class="dv" style="font-size:20px;color:var(--saf)">${S[s].d}</span> <b>${S[s].n}</b></div>`).join('')}</div>
+  <p class="note">Six harder riddles: two in each subject.</p><p><button id="go">Start round two</button></p>`;
+  document.getElementById('go').onclick=()=>{st.brk=false;t0=Date.now();ph='ask';save();render()};return}
+ if(st.i>=st.q.length)return result();
+ const id=st.q[st.i],r=R[id],s=S[r.s],tier=['','Easy','Medium','Hard'][r.t];
+ const r2=st.i>=N1,pos=r2?`Round two · riddle ${st.i-N1+1} of ${st.q.length-N1}`:`Round one · riddle ${st.i+1} of ${N1}`;
+ const prog=r2?(st.i-N1)/(st.q.length-N1):st.i/N1;
+ box.innerHTML=`<div class="meta"><span>${pos} · ${tier}</span><span id="clk">0s</span></div><div class="bar"><i style="width:${prog*100}%"></i></div>
+ <span class="tag" style="background:${K[s.k].c};margin:0"><span class="dv">${s.d}</span> · ${s.n}</span>
+ <p class="q">${r.q}</p><div class="opts">${r.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>
+ <div id="hx"></div><div id="fb"></div>`;
+ const opts=[...box.querySelectorAll('.opt')],hx=document.getElementById('hx');
+ if(ph==='ask'){
+  hx.innerHTML=hint?`<div class="hint">Hint: ${r.h}</div>`:`<p style="margin-top:12px"><button class="ghost" id="hb">Show a hint (costs a little score)</button></p>`;
+  const hb=document.getElementById('hb');if(hb)hb.onclick=()=>{hint=true;render()};
+  const clk=document.getElementById('clk');tick=setInterval(()=>{clk.textContent=Math.round((Date.now()-t0)/1000)+'s'},1000);
+  opts.forEach(b=>b.onclick=()=>{pick=+b.dataset.j;st.ans[id]={c:pick===r.a,h:hint,ms:Date.now()-t0,int:-1,p:pick};ph='rate';save();render()});
+ }else{
+  const a=st.ans[id];opts.forEach((b,j)=>{b.disabled=true;if(j===r.a)b.classList.add('ok');else if(j===a.p)b.classList.add('no')});
+  document.getElementById('clk').textContent=Math.round(a.ms/1000)+'s';
+  const last=st.i===st.q.length-1&&st.top3;
+  document.getElementById('fb').innerHTML=`<div class="fb"><b style="color:var(${a.c?'--ok':'--bad'})">${a.c?'Correct.':'Not quite.'}</b> ${r.e}
+  <p style="margin:12px 0 0;font-weight:600">Did this riddle spark your curiosity?</p>
+  <div class="rate">${['Not for me','Interesting','I want to learn this'].map((t,v)=>`<button class="ghost${a.int===v?' on':''}" data-v="${v}">${t}</button>`).join('')}</div>
+  <p style="margin-top:14px"><button id="nx" ${a.int<0?'disabled':''}>${last?'See my result':st.i===N1-1?'Finish round one':'Next riddle'}</button></p></div>`;
+  box.querySelectorAll('.rate button').forEach(b=>b.onclick=()=>{a.int=+b.dataset.v;save();render()});
+  document.getElementById('nx').onclick=()=>{st.i++;if(st.i===N1&&!st.top3){st.top3=round1Top();st.top3.forEach(s=>st.q.push(...deep(s)));st.brk=true}
+   ph='ask';hint=false;pick=-1;t0=Date.now();save();render();box.scrollIntoView({block:'start'})};
+ }
+}
+function barsOf(sj,t3){const subj={};ORDER.forEach(k=>{const v=(sj&&sj[k])||[0,0];subj[k]=[Number(v[0])||0,Number(v[1])||0]});t3=Array.isArray(t3)?t3:[];return ORDER.slice().sort((a,b)=>(subj[b][0]+subj[b][1])-(subj[a][0]+subj[a][1])).map(k=>`<div class="row"><span>${S[k].n}${t3.includes(k)?' <b style="color:var(--saf)">★</b>':''}</span><div class="duo"><span style="width:${Math.max(2,subj[k][0])}%;background:var(--blue)" title="Ability ${subj[k][0]}%"></span><span style="width:${Math.max(2,subj[k][1])}%;background:var(--saf)" title="Interest ${subj[k][1]}%"></span></div></div>`).join('')}
+function result(){
+ const r=calc(),k=K[r.kula];
+ if(!st.saved){st.saved=Date.now();save();prog.kula=r.kula;prog.level=r.level;saveProg();push({uid:me||'',name:st.name,grp:st.grp,kula:r.kula,level:r.level,pct:r.pct,prajna:r.prajna,top:r.top,top3:st.top3,subj:r.subj,at:st.saved})}
+ box.innerHTML=`<p class="note">Result for ${esc(st.name)} · ${esc(st.grp)}</p>
+ <div style="background:${k.c};color:#fff;border-radius:16px;padding:18px 20px;margin:8px 0 18px"><div class="dv" style="font-size:26px">${k.d}</div><div class="big">${k.n}</div><p style="margin:.3em 0 0">${r.level} batch · ${r.pct}% riddles correct · Prajna score ${r.prajna}/100</p></div>
+ <p>Your strongest pull is towards <b>${S[r.top].n}</b>, followed by <b>${S[r.second].n}</b>. ${k.w} ${r.level==='Uttama'?'You are ready for deep texts and mentorship.':r.level==='Madhyama'?'Steady study with weekly reviews will take you far.':'Start with foundation stories and lessons; curiosity matters more than marks now.'}</p>
+ <h3 style="margin-top:20px">Ability and interest by subject</h3><div class="legend"><span><i style="background:var(--blue)"></i>Ability</span><span><i style="background:var(--saf)"></i>Interest</span><span>★ tested deeper</span></div>${barsOf(r.subj,st.top3)}
+ <p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="#learn-${r.top}">Read about ${S[r.top].n}</a><a class="btn ghost" href="#guru" style="background:transparent;color:var(--ink);border-color:var(--line)">My guru</a><button class="ghost" id="rt">New student / retake</button></p>`;
+ document.getElementById('rt').onclick=()=>{st=fresh();save();render()};
+}
+
+/* ---- profile, progress & cloud ---- */
+let prof=store.get('vv2-prof')||{name:'',grp:'Adults (18+)'};
+if(!prof.name&&st.name)prof={name:st.name,grp:st.grp};
+let prog=store.get('vv2-prog')||{};prog.found=prog.found||{};prog.days=prog.days||{};prog.recite=prog.recite||{};prog.read=prog.read||{};
+const GRPS=['Children (8–12)','Teens (13–17)','Adults (18+)'];
+function nameFields(){return `<label for="nm">Your name</label><input id="nm" maxlength="40" required autocomplete="name" value="${esc(prof.name)}">
+<label for="gp">Age group</label><select id="gp">${GRPS.map(g=>`<option${g===prof.grp?' selected':''}>${g}</option>`).join('')}</select>`}
+function takeName(){const n=document.getElementById('nm').value.trim();if(!n)return false;prof={name:n,grp:document.getElementById('gp').value};store.set('vv2-prof',prof);return true}
+function gate(el,after){if(prof.name)return false;el.innerHTML=`<h3>First, tell us who you are</h3><form id="gf">${nameFields()}<p style="margin-top:16px"><button>Continue</button></p></form>`;
+ el.querySelector('#gf').onsubmit=e=>{e.preventDefault();if(takeName()){saveProg();after()}};return true}
+let db=null,me=null,usr=null,dict=null,isAdmin=false,cloud=[],progMap={},batches={},myNote=null,sample=false,shown=[];
+const pend={},busy={};
+async function cloudSet(c,o){if(!db||!me)return;pend[c]=o;if(busy[c])return;busy[c]=true;
+ while(pend[c]){const x=pend[c];pend[c]=null;try{await db.collection(c).doc(me).set(JSON.parse(JSON.stringify(x)))}catch(e){}}busy[c]=false}
+function saveProg(){prog.name=prof.name;prog.uid=me||'';prog.at=Date.now();store.set('vv2-prog',prog);cloudSet('progress',prog)}
+const one=r=>!r?null:typeof r.data==='function'?(r.data()||null):(r.data&&typeof r.data==='object'?r.data:r);
+const docsOf=s=>(Array.isArray(s)?s:(s&&s.docs)||[]).map(d=>[d.id,typeof d.data==='function'?d.data():(d.data||d)]).filter(x=>x[1]);
+const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dayN=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
+function streaks(days){days=days||{};const full=k=>Array.isArray(days[k])&&days[k].length>=4;let cur=0,i=full(dayN(0))?0:1;while(full(dayN(i))){cur++;i++}
+ let best=0,run=0;for(let n=400;n>=0;n--){if(full(dayN(n))){run++;best=Math.max(best,run)}else run=0}return {cur,best}}
+
+/* ---- tabs ---- */
+const TABS=[['pariksha','Path finder'],['foundation','Foundation'],['sadhana','Sadhana'],['recite','Recitation'],['guru','My guru']];
+const tabsEl=document.getElementById('tabs');
+tabsEl.innerHTML=TABS.map(([id,t])=>`<button role="tab" data-t="${id}" aria-selected="false">${t}</button>`).join('');
+let curTab='pariksha';
+function show(t,scroll){curTab=t;TABS.forEach(([id])=>{document.getElementById(id).hidden=id!==t;tabsEl.querySelector(`[data-t="${id}"]`).setAttribute('aria-selected',String(id===t))});
+ ({foundation:rFnd,sadhana:rSad,recite:rRec,guru:rGur}[t]||(()=>{}))();
+ if(scroll)document.getElementById('shishya').scrollIntoView({block:'start'})}
+tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
+function route(){const h=location.hash.slice(1);if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
+ if(!rd.hidden){rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs()}
+ if(TABS.some(([id])=>id===h))show(h,true)}
+addEventListener('hashchange',route);
+
+/* ---- foundation (upanayana) course ---- */
+const LESSONS=[
+ ['What a gurukul is','A gurukul is the guru’s household (kula). Students lived and learned with the guru and shared the daily work of the ashram. Learning came not only from books but from living closely with someone wiser.','What does “kula” mean in gurukul?',['Book','Family or household','Temple'],1],
+ ['The guru–shishya bond','“Gu” is said to mean darkness and “ru” the one who removes it. The shishya listens with trust and serves; the guru gives knowledge freely. At the end the shishya offers gurudakshina, a gift of thanks, never a fee.','What is gurudakshina?',['A monthly fee','A gift of thanks at the end of study','An entrance exam'],1],
+ ['Sitting and breathing','Study begins with a steady seat: sit cross-legged (sukhasana), spine straight, shoulders relaxed. Breathe slowly through the nose, a little longer out than in. A steady body makes a steady mind.','Which is the simple cross-legged seat?',['Sukhasana','Shavasana','Tadasana'],0],
+ ['How sounds are arranged','The Devanagari alphabet is ordered by where each sound is made: the throat (ka), the palate (cha), the roof of the mouth (ṭa), the teeth (ta) and the lips (pa). Knowing this makes chanting clear.','Where in the mouth is “pa” made?',['The throat','The teeth','The lips'],2],
+ ['Dinacharya: the daily routine','Students rose in brahma muhurta, about an hour and a half before sunrise, the calmest time for prayer and study. The day then moved through bathing, practice, study, seva and rest at the same times each day.','Brahma muhurta begins about how long before sunrise?',['10 minutes','1 hour 36 minutes','4 hours'],1],
+ ['Seva: learning by serving','Fetching water, tending cows and cooking were part of learning in the ashram. Seva builds humility and teamwork, and teaches that knowledge must be useful to others.','Why was seva part of a student’s day?',['To save money for the guru','To build humility and usefulness','As a punishment'],1],
+ ['How to study: three steps','The Upanishads describe three steps: shravana (listening carefully), manana (thinking it over and questioning) and nididhyasana (dwelling on it until it becomes your own).','What is manana?',['Listening','Reflecting and questioning','Memorising by repetition'],1]];
+const PATHS={
+ veda:['Swara: the three Vedic accents','Chant the Shanti mantras','Sanskrit reader, part one','Introduction to the Dharma Shastras'],
+ kala:['Sa to Sa: the seven swaras','Rasa and abhinaya basics','Kalidasa in simple Sanskrit','Vastu: drawing your first mandala'],
+ ganita:['Vedic sutras for quick arithmetic','Squares, cubes and roots','Nakshatras and the lunar month','Aryabhata’s astronomy'],
+ darshana:['The six darshanas in brief','Nyaya: how an argument is built','Stories of the Ramayana','Debate practice (vada)'],
+ ayu:['Dinacharya and ritucharya','The three doshas','Surya namaskar and pranayama','Yoga Sutras, chapter one'],
+ kshatra:['Strength and stamina training','Stance and aim: archery basics','The Arthashastra in brief','Leadership stories from the epics']};
+let fOpen=null,fMsg='';
+function rFnd(){const el=document.getElementById('fnd');if(gate(el,rFnd))return;
+ const done=LESSONS.filter((_,i)=>prog.found[i]).length,next=LESSONS.findIndex((_,i)=>!prog.found[i]),open=fOpen??next;
+ let h=`<div class="meta"><span>${done} of ${LESSONS.length} lessons done</span></div><div class="bar"><i style="width:${done/LESSONS.length*100}%"></i></div>`;
+ h+=LESSONS.map(([t,b,q,o],i)=>{const d=prog.found[i],lock=!d&&i!==next;
+  return `<div class="ls${d?' done':''}${lock?' lock':''}"><h4><span>${i+1}. ${t}</span><span class="note">${d?'Done':lock?'Locked':''}</span></h4>${i===open&&!lock?`<p>${b}</p><p style="font-weight:600;margin-bottom:8px">${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-l="${i}" data-j="${j}">${x}</button>`).join('')}</div>${fMsg?`<p class="note" style="margin-top:8px">${fMsg}</p>`:''}`:d?`<button class="ghost" data-open="${i}" style="margin-top:8px;min-height:36px;padding:6px 12px">Read again</button>`:''}</div>`}).join('');
+ if(next<0){const k=prog.kula&&K[prog.kula];h=`<div style="background:var(--saf2);border-radius:14px;padding:16px;margin-bottom:12px"><h3>Upanayana complete</h3>${k?`<p style="margin:0">Your ${k.n} study path is open:</p><ol>${PATHS[prog.kula].map(p=>`<li>${p}</li>`).join('')}</ol>`:'<p>Take the path finder to open your kula’s study path.</p><p><a class="btn" href="#pariksha">Go to path finder</a></p>'}</div>`+h}
+ el.innerHTML=h;
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,j=+b.dataset.j;if(j===LESSONS[i][4]){prog.found[i]=1;fOpen=null;fMsg='';saveProg()}else fMsg='Not quite. Read the lesson again and try once more.';rFnd()});
+ el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{fOpen=+b.dataset.open;fMsg='';rFnd()});
+}
+
+/* ---- daily sadhana tracker ---- */
+const TASKS=[['pratah','Pratah smaran','Morning prayer on waking'],['yoga','Yoga asana','15 minutes of asana'],['prana','Pranayama','10 slow rounds of breath'],['study','Swadhyaya','30 minutes of study'],['japa','Japa or dhyana','10 minutes of quiet'],['seva','Seva','Help someone today']];
+function rSad(){const el=document.getElementById('sad');if(gate(el,rSad))return;
+ const t=dk(new Date()),today=prog.days[t]||[],s=streaks(prog.days);
+ el.innerHTML=`<div class="stat"><div><b>${s.cur}</b><span>day streak</span></div><div><b>${s.best}</b><span>best streak</span></div><div><b>${today.length}/6</b><span>done today</span></div></div>
+ ${TASKS.map(([id,n,d])=>`<button class="task${today.includes(id)?' on':''}" data-k="${id}" aria-pressed="${today.includes(id)}"><span class="bx"></span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}
+ <p style="margin:16px 0 0;font-weight:600">Last 14 days</p><div class="days">${Array.from({length:14},(_,i)=>{const k=dayN(13-i),n=(prog.days[k]||[]).length;return `<i class="${n>=4?'f':n?'p':''}" title="${k}: ${n} of 6"></i>`}).join('')}</div><div class="meta"><span>2 weeks ago</span><span>Today</span></div>`;
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const a=prog.days[t]||[],k=b.dataset.k;prog.days[t]=a.includes(k)?a.filter(x=>x!==k):[...a,k];saveProg();rSad()});
+}
+
+/* ---- recitation practice ---- */
+const SL=[
+ {id:'guru',n:'Guru vandana',dv:'गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः ॥',ro:'gurur brahma gurur vishnuh gurur devo maheshvarah guruh sakshat parabrahma tasmai shri gurave namah',m:'The guru is Brahma, Vishnu and Maheshvara; the guru is the supreme itself. Salutations to that guru.'},
+ {id:'sarasvati',n:'Saraswati vandana',dv:'सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।<br>विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥',ro:'sarasvati namastubhyam varade kamarupini vidyarambham karishyami siddhir bhavatu me sada',m:'Salutations to you, Saraswati, giver of boons. I begin my studies; may I always succeed.'},
+ {id:'ganesha',n:'Ganesha vandana',dv:'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',ro:'vakratunda mahakaya suryakoti samaprabha nirvighnam kuru me deva sarvakaryeshu sarvada',m:'O curved-trunked mighty one, bright as a million suns: remove the obstacles from all my work, always.'},
+ {id:'gayatri',n:'Gayatri mantra',dv:'ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं<br>भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥',ro:'om bhur bhuvah svah tat savitur varenyam bhargo devasya dhimahi dhiyo yo nah prachodayat',m:'We meditate on the radiant light of the divine Sun; may it inspire our minds.'}];
+const norm=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'').replace(/w/g,'v').replace(/ee/g,'i').replace(/oo/g,'u').replace(/([bcdgjkpt])h/g,'$1').replace(/sh/g,'s').replace(/(.)\1/g,'$1').replace(/[ah]+$/,'');
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+function grade(target,said){const W=said.split(/\s+/).map(norm).filter(Boolean),joined=W.join('');
+ return target.split(' ').map(t=>{const n=norm(t);return [t,W.some(w=>sim(w,n)>=.7)||(n.length>3&&joined.includes(n))]})}
+let rSel='guru',rHide=false,rHeard='',rLive='',rRes=null,rListen=false;
+function finish(text){const w=grade(SL.find(x=>x.id===rSel).ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
+function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
+ const s=SL.find(x=>x.id===rSel),best=prog.recite[s.id];
+ el.innerHTML=`<div class="chips">${SL.map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
+ ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${s.ro}</p><p style="margin:.6em 0 0">${s.m}</p>`}
+ <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
+ ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, chant clearly, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
+ <div class="fb"><b>Write from memory</b><textarea id="mem" placeholder="Type the shloka in English letters, e.g. gurur brahma…"></textarea><p style="margin-top:8px"><button class="ghost" id="chk">Check my recitation</button></p></div>
+ ${rRes?`<div class="fb" aria-live="polite"><b>${rRes.pct}% of words correct</b>${best!=null?` · best ${best}%`:''}<div class="words">${rRes.w.map(([t,ok])=>`<span class="${ok?'y':'n'}">${t}</span>`).join(' ')}</div><p class="note">${rRes.pct>=90?'Excellent. Your guru will see this score.':rRes.pct>=60?'Good. Practise the struck-out words and try again.':'Keep going: read it aloud three times, then try again.'}</p></div>`:''}
+ ${dict?'':'<p class="note">Listening works in Chrome on a computer and in the Claude desktop app. On this device, use “Write from memory”.</p>'}`;
+ const lv=document.getElementById('live');if(lv)lv.textContent=rListen?(rHeard+' '+rLive).trim()||'Listening…':'';
+ el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{rSel=b.dataset.s;rRes=null;rRec()});
+ document.getElementById('hide').onclick=()=>{rHide=!rHide;rRec()};
+ document.getElementById('chk').onclick=()=>finish(document.getElementById('mem').value);
+ const mic=document.getElementById('mic');
+ if(mic)mic.onclick=()=>{
+  if(!rListen){rHeard='';rLive='';rRes=null;let p;try{p=dict.start()}catch(e){p=Promise.reject(e)}
+   Promise.resolve(p).catch(()=>{rListen=false;rRec();const l=document.getElementById('live');if(l)l.textContent='Microphone not available. Use “Write from memory” instead.'});
+   rListen=true;rRec()}
+  else{Promise.resolve(dict.stop()).catch(()=>{}).then(()=>{if(rListen){rListen=false;finish(rHeard+' '+rLive)}})}};
+}
+
+/* ---- my guru ---- */
+function rGur(){const el=document.getElementById('gur');if(gate(el,rGur))return;
+ const s=streaks(prog.days),fd=Object.keys(prog.found).length,rc=Object.values(prog.recite).map(Number);
+ const k=prog.kula&&K[prog.kula],b=k?batches[prog.kula+'-'+prog.level]:null;
+ el.innerHTML=(k?`<div style="background:${k.c};color:#fff;border-radius:14px;padding:16px 18px"><div class="dv" style="font-size:22px">${k.d}</div><h3 style="margin:0">${k.n} · ${esc(prog.level)} batch</h3>
+ ${b&&b.guru?`<p style="margin:.4em 0 0">Guru: <b>${esc(b.guru)}</b>${b.time?` · ${esc(b.time)}`:''}</p>${/^https:\/\//.test(b.link||'')?`<p style="margin:10px 0 0"><a class="btn" style="background:#fff;color:#26170a;border-color:#fff" href="${esc(b.link)}" target="_blank" rel="noopener">Join the live class</a></p>`:''}`:'<p style="margin:.4em 0 0">Your guru and class time will appear here once the Acharya sets up your batch.</p>'}</div>`
+ :`<p>Take the path finder first so you can be placed in a kula and batch.</p><p><a class="btn" href="#pariksha">Go to path finder</a></p>`)+
+ `<h3 style="margin-top:20px">Guru’s feedback</h3>${myNote&&myNote.text?`<div class="hint" style="white-space:pre-wrap">${esc(myNote.text)}</div><p class="note">${myNote.at?esc(new Date(myNote.at).toLocaleDateString()):''}${myNote.guru?' · '+esc(myNote.guru):''}</p>`:'<p class="note">No feedback yet. Your guru writes here after reviewing your progress.</p>'}
+ <h3 style="margin-top:20px">Your progress check-in</h3><div class="stat"><div><b>${fd}/7</b><span>foundation lessons</span></div><div><b>${s.cur}</b><span>day sadhana streak</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(prog.read).length}/60</b><span>chapters read</span></div></div>
+ ${db&&me?'':'<p class="note">Progress is saved on this device. Your guru sees it when you open this page signed in with Contributor access.</p>'}`;
+}
+
+/* ---- Acharya board ---- */
+const local=()=>store.get('vv2-local')||[];
+const acS=document.getElementById('acStatus'),det=document.getElementById('detail');
+function push(rec){const l=local();l.push(rec);store.set('vv2-local',l);draw();cloudSet('shishyas',rec)}
+const SAMPLE=[['Aarav','ganita','Uttama',88,'ganita'],['Meera','kala','Madhyama',61,'sangeeta'],['Ishaan','darshana','Madhyama',55,'itihasa'],['Kavya','ayu','Uttama',79,'yoga'],['Rohan','kshatra','Prarambha',34,'dhanurveda'],['Diya','veda','Uttama',83,'sanskrit'],['Arjun','kshatra','Madhyama',62,'artha'],['Sanvi','darshana','Uttama',76,'darshana'],['Vihaan','kala','Prarambha',38,'natya'],['Anaya','veda','Madhyama',58,'veda'],['Kabir','kala','Uttama',81,'vastu'],['Riya','ayu','Prarambha',31,'ayurveda']].map(([name,kula,level,prajna,top])=>({name,kula,level,prajna,top,at:0}));
+const LVLS=['Uttama','Madhyama','Prarambha'];
+function draw(){
+ let list=[...cloud];const seen=new Set(list.map(x=>x.name+'|'+x.at));local().forEach(x=>{if(!seen.has(x.name+'|'+x.at))list.push(x)});
+ if(sample)list=list.concat(SAMPLE);shown=list;
+ document.getElementById('board').innerHTML=Object.entries(K).map(([id,k])=>{const m=list.filter(x=>x.kula===id);
+  return `<div class="col"><header style="background:${k.c}"><b>${k.n}</b><span>${m.length} student${m.length===1?'':'s'}</span></header>${LVLS.map(lv=>{const key=id+'-'+lv,bt=batches[key]||{},b=m.filter(x=>x.level===lv).sort((a,c)=>(c.prajna||0)-(a.prajna||0));
+   if(!b.length&&!isAdmin)return '';
+   return `<div class="batch"><h4>${lv} batch</h4>${bt.guru?`<p class="ginfo">Guru ${esc(bt.guru)}${bt.time?' · '+esc(bt.time):''}</p>`:''}${b.map(x=>`<button class="chip" data-i="${list.indexOf(x)}"><span>${esc(x.name)}${x.at?'':' <span class="note">(sample)</span>'}</span><span>${esc(S[x.top]?.n||'')} · ${Number(x.prajna)||0}</span></button>`).join('')}${isAdmin?`<button class="ghost" data-b="${key}" style="margin-top:8px;min-height:36px;padding:6px 12px;font-size:14px">${bt.guru?'Edit guru & class':'Set guru & class'}</button>`:''}</div>`}).join('')||'<div class="empty">No students yet.</div>'}</div>`}).join('');
+}
+document.getElementById('board').onclick=e=>{const c=e.target.closest('[data-i]'),b=e.target.closest('[data-b]');if(c)openStu(shown[+c.dataset.i]);else if(b)openBatch(b.dataset.b)};
+function closeBtn(){return `<button class="ghost" id="dx" style="min-height:36px;padding:6px 12px">Close</button>`}
+function wireClose(){document.getElementById('dx').onclick=()=>{det.innerHTML=''}}
+async function openStu(x){if(!x)return;const p=(x.uid&&progMap[x.uid])||{},s=streaks(p.days),rc=Object.values(p.recite||{}).map(Number);
+ const bt=batches[x.kula+'-'+x.level]||{};
+ det.innerHTML=`<div class="meta"><span>${esc(K[x.kula]?.n||'')} · ${esc(x.level)} batch</span>${closeBtn()}</div>
+ <h3>${esc(x.name)}</h3><p class="note" style="margin:0">${esc(x.grp||'')}${x.pct!=null?` · ${Number(x.pct)||0}% correct`:''} · Prajna ${Number(x.prajna)||0}/100</p>
+ <div class="stat" style="margin-top:12px"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation</span></div><div><b>${s.cur}</b><span>day streak (best ${s.best})</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>chapters read</span></div></div>
+ ${Object.keys(p.read||{}).length?`<p class="note" style="margin-top:0">Read: ${Object.entries(p.read).filter(([k])=>S[String(k).split('-')[0]]).map(([k,v])=>esc(chName(k))+' ('+(Number(v.q)||0)+'/3)').join(', ')}</p>`:''}
+ ${x.subj?`<div class="legend"><span><i style="background:var(--blue)"></i>Ability</span><span><i style="background:var(--saf)"></i>Interest</span><span>★ tested deeper</span></div>${barsOf(x.subj,x.top3)}`:''}
+ ${x.uid&&isAdmin&&db?`<label for="fbk">Feedback for ${esc(x.name)}</label><textarea id="fbk" placeholder="What went well, and what to practise next"></textarea><p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button id="fbs">Send feedback</button><span class="note" id="fbm"></span></p>`:`<p class="note">${x.at?'Feedback can be sent once this student’s result is saved to the class (they need Contributor access).':'Sample student: shown to preview the layout.'}</p>`}`;
+ wireClose();det.scrollIntoView({block:'nearest'});
+ const ta=document.getElementById('fbk');if(!ta)return;
+ try{const n=one(await db.collection('notes').doc(x.uid).get());if(n&&n.text&&!ta.value)ta.value=n.text}catch(e){}
+ document.getElementById('fbs').onclick=async()=>{const m=document.getElementById('fbm');m.textContent='Sending…';
+  try{await db.collection('notes').doc(x.uid).set({text:ta.value.trim(),at:Date.now(),guru:bt.guru||''});m.textContent='Sent. The student sees it under My guru.'}catch(e){m.textContent='Could not send. Only the Acharya and editors can write feedback.'}};
+}
+function openBatch(key){const [kid,lv]=key.split('-'),bt=batches[key]||{};
+ det.innerHTML=`<div class="meta"><span>${esc(K[kid].n)} · ${esc(lv)} batch</span>${closeBtn()}</div><h3>Guru and live class</h3>
+ <form id="bf"><label for="bg">Guru’s name</label><input id="bg" maxlength="60" value="${esc(bt.guru||'')}">
+ <label for="bt">Class time</label><input id="bt" maxlength="60" placeholder="e.g. Mon, Wed, Fri · 6:30 am IST" value="${esc(bt.time||'')}">
+ <label for="bl">Class link (Zoom or Google Meet)</label><input id="bl" type="url" placeholder="https://meet.google.com/…" value="${esc(bt.link||'')}">
+ <p style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button>Save batch</button><span class="note" id="bm"></span></p></form>`;
+ wireClose();det.scrollIntoView({block:'nearest'});
+ document.getElementById('bf').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('bm'),link=document.getElementById('bl').value.trim();
+  if(link&&!/^https:\/\//.test(link)){m.textContent='The link must start with https://';return}
+  const v={key,guru:document.getElementById('bg').value.trim(),time:document.getElementById('bt').value.trim(),link};
+  m.textContent='Saving…';try{await db.collection('batches').doc(key).set(v);batches[key]=v;draw();m.textContent='Saved. Students in this batch now see it.'}catch(x){m.textContent='Could not save. Only the Acharya and editors can set batches.'}};
+}
+document.getElementById('sampleBtn').onclick=e=>{sample=!sample;e.currentTarget.textContent=sample?'Hide the sample class':'Show a sample class';draw()};
+const rows=s=>docsOf(s).map(x=>x[1]).filter(x=>x&&x.name&&K[x.kula]);
+function merge(cp){Object.assign(prog.found,cp.found||{});
+ Object.entries(cp.days||{}).forEach(([k,v])=>{if(Array.isArray(v))prog.days[k]=[...new Set([...(prog.days[k]||[]),...v])]});
+ Object.entries(cp.recite||{}).forEach(([k,v])=>{prog.recite[k]=Math.max(prog.recite[k]||0,Number(v)||0)});
+ Object.entries(cp.read||{}).forEach(([k,v])=>{if(S[String(k).split('-')[0]]&&v){const o=prog.read[k];if(!o||(Number(v.q)||0)>(Number(o.q)||0))prog.read[k]={at:Number(v.at)||0,q:Number(v.q)||0}}});
+ if(!prog.kula&&K[cp.kula]){prog.kula=cp.kula;prog.level=cp.level}}
+async function connect(){
+ const local0='Showing students saved on this device.';
+ const timer=setTimeout(()=>{if(!db)acS.textContent=local0},10000);
+ try{
+  const c=window.claude;if(!c||!c.use){acS.textContent=local0;return}
+  const [d,u,dc,tt]=await Promise.all([c.use('db'),c.use('user'),c.use('dictation'),c.use('tts')]);clearTimeout(timer);if(tt){tts=tt;if(rdId&&libCache[rdId])renderReader(libCache[rdId])}
+  if(dc){dict=dc;
+   dict.onPartial(({text})=>{rLive=text||'';const l=document.getElementById('live');if(l&&rListen)l.textContent=(rHeard+' '+rLive).trim()});
+   dict.onFinal(({text})=>{rHeard+=' '+(text||'');rLive='';const l=document.getElementById('live');if(l&&rListen)l.textContent=rHeard.trim()});
+   dict.onState(({state})=>{if(state==='idle'&&rListen){rListen=false;finish(rHeard+' '+rLive)}});}
+  usr=u;try{isAdmin=u?!!(await u.canEdit()):false}catch(e){}
+  if(!d){acS.textContent=local0;show(curTab);return}
+  db=d;try{me=u?await u.id():null}catch(e){}
+  if(me){try{const cp=one(await db.collection('progress').doc(me).get());if(cp)merge(cp)}catch(e){}
+   try{myNote=one(await db.collection('notes').doc(me).get())}catch(e){}
+   const l=local(),mine=l[l.length-1];if(mine){mine.uid=me;store.set('vv2-local',l);cloudSet('shishyas',mine)}saveProg()}
+  db.collection('batches').onSnapshot(s=>{batches={};docsOf(s).forEach(([id,v])=>{batches[v.key||id]=v});draw();if(curTab==='guru')rGur()},()=>{});
+  if(isAdmin){
+   db.collection('shishyas').onSnapshot(s=>{cloud=rows(s);acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in the class.`:'No students have finished the path finder yet.';draw()},()=>{acS.textContent=local0});
+   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
+  }else acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
+  draw();show(curTab);
+ }catch(e){clearTimeout(timer);acS.textContent=local0}
+}
+/* ---- subject reader ---- */
+let tts=null;window.VV_NARR=!!store.get('vv2-narr');
+const sayClean=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/×/g,' times ').replace(/[−–]/g,' minus ').replace(/→/g,' becomes ').replace(/°/g,' degrees').replace(/~/g,'about ').replace(/=/g,' equals ').replace(/[“”]/g,'').replace(/([.!?])\s*\(([^)]*)\)/g,'$1 $2.').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/\s+/g,' ');
+const WS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'?window.speechSynthesis:null;
+const inVoice=()=>{try{return WS?WS.getVoices().find(x=>/en[-_]IN/i.test(x.lang))||null:null}catch(e){return null}};
+function wsVoice(){try{const v=WS.getVoices();return inVoice()||v.find(x=>/^en/i.test(x.lang))||null}catch(e){return null}}
+try{WS&&WS.getVoices();WS&&WS.addEventListener&&WS.addEventListener('voiceschanged',()=>{})}catch(e){}
+function wsSay(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);const v=wsVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=.92;let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,t.length*90+4000);WS.cancel();WS.speak(u)}catch(e){res()}})}
+const canSpeak=()=>!!(tts||WS);
+window.VV_SAY=t=>{if(inVoice())return wsSay(sayClean(t));if(tts)return Promise.resolve().then(()=>tts.speak(sayClean(t),{language:'en',rate:.95})).catch(()=>{});if(WS)return wsSay(sayClean(t));return null};
+window.VV_HUSH=()=>{try{tts&&tts.stop()}catch(e){}try{WS&&WS.cancel()}catch(e){}};
+const MINS={};
+const libCache={};
+const rd=document.getElementById('reader'),rdBody=document.getElementById('rdBody');
+let rdId=null,rdQ={},lastFocus=null;
+const PARTS=4,subOf=id=>String(id).split('-')[0],partOf=id=>Number(String(id).split('-')[1]||1),keyOf=(s,p)=>p===1?s:s+'-'+p;
+const partsDone=s=>[1,2,3,4].filter(p=>prog.read[keyOf(s,p)]).length;
+const unlocked=(s,p)=>p===1||!!prog.read[keyOf(s,p-1)];
+const chName=k=>{const s=subOf(k),p=partOf(k);return S[s]?(S[s].n+(p>1?' · Part '+p:'')):k};
+function drawSubs(){
+ document.getElementById('subGrid').innerHTML=ORDER.map(k=>{const s=S[k],n=partsDone(k);
+  const lab=n===PARTS?'Course complete ✓':n?`Part ${n+1} of 4 →`:'Start reading →';
+  return `<button class="sub" data-learn="${k}" aria-label="Read about ${s.n}"><span class="dv">${s.d}</span><b>${s.n}</b><p>${s.p}</p><span class="pbar" aria-hidden="true">${[1,2,3,4].map(p=>`<i class="${prog.read[keyOf(k,p)]?'on':''}"></i>`).join('')}</span><span class="sfoot"><span class="kt"><i style="background:${K[s.k].c}"></i>${K[s.k].n}</span><span class="rs${n===PARTS?' done':''}">${lab}</span></span></button>`}).join('');
+}
+document.getElementById('subGrid').onclick=e=>{const b=e.target.closest('[data-learn]');if(!b)return;const s=b.dataset.learn,n=partsDone(s);go('learn-'+keyOf(s,n>=PARTS?1:n+1))};
+function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
+async function loadSub(id){if(libCache[id])return libCache[id];const r=await fetch('content/'+id+'.json');if(!r.ok)throw new Error(r.status);return libCache[id]=await r.json()}
+function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${[1,2,3,4].map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}" ${open?`data-go="${k}"`:'disabled'} aria-label="Part ${p}${done?', completed':open?'':', locked'}"><b>${done?'✓':open?p:'🔒'}</b><span>${p===1?'Intro':'Part '+p}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
+async function openReader(id){
+ const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>PARTS)return;rdId=id;rdQ={};
+ if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
+ window.VV_HUSH&&window.VV_HUSH();
+ const s=S[sid],k=K[s.k];
+ document.getElementById('rdTitle').textContent=s.n+(p>1?' · Part '+p:'');
+ rd.style.setProperty('--kc',k.c);
+ if(!unlocked(sid,p)){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · Part ${p} of 4</p><h2>${s.n}</h2><p class="rmeta">Locked</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Finish the quiz in ${p-1===1?'the introduction':'Part '+(p-1)} to unlock Part ${p}.</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><button id="rdPrev">Go to ${p-1===1?'the introduction':'Part '+(p-1)} →</button></div>`;
+  wirePath();document.getElementById('rdBack').onclick=closeReader;document.getElementById('rdPrev').onclick=()=>go('learn-'+keyOf(sid,p-1));rd.scrollTop=0;return}
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${p>1?'Part '+p+' of 4':s.p}</p><h2>${s.n}</h2><p class="rmeta">Loading…</p></div>`;
+ rd.scrollTop=0;document.getElementById('rdClose').focus();
+ try{const d=await loadSub(id);if(rdId===id)renderReader(d)}
+ catch(e){if(rdId===id)rdBody.querySelector('.rmeta').textContent='This reading could not be loaded. Check your connection and try again.'}
+}
+function wirePath(){rdBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('learn-'+b.dataset.go))}
+function closeReader(){if(rd.hidden)return;window.VV_HUSH();rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
+ if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'','#subjects')}catch(e){}}
+ const el=document.getElementById('subjects');el.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+document.getElementById('rdClose').onclick=closeReader;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
+function renderReader(d){
+ const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k],i=ORDER.indexOf(sid),nxs=ORDER[(i+1)%ORDER.length],r=prog.read[d.id];
+ const words=[...d.intro,...d.ideas.map(x=>x.b),d.example.b,d.try.b].join(' ').split(/\s+/).length,mins=Math.max(3,Math.round(words/170)+1);
+ const secs=[['r-intro','Introduction'],['r-see','See it'],['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']].concat(d.deeper?[['r-more','Go deeper']]:[]);
+ const nextBtn=p<PARTS?`<button id="rdNext" ${r?'':'disabled'}>${r?`Next: Part ${p+1} →`:`Finish the quiz to unlock Part ${p+1}`}</button>`:`<button id="rdNext">Next subject: ${S[nxs].n} →</button>`;
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${p>1?'Part '+p+' of 4':'Introduction'}</p><h2>${esc(p>1?d.title:s.n)}</h2><p class="rmeta">About ${mins} minutes · ${d.ideas.length} key ideas · 3-question quiz${r?` · <b>completed</b>`:''}</p></div>
+ ${pathNav(sid,p)}
+ <nav class="rnav" aria-label="Sections">${secs.map(([a,t])=>`<button class="ghost" data-jump="${a}">${t}</button>`).join('')}</nav>
+ <section id="r-intro" class="rsec">${d.intro.map(x=>`<p class="rlead">${esc(x)}</p>`).join('')}${d.note?`<div class="rnote"><b>Please note.</b> ${esc(d.note)}</div>`:''}</section>
+ <section id="r-see" class="rsec"><div class="seeh"><h3>See it in action</h3><button class="ghost narr" id="narrBtn" hidden aria-pressed="false"></button></div><div id="rAnim"></div></section>
+ <section id="r-ideas" class="rsec"><h3>Key ideas</h3><div class="ideas">${d.ideas.map(x=>`<div class="idea"><b>${esc(x.t)}</b><p>${esc(x.b)}</p></div>`).join('')}</div></section>
+ <section id="r-ex" class="rsec"><h3>${esc(d.example.t)}</h3><figure class="rex">${d.example.dv?`<p class="dv rsl">${esc(d.example.dv)}</p>`:''}${d.example.ro?`<p class="rro">${esc(d.example.ro)}</p>`:''}<p>${esc(d.example.b)}</p></figure></section>
+ <section id="r-try" class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p></div></section>
+ <section id="r-quiz" class="rsec"><h3>Check your understanding</h3><div id="rq"></div></section>
+ ${d.deeper?`<section id="r-more" class="rsec"><h3>Go deeper</h3><p class="note" style="margin-top:0">Parts 2 to 4 of this subject go deeper in the app. Beyond that, explore these:</p><ul class="rmore">${d.deeper.map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.b)}</span></li>`).join('')}</ul></section>`:''}
+ <div class="rend"><button class="ghost" id="rdBack">All subjects</button>${nextBtn}</div>`;
+ rdBody.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);rd.scrollTo({top:t.offsetTop-64,behavior:'smooth'})});
+ wirePath();
+ document.getElementById('rdBack').onclick=closeReader;
+ document.getElementById('rdNext').onclick=()=>go('learn-'+(p<PARTS?keyOf(sid,p+1):nxs));
+ drawQuiz(d);
+ const nb=document.getElementById('narrBtn');const setNb=()=>{nb.textContent=window.VV_NARR?'🔊 Narration on':'🔈 Narration off';nb.setAttribute('aria-pressed',String(!!window.VV_NARR));nb.classList.toggle('on',!!window.VV_NARR)};if(canSpeak()){nb.hidden=false;setNb();nb.onclick=()=>{window.VV_NARR=!window.VV_NARR;store.set('vv2-narr',window.VV_NARR);if(!window.VV_NARR)window.VV_HUSH();setNb()}}
+ const an=document.getElementById('rAnim');let ok=false;try{if(window.VV_ANIM){if(p===1&&VV_ANIM[sid]){VV_ANIM[sid](an);ok=true}else if(d.anim&&VV_ANIM.tpl)ok=VV_ANIM.tpl(an,d.anim)}}catch(e){ok=false}if(!ok)an.closest('section').remove()
+}
+function drawQuiz(d){
+ const box=document.getElementById('rq'),n=Object.keys(rdQ).length,score=d.quiz.filter((q,i)=>rdQ[i]===q.a).length,p=partOf(d.id);
+ box.innerHTML=d.quiz.map((q,i)=>{const a=rdQ[i];return `<div class="rqq"><p class="rqt">${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt${a!=null&&j===q.a?' ok':a===j?' no':''}" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="note" style="margin:8px 0 0"><b style="color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+
+ (n===d.quiz.length?`<div class="rdone"><b>${score} of ${d.quiz.length} correct.</b> ${score===3?'Excellent!':'Well done for finishing.'} ${p<PARTS?`Part ${p+1} is now unlocked.`:'You have completed this subject’s course.'} <button class="ghost" id="rqAgain" style="margin-left:6px;min-height:38px;padding:8px 14px">Try the quiz again</button></div>`:'');
+ box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rdQ[+b.dataset.q]=+b.dataset.j;
+  if(Object.keys(rdQ).length===d.quiz.length){const sc=d.quiz.filter((q,i)=>rdQ[i]===q.a).length;const old=prog.read[d.id];const first=!old;prog.read[d.id]={at:Date.now(),q:Math.max(sc,old?Number(old.q)||0:0)};saveProg();
+   if(first){const sid=subOf(d.id),pp=partOf(d.id);const cpn=rdBody.querySelector('.cpath');if(cpn)cpn.outerHTML=pathNav(sid,pp);wirePath();const nb=document.getElementById('rdNext');if(nb&&pp<PARTS){nb.disabled=false;nb.textContent=`Next: Part ${pp+1} →`}}}
+  drawQuiz(d)});
+ const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
+}
+
+draw();drawSubs();render();show('pariksha');route();connect();
+
+}
+</script>
+</body>
+</html>
