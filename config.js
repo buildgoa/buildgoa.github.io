@@ -3,15 +3,15 @@
    Firestore security rules (firestore.rules), not by hiding these values. */
 window.VV_CONFIG = {
   orgName: 'Vidyavana Online Gurukul',
-  contactEmail: '',                       // shown in the footer and privacy notice
-  admins: ['PASTE_ACHARYA_EMAIL'],        // Google/email accounts that see the Acharya dashboard
+  contactEmail: 'vidyavana.gurukul@gmail.com',                       // shown in the footer and privacy notice
+  admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
   firebase: {                             // paste the firebaseConfig values from the Firebase console
-    apiKey: 'PASTE_API_KEY',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',
+    authDomain: 'vidyavana-26f8e.firebaseapp.com',
+    projectId: 'vidyavana-26f8e',
+    storageBucket: 'vidyavana-26f8e.firebasestorage.app',
+    messagingSenderId: '343160309077',
+    appId: '1:343160309077:web:e7af651ede922ec2049bdc'
   }
 };
 (function () {
