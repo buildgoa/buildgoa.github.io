@@ -1,0 +1,25 @@
+/* Vidyavana settings. Fill these in once; they are safe to publish.
+   Firebase web settings are designed to be public: your data is protected by the
+   Firestore security rules (firestore.rules), not by hiding these values. */
+window.VV_CONFIG = {
+  orgName: 'Vidyavana Online Gurukul',
+  contactEmail: '',                       // shown in the footer and privacy notice
+  admins: ['PASTE_ACHARYA_EMAIL'],        // Google/email accounts that see the Acharya dashboard
+  firebase: {                             // paste the firebaseConfig values from the Firebase console
+    apiKey: 'PASTE_API_KEY',
+    authDomain: '',
+    projectId: '',
+    storageBucket: '',
+    messagingSenderId: '',
+    appId: ''
+  }
+};
+(function () {
+  var k = window.VV_CONFIG.firebase.apiKey;
+  if (k && !/PASTE/i.test(k)) {
+    window.VV_CLOUD_READY = new Promise(function (r) {
+      window.__vvCloudResolve = r;
+      setTimeout(function () { r(null); }, 20000); // never leave the page waiting if Firebase can't load
+    });
+  }
+})();

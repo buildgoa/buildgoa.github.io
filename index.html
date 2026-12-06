@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidyavana Online Gurukul</title>
+<meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 60 illustrated chapters, daily sadhana and guru mentorship.">
+<meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +57,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 .scene{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .scene{order:-1;width:min(100%,290px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><div class="links"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#pariksha">Path finder</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><div class="links"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#pariksha">Path finder</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -176,6 +179,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 <section class="band" id="shishya"><div class="wrap">
  <h2>Shishya space</h2>
  <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
+ <p id="guestNote" class="gnote" hidden>Sign in to save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Round one has one riddle in each of the 15 subjects. Round two goes deeper into your three strongest. After each riddle, say honestly whether it interested you: speed, hints and curiosity all count, just as a guru would watch them.</p><div class="panel" id="test" aria-live="polite"></div></div>
  <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
@@ -271,7 +275,33 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 </style>
 <div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdTitle"><div class="rbar"><button id="rdClose">← Subjects</button><span id="rdTitle"></span></div><div id="rdBody"></div></div>
 
-<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p>Vidyavana Online Gurukul · a first version for review. Riddle content is original and can be edited or extended by subject teachers.</div></footer>
+<style>
+.acct{flex:none;min-height:38px;padding:8px 16px;font-size:14px;background:var(--gold)!important;border-color:var(--gold)!important;color:#13221c!important;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+@media(max-width:760px){nav .wrap{position:relative}.acct{position:absolute;right:max(5vw,18px);top:10px}}
+.gnote{background:var(--saf2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;font-size:15px}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(10,20,16,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheetIn{background:var(--bg);width:100%;max-width:520px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:22px 20px 28px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:22px}}
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.ahead h3{margin:4px 0 8px}
+.ax-close{min-height:38px;padding:6px 14px;flex:none}
+.abtn{width:100%;justify-content:center;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600}
+.gmark{font:700 18px Georgia,serif;color:#4285f4}
+.abtn2{width:100%;justify-content:center;margin-top:10px}
+.aor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:16px 0 4px}.aor::before,.aor::after{content:"";flex:1;height:1px;background:var(--line)}
+.phone{display:flex;align-items:center;gap:8px}.phone span{font-weight:600}
+.amsg{min-height:1.4em;font-size:14px;color:var(--ok);margin:10px 0 0}.amsg.bad{color:var(--bad)}
+.anotice{background:var(--saf2);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:12px 0 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.linkbtn{background:none!important;border:0!important;color:var(--saf)!important;padding:0;min-height:0;font-size:14px;text-decoration:underline;box-shadow:none!important;transform:none!important;display:inline}
+.linkbtn.danger{color:var(--bad)!important}.dangerbg{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.kids{display:grid;gap:8px;margin:6px 0 14px}
+.kid{width:100%;justify-content:space-between;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;transform:none!important}
+.kid.on{border-color:var(--saf)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--saf) 35%,transparent)!important}.kid span{color:var(--mut);font-size:14px}
+.addk summary{cursor:pointer;font-weight:600;color:var(--saf);padding:8px 0}
+.afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+</style>
+<div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a><span id="fMail"></span></p><p style="margin:0">Lessons are for learning and are reviewed by our teachers. Ayurveda and yoga content is not medical advice.</p></div></footer>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
@@ -301,6 +331,7 @@ input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!
 footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
 </style>
 <script src="anim.js"></script>
+<script type="module" src="fb.js"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -400,7 +431,7 @@ function calc(){
  const pct=Math.round(C/Math.max(1,A)*100);
  return {subj:out,top:rank[0],second:rank[1],kula:S[rank[0]].k,level:LV(pct),pct,prajna:Math.round(P/Math.max(1,M)*100)};
 }
-function save(){store.set('vv2-state',st)}
+function save(){store.set('vv2-state',st);if(db&&me)saveProg()}
 function render(){
  clearInterval(tick);
  if(!st.name){box.innerHTML=`<h3>Begin as a shishya</h3><p class="note">2 rounds · 21 riddles · about 12 minutes · your progress is kept on this device if you leave.</p>
@@ -464,7 +495,7 @@ let db=null,me=null,usr=null,dict=null,isAdmin=false,cloud=[],progMap={},batches
 const pend={},busy={};
 async function cloudSet(c,o){if(!db||!me)return;pend[c]=o;if(busy[c])return;busy[c]=true;
  while(pend[c]){const x=pend[c];pend[c]=null;try{await db.collection(c).doc(me).set(JSON.parse(JSON.stringify(x)))}catch(e){}}busy[c]=false}
-function saveProg(){prog.name=prof.name;prog.uid=me||'';prog.at=Date.now();store.set('vv2-prog',prog);cloudSet('progress',prog)}
+function saveProg(){prog.name=prof.name;prog.uid=me||'';prog.at=Date.now();prog.st=st&&st.name?st:null;store.set('vv2-prog',prog);cloudSet('progress',prog)}
 const one=r=>!r?null:typeof r.data==='function'?(r.data()||null):(r.data&&typeof r.data==='object'?r.data:r);
 const docsOf=s=>(Array.isArray(s)?s:(s&&s.docs)||[]).map(d=>[d.id,typeof d.data==='function'?d.data():(d.data||d)]).filter(x=>x[1]);
 const dk=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -620,28 +651,41 @@ function merge(cp){Object.assign(prog.found,cp.found||{});
  Object.entries(cp.recite||{}).forEach(([k,v])=>{prog.recite[k]=Math.max(prog.recite[k]||0,Number(v)||0)});
  Object.entries(cp.read||{}).forEach(([k,v])=>{if(S[String(k).split('-')[0]]&&v){const o=prog.read[k];if(!o||(Number(v.q)||0)>(Number(o.q)||0))prog.read[k]={at:Number(v.at)||0,q:Number(v.q)||0}}});
  if(!prog.kula&&K[cp.kula]){prog.kula=cp.kula;prog.level=cp.level}}
+const local0='Showing students saved on this device.';
+async function useStore(d,u){
+ usr=u;try{isAdmin=u?!!(await u.canEdit()):false}catch(e){}
+ if(!d){acS.textContent=local0;show(curTab);return}
+ db=d;try{me=u?await u.id():null}catch(e){}
+ if(me){try{const cp=one(await db.collection('progress').doc(me).get());if(cp){merge(cp);if(cp.st&&cp.st.name&&!st.name){st=cp.st;store.set('vv2-state',st);render()}}}catch(e){}
+  try{myNote=one(await db.collection('notes').doc(me).get())}catch(e){}
+  const l=local(),mine=l[l.length-1];if(mine){mine.uid=me;store.set('vv2-local',l);cloudSet('shishyas',mine)}saveProg()}
+ db.collection('batches').onSnapshot(s=>{batches={};docsOf(s).forEach(([id,v])=>{batches[v.key||id]=v});draw();if(curTab==='guru')rGur()},()=>{});
+ if(isAdmin){
+  db.collection('shishyas').onSnapshot(s=>{cloud=rows(s);acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in the class.`:'No students have finished the path finder yet.';draw()},()=>{acS.textContent=local0});
+  db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
+ }else acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
+ draw();drawSubs();show(curTab);
+}
 async function connect(){
- const local0='Showing students saved on this device.';
+ if(window.VV_CLOUD_READY){
+  const ac=document.getElementById('acharya'),acL=document.querySelector('nav a[href="#acharya"]');
+  acS.textContent='Connecting…';
+  let cl=null;try{cl=await window.VV_CLOUD_READY}catch(e){}
+  if(!cl||!cl.admin){if(ac)ac.hidden=true;if(acL)acL.hidden=true}
+  else{document.getElementById('acNote').textContent='Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and send feedback; set a guru and class link for each batch. Only Acharya accounts can see this page.';document.getElementById('sampleBtn').hidden=false}
+  if(!cl){acS.textContent=local0;return}
+  if(cl.learner){prof={name:cl.learner.name,grp:cl.learner.grp};store.set('vv2-prof',prof);if(!st.name)render()}
+  return useStore(cl.db,cl.user);
+ }
  const timer=setTimeout(()=>{if(!db)acS.textContent=local0},10000);
  try{
-  const c=window.claude;if(!c||!c.use){acS.textContent=local0;return}
+  const c=window.claude;if(!c||!c.use){acS.textContent=local0;const ac=document.getElementById('acharya'),acL=document.querySelector('nav a[href="#acharya"]');if(ac)ac.hidden=true;if(acL)acL.hidden=true;return}
   const [d,u,dc,tt]=await Promise.all([c.use('db'),c.use('user'),c.use('dictation'),c.use('tts')]);clearTimeout(timer);if(tt){tts=tt;if(rdId&&libCache[rdId])renderReader(libCache[rdId])}
   if(dc){dict=dc;
    dict.onPartial(({text})=>{rLive=text||'';const l=document.getElementById('live');if(l&&rListen)l.textContent=(rHeard+' '+rLive).trim()});
    dict.onFinal(({text})=>{rHeard+=' '+(text||'');rLive='';const l=document.getElementById('live');if(l&&rListen)l.textContent=rHeard.trim()});
    dict.onState(({state})=>{if(state==='idle'&&rListen){rListen=false;finish(rHeard+' '+rLive)}});}
-  usr=u;try{isAdmin=u?!!(await u.canEdit()):false}catch(e){}
-  if(!d){acS.textContent=local0;show(curTab);return}
-  db=d;try{me=u?await u.id():null}catch(e){}
-  if(me){try{const cp=one(await db.collection('progress').doc(me).get());if(cp)merge(cp)}catch(e){}
-   try{myNote=one(await db.collection('notes').doc(me).get())}catch(e){}
-   const l=local(),mine=l[l.length-1];if(mine){mine.uid=me;store.set('vv2-local',l);cloudSet('shishyas',mine)}saveProg()}
-  db.collection('batches').onSnapshot(s=>{batches={};docsOf(s).forEach(([id,v])=>{batches[v.key||id]=v});draw();if(curTab==='guru')rGur()},()=>{});
-  if(isAdmin){
-   db.collection('shishyas').onSnapshot(s=>{cloud=rows(s);acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in the class.`:'No students have finished the path finder yet.';draw()},()=>{acS.textContent=local0});
-   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
-  }else acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
-  draw();show(curTab);
+  await useStore(d,u);
  }catch(e){clearTimeout(timer);acS.textContent=local0}
 }
 /* ---- subject reader ---- */
@@ -727,6 +771,7 @@ function drawQuiz(d){
  const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
 }
 
+{const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 draw();drawSubs();render();show('pariksha');route();connect();
 
 }

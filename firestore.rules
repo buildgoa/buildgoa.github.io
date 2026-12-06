@@ -1,0 +1,48 @@
+rules_version = '2';
+// Vidyavana Firestore security rules.
+// Replace ACHARYA_EMAIL below with the same email(s) you put in config.js "admins".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && ('email' in request.auth.token)
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['acharya_email@example.com'];
+    }
+    // Learner documents are named "<parentUid>_<learnerId>"
+    function ownsKey(k) { return signedIn() && k.split('_')[0] == request.auth.uid; }
+
+    // Parent account, consent record and list of learners
+    match /parents/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if isAdmin();
+    }
+
+    // Path-finder results and learning progress
+    match /shishyas/{k} {
+      allow read: if isAdmin() || ownsKey(k);
+      allow create, update: if ownsKey(k) && request.resource.data.parent == request.auth.uid;
+      allow delete: if ownsKey(k) || isAdmin();
+    }
+    match /progress/{k} {
+      allow read: if isAdmin() || ownsKey(k);
+      allow create, update: if ownsKey(k) && request.resource.data.parent == request.auth.uid;
+      allow delete: if ownsKey(k) || isAdmin();
+    }
+
+    // Guru feedback: written by the Acharya, read by that learner's parent
+    match /notes/{k} {
+      allow read: if isAdmin() || ownsKey(k);
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin() || ownsKey(k);
+    }
+
+    // Batch guru, class time and class link
+    match /batches/{b} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
