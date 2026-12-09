@@ -690,16 +690,16 @@ const RATES=[[.42,'Very slow'],[.55,'Slow'],[.75,'Normal']];
 const SYN=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined'?window.speechSynthesis:null;
 const hiVoice=()=>{try{return SYN?SYN.getVoices().find(v=>/^hi[-_]IN/i.test(v.lang))||null:null}catch(e){return null}};
 const enVoice=()=>{try{const v=SYN.getVoices();return v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){return null}};
-function chunksOf(s){if(hiVoice())return s.dv.replace(/<br>/g,'।').split(/[।॥]/).map(x=>x.trim()).filter(Boolean);
- const w=s.ro.split(' '),out=[];for(let i=0;i<w.length;i+=4)out.push(w.slice(i,i+4).join(' '));return out}
-function chant(t,tok){return new Promise(res=>{if(tok!==rPlayTok)return res(0);const v=hiVoice()||enVoice(),t0=Date.now();let done=false;
+function chunksOf(s){return s.dv.replace(/<br>/g,'।').replace(/&amp;/g,'&').split(/[।॥]/).map(x=>x.trim()).filter(Boolean)}
+function voicesReady(){return new Promise(res=>{try{if(SYN.getVoices().length)return res();const t=setTimeout(res,1500);SYN.addEventListener('voiceschanged',()=>{clearTimeout(t);res()},{once:true})}catch(e){res()}})}
+function chant(t,tok){return new Promise(res=>{if(tok!==rPlayTok)return res(0);const v=hiVoice(),t0=Date.now();let done=false;
  const fin=()=>{if(!done){done=true;clearTimeout(tm);res(Date.now()-t0)}};
  try{const u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:'hi-IN';try{if(v)u.voice=v}catch(x){}u.rate=rRate;u.pitch=1;u.onend=fin;u.onerror=fin;var tm=setTimeout(fin,t.length*220+5000);SYN.speak(u)}catch(e){fin()}})}
 const wait=(ms,tok)=>new Promise(r=>{const t=setTimeout(r,ms);if(tok!==rPlayTok){clearTimeout(t);r()}});
 function setPlayMsg(m){rPlayMsg=m;const e=document.getElementById('playMsg');if(e)e.innerHTML=m}
 function stopPlay(){rPlayTok++;rPlay=null;try{SYN&&SYN.cancel()}catch(e){}setPlayMsg('');const a=document.getElementById('plAll'),b=document.getElementById('plRep');if(a)a.textContent='▶ Listen';if(b)b.textContent='🔁 Repeat after me'}
 async function playShloka(mode){const s=curSL();stopPlay();if(!SYN)return;const tok=++rPlayTok;rPlay=mode;rRec();
- if(!hiVoice())rPlayTip=true;const parts=chunksOf(s);
+ await voicesReady();if(tok!==rPlayTok)return;if(!hiVoice()){rPlayTip=true;const e=document.getElementById('playTip');if(e)e.hidden=false}const parts=chunksOf(s);
  if(mode==='all'){setPlayMsg('Listen carefully…');for(const p of parts){if(tok!==rPlayTok)return;setPlayMsg(`<span class="dv">${esc(p)}</span>`);await chant(p,tok);await wait(Math.round(350/rRate*.55),tok)}
   if(tok===rPlayTok){rPlay=null;rRec();setPlayMsg('Now chant along, or press “Repeat after me”.')}return}
  for(let i=0;i<parts.length;i++){if(tok!==rPlayTok)return;setPlayMsg(`<b>Listen</b> · line ${i+1} of ${parts.length}<br><span class="dv">${esc(parts[i])}</span>`);
@@ -711,7 +711,7 @@ function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.custom?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
  ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${esc(s.ro)}</p><p style="margin:.6em 0 0">${s.m}</p>`}
  ${guruVoice(s)}
- ${SYN?`<div class="fb" style="margin-top:14px"><b>${s.custom&&(s.audio||s.yt)?'Practise with the phone voice':'Listen first'}</b><p class="note" style="margin:2px 0 8px">Hear the shloka chanted slowly, then repeat it line by line.</p><p class="frow" style="margin:0"><button id="plAll">${rPlay==='all'?'■ Stop':'▶ Listen'}</button><button class="ghost" id="plRep">${rPlay==='rep'?'■ Stop':'🔁 Repeat after me'}</button></p><p class="frow" style="margin:10px 0 0;gap:6px"><span class="note">Speed</span>${RATES.map(([v,t])=>`<button class="ghost sm${rRate===v?' on':''}" data-rate="${v}" aria-pressed="${rRate===v}">${t}</button>`).join('')}</p><p class="note plmsg" id="playMsg" aria-live="polite">${rPlayMsg}</p>${rPlayTip?'<p class="note">For clearer Sanskrit, add the <b>Hindi (India)</b> voice: phone Settings → Accessibility → Text-to-speech → Google → Install voice data → Hindi.</p>':''}</div>`:''}
+ ${SYN?`<div class="fb" style="margin-top:14px"><b>${s.custom&&(s.audio||s.yt)?'Practise with the phone voice':'Listen first'}</b><p class="note" style="margin:2px 0 8px">Hear the shloka chanted slowly, then repeat it line by line.</p><p class="frow" style="margin:0"><button id="plAll">${rPlay==='all'?'■ Stop':'▶ Listen'}</button><button class="ghost" id="plRep">${rPlay==='rep'?'■ Stop':'🔁 Repeat after me'}</button></p><p class="frow" style="margin:10px 0 0;gap:6px"><span class="note">Speed</span>${RATES.map(([v,t])=>`<button class="ghost sm${rRate===v?' on':''}" data-rate="${v}" aria-pressed="${rRate===v}">${t}</button>`).join('')}</p><p class="note plmsg" id="playMsg" aria-live="polite">${rPlayMsg}</p><p class="note" id="playTip"${rPlayTip?'':' hidden'}>No Hindi voice found on this phone, so the sound may be unclear or silent. Add it: phone Settings → Accessibility → Text-to-speech → Google → Install voice data → Hindi (India).</p></div>`:''}
  <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
  ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, allow the microphone, chant clearly at a steady pace, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
  <div class="fb"><b>Write from memory</b><textarea id="mem" placeholder="Type the shloka in English letters, e.g. gurur brahma…"></textarea><p style="margin-top:8px"><button class="ghost" id="chk">Check my recitation</button></p></div>
