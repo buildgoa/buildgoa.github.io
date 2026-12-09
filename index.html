@@ -6,7 +6,7 @@
 <title>Vidyavana Online Gurukul</title>
 <meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 60 illustrated chapters, daily sadhana and guru mentorship.">
 <meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
-<script src="config.js?v=6"></script>
+<script src="config.js?v=7"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
@@ -180,7 +180,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 <section class="band" id="shishya"><div class="wrap">
  <h2>Shishya space</h2>
  <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
- <p id="guestNote" class="gnote" hidden>Sign in to save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
+ <p id="guestNote" class="gnote" hidden>Sign in free to unlock Parts 2–4 of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
  <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
@@ -199,6 +199,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .chip{display:flex;width:100%;justify-content:space-between;gap:8px;padding:8px 0;min-height:40px;font:400 15px Mukta,sans-serif;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;color:var(--ink);text-align:left}.chip>span:last-child{white-space:nowrap;color:var(--mut)}
 .ginfo{font-size:13px;color:var(--mut);margin:-2px 0 6px}
 #detail:empty,#desk:empty{display:none}
+.wall{position:relative;max-height:9.5em;overflow:hidden}.wall:after{content:'';position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--bg))}.wallbox{margin:8px 0 0;padding:18px;border-radius:16px;border:2px solid var(--saf);background:var(--card);display:grid;gap:6px;max-width:460px}.wallbox b{font-size:19px}
 .pv{position:fixed;inset:0;z-index:30;background:#e9e3d6;overflow-y:auto}.pvbar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:10px;background:var(--vana);z-index:2}.pvbar .ghost{background:transparent;color:#f6f1e6;border-color:rgba(246,241,230,.4)}#pvBody{max-width:980px;margin:0 auto;padding:18px 12px 40px}
 .cert{container-type:inline-size;aspect-ratio:297/210;background:#fffdf7;border:1.6cqw double var(--kc);padding:1.6cqw;color:#2a1d0e}.cin{height:100%;border:.25cqw solid #b8913f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2cqw 6cqw;gap:.6cqw}
 .cseal{width:7cqw;height:7cqw;border-radius:50%;background:var(--kc);color:#f6e7c1;display:grid;place-items:center;font-size:3.4cqw}.corg{font:400 2.2cqw Marcellus,serif;letter-spacing:.15em;text-transform:uppercase;color:#8a6a2a;margin:0}.cert h1{font:400 4.6cqw Marcellus,serif;margin:.4cqw 0;color:var(--kc)}
@@ -358,8 +359,8 @@ input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!
 .chip{border-bottom:1px solid var(--line);transform:none!important;box-shadow:none!important;min-height:44px}.chip:hover{color:var(--saf)}
 footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
 </style>
-<script src="anim.js?v=6"></script>
-<script type="module" src="fb.js?v=6"></script>
+<script src="anim.js?v=7"></script>
+<script type="module" src="fb.js?v=7"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -830,6 +831,7 @@ async function useStore(d,u){
   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
  }else if(!guru)acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
  draw();drawSubs();show(curTab);drawDesk();
+ if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
 }
 async function connect(){
  if(window.VV_CLOUD_READY){
@@ -981,10 +983,10 @@ function openPV(html,land){pvBody.innerHTML=html;document.getElementById('pageSz
 function closePV(){pv.hidden=true;document.body.style.overflow='';if(pvFocus&&pvFocus.focus)pvFocus.focus()}
 document.getElementById('pvClose').onclick=closePV;document.getElementById('pvPrint').onclick=()=>window.print();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)closePV()});
-function gurAwards(){const bd=badgesOf(prog),cs=certsOf(prog);
+function gurAwards(){const bd=badgesOf(prog),cs=certsOf(prog),earned=!!prog.enr||staff();
  return `<h3 style="margin-top:20px">Badges</h3>${bd.length?`<p>${bd.map(([i,t])=>`<span class="badge">${i} ${esc(t)}</span>`).join(' ')}</p>`:'<p class="note">Earn badges with a 7-day sadhana streak, the Upanayana course, a finished subject or a 90% recitation.</p>'}
- <h3 style="margin-top:20px">Certificates</h3>${cs.length?`<div class="chips">${cs.map((c,i)=>`<button class="ghost" data-cert="${i}">📜 ${esc(c.k==='upa'?'Upanayana':S[c.k].n)}</button>`).join('')}</div><p class="note">Open one to print it or save it as a PDF.</p>`:'<p class="note">Finish all four parts of a subject, or the Upanayana course, to earn a certificate.</p>'}
- <p class="frow" style="margin-top:16px"><button class="ghost" id="myRep">📄 Progress report for parents</button></p>`}
+ <h3 style="margin-top:20px">Certificates</h3>${!earned?`<p class="note">Certificates and monthly progress reports are for enrolled students.${cs.length?` You have already completed ${cs.length===1?'a course':cs.length+' courses'}: enroll and your certificate${cs.length>1?'s':''} will be ready.`:''} <a href="#pariksha">Enroll</a></p>`:cs.length?`<div class="chips">${cs.map((c,i)=>`<button class="ghost" data-cert="${i}">📜 ${esc(c.k==='upa'?'Upanayana':S[c.k].n)}</button>`).join('')}</div><p class="note">Open one to print it or save it as a PDF.</p>`:'<p class="note">Finish all four parts of a subject, or the Upanayana course, to earn a certificate.</p>'}
+ ${earned?'<p class="frow" style="margin-top:16px"><button class="ghost" id="myRep">📄 Progress report for parents</button></p>':''}`}
 function wireAwards(el){const cs=certsOf(prog);el.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>openPV(certHTML(cs[+b.dataset.cert],prof.name||prog.name||'Student'),true));
  const r=document.getElementById('myRep');if(r)r.onclick=()=>openPV(reportHTML(prog,prof.name||'Student',prog.kula,prog.level,myNote),false)}
 /* ---- guru shlokas: text, guru's own chanting (recorded here or YouTube), Acharya approval ---- */
@@ -1095,9 +1097,19 @@ async function openReader(id){
   wirePath();document.getElementById('rdBack').onclick=closeReader;document.getElementById('rdPrev').onclick=()=>go('learn-'+keyOf(sid,p-1));rd.scrollTop=0;return}
  rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${p>1?'Part '+p+' of 4':s.p}</p><h2>${s.n}</h2><p class="rmeta">Loading…</p></div>`;
  rd.scrollTop=0;document.getElementById('rdClose').focus();
- try{const d=await loadSub(id);if(rdId===id)renderReader(d)}
+ try{const d=await loadSub(id);if(rdId===id){if(p>1&&guestWall())renderWall(d);else renderReader(d)}}
  catch(e){if(rdId===id)rdBody.querySelector('.rmeta').textContent='This reading could not be loaded. Check your connection and try again.'}
 }
+const guestWall=()=>!!window.VV_CLOUD_READY&&!me&&!staff();
+function renderWall(d){const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k];
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · Part ${p} of 4</p><h2>${esc(d.title||s.n)}</h2><p class="rmeta">${d.ideas.length} key ideas · 3-question quiz</p></div>${pathNav(sid,p)}
+ <div class="wall"><p class="rlead">${esc(d.intro[0]||'')}</p></div>
+ <div class="wallbox"><b>Sign in free to keep reading</b><p class="note">Parts 2 to 4 of all 15 subjects, saved on every device. Everything you have done so far comes with you.${CFG.paywall?'':' Free during our launch period.'}</p>
+ <button class="abtn" id="wG"><span class="gmark">G</span> Continue with Google</button><p class="note" style="margin:10px 0 0"><button class="linkbtn" id="wO">Other ways to sign in (email)</button></p></div>
+ <div class="rend"><button class="ghost" id="rdBack">All subjects</button></div>`;
+ wirePath();document.getElementById('rdBack').onclick=closeReader;
+ document.getElementById('wG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();
+ document.getElementById('wO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open()}
 function wirePath(){rdBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('learn-'+b.dataset.go))}
 function closeReader(){if(rd.hidden)return;window.VV_HUSH();rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
  if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'','#subjects')}catch(e){}}

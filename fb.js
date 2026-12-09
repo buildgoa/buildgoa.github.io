@@ -232,5 +232,7 @@ async function boot() {
     btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : guru ? 'Guru' : 'Account';
     btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
-  window.VV_ACCOUNT = { open: () => btn && btn.click() };
+  window.VV_ACCOUNT = { open: () => btn && btn.click(),
+    google: async () => { if (user) { btn && btn.click(); return; } const p = new A.GoogleAuthProvider();
+      try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { await A.signInWithRedirect(auth, p); return; } catch (e2) {} } signInView(); msg(nice(e), 1); } } };
 }
