@@ -812,6 +812,7 @@ function merge(cp){Object.assign(prog.found,cp.found||{});
  if(cp.pts&&(Number(cp.pts.total)||0)>((prog.pts&&Number(prog.pts.total))||0))prog.pts=cp.pts;
  if(cp.dr&&(!prog.dr||(cp.dr.last||'')>(prog.dr.last||'')))prog.dr=cp.dr;
  if(cp.ep&&(Number(cp.ep.done)||0)>((prog.ep&&Number(prog.ep.done))||0))prog.ep=cp.ep;
+ if(cp.eps)Object.entries(cp.eps).forEach(([k,v])=>{const a=prog.eps=prog.eps||{};if(v&&(Number(v.done)||0)>((a[k]&&Number(a[k].done))||0))a[k]=v});
  Object.entries(cp.days||{}).forEach(([k,v])=>{if(Array.isArray(v))prog.days[k]=[...new Set([...(prog.days[k]||[]),...v])]});
  Object.entries(cp.recite||{}).forEach(([k,v])=>{prog.recite[k]=Math.max(prog.recite[k]||0,Number(v)||0)});
  Object.entries(cp.read||{}).forEach(([k,v])=>{if(S[String(k).split('-')[0]]&&v){const o=prog.read[k];if(!o||(Number(v.q)||0)>(Number(o.q)||0))prog.read[k]={at:Number(v.at)||0,q:Number(v.q)||0}}});
@@ -1092,14 +1093,16 @@ function backfill(){const P=pts();if(P.init)return;P.init=1;let n=0;const add=(k
 function award(key,n,why){backfill();const P=pts();if(P.log[key])return 0;n=Math.max(1,Math.min(30,Math.round(n)));const before=rankOf(P.total).r;P.log[key]=1;P.total+=n;const w=wkKey();if(P.wk!==w){P.wk=w;P.wn=0}P.wn+=n;saveProg();
  if(cloudMode&&db&&me&&K[prog.kula]){try{Promise.resolve(db.collection('kulaPoints').doc(w).inc(prog.kula,n)).then(()=>{lbAt=0;if(curTab==='aaj')drawLB()}).catch(()=>{})}catch(e){}}
  const after=rankOf(P.total).r;toast(after!==before?`🎉 New rank: ${after[1]} (${after[2]})!`:`+${n} points${why?' '+why:''}${K[prog.kula]?' · '+K[prog.kula].n:''}`);return n}
-let DR=null,EP=null,epOpen=false,epPick=-1;
+const SERIES=['ramayana','mahabharata'];let DR=null,EPS={},EP=null,epOpen=false,epPick=-1,epSer=store.get('vv2-ser')||'';
 const loadJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
 function drToday(){const n=DR.length,h=i=>((i+7)*2654435761>>>0)%1000003,perm=[...Array(n).keys()].sort((a,b)=>h(a)-h(b));return perm[dayNo()%n]}
 function drState(){const s=prog.dr=prog.dr||{};s.days=s.days||{};s.streak=Number(s.streak)||0;s.best=Number(s.best)||0;return s}
-function epState(){const s=prog.ep=prog.ep||{};s.done=Number(s.done)||0;s.at=s.at||'';return s}
+function epAll(){const a=prog.eps=prog.eps||{};if(prog.ep&&!a.ramayana){a.ramayana={done:Number(prog.ep.done)||0,at:prog.ep.at||''}}return a}
+function epState(id){const a=epAll(),k=id||EP.id,s=a[k]=a[k]||{};s.done=Number(s.done)||0;s.at=s.at||'';return s}
 function epToday(){const s=epState(),t=dk(new Date());if(s.done>=EP.eps.length)return {end:true};if(s.done&&s.at===t)return {wait:true,last:EP.eps[s.done-1],next:EP.eps[s.done]};return {n:s.done+1,e:EP.eps[s.done]}}
 function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();
- if(!DR||!EP){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),loadJ('content/ramayana.json')]).then(([a,b])=>{DR=a;EP=b;if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
+ if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
+ if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
  const P=pts(),{r,nx}=rankOf(P.total),k=K[prog.kula],t=dk(new Date()),wn=P.wk===wkKey()?P.wn:0;
  const pct=nx?Math.round((P.total-r[0])/(nx[0]-r[0])*100):100;
  const ds=drState(),di=drToday(),dq=DR[di],da=ds.days[t];
@@ -1111,8 +1114,9 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return
   <span class="tag" style="background:${K[S[dq.s].k].c};margin:6px 0 0">${S[dq.s].n}</span><p class="q" style="font-size:18px">${esc(dq.q)}</p>
   <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
   ${da?`<p class="note" style="margin:10px 0 0"><b style="color:var(${da[1]===dq.a?'--ok':'--bad'})">${da[1]===dq.a?'Correct!':'Not quite.'}</b> ${esc(dq.e)} A new riddle comes tomorrow.</p>`:''}</div>
- <div class="aajc epic"><div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div>
-  ${et.end?`<p>You have finished the whole Ramayana. 🎉 The Mahabharata series is coming next.</p>`
+ <div class="aajc epic"><div class="chips" style="margin:0 0 10px">${SERIES.map(x=>{const st=epState(x),e=EPS[x],t2=dk(new Date()),fresh=st.done<e.eps.length&&st.at!==t2;return `<button class="ghost sm${x===epSer?' on':''}" data-ser="${x}">${e.n.replace('The ','')}${fresh?' •':''}</button>`}).join('')}</div>
+  <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div>
+  ${et.end?`<p>You have finished the whole ${EP.n.replace('The ','')}. 🎉 ${SERIES.some(x=>epState(x).done<EPS[x].eps.length)?'Try the other series above.':'You know both great epics now, as a true shishya.'}</p>`
   :et.wait?`<p><b>Today’s episode is done.</b></p><p class="cliff">“${esc(et.last.cl)}”</p><p class="note">Tomorrow: Episode ${epState().done+1}, <b>${esc(et.next.t)}</b>. Come back to find out what happens!</p>`
   :et.n>2&&guestWall()?`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">Sign in free to keep following the story.</p><p><button class="abtn" id="epG" style="max-width:320px"><span class="gmark">G</span> Continue with Google</button></p>`
   :epOpen?`<p class="note" style="margin:0">Episode ${et.n}</p><h3 style="margin:2px 0 8px">${esc(et.e.t)}</h3>${et.e.b.map(x=>`<p>${esc(x)}</p>`).join('')}
@@ -1120,9 +1124,10 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return
    ${epPick>=0?`<p class="cliff" style="margin-top:12px">“${esc(et.e.cl)}”</p><p><button id="epDone">${et.n<EP.eps.length?'Finish today’s episode':'Finish the Ramayana'}</button></p>`:''}</div>`
   :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question.</p><p><button id="epGo">Read today’s episode</button></p>`}</div>
  <div class="aajc"><div class="aajh"><b>🏆 Kula leaderboard · this week</b></div><div id="lb"><p class="note">Loading…</p></div></div>
- <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Today’s episode: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
+ <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Each day’s episode of a series: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
   const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
+ el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
  const go=document.getElementById('epGo');if(go)go.onclick=()=>{epOpen=true;epPick=-1;rAaj()};
  el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{epPick=+b.dataset.ep;rAaj()});
  const dn=document.getElementById('epDone');if(dn)dn.onclick=()=>{const s=epState();award('ep:'+EP.id+':'+et.n,8,'for the episode');s.done=et.n;s.at=t;saveProg();epOpen=false;epPick=-1;rAaj();el.scrollIntoView({block:'start'})};
