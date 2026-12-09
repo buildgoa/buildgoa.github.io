@@ -84,6 +84,29 @@ service cloud.firestore {
       allow delete: if teaches(resource.data.batch);
     }
 
+    // Recitation shlokas added by gurus: checked by the Acharya before students see them
+    match /shlokas/{sh} {
+      allow read: if signedIn() && (resource.data.status == 'approved' || isAdmin() || (verified() && resource.data.by == myEmail()));
+      allow create: if (isAdmin() || (isGuru() && (request.resource.data.batch == '' || teaches(request.resource.data.batch))))
+        && request.resource.data.by == myEmail()
+        && (isAdmin() || request.resource.data.status == 'pending')
+        && request.resource.data.n is string && request.resource.data.n.size() <= 60
+        && request.resource.data.dv is string && request.resource.data.dv.size() <= 1500
+        && request.resource.data.ro is string && request.resource.data.ro.size() <= 1500
+        && request.resource.data.m is string && request.resource.data.m.size() <= 600;
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (verified() && resource.data.by == myEmail());
+    }
+    // The guru's recorded chanting for a shloka (compressed audio, under 1 MB)
+    match /shlokaAudio/{a} {
+      allow read: if signedIn();
+      allow create: if (isAdmin() || isGuru())
+        && request.resource.data.by == myEmail()
+        && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
+      allow update: if false;
+      allow delete: if isAdmin() || (verified() && resource.data.by == myEmail());
+    }
+
     // Video lessons (unlisted YouTube): for one batch, or for all students of a subject
     match /videos/{v} {
       allow read: if signedIn();

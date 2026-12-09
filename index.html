@@ -317,7 +317,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .anotice{background:var(--saf2);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin-bottom:6px}
 .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:12px 0 0}.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
 .linkbtn{background:none!important;border:0!important;color:var(--saf)!important;padding:0;min-height:0;font-size:14px;text-decoration:underline;box-shadow:none!important;transform:none!important;display:inline}
-.plmsg{min-height:1.5em;margin-top:10px}.plmsg .dv{font-size:20px;color:var(--ink)}
+.plmsg{min-height:1.5em;margin-top:10px}.shrev{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--saf2)}.shrev .dv{font-size:19px;margin:0 0 6px}#shD{font-size:18px}.plmsg .dv{font-size:20px;color:var(--ink)}
 .linkbtn.danger{color:var(--bad)!important}.dangerbg{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
 .kids{display:grid;gap:8px;margin:6px 0 14px}
 .kid{width:100%;justify-content:space-between;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;transform:none!important}
@@ -697,25 +697,27 @@ function chant(t,tok){return new Promise(res=>{if(tok!==rPlayTok)return res(0);c
 const wait=(ms,tok)=>new Promise(r=>{const t=setTimeout(r,ms);if(tok!==rPlayTok){clearTimeout(t);r()}});
 function setPlayMsg(m){rPlayMsg=m;const e=document.getElementById('playMsg');if(e)e.innerHTML=m}
 function stopPlay(){rPlayTok++;rPlay=null;try{SYN&&SYN.cancel()}catch(e){}setPlayMsg('');const a=document.getElementById('plAll'),b=document.getElementById('plRep');if(a)a.textContent='▶ Listen';if(b)b.textContent='🔁 Repeat after me'}
-async function playShloka(mode){const s=SL.find(x=>x.id===rSel);stopPlay();if(!SYN)return;const tok=++rPlayTok;rPlay=mode;rRec();
+async function playShloka(mode){const s=curSL();stopPlay();if(!SYN)return;const tok=++rPlayTok;rPlay=mode;rRec();
  if(!hiVoice())rPlayTip=true;const parts=chunksOf(s);
  if(mode==='all'){setPlayMsg('Listen carefully…');for(const p of parts){if(tok!==rPlayTok)return;setPlayMsg(`<span class="dv">${esc(p)}</span>`);await chant(p,tok);await wait(Math.round(350/rRate*.55),tok)}
   if(tok===rPlayTok){rPlay=null;rRec();setPlayMsg('Now chant along, or press “Repeat after me”.')}return}
  for(let i=0;i<parts.length;i++){if(tok!==rPlayTok)return;setPlayMsg(`<b>Listen</b> · line ${i+1} of ${parts.length}<br><span class="dv">${esc(parts[i])}</span>`);
   const ms=await chant(parts[i],tok);if(tok!==rPlayTok)return;await wait(250,tok);setPlayMsg(`<b style="color:var(--saf)">Your turn: say it</b> · line ${i+1} of ${parts.length}<br><span class="dv">${esc(parts[i])}</span>`);await wait(Math.max(2200,ms*1.3),tok)}
  if(tok===rPlayTok){rPlay=null;rRec();setPlayMsg('Well done. Now hide the text and recite it all from memory.')}}
-function finish(text){const w=grade(SL.find(x=>x.id===rSel).ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
+function finish(text){const w=grade(curSL().ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
 function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
- const s=SL.find(x=>x.id===rSel),best=prog.recite[s.id];
- el.innerHTML=`<div class="chips">${SL.map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
- ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${s.ro}</p><p style="margin:.6em 0 0">${s.m}</p>`}
- ${SYN?`<div class="fb" style="margin-top:14px"><b>Listen first</b><p class="note" style="margin:2px 0 8px">Hear the shloka chanted slowly, then repeat it line by line.</p><p class="frow" style="margin:0"><button id="plAll">${rPlay==='all'?'■ Stop':'▶ Listen'}</button><button class="ghost" id="plRep">${rPlay==='rep'?'■ Stop':'🔁 Repeat after me'}</button></p><p class="frow" style="margin:10px 0 0;gap:6px"><span class="note">Speed</span>${RATES.map(([v,t])=>`<button class="ghost sm${rRate===v?' on':''}" data-rate="${v}" aria-pressed="${rRate===v}">${t}</button>`).join('')}</p><p class="note plmsg" id="playMsg" aria-live="polite">${rPlayMsg}</p>${rPlayTip?'<p class="note">For clearer Sanskrit, add the <b>Hindi (India)</b> voice: phone Settings → Accessibility → Text-to-speech → Google → Install voice data → Hindi.</p>':''}</div>`:''}
+ const s=curSL(),best=prog.recite[s.id];if(s.id!==rSel)rSel=s.id;
+ el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.custom?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
+ ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${esc(s.ro)}</p><p style="margin:.6em 0 0">${s.m}</p>`}
+ ${guruVoice(s)}
+ ${SYN?`<div class="fb" style="margin-top:14px"><b>${s.custom&&(s.audio||s.yt)?'Practise with the phone voice':'Listen first'}</b><p class="note" style="margin:2px 0 8px">Hear the shloka chanted slowly, then repeat it line by line.</p><p class="frow" style="margin:0"><button id="plAll">${rPlay==='all'?'■ Stop':'▶ Listen'}</button><button class="ghost" id="plRep">${rPlay==='rep'?'■ Stop':'🔁 Repeat after me'}</button></p><p class="frow" style="margin:10px 0 0;gap:6px"><span class="note">Speed</span>${RATES.map(([v,t])=>`<button class="ghost sm${rRate===v?' on':''}" data-rate="${v}" aria-pressed="${rRate===v}">${t}</button>`).join('')}</p><p class="note plmsg" id="playMsg" aria-live="polite">${rPlayMsg}</p>${rPlayTip?'<p class="note">For clearer Sanskrit, add the <b>Hindi (India)</b> voice: phone Settings → Accessibility → Text-to-speech → Google → Install voice data → Hindi.</p>':''}</div>`:''}
  <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
  ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, allow the microphone, chant clearly at a steady pace, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
  <div class="fb"><b>Write from memory</b><textarea id="mem" placeholder="Type the shloka in English letters, e.g. gurur brahma…"></textarea><p style="margin-top:8px"><button class="ghost" id="chk">Check my recitation</button></p></div>
- ${rRes?`<div class="fb" aria-live="polite"><b>${rRes.pct}% of words correct</b>${best!=null?` · best ${best}%`:''}<div class="words">${rRes.w.map(([t,ok])=>`<span class="${ok?'y':'n'}">${t}</span>`).join(' ')}</div><p class="note">${rRes.pct>=90?'Excellent. Your guru will see this score.':rRes.pct>=60?'Good. Practise the struck-out words and try again.':'Keep going: read it aloud three times, then try again.'}</p></div>`:''}
+ ${rRes?`<div class="fb" aria-live="polite"><b>${rRes.pct}% of words correct</b>${best!=null?` · best ${best}%`:''}<div class="words">${rRes.w.map(([t,ok])=>`<span class="${ok?'y':'n'}">${esc(t)}</span>`).join(' ')}</div><p class="note">${rRes.pct>=90?'Excellent. Your guru will see this score.':rRes.pct>=60?'Good. Practise the struck-out words and try again.':'Keep going: read it aloud three times, then try again.'}</p></div>`:''}
  ${dict?'':'<p class="note">This browser can’t listen to recitation. Open Vidyavana in Chrome to recite aloud, or use “Write from memory”.</p>'}`;
  const lv=document.getElementById('live');if(lv)lv.textContent=rListen?(rHeard+' '+rLive).trim()||'Listening…':'';
+ wireGuruVoice(el,s);
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stopPlay();rSel=b.dataset.s;rRes=null;rRec()});
  const pa=document.getElementById('plAll'),pr=document.getElementById('plRep');
  el.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{rRate=Number(b.dataset.rate);store.set('vv2-rate',rRate);el.querySelectorAll('[data-rate]').forEach(x=>{const on=Number(x.dataset.rate)===rRate;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
@@ -813,6 +815,10 @@ async function useStore(d,u){
  if(cloudMode){
   db.collection('classes').onSnapshot(s=>{classes=docsOf(s).map(([id,v])=>Object.assign({},v,{id})).filter(c=>c&&c.batch&&Number(c.at));liveRefresh()},()=>{});
   db.collection('videos').onSnapshot(s=>{vids=docsOf(s).map(([id,v])=>Object.assign({},v,{id})).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.yt||'')&&S[v.subject]);liveRefresh()},()=>{});
+  const shl=s=>docsOf(s).map(([id,v])=>Object.assign({},v,{id}));
+  db.collection('shlokas').where('status','==','approved').onSnapshot(s=>{shlApproved=shl(s);if(curTab==='recite'&&!document.getElementById('rec').contains(document.activeElement))rRec()},()=>{});
+  if(isAdmin)db.collection('shlokas').onSnapshot(s=>{shlAll=shl(s).sort((a,b)=>(b.at||0)-(a.at||0));drawDesk()},()=>{});
+  else if(guru&&myEmail)db.collection('shlokas').where('by','==',myEmail).onSnapshot(s=>{shlMine=shl(s).sort((a,b)=>(b.at||0)-(a.at||0));drawDesk()},()=>{});
   if(isAdmin)db.collection('gurus').onSnapshot(s=>{gurus=docsOf(s).map(([id,v])=>Object.assign({email:id},v)).sort((a,b)=>String(a.name).localeCompare(b.name));drawDesk()},()=>{});
   if(guru&&!isAdmin){const byS={},byP={};const tb=teachB();
    acS.textContent=tb.length?'Loading your students…':'No batches are assigned to you yet.';
@@ -878,8 +884,9 @@ function gurLive(){if(!cloudMode)return '';const b=myBatch();if(!b)return '';
  ${vl.length?`<h3 style="margin-top:20px">Video lessons for your batch</h3><div class="vgrid">${vl.map(v=>vidCard(v)).join('')}</div>`:''}`}
 function bOpts(list,sel){return list.map(b=>`<option value="${b}"${b===sel?' selected':''}>${esc(bName(b))}</option>`).join('')}
 function drawDesk(force){const el=document.getElementById('desk');if(!el)return;if(!cloudMode||!(isAdmin||guru)){el.innerHTML='';return}
- const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons']].concat(isAdmin?[['gur','Gurus']]:[]);
+ const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons'],['shl','Shlokas'+(isAdmin&&shlAll.some(d=>d.status!=='approved')?' ('+shlAll.filter(d=>d.status!=='approved').length+')':'')]].concat(isAdmin?[['gur','Gurus']]:[]);
  const af=document.activeElement;if(!force&&af&&af.closest&&af.closest('#desk form')&&(af.value||'').length)return;
+ if(!force&&deskOpen==='shl'&&(recSt.rec||recSt.blob||[...el.querySelectorAll('#shF input[type=text],#shF input:not([type]),#shF textarea')].some(x=>x.value.trim())))return;
  let h=`<h3>${isAdmin?'Teaching desk':'Your teaching desk'}</h3><div class="chips">${tabs.map(([k,t])=>`<button class="ghost${deskOpen===k?' on':''}" data-dt="${k}">${t}</button>`).join('')}</div>`;
  if(!tb.length&&deskOpen!=='gur')h+='<p class="note">No batches are assigned to you yet. Ask the Acharya to add them.</p>';
  else if(deskOpen==='cls'){const t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
@@ -902,6 +909,7 @@ function drawDesk(force){const el=document.getElementById('desk');if(!el)return;
   <label for="vdB">Who sees it</label><select id="vdB">${isAdmin||(guru&&guru.subjects.length)?'<option value="">All students (in that subject’s reading)</option>':''}${bOpts(tb)}</select>
   <p class="frow"><button>Add video</button><span class="note" id="vdMsg" role="status"></span></p></form>
   <h4 class="dsub">Your videos</h4>${ml.length?`<div class="vgrid">${ml.map(v=>vidCard(v,1)).join('')}</div>`:'<p class="note">No videos yet.</p>'}`}
+ else if(deskOpen==='shl')h+=deskShl(tb);
  else if(deskOpen==='gur'&&isAdmin){const g=editG||{};
   h+=`<form id="gF" class="dform"><p class="note" style="margin-top:0">Add a guru by the Google email they will sign in with. They see only the batches you tick, and can teach and post videos there.</p>
   <label for="gN">Guru’s name</label><input id="gN" maxlength="60" required value="${esc(g.name||'')}">
@@ -911,11 +919,11 @@ function drawDesk(force){const el=document.getElementById('desk');if(!el)return;
   <label class="chk"><input type="checkbox" id="gV" required${g.email?' checked':''}> I have checked this guru’s identity and background, and they have agreed to Vidyavana’s child-safety rules.</label>
   <p class="frow"><button>${g.email?'Save changes':'Add guru'}</button>${g.email?'<button type="button" class="ghost" id="gC">Cancel</button>':''}<span class="note" id="gMsg" role="status"></span></p></form>
   <h4 class="dsub">Gurus</h4>${gurus.length?gurus.map(x=>`<div class="cls"><div><b>${esc(x.name)}</b><span class="note">${esc(x.email)} · ${(x.batches||[]).length} batch${(x.batches||[]).length===1?'':'es'}${x.active===false?' · paused':''}</span></div><span><button class="ghost sm" data-ge="${esc(x.email)}">Edit</button> <button class="ghost sm" data-gx="${esc(x.email)}">Remove</button></span></div>`).join(''):'<p class="note">No gurus added yet. You are the Acharya and can teach every batch.</p>'}`}
- el.innerHTML=h;const fm=el.querySelector('#lcMsg,#vdMsg,#gMsg');if(fm&&deskFlash)fm.textContent=deskFlash;wireDesk(el)}
+ el.innerHTML=h;const fm=el.querySelector('#lcMsg,#vdMsg,#gMsg,#shMsg');if(fm&&deskFlash)fm.textContent=deskFlash;wireDesk(el)}
 function twoTap(b,fn){b.onclick=()=>{if(b.dataset.sure){fn();return}b.dataset.sure=1;const t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000)}}
 function wireDesk(el){
- el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{deskOpen=b.dataset.dt;editG=null;deskFlash='';drawDesk(1)});
- wireVids(el);
+ el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{if(recSt.rec)recStop();recClear();deskOpen=b.dataset.dt;editG=null;deskFlash='';drawDesk(1)});
+ wireVids(el);if(deskOpen==='shl')wireShl(el);
  el.querySelectorAll('[data-xc]').forEach(b=>twoTap(b,async()=>{try{await db.collection('classes').doc(b.dataset.xc).del()}catch(e){b.textContent='Could not cancel'}}));
  el.querySelectorAll('[data-xv]').forEach(b=>twoTap(b,async()=>{try{await db.collection('videos').doc(b.dataset.xv).del()}catch(e){b.textContent='Could not remove'}}));
  el.querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>{editG=gurus.find(x=>x.email===b.dataset.ge)||null;drawDesk(1)});
@@ -958,7 +966,7 @@ function certHTML(ct,name){const id=cid(name+'|'+ct.k+'|'+new Date(ct.at).toDate
 function reportHTML(p,name,kula,level,note,rec){p=p||{};const s=streaks(p.days),mo=new Date(),pre=dk(mo).slice(0,7),k=K[kula];
  const monthDays=Object.entries(p.days||{}).filter(([d,v])=>d.startsWith(pre)&&Array.isArray(v)&&v.length>=4).length;
  const rows=ORDER.map(sb=>{const pr=partsOf(p,sb);if(!pr.length)return '';const q=pr.map(n=>Number(p.read[keyOf(sb,n)].q)||0);return `<tr><td>${S[sb].n}</td><td>${pr.length} of 4${pr.length===4?' ✓':''}</td><td>${Math.round(q.reduce((a,b)=>a+b,0)/q.length/3*100)}%</td></tr>`}).join('');
- const rc=Object.entries(p.recite||{}).map(([id,v])=>{const sl=SL.find(x=>x.id===id);return sl?`<li>${sl.n}: best ${Number(v)||0}%</li>`:''}).join('');
+ const rc=Object.entries(p.recite||{}).map(([id,v])=>{const sl=allSL().find(x=>x.id===id);return sl?`<li>${sl.n}: best ${Number(v)||0}%</li>`:''}).join('');
  const bd=badgesOf(p),next=k?k.s.find(sb=>partsOf(p,sb).length<4):null,nx=next?`${S[next].n}, ${partsOf(p,next).length?'Part '+(partsOf(p,next).length+1):'the introduction'}`:'';
  return `<div class="rep"><div class="rhead"><div><p class="corg">Vidyavana Online Gurukul</p><h1>Progress report</h1><p><b>${esc(name)}</b>${k?' · '+k.n+' · '+esc(level)+' batch':''}</p></div><div class="rmo">${mo.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<br><small>Prepared ${esc(fmtD(Date.now()))}</small></div></div>
  ${rec?`<p class="note">${rec.via==='direct'?'Enrolled directly':'Joined through the path finder'}${rec.enrolled?' · enrolled '+esc(fmtD(rec.enrolled)):''}</p>`:p.enr?`<p class="note">Enrolled ${esc(fmtD(p.enr.at))}</p>`:''}
@@ -979,6 +987,73 @@ function gurAwards(){const bd=badgesOf(prog),cs=certsOf(prog);
  <p class="frow" style="margin-top:16px"><button class="ghost" id="myRep">📄 Progress report for parents</button></p>`}
 function wireAwards(el){const cs=certsOf(prog);el.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>openPV(certHTML(cs[+b.dataset.cert],prof.name||prog.name||'Student'),true));
  const r=document.getElementById('myRep');if(r)r.onclick=()=>openPV(reportHTML(prog,prof.name||'Student',prog.kula,prog.level,myNote),false)}
+/* ---- guru shlokas: text, guru's own chanting (recorded here or YouTube), Acharya approval ---- */
+let shlApproved=[],shlMine=[],shlAll=[],recSt={rec:null,chunks:[],blob:null,url:'',t0:0,tm:null,stream:null};
+const DEVA=/[ऀ-ॿ]/;
+const shlNorm=d=>({id:'g-'+d.id,doc:d.id,n:esc(d.n||'Shloka'),dv:esc(d.dv||'').replace(/\r?\n/g,'<br>'),ro:String(d.ro||'').toLowerCase().replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim(),m:esc(d.m||''),yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',audio:d.audio||'',guru:d.guru||'',batch:d.batch||'',status:d.status,custom:true});
+function allSL(){const seen=new Set();return SL.concat(shlApproved.filter(d=>!d.batch||d.batch===myBatch()||canTeach(d.batch)).map(shlNorm)).filter(x=>x.ro&&!seen.has(x.id)&&seen.add(x.id))}
+const curSL=()=>allSL().find(x=>x.id===rSel)||SL[0];
+function guruVoice(s){if(!s.custom||!(s.audio||s.yt))return '';
+ return `<div class="fb" style="margin-top:14px"><b>Chanted by ${esc(s.guru||'your guru')}</b><p class="note" style="margin:2px 0 8px">Listen to your guru first: the exact sounds and swaras.</p>${s.audio?`<div id="gAud"><button id="gAudBtn">▶ Play the guru’s chanting</button></div>`:''}${s.yt?`<div class="vbox" style="max-width:420px;margin-top:8px"><button class="vthumb" data-yt="${esc(s.yt)}" aria-label="Play the guru’s chanting video"><img src="https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button></div>`:''}</div>`}
+async function audioURL(id){const a=one(await db.collection('shlokaAudio').doc(id).get());return a&&/^data:audio\//.test(a.data||'')?a.data:''}
+function wireGuruVoice(el,s){wireVids(el);const b=document.getElementById('gAudBtn');if(!b)return;b.onclick=async()=>{stopPlay();b.disabled=true;b.textContent='Loading…';
+ try{const u=await audioURL(s.audio);if(!u)throw 0;const box=document.getElementById('gAud');box.innerHTML=`<audio controls autoplay preload="auto" style="width:100%;max-width:420px" src="${u}"></audio>`}catch(e){b.disabled=false;b.textContent='Could not load. Try again'}}}
+/* recording */
+function recUI(){const box=document.getElementById('recBox');if(!box)return;const sec=recSt.rec?Math.round((Date.now()-recSt.t0)/1000):0;
+ box.innerHTML=recSt.rec?`<button type="button" id="recStop" class="livebtn">■ Stop recording</button> <span class="note">● Recording ${sec}s (up to 150s)</span>`
+ :recSt.blob?`<audio controls src="${recSt.url}" style="width:100%;max-width:420px"></audio><p class="frow" style="margin:6px 0 0"><button type="button" class="ghost sm" id="recAgain">Record again</button><button type="button" class="ghost sm" id="recDrop">Remove recording</button><span class="note">${Math.round(recSt.blob.size/1024)} KB</span></p>`
+ :`<button type="button" class="ghost" id="recGo">🎙 Record your chanting</button>`;
+ const g=document.getElementById('recGo'),st=document.getElementById('recStop'),ag=document.getElementById('recAgain'),dr=document.getElementById('recDrop');
+ if(g)g.onclick=recStart;if(ag)ag.onclick=()=>{recClear();recStart()};if(st)st.onclick=recStop;if(dr)dr.onclick=()=>{recClear();recUI()}}
+function recClear(){if(recSt.url)URL.revokeObjectURL(recSt.url);recSt.blob=null;recSt.url=''}
+async function recStart(){const m=document.getElementById('shMsg');stopPlay();
+ if(!navigator.mediaDevices||!window.MediaRecorder){if(m)m.textContent='This browser cannot record. Use Chrome, or add a YouTube link instead.';return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  const mime=['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  const r=new MediaRecorder(stream,Object.assign({audioBitsPerSecond:24000},mime?{mimeType:mime}:{}));recSt.chunks=[];recSt.stream=stream;
+  r.ondataavailable=e=>{if(e.data&&e.data.size)recSt.chunks.push(e.data)};
+  r.onstop=()=>{recSt.blob=new Blob(recSt.chunks,{type:(r.mimeType||mime||'audio/webm').split(';')[0]});recSt.url=URL.createObjectURL(recSt.blob);recSt.rec=null;clearInterval(recSt.tm);try{stream.getTracks().forEach(t=>t.stop())}catch(e){}recUI()};
+  recClear();recSt.rec=r;recSt.t0=Date.now();r.start(1000);recSt.tm=setInterval(()=>{if(Date.now()-recSt.t0>150000)recStop();else recUI()},1000);recUI();if(m)m.textContent=''}
+ catch(e){if(m)m.textContent='Microphone not available. Allow the microphone for this site, or add a YouTube link instead.'}}
+function recStop(){try{recSt.rec&&recSt.rec.stop()}catch(e){}}
+const toData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result));f.onerror=rej;f.readAsDataURL(b)});
+function shlRow(d,mode){const st=d.status==='approved';
+ return `<div class="cls" style="align-items:flex-start"><div><b>${esc(d.n)}</b><span class="note">${esc(d.guru||'')} · ${d.batch?esc(bName(d.batch)):'All students'}${d.audio?' · 🎙 recording':''}${d.yt?' · ▶ YouTube':''}</span>${st?'<span class="tag" style="background:#e3f1e8;color:#1f7a4a">Live for students</span>':'<span class="tag">Waiting for Acharya’s approval</span>'}
+ ${mode==='review'?`<div class="shrev"><p class="dv">${esc(d.dv).replace(/\r?\n/g,'<br>')}</p><p class="note">${esc(d.ro)}</p><p>${esc(d.m)}</p>${d.audio?`<div data-aud="${esc(d.audio)}"><button type="button" class="ghost sm">▶ Play recording</button></div>`:''}${d.yt?`<p><a href="https://youtu.be/${esc(d.yt)}" target="_blank" rel="noopener">Open the YouTube video</a></p>`:''}</div>`:''}</div>
+ <span style="display:grid;gap:6px">${mode==='review'?`<button class="sm" data-ok="${esc(d.id)}">Approve</button>`:''}<button class="ghost sm" data-xs="${esc(d.id)}">${mode==='review'?'Reject':'Remove'}</button></span></div>`}
+function deskShl(tb){const who=`${isAdmin||guru?'<option value="">All students</option>':''}${bOpts(tb)}`;
+ const pend=isAdmin?shlAll.filter(d=>d.status!=='approved'):[],live=isAdmin?shlAll.filter(d=>d.status==='approved'):shlMine;
+ return `<form id="shF" class="dform"><p class="note" style="margin-top:0">Add a shloka for Recitation. Students hear your chanting, then recite and are checked word by word against your English-letter text. ${isAdmin?'Your own shlokas go live at once.':'The Acharya checks every shloka before students see it.'}</p>
+ <label for="shN">Name</label><input id="shN" maxlength="60" required placeholder="e.g. Shanti mantra from the Kena Upanishad">
+ <label for="shD">Devanagari text</label><textarea id="shD" maxlength="1500" required class="dv" placeholder="ॐ सह नाववतु …  (press Enter for a new line)"></textarea>
+ <label for="shR">Same text in English letters</label><textarea id="shR" maxlength="1500" required placeholder="om saha navavatu …"></textarea><p class="note" style="margin-top:4px">Students’ recitation is checked against this, so write every word.</p>
+ <label for="shM">Meaning</label><textarea id="shM" maxlength="600" required></textarea>
+ <label for="shB">Who sees it</label><select id="shB">${who}</select>
+ <fieldset class="checks" style="display:block"><legend>Your chanting (one or both)</legend><div id="recBox"></div>
+ <label for="shY" style="margin-top:12px">YouTube link (unlisted)</label><input id="shY" type="url" placeholder="https://youtu.be/…"></fieldset>
+ <p class="frow"><button>${isAdmin?'Publish shloka':'Send for approval'}</button><span class="note" id="shMsg" role="status"></span></p></form>
+ ${isAdmin?`<h4 class="dsub">Waiting for your approval</h4>${pend.length?pend.map(d=>shlRow(d,'review')).join(''):'<p class="note">Nothing waiting.</p>'}`:''}
+ <h4 class="dsub">${isAdmin?'Live shlokas':'Your shlokas'}</h4>${live.length?`<div class="clist">${live.map(d=>shlRow(d,isAdmin?'live':'mine')).join('')}</div>`:'<p class="note">None yet.</p>'}`}
+function wireShl(el){recUI();const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ el.querySelectorAll('[data-aud]').forEach(w=>{const b=w.querySelector('button');b.onclick=async()=>{b.textContent='Loading…';try{const u=await audioURL(w.dataset.aud);if(!u)throw 0;w.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;max-width:420px"></audio>`}catch(e){b.textContent='Could not load'}}});
+ el.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const d=shlAll.find(x=>x.id===b.dataset.ok);if(!d)return;b.disabled=true;try{await db.collection('shlokas').doc(d.id).upd({status:'approved',approvedBy:myEmail,approvedAt:Date.now()});deskFlash='Approved. Students can now practise “'+d.n+'”.';drawDesk(1)}catch(e){b.disabled=false;b.textContent='Could not approve'}});
+ el.querySelectorAll('[data-xs]').forEach(b=>twoTap(b,async()=>{const d=(isAdmin?shlAll:shlMine).find(x=>x.id===b.dataset.xs);if(!d)return;try{if(d.audio){try{await db.collection('shlokaAudio').doc(d.audio).del()}catch(e){}}await db.collection('shlokas').doc(d.id).del();drawDesk(1)}catch(e){b.textContent='Could not remove'}}));
+ const f=document.getElementById('shF');if(!f)return;
+ f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('shMsg'),v=k=>f.querySelector(k).value.trim();
+  const n=v('#shN'),dv=v('#shD'),ro=v('#shR'),mn=v('#shM'),b=f.querySelector('#shB').value,ytRaw=v('#shY'),yt=ytRaw?ytId(ytRaw):'';
+  if(!DEVA.test(dv)){m.textContent='The Devanagari box needs the shloka in Devanagari script.';return}
+  if(!/\p{L}{2}/u.test(ro)||DEVA.test(ro)){m.textContent='Write the English-letter version using English letters.';return}
+  if(ytRaw&&!yt){m.textContent='That doesn’t look like a YouTube video link.';return}
+  if(recSt.rec){m.textContent='Stop the recording first.';return}
+  if(!recSt.blob&&!yt){m.textContent='Add your chanting: record it here or paste a YouTube link.';return}
+  if(b&&!canTeach(b)){m.textContent='You don’t teach that batch.';return}
+  m.textContent='Saving…';
+  try{let audio='';if(recSt.blob){const data=await toData(recSt.blob);if(data.length>950000){m.textContent='The recording is too long. Keep it under about 2 minutes, or use a YouTube link.';return}
+    audio=id('a');await db.collection('shlokaAudio').doc(audio).set({data,type:recSt.blob.type,by:myEmail,at:Date.now()})}
+   const gname=guru&&!isAdmin?guru.name:'Acharya';
+   await db.collection('shlokas').doc(id('s')).set({n,dv,ro,m:mn,batch:b,yt,audio,guru:gname,by:myEmail,status:isAdmin?'approved':'pending',at:Date.now()});
+   recClear();deskFlash=isAdmin?'Published. Students see it in Recitation.':'Sent. The Acharya will check it before students see it.';f.reset();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();drawDesk(1)}
+  catch(x){m.textContent='Could not save. Please check your connection.'}}}
 /* ---- subject reader ---- */
 let tts=null;window.VV_NARR=!!store.get('vv2-narr');
 const sayClean=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/×/g,' times ').replace(/[−–]/g,' minus ').replace(/→/g,' becomes ').replace(/°/g,' degrees').replace(/~/g,'about ').replace(/=/g,' equals ').replace(/[“”]/g,'').replace(/([.!?])\s*\(([^)]*)\)/g,'$1 $2.').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/\s+/g,' ');
