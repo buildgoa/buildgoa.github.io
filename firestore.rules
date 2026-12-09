@@ -107,6 +107,21 @@ service cloud.firestore {
       allow delete: if isAdmin() || (verified() && resource.data.by == myEmail());
     }
 
+    // Weekly kula points: anyone may read; a signed-in learner adds at most 30 points to one kula at a time
+    match /kulaPoints/{w} {
+      function kulas() { return ['veda', 'kala', 'ganita', 'darshana', 'ayu', 'kshatra']; }
+      function step(k) { return request.resource.data.get(k, 0) - (resource == null ? 0 : resource.data.get(k, 0)); }
+      function okStep(k) { return step(k) >= 0 && step(k) <= 30; }
+      function allOk() { return okStep('veda') && okStep('kala') && okStep('ganita') && okStep('darshana') && okStep('ayu') && okStep('kshatra'); }
+      allow read: if true;
+      allow create: if signedIn() && w.matches('w[0-9]{4}-[0-9]{2}')
+        && request.resource.data.keys().hasOnly(kulas()) && request.resource.data.keys().size() == 1 && allOk();
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(kulas())
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1 && allOk();
+      allow delete: if isAdmin();
+    }
+
     // Video lessons (unlisted YouTube): for one batch, or for all students of a subject
     match /videos/{v} {
       allow read: if signedIn();

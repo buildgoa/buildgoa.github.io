@@ -1,0 +1,662 @@
+[
+{
+"s": "veda",
+"q": "I am counted on one hand with a finger left over: Rig, Yajur, Sama and one more. How many Vedas are there?",
+"o": [
+"Three",
+"Four",
+"Six"
+],
+"a": 1,
+"e": "Four Vedas: Rigveda, Yajurveda, Samaveda and Atharvaveda."
+},
+{
+"s": "veda",
+"q": "Which sacred syllable is called the pranava, chanted at the start of mantras?",
+"o": [
+"Om",
+"Svaha",
+"Namah"
+],
+"a": 0,
+"e": "Om is the pranava, the primal sound that begins most mantras."
+},
+{
+"s": "veda",
+"q": "The Upanishads come at the end of the Vedas. What are they also called?",
+"o": [
+"Vedanta",
+"Vedanga",
+"Purana"
+],
+"a": 0,
+"e": "Vedanta means “the end (anta) of the Vedas”."
+},
+{
+"s": "veda",
+"q": "The Rigveda is arranged into books called mandalas. How many?",
+"o": [
+"Seven",
+"Ten",
+"Twelve"
+],
+"a": 1,
+"e": "The Rigveda has ten mandalas."
+},
+{
+"s": "sanskrit",
+"q": "In Sanskrit, pita means father. Which word means mother?",
+"o": [
+"Mata",
+"Bhrata",
+"Svasa"
+],
+"a": 0,
+"e": "Mata is mother; bhrata is brother and svasa is sister."
+},
+{
+"s": "sanskrit",
+"q": "Panini’s Ashtadhyayi describes all of Sanskrit grammar in about how many short rules (sutras)?",
+"o": [
+"About 400",
+"About 4,000",
+"About 40,000"
+],
+"a": 1,
+"e": "The Ashtadhyayi has close to 4,000 sutras in eight chapters."
+},
+{
+"s": "sanskrit",
+"q": "Sanskrit nouns have seven cases (vibhakti) plus the form used for calling someone. How many forms is that in all?",
+"o": [
+"Seven",
+"Eight",
+"Ten"
+],
+"a": 1,
+"e": "Seven vibhaktis plus sambodhana, the vocative, make eight."
+},
+{
+"s": "sanskrit",
+"q": "Vidyavana joins two Sanskrit words: vana means forest. What does vidya mean?",
+"o": [
+"Knowledge",
+"Water",
+"Victory"
+],
+"a": 0,
+"e": "Vidya means knowledge, so Vidyavana is “the forest of knowledge”."
+},
+{
+"s": "dharma",
+"q": "The four aims of life are dharma, artha, kama and one more. Which?",
+"o": [
+"Moksha",
+"Seva",
+"Yoga"
+],
+"a": 0,
+"e": "The four purusharthas: dharma, artha, kama and moksha (liberation)."
+},
+{
+"s": "dharma",
+"q": "What does ahimsa mean?",
+"o": [
+"Truthfulness",
+"Non-violence",
+"Charity"
+],
+"a": 1,
+"e": "Ahimsa is non-violence: not harming any living being."
+},
+{
+"s": "dharma",
+"q": "The Taittiriya Upanishad tells students at graduation: “Satyam vada, dharmam chara.” Satyam vada means “speak the truth”. What does dharmam chara mean?",
+"o": [
+"Practise dharma",
+"Respect elders",
+"Study daily"
+],
+"a": 0,
+"e": "Dharmam chara: walk the path of dharma, or practise right conduct."
+},
+{
+"s": "dharma",
+"q": "Which of the four ashramas is the householder stage?",
+"o": [
+"Brahmacharya",
+"Grihastha",
+"Vanaprastha"
+],
+"a": 1,
+"e": "Grihastha is the householder; brahmacharya is the student stage."
+},
+{
+"s": "sangeeta",
+"q": "How many notes are there in the saptak, Sa to Ni?",
+"o": [
+"Five",
+"Seven",
+"Twelve"
+],
+"a": 1,
+"e": "Sa, Re, Ga, Ma, Pa, Dha, Ni: seven swaras."
+},
+{
+"s": "sangeeta",
+"q": "Sa is short for which full name?",
+"o": [
+"Shadja",
+"Sargam",
+"Swara"
+],
+"a": 0,
+"e": "Sa stands for shadja, “born of six”, the base note."
+},
+{
+"s": "sangeeta",
+"q": "The tabla belongs to which family of instruments?",
+"o": [
+"String",
+"Wind",
+"Drum (avanaddha)"
+],
+"a": 2,
+"e": "Avanaddha vadya are instruments with a stretched skin, like tabla and mridangam."
+},
+{
+"s": "sangeeta",
+"q": "Which raga is traditionally sung in the evening, after sunset?",
+"o": [
+"Bhairav",
+"Yaman",
+"Todi"
+],
+"a": 1,
+"e": "Yaman is an evening raga; Bhairav and Todi are morning ragas."
+},
+{
+"s": "natya",
+"q": "Bharatanatyam, one of India’s classical dances, comes from which state?",
+"o": [
+"Tamil Nadu",
+"Odisha",
+"Kerala"
+],
+"a": 0,
+"e": "Bharatanatyam is from Tamil Nadu; Odissi is from Odisha."
+},
+{
+"s": "natya",
+"q": "In which state did Kathakali, with its painted green faces, begin?",
+"o": [
+"Kerala",
+"Gujarat",
+"Assam"
+],
+"a": 0,
+"e": "Kathakali comes from Kerala."
+},
+{
+"s": "natya",
+"q": "The nine moods of drama and dance are called what?",
+"o": [
+"Navagraha",
+"Navarasa",
+"Navaratri"
+],
+"a": 1,
+"e": "Navarasa: the nine rasas, like love, courage, wonder and peace."
+},
+{
+"s": "natya",
+"q": "In classical dance, hand gestures that tell a story are called what?",
+"o": [
+"Mudras",
+"Talas",
+"Ragas"
+],
+"a": 0,
+"e": "Mudras (hastas) are the hand gestures of dance."
+},
+{
+"s": "kavya",
+"q": "A cloud carries a message across India in which poem by Kalidasa?",
+"o": [
+"Meghaduta",
+"Raghuvamsha",
+"Gita Govinda"
+],
+"a": 0,
+"e": "Meghaduta, “the cloud messenger”, is by Kalidasa."
+},
+{
+"s": "kavya",
+"q": "Valmiki is honoured with which title, because he composed the first shloka?",
+"o": [
+"Adi kavi, the first poet",
+"Maharishi of music",
+"Raja kavi"
+],
+"a": 0,
+"e": "Valmiki is called adi kavi, the first poet."
+},
+{
+"s": "kavya",
+"q": "Who wrote the Gita Govinda, the songs of Radha and Krishna?",
+"o": [
+"Jayadeva",
+"Tulsidas",
+"Bana"
+],
+"a": 0,
+"e": "Jayadeva wrote the Gita Govinda in the 12th century."
+},
+{
+"s": "kavya",
+"q": "The common shloka metre, anushtubh, has how many syllables in each quarter line?",
+"o": [
+"Six",
+"Eight",
+"Eleven"
+],
+"a": 1,
+"e": "Anushtubh has four quarters (padas) of eight syllables each."
+},
+{
+"s": "vastu",
+"q": "The Sun Temple at Konark is built in the shape of what?",
+"o": [
+"A lotus",
+"A chariot",
+"A mountain"
+],
+"a": 1,
+"e": "Konark is a giant stone chariot for the Sun god, with carved wheels."
+},
+{
+"s": "vastu",
+"q": "The Kailasa temple at Ellora was made in a remarkable way. How?",
+"o": [
+"Carved from a single rock",
+"Built from bricks",
+"Made of wood"
+],
+"a": 0,
+"e": "It was carved downwards out of one huge rock cliff."
+},
+{
+"s": "vastu",
+"q": "In the vastu mandala, the open central zone of a house is called what?",
+"o": [
+"Brahmasthana",
+"Garbhagriha",
+"Shikhara"
+],
+"a": 0,
+"e": "The brahmasthana is the centre, traditionally kept open."
+},
+{
+"s": "vastu",
+"q": "The famous Chola bronze statues of Nataraja were made by which method?",
+"o": [
+"Lost-wax casting",
+"Stone carving",
+"Clay baking"
+],
+"a": 0,
+"e": "A wax model is covered in clay, the wax is melted out and bronze is poured in."
+},
+{
+"s": "ganita",
+"q": "Use the trick for numbers ending in 5: what is 25 × 25?",
+"o": [
+"525",
+"625",
+"650"
+],
+"a": 1,
+"e": "2 × 3 = 6, then add 25: 625."
+},
+{
+"s": "ganita",
+"q": "Who first gave clear rules for adding and subtracting with zero, in 628 CE?",
+"o": [
+"Brahmagupta",
+"Aryabhata",
+"Bhaskara II"
+],
+"a": 0,
+"e": "Brahmagupta’s Brahmasphutasiddhanta gave rules for zero."
+},
+{
+"s": "ganita",
+"q": "To multiply by 11, add the two digits and put the sum in the middle. What is 23 × 11?",
+"o": [
+"233",
+"253",
+"263"
+],
+"a": 1,
+"e": "2 + 3 = 5 goes in the middle: 253."
+},
+{
+"s": "ganita",
+"q": "Which mathematician wrote Lilavati, a book of number puzzles?",
+"o": [
+"Bhaskara II",
+"Panini",
+"Varahamihira"
+],
+"a": 0,
+"e": "Bhaskara II wrote Lilavati in the 12th century."
+},
+{
+"s": "jyotisha",
+"q": "How many nakshatras (lunar mansions) does Jyotisha count?",
+"o": [
+"12",
+"27",
+"36"
+],
+"a": 1,
+"e": "There are 27 nakshatras along the Moon’s path."
+},
+{
+"s": "jyotisha",
+"q": "How many rashis (zodiac signs) are there?",
+"o": [
+"7",
+"12",
+"27"
+],
+"a": 1,
+"e": "Twelve rashis, from Mesha to Meena."
+},
+{
+"s": "jyotisha",
+"q": "The bright, growing half of the lunar month is called what?",
+"o": [
+"Krishna paksha",
+"Shukla paksha",
+"Uttarayana"
+],
+"a": 1,
+"e": "Shukla paksha is the waxing half; krishna paksha the waning half."
+},
+{
+"s": "jyotisha",
+"q": "Aryabhata gave a value for pi (π) that is correct to four decimal places. Which?",
+"o": [
+"3.14",
+"3.1416",
+"3.1622"
+],
+"a": 1,
+"e": "Aryabhata’s value works out to 3.1416."
+},
+{
+"s": "darshana",
+"q": "How many classical (astika) darshanas, or schools of philosophy, are there?",
+"o": [
+"Four",
+"Six",
+"Nine"
+],
+"a": 1,
+"e": "Six: Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta."
+},
+{
+"s": "darshana",
+"q": "Who compiled the Yoga Sutras?",
+"o": [
+"Patanjali",
+"Kapila",
+"Gautama"
+],
+"a": 0,
+"e": "Patanjali compiled the Yoga Sutras."
+},
+{
+"s": "darshana",
+"q": "In Nyaya, knowledge gained directly through the senses is called what?",
+"o": [
+"Anumana",
+"Pratyaksha",
+"Shabda"
+],
+"a": 1,
+"e": "Pratyaksha is perception; anumana is inference."
+},
+{
+"s": "darshana",
+"q": "“Brahma satyam, jagan mithya” is a teaching linked with which great teacher?",
+"o": [
+"Adi Shankaracharya",
+"Chanakya",
+"Kalidasa"
+],
+"a": 0,
+"e": "Adi Shankaracharya taught Advaita Vedanta."
+},
+{
+"s": "itihasa",
+"q": "The Mahabharata is divided into how many books (parvas)?",
+"o": [
+"12",
+"18",
+"24"
+],
+"a": 1,
+"e": "Eighteen parvas, and the war itself lasted eighteen days."
+},
+{
+"s": "itihasa",
+"q": "Who was Rama’s father, the king of Ayodhya?",
+"o": [
+"Janaka",
+"Dasharatha",
+"Dhritarashtra"
+],
+"a": 1,
+"e": "King Dasharatha of Ayodhya."
+},
+{
+"s": "itihasa",
+"q": "Who spoke the Bhagavad Gita to Arjuna?",
+"o": [
+"Krishna",
+"Bhishma",
+"Vyasa"
+],
+"a": 0,
+"e": "Krishna, as Arjuna’s charioteer at Kurukshetra."
+},
+{
+"s": "itihasa",
+"q": "Bhishma took a terrible vow and earned his name. What was he called before?",
+"o": [
+"Devavrata",
+"Shantanu",
+"Vichitravirya"
+],
+"a": 0,
+"e": "He was Devavrata; “Bhishma” means “one of the terrible vow”."
+},
+{
+"s": "ayurveda",
+"q": "The three doshas are vata, pitta and which?",
+"o": [
+"Kapha",
+"Prana",
+"Ojas"
+],
+"a": 0,
+"e": "Vata, pitta and kapha are the three doshas."
+},
+{
+"s": "ayurveda",
+"q": "The ancient physician Sushruta is most famous for what?",
+"o": [
+"Surgery",
+"Astronomy",
+"Music"
+],
+"a": 0,
+"e": "The Sushruta Samhita describes many surgical methods."
+},
+{
+"s": "ayurveda",
+"q": "Tulsi, grown in many Indian homes, is also called what?",
+"o": [
+"Holy basil",
+"Neem",
+"Mint"
+],
+"a": 0,
+"e": "Tulsi is holy basil, valued in Ayurveda."
+},
+{
+"s": "ayurveda",
+"q": "What does dinacharya mean?",
+"o": [
+"Daily routine",
+"Seasonal food",
+"Herbal oil"
+],
+"a": 0,
+"e": "Dinacharya is the healthy daily routine; ritucharya is for seasons."
+},
+{
+"s": "yoga",
+"q": "In the common sequence, how many positions does Surya namaskar have?",
+"o": [
+"Eight",
+"Twelve",
+"Twenty"
+],
+"a": 1,
+"e": "Surya namaskar usually flows through twelve positions."
+},
+{
+"s": "yoga",
+"q": "Tadasana is named after what?",
+"o": [
+"A mountain",
+"A tree",
+"A boat"
+],
+"a": 0,
+"e": "Tada means mountain: stand tall and steady."
+},
+{
+"s": "yoga",
+"q": "What does dhyana mean?",
+"o": [
+"Meditation",
+"Breathing",
+"Diet"
+],
+"a": 0,
+"e": "Dhyana is meditation, the seventh limb of yoga."
+},
+{
+"s": "yoga",
+"q": "Pranayama is the practice of controlling what?",
+"o": [
+"The breath",
+"The diet",
+"The voice"
+],
+"a": 0,
+"e": "Pranayama trains and slows the breath."
+},
+{
+"s": "dhanurveda",
+"q": "What was the name of Arjuna’s mighty bow?",
+"o": [
+"Gandiva",
+"Pinaka",
+"Sharanga"
+],
+"a": 0,
+"e": "Arjuna’s bow was Gandiva; Pinaka is Shiva’s bow."
+},
+{
+"s": "dhanurveda",
+"q": "Gatka, a martial art with sticks and swords, comes from which state?",
+"o": [
+"Punjab",
+"Kerala",
+"Manipur"
+],
+"a": 0,
+"e": "Gatka is a Sikh martial art from Punjab."
+},
+{
+"s": "dhanurveda",
+"q": "Thang-ta, the art of the sword and spear, comes from which state?",
+"o": [
+"Manipur",
+"Rajasthan",
+"Goa"
+],
+"a": 0,
+"e": "Thang-ta is the martial art of Manipur."
+},
+{
+"s": "dhanurveda",
+"q": "Who was the guru of archery for both the Pandavas and the Kauravas?",
+"o": [
+"Dronacharya",
+"Parashurama",
+"Vishwamitra"
+],
+"a": 0,
+"e": "Dronacharya taught both families."
+},
+{
+"s": "artha",
+"q": "Chanakya, author of the Arthashastra, was also known by which name?",
+"o": [
+"Kautilya",
+"Kalidasa",
+"Kumarila"
+],
+"a": 0,
+"e": "Chanakya is also called Kautilya and Vishnugupta."
+},
+{
+"s": "artha",
+"q": "Who told the Panchatantra stories to teach wisdom to three princes?",
+"o": [
+"Vishnu Sharma",
+"Valmiki",
+"Vidura"
+],
+"a": 0,
+"e": "Vishnu Sharma used animal fables to teach the princes niti."
+},
+{
+"s": "artha",
+"q": "At which ancient centre of learning did Chanakya teach?",
+"o": [
+"Takshashila",
+"Nalanda",
+"Kashi"
+],
+"a": 0,
+"e": "Chanakya taught at Takshashila (Taxila)."
+},
+{
+"s": "artha",
+"q": "The Arthashastra says a kingdom stands on how many limbs (saptanga)?",
+"o": [
+"Five",
+"Seven",
+"Nine"
+],
+"a": 1,
+"e": "Saptanga: seven limbs, such as the king, ministers, land, fort, treasury, army and allies."
+}
+]

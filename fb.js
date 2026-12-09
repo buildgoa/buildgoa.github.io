@@ -187,7 +187,8 @@ async function boot() {
         get: async () => { const s = await F.getDoc(F.doc(fs, name, id)); return s.exists() ? s.data() : null; },
         set: async v => { v = clean(v); if (name === 'shishyas' || name === 'progress') { v.parent = user.uid; v.batch = v.kula && v.level ? v.kula + '-' + v.level : ''; } if (name === 'notes') v.parent = String(id).split('_')[0]; return F.setDoc(F.doc(fs, name, id), v); },
         del: async () => F.deleteDoc(F.doc(fs, name, id)),
-        upd: async v => F.updateDoc(F.doc(fs, name, id), clean(v))
+        upd: async v => F.updateDoc(F.doc(fs, name, id), clean(v)),
+        inc: async (field, n) => F.setDoc(F.doc(fs, name, id), { [field]: F.increment(n) }, { merge: true })
       }),
       onSnapshot: (cb, err) => F.onSnapshot(F.collection(fs, name), s => cb(snap(s)), err),
       where: (f, op, val) => ({ onSnapshot: (cb, err) => F.onSnapshot(F.query(F.collection(fs, name), F.where(f, op, val)), s => cb(snap(s)), err) })

@@ -6,7 +6,7 @@
 <title>Vidyavana Online Gurukul</title>
 <meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 60 illustrated chapters, daily sadhana and guru mentorship.">
 <meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
-<script src="config.js?v=7"></script>
+<script src="config.js?v=8"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
@@ -57,7 +57,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 .scene{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .scene{order:-1;width:min(100%,290px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><div class="links"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><div class="links"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -182,6 +182,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
  <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
  <p id="guestNote" class="gnote" hidden>Sign in free to unlock Parts 2–4 of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
+ <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
  <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
  <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
@@ -199,6 +200,13 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .chip{display:flex;width:100%;justify-content:space-between;gap:8px;padding:8px 0;min-height:40px;font:400 15px Mukta,sans-serif;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;color:var(--ink);text-align:left}.chip>span:last-child{white-space:nowrap;color:var(--mut)}
 .ginfo{font-size:13px;color:var(--mut);margin:-2px 0 6px}
 #detail:empty,#desk:empty{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--vana);color:#f6e7c1;padding:10px 18px;border-radius:99px;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:90vw;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.rankc{display:flex;gap:14px;align-items:center;background:var(--kc);color:#fff;border-radius:18px;padding:16px 18px}.rankc h3{margin:0 0 8px;color:#fff;font-size:22px}.rankc .rk{margin:0;font-size:14px;opacity:.9}.rankc .bar{margin:0 0 6px}.rsig{flex:none;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#f6e7c1}
+.motto{text-align:center;color:var(--mut);font-size:14px;margin:10px 0 0}.motto .dv{color:var(--saf);font-size:17px}
+.aajc{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.aajh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.aajc summary{cursor:pointer}.earn{margin:10px 0;padding-left:20px}
+.epic{border-color:var(--saf)}.cliff{font-family:Marcellus,serif;font-size:18px;color:var(--saf);margin:8px 0}
+.lbr{display:grid;grid-template-columns:30px minmax(0,1.3fr) 1fr 40px;gap:8px;align-items:center;padding:6px 0;font-size:14px}.lbr.me{font-weight:700}.lbs{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff}.lbb{height:10px;background:var(--saf2);border-radius:99px;overflow:hidden}.lbb i{display:block;height:100%}.lbr b{text-align:right}
+.ksig{color:#f6e7c1;opacity:.95}.kmotto{font-size:13.5px!important;opacity:.85}.kmotto .dv2{font-size:16px;color:var(--gold)}
 .wall{position:relative;max-height:9.5em;overflow:hidden}.wall:after{content:'';position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(transparent,var(--bg))}.wallbox{margin:8px 0 0;padding:18px;border-radius:16px;border:2px solid var(--saf);background:var(--card);display:grid;gap:6px;max-width:460px}.wallbox b{font-size:19px}
 .pv{position:fixed;inset:0;z-index:30;background:#e9e3d6;overflow-y:auto}.pvbar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:10px;background:var(--vana);z-index:2}.pvbar .ghost{background:transparent;color:#f6f1e6;border-color:rgba(246,241,230,.4)}#pvBody{max-width:980px;margin:0 auto;padding:18px 12px 40px}
 .cert{container-type:inline-size;aspect-ratio:297/210;background:#fffdf7;border:1.6cqw double var(--kc);padding:1.6cqw;color:#2a1d0e}.cin{height:100%;border:.25cqw solid #b8913f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2cqw 6cqw;gap:.6cqw}
@@ -359,8 +367,8 @@ input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!
 .chip{border-bottom:1px solid var(--line);transform:none!important;box-shadow:none!important;min-height:44px}.chip:hover{color:var(--saf)}
 footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
 </style>
-<script src="anim.js?v=7"></script>
-<script type="module" src="fb.js?v=7"></script>
+<script src="anim.js?v=8"></script>
+<script type="module" src="fb.js?v=8"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -439,7 +447,16 @@ const R=[
 const LV=p=>p>=75?'Uttama':p>=40?'Madhyama':'Prarambha';
 const first=s=>R.findIndex(x=>x.s===s&&x.t===1),deep=s=>[2,3].map(t=>R.findIndex(x=>x.s===s&&x.t===t));
 
-document.getElementById('kulaGrid').innerHTML=Object.values(K).map(k=>`<div class="kula" style="background:${k.c}"><div class="dv">${k.d}</div><h3>${k.n}</h3><b>${k.t}</b><p>${k.s.map(s=>S[s].n).join(', ')}. ${k.w}</p></div>`).join('');
+/* ---- kula houses: sigils and mottos ---- */
+const SIG={veda:'<path d="M24 8c5 7 9 11 9 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 3 3 4 5 4-2-4-2-8 0-12z"/><path d="M12 39h24M16 44h16"/>',
+ kala:'<path d="M24 12c4 5 5 11 0 20-5-9-4-15 0-20zM24 32c-6-1-12-5-14-12 6 0 11 4 14 12zM24 32c6-1 12-5 14-12-6 0-11 4-14 12z"/><path d="M12 39h24"/>',
+ ganita:'<path d="M24 6l3.5 10.5L38 13l-6 9 10 4-10 3 6 9-10.5-3.5L24 45l-3.5-10.5L10 38l6-9-10-3 10-4-6-9 10.5 3.5z"/><circle cx="24" cy="25.5" r="3"/>',
+ darshana:'<path d="M10 30c4 7 24 7 28 0zM38 30l5-3"/><path d="M24 26c-3-4-2-9 0-13 2 4 3 9 0 13z"/><path d="M18 41h12"/>',
+ ayu:'<path d="M12 38C12 20 22 10 38 10c0 16-10 26-26 28z"/><path d="M12 38L30 18M20 30h7M24 25v-6"/>',
+ kshatra:'<path d="M14 8c14 6 14 30 0 36"/><path d="M14 8v36"/><path d="M8 26h32M35 21l6 5-6 5"/>'};
+const sigil=(k,sz=44)=>`<svg class="sigil" width="${sz}" height="${sz}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIG[k]||''}</svg>`;
+const MOTTO={veda:['स्वाध्यायान्मा प्रमदः','Never neglect your own study'],kala:['सत्यं शिवं सुन्दरम्','Truth, goodness and beauty'],ganita:['गणितं मूर्धनि स्थितम्','Mathematics stands at the crown'],darshana:['तमसो मा ज्योतिर्गमय','Lead me from darkness to light'],ayu:['शरीरमाद्यं खलु धर्मसाधनम्','A healthy body is the first tool of dharma'],kshatra:['धर्मो रक्षति रक्षितः','Dharma protects those who protect it']};
+document.getElementById('kulaGrid').innerHTML=Object.entries(K).map(([id,k])=>`<div class="kula" style="background:${k.c}"><div class="dv">${k.d}</div><span class="ksig">${sigil(id,46)}</span><h3>${k.n}</h3><p class="kmotto"><span class="dv2">${MOTTO[id][0]}</span><br>${MOTTO[id][1]}</p><b>${k.t}</b><p>${k.s.map(s=>S[s].n).join(', ')}. ${k.w}</p></div>`).join('');
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const fresh=()=>({name:'',grp:'',q:ORDER.map(first),i:0,ans:{},top3:null,brk:false});
@@ -504,7 +521,7 @@ function barsOf(sj,t3){const subj={};ORDER.forEach(k=>{const v=(sj&&sj[k])||[0,0
 function result(){
  const r=calc(),k=K[r.kula];
  if(!st.saved){st.saved=Date.now();save();const keep=prog.enr&&K[prog.enr.kula];if(!keep){prog.kula=r.kula;prog.level=r.level;saveProg()}
-  push({uid:me||'',name:st.name,grp:st.grp,kula:keep?prog.enr.kula:r.kula,level:keep?prog.enr.level:r.level,pct:r.pct,prajna:r.prajna,top:r.top,top3:st.top3,subj:r.subj,via:prog.enr&&prog.enr.via||'path',enrolled:prog.enr?prog.enr.at:0,at:st.saved,...(keep?{suggest:{kula:r.kula,level:r.level}}:{})})}
+  push({uid:me||'',name:st.name,grp:st.grp,kula:keep?prog.enr.kula:r.kula,level:keep?prog.enr.level:r.level,pct:r.pct,prajna:r.prajna,top:r.top,top3:st.top3,subj:r.subj,via:prog.enr&&prog.enr.via||'path',enrolled:prog.enr?prog.enr.at:0,at:st.saved,...(keep?{suggest:{kula:r.kula,level:r.level}}:{})});award('join',20,'for finding your path')}
  box.innerHTML=`<p class="note">Result for ${esc(st.name)} · ${esc(st.grp)}</p>
  <div style="background:${k.c};color:#fff;border-radius:16px;padding:18px 20px;margin:8px 0 18px"><div class="dv" style="font-size:26px">${k.d}</div><div class="big">${k.n}</div><p style="margin:.3em 0 0">${r.level} batch · ${r.pct}% riddles correct · Prajna score ${r.prajna}/100</p></div>
  <p>Your strongest pull is towards <b>${S[r.top].n}</b>, followed by <b>${S[r.second].n}</b>. ${k.w} ${r.level==='Uttama'?'You are ready for deep texts and mentorship.':r.level==='Madhyama'?'Steady study with weekly reviews will take you far.':'Start with foundation stories and lessons; curiosity matters more than marks now.'}</p>
@@ -558,7 +575,7 @@ function rDirect(){
  const pct=Math.round(P/Math.max(1,M)*100),level=LV(pct),top=ks.slice().sort((a,b)=>by[b][0]/Math.max(1,by[b][1])-by[a][0]/Math.max(1,by[a][1]))[0],k=K[st.dk];
  if(!st.saved){st.saved=Date.now();save();const sub={};ORDER.forEach(s=>sub[s]=ks.includes(s)?[Math.round(by[s][0]/Math.max(1,by[s][1])*100),100]:[0,0]);
   const keep=prog.enr&&K[prog.enr.kula];if(!keep){prog.kula=st.dk;prog.level=level;saveProg()}
-  push({uid:me||'',name:st.name,grp:st.grp,kula:keep?prog.enr.kula:st.dk,level:keep?prog.enr.level:level,pct:Math.round(C/st.q.length*100),prajna:pct,top,top3:[top],subj:sub,via:prog.enr&&prog.enr.via||'direct',enrolled:prog.enr?prog.enr.at:0,at:st.saved,...(keep?{suggest:{kula:st.dk,level}}:{})})}
+  push({uid:me||'',name:st.name,grp:st.grp,kula:keep?prog.enr.kula:st.dk,level:keep?prog.enr.level:level,pct:Math.round(C/st.q.length*100),prajna:pct,top,top3:[top],subj:sub,via:prog.enr&&prog.enr.via||'direct',enrolled:prog.enr?prog.enr.at:0,at:st.saved,...(keep?{suggest:{kula:st.dk,level}}:{})});award('join',20,'for finding your path')}
  box.innerHTML=`<p class="note">Placement for ${esc(st.name)} · ${esc(st.grp)}</p>
  <div style="background:${k.c};color:#fff;border-radius:16px;padding:18px 20px;margin:8px 0 18px"><div class="dv" style="font-size:26px">${k.d}</div><div class="big">${k.n}</div><p style="margin:.3em 0 0">${level} batch · ${C} of ${st.q.length} riddles correct</p></div>
  <p>${level==='Uttama'?'You already know a lot here. Your batch goes into deep texts and mentorship.':level==='Madhyama'?'A good base. Your batch studies steadily with weekly guru reviews.':'A fresh start. Your batch begins with foundation stories and lessons, where curiosity matters more than marks.'} Your guru can move you if another batch suits you better.</p>
@@ -591,12 +608,12 @@ function streaks(days){days=days||{};const full=k=>Array.isArray(days[k])&&days[
  let best=0,run=0;for(let n=400;n>=0;n--){if(full(dayN(n))){run++;best=Math.max(best,run)}else run=0}return {cur,best}}
 
 /* ---- tabs ---- */
-const TABS=[['pariksha','Enroll'],['foundation','Foundation'],['sadhana','Sadhana'],['recite','Recitation'],['guru','My guru']];
+const TABS=[['aaj','Today'],['pariksha','Enroll'],['foundation','Foundation'],['sadhana','Sadhana'],['recite','Recitation'],['guru','My guru']];
 const tabsEl=document.getElementById('tabs');
 tabsEl.innerHTML=TABS.map(([id,t])=>`<button role="tab" data-t="${id}" aria-selected="false">${t}</button>`).join('');
 let curTab='pariksha';
 function show(t,scroll){curTab=t;TABS.forEach(([id])=>{document.getElementById(id).hidden=id!==t;tabsEl.querySelector(`[data-t="${id}"]`).setAttribute('aria-selected',String(id===t))});
- ({foundation:rFnd,sadhana:rSad,recite:rRec,guru:rGur}[t]||(()=>{}))();
+ ({aaj:rAaj,foundation:rFnd,sadhana:rSad,recite:rRec,guru:rGur}[t]||(()=>{}))();
  if(scroll)document.getElementById('shishya').scrollIntoView({block:'start'})}
 tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 function route(){const h=location.hash.slice(1);
@@ -630,7 +647,7 @@ function rFnd(){const el=document.getElementById('fnd');if(gate(el,rFnd))return;
   return `<div class="ls${d?' done':''}${lock?' lock':''}"><h4><span>${i+1}. ${t}</span><span class="note">${d?'Done':lock?'Locked':''}</span></h4>${i===open&&!lock?`<p>${b}</p><p style="font-weight:600;margin-bottom:8px">${q}</p><div class="opts">${o.map((x,j)=>`<button class="opt" data-l="${i}" data-j="${j}">${x}</button>`).join('')}</div>${fMsg?`<p class="note" style="margin-top:8px">${fMsg}</p>`:''}`:d?`<button class="ghost" data-open="${i}" style="margin-top:8px;min-height:36px;padding:6px 12px">Read again</button>`:''}</div>`}).join('');
  if(next<0){const k=prog.kula&&K[prog.kula];h=`<div style="background:var(--saf2);border-radius:14px;padding:16px;margin-bottom:12px"><h3>Upanayana complete</h3>${k?`<p style="margin:0">Your ${k.n} study path is open:</p><ol>${PATHS[prog.kula].map(p=>`<li>${p}</li>`).join('')}</ol>`:'<p>Enroll in a kula to open its study path.</p><p><a class="btn" href="#pariksha">Enroll</a></p>'}</div>`+h}
  el.innerHTML=h;
- el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,j=+b.dataset.j;if(j===LESSONS[i][4]){prog.found[i]=1;if(!prog.foundAt&&LESSONS.every((_,n)=>prog.found[n]))prog.foundAt=Date.now();fOpen=null;fMsg='';saveProg()}else fMsg='Not quite. Read the lesson again and try once more.';rFnd()});
+ el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l,j=+b.dataset.j;if(j===LESSONS[i][4]){if(!prog.found[i])setTimeout(()=>award('found:'+i,5,'for the lesson'),0);prog.found[i]=1;if(!prog.foundAt&&LESSONS.every((_,n)=>prog.found[n]))prog.foundAt=Date.now();fOpen=null;fMsg='';saveProg()}else fMsg='Not quite. Read the lesson again and try once more.';rFnd()});
  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{fOpen=+b.dataset.open;fMsg='';rFnd()});
 }
 
@@ -641,7 +658,7 @@ function rSad(){const el=document.getElementById('sad');if(gate(el,rSad))return;
  el.innerHTML=`<div class="stat"><div><b>${s.cur}</b><span>day streak</span></div><div><b>${s.best}</b><span>best streak</span></div><div><b>${today.length}/6</b><span>done today</span></div></div>
  ${TASKS.map(([id,n,d])=>`<button class="task${today.includes(id)?' on':''}" data-k="${id}" aria-pressed="${today.includes(id)}"><span class="bx"></span><span><b>${n}</b><small>${d}</small></span></button>`).join('')}
  <p style="margin:16px 0 0;font-weight:600">Last 14 days</p><div class="days">${Array.from({length:14},(_,i)=>{const k=dayN(13-i),n=(prog.days[k]||[]).length;return `<i class="${n>=4?'f':n?'p':''}" title="${k}: ${n} of 6"></i>`}).join('')}</div><div class="meta"><span>2 weeks ago</span><span>Today</span></div>`;
- el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const a=prog.days[t]||[],k=b.dataset.k;prog.days[t]=a.includes(k)?a.filter(x=>x!==k):[...a,k];saveProg();rSad()});
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const a=prog.days[t]||[],k=b.dataset.k;prog.days[t]=a.includes(k)?a.filter(x=>x!==k):[...a,k];saveProg();if(prog.days[t].length>=4)award('sad:'+t,10,'for a full sadhana day');rSad()});
 }
 
 /* ---- recitation practice ---- */
@@ -705,7 +722,7 @@ async function playShloka(mode){const s=curSL();stopPlay();if(!SYN)return;const 
  for(let i=0;i<parts.length;i++){if(tok!==rPlayTok)return;setPlayMsg(`<b>Listen</b> · line ${i+1} of ${parts.length}<br><span class="dv">${esc(parts[i])}</span>`);
   const ms=await chant(parts[i],tok);if(tok!==rPlayTok)return;await wait(250,tok);setPlayMsg(`<b style="color:var(--saf)">Your turn: say it</b> · line ${i+1} of ${parts.length}<br><span class="dv">${esc(parts[i])}</span>`);await wait(Math.max(2200,ms*1.3),tok)}
  if(tok===rPlayTok){rPlay=null;rRec();setPlayMsg('Well done. Now hide the text and recite it all from memory.')}}
-function finish(text){const w=grade(curSL().ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
+function finish(text){const w=grade(curSL().ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();if(pct>=90)award('rec90:'+rSel,15,'for your recitation');rRec()}
 function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const s=curSL(),best=prog.recite[s.id];if(s.id!==rSel)rSel=s.id;
  el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.audio||x.yt?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
@@ -792,6 +809,9 @@ function openBatch(key){const [kid,lv]=key.split('-'),bt=batches[key]||{};
 document.getElementById('sampleBtn').onclick=e=>{sample=!sample;e.currentTarget.textContent=sample?'Hide the sample class':'Show a sample class';draw()};
 const rows=s=>docsOf(s).map(x=>x[1]).filter(x=>x&&x.name&&K[x.kula]);
 function merge(cp){Object.assign(prog.found,cp.found||{});
+ if(cp.pts&&(Number(cp.pts.total)||0)>((prog.pts&&Number(prog.pts.total))||0))prog.pts=cp.pts;
+ if(cp.dr&&(!prog.dr||(cp.dr.last||'')>(prog.dr.last||'')))prog.dr=cp.dr;
+ if(cp.ep&&(Number(cp.ep.done)||0)>((prog.ep&&Number(prog.ep.done))||0))prog.ep=cp.ep;
  Object.entries(cp.days||{}).forEach(([k,v])=>{if(Array.isArray(v))prog.days[k]=[...new Set([...(prog.days[k]||[]),...v])]});
  Object.entries(cp.recite||{}).forEach(([k,v])=>{prog.recite[k]=Math.max(prog.recite[k]||0,Number(v)||0)});
  Object.entries(cp.read||{}).forEach(([k,v])=>{if(S[String(k).split('-')[0]]&&v){const o=prog.read[k];if(!o||(Number(v.q)||0)>(Number(o.q)||0))prog.read[k]={at:Number(v.at)||0,q:Number(v.q)||0}}});
@@ -825,6 +845,7 @@ async function useStore(d,u){
   db.collection('shishyas').onSnapshot(s=>{cloud=rows(s);acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in the class.`:'No students have finished the path finder yet.';draw()},()=>{acS.textContent=local0});
   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
  }else if(!guru)acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
+ if(prog.kula&&curTab==='pariksha'&&!/^#(pariksha|direct)$/.test(location.hash))curTab='aaj';
  draw();drawSubs();show(curTab);drawDesk();
  if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
 }
@@ -967,7 +988,7 @@ function reportHTML(p,name,kula,level,note,rec){p=p||{};const s=streaks(p.days),
  const bd=badgesOf(p),next=k?k.s.find(sb=>partsOf(p,sb).length<4):null,nx=next?`${S[next].n}, ${partsOf(p,next).length?'Part '+(partsOf(p,next).length+1):'the introduction'}`:'';
  return `<div class="rep"><div class="rhead"><div><p class="corg">Vidyavana Online Gurukul</p><h1>Progress report</h1><p><b>${esc(name)}</b>${k?' · '+k.n+' · '+esc(level)+' batch':''}</p></div><div class="rmo">${mo.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<br><small>Prepared ${esc(fmtD(Date.now()))}</small></div></div>
  ${rec?`<p class="note">${rec.via==='direct'?'Enrolled directly':'Joined through the path finder'}${rec.enrolled?' · enrolled '+esc(fmtD(rec.enrolled)):''}</p>`:p.enr?`<p class="note">Enrolled ${esc(fmtD(p.enr.at))}</p>`:''}
- <div class="stat"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation lessons</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>parts completed</span></div><div><b>${monthDays}</b><span>full sadhana days this month</span></div><div><b>${s.cur} / ${s.best}</b><span>current / best streak</span></div></div>
+ <div class="stat"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation lessons</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>parts completed</span></div><div><b>${monthDays}</b><span>full sadhana days this month</span></div><div><b>${s.cur} / ${s.best}</b><span>current / best streak</span></div><div><b>${(p.pts&&Number(p.pts.total))||0}</b><span>points · ${rankOf((p.pts&&Number(p.pts.total))||0).r[1]}</span></div></div>
  <h3>Subjects</h3>${rows?`<table class="rtab"><thead><tr><th>Subject</th><th>Parts</th><th>Quiz score</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="note">No subject parts completed yet.</p>'}
  ${rc?`<h3>Recitation</h3><ul>${rc}</ul>`:''}
  ${bd.length?`<h3>Badges</h3><p>${bd.map(([i,t])=>`<span class="badge">${i} ${esc(t)}</span>`).join(' ')}</p>`:''}
@@ -1056,6 +1077,65 @@ function wireShl(el){recUI();const w=document.getElementById('shW');if(w)w.oncha
    await db.collection('shlokas').doc(id('s')).set({n,dv,ro,m:mn,batch:b,yt,audio,guru:gname,for:bi?bi.id:'',by:myEmail,status:isAdmin?'approved':'pending',at:Date.now()});
    recClear();deskFlash=isAdmin?'Published. Students see it in Recitation.':'Sent. The Acharya will check it before students see it.';f.reset();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();drawDesk(1)}
   catch(x){m.textContent='Could not save. Please check your connection.'}}}
+/* ---- points, ranks, daily riddle, epic series, kula leaderboard ---- */
+const RANKS=[[0,'Shishya','शिष्य'],[150,'Vidyarthi','विद्यार्थी'],[400,'Sadhaka','साधक'],[900,'Vidvan','विद्वान्'],[1800,'Pandita','पण्डित']];
+const wkKey=(d=new Date())=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return 'w'+y+'-'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')};
+const dayNo=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+function pts(){const P=prog.pts=prog.pts||{};P.total=Number(P.total)||0;P.log=P.log||{};P.wn=Number(P.wn)||0;P.wk=P.wk||'';return P}
+function rankOf(n){let r=RANKS[0],nx=RANKS[1];RANKS.forEach((x,i)=>{if(n>=x[0]){r=x;nx=RANKS[i+1]||null}});return {r,nx}}
+let toastT=null;
+function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2800)}
+function backfill(){const P=pts();if(P.init)return;P.init=1;let n=0;const add=(k,v)=>{if(!P.log[k]){P.log[k]=1;n+=v}};
+ Object.entries(prog.read||{}).forEach(([k,v])=>add('read:'+k,10+5*(Number(v&&v.q)||0)));Object.keys(prog.found||{}).forEach(i=>add('found:'+i,5));
+ Object.entries(prog.days||{}).forEach(([d,v])=>{if(Array.isArray(v)&&v.length>=4)add('sad:'+d,10)});Object.entries(prog.recite||{}).forEach(([k,v])=>{if(Number(v)>=90)add('rec90:'+k,15)});
+ P.total+=n;saveProg()}
+function award(key,n,why){backfill();const P=pts();if(P.log[key])return 0;n=Math.max(1,Math.min(30,Math.round(n)));const before=rankOf(P.total).r;P.log[key]=1;P.total+=n;const w=wkKey();if(P.wk!==w){P.wk=w;P.wn=0}P.wn+=n;saveProg();
+ if(cloudMode&&db&&me&&K[prog.kula]){try{Promise.resolve(db.collection('kulaPoints').doc(w).inc(prog.kula,n)).then(()=>{lbAt=0;if(curTab==='aaj')drawLB()}).catch(()=>{})}catch(e){}}
+ const after=rankOf(P.total).r;toast(after!==before?`🎉 New rank: ${after[1]} (${after[2]})!`:`+${n} points${why?' '+why:''}${K[prog.kula]?' · '+K[prog.kula].n:''}`);return n}
+let DR=null,EP=null,epOpen=false,epPick=-1;
+const loadJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
+function drToday(){const n=DR.length,h=i=>((i+7)*2654435761>>>0)%1000003,perm=[...Array(n).keys()].sort((a,b)=>h(a)-h(b));return perm[dayNo()%n]}
+function drState(){const s=prog.dr=prog.dr||{};s.days=s.days||{};s.streak=Number(s.streak)||0;s.best=Number(s.best)||0;return s}
+function epState(){const s=prog.ep=prog.ep||{};s.done=Number(s.done)||0;s.at=s.at||'';return s}
+function epToday(){const s=epState(),t=dk(new Date());if(s.done>=EP.eps.length)return {end:true};if(s.done&&s.at===t)return {wait:true,last:EP.eps[s.done-1],next:EP.eps[s.done]};return {n:s.done+1,e:EP.eps[s.done]}}
+function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();
+ if(!DR||!EP){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),loadJ('content/ramayana.json')]).then(([a,b])=>{DR=a;EP=b;if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
+ const P=pts(),{r,nx}=rankOf(P.total),k=K[prog.kula],t=dk(new Date()),wn=P.wk===wkKey()?P.wn:0;
+ const pct=nx?Math.round((P.total-r[0])/(nx[0]-r[0])*100):100;
+ const ds=drState(),di=drToday(),dq=DR[di],da=ds.days[t];
+ const et=epToday();
+ el.innerHTML=`<div class="rankc" style="--kc:${k?k.c:'#1d4a35'}"><span class="rsig">${k?sigil(prog.kula,48):'<span class="dv" style="font-size:30px">वि</span>'}</span><div style="flex:1;min-width:0"><p class="rk">${k?esc(k.n):'Join a kula to earn points for it'}</p><h3><span class="dv">${r[2]}</span> · ${r[1]}</h3>
+  <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:#f6e7c1"></i></div><p class="rk">${P.total} points${nx?` · ${nx[0]-P.total} more to become ${nx[1]}`:' · the highest rank'}${k?` · ${wn} for your kula this week`:''}</p></div></div>
+ ${k?`<p class="motto"><span class="dv">${MOTTO[prog.kula][0]}</span> · ${MOTTO[prog.kula][1]}</p>`:''}
+ <div class="aajc"><div class="aajh"><b>🧩 Riddle of the day</b><span class="note">${ds.streak?`🔥 ${ds.streak}-day streak`:''}</span></div>
+  <span class="tag" style="background:${K[S[dq.s].k].c};margin:6px 0 0">${S[dq.s].n}</span><p class="q" style="font-size:18px">${esc(dq.q)}</p>
+  <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${da?`<p class="note" style="margin:10px 0 0"><b style="color:var(${da[1]===dq.a?'--ok':'--bad'})">${da[1]===dq.a?'Correct!':'Not quite.'}</b> ${esc(dq.e)} A new riddle comes tomorrow.</p>`:''}</div>
+ <div class="aajc epic"><div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div>
+  ${et.end?`<p>You have finished the whole Ramayana. 🎉 The Mahabharata series is coming next.</p>`
+  :et.wait?`<p><b>Today’s episode is done.</b></p><p class="cliff">“${esc(et.last.cl)}”</p><p class="note">Tomorrow: Episode ${epState().done+1}, <b>${esc(et.next.t)}</b>. Come back to find out what happens!</p>`
+  :et.n>2&&guestWall()?`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">Sign in free to keep following the story.</p><p><button class="abtn" id="epG" style="max-width:320px"><span class="gmark">G</span> Continue with Google</button></p>`
+  :epOpen?`<p class="note" style="margin:0">Episode ${et.n}</p><h3 style="margin:2px 0 8px">${esc(et.e.t)}</h3>${et.e.b.map(x=>`<p>${esc(x)}</p>`).join('')}
+   <div class="fb"><b>${esc(et.e.q)}</b><div class="opts" style="margin-top:8px">${et.e.o.map((o,j)=>`<button class="opt${epPick>=0?(j===et.e.a?' ok':j===epPick?' no':''):''}" data-ep="${j}"${epPick>=0?' disabled':''}>${esc(o)}</button>`).join('')}</div>
+   ${epPick>=0?`<p class="cliff" style="margin-top:12px">“${esc(et.e.cl)}”</p><p><button id="epDone">${et.n<EP.eps.length?'Finish today’s episode':'Finish the Ramayana'}</button></p>`:''}</div>`
+  :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question.</p><p><button id="epGo">Read today’s episode</button></p>`}</div>
+ <div class="aajc"><div class="aajh"><b>🏆 Kula leaderboard · this week</b></div><div id="lb"><p class="note">Loading…</p></div></div>
+ <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Today’s episode: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
+ el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
+  const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
+ const go=document.getElementById('epGo');if(go)go.onclick=()=>{epOpen=true;epPick=-1;rAaj()};
+ el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{epPick=+b.dataset.ep;rAaj()});
+ const dn=document.getElementById('epDone');if(dn)dn.onclick=()=>{const s=epState();award('ep:'+EP.id+':'+et.n,8,'for the episode');s.done=et.n;s.at=t;saveProg();epOpen=false;epPick=-1;rAaj();el.scrollIntoView({block:'start'})};
+ const eg=document.getElementById('epG');if(eg)eg.onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():0;
+ drawLB()}
+let lbCache=null,lbAt=0;
+async function drawLB(){const box=document.getElementById('lb');if(!box)return;
+ if(!(cloudMode&&db&&me)){box.innerHTML='<p class="note">Sign in to see which kula is leading this week.</p>';return}
+ try{if(!lbCache||Date.now()-lbAt>60000){const w=wkKey(),pw=wkKey(new Date(Date.now()-7*864e5));const [a,b]=await Promise.all([db.collection('kulaPoints').doc(w).get(),db.collection('kulaPoints').doc(pw).get()]);lbCache=[one(a)||{},one(b)||{}];lbAt=Date.now()}
+  const [a,b]=lbCache,rows=Object.keys(K).map(k=>[k,Number(a[k])||0]).sort((x,y)=>y[1]-x[1]),max=Math.max(1,...rows.map(x=>x[1])),lw=Object.keys(K).map(k=>[k,Number(b[k])||0]).sort((x,y)=>y[1]-x[1])[0];
+  if(!document.getElementById('lb'))return;
+  document.getElementById('lb').innerHTML=(lw[1]?`<p class="hint" style="margin-top:0">Last week’s champions: <b>${K[lw[0]].n}</b> with ${lw[1]} points</p>`:'')+rows.map(([k,n],i)=>`<div class="lbr${k===prog.kula?' me':''}"><span class="lbs" style="background:${K[k].c}">${sigil(k,24)}</span><span class="lbn">${i+1}. ${K[k].n}${k===prog.kula?' (yours)':''}</span><span class="lbb"><i style="width:${n/max*100}%;background:${K[k].c}"></i></span><b>${n}</b></div>`).join('')+'<p class="note">The race resets every Monday.</p>'}
+ catch(e){box.innerHTML='<p class="note">The leaderboard could not load.</p>'}}
 /* ---- subject reader ---- */
 let tts=null;window.VV_NARR=!!store.get('vv2-narr');
 const sayClean=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/×/g,' times ').replace(/[−–]/g,' minus ').replace(/→/g,' becomes ').replace(/°/g,' degrees').replace(/~/g,'about ').replace(/=/g,' equals ').replace(/[“”]/g,'').replace(/([.!?])\s*\(([^)]*)\)/g,'$1 $2.').replace(/\s*\(([^)]*)\)/g,', $1,').replace(/\s+/g,' ');
@@ -1146,14 +1226,14 @@ function drawQuiz(d){
  box.innerHTML=d.quiz.map((q,i)=>{const a=rdQ[i];return `<div class="rqq"><p class="rqt">${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt${a!=null&&j===q.a?' ok':a===j?' no':''}" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="note" style="margin:8px 0 0"><b style="color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+
  (n===d.quiz.length?`<div class="rdone"><b>${score} of ${d.quiz.length} correct.</b> ${score===3?'Excellent!':'Well done for finishing.'} ${p<PARTS?`Part ${p+1} is now unlocked.`:'You have completed this subject’s course.'} <button class="ghost" id="rqAgain" style="margin-left:6px;min-height:38px;padding:8px 14px">Try the quiz again</button></div>`:'');
  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rdQ[+b.dataset.q]=+b.dataset.j;
-  if(Object.keys(rdQ).length===d.quiz.length){const sc=d.quiz.filter((q,i)=>rdQ[i]===q.a).length;const old=prog.read[d.id];const first=!old;prog.read[d.id]={at:Date.now(),q:Math.max(sc,old?Number(old.q)||0:0)};saveProg();
+  if(Object.keys(rdQ).length===d.quiz.length){const sc=d.quiz.filter((q,i)=>rdQ[i]===q.a).length;const old=prog.read[d.id];const first=!old;prog.read[d.id]={at:Date.now(),q:Math.max(sc,old?Number(old.q)||0:0)};saveProg();award('read:'+d.id,10+5*sc,'for finishing the part');
    if(first){const sid=subOf(d.id),pp=partOf(d.id);const cpn=rdBody.querySelector('.cpath');if(cpn)cpn.outerHTML=pathNav(sid,pp);wirePath();const nb=document.getElementById('rdNext');if(nb&&pp<PARTS){nb.disabled=false;nb.textContent=`Next: Part ${pp+1} →`}}}
   drawQuiz(d)});
  const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
 }
 
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
-draw();drawSubs();render();show('pariksha');route();connect();
+draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
 
 }
 </script>
