@@ -1,0 +1,100 @@
+{
+ "title": "Dharma for the Earth",
+ "intro": [
+  "Indian traditions often treat the Earth as a mother and nature as sacred. Caring for rivers, forests and animals is part of dharma.",
+  "This ancient idea has inspired brave environmental movements, even in modern times."
+ ],
+ "ideas": [
+  {
+   "t": "Mother Earth",
+   "b": "The Bhumi Sukta of the Atharvaveda says: “Mātā bhūmiḥ putro ahaṃ pṛthivyāḥ”, the Earth is my mother, I am her child. It asks forgiveness for digging into her."
+  },
+  {
+   "t": "Sacred groves",
+   "b": "Across India, villages protect sacred groves called devrai in Maharashtra, deorai in Goa, kavu in Kerala and sarna in Jharkhand. No tree may be cut there, so they shelter rare plants and animals."
+  },
+  {
+   "t": "The Bishnois of Khejarli",
+   "b": "In 1730, in Rajasthan, Amrita Devi and hundreds of Bishnois hugged khejri trees to stop them being cut, and gave their lives. Their community still protects trees and blackbuck today."
+  },
+  {
+   "t": "Chipko",
+   "b": "In the 1970s, villagers in the Himalayas, many of them women, hugged trees to stop logging. The Chipko movement became famous around the world."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Caring for the Earth",
+  "items": [
+   {
+    "y": "Vedic age",
+    "t": "The Bhumi Sukta: Earth is my mother",
+    "c": "Vedic age: The Bhumi Sukta: Earth is my mother."
+   },
+   {
+    "y": "For centuries",
+    "t": "Villages protect sacred groves",
+    "c": "For centuries: Villages protect sacred groves."
+   },
+   {
+    "y": "1730",
+    "t": "The Bishnois of Khejarli hug the khejri trees",
+    "c": "1730: The Bishnois of Khejarli hug the khejri trees."
+   },
+   {
+    "y": "1970s",
+    "t": "Chipko in the Himalayas",
+    "c": "1970s: Chipko in the Himalayas."
+   },
+   {
+    "y": "Today",
+    "t": "You can protect your local trees",
+    "c": "Today: You can protect your local trees."
+   }
+  ],
+  "end": "An ancient idea, still alive: the Earth is our mother, and we are her children."
+ },
+ "example": {
+  "t": "A sacred grove near you",
+  "b": "Goa still has many deorai, sacred groves often dedicated to a local deity. Because no one cuts them, they hold some of the oldest trees and richest wildlife in the area."
+ },
+ "try": {
+  "t": "Adopt a tree",
+  "b": "Choose one tree near your home. Learn its name, water it in summer, and visit it every week for a month. Draw it, and note the birds and insects that live in it."
+ },
+ "quiz": [
+  {
+   "q": "What does “mātā bhūmiḥ” mean?",
+   "o": [
+    "The Earth is my mother",
+    "The sky is my father",
+    "The river is holy"
+   ],
+   "a": 0,
+   "e": "From the Atharvaveda’s Bhumi Sukta."
+  },
+  {
+   "q": "Who gave their lives to save khejri trees in 1730?",
+   "o": [
+    "Amrita Devi and the Bishnois",
+    "The Chipko women",
+    "Ashoka’s soldiers"
+   ],
+   "a": 0,
+   "e": "The Bishnois of Khejarli."
+  },
+  {
+   "q": "What is a sacred grove?",
+   "o": [
+    "A protected patch of forest where no tree is cut",
+    "A temple garden for flowers only",
+    "A farm"
+   ],
+   "a": 0,
+   "e": "Villagers protect it as sacred."
+  }
+ ],
+ "id": "dharma-8",
+ "subject": "dharma",
+ "part": 8
+}

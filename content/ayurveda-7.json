@@ -1,0 +1,97 @@
+{
+ "title": "Charaka and Sushruta",
+ "intro": [
+  "Two great texts form the foundation of Ayurveda: the Charaka Samhita and the Sushruta Samhita. Both were compiled more than 1,500 years ago, building on even older teachings.",
+  "They show physicians who observed carefully, reasoned clearly and cared deeply for their patients."
+ ],
+ "note": "This chapter is about history. It is not medical advice. For any illness or injury, see a qualified doctor.",
+ "ideas": [
+  {
+   "t": "Charaka: the physician",
+   "b": "The Charaka Samhita focuses on internal medicine: causes of disease, diagnosis by examining the patient, diet, and the duties of a good physician."
+  },
+  {
+   "t": "Sushruta: the surgeon",
+   "b": "The Sushruta Samhita describes surgery in remarkable detail, with more than a hundred instruments, and methods for stitching wounds and setting bones."
+  },
+  {
+   "t": "Reconstructing the nose",
+   "b": "Sushruta described rebuilding a damaged nose using a flap of skin from the cheek or forehead. Surgeons today honour him as a pioneer of plastic surgery."
+  },
+  {
+   "t": "The physician’s promise",
+   "b": "Charaka asks physicians to treat patients with compassion, keep their secrets and never harm them for money, much like the doctor’s oath today."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Charaka Samhita",
+  "b": "Sushruta Samhita",
+  "items": [
+   {
+    "a": "The physician",
+    "b": "The surgeon",
+    "c": "Charaka is the physician’s book; Sushruta is the surgeon’s."
+   },
+   {
+    "a": "Internal medicine",
+    "b": "Surgery",
+    "c": "Charaka focuses on internal medicine; Sushruta on surgery."
+   },
+   {
+    "a": "Diet and diagnosis",
+    "b": "Over 100 instruments",
+    "c": "Charaka teaches diet and diagnosis; Sushruta describes over a hundred instruments."
+   },
+   {
+    "a": "The doctor’s duties",
+    "b": "Rebuilding the nose",
+    "c": "Charaka sets out a doctor’s duties; Sushruta describes rebuilding the nose."
+   }
+  ],
+  "end": "Two great books, one aim: to heal with skill and compassion."
+ },
+ "example": {
+  "t": "Practising on vegetables",
+  "b": "Sushruta told students to practise cuts and stitches on gourds, melons and leather before ever touching a patient. Medical students today still practise on models first."
+ },
+ "try": {
+  "t": "Thank a healer",
+  "b": "Find out about a doctor, nurse or health worker in your community. What do they do in a day? Write them a short thank-you note."
+ },
+ "quiz": [
+  {
+   "q": "Which text is famous for surgery?",
+   "o": [
+    "Sushruta Samhita",
+    "Charaka Samhita",
+    "Arthashastra"
+   ],
+   "a": 0,
+   "e": "Sushruta Samhita."
+  },
+  {
+   "q": "What did Sushruta’s students practise on first?",
+   "o": [
+    "Gourds, melons and leather",
+    "Each other",
+    "Nothing"
+   ],
+   "a": 0,
+   "e": "Fruit, vegetables and leather."
+  },
+  {
+   "q": "What is Sushruta honoured as a pioneer of?",
+   "o": [
+    "Plastic surgery",
+    "Astronomy",
+    "Music"
+   ],
+   "a": 0,
+   "e": "Plastic surgery."
+  }
+ ],
+ "id": "ayurveda-7",
+ "subject": "ayurveda",
+ "part": 7
+}

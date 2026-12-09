@@ -64,5 +64,48 @@
  ],
  "id": "artha-5",
  "subject": "artha",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "The six policies",
+  "items": [
+   {
+    "t": "Sandhi",
+    "s": "peace treaty",
+    "c": "Sandhi: peace treaty.",
+    "d": "सन्धि"
+   },
+   {
+    "t": "Vigraha",
+    "s": "hostility",
+    "c": "Vigraha: hostility.",
+    "d": "विग्रह"
+   },
+   {
+    "t": "Asana",
+    "s": "waiting and watching",
+    "c": "Asana: waiting and watching.",
+    "d": "आसन"
+   },
+   {
+    "t": "Yana",
+    "s": "marching out",
+    "c": "Yana: marching out.",
+    "d": "यान"
+   },
+   {
+    "t": "Samshraya",
+    "s": "seeking an ally",
+    "c": "Samshraya: seeking an ally.",
+    "d": "संश्रय"
+   },
+   {
+    "t": "Dvaidhibhava",
+    "s": "double policy",
+    "c": "Dvaidhibhava: double policy.",
+    "d": "द्वैधीभाव"
+   }
+  ],
+  "end": "Kautilya’s six choices: pick the one that suits the moment and your strength."
+ }
 }

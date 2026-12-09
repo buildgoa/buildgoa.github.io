@@ -64,5 +64,42 @@
  ],
  "id": "kavya-5",
  "subject": "kavya",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "flow",
+  "title": "How a metre works",
+  "items": [
+   {
+    "t": "Syllables",
+    "s": "count them",
+    "c": "First, count the syllables.",
+    "d": ""
+   },
+   {
+    "t": "Light or heavy",
+    "s": "laghu or guru",
+    "c": "Mark each as light, laghu, or heavy, guru.",
+    "d": ""
+   },
+   {
+    "t": "Groups of three",
+    "s": "the ganas",
+    "c": "Group them in threes, the ganas.",
+    "d": ""
+   },
+   {
+    "t": "A fixed pattern",
+    "s": "the metre",
+    "c": "The pattern of light and heavy is the metre.",
+    "d": ""
+   },
+   {
+    "t": "Easy to remember",
+    "s": "and hard to change",
+    "c": "A fixed pattern makes a verse easy to remember and hard to change.",
+    "d": ""
+   }
+  ],
+  "end": "The music of metre helped poems survive for thousands of years by memory."
+ }
 }

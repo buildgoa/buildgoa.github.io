@@ -64,5 +64,42 @@
  ],
  "id": "vastu-5",
  "subject": "vastu",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "Masters of metal",
+  "items": [
+   {
+    "t": "Iron pillar",
+    "s": "1,600 years, barely rusted",
+    "c": "Iron pillar: 1,600 years, barely rusted.",
+    "d": ""
+   },
+   {
+    "t": "Wootz steel",
+    "s": "crucible steel for blades",
+    "c": "Wootz steel: crucible steel for blades.",
+    "d": ""
+   },
+   {
+    "t": "Zinc at Zawar",
+    "s": "distilled in clay retorts",
+    "c": "Zinc at Zawar: distilled in clay retorts.",
+    "d": ""
+   },
+   {
+    "t": "Chola bronzes",
+    "s": "lost-wax casting",
+    "c": "Chola bronzes: lost-wax casting.",
+    "d": ""
+   },
+   {
+    "t": "Bidri ware",
+    "s": "silver inlaid in dark alloy",
+    "c": "Bidri ware: silver inlaid in dark alloy.",
+    "d": ""
+   }
+  ],
+  "end": "Careful experiment, passed from guru to apprentice, made Indian metalwork world-famous."
+ }
 }

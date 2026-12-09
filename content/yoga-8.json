@@ -1,0 +1,100 @@
+{
+ "title": "Yoga goes around the world",
+ "intro": [
+  "For thousands of years yoga was taught quietly from guru to shishya. In the last 130 years, it spread to every country on Earth.",
+  "Today, the United Nations celebrates International Day of Yoga every year on 21 June."
+ ],
+ "ideas": [
+  {
+   "t": "Swami Vivekananda",
+   "b": "In 1893, Swami Vivekananda spoke at the World’s Parliament of Religions in Chicago, introducing Vedanta and yoga to the West. His book Raja Yoga followed in 1896."
+  },
+  {
+   "t": "Krishnamacharya",
+   "b": "In Mysore, T. Krishnamacharya taught asana in new ways in the 20th century. His students included B. K. S. Iyengar, K. Pattabhi Jois, T. K. V. Desikachar and Indra Devi, who spread yoga worldwide."
+  },
+  {
+   "t": "Many styles",
+   "b": "Today there are many styles, from slow and gentle to strong and flowing. All trace their roots back to Indian teachers."
+  },
+  {
+   "t": "International Day of Yoga",
+   "b": "India proposed it at the United Nations in 2014, and 21 June, the longest day in the northern hemisphere, was chosen. Millions now practise together on that day."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Yoga reaches the world",
+  "items": [
+   {
+    "y": "c. 2nd century BCE to 4th CE",
+    "t": "Patanjali’s Yoga Sutras compiled",
+    "c": "c. 2nd century BCE to 4th CE: Patanjali’s Yoga Sutras compiled."
+   },
+   {
+    "y": "1893",
+    "t": "Vivekananda speaks in Chicago",
+    "c": "1893: Vivekananda speaks in Chicago."
+   },
+   {
+    "y": "1930s",
+    "t": "Krishnamacharya teaches in Mysore",
+    "c": "1930s: Krishnamacharya teaches in Mysore."
+   },
+   {
+    "y": "1960s onwards",
+    "t": "His students teach worldwide",
+    "c": "1960s onwards: His students teach worldwide."
+   },
+   {
+    "y": "2015",
+    "t": "The first International Day of Yoga",
+    "c": "2015: The first International Day of Yoga."
+   }
+  ],
+  "end": "From the gurukul to the whole world: yoga is one of India’s great gifts."
+ },
+ "example": {
+  "t": "The longest day",
+  "b": "21 June was chosen because it is the summer solstice in the northern hemisphere, the day of the most sunlight. It reminds practitioners that yoga is about light and awareness."
+ },
+ "try": {
+  "t": "Practise with your family",
+  "b": "On a weekend morning, lead your family through five minutes of what you have learned: tadasana, tree pose, a few slow breaths and a short shavasana. You are now the teacher."
+ },
+ "quiz": [
+  {
+   "q": "Where did Vivekananda speak in 1893?",
+   "o": [
+    "Chicago",
+    "London",
+    "Tokyo"
+   ],
+   "a": 0,
+   "e": "At the World’s Parliament of Religions in Chicago."
+  },
+  {
+   "q": "In which city did Krishnamacharya teach?",
+   "o": [
+    "Mysore",
+    "Kolkata",
+    "Goa"
+   ],
+   "a": 0,
+   "e": "Mysore."
+  },
+  {
+   "q": "On which date is International Day of Yoga?",
+   "o": [
+    "21 June",
+    "15 August",
+    "2 October"
+   ],
+   "a": 0,
+   "e": "21 June."
+  }
+ ],
+ "id": "yoga-8",
+ "subject": "yoga",
+ "part": 8
+}

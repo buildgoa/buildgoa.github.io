@@ -65,5 +65,30 @@
  ],
  "id": "ayurveda-6",
  "subject": "ayurveda",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Three pillars of health",
+  "items": [
+   {
+    "t": "Ahara",
+    "s": "food, eaten well",
+    "c": "Ahara: good food, eaten calmly and in the right amount.",
+    "d": "आहार"
+   },
+   {
+    "t": "Nidra",
+    "s": "sleep",
+    "c": "Nidra: enough sleep, early to bed and early to rise.",
+    "d": "निद्रा"
+   },
+   {
+    "t": "Balance",
+    "s": "self-control",
+    "c": "Balance: a steady routine and self-control.",
+    "d": "संयम"
+   }
+  ],
+  "end": "Food, sleep and balance: strong foundations come before any medicine."
+ }
 }

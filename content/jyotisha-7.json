@@ -1,0 +1,105 @@
+{
+ "title": "Aryabhata’s spinning Earth",
+ "intro": [
+  "In 499 CE, at the age of just 23, Aryabhata wrote the Aryabhatiya. In it, he made a bold claim: the stars stay still, and it is the Earth that turns.",
+  "India honoured him by naming its first satellite, launched in 1975, Aryabhata."
+ ],
+ "ideas": [
+  {
+   "t": "The boat analogy",
+   "b": "Aryabhata wrote that just as a person in a moving boat sees the trees on the shore moving backwards, people on the spinning Earth see the stars moving west."
+  },
+  {
+   "t": "Eclipses explained",
+   "b": "He explained eclipses with shadows, not demons: a lunar eclipse is the Earth’s shadow on the Moon, and a solar eclipse is the Moon blocking the Sun."
+  },
+  {
+   "t": "The Moon’s light",
+   "b": "He taught that the Moon and planets shine by reflecting sunlight, not by their own light."
+  },
+  {
+   "t": "Accurate numbers",
+   "b": "He calculated the length of a day and of a year with remarkable accuracy, and gave π as 3.1416."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "Why the stars seem to move",
+  "items": [
+   {
+    "t": "In a boat",
+    "s": "moving forward",
+    "c": "In a boat: moving forward.",
+    "d": ""
+   },
+   {
+    "t": "Trees on the shore",
+    "s": "seem to move back",
+    "c": "Trees on the shore: seem to move back.",
+    "d": ""
+   },
+   {
+    "t": "On the Earth",
+    "s": "spinning east",
+    "c": "On the Earth: spinning east.",
+    "d": ""
+   },
+   {
+    "t": "The stars",
+    "s": "seem to move west",
+    "c": "The stars: seem to move west.",
+    "d": ""
+   },
+   {
+    "t": "So",
+    "s": "the Earth turns, the stars stay",
+    "c": "So: the Earth turns, the stars stay.",
+    "d": ""
+   }
+  ],
+  "end": "Aryabhata’s boat: one simple picture, a whole new view of the sky."
+ },
+ "example": {
+  "t": "Test it on a merry-go-round",
+  "b": "On a turning merry-go-round, the world around you seems to spin the other way. Aryabhata used the same idea to explain why the whole sky seems to turn once a day."
+ },
+ "try": {
+  "t": "Star trails",
+  "b": "On a clear night, note where a bright star is next to a tree or roof. Look again an hour later. It has moved west. Remember: it is really you, on the turning Earth, who has moved."
+ },
+ "quiz": [
+  {
+   "q": "What did Aryabhata say turns, causing day and night?",
+   "o": [
+    "The Earth",
+    "The stars",
+    "The Sun around the Earth"
+   ],
+   "a": 0,
+   "e": "The Earth spins."
+  },
+  {
+   "q": "How did Aryabhata explain eclipses?",
+   "o": [
+    "Shadows of the Earth and Moon",
+    "Demons eating the Sun",
+    "Clouds"
+   ],
+   "a": 0,
+   "e": "Shadows, not demons."
+  },
+  {
+   "q": "What was India’s first satellite called?",
+   "o": [
+    "Aryabhata",
+    "Chandrayaan",
+    "Bhaskara"
+   ],
+   "a": 0,
+   "e": "Aryabhata, launched in 1975."
+  }
+ ],
+ "id": "jyotisha-7",
+ "subject": "jyotisha",
+ "part": 7
+}

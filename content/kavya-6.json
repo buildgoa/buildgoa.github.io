@@ -64,5 +64,36 @@
  ],
  "id": "kavya-6",
  "subject": "kavya",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Four wise verses",
+  "items": [
+   {
+    "t": "Knowledge gives humility",
+    "s": "Hitopadesha",
+    "c": "Knowledge gives humility.",
+    "d": "विद्या ददाति विनयम्"
+   },
+   {
+    "t": "Effort brings success",
+    "s": "not wishing",
+    "c": "Tasks are achieved by effort, not by wishing.",
+    "d": "उद्यमेन हि सिध्यन्ति"
+   },
+   {
+    "t": "The world is one family",
+    "s": "for the generous",
+    "c": "For the generous, the whole world is one family.",
+    "d": "वसुधैव कुटुम्बकम्"
+   },
+   {
+    "t": "May all be happy",
+    "s": "a prayer for everyone",
+    "c": "May all be happy, may all be free from illness.",
+    "d": "सर्वे भवन्तु सुखिनः"
+   }
+  ],
+  "end": "Short enough to remember, wise enough to keep for life."
+ }
 }

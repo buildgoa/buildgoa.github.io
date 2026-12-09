@@ -1,0 +1,99 @@
+{
+ "title": "Artha in your own life",
+ "intro": [
+  "Artha is not only for kings. Every family and every person needs to earn, save and spend wisely. Indian tradition sees honest wealth as part of a good life, when guided by dharma.",
+  "Learning a few simple money habits early can make life much easier later."
+ ],
+ "ideas": [
+  {
+   "t": "Earn honestly",
+   "b": "Wealth earned through honest work and fair trade brings respect and peace of mind. Wealth gained by cheating brings fear and trouble."
+  },
+  {
+   "t": "Save first",
+   "b": "A traditional piece of advice divides income into parts: some for daily needs, some saved for the future, some invested to grow, and some given away. Saving before spending is a powerful habit."
+  },
+  {
+   "t": "Needs and wants",
+   "b": "Before buying, ask: do I need this, or do I just want it? Waiting a day before buying a want often shows whether it really matters."
+  },
+  {
+   "t": "Compounding",
+   "b": "Money saved can earn interest, and then interest on the interest. Over many years, small regular savings grow surprisingly large."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Dividing your money wisely",
+  "items": [
+   {
+    "t": "Needs",
+    "s": "food, home, school",
+    "c": "Needs: food, home, school.",
+    "d": ""
+   },
+   {
+    "t": "Save",
+    "s": "for the future",
+    "c": "Save: for the future.",
+    "d": ""
+   },
+   {
+    "t": "Grow",
+    "s": "invest carefully",
+    "c": "Grow: invest carefully.",
+    "d": ""
+   },
+   {
+    "t": "Give",
+    "s": "dana, for others",
+    "c": "Give: dana, for others.",
+    "d": ""
+   }
+  ],
+  "end": "Earn honestly, save first, spend wisely and give generously: artha guided by dharma."
+ },
+ "example": {
+  "t": "The power of compounding",
+  "b": "Save ₹100 a month in a piggy bank and after 10 years you have ₹12,000. Save it where it earns 7% interest a year, and the interest itself earns interest: after 10 years you would have roughly ₹17,000."
+ },
+ "try": {
+  "t": "Make a mini budget",
+  "b": "If you get pocket money or gifts, divide them into four jars: needs, save, grow (a longer-term savings) and give. Track it for a month with a parent. How much did you save?"
+ },
+ "quiz": [
+  {
+   "q": "What is a powerful money habit?",
+   "o": [
+    "Saving before spending",
+    "Spending everything at once",
+    "Borrowing for wants"
+   ],
+   "a": 0,
+   "e": "Save first."
+  },
+  {
+   "q": "What is compounding?",
+   "o": [
+    "Earning interest on interest",
+    "Losing money",
+    "A kind of shop"
+   ],
+   "a": 0,
+   "e": "Interest on interest."
+  },
+  {
+   "q": "Before buying something you want, what helps?",
+   "o": [
+    "Waiting a day and asking if you need it",
+    "Buying it immediately",
+    "Buying two"
+   ],
+   "a": 0,
+   "e": "Separate needs from wants."
+  }
+ ],
+ "id": "artha-8",
+ "subject": "artha",
+ "part": 8
+}

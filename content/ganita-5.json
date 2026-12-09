@@ -64,5 +64,42 @@
  ],
  "id": "ganita-5",
  "subject": "ganita",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "ladder",
+  "title": "Each syllable doubles the patterns",
+  "items": [
+   {
+    "t": "1 syllable",
+    "s": "2 patterns",
+    "c": "1 syllable: 2 patterns.",
+    "d": ""
+   },
+   {
+    "t": "2 syllables",
+    "s": "4 patterns",
+    "c": "2 syllables: 4 patterns.",
+    "d": ""
+   },
+   {
+    "t": "3 syllables",
+    "s": "8 patterns",
+    "c": "3 syllables: 8 patterns.",
+    "d": ""
+   },
+   {
+    "t": "4 syllables",
+    "s": "16 patterns",
+    "c": "4 syllables: 16 patterns.",
+    "d": ""
+   },
+   {
+    "t": "5 syllables",
+    "s": "32 patterns",
+    "c": "5 syllables: 32 patterns.",
+    "d": ""
+   }
+  ],
+  "end": "Light or heavy, two choices each time: the same idea as counting in binary."
+ }
 }

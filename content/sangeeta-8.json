@@ -1,0 +1,111 @@
+{
+ "title": "Great masters of Indian music",
+ "intro": [
+  "Indian classical music has been carried by great musicians, many of whom became legends. Some of the finest came from Goa and the Konkan.",
+  "Their lives show what years of riyaz, daily practice, can achieve."
+ ],
+ "ideas": [
+  {
+   "t": "The Carnatic Trinity",
+   "b": "Tyagaraja, Muthuswami Dikshitar and Syama Sastri, all born in the 18th century in Thiruvarur, Tamil Nadu, composed thousands of kritis that are still sung in every Carnatic concert."
+  },
+  {
+   "t": "Tansen",
+   "b": "Tansen was the most famous musician of Akbar’s court. Legends say his ragas could light lamps and bring rain."
+  },
+  {
+   "t": "Voices from Goa",
+   "b": "Kesarbai Kerkar of Keri and Mogubai Kurdikar of Kurdi were great Hindustani singers from Goa. Mogubai’s daughter Kishori Amonkar became one of the greatest singers of the 20th century. The Mangeshkar family name comes from Mangeshi in Goa."
+  },
+  {
+   "t": "Riyaz",
+   "b": "All great musicians practise for hours daily, often from early morning. Pandit Bhimsen Joshi left home as a boy to search for a guru, and practised for years before becoming famous."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Some great masters",
+  "items": [
+   {
+    "t": "Tyagaraja",
+    "s": "Carnatic Trinity",
+    "c": "Tyagaraja: Carnatic Trinity.",
+    "d": ""
+   },
+   {
+    "t": "Dikshitar",
+    "s": "Carnatic Trinity",
+    "c": "Dikshitar: Carnatic Trinity.",
+    "d": ""
+   },
+   {
+    "t": "Syama Sastri",
+    "s": "Carnatic Trinity",
+    "c": "Syama Sastri: Carnatic Trinity.",
+    "d": ""
+   },
+   {
+    "t": "Tansen",
+    "s": "Akbar’s court",
+    "c": "Tansen: Akbar’s court.",
+    "d": ""
+   },
+   {
+    "t": "Kesarbai Kerkar",
+    "s": "from Keri, Goa",
+    "c": "Kesarbai Kerkar: from Keri, Goa.",
+    "d": ""
+   },
+   {
+    "t": "Kishori Amonkar",
+    "s": "from a Goan family",
+    "c": "Kishori Amonkar: from a Goan family.",
+    "d": ""
+   }
+  ],
+  "end": "Great music is built on great practice: riyaz, every single day."
+ },
+ "example": {
+  "t": "The story of the guru’s home",
+  "b": "Many musicians lived in their guru’s home for years, cooking, cleaning and listening, in the true gurukul way, before they were allowed to perform. Music was learned through life together, not just lessons."
+ },
+ "try": {
+  "t": "Your daily riyaz",
+  "b": "Choose a small musical practice, such as singing Sa Re Ga Ma Pa slowly and steadily, and do it for ten minutes every morning for a week. Record yourself on day one and day seven, and listen for the difference."
+ },
+ "quiz": [
+  {
+   "q": "Who are the Carnatic Trinity?",
+   "o": [
+    "Tyagaraja, Dikshitar and Syama Sastri",
+    "Tansen, Kabir and Mira",
+    "Three tabla players"
+   ],
+   "a": 0,
+   "e": "The three great composers."
+  },
+  {
+   "q": "Which great singer was the daughter of Mogubai Kurdikar?",
+   "o": [
+    "Kishori Amonkar",
+    "Kesarbai Kerkar",
+    "Lata Mangeshkar"
+   ],
+   "a": 0,
+   "e": "Kishori Amonkar."
+  },
+  {
+   "q": "What is riyaz?",
+   "o": [
+    "Daily musical practice",
+    "A kind of drum",
+    "A raga for rain"
+   ],
+   "a": 0,
+   "e": "Steady daily practice."
+  }
+ ],
+ "id": "sangeeta-8",
+ "subject": "sangeeta",
+ "part": 8
+}

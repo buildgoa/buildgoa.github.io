@@ -64,5 +64,60 @@
  ],
  "id": "jyotisha-6",
  "subject": "jyotisha",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "ladder",
+  "title": "From a blink to a kalpa",
+  "items": [
+   {
+    "t": "Nimesha",
+    "s": "a blink",
+    "c": "Nimesha: a blink.",
+    "d": ""
+   },
+   {
+    "t": "Pala",
+    "s": "about 24 seconds",
+    "c": "Pala: about 24 seconds.",
+    "d": ""
+   },
+   {
+    "t": "Ghati",
+    "s": "24 minutes",
+    "c": "Ghati: 24 minutes.",
+    "d": ""
+   },
+   {
+    "t": "Muhurta",
+    "s": "48 minutes",
+    "c": "Muhurta: 48 minutes.",
+    "d": ""
+   },
+   {
+    "t": "Prahara",
+    "s": "about 3 hours",
+    "c": "Prahara: about 3 hours.",
+    "d": ""
+   },
+   {
+    "t": "Day",
+    "s": "sunrise to sunrise",
+    "c": "Day: sunrise to sunrise.",
+    "d": ""
+   },
+   {
+    "t": "Mahayuga",
+    "s": "4.32 million years",
+    "c": "Mahayuga: 4.32 million years.",
+    "d": ""
+   },
+   {
+    "t": "Kalpa",
+    "s": "4.32 billion years",
+    "c": "Kalpa: 4.32 billion years.",
+    "d": ""
+   }
+  ],
+  "end": "Indian astronomers measured time on every scale, from a blink to a day of Brahma."
+ }
 }

@@ -64,5 +64,42 @@
  ],
  "id": "dharma-6",
  "subject": "dharma",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "ladder",
+  "title": "Ways of giving",
+  "items": [
+   {
+    "t": "Tamasic dana",
+    "s": "given rudely or carelessly",
+    "c": "The lowest kind of giving is careless or rude.",
+    "d": ""
+   },
+   {
+    "t": "Rajasic dana",
+    "s": "given for praise or return",
+    "c": "Better, but still selfish: giving for praise or to get something back.",
+    "d": ""
+   },
+   {
+    "t": "Sattvic dana",
+    "s": "given because it is right",
+    "c": "The highest: giving because it is right, to one in need, expecting nothing.",
+    "d": ""
+   },
+   {
+    "t": "Anna dana",
+    "s": "feeding the hungry",
+    "c": "Feeding the hungry is praised everywhere.",
+    "d": ""
+   },
+   {
+    "t": "Vidya dana",
+    "s": "sharing knowledge",
+    "c": "And sharing knowledge is called the greatest gift of all.",
+    "d": ""
+   }
+  ],
+  "end": "Give wisely, give quietly, and give what truly helps."
+ }
 }

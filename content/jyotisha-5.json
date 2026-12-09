@@ -64,5 +64,55 @@
  ],
  "id": "jyotisha-5",
  "subject": "jyotisha",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "cycle",
+  "title": "The grahas and the week",
+  "center": "Saptaha",
+  "items": [
+   {
+    "t": "Ravivara",
+    "s": "Sun",
+    "c": "Ravivara: Sun.",
+    "d": ""
+   },
+   {
+    "t": "Somavara",
+    "s": "Moon",
+    "c": "Somavara: Moon.",
+    "d": ""
+   },
+   {
+    "t": "Mangalavara",
+    "s": "Mars",
+    "c": "Mangalavara: Mars.",
+    "d": ""
+   },
+   {
+    "t": "Budhavara",
+    "s": "Mercury",
+    "c": "Budhavara: Mercury.",
+    "d": ""
+   },
+   {
+    "t": "Guruvara",
+    "s": "Jupiter",
+    "c": "Guruvara: Jupiter.",
+    "d": ""
+   },
+   {
+    "t": "Shukravara",
+    "s": "Venus",
+    "c": "Shukravara: Venus.",
+    "d": ""
+   },
+   {
+    "t": "Shanivara",
+    "s": "Saturn",
+    "c": "Shanivara: Saturn.",
+    "d": ""
+   }
+  ],
+  "end": "Seven visible grahas give their names to the seven days of the week."
+ }
 }

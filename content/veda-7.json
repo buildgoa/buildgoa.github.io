@@ -1,0 +1,111 @@
+{
+ "title": "Two Upanishad stories: Satyakama and Shvetaketu",
+ "intro": [
+  "The Upanishads teach their deepest ideas through conversations between teachers and students. Two of the best-loved, from the Chandogya Upanishad, are about honesty and about seeing the invisible.",
+  "Both show the gurukul at its finest: a student who tells the truth, and a teacher who lets the student discover the answer."
+ ],
+ "ideas": [
+  {
+   "t": "Satyakama’s honesty",
+   "b": "A boy named Satyakama asked to study with the sage Gautama. “What is your family?” asked the sage. Satyakama said honestly that his mother did not know who his father was. Gautama accepted him at once: “Only a true seeker would speak such truth.”"
+  },
+  {
+   "t": "Learning from nature",
+   "b": "Gautama sent Satyakama to look after four hundred cows until they became a thousand. During those years, a bull, fire, a swan and a water-bird taught him about Brahman. He returned glowing with knowledge."
+  },
+  {
+   "t": "Shvetaketu’s pride",
+   "b": "Shvetaketu returned home after twelve years of study, proud of his learning. His father Uddalaka asked: “Do you know that by which the unheard becomes heard and the unknown becomes known?” He did not."
+  },
+  {
+   "t": "Salt in water",
+   "b": "Uddalaka asked him to put salt in water overnight. In the morning the salt could not be seen, but every sip tasted of it. “Like this,” said Uddalaka, “the subtle essence is in everything, unseen. Tat tvam asi: you are that.”"
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "The salt in the water",
+  "items": [
+   {
+    "t": "Salt in water",
+    "s": "overnight",
+    "c": "Salt in water: overnight.",
+    "d": ""
+   },
+   {
+    "t": "Morning",
+    "s": "the salt cannot be seen",
+    "c": "Morning: the salt cannot be seen.",
+    "d": ""
+   },
+   {
+    "t": "Sip from the top",
+    "s": "salty",
+    "c": "Sip from the top: salty.",
+    "d": ""
+   },
+   {
+    "t": "Sip from the middle",
+    "s": "salty",
+    "c": "Sip from the middle: salty.",
+    "d": ""
+   },
+   {
+    "t": "Sip from the bottom",
+    "s": "salty",
+    "c": "Sip from the bottom: salty.",
+    "d": ""
+   },
+   {
+    "t": "Tat tvam asi",
+    "s": "you are that",
+    "c": "Like the salt, the subtle essence is everywhere, unseen. Tat tvam asi: you are that.",
+    "d": ""
+   }
+  ],
+  "end": "What cannot be seen can still be known: Uddalaka’s simple, powerful lesson."
+ },
+ "example": {
+  "t": "Why honesty came first",
+  "b": "Gautama did not test Satyakama on grammar or verses. He tested him on truth. In the gurukul, character came before cleverness: a truthful mind is ready to learn anything."
+ },
+ "try": {
+  "t": "Try the salt experiment",
+  "b": "Stir a spoon of salt into a glass of water and leave it overnight. The next day, taste a drop from the top and from the bottom. Can you see the salt? Can you taste it? Explain Uddalaka’s lesson to someone in your family."
+ },
+ "quiz": [
+  {
+   "q": "Why did Gautama accept Satyakama as a student?",
+   "o": [
+    "Because he spoke the truth",
+    "Because he was rich",
+    "Because he knew many mantras"
+   ],
+   "a": 0,
+   "e": "His honesty showed he was a true seeker."
+  },
+  {
+   "q": "What did Uddalaka use to teach Shvetaketu?",
+   "o": [
+    "Salt dissolved in water",
+    "A burning lamp",
+    "A seed and a tree only"
+   ],
+   "a": 0,
+   "e": "Salt in water: unseen but everywhere."
+  },
+  {
+   "q": "What does “tat tvam asi” mean?",
+   "o": [
+    "You are that",
+    "Go and study",
+    "Speak the truth"
+   ],
+   "a": 0,
+   "e": "You are that."
+  }
+ ],
+ "id": "veda-7",
+ "subject": "veda",
+ "part": 7
+}

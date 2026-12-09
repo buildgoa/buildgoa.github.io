@@ -65,5 +65,36 @@
  ],
  "id": "yoga-5",
  "subject": "yoga",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "Standing and balancing",
+  "items": [
+   {
+    "t": "Tadasana",
+    "s": "mountain",
+    "c": "Tadasana: mountain.",
+    "d": "ताडासन"
+   },
+   {
+    "t": "Vrikshasana",
+    "s": "tree",
+    "c": "Vrikshasana: tree.",
+    "d": "वृक्षासन"
+   },
+   {
+    "t": "Trikonasana",
+    "s": "triangle",
+    "c": "Trikonasana: triangle.",
+    "d": "त्रिकोणासन"
+   },
+   {
+    "t": "Virabhadrasana",
+    "s": "warrior",
+    "c": "Virabhadrasana: warrior.",
+    "d": "वीरभद्रासन"
+   }
+  ],
+  "end": "Steady and comfortable: sthira sukham. A still gaze makes a still body."
+ }
 }

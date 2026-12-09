@@ -65,5 +65,49 @@
  ],
  "id": "ayurveda-5",
  "subject": "ayurveda",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "cycle",
+  "title": "The six seasons",
+  "center": "Ritucharya",
+  "items": [
+   {
+    "t": "Vasanta",
+    "s": "spring",
+    "c": "Vasanta: spring.",
+    "d": ""
+   },
+   {
+    "t": "Grishma",
+    "s": "summer",
+    "c": "Grishma: summer.",
+    "d": ""
+   },
+   {
+    "t": "Varsha",
+    "s": "monsoon",
+    "c": "Varsha: monsoon.",
+    "d": ""
+   },
+   {
+    "t": "Sharad",
+    "s": "autumn",
+    "c": "Sharad: autumn.",
+    "d": ""
+   },
+   {
+    "t": "Hemanta",
+    "s": "early winter",
+    "c": "Hemanta: early winter.",
+    "d": ""
+   },
+   {
+    "t": "Shishira",
+    "s": "late winter",
+    "c": "Shishira: late winter.",
+    "d": ""
+   }
+  ],
+  "end": "Six seasons, and for each, food and habits that suit it."
+ }
 }

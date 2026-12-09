@@ -1,0 +1,111 @@
+{
+ "title": "Varahamihira’s encyclopedia",
+ "intro": [
+  "Varahamihira lived in Ujjain in the 6th century and was one of the great scholars of his time. Legends count him among the “nine gems” of a royal court.",
+  "His books covered astronomy and much more: weather, plants, water, buildings and even gems."
+ ],
+ "ideas": [
+  {
+   "t": "The Panchasiddhantika",
+   "b": "In this book, Varahamihira summarised five earlier astronomical systems, the five siddhantas, preserving knowledge that might otherwise have been lost."
+  },
+  {
+   "t": "The Brihat Samhita",
+   "b": "This “great collection” is like an encyclopedia: rainfall and weather signs, earthquakes, farming, architecture, perfumes, gems and the care of trees."
+  },
+  {
+   "t": "Finding water",
+   "b": "A chapter explains how to find underground water by looking at the plants, termite mounds and soil above it."
+  },
+  {
+   "t": "Ujjain and time",
+   "b": "Ujjain was a great centre of astronomy. Indian astronomers used a meridian through Ujjain, the way Greenwich is used today."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Inside the Brihat Samhita",
+  "items": [
+   {
+    "t": "Weather",
+    "s": "signs of rain",
+    "c": "Weather: signs of rain.",
+    "d": ""
+   },
+   {
+    "t": "Water",
+    "s": "finding it underground",
+    "c": "Water: finding it underground.",
+    "d": ""
+   },
+   {
+    "t": "Plants",
+    "s": "care of trees",
+    "c": "Plants: care of trees.",
+    "d": ""
+   },
+   {
+    "t": "Buildings",
+    "s": "vastu",
+    "c": "Buildings: vastu.",
+    "d": ""
+   },
+   {
+    "t": "Gems",
+    "s": "their qualities",
+    "c": "Gems: their qualities.",
+    "d": ""
+   },
+   {
+    "t": "Sky",
+    "s": "planets and comets",
+    "c": "Sky: planets and comets.",
+    "d": ""
+   }
+  ],
+  "end": "One scholar, one book, a whole world of knowledge."
+ },
+ "example": {
+  "t": "Reading the land",
+  "b": "Varahamihira noted that certain trees growing in a dry place, or a termite mound in the wrong season, could mean water flowed underground nearby. Farmers and well-diggers used such signs for centuries."
+ },
+ "try": {
+  "t": "Weather watcher",
+  "b": "For two weeks, write down the sky each morning (clear, cloudy, hazy), the wind and whether it rained later. Can you spot any sign that comes before rain, like Varahamihira tried to?"
+ },
+ "quiz": [
+  {
+   "q": "In which city did Varahamihira live?",
+   "o": [
+    "Ujjain",
+    "Kashi",
+    "Madurai"
+   ],
+   "a": 0,
+   "e": "Ujjain."
+  },
+  {
+   "q": "What is the Brihat Samhita like?",
+   "o": [
+    "An encyclopedia of many subjects",
+    "A love poem",
+    "A book of grammar only"
+   ],
+   "a": 0,
+   "e": "A great collection on many topics."
+  },
+  {
+   "q": "How many astronomical systems did the Panchasiddhantika summarise?",
+   "o": [
+    "Three",
+    "Five",
+    "Nine"
+   ],
+   "a": 1,
+   "e": "Five siddhantas."
+  }
+ ],
+ "id": "jyotisha-8",
+ "subject": "jyotisha",
+ "part": 8
+}

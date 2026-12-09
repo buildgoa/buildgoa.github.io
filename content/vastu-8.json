@@ -1,0 +1,99 @@
+{
+ "title": "Carved in rock: Ajanta, Ellora and Elephanta",
+ "intro": [
+  "Some of India’s greatest art was carved straight into cliffs. Over many centuries, monks, kings and artists hollowed out caves and filled them with sculpture and painting.",
+  "Three of the most famous are in and near Maharashtra: Ajanta, Ellora and Elephanta."
+ ],
+ "ideas": [
+  {
+   "t": "Ajanta",
+   "b": "Thirty-odd Buddhist caves at Ajanta, some begun more than 2,000 years ago, are famous for their paintings of the Jataka tales and the Buddha’s life, in colours made from minerals and plants."
+  },
+  {
+   "t": "Ellora",
+   "b": "At Ellora, 34 caves of three faiths, Buddhist, Hindu and Jain, sit side by side. The Kailasa temple was carved from the top of a single rock downwards."
+  },
+  {
+   "t": "Elephanta",
+   "b": "On an island near Mumbai, the Elephanta caves hold a giant three-faced Shiva, the Trimurti or Sadashiva, one of the masterpieces of Indian sculpture."
+  },
+  {
+   "t": "How they carved",
+   "b": "Workers started at the top and cut downwards with chisels and hammers, so they never needed scaffolding. A single mistake could not be fixed, so every cut was planned."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Three rock-cut wonders",
+  "items": [
+   {
+    "t": "Ajanta",
+    "s": "Buddhist paintings",
+    "c": "Ajanta: Buddhist paintings.",
+    "d": ""
+   },
+   {
+    "t": "Ellora",
+    "s": "three faiths side by side",
+    "c": "Ellora: three faiths side by side.",
+    "d": ""
+   },
+   {
+    "t": "Kailasa",
+    "s": "one rock, carved downwards",
+    "c": "Kailasa: one rock, carved downwards.",
+    "d": ""
+   },
+   {
+    "t": "Elephanta",
+    "s": "the great three-faced Shiva",
+    "c": "Elephanta: the great three-faced Shiva.",
+    "d": ""
+   }
+  ],
+  "end": "Carved, not built: every chip removed had to be right the first time."
+ },
+ "example": {
+  "t": "Rediscovered by accident",
+  "b": "Ajanta’s caves were forgotten for centuries, hidden by jungle. In 1819, a British officer hunting a tiger spotted the entrance of a cave. The paintings he found amazed the world."
+ },
+ "try": {
+  "t": "Carve in soap",
+  "b": "With an adult’s help, carve a simple shape, like a lotus or an elephant, out of a bar of soap with a blunt butter knife. Start from the top and work down. Can you avoid mistakes like the Ellora carvers?"
+ },
+ "quiz": [
+  {
+   "q": "How many caves are there at Ellora?",
+   "o": [
+    "12",
+    "34",
+    "100"
+   ],
+   "a": 1,
+   "e": "34 caves of three faiths."
+  },
+  {
+   "q": "What is Ajanta most famous for?",
+   "o": [
+    "Its ancient paintings",
+    "Its iron pillar",
+    "Its stepwell"
+   ],
+   "a": 0,
+   "e": "Paintings of the Jatakas and the Buddha."
+  },
+  {
+   "q": "Where are the Elephanta caves?",
+   "o": [
+    "On an island near Mumbai",
+    "In Kerala",
+    "In Delhi"
+   ],
+   "a": 0,
+   "e": "Elephanta Island, near Mumbai."
+  }
+ ],
+ "id": "vastu-8",
+ "subject": "vastu",
+ "part": 8
+}

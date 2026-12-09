@@ -1,0 +1,106 @@
+{
+ "title": "Kautilya on good government",
+ "intro": [
+  "Kautilya’s Arthashastra is famous for spies and strategy, but much of it is about running a kingdom well, so that people are safe, fed and fairly treated.",
+  "One line sums it up: “In the happiness of his subjects lies the king’s happiness.”"
+ ],
+ "ideas": [
+  {
+   "t": "The people come first",
+   "b": "Kautilya wrote that the king’s welfare lies in the welfare of his people. A king must work long hours and listen to their problems."
+  },
+  {
+   "t": "Courts and justice",
+   "b": "The Arthashastra describes courts with judges, rules of evidence and fines, so that disputes were settled fairly and not by force."
+  },
+  {
+   "t": "Fair trade",
+   "b": "Officials checked weights and measures in markets, punished cheating merchants and fixed fair profits, an early form of consumer protection."
+  },
+  {
+   "t": "Care for the weak",
+   "b": "The state was told to support orphans, the elderly, the sick and the helpless, and to help farmers in times of famine."
+  }
+ ],
+ "anim": {
+  "type": "cycle",
+  "title": "A well-governed kingdom",
+  "center": "Praja sukha",
+  "items": [
+   {
+    "t": "Fair courts",
+    "s": "justice for all",
+    "c": "Fair courts: justice for all.",
+    "d": ""
+   },
+   {
+    "t": "Honest markets",
+    "s": "true weights",
+    "c": "Honest markets: true weights.",
+    "d": ""
+   },
+   {
+    "t": "Public works",
+    "s": "roads and water",
+    "c": "Public works: roads and water.",
+    "d": ""
+   },
+   {
+    "t": "Care",
+    "s": "for the weak",
+    "c": "Care: for the weak.",
+    "d": ""
+   },
+   {
+    "t": "Safety",
+    "s": "order and protection",
+    "c": "Safety: order and protection.",
+    "d": ""
+   }
+  ],
+  "end": "Praja sukhe sukham rajnah: the people’s happiness is the king’s happiness."
+ },
+ "example": {
+  "t": "Checking the scales",
+  "b": "Imagine buying a kilo of rice and getting only 900 grams. Kautilya’s market officials checked shopkeepers’ weights and fined cheats. Today, India’s Legal Metrology department does the same job."
+ },
+ "try": {
+  "t": "If you were the raja",
+  "b": "Imagine you rule your town for a day. Write three things you would do for the people’s happiness, and how you would pay for them. Would Kautilya approve?"
+ },
+ "quiz": [
+  {
+   "q": "According to Kautilya, where does the king’s happiness lie?",
+   "o": [
+    "In the happiness of his people",
+    "In his treasury",
+    "In his palace"
+   ],
+   "a": 0,
+   "e": "Praja sukhe sukham rajnah."
+  },
+  {
+   "q": "What did market officials check?",
+   "o": [
+    "Weights and measures",
+    "Only taxes on gold",
+    "Nothing"
+   ],
+   "a": 0,
+   "e": "An early consumer protection."
+  },
+  {
+   "q": "Whom did the state have to support?",
+   "o": [
+    "Orphans, the elderly and the sick",
+    "Only soldiers",
+    "Only merchants"
+   ],
+   "a": 0,
+   "e": "Care for the weak."
+  }
+ ],
+ "id": "artha-7",
+ "subject": "artha",
+ "part": 7
+}

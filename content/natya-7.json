@@ -1,0 +1,111 @@
+{
+ "title": "The margam: a Bharatanatyam recital",
+ "intro": [
+  "A traditional Bharatanatyam recital follows a fixed path called the margam. Each item has its own purpose, building from pure rhythm to deep emotion and back to joyful dance.",
+  "The order was shaped by the Tanjore Quartet, four brothers who were musicians and dance teachers in the early 19th century."
+ ],
+ "ideas": [
+  {
+   "t": "Alarippu and jatiswaram",
+   "b": "The recital opens with alarippu, “flowering”, a short invocation that warms up the body. Jatiswaram follows, pure dance (nritta) set to musical notes."
+  },
+  {
+   "t": "Shabdam",
+   "b": "In shabdam, words appear for the first time, and the dancer begins to tell a small story with abhinaya."
+  },
+  {
+   "t": "Varnam: the centrepiece",
+   "b": "The varnam is the longest and hardest item, mixing fast footwork with rich storytelling. It can last 30 minutes or more."
+  },
+  {
+   "t": "Padam and tillana",
+   "b": "Padams are slow, emotional songs, often of love or devotion. The tillana ends the recital with joyful, sparkling rhythm, and a final shloka offers the dance to God."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "The path of the margam",
+  "items": [
+   {
+    "t": "Alarippu",
+    "s": "the flowering",
+    "c": "Alarippu: the flowering.",
+    "d": ""
+   },
+   {
+    "t": "Jatiswaram",
+    "s": "pure dance",
+    "c": "Jatiswaram: pure dance.",
+    "d": ""
+   },
+   {
+    "t": "Shabdam",
+    "s": "first words",
+    "c": "Shabdam: first words.",
+    "d": ""
+   },
+   {
+    "t": "Varnam",
+    "s": "the great centrepiece",
+    "c": "Varnam: the great centrepiece.",
+    "d": ""
+   },
+   {
+    "t": "Padam",
+    "s": "deep emotion",
+    "c": "Padam: deep emotion.",
+    "d": ""
+   },
+   {
+    "t": "Tillana",
+    "s": "joyful finale",
+    "c": "Tillana: joyful finale.",
+    "d": ""
+   }
+  ],
+  "end": "From pure rhythm to deep feeling and back to joy: the margam is a journey."
+ },
+ "example": {
+  "t": "Why begin with alarippu?",
+  "b": "Just as a singer begins with a slow alap, a dancer begins with alarippu: it wakes up the eyes, neck, arms and feet in turn, and greets the gods, the guru and the audience before the real journey begins."
+ },
+ "try": {
+  "t": "Watch a recital",
+  "b": "Find a recorded Bharatanatyam margam. Note the time when each item begins: alarippu, jatiswaram, shabdam, varnam, padam and tillana. Which part did you enjoy most, and why?"
+ },
+ "quiz": [
+  {
+   "q": "What is the centrepiece of a Bharatanatyam recital?",
+   "o": [
+    "The varnam",
+    "The alarippu",
+    "The tillana"
+   ],
+   "a": 0,
+   "e": "The varnam is the longest and hardest item."
+  },
+  {
+   "q": "Which item ends the recital with sparkling rhythm?",
+   "o": [
+    "Tillana",
+    "Shabdam",
+    "Padam"
+   ],
+   "a": 0,
+   "e": "The tillana."
+  },
+  {
+   "q": "Who shaped the traditional order of the margam?",
+   "o": [
+    "The Tanjore Quartet",
+    "Bharata",
+    "Tansen"
+   ],
+   "a": 0,
+   "e": "Four brothers of Thanjavur."
+  }
+ ],
+ "id": "natya-7",
+ "subject": "natya",
+ "part": 7
+}

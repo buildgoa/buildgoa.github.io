@@ -1,0 +1,99 @@
+{
+ "title": "Brahmagupta’s fortunes and debts",
+ "intro": [
+  "In 628 CE, Brahmagupta wrote the Brahmasphutasiddhanta. Besides astronomy, it contains some of the earliest clear rules for working with zero and with negative numbers.",
+  "He explained negative numbers using everyday ideas: fortunes (dhana) and debts (rina)."
+ ],
+ "ideas": [
+  {
+   "t": "Fortunes and debts",
+   "b": "A positive number is a fortune; a negative number is a debt. A debt minus zero is a debt; a fortune minus zero is a fortune."
+  },
+  {
+   "t": "Multiplying signs",
+   "b": "“The product of two debts is a fortune; of a debt and a fortune, a debt; of two fortunes, a fortune.” In today’s words: negative times negative is positive."
+  },
+  {
+   "t": "Rules for zero",
+   "b": "Zero minus a debt is a fortune; zero times anything is zero. Brahmagupta treated zero as a real number, not just an empty place."
+  },
+  {
+   "t": "Solving equations",
+   "b": "He also gave a method for solving quadratic equations and studied equations with whole-number answers, work later extended by Bhaskara II."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Brahmagupta’s rules of signs",
+  "items": [
+   {
+    "t": "fortune × fortune",
+    "s": "= fortune",
+    "c": "A fortune times a fortune is a fortune.",
+    "d": ""
+   },
+   {
+    "t": "debt × debt",
+    "s": "= fortune",
+    "c": "A debt times a debt is a fortune.",
+    "d": ""
+   },
+   {
+    "t": "fortune × debt",
+    "s": "= debt",
+    "c": "A fortune times a debt is a debt.",
+    "d": ""
+   },
+   {
+    "t": "0 × anything",
+    "s": "= 0",
+    "c": "Zero times anything is zero.",
+    "d": ""
+   }
+  ],
+  "end": "Fortunes and debts: a 7th-century way to understand positive and negative numbers."
+ },
+ "example": {
+  "t": "Taking away a debt",
+  "b": "If someone cancels a debt of ₹5 that you owe, you are ₹5 better off. That is why subtracting a negative is like adding: 3 − (−5) = 8. Brahmagupta’s debts and fortunes make this feel natural."
+ },
+ "try": {
+  "t": "Fortunes and debts game",
+  "b": "Work out: (−4) × (−3), (−2) × 6, 0 − (−7), and 5 + (−9). (Answers: 12, −12, 7, −4.) Explain each one using fortunes and debts."
+ },
+ "quiz": [
+  {
+   "q": "What did Brahmagupta call a negative number?",
+   "o": [
+    "A debt",
+    "A fortune",
+    "A shadow"
+   ],
+   "a": 0,
+   "e": "Rina, a debt."
+  },
+  {
+   "q": "According to Brahmagupta, a debt times a debt is…",
+   "o": [
+    "A fortune",
+    "A debt",
+    "Zero"
+   ],
+   "a": 0,
+   "e": "Negative × negative = positive."
+  },
+  {
+   "q": "In which year did Brahmagupta write his great book?",
+   "o": [
+    "628 CE",
+    "1628 CE",
+    "128 CE"
+   ],
+   "a": 0,
+   "e": "628 CE."
+  }
+ ],
+ "id": "ganita-7",
+ "subject": "ganita",
+ "part": 7
+}

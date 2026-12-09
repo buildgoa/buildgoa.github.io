@@ -1,0 +1,111 @@
+{
+ "title": "Hearing the other side: purvapaksha",
+ "intro": [
+  "Indian philosophers had a rule for good debate: before you argue against a view, you must state it fully and fairly, as its best supporters would. This is the purvapaksha, “the prior view”.",
+  "Only then do you give your own answer, the siddhanta. This habit made Indian debate deep, honest and respectful."
+ ],
+ "ideas": [
+  {
+   "t": "Purvapaksha",
+   "b": "State the other side so well that its supporters would agree you have understood them. Great commentators spent pages on views they disagreed with."
+  },
+  {
+   "t": "Siddhanta",
+   "b": "Then present your conclusion and your reasons, answering each point of the other side."
+  },
+  {
+   "t": "The Charvaka challenge",
+   "b": "The Charvaka school taught that only what we perceive is real, and doubted rebirth and the afterlife. Other schools disagreed, but they took Charvaka arguments seriously and answered them."
+  },
+  {
+   "t": "Vada, not victory",
+   "b": "The best debate, vada, aims at truth, not at winning. Jalpa aims only to win, and vitanda only to attack. The gurukul taught vada."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "A good debate",
+  "items": [
+   {
+    "t": "Listen",
+    "s": "fully",
+    "c": "Listen: fully.",
+    "d": ""
+   },
+   {
+    "t": "Purvapaksha",
+    "s": "state their view fairly",
+    "c": "Purvapaksha: state their view fairly.",
+    "d": ""
+   },
+   {
+    "t": "Check",
+    "s": "“Is that what you mean?”",
+    "c": "Check: “Is that what you mean?”.",
+    "d": ""
+   },
+   {
+    "t": "Siddhanta",
+    "s": "give your view and reasons",
+    "c": "Siddhanta: give your view and reasons.",
+    "d": ""
+   },
+   {
+    "t": "Answer",
+    "s": "each of their points",
+    "c": "Answer: each of their points.",
+    "d": ""
+   },
+   {
+    "t": "Seek truth",
+    "s": "not victory",
+    "c": "Seek truth: not victory.",
+    "d": ""
+   }
+  ],
+  "end": "Understand first, then disagree: the respectful art of Indian debate."
+ },
+ "example": {
+  "t": "Shankara and Mandana Mishra",
+  "b": "A famous story tells of Adi Shankaracharya debating the great scholar Mandana Mishra for many days. Mandana’s wife, Ubhaya Bharati, herself a scholar, was chosen as the judge. Whatever the details, the story celebrates debate as a search for truth, judged fairly."
+ },
+ "try": {
+  "t": "Argue the other side",
+  "b": "Pick a question, like “Should homework be banned?” First write the best argument for the side you disagree with. Then write your own view. Ask a friend whether your first paragraph was fair."
+ },
+ "quiz": [
+  {
+   "q": "What is the purvapaksha?",
+   "o": [
+    "The other side’s view, stated fairly",
+    "The final answer",
+    "A kind of poem"
+   ],
+   "a": 0,
+   "e": "The prior view."
+  },
+  {
+   "q": "Which kind of debate aims at truth?",
+   "o": [
+    "Vada",
+    "Jalpa",
+    "Vitanda"
+   ],
+   "a": 0,
+   "e": "Vada."
+  },
+  {
+   "q": "What did the Charvaka school accept as the only real source of knowledge?",
+   "o": [
+    "Perception",
+    "Scripture",
+    "Dreams"
+   ],
+   "a": 0,
+   "e": "Only what we perceive."
+  }
+ ],
+ "id": "darshana-7",
+ "subject": "darshana",
+ "part": 7
+}

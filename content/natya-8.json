@@ -1,0 +1,111 @@
+{
+ "title": "Kathak: the storytellers",
+ "intro": [
+  "Kathak comes from the word katha, story. Its ancestors were kathakars, storytellers who travelled from temple to temple, telling the epics with music and gesture.",
+  "Later, Kathak also grew in royal courts, and it became famous for fast footwork, spins and playful conversations with the tabla."
+ ],
+ "ideas": [
+  {
+   "t": "Tatkar: footwork",
+   "b": "Dancers wear many ankle bells, ghungroo, and strike complex rhythms with their bare feet, sometimes with more than a hundred bells on each ankle."
+  },
+  {
+   "t": "Chakkars: spins",
+   "b": "Kathak dancers can spin dozens of times in a row, stopping exactly on the sam of the rhythm."
+  },
+  {
+   "t": "Gharanas",
+   "b": "Different schools, called gharanas, grew in Lucknow, Jaipur and Banaras, each with its own style: graceful expression, powerful footwork, or rich rhythm."
+  },
+  {
+   "t": "A modern master",
+   "b": "Pandit Birju Maharaj of the Lucknow gharana was one of the greatest Kathak dancers and teachers of modern times, famous for storytelling and rhythm."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Elements of Kathak",
+  "items": [
+   {
+    "t": "Katha",
+    "s": "story",
+    "c": "Katha: story.",
+    "d": ""
+   },
+   {
+    "t": "Ghungroo",
+    "s": "ankle bells",
+    "c": "Ghungroo: ankle bells.",
+    "d": ""
+   },
+   {
+    "t": "Tatkar",
+    "s": "footwork",
+    "c": "Tatkar: footwork.",
+    "d": ""
+   },
+   {
+    "t": "Chakkar",
+    "s": "spins",
+    "c": "Chakkar: spins.",
+    "d": ""
+   },
+   {
+    "t": "Bols",
+    "s": "spoken rhythms",
+    "c": "Bols: spoken rhythms.",
+    "d": ""
+   },
+   {
+    "t": "Abhinaya",
+    "s": "expression",
+    "c": "Abhinaya: expression.",
+    "d": ""
+   }
+  ],
+  "end": "Story, rhythm and spin: Kathak keeps the storyteller’s art alive."
+ },
+ "example": {
+  "t": "A conversation with the tabla",
+  "b": "In a jugalbandi, the dancer’s feet and the tabla player’s hands trade rhythms back and forth, each copying and answering the other, until they land together on the sam, and the audience bursts into applause."
+ },
+ "try": {
+  "t": "Speak a rhythm, then step it",
+  "b": "Say “ta thei thei tat, aa thei thei tat” slowly, clapping on each ta. Then try stepping it: right foot on ta, left, right… Speed up a little each time, and finish with a firm stamp on the first beat."
+ },
+ "quiz": [
+  {
+   "q": "Kathak comes from which word?",
+   "o": [
+    "Katha, story",
+    "Kala, art",
+    "Kanta, throat"
+   ],
+   "a": 0,
+   "e": "Katha: story."
+  },
+  {
+   "q": "What are chakkars?",
+   "o": [
+    "Spins",
+    "Bells",
+    "Hand gestures"
+   ],
+   "a": 0,
+   "e": "Fast spins."
+  },
+  {
+   "q": "To which gharana did Birju Maharaj belong?",
+   "o": [
+    "Lucknow",
+    "Jaipur",
+    "Banaras"
+   ],
+   "a": 0,
+   "e": "Lucknow."
+  }
+ ],
+ "id": "natya-8",
+ "subject": "natya",
+ "part": 8
+}

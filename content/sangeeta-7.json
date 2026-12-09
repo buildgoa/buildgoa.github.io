@@ -1,0 +1,111 @@
+{
+ "title": "Inside a concert: khayal and kriti",
+ "intro": [
+  "A classical music performance has a shape, like a story. Hindustani singers often perform a khayal; Carnatic musicians build their concerts around kritis.",
+  "Knowing the shape helps you follow the music and enjoy each stage."
+ ],
+ "ideas": [
+  {
+   "t": "Alap",
+   "b": "A Hindustani performance often begins with a slow alap, without rhythm, introducing the raga note by note, like a slow sunrise."
+  },
+  {
+   "t": "Bandish and khayal",
+   "b": "Then the tabla joins, and the singer presents a bandish, a composed song, in a slow tempo (vilambit), and later a fast one (drut). Khayal means imagination: the singer improvises around the bandish."
+  },
+  {
+   "t": "Taans",
+   "b": "Fast, sparkling runs of notes called taans show the singer’s skill, especially near the end."
+  },
+  {
+   "t": "The Carnatic kriti",
+   "b": "A kriti has three parts: the pallavi (opening theme), the anupallavi (second theme) and the charanam (verse). Singers add improvised alapana before it and swaras within it."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "The shape of a khayal performance",
+  "items": [
+   {
+    "t": "Alap",
+    "s": "slow, no rhythm",
+    "c": "Alap: slow, no rhythm.",
+    "d": ""
+   },
+   {
+    "t": "Vilambit",
+    "s": "slow bandish with tabla",
+    "c": "Vilambit: slow bandish with tabla.",
+    "d": ""
+   },
+   {
+    "t": "Improvisation",
+    "s": "exploring the raga",
+    "c": "Improvisation: exploring the raga.",
+    "d": ""
+   },
+   {
+    "t": "Drut",
+    "s": "fast bandish",
+    "c": "Drut: fast bandish.",
+    "d": ""
+   },
+   {
+    "t": "Taans",
+    "s": "sparkling fast runs",
+    "c": "Taans: sparkling fast runs.",
+    "d": ""
+   },
+   {
+    "t": "Finish on sam",
+    "s": "a satisfying close",
+    "c": "Finish on sam: a satisfying close.",
+    "d": ""
+   }
+  ],
+  "end": "Slow to fast, simple to brilliant: a khayal grows like a story."
+ },
+ "example": {
+  "t": "Listening at home",
+  "b": "Find a recording of Raga Yaman by a great singer. Notice the slow start without tabla, the moment the tabla enters, and how the music speeds up and sparkles towards the end."
+ },
+ "try": {
+  "t": "Map a performance",
+  "b": "While listening to a 15-minute classical recording, write down the minute when you hear the tabla begin, when the tempo becomes fast, and when you hear the first fast taan."
+ },
+ "quiz": [
+  {
+   "q": "How does a Hindustani performance often begin?",
+   "o": [
+    "With a slow alap",
+    "With fast taans",
+    "With applause"
+   ],
+   "a": 0,
+   "e": "The alap introduces the raga."
+  },
+  {
+   "q": "What are the three parts of a Carnatic kriti?",
+   "o": [
+    "Pallavi, anupallavi, charanam",
+    "Alap, jod, jhala",
+    "Sam, tali, khali"
+   ],
+   "a": 0,
+   "e": "Pallavi, anupallavi and charanam."
+  },
+  {
+   "q": "What does “khayal” mean?",
+   "o": [
+    "Imagination",
+    "Rhythm",
+    "Silence"
+   ],
+   "a": 0,
+   "e": "Imagination."
+  }
+ ],
+ "id": "sangeeta-7",
+ "subject": "sangeeta",
+ "part": 7
+}

@@ -1,0 +1,111 @@
+{
+ "title": "Many Ramayanas",
+ "intro": [
+  "Valmiki’s Sanskrit Ramayana was only the beginning. Poets across India retold the story in their own languages, adding their own feeling and local colour.",
+  "These retellings let ordinary people sing and hear the Ramayana in the language of their homes."
+ ],
+ "ideas": [
+  {
+   "t": "Kamba Ramayanam",
+   "b": "In the 12th century, the Tamil poet Kamban wrote the Ramavataram, famed for its rich poetry and its tender picture of Rama and Sita."
+  },
+  {
+   "t": "Ramcharitmanas",
+   "b": "In the 16th century, Tulsidas wrote the Ramcharitmanas in Awadhi. Its verses are sung in homes and temples across north India, and the Ramlila stages it every year."
+  },
+  {
+   "t": "Krittivasi and Bhavartha",
+   "b": "Krittibas Ojha’s Ramayana is loved in Bengal. In Maharashtra, Sant Eknath wrote the Bhavartha Ramayana in Marathi."
+  },
+  {
+   "t": "Beyond India",
+   "b": "The story travelled to Southeast Asia too: Thailand’s Ramakien, Indonesia’s Kakawin Ramayana and the shadow puppet plays of Java and Bali."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Ramayanas across India and beyond",
+  "items": [
+   {
+    "t": "Valmiki",
+    "s": "Sanskrit",
+    "c": "Valmiki: Sanskrit.",
+    "d": "रामायणम्"
+   },
+   {
+    "t": "Kamban",
+    "s": "Tamil",
+    "c": "Kamban: Tamil.",
+    "d": ""
+   },
+   {
+    "t": "Tulsidas",
+    "s": "Awadhi",
+    "c": "Tulsidas: Awadhi.",
+    "d": ""
+   },
+   {
+    "t": "Krittibas",
+    "s": "Bengali",
+    "c": "Krittibas: Bengali.",
+    "d": ""
+   },
+   {
+    "t": "Eknath",
+    "s": "Marathi",
+    "c": "Eknath: Marathi.",
+    "d": ""
+   },
+   {
+    "t": "Ramakien",
+    "s": "Thailand",
+    "c": "Ramakien: Thailand.",
+    "d": ""
+   }
+  ],
+  "end": "One story, many voices: each retelling made the Ramayana its own."
+ },
+ "example": {
+  "t": "The same scene, different feelings",
+  "b": "When Rama first sees Sita, Valmiki describes it simply. Kamban adds a famous moment: their eyes meet, and “he looked at her, and she looked at him”, as if their hearts had already chosen. Each poet brings his own touch."
+ },
+ "try": {
+  "t": "Retell a scene",
+  "b": "Choose one scene from the Ramayana and retell it in a few lines in your own language, as a poem or a song. Add something from your own town, like its trees, its food or its festivals."
+ },
+ "quiz": [
+  {
+   "q": "Who wrote the Ramcharitmanas?",
+   "o": [
+    "Tulsidas",
+    "Kamban",
+    "Valmiki"
+   ],
+   "a": 0,
+   "e": "Tulsidas, in Awadhi."
+  },
+  {
+   "q": "In which language did Kamban write his Ramayana?",
+   "o": [
+    "Tamil",
+    "Marathi",
+    "Bengali"
+   ],
+   "a": 0,
+   "e": "Tamil."
+  },
+  {
+   "q": "Ramakien is the Ramayana of which country?",
+   "o": [
+    "Thailand",
+    "Japan",
+    "Egypt"
+   ],
+   "a": 0,
+   "e": "Thailand."
+  }
+ ],
+ "id": "kavya-7",
+ "subject": "kavya",
+ "part": 7
+}

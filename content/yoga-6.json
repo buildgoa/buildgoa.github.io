@@ -65,5 +65,48 @@
  ],
  "id": "yoga-6",
  "subject": "yoga",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "ladder",
+  "title": "A body scan, from toes to head",
+  "items": [
+   {
+    "t": "Feet",
+    "s": "soften",
+    "c": "Feet: soften.",
+    "d": ""
+   },
+   {
+    "t": "Legs",
+    "s": "heavy and still",
+    "c": "Legs: heavy and still.",
+    "d": ""
+   },
+   {
+    "t": "Belly",
+    "s": "rising and falling",
+    "c": "Belly: rising and falling.",
+    "d": ""
+   },
+   {
+    "t": "Hands",
+    "s": "loose and open",
+    "c": "Hands: loose and open.",
+    "d": ""
+   },
+   {
+    "t": "Shoulders",
+    "s": "let them drop",
+    "c": "Shoulders: let them drop.",
+    "d": ""
+   },
+   {
+    "t": "Face",
+    "s": "jaw and eyes relaxed",
+    "c": "Face: jaw and eyes relaxed.",
+    "d": ""
+   }
+  ],
+  "end": "Part by part, the whole body rests, while the mind stays gently awake."
+ }
 }

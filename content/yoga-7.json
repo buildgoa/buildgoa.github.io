@@ -1,0 +1,124 @@
+{
+ "title": "The inner limbs: from senses to stillness",
+ "intro": [
+  "Patanjali’s eight limbs of yoga begin outside, with how we behave and how we sit and breathe. The last four limbs turn inward, towards the mind.",
+  "They describe the journey from a busy mind to complete stillness."
+ ],
+ "note": "Meditation should feel calm and safe. If any practice makes you feel upset or unwell, stop and talk to a trusted adult.",
+ "ideas": [
+  {
+   "t": "Pratyahara: drawing the senses in",
+   "b": "Like a tortoise pulling in its limbs, the senses are gently turned away from outside distractions."
+  },
+  {
+   "t": "Dharana: concentration",
+   "b": "The mind is held on one point, such as the breath, a flame or a mantra. When it wanders, it is brought back."
+  },
+  {
+   "t": "Dhyana: meditation",
+   "b": "When concentration flows without breaking, like oil poured in a steady stream, it becomes dhyana."
+  },
+  {
+   "t": "Samadhi: absorption",
+   "b": "In samadhi, the sense of a separate “me” watching disappears into the object of meditation. Patanjali calls this the goal of yoga."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "The eight limbs of yoga",
+  "items": [
+   {
+    "t": "Yama",
+    "s": "how we treat others",
+    "c": "Yama: how we treat others.",
+    "d": ""
+   },
+   {
+    "t": "Niyama",
+    "s": "how we treat ourselves",
+    "c": "Niyama: how we treat ourselves.",
+    "d": ""
+   },
+   {
+    "t": "Asana",
+    "s": "a steady seat",
+    "c": "Asana: a steady seat.",
+    "d": ""
+   },
+   {
+    "t": "Pranayama",
+    "s": "the breath",
+    "c": "Pranayama: the breath.",
+    "d": ""
+   },
+   {
+    "t": "Pratyahara",
+    "s": "senses drawn in",
+    "c": "Pratyahara: senses drawn in.",
+    "d": ""
+   },
+   {
+    "t": "Dharana",
+    "s": "concentration",
+    "c": "Dharana: concentration.",
+    "d": ""
+   },
+   {
+    "t": "Dhyana",
+    "s": "meditation",
+    "c": "Dhyana: meditation.",
+    "d": ""
+   },
+   {
+    "t": "Samadhi",
+    "s": "absorption",
+    "c": "Samadhi: absorption.",
+    "d": ""
+   }
+  ],
+  "end": "Eight steps, from outer conduct to inner stillness: Patanjali’s ladder of yoga."
+ },
+ "example": {
+  "t": "Concentration on a flame",
+  "b": "Trataka is a simple dharana practice: gaze gently at a candle flame for a minute, then close your eyes and picture the flame inside. Keep it short, sit a safe distance from the flame, and do it with an adult."
+ },
+ "try": {
+  "t": "One point",
+  "b": "Sit quietly for three minutes and count your breaths from one to ten, again and again. Each time your mind wanders, smile and start again from one. That is dharana practice."
+ },
+ "quiz": [
+  {
+   "q": "Which limb means drawing the senses inward?",
+   "o": [
+    "Pratyahara",
+    "Pranayama",
+    "Asana"
+   ],
+   "a": 0,
+   "e": "Like a tortoise drawing in its limbs."
+  },
+  {
+   "q": "What is dharana?",
+   "o": [
+    "Concentration on one point",
+    "Sleep",
+    "A posture"
+   ],
+   "a": 0,
+   "e": "Holding the mind on one point."
+  },
+  {
+   "q": "What is the eighth limb?",
+   "o": [
+    "Samadhi",
+    "Dhyana",
+    "Yama"
+   ],
+   "a": 0,
+   "e": "Samadhi, absorption."
+  }
+ ],
+ "id": "yoga-7",
+ "subject": "yoga",
+ "part": 7
+}

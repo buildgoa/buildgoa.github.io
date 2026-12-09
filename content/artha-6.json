@@ -64,5 +64,42 @@
  ],
  "id": "artha-6",
  "subject": "artha",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "flow",
+  "title": "Pepper’s journey to Rome",
+  "items": [
+   {
+    "t": "Pepper",
+    "s": "grown in Kerala",
+    "c": "Pepper: grown in Kerala.",
+    "d": ""
+   },
+   {
+    "t": "Muziris",
+    "s": "the great port",
+    "c": "Muziris: the great port.",
+    "d": ""
+   },
+   {
+    "t": "Monsoon winds",
+    "s": "fill the sails",
+    "c": "Monsoon winds: fill the sails.",
+    "d": ""
+   },
+   {
+    "t": "Across the sea",
+    "s": "to Egypt and Rome",
+    "c": "Across the sea: to Egypt and Rome.",
+    "d": ""
+   },
+   {
+    "t": "Gold returns",
+    "s": "to India",
+    "c": "Gold returns: to India.",
+    "d": ""
+   }
+  ],
+  "end": "Black gold went out, real gold came back: the monsoon made India a trading power."
+ }
 }

@@ -1,0 +1,101 @@
+{
+ "title": "Sanskrit’s family of languages",
+ "intro": [
+  "Sanskrit has given words to almost every Indian language, and it belongs to a huge family of languages stretching from India to Europe.",
+  "Learning how words travel between languages is like being a detective of history."
+ ],
+ "ideas": [
+  {
+   "t": "Tatsama words",
+   "b": "Many Indian languages use Sanskrit words unchanged, called tatsama (“same as that”): vidyā, deva, jñāna, sūrya, in Hindi, Marathi, Konkani, Bengali, Kannada, Telugu, Malayalam and more."
+  },
+  {
+   "t": "Tadbhava words",
+   "b": "Other words changed over time as people spoke them, called tadbhava (“born from that”). Sanskrit karma became kām, work, and hasta (hand) became hāth."
+  },
+  {
+   "t": "The Indo-European family",
+   "b": "Sanskrit is related to Persian, Greek, Latin, German and English. Sanskrit mātṛ, Latin mater and English mother all come from one ancient root."
+  },
+  {
+   "t": "More cousins",
+   "b": "Sanskrit nāman and English name; dvi and two; tri and three; dant- and dental; nava and new. These matches helped scholars discover the language family in the 18th century."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Sanskrit",
+  "b": "English",
+  "items": [
+   {
+    "a": "mātṛ",
+    "b": "mother",
+    "c": "Matri in Sanskrit, mother in English."
+   },
+   {
+    "a": "pitṛ",
+    "b": "father",
+    "c": "Pitri and father."
+   },
+   {
+    "a": "nāman",
+    "b": "name",
+    "c": "Naman and name."
+   },
+   {
+    "a": "dvi, tri",
+    "b": "two, three",
+    "c": "Dvi and two, tri and three."
+   },
+   {
+    "a": "nava",
+    "b": "new",
+    "c": "Nava and new."
+   }
+  ],
+  "end": "Distant cousins, one ancient family: the Indo-European languages."
+ },
+ "example": {
+  "t": "Marathi and Konkani",
+  "b": "In Marathi and Konkani, the word for knowledge, jñān, is tatsama; the word for hand, hāt, is tadbhava from hasta. You use Sanskrit every day without noticing."
+ },
+ "try": {
+  "t": "Word detective",
+  "b": "Find five words in your mother tongue that come from Sanskrit. Which are tatsama (unchanged) and which are tadbhava (changed)? Then find one English word that looks related to a Sanskrit word."
+ },
+ "quiz": [
+  {
+   "q": "What is a tatsama word?",
+   "o": [
+    "A Sanskrit word used unchanged in another language",
+    "A changed word",
+    "A foreign loanword"
+   ],
+   "a": 0,
+   "e": "Tatsama: same as that."
+  },
+  {
+   "q": "Hindi “hāth” (hand) comes from Sanskrit…",
+   "o": [
+    "hasta",
+    "pāda",
+    "kara only"
+   ],
+   "a": 0,
+   "e": "Hasta became hāth."
+  },
+  {
+   "q": "Which English word is a cousin of Sanskrit nāman?",
+   "o": [
+    "Name",
+    "Number",
+    "Nature"
+   ],
+   "a": 0,
+   "e": "Name."
+  }
+ ],
+ "id": "sanskrit-8",
+ "subject": "sanskrit",
+ "part": 8
+}

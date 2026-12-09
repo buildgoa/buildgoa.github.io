@@ -64,5 +64,36 @@
  ],
  "id": "sanskrit-6",
  "subject": "sanskrit",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Four families of compounds",
+  "items": [
+   {
+    "t": "Tatpurusha",
+    "s": "rājaputra · the king’s son",
+    "c": "Tatpurusha: rajaputra, the king’s son. One word depends on the other.",
+    "d": "तत्पुरुषः"
+   },
+   {
+    "t": "Dvandva",
+    "s": "rāmalakṣmaṇau · Rama and Lakshmana",
+    "c": "Dvandva: Rama and Lakshmana, joined by and.",
+    "d": "द्वन्द्वः"
+   },
+   {
+    "t": "Bahuvrihi",
+    "s": "pītāmbara · Krishna",
+    "c": "Bahuvrihi: pitambara, the one whose garment is yellow, meaning Krishna.",
+    "d": "बहुव्रीहिः"
+   },
+   {
+    "t": "Avyayibhava",
+    "s": "yathāśakti · as one is able",
+    "c": "Avyayibhava: yathashakti, according to one’s ability, used like an adverb.",
+    "d": "अव्ययीभावः"
+   }
+  ],
+  "end": "Ask what family a compound belongs to, and its meaning unfolds."
+ }
 }

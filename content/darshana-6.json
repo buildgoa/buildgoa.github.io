@@ -64,5 +64,30 @@
  ],
  "id": "darshana-6",
  "subject": "darshana",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Three paths of Vedanta",
+  "items": [
+   {
+    "t": "Advaita",
+    "s": "Shankara: not two",
+    "c": "Advaita, taught by Shankara: atman and Brahman are one.",
+    "d": "अद्वैत"
+   },
+   {
+    "t": "Vishishtadvaita",
+    "s": "Ramanuja: one whole",
+    "c": "Vishishtadvaita, taught by Ramanuja: souls and world are real, like the body of God.",
+    "d": "विशिष्टाद्वैत"
+   },
+   {
+    "t": "Dvaita",
+    "s": "Madhva: two",
+    "c": "Dvaita, taught by Madhva: God and souls are forever distinct.",
+    "d": "द्वैत"
+   }
+  ],
+  "end": "Three great teachers, one question: how is the soul related to the ultimate?"
+ }
 }

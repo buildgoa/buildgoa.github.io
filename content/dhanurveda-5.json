@@ -65,5 +65,48 @@
  ],
  "id": "dhanurveda-5",
  "subject": "dhanurveda",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "flow",
+  "title": "The archer’s steps",
+  "items": [
+   {
+    "t": "Stance",
+    "s": "side-on, steady",
+    "c": "Stance: side-on, steady.",
+    "d": ""
+   },
+   {
+    "t": "Nock and grip",
+    "s": "light hold",
+    "c": "Nock and grip: light hold.",
+    "d": ""
+   },
+   {
+    "t": "Draw",
+    "s": "with the back",
+    "c": "Draw: with the back.",
+    "d": ""
+   },
+   {
+    "t": "Anchor",
+    "s": "same point every time",
+    "c": "Anchor: same point every time.",
+    "d": ""
+   },
+   {
+    "t": "Aim",
+    "s": "breathe out slowly",
+    "c": "Aim: breathe out slowly.",
+    "d": ""
+   },
+   {
+    "t": "Release",
+    "s": "and follow through",
+    "c": "Release: and follow through.",
+    "d": ""
+   }
+  ],
+  "end": "The same steps, every shot. Consistency, not strength, makes an archer."
+ }
 }

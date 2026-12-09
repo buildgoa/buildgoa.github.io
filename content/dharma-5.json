@@ -64,5 +64,42 @@
  ],
  "id": "dharma-5",
  "subject": "dharma",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "timeline",
+  "title": "Milestones of a life",
+  "items": [
+   {
+    "y": "Day 11 or 12",
+    "t": "Namakarana: the naming",
+    "c": "Day 11 or 12: Namakarana: the naming."
+   },
+   {
+    "y": "About 6 months",
+    "t": "Annaprashana: first rice",
+    "c": "About 6 months: Annaprashana: first rice."
+   },
+   {
+    "y": "Age 1 to 3",
+    "t": "Chudakarana: first haircut",
+    "c": "Age 1 to 3: Chudakarana: first haircut."
+   },
+   {
+    "y": "About age 5",
+    "t": "Vidyarambha: first letters",
+    "c": "About age 5: Vidyarambha: first letters."
+   },
+   {
+    "y": "About age 8",
+    "t": "Upanayana: beginning study",
+    "c": "About age 8: Upanayana: beginning study."
+   },
+   {
+    "y": "Adulthood",
+    "t": "Vivaha: marriage",
+    "c": "Adulthood: Vivaha: marriage."
+   }
+  ],
+  "end": "Each samskara marks a new stage of life, with new duties and new blessings."
+ }
 }

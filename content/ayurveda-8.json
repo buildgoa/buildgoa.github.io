@@ -1,0 +1,112 @@
+{
+ "title": "Ayurveda and science: thinking clearly",
+ "intro": [
+  "A true shishya respects tradition and also thinks carefully. Today, scientists study Ayurvedic herbs and practices to find out what really works, how, and what is safe.",
+  "This chapter teaches you how to think about health claims, from any source, like a careful scholar."
+ ],
+ "note": "This chapter is not medical advice. Never take any herb, supplement or medicine without asking a qualified doctor, and never stop a prescribed medicine on your own.",
+ "ideas": [
+  {
+   "t": "Research on herbs",
+   "b": "Scientists have studied curcumin from turmeric, and other plants, in the laboratory and in people. Some results are promising, some are not, and research continues."
+  },
+  {
+   "t": "Fair tests",
+   "b": "The best way to know if a treatment works is a fair test: compare similar groups of people, some given the treatment and some not, without anyone knowing which is which."
+  },
+  {
+   "t": "Natural is not always safe",
+   "b": "Some products sold as natural have contained harmful metals or reacted badly with other medicines. Quality and a doctor’s advice matter."
+  },
+  {
+   "t": "Healthy habits are well supported",
+   "b": "Many everyday Ayurvedic ideas, like regular sleep, fresh food, exercise and calm routines, agree with what modern health science recommends."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "How to test a health claim",
+  "items": [
+   {
+    "t": "A claim",
+    "s": "“this herb helps”",
+    "c": "A claim: “this herb helps”.",
+    "d": ""
+   },
+   {
+    "t": "Ask",
+    "s": "what is the evidence?",
+    "c": "Ask: what is the evidence?.",
+    "d": ""
+   },
+   {
+    "t": "Fair test",
+    "s": "compare similar groups",
+    "c": "Fair test: compare similar groups.",
+    "d": ""
+   },
+   {
+    "t": "Check safety",
+    "s": "side effects, quality",
+    "c": "Check safety: side effects, quality.",
+    "d": ""
+   },
+   {
+    "t": "Ask a doctor",
+    "s": "before trying",
+    "c": "Ask a doctor: before trying.",
+    "d": ""
+   },
+   {
+    "t": "Decide wisely",
+    "s": "respect plus reason",
+    "c": "Decide wisely: respect plus reason.",
+    "d": ""
+   }
+  ],
+  "end": "Respect tradition, ask for evidence, and always stay safe."
+ },
+ "example": {
+  "t": "Two kinds of claims",
+  "b": "“A regular bedtime helps children feel better” is supported by plenty of research. “This one pill cures every illness” is a red flag: big promises with no fair tests should make a careful thinker suspicious."
+ },
+ "try": {
+  "t": "Claim detective",
+  "b": "Find a health advert in a newspaper or online. Write down the claim. Does it mention any fair test? What questions would you ask the company? Discuss it with a parent."
+ },
+ "quiz": [
+  {
+   "q": "What is the best way to know if a treatment works?",
+   "o": [
+    "A fair test comparing similar groups",
+    "Asking one friend",
+    "Reading an advert"
+   ],
+   "a": 0,
+   "e": "Fair, careful comparison."
+  },
+  {
+   "q": "Is “natural” always safe?",
+   "o": [
+    "No: quality and interactions matter",
+    "Yes, always",
+    "Only if it is green"
+   ],
+   "a": 0,
+   "e": "Natural is not automatically safe."
+  },
+  {
+   "q": "What should you do before trying any herb or supplement?",
+   "o": [
+    "Ask a qualified doctor",
+    "Take a big dose",
+    "Mix it with medicines"
+   ],
+   "a": 0,
+   "e": "Always ask a doctor first."
+  }
+ ],
+ "id": "ayurveda-8",
+ "subject": "ayurveda",
+ "part": 8
+}

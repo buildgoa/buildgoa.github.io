@@ -1,0 +1,100 @@
+{
+ "title": "Planned cities, old and new",
+ "intro": [
+  "India has a long history of city planning, from the Harappan cities more than four thousand years ago to temple towns and royal capitals.",
+  "Good planning thinks about water, streets, drainage and how people live together."
+ ],
+ "ideas": [
+  {
+   "t": "Harappan grids",
+   "b": "Mohenjo-daro and Harappa had streets in neat grids, baked-brick houses and covered drains along the streets, more advanced than many cities thousands of years later."
+  },
+  {
+   "t": "Water at Dholavira",
+   "b": "Dholavira in Kutch, Gujarat, built huge reservoirs and channels to store every drop of rain in a dry land. It is a UNESCO World Heritage Site."
+  },
+  {
+   "t": "Temple towns",
+   "b": "Madurai is built around the Meenakshi temple, with streets in squares around it, named after Tamil months, used for festival processions."
+  },
+  {
+   "t": "Jaipur",
+   "b": "Founded in 1727 by Sawai Jai Singh II, with planner Vidyadhar Bhattacharya, Jaipur was laid out in a grid of large blocks with wide straight streets and markets."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Planned cities through time",
+  "items": [
+   {
+    "y": "4,500 years ago",
+    "t": "Mohenjo-daro: grids and drains",
+    "c": "4,500 years ago: Mohenjo-daro: grids and drains."
+   },
+   {
+    "y": "Harappan age",
+    "t": "Dholavira: reservoirs in the desert",
+    "c": "Harappan age: Dholavira: reservoirs in the desert."
+   },
+   {
+    "y": "Medieval",
+    "t": "Madurai: streets around the temple",
+    "c": "Medieval: Madurai: streets around the temple."
+   },
+   {
+    "y": "1727",
+    "t": "Jaipur: a grid city",
+    "c": "1727: Jaipur: a grid city."
+   },
+   {
+    "y": "Today",
+    "t": "Smart cities and planned towns",
+    "c": "Today: Smart cities and planned towns."
+   }
+  ],
+  "end": "Water, streets, drains and community: the lessons of good planning are very old."
+ },
+ "example": {
+  "t": "Drains before kings",
+  "b": "In Mohenjo-daro, even ordinary houses connected to covered street drains with inspection holes for cleaning. Archaeologists found no grand palace, but they found excellent public drainage. Clean water and sanitation were planned for everyone."
+ },
+ "try": {
+  "t": "Plan your own town",
+  "b": "On squared paper, plan a small town: streets in a grid, a water tank on high ground, drains along each street, a school, a market, a temple and a garden. Where does the rainwater go?"
+ },
+ "quiz": [
+  {
+   "q": "What were Harappan cities famous for?",
+   "o": [
+    "Grid streets and covered drains",
+    "Tall skyscrapers",
+    "Iron bridges"
+   ],
+   "a": 0,
+   "e": "Planned grids and drainage."
+  },
+  {
+   "q": "Where is Dholavira?",
+   "o": [
+    "Kutch, Gujarat",
+    "Kerala",
+    "Kashmir"
+   ],
+   "a": 0,
+   "e": "Kutch, Gujarat."
+  },
+  {
+   "q": "When was Jaipur founded?",
+   "o": [
+    "1727",
+    "1857",
+    "1947"
+   ],
+   "a": 0,
+   "e": "1727."
+  }
+ ],
+ "id": "vastu-7",
+ "subject": "vastu",
+ "part": 7
+}

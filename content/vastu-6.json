@@ -64,5 +64,48 @@
  ],
  "id": "vastu-6",
  "subject": "vastu",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Forts, palaces and a stone observatory",
+  "items": [
+   {
+    "t": "Kumbhalgarh",
+    "s": "a 36 km wall",
+    "c": "Kumbhalgarh: a 36 km wall.",
+    "d": ""
+   },
+   {
+    "t": "Golconda",
+    "s": "the clapping dome",
+    "c": "Golconda: the clapping dome.",
+    "d": ""
+   },
+   {
+    "t": "Sindhudurg",
+    "s": "Shivaji’s sea fort",
+    "c": "Sindhudurg: Shivaji’s sea fort.",
+    "d": ""
+   },
+   {
+    "t": "Hawa Mahal",
+    "s": "953 windows for breezes",
+    "c": "Hawa Mahal: 953 windows for breezes.",
+    "d": ""
+   },
+   {
+    "t": "Jantar Mantar",
+    "s": "instruments of stone",
+    "c": "Jantar Mantar: instruments of stone.",
+    "d": ""
+   },
+   {
+    "t": "Samrat Yantra",
+    "s": "a 27 metre sundial",
+    "c": "Samrat Yantra: a 27 metre sundial.",
+    "d": ""
+   }
+  ],
+  "end": "Built for defence, for comfort in the heat, and even for measuring the sky."
+ }
 }

@@ -1,0 +1,100 @@
+{
+ "title": "Chhatrapati Shivaji Maharaj",
+ "intro": [
+  "In the 17th century, Shivaji Maharaj founded the Maratha kingdom, the Hindavi Swarajya, “self-rule”. Starting with a few forts in the Sahyadri hills, he built a strong and well-run state.",
+  "He was crowned Chhatrapati at Raigad fort in 1674. His courage, cleverness and fairness still inspire people across India."
+ ],
+ "ideas": [
+  {
+   "t": "Forts and the hills",
+   "b": "Shivaji used the steep Sahyadri mountains and their forts to defend his land. Small, fast units moved through the hills and surprised much larger armies."
+  },
+  {
+   "t": "A navy for the coast",
+   "b": "He understood the sea. He built a navy and sea forts such as Sindhudurg, near the Goa border, to protect the Konkan coast and its trade."
+  },
+  {
+   "t": "Fair rule",
+   "b": "He is remembered for protecting farmers, respecting women and treating people of all faiths with respect. His administration had a council of ministers, the Ashta Pradhan."
+  },
+  {
+   "t": "Inspired by his mother",
+   "b": "His mother, Jijabai, told him stories of the Ramayana and Mahabharata and taught him justice and courage from childhood."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Shivaji Maharaj’s journey",
+  "items": [
+   {
+    "y": "1630",
+    "t": "Born at Shivneri fort",
+    "c": "1630: Born at Shivneri fort."
+   },
+   {
+    "y": "1640s",
+    "t": "Wins his first forts",
+    "c": "1640s: Wins his first forts."
+   },
+   {
+    "y": "1664",
+    "t": "Builds Sindhudurg sea fort",
+    "c": "1664: Builds Sindhudurg sea fort."
+   },
+   {
+    "y": "1674",
+    "t": "Crowned Chhatrapati at Raigad",
+    "c": "1674: Crowned Chhatrapati at Raigad."
+   },
+   {
+    "y": "1680",
+    "t": "Passes away at Raigad",
+    "c": "1680: Passes away at Raigad."
+   }
+  ],
+  "end": "From a few hill forts to a kingdom: courage, planning and fair rule."
+ },
+ "example": {
+  "t": "A mother’s stories",
+  "b": "Jijabai’s stories of Rama, Krishna and Bhima helped shape a young boy into a just king. The epics you read in Vidyavana’s daily series did the same for him."
+ },
+ "try": {
+  "t": "Visit or map a fort",
+  "b": "Find Raigad, Shivneri, Pratapgad and Sindhudurg on a map of Maharashtra. If you can, visit one with your family. Notice how the fort uses the hills or the sea for defence."
+ },
+ "quiz": [
+  {
+   "q": "Where was Shivaji Maharaj crowned in 1674?",
+   "o": [
+    "Raigad",
+    "Delhi",
+    "Pune"
+   ],
+   "a": 0,
+   "e": "Raigad fort."
+  },
+  {
+   "q": "Which sea fort did he build on the Konkan coast?",
+   "o": [
+    "Sindhudurg",
+    "Golconda",
+    "Gwalior"
+   ],
+   "a": 0,
+   "e": "Sindhudurg."
+  },
+  {
+   "q": "What was the Ashta Pradhan?",
+   "o": [
+    "His council of eight ministers",
+    "A fort",
+    "A navy ship"
+   ],
+   "a": 0,
+   "e": "The council of eight ministers."
+  }
+ ],
+ "id": "itihasa-8",
+ "subject": "itihasa",
+ "part": 8
+}

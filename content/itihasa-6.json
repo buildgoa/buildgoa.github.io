@@ -64,5 +64,48 @@
  ],
  "id": "itihasa-6",
  "subject": "itihasa",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "flow",
+  "title": "Dhruva’s journey to the stars",
+  "items": [
+   {
+    "t": "Pushed away",
+    "s": "from his father’s lap",
+    "c": "Pushed away: from his father’s lap.",
+    "d": ""
+   },
+   {
+    "t": "Mother’s advice",
+    "s": "seek God’s love",
+    "c": "Mother’s advice: seek God’s love.",
+    "d": ""
+   },
+   {
+    "t": "Narada’s mantra",
+    "s": "Om namo bhagavate…",
+    "c": "Narada’s mantra: Om namo bhagavate….",
+    "d": ""
+   },
+   {
+    "t": "Deep tapas",
+    "s": "total focus",
+    "c": "Deep tapas: total focus.",
+    "d": ""
+   },
+   {
+    "t": "Vishnu appears",
+    "s": "and blesses him",
+    "c": "Vishnu appears: and blesses him.",
+    "d": ""
+   },
+   {
+    "t": "The pole star",
+    "s": "Dhruva, never moving",
+    "c": "The pole star: Dhruva, never moving.",
+    "d": ""
+   }
+  ],
+  "end": "A small boy’s steady heart became the star that guides travellers north."
+ }
 }

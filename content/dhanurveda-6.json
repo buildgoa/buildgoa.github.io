@@ -65,5 +65,48 @@
  ],
  "id": "dhanurveda-6",
  "subject": "dhanurveda",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Martial arts of India",
+  "items": [
+   {
+    "t": "Kalaripayattu",
+    "s": "Kerala",
+    "c": "Kalaripayattu: Kerala.",
+    "d": ""
+   },
+   {
+    "t": "Silambam",
+    "s": "Tamil Nadu",
+    "c": "Silambam: Tamil Nadu.",
+    "d": ""
+   },
+   {
+    "t": "Gatka",
+    "s": "Punjab",
+    "c": "Gatka: Punjab.",
+    "d": ""
+   },
+   {
+    "t": "Thang-ta",
+    "s": "Manipur",
+    "c": "Thang-ta: Manipur.",
+    "d": ""
+   },
+   {
+    "t": "Mardani khel",
+    "s": "Maharashtra",
+    "c": "Mardani khel: Maharashtra.",
+    "d": ""
+   },
+   {
+    "t": "Lathi khela",
+    "s": "Bengal",
+    "c": "Lathi khela: Bengal.",
+    "d": ""
+   }
+  ],
+  "end": "Every region, its own art, and one shared spirit: strength used to protect."
+ }
 }

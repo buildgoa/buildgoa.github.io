@@ -64,5 +64,66 @@
  ],
  "id": "natya-5",
  "subject": "natya",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "The nine rasas",
+  "items": [
+   {
+    "t": "Shringara",
+    "s": "love and beauty",
+    "c": "Shringara: love and beauty.",
+    "d": "शृङ्गार"
+   },
+   {
+    "t": "Hasya",
+    "s": "laughter",
+    "c": "Hasya: laughter.",
+    "d": "हास्य"
+   },
+   {
+    "t": "Karuna",
+    "s": "compassion",
+    "c": "Karuna: compassion.",
+    "d": "करुण"
+   },
+   {
+    "t": "Raudra",
+    "s": "anger",
+    "c": "Raudra: anger.",
+    "d": "रौद्र"
+   },
+   {
+    "t": "Veera",
+    "s": "courage",
+    "c": "Veera: courage.",
+    "d": "वीर"
+   },
+   {
+    "t": "Bhayanaka",
+    "s": "fear",
+    "c": "Bhayanaka: fear.",
+    "d": "भयानक"
+   },
+   {
+    "t": "Bibhatsa",
+    "s": "disgust",
+    "c": "Bibhatsa: disgust.",
+    "d": "बीभत्स"
+   },
+   {
+    "t": "Adbhuta",
+    "s": "wonder",
+    "c": "Adbhuta: wonder.",
+    "d": "अद्भुत"
+   },
+   {
+    "t": "Shanta",
+    "s": "peace",
+    "c": "Shanta: peace.",
+    "d": "शान्त"
+   }
+  ],
+  "end": "Nine flavours of feeling: the actor shows the emotion, and the audience tastes the rasa."
+ }
 }

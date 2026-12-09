@@ -64,5 +64,36 @@
  ],
  "id": "sanskrit-5",
  "subject": "sanskrit",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "Sandhi: sounds that join",
+  "items": [
+   {
+    "t": "deva + ālaya",
+    "s": "→ devālaya, a temple",
+    "c": "Deva plus alaya becomes devalaya: two a sounds join into one long a.",
+    "d": ""
+   },
+   {
+    "t": "mahā + īśvara",
+    "s": "→ maheśvara",
+    "c": "Maha plus ishvara becomes maheshvara: a and i make e.",
+    "d": ""
+   },
+   {
+    "t": "sūrya + udaya",
+    "s": "→ sūryodaya, sunrise",
+    "c": "Surya plus udaya becomes suryodaya: a and u make o.",
+    "d": ""
+   },
+   {
+    "t": "namaḥ + te",
+    "s": "→ namaste",
+    "c": "Namah plus te becomes namaste: the breathy visarga changes to s.",
+    "d": ""
+   }
+  ],
+  "end": "Learn a few joins and long words split open into short ones you already know."
+ }
 }

@@ -64,5 +64,72 @@
  ],
  "id": "itihasa-5",
  "subject": "itihasa",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "The ten avatars",
+  "items": [
+   {
+    "t": "Matsya",
+    "s": "the fish",
+    "c": "Matsya: the fish.",
+    "d": "मत्स्य"
+   },
+   {
+    "t": "Kurma",
+    "s": "the tortoise",
+    "c": "Kurma: the tortoise.",
+    "d": "कूर्म"
+   },
+   {
+    "t": "Varaha",
+    "s": "the boar",
+    "c": "Varaha: the boar.",
+    "d": "वराह"
+   },
+   {
+    "t": "Narasimha",
+    "s": "man-lion",
+    "c": "Narasimha: man-lion.",
+    "d": "नरसिंह"
+   },
+   {
+    "t": "Vamana",
+    "s": "the small boy",
+    "c": "Vamana: the small boy.",
+    "d": "वामन"
+   },
+   {
+    "t": "Parashurama",
+    "s": "with the axe",
+    "c": "Parashurama: with the axe.",
+    "d": "परशुराम"
+   },
+   {
+    "t": "Rama",
+    "s": "the ideal king",
+    "c": "Rama: the ideal king.",
+    "d": "राम"
+   },
+   {
+    "t": "Krishna",
+    "s": "teacher of the Gita",
+    "c": "Krishna: teacher of the Gita.",
+    "d": "कृष्ण"
+   },
+   {
+    "t": "Buddha or Balarama",
+    "s": "in different lists",
+    "c": "Buddha or Balarama: in different lists.",
+    "d": "बुद्ध"
+   },
+   {
+    "t": "Kalki",
+    "s": "yet to come",
+    "c": "Kalki: yet to come.",
+    "d": "कल्कि"
+   }
+  ],
+  "end": "Whenever dharma is in danger, the Puranas say, Vishnu comes down to protect it."
+ }
 }

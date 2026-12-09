@@ -64,5 +64,110 @@
  ],
  "id": "sangeeta-6",
  "subject": "sangeeta",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "cycle",
+  "many": true,
+  "title": "Teentaal: one cycle of 16 beats",
+  "center": "Teentaal · 16 beats",
+  "items": [
+   {
+    "t": "dha",
+    "s": "1 · sam: clap",
+    "c": "One, dha: the sam. Clap!",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "2",
+    "c": "Two, dhin.",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "3",
+    "c": "Three, dhin.",
+    "d": ""
+   },
+   {
+    "t": "dha",
+    "s": "4",
+    "c": "Four, dha.",
+    "d": ""
+   },
+   {
+    "t": "dha",
+    "s": "5 · clap",
+    "c": "Five, dha. Clap.",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "6",
+    "c": "Six.",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "7",
+    "c": "Seven.",
+    "d": ""
+   },
+   {
+    "t": "dha",
+    "s": "8",
+    "c": "Eight.",
+    "d": ""
+   },
+   {
+    "t": "dha",
+    "s": "9 · khali: wave",
+    "c": "Nine, dha: the khali. Wave your hand.",
+    "d": ""
+   },
+   {
+    "t": "tin",
+    "s": "10",
+    "c": "Ten, tin.",
+    "d": ""
+   },
+   {
+    "t": "tin",
+    "s": "11",
+    "c": "Eleven, tin.",
+    "d": ""
+   },
+   {
+    "t": "ta",
+    "s": "12",
+    "c": "Twelve, ta.",
+    "d": ""
+   },
+   {
+    "t": "ta",
+    "s": "13 · clap",
+    "c": "Thirteen, ta. Clap.",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "14",
+    "c": "Fourteen.",
+    "d": ""
+   },
+   {
+    "t": "dhin",
+    "s": "15",
+    "c": "Fifteen.",
+    "d": ""
+   },
+   {
+    "t": "dha",
+    "s": "16",
+    "c": "Sixteen, dha, and back to sam!",
+    "d": ""
+   }
+  ],
+  "end": "Clap on one, five and thirteen; wave on nine; and always land home on sam."
+ }
 }

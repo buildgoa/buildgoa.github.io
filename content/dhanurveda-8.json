@@ -1,0 +1,111 @@
+{
+ "title": "The warrior’s code",
+ "intro": [
+  "A true warrior in the Indian tradition was not just strong. Strength had to be guided by dharma: protect the weak, fight fairly, and never misuse power.",
+  "These ideals, called dharma yuddha, “righteous war”, still inspire codes of conduct today."
+ ],
+ "ideas": [
+  {
+   "t": "Rules of fair fighting",
+   "b": "Epic rules said: do not strike someone who has surrendered, who is unarmed, who is fleeing in fear, or who is not fighting. Fight only an equal opponent."
+  },
+  {
+   "t": "Protecting others",
+   "b": "The duty of the kshatriya, the protector, was to keep people safe, not to seek glory. Strength exists to serve."
+  },
+  {
+   "t": "Breaking the rules",
+   "b": "The Mahabharata honestly shows both sides breaking these rules, and the terrible cost. It asks: when, if ever, can a rule be broken?"
+  },
+  {
+   "t": "Self-control",
+   "b": "The greatest warrior controls anger. In many martial arts, students learn that the best fight is the one avoided through calm and wisdom."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "The warrior’s code",
+  "items": [
+   {
+    "t": "Train hard",
+    "s": "body and mind",
+    "c": "Train hard: body and mind.",
+    "d": ""
+   },
+   {
+    "t": "Respect the guru",
+    "s": "and your opponent",
+    "c": "Respect the guru: and your opponent.",
+    "d": ""
+   },
+   {
+    "t": "Fight fairly",
+    "s": "only an equal",
+    "c": "Fight fairly: only an equal.",
+    "d": ""
+   },
+   {
+    "t": "Spare the defenceless",
+    "s": "the unarmed and the fleeing",
+    "c": "Spare the defenceless: the unarmed and the fleeing.",
+    "d": ""
+   },
+   {
+    "t": "Protect",
+    "s": "the weak and the innocent",
+    "c": "Protect: the weak and the innocent.",
+    "d": ""
+   },
+   {
+    "t": "Master yourself",
+    "s": "control anger",
+    "c": "Master yourself: control anger.",
+    "d": ""
+   }
+  ],
+  "end": "Strength guided by dharma: the warrior’s highest skill is self-control."
+ },
+ "example": {
+  "t": "Mercy in victory",
+  "b": "Many stories praise warriors who spared a defeated enemy or protected their families. Shivaji Maharaj is remembered for ordering that women and places of worship of every faith be respected during campaigns."
+ },
+ "try": {
+  "t": "Your own code",
+  "b": "Write a five-line code of conduct for playing sports or games fairly, inspired by dharma yuddha. Share it with your team or class."
+ },
+ "quiz": [
+  {
+   "q": "What does dharma yuddha mean?",
+   "o": [
+    "Righteous war, with fair rules",
+    "A dance",
+    "A kind of bow"
+   ],
+   "a": 0,
+   "e": "War fought by fair rules."
+  },
+  {
+   "q": "Whom should a warrior never strike, according to the epic rules?",
+   "o": [
+    "Someone who has surrendered or is unarmed",
+    "An equal opponent",
+    "A practice target"
+   ],
+   "a": 0,
+   "e": "The defenceless are spared."
+  },
+  {
+   "q": "What is called the warrior’s greatest skill?",
+   "o": [
+    "Self-control",
+    "Speed",
+    "A loud voice"
+   ],
+   "a": 0,
+   "e": "Mastering anger."
+  }
+ ],
+ "id": "dhanurveda-8",
+ "subject": "dhanurveda",
+ "part": 8
+}

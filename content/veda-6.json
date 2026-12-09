@@ -64,5 +64,36 @@
  ],
  "id": "veda-6",
  "subject": "veda",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Four famous hymns",
+  "items": [
+   {
+    "t": "Gayatri",
+    "s": "3.62.10 · a prayer for wisdom",
+    "c": "The Gayatri, Rigveda three, sixty-two, ten: a prayer that our minds be illumined.",
+    "d": "गायत्री"
+   },
+   {
+    "t": "Purusha Sukta",
+    "s": "10.90 · the cosmic person",
+    "c": "The Purusha Sukta imagines a cosmic person, larger than the universe.",
+    "d": "पुरुषसूक्तम्"
+   },
+   {
+    "t": "Nasadiya Sukta",
+    "s": "10.129 · who really knows?",
+    "c": "The Nasadiya Sukta wonders how creation began, and admits that perhaps no one knows.",
+    "d": "नासदीयसूक्तम्"
+   },
+   {
+    "t": "Aikya Sukta",
+    "s": "10.191 · move together",
+    "c": "The last hymn asks us to move together, speak together and think in harmony.",
+    "d": "संगच्छध्वम्"
+   }
+  ],
+  "end": "A prayer, a vision, a question and a hope: the Rigveda holds them all."
+ }
 }

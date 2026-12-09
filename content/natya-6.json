@@ -64,5 +64,48 @@
  ],
  "id": "natya-6",
  "subject": "natya",
- "part": 6
+ "part": 6,
+ "anim": {
+  "type": "tiles",
+  "title": "Folk theatre of India",
+  "items": [
+   {
+    "t": "Yakshagana",
+    "s": "coastal Karnataka",
+    "c": "Yakshagana: coastal Karnataka.",
+    "d": ""
+   },
+   {
+    "t": "Dashavatara",
+    "s": "Konkan and Goa",
+    "c": "Dashavatara: Konkan and Goa.",
+    "d": ""
+   },
+   {
+    "t": "Tiatr",
+    "s": "Goa, in Konkani",
+    "c": "Tiatr: Goa, in Konkani.",
+    "d": ""
+   },
+   {
+    "t": "Tamasha",
+    "s": "Maharashtra",
+    "c": "Tamasha: Maharashtra.",
+    "d": ""
+   },
+   {
+    "t": "Kathputli",
+    "s": "Rajasthan, string puppets",
+    "c": "Kathputli: Rajasthan, string puppets.",
+    "d": ""
+   },
+   {
+    "t": "Tholpavakoothu",
+    "s": "Kerala, shadow puppets",
+    "c": "Tholpavakoothu: Kerala, shadow puppets.",
+    "d": ""
+   }
+  ],
+  "end": "Village stages, all-night shows and puppets: the epics carried to everyone."
+ }
 }

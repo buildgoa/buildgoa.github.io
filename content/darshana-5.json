@@ -64,5 +64,36 @@
  ],
  "id": "darshana-5",
  "subject": "darshana",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "flow",
+  "title": "From atoms to the world",
+  "items": [
+   {
+    "t": "Paramanu",
+    "s": "one atom, invisible",
+    "c": "Paramanu: one atom, invisible.",
+    "d": ""
+   },
+   {
+    "t": "Dvyanuka",
+    "s": "two atoms",
+    "c": "Dvyanuka: two atoms.",
+    "d": ""
+   },
+   {
+    "t": "Tryanuka",
+    "s": "three dyads: just visible",
+    "c": "Tryanuka: three dyads: just visible.",
+    "d": ""
+   },
+   {
+    "t": "Things",
+    "s": "pots, trees, mountains",
+    "c": "Things: pots, trees, mountains.",
+    "d": ""
+   }
+  ],
+  "end": "Kanada’s idea: everything is built from tiny, eternal atoms."
+ }
 }

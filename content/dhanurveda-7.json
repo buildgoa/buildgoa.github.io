@@ -1,0 +1,111 @@
+{
+ "title": "Vyuhas: battle formations and strategy",
+ "intro": [
+  "In ancient Indian warfare, armies were arranged in formations called vyuhas, shaped like birds, animals or wheels. Each shape had a purpose.",
+  "Strategy also gave India one of its most famous inventions: the game that became chess."
+ ],
+ "ideas": [
+  {
+   "t": "Shaped formations",
+   "b": "The Mahabharata names formations like the krauncha (crane), garuda (eagle), makara (crocodile) and chakra (wheel). A crane shape spreads wide like wings; a crocodile shape pushes forward with powerful jaws."
+  },
+  {
+   "t": "The chakravyuha",
+   "b": "The wheel formation, with rotating rings of warriors, was very hard to enter and even harder to leave, as Abhimanyu’s story shows."
+  },
+  {
+   "t": "Strategy over strength",
+   "b": "Good commanders studied the ground, the weather and the enemy’s habits. Shivaji Maharaj’s surprise tactics in the hills are a later example."
+  },
+  {
+   "t": "Chaturanga",
+   "b": "Around the Gupta period, India developed chaturanga, a board game with four army divisions: infantry, cavalry, elephants and chariots. It travelled to Persia and Europe and became chess."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Formations and a game",
+  "items": [
+   {
+    "t": "Krauncha",
+    "s": "the crane: wide wings",
+    "c": "Krauncha: the crane: wide wings.",
+    "d": ""
+   },
+   {
+    "t": "Garuda",
+    "s": "the eagle: a sharp beak",
+    "c": "Garuda: the eagle: a sharp beak.",
+    "d": ""
+   },
+   {
+    "t": "Makara",
+    "s": "the crocodile: strong jaws",
+    "c": "Makara: the crocodile: strong jaws.",
+    "d": ""
+   },
+   {
+    "t": "Chakra",
+    "s": "the wheel: hard to escape",
+    "c": "Chakra: the wheel: hard to escape.",
+    "d": ""
+   },
+   {
+    "t": "Chaturanga",
+    "s": "four divisions",
+    "c": "Chaturanga: four divisions.",
+    "d": ""
+   },
+   {
+    "t": "Chess",
+    "s": "chaturanga travels the world",
+    "c": "Chess: chaturanga travels the world.",
+    "d": ""
+   }
+  ],
+  "end": "Thinking ahead wins more than strength alone: the lesson of vyuhas and of chess."
+ },
+ "example": {
+  "t": "Chess pieces and the old army",
+  "b": "In chess, the pawns are the infantry, the knights are the cavalry, the bishops were once elephants, and the rooks were chariots. When you play chess, you command a small ancient Indian army."
+ },
+ "try": {
+  "t": "Play a thinking game",
+  "b": "Play a game of chess, or a simpler game like tic-tac-toe, and before every move ask: what will my opponent do next? That “thinking one move ahead” is the heart of strategy."
+ },
+ "quiz": [
+  {
+   "q": "Which formation trapped Abhimanyu?",
+   "o": [
+    "The chakravyuha",
+    "The krauncha",
+    "The makara"
+   ],
+   "a": 0,
+   "e": "The wheel formation."
+  },
+  {
+   "q": "Which game grew out of chaturanga?",
+   "o": [
+    "Chess",
+    "Cricket",
+    "Kabaddi"
+   ],
+   "a": 0,
+   "e": "Chess."
+  },
+  {
+   "q": "In chess, what were the bishops originally?",
+   "o": [
+    "Elephants",
+    "Priests",
+    "Horses"
+   ],
+   "a": 0,
+   "e": "Elephants."
+  }
+ ],
+ "id": "dhanurveda-7",
+ "subject": "dhanurveda",
+ "part": 7
+}

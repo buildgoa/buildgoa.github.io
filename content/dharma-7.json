@@ -1,0 +1,111 @@
+{
+ "title": "Svadharma: your own duty",
+ "intro": [
+  "Dharma is not the same for everyone at every moment. Svadharma means “one’s own dharma”: the right duty for your role, your stage of life and your situation.",
+  "In the Gita, Krishna tells Arjuna that it is better to do your own duty imperfectly than someone else’s duty perfectly."
+ ],
+ "ideas": [
+  {
+   "t": "Duty by role",
+   "b": "A student’s dharma is to learn; a parent’s is to care and provide; a doctor’s is to heal; a soldier’s is to protect."
+  },
+  {
+   "t": "Duty by stage",
+   "b": "Svadharma changes as life changes. A child, a working adult and an elder each have different duties."
+  },
+  {
+   "t": "When duties clash",
+   "b": "Sometimes two duties pull against each other, as Arjuna felt between family love and protecting dharma. Then we need wisdom, advice and a calm mind."
+  },
+  {
+   "t": "Svadharma and swabhava",
+   "b": "Your nature, swabhava, also matters: your talents and interests point towards the work you can do best. This is why the gurukul tried to find each student’s path."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Svadharma by role",
+  "items": [
+   {
+    "t": "Student",
+    "s": "to learn",
+    "c": "Student: to learn.",
+    "d": ""
+   },
+   {
+    "t": "Parent",
+    "s": "to care and provide",
+    "c": "Parent: to care and provide.",
+    "d": ""
+   },
+   {
+    "t": "Doctor",
+    "s": "to heal",
+    "c": "Doctor: to heal.",
+    "d": ""
+   },
+   {
+    "t": "Farmer",
+    "s": "to feed",
+    "c": "Farmer: to feed.",
+    "d": ""
+   },
+   {
+    "t": "Teacher",
+    "s": "to share knowledge",
+    "c": "Teacher: to share knowledge.",
+    "d": ""
+   },
+   {
+    "t": "Soldier",
+    "s": "to protect",
+    "c": "Soldier: to protect.",
+    "d": ""
+   }
+  ],
+  "end": "Different roles, different duties, one shared aim: to do your own part well."
+ },
+ "example": {
+  "t": "The path finder and svadharma",
+  "b": "When Vidyavana’s path finder looks for the subjects you are good at and curious about, it is following an old gurukul idea: help each shishya find the path that suits their nature, so they can do their best work."
+ },
+ "try": {
+  "t": "Your duties today",
+  "b": "Write three lists: your duties as a student, as a family member, and as a friend. Pick one duty from each list and do it especially well this week."
+ },
+ "quiz": [
+  {
+   "q": "What does svadharma mean?",
+   "o": [
+    "One’s own duty",
+    "Duty to the king only",
+    "A festival"
+   ],
+   "a": 0,
+   "e": "Your own dharma."
+  },
+  {
+   "q": "According to the Gita, which is better?",
+   "o": [
+    "Your own duty done imperfectly",
+    "Someone else’s duty done perfectly",
+    "No duty at all"
+   ],
+   "a": 0,
+   "e": "Better one’s own duty, though imperfect."
+  },
+  {
+   "q": "What is swabhava?",
+   "o": [
+    "Your nature and talents",
+    "A type of food",
+    "A kind of temple"
+   ],
+   "a": 0,
+   "e": "Your inborn nature."
+  }
+ ],
+ "id": "dharma-7",
+ "subject": "dharma",
+ "part": 7
+}

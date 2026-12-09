@@ -64,5 +64,48 @@
  ],
  "id": "veda-5",
  "subject": "veda",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "The six limbs of the Veda",
+  "items": [
+   {
+    "t": "Shiksha",
+    "s": "nose: phonetics",
+    "c": "Shiksha, phonetics, is the nose of the Veda.",
+    "d": "शिक्षा"
+   },
+   {
+    "t": "Chhandas",
+    "s": "feet: metre",
+    "c": "Chhandas, metre, is the feet.",
+    "d": "छन्दः"
+   },
+   {
+    "t": "Vyakarana",
+    "s": "mouth: grammar",
+    "c": "Vyakarana, grammar, is the mouth.",
+    "d": "व्याकरणम्"
+   },
+   {
+    "t": "Nirukta",
+    "s": "ears: word meanings",
+    "c": "Nirukta, the meaning of words, is the ears.",
+    "d": "निरुक्तम्"
+   },
+   {
+    "t": "Kalpa",
+    "s": "hands: ritual",
+    "c": "Kalpa, ritual, is the hands.",
+    "d": "कल्पः"
+   },
+   {
+    "t": "Jyotisha",
+    "s": "eyes: time",
+    "c": "Jyotisha, astronomy and time, is the eyes.",
+    "d": "ज्योतिषम्"
+   }
+  ],
+  "end": "Six limbs, one body of knowledge: together they kept the Vedas exact for thousands of years."
+ }
 }

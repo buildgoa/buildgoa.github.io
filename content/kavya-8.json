@@ -1,0 +1,95 @@
+{
+ "title": "Modern poets of India",
+ "intro": [
+  "Kavya did not stop with the ancient poets. Modern Indian poets wrote about freedom, nature, love and everyday life, and some became famous around the world.",
+  "Many wrote in their mother tongues, carrying old traditions into new times."
+ ],
+ "ideas": [
+  {
+   "t": "Rabindranath Tagore",
+   "b": "Tagore’s Gitanjali, song-offerings, won the Nobel Prize in Literature in 1913, the first for an Asian. He also wrote the national anthems of India and Bangladesh."
+  },
+  {
+   "t": "Subramania Bharati",
+   "b": "The Tamil poet Bharati wrote fiery songs for India’s freedom and for the equality of women, in simple, powerful language."
+  },
+  {
+   "t": "Kusumagraj",
+   "b": "Vishnu Vaman Shirwadkar, writing as Kusumagraj, was a great Marathi poet; his birthday, 27 February, is celebrated as Marathi Language Day."
+  },
+  {
+   "t": "Bakibab Borkar",
+   "b": "B. B. Borkar, from Goa, wrote beautiful poetry in Marathi and Konkani about Goa’s land, sea and seasons."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Some modern poets",
+  "items": [
+   {
+    "y": "1913",
+    "t": "Tagore wins the Nobel Prize",
+    "c": "1913: Tagore wins the Nobel Prize."
+   },
+   {
+    "y": "Early 1900s",
+    "t": "Bharati’s freedom songs in Tamil",
+    "c": "Early 1900s: Bharati’s freedom songs in Tamil."
+   },
+   {
+    "y": "20th century",
+    "t": "Kusumagraj in Marathi",
+    "c": "20th century: Kusumagraj in Marathi."
+   },
+   {
+    "y": "20th century",
+    "t": "Borkar sings of Goa",
+    "c": "20th century: Borkar sings of Goa."
+   }
+  ],
+  "end": "From Bengal to Tamil Nadu, Maharashtra and Goa, kavya lives on in every language."
+ },
+ "example": {
+  "t": "Poetry for freedom",
+  "b": "During the freedom struggle, poems were sung at rallies and passed from person to person. A few lines could give courage to thousands. Poetry has always been a powerful tool in India."
+ },
+ "try": {
+  "t": "A poem about your place",
+  "b": "Write a short poem about your own town or village: its sounds, its weather, its trees and people. Use at least one simile (upama), like the ancient poets taught."
+ },
+ "quiz": [
+  {
+   "q": "Which collection won Tagore the Nobel Prize?",
+   "o": [
+    "Gitanjali",
+    "Meghaduta",
+    "Ramcharitmanas"
+   ],
+   "a": 0,
+   "e": "Gitanjali, in 1913."
+  },
+  {
+   "q": "Subramania Bharati wrote mainly in which language?",
+   "o": [
+    "Tamil",
+    "Marathi",
+    "Bengali"
+   ],
+   "a": 0,
+   "e": "Tamil."
+  },
+  {
+   "q": "B. B. Borkar wrote about which region?",
+   "o": [
+    "Goa",
+    "Kashmir",
+    "Assam"
+   ],
+   "a": 0,
+   "e": "Goa, in Marathi and Konkani."
+  }
+ ],
+ "id": "kavya-8",
+ "subject": "kavya",
+ "part": 8
+}

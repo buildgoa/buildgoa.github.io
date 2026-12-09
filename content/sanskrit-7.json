@@ -1,0 +1,105 @@
+{
+ "title": "Reading a real shloka: anvaya",
+ "intro": [
+  "Sanskrit poetry arranges words for rhythm, so the word order can look scrambled. To understand a verse, readers rearrange it into a plain prose order. This is called anvaya.",
+  "With anvaya, the meaning of each word, and the grammar that links them, becomes clear. It is how students have read shlokas for centuries."
+ ],
+ "ideas": [
+  {
+   "t": "Find the verb",
+   "b": "First find the main verb, the action. In a command, look for words like bhava (be) or kuru (do)."
+  },
+  {
+   "t": "Find the subject and object",
+   "b": "Next, find who acts (the first case, prathama) and what is acted on (the second case, dvitiya)."
+  },
+  {
+   "t": "Join the describing words",
+   "b": "Adjectives agree with their nouns in case, number and gender. Put each one next to the noun it describes."
+  },
+  {
+   "t": "Read Gita 2.47 in order",
+   "b": "“Karmaṇi eva te adhikāraḥ, phaleṣu kadācana mā. Karma-phala-hetuḥ mā bhūḥ; te saṅgaḥ akarmaṇi mā astu.” Your right is to action alone, never to its fruits. Do not be motivated by the fruits; do not be attached to inaction."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "Unpacking Gita 2.47",
+  "items": [
+   {
+    "t": "karmaṇi eva",
+    "s": "in action alone",
+    "c": "Karmani eva: in action alone.",
+    "d": ""
+   },
+   {
+    "t": "te adhikāraḥ",
+    "s": "is your right",
+    "c": "Te adhikarah: is your right.",
+    "d": ""
+   },
+   {
+    "t": "mā phaleṣu",
+    "s": "never in the fruits",
+    "c": "Ma phaleshu kadachana: never in the fruits.",
+    "d": ""
+   },
+   {
+    "t": "mā hetuḥ bhūḥ",
+    "s": "do not be driven by results",
+    "c": "Do not let the results be your motive.",
+    "d": ""
+   },
+   {
+    "t": "mā saṅgaḥ",
+    "s": "no clinging to doing nothing",
+    "c": "And do not cling to doing nothing.",
+    "d": ""
+   }
+  ],
+  "end": "Rearranged into prose, one of the most famous verses in the world becomes clear."
+ },
+ "example": {
+  "t": "A simpler verse",
+  "b": "“Satyaṃ vada, dharmaṃ cara.” Verb: vada (speak), cara (walk, practise). Object: satyam (the truth), dharmam (dharma). Meaning: speak the truth, practise dharma. Already in prose order, it needs no rearranging."
+ },
+ "try": {
+  "t": "Your own anvaya",
+  "b": "Take “vidyā dadāti vinayam”. Find the verb (dadāti, gives), the subject (vidyā, knowledge) and the object (vinayam, humility). Write the meaning: knowledge gives humility."
+ },
+ "quiz": [
+  {
+   "q": "What is anvaya?",
+   "o": [
+    "Rearranging a verse into prose order",
+    "A kind of metre",
+    "A Sanskrit greeting"
+   ],
+   "a": 0,
+   "e": "Prose order for understanding."
+  },
+  {
+   "q": "What should you look for first in anvaya?",
+   "o": [
+    "The main verb",
+    "The longest word",
+    "The last word"
+   ],
+   "a": 0,
+   "e": "Find the action first."
+  },
+  {
+   "q": "In “satyaṃ vada”, which word is the verb?",
+   "o": [
+    "vada",
+    "satyam",
+    "neither"
+   ],
+   "a": 0,
+   "e": "Vada: speak."
+  }
+ ],
+ "id": "sanskrit-7",
+ "subject": "sanskrit",
+ "part": 7
+}

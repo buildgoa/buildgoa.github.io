@@ -1,0 +1,105 @@
+{
+ "title": "Lilavati: maths in poetry",
+ "intro": [
+  "In the 12th century, Bhaskara II wrote Lilavati, a book of arithmetic and geometry in beautiful Sanskrit verse. Legend says he named it after his daughter.",
+  "Its problems are puzzles about bees, peacocks, lotus flowers and merchants, so that learning maths felt like reading poetry."
+ ],
+ "ideas": [
+  {
+   "t": "Problems as stories",
+   "b": "Instead of “solve for x”, Lilavati asks about real-looking scenes: a swarm of bees, a lotus in a lake, a snake and a peacock."
+  },
+  {
+   "t": "The lotus in the lake",
+   "b": "A lotus stands half a hasta above the water. Blown by the wind, it touches the water two hastas away. How deep is the lake? This uses the right-angle rule."
+  },
+  {
+   "t": "Bijaganita",
+   "b": "Bhaskara’s Bijaganita, “seed mathematics”, is about algebra: unknown quantities, equations and negative numbers."
+  },
+  {
+   "t": "The chakravala",
+   "b": "He polished the chakravala, the “cyclic method”, a clever way to solve very hard equations in whole numbers, which European mathematicians struggled with centuries later."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "The swarm of bees",
+  "items": [
+   {
+    "t": "Half the swarm",
+    "s": "its square root goes to jasmine",
+    "c": "The square root of half the swarm flew to the jasmine.",
+    "d": ""
+   },
+   {
+    "t": "Eight-ninths",
+    "s": "stay behind",
+    "c": "Eight-ninths of the swarm stayed behind.",
+    "d": ""
+   },
+   {
+    "t": "Two more bees",
+    "s": "one trapped in a lotus",
+    "c": "And two more: one bee hovering around another trapped in a lotus.",
+    "d": ""
+   },
+   {
+    "t": "Try 72",
+    "s": "√36 = 6, 64, and 2",
+    "c": "Try seventy-two: the square root of thirty-six is six, eight-ninths is sixty-four, plus two.",
+    "d": ""
+   },
+   {
+    "t": "6 + 64 + 2",
+    "s": "= 72 bees!",
+    "c": "Six plus sixty-four plus two makes seventy-two. The swarm had seventy-two bees!",
+    "d": ""
+   }
+  ],
+  "end": "A puzzle in poetry: Bhaskara made algebra feel like a story."
+ },
+ "example": {
+  "t": "Solving the lotus puzzle",
+  "b": "Call the depth d. The stalk is d + ½ long, and it reaches 2 hastas sideways. So (d + ½)² = d² + 2². That gives d + ¼ = 4, so d = 3¾ hastas deep."
+ },
+ "try": {
+  "t": "Check the bees",
+  "b": "Check the bee answer yourself: half of 72 is 36; its square root is 6. Eight-ninths of 72 is 64. Add the two extra bees. Do you get 72? Now make up your own story puzzle for a friend."
+ },
+ "quiz": [
+  {
+   "q": "Who wrote Lilavati?",
+   "o": [
+    "Bhaskara II",
+    "Aryabhata",
+    "Panini"
+   ],
+   "a": 0,
+   "e": "Bhaskara II, in the 12th century."
+  },
+  {
+   "q": "How many bees were in the famous swarm?",
+   "o": [
+    "36",
+    "64",
+    "72"
+   ],
+   "a": 2,
+   "e": "72 bees."
+  },
+  {
+   "q": "What is Bijaganita about?",
+   "o": [
+    "Algebra",
+    "Music",
+    "Medicine"
+   ],
+   "a": 0,
+   "e": "Seed mathematics: algebra."
+  }
+ ],
+ "id": "ganita-8",
+ "subject": "ganita",
+ "part": 8
+}

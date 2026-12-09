@@ -1,0 +1,111 @@
+{
+ "title": "Mimamsa: the art of interpretation",
+ "intro": [
+  "Mimamsa means “deep inquiry”. Founded on Jaimini’s sutras, this school developed careful rules for reading a text: how to find what a sentence really means.",
+  "Its methods were so useful that Indian judges and lawyers used them for centuries to interpret laws, and scholars still discuss them today."
+ ],
+ "ideas": [
+  {
+   "t": "Look at the whole",
+   "b": "Read each sentence in the light of the whole text and its main purpose. A single line taken out of context can mislead."
+  },
+  {
+   "t": "Beginning and end",
+   "b": "The start and the end of a passage often reveal its main topic. Repetition tells you what the author cares about."
+  },
+  {
+   "t": "Purpose matters",
+   "b": "Ask what the instruction is for. A rule makes sense when you understand its goal."
+  },
+  {
+   "t": "When rules seem to clash",
+   "b": "When two statements seem to disagree, Mimamsa looks for a way both can be true, for example one being general and the other a special case."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "Reading a text carefully",
+  "items": [
+   {
+    "t": "Read the whole",
+    "s": "not one line",
+    "c": "Read the whole: not one line.",
+    "d": ""
+   },
+   {
+    "t": "Beginning and end",
+    "s": "the main topic",
+    "c": "Beginning and end: the main topic.",
+    "d": ""
+   },
+   {
+    "t": "Repetition",
+    "s": "what matters most",
+    "c": "Repetition: what matters most.",
+    "d": ""
+   },
+   {
+    "t": "Purpose",
+    "s": "what is it for?",
+    "c": "Purpose: what is it for?.",
+    "d": ""
+   },
+   {
+    "t": "Resolve clashes",
+    "s": "general and special",
+    "c": "Resolve clashes: general and special.",
+    "d": ""
+   },
+   {
+    "t": "Meaning",
+    "s": "clear and fair",
+    "c": "Meaning: clear and fair.",
+    "d": ""
+   }
+  ],
+  "end": "Careful reading, step by step: Mimamsa’s gift to law, scholarship and everyday life."
+ },
+ "example": {
+  "t": "General and special rules",
+  "b": "A school rule says, “No running in the corridors.” Another says, “In a fire drill, move quickly to the exit.” They do not really clash: the second is a special case of the first. Mimamsa thinkers solved puzzles like this in ancient texts."
+ },
+ "try": {
+  "t": "Find the purpose",
+  "b": "Take three rules from your home or school. For each, write what its purpose is. Then imagine a situation where following the words exactly would go against the purpose. What would a Mimamsa thinker say?"
+ },
+ "quiz": [
+  {
+   "q": "Who wrote the founding sutras of Mimamsa?",
+   "o": [
+    "Jaimini",
+    "Kanada",
+    "Patanjali"
+   ],
+   "a": 0,
+   "e": "Jaimini."
+  },
+  {
+   "q": "What does Mimamsa advise when a line seems confusing?",
+   "o": [
+    "Read it in the light of the whole text",
+    "Ignore it",
+    "Change the words"
+   ],
+   "a": 0,
+   "e": "Context matters."
+  },
+  {
+   "q": "Where were Mimamsa methods also used?",
+   "o": [
+    "In interpreting laws",
+    "In building temples only",
+    "In cooking"
+   ],
+   "a": 0,
+   "e": "Judges and lawyers used them."
+  }
+ ],
+ "id": "darshana-8",
+ "subject": "darshana",
+ "part": 8
+}

@@ -64,5 +64,72 @@
  ],
  "id": "sangeeta-5",
  "subject": "sangeeta",
- "part": 5
+ "part": 5,
+ "anim": {
+  "type": "tiles",
+  "title": "The ten thaats",
+  "items": [
+   {
+    "t": "Bilaval",
+    "s": "e.g. Alhaiya Bilaval",
+    "c": "Bilaval: for example Alhaiya Bilaval.",
+    "d": ""
+   },
+   {
+    "t": "Kalyan",
+    "s": "e.g. Yaman",
+    "c": "Kalyan: for example Yaman.",
+    "d": ""
+   },
+   {
+    "t": "Khamaj",
+    "s": "e.g. Khamaj",
+    "c": "Khamaj: for example Khamaj.",
+    "d": ""
+   },
+   {
+    "t": "Bhairav",
+    "s": "e.g. Bhairav",
+    "c": "Bhairav: for example Bhairav.",
+    "d": ""
+   },
+   {
+    "t": "Bhairavi",
+    "s": "e.g. Bhairavi",
+    "c": "Bhairavi: for example Bhairavi.",
+    "d": ""
+   },
+   {
+    "t": "Kafi",
+    "s": "e.g. Kafi",
+    "c": "Kafi: for example Kafi.",
+    "d": ""
+   },
+   {
+    "t": "Asavari",
+    "s": "e.g. Jaunpuri",
+    "c": "Asavari: for example Jaunpuri.",
+    "d": ""
+   },
+   {
+    "t": "Todi",
+    "s": "e.g. Miyan ki Todi",
+    "c": "Todi: for example Miyan ki Todi.",
+    "d": ""
+   },
+   {
+    "t": "Purvi",
+    "s": "e.g. Puriya Dhanashri",
+    "c": "Purvi: for example Puriya Dhanashri.",
+    "d": ""
+   },
+   {
+    "t": "Marwa",
+    "s": "e.g. Marwa",
+    "c": "Marwa: for example Marwa.",
+    "d": ""
+   }
+  ],
+  "end": "Ten parent scales, hundreds of ragas: Bhatkhande’s way to sort Hindustani music."
+ }
 }

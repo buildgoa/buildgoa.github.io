@@ -1,0 +1,111 @@
+{
+ "title": "Ashoka: from war to dharma",
+ "intro": [
+  "Ashoka was the third emperor of the Maurya dynasty, grandson of Chandragupta Maurya, whom Chanakya had guided. He ruled most of the Indian subcontinent in the 3rd century BCE.",
+  "His story is one of the most remarkable changes of heart in history."
+ ],
+ "ideas": [
+  {
+   "t": "The Kalinga war",
+   "b": "Around 261 BCE, Ashoka conquered Kalinga, in present-day Odisha. The war killed and uprooted huge numbers of people. Ashoka was filled with sorrow and regret."
+  },
+  {
+   "t": "Dhamma",
+   "b": "He turned to the Buddha’s teaching and to dhamma: kindness, honesty, respect for all faiths, care for animals and fair treatment of everyone."
+  },
+  {
+   "t": "The edicts",
+   "b": "Ashoka carved his messages on rocks and pillars across his empire, in Prakrit languages, mostly in the Brahmi script, so people everywhere could hear them read aloud."
+  },
+  {
+   "t": "Symbols of India",
+   "b": "The lion capital from his pillar at Sarnath is India’s national emblem, and the wheel on it, the Ashoka chakra, is at the centre of the national flag."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "Ashoka’s change of heart",
+  "items": [
+   {
+    "t": "A mighty king",
+    "s": "expanding his empire",
+    "c": "A mighty king: expanding his empire.",
+    "d": ""
+   },
+   {
+    "t": "Kalinga",
+    "s": "a terrible war",
+    "c": "Kalinga: a terrible war.",
+    "d": ""
+   },
+   {
+    "t": "Sorrow",
+    "s": "for so much suffering",
+    "c": "Sorrow: for so much suffering.",
+    "d": ""
+   },
+   {
+    "t": "Dhamma",
+    "s": "kindness and respect",
+    "c": "Dhamma: kindness and respect.",
+    "d": ""
+   },
+   {
+    "t": "The edicts",
+    "s": "messages carved in stone",
+    "c": "The edicts: messages carved in stone.",
+    "d": ""
+   },
+   {
+    "t": "Today",
+    "s": "the lions and the chakra",
+    "c": "Today: the lions and the chakra.",
+    "d": ""
+   }
+  ],
+  "end": "From conqueror to a king of compassion: Ashoka’s symbols still stand for India."
+ },
+ "example": {
+  "t": "Hospitals for people and animals",
+  "b": "One of Ashoka’s edicts says he arranged medical care for people and for animals, planted trees along roads for shade, and had wells dug for travellers. Kindness became government policy."
+ },
+ "try": {
+  "t": "Your own edict",
+  "b": "If you could carve one message on a stone for everyone in India to read, what would it say? Write it in three short sentences, the way Ashoka did."
+ },
+ "quiz": [
+  {
+   "q": "Which war changed Ashoka’s heart?",
+   "o": [
+    "The Kalinga war",
+    "The Kurukshetra war",
+    "The battle of Panipat"
+   ],
+   "a": 0,
+   "e": "The Kalinga war, around 261 BCE."
+  },
+  {
+   "q": "Where is India’s national emblem taken from?",
+   "o": [
+    "Ashoka’s lion capital at Sarnath",
+    "The Red Fort",
+    "Konark"
+   ],
+   "a": 0,
+   "e": "The Sarnath lion capital."
+  },
+  {
+   "q": "In which script were most of Ashoka’s edicts written?",
+   "o": [
+    "Brahmi",
+    "Devanagari",
+    "Roman"
+   ],
+   "a": 0,
+   "e": "Mostly Brahmi."
+  }
+ ],
+ "id": "itihasa-7",
+ "subject": "itihasa",
+ "part": 7
+}

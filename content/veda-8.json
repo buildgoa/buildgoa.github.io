@@ -1,0 +1,111 @@
+{
+ "title": "A living heritage: Vedic chanting today",
+ "intro": [
+  "In 2003, UNESCO proclaimed the tradition of Vedic chanting a Masterpiece of the Oral and Intangible Heritage of Humanity. It is one of the oldest unbroken oral traditions in the world.",
+  "Today the chanting lives on in pathashalas, temples and homes across India, kept alive by families and teachers who still learn exactly as students did thousands of years ago."
+ ],
+ "ideas": [
+  {
+   "t": "Shakhas: branches",
+   "b": "Each Veda was passed down in several branches called shakhas, each with its own way of chanting. Only a few survive today, carefully guarded by small communities."
+  },
+  {
+   "t": "Regional traditions",
+   "b": "The Nambudiri brahmins of Kerala keep rare styles of Samaveda chanting. Other living traditions are found in Maharashtra, Karnataka, Tamil Nadu, Andhra Pradesh and beyond."
+  },
+  {
+   "t": "Pathashalas",
+   "b": "In a Veda pathashala, students learn by listening to the teacher and repeating, line by line, for years, with no books. Many still begin at dawn."
+  },
+  {
+   "t": "Why oral?",
+   "b": "A text in many memories cannot be burned or lost. And the special recitation patterns make even a single mistake easy to catch."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "How a Vedic student learns",
+  "items": [
+   {
+    "t": "Listen",
+    "s": "to the teacher",
+    "c": "Listen: to the teacher.",
+    "d": ""
+   },
+   {
+    "t": "Repeat",
+    "s": "line by line",
+    "c": "Repeat: line by line.",
+    "d": ""
+   },
+   {
+    "t": "Practise the accents",
+    "s": "high, low, svarita",
+    "c": "Practise the accents: high, low, svarita.",
+    "d": ""
+   },
+   {
+    "t": "Learn the patterns",
+    "s": "pada, krama, jata",
+    "c": "Learn the patterns: pada, krama, jata.",
+    "d": ""
+   },
+   {
+    "t": "Recite from memory",
+    "s": "the whole text",
+    "c": "Recite from memory: the whole text.",
+    "d": ""
+   },
+   {
+    "t": "Teach",
+    "s": "the next generation",
+    "c": "Teach: the next generation.",
+    "d": ""
+   }
+  ],
+  "end": "From teacher to student, for thousands of years, without a single book."
+ },
+ "example": {
+  "t": "Recorded for the future",
+  "b": "Scholars and institutions have recorded many rare shakhas on audio and video, so that even if the number of chanters becomes small, the sound of each tradition is preserved."
+ },
+ "try": {
+  "t": "Learn one line perfectly",
+  "b": "Choose one line of a shloka you know. Ask your guru to chant it for you, then repeat it ten times, matching the pitch and length of every syllable. Record yourself and compare."
+ },
+ "quiz": [
+  {
+   "q": "In which year did UNESCO recognise the Vedic chanting tradition?",
+   "o": [
+    "1950",
+    "2003",
+    "2020"
+   ],
+   "a": 1,
+   "e": "2003."
+  },
+  {
+   "q": "What are shakhas?",
+   "o": [
+    "Branches of each Veda, with their own chanting styles",
+    "Temple towers",
+    "Musical instruments"
+   ],
+   "a": 0,
+   "e": "Branches of transmission."
+  },
+  {
+   "q": "Why was keeping the Vedas oral so effective?",
+   "o": [
+    "A text in many memories cannot be lost, and patterns catch mistakes",
+    "Writing was forbidden for ever",
+    "Books were too heavy"
+   ],
+   "a": 0,
+   "e": "Memory plus checking patterns."
+  }
+ ],
+ "id": "veda-8",
+ "subject": "veda",
+ "part": 8
+}
