@@ -647,23 +647,51 @@ const SL=[
  {id:'guru',n:'Guru vandana',dv:'गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।<br>गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः ॥',ro:'gurur brahma gurur vishnuh gurur devo maheshvarah guruh sakshat parabrahma tasmai shri gurave namah',m:'The guru is Brahma, Vishnu and Maheshvara; the guru is the supreme itself. Salutations to that guru.'},
  {id:'sarasvati',n:'Saraswati vandana',dv:'सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।<br>विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥',ro:'sarasvati namastubhyam varade kamarupini vidyarambham karishyami siddhir bhavatu me sada',m:'Salutations to you, Saraswati, giver of boons. I begin my studies; may I always succeed.'},
  {id:'ganesha',n:'Ganesha vandana',dv:'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥',ro:'vakratunda mahakaya suryakoti samaprabha nirvighnam kuru me deva sarvakaryeshu sarvada',m:'O curved-trunked mighty one, bright as a million suns: remove the obstacles from all my work, always.'},
+ {id:'saha',n:'Saha navavatu',dv:'ॐ सह नाववतु । सह नौ भुनक्तु । सह वीर्यं करवावहै ।<br>तेजस्वि नावधीतमस्तु मा विद्विषावहै ॥ ॐ शान्तिः शान्तिः शान्तिः ॥',ro:'om saha navavatu saha nau bhunaktu saha viryam karavavahai tejasvi navadhitamastu ma vidvishavahai om shantih shantih shantih',m:'The gurukul’s own prayer, said by guru and shishya together: may we be protected together, nourished together and work together with energy; may our study shine, and may we never quarrel. Peace, peace, peace.'},
+ {id:'asato',n:'Asato ma',dv:'ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय ।<br>मृत्योर्मा अमृतं गमय ॥ ॐ शान्तिः शान्तिः शान्तिः ॥',ro:'om asato ma sadgamaya tamaso ma jyotirgamaya mrityorma amritam gamaya om shantih shantih shantih',m:'Lead me from the unreal to the real, from darkness to light, from death to immortality. Peace, peace, peace.'},
+ {id:'purna',n:'Purnamadah',dv:'ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते ।<br>पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते ॥',ro:'om purnamadah purnamidam purnat purnamudachyate purnasya purnamadaya purnamevavashishyate',m:'That is whole, this is whole; from the whole, the whole comes forth. Take the whole from the whole, and the whole remains.'},
+ {id:'karagre',n:'Karagre vasate',dv:'कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती ।<br>करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥',ro:'karagre vasate lakshmih karamadhye sarasvati karamule tu govindah prabhate karadarshanam',m:'A morning verse: Lakshmi lives at the fingertips, Saraswati in the middle of the palm and Govinda at its base, so begin the day by looking at your hands.'},
+ {id:'mrityunjaya',n:'Mahamrityunjaya',dv:'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥',ro:'om tryambakam yajamahe sugandhim pushtivardhanam urvarukamiva bandhanan mrityor mukshiya mamritat',m:'We worship the three-eyed one, fragrant, who makes all things grow. As a ripe cucumber falls free of its vine, may we be freed from death, and not from immortality.'},
+ {id:'gita247',n:'Gita 2.47',dv:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br>मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥',ro:'karmanyevadhikaraste ma phaleshu kadachana ma karmaphalaheturbhur ma te sangostvakarmani',m:'Your right is to the work alone, never to its fruits. Do not work for the fruit, and do not cling to doing nothing.'},
  {id:'gayatri',n:'Gayatri mantra',dv:'ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं<br>भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥',ro:'om bhur bhuvah svah tat savitur varenyam bhargo devasya dhimahi dhiyo yo nah prachodayat',m:'We meditate on the radiant light of the divine Sun; may it inspire our minds.'}];
 const norm=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]/g,'').replace(/w/g,'v').replace(/ee/g,'i').replace(/oo/g,'u').replace(/([bcdgjkpt])h/g,'$1').replace(/sh/g,'s').replace(/(.)\1/g,'$1').replace(/[ah]+$/,'');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
 function grade(target,said){const W=said.split(/\s+/).map(norm).filter(Boolean),joined=W.join('');
- return target.split(' ').map(t=>{const n=norm(t);return [t,W.some(w=>sim(w,n)>=.7)||(n.length>3&&joined.includes(n))]})}
+ return target.split(' ').map(t=>{const n=norm(t);return [t,W.some(w=>sim(w,n)>=.7)||(n.length>=3&&joined.includes(n))]})}
 let rSel='guru',rHide=false,rHeard='',rLive='',rRes=null,rListen=false;
+/* ---- reciting aloud in the browser (Chrome, Edge, Safari): Hindi speech recognition, turned into English letters for checking ---- */
+const DVC={'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','ळ':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h'};
+const DVV={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au'},DVM={'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॅ':'e','ॉ':'o'};
+function dev2rom(t){let o='';const a=[...String(t)];for(let i=0;i<a.length;i++){const c=a[i];
+ if(DVC[c]){o+=DVC[c];let n=a[i+1];if(n==='़'){i++;n=a[i+1]}if(n==='्')i++;else if(DVM[n]){o+=DVM[n];i++}else o+='a'}
+ else if(DVV[c])o+=DVV[c];else if(DVM[c])o+=DVM[c];else if(c==='ं'||c==='ँ')o+='m';else if(c==='ः')o+='h';else if(c==='ॐ')o+='om';else if(c==='।'||c==='॥')o+=' ';else if(c!=='ऽ'&&c!=='़')o+=c}
+ return o.toLowerCase()}
+function webDict(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let rec=null,want=false,lang='hi-IN',tries=0,stopRes=null;const cb={p:()=>{},f:()=>{},s:()=>{}};
+ return {start(){return new Promise((res,rej)=>{try{rec=new SR();rec.lang=lang;rec.continuous=true;rec.interimResults=true;tries=0;
+   rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const t=dev2rom(e.results[i][0].transcript);if(e.results[i].isFinal)fin+=' '+t;else part+=' '+t}if(fin)cb.f({text:fin});cb.p({text:part})};
+   rec.onerror=ev=>{if(ev.error==='language-not-supported'&&lang!=='en-IN'){lang='en-IN';try{rec.lang=lang}catch(x){}}if(/not-allowed|service-not-allowed|audio-capture/.test(ev.error)){want=false;rej(ev)}};
+   rec.onstart=()=>res();
+   rec.onend=()=>{if(want&&tries++<30){try{rec.start();return}catch(e){}}want=false;cb.s({state:'idle'});if(stopRes){stopRes();stopRes=null}};
+   want=true;rec.start()}catch(e){want=false;rej(e)}})},
+  stop(){want=false;return new Promise(r=>{stopRes=r;try{rec?rec.stop():r()}catch(e){r()}setTimeout(()=>{if(stopRes){stopRes();stopRes=null}},2500)})},
+  onPartial(f){cb.p=f},onFinal(f){cb.f=f},onState(f){cb.s=f}}}
+function useDict(dc){if(!dc)return;dict=dc;
+ dict.onPartial(({text})=>{rLive=text||'';const l=document.getElementById('live');if(l&&rListen)l.textContent=(rHeard+' '+rLive).trim()});
+ dict.onFinal(({text})=>{rHeard+=' '+(text||'');rLive='';const l=document.getElementById('live');if(l&&rListen)l.textContent=rHeard.trim()});
+ dict.onState(({state})=>{if(state==='idle'&&rListen){rListen=false;finish(rHeard+' '+rLive)}})}
+useDict(webDict());
 function finish(text){const w=grade(SL.find(x=>x.id===rSel).ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
 function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const s=SL.find(x=>x.id===rSel),best=prog.recite[s.id];
  el.innerHTML=`<div class="chips">${SL.map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
  ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${s.ro}</p><p style="margin:.6em 0 0">${s.m}</p>`}
  <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
- ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, chant clearly, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
+ ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, allow the microphone, chant clearly at a steady pace, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
  <div class="fb"><b>Write from memory</b><textarea id="mem" placeholder="Type the shloka in English letters, e.g. gurur brahma…"></textarea><p style="margin-top:8px"><button class="ghost" id="chk">Check my recitation</button></p></div>
  ${rRes?`<div class="fb" aria-live="polite"><b>${rRes.pct}% of words correct</b>${best!=null?` · best ${best}%`:''}<div class="words">${rRes.w.map(([t,ok])=>`<span class="${ok?'y':'n'}">${t}</span>`).join(' ')}</div><p class="note">${rRes.pct>=90?'Excellent. Your guru will see this score.':rRes.pct>=60?'Good. Practise the struck-out words and try again.':'Keep going: read it aloud three times, then try again.'}</p></div>`:''}
- ${dict?'':'<p class="note">Listening works in Chrome on a computer and in the Claude desktop app. On this device, use “Write from memory”.</p>'}`;
+ ${dict?'':'<p class="note">This browser can’t listen to recitation. Open Vidyavana in Chrome to recite aloud, or use “Write from memory”.</p>'}`;
  const lv=document.getElementById('live');if(lv)lv.textContent=rListen?(rHeard+' '+rLive).trim()||'Listening…':'';
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{rSel=b.dataset.s;rRes=null;rRec()});
  document.getElementById('hide').onclick=()=>{rHide=!rHide;rRec()};
@@ -787,10 +815,7 @@ async function connect(){
  try{
   const c=window.claude;if(!c||!c.use){acS.textContent=local0;const ac=document.getElementById('acharya'),acL=document.querySelector('nav a[href="#acharya"]');if(ac)ac.hidden=true;if(acL)acL.hidden=true;return}
   const [d,u,dc,tt]=await Promise.all([c.use('db'),c.use('user'),c.use('dictation'),c.use('tts')]);clearTimeout(timer);if(tt){tts=tt;if(rdId&&libCache[rdId])renderReader(libCache[rdId])}
-  if(dc){dict=dc;
-   dict.onPartial(({text})=>{rLive=text||'';const l=document.getElementById('live');if(l&&rListen)l.textContent=(rHeard+' '+rLive).trim()});
-   dict.onFinal(({text})=>{rHeard+=' '+(text||'');rLive='';const l=document.getElementById('live');if(l&&rListen)l.textContent=rHeard.trim()});
-   dict.onState(({state})=>{if(state==='idle'&&rListen){rListen=false;finish(rHeard+' '+rLive)}});}
+  if(dc)useDict(dc);
   await useStore(d,u);
  }catch(e){clearTimeout(timer);acS.textContent=local0}
 }
