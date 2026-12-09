@@ -40,6 +40,11 @@ service cloud.firestore {
     match /shishyas/{k} {
       allow read: if isAdmin() || ownsKey(k) || teaches(resource.data.batch);
       allow create, update: if ownsKey(k) && request.resource.data.parent == request.auth.uid;
+      // The Acharya or the student's current guru may move them to another batch, and change nothing else
+      allow update: if teaches(resource.data.batch)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kula', 'level', 'batch', 'movedBy', 'movedAt'])
+        && request.resource.data.batch == request.resource.data.kula + '-' + request.resource.data.level
+        && request.resource.data.movedBy == myEmail();
       allow delete: if ownsKey(k) || isAdmin();
     }
     match /progress/{k} {

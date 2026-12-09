@@ -111,7 +111,7 @@ async function boot() {
     $('aAf').onsubmit = async e => { e.preventDefault(); const n = $('aKn').value.trim(); if (!n) return;
       const c = { id: 'k' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: n, grp: $('aKg').value };
       const next = Object.assign({}, parent, { children: kids().concat([c]) }); msg('Saving…');
-      try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; pick(c.id); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
+      try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; const a0 = LS.get('vv-active'); pick(c.id, !(a0 && a0.uid === user.uid)); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
   }
   function editKid(id) {
     const c = kids().find(k => k.id === id); if (!c) return learnersView();
@@ -159,10 +159,11 @@ async function boot() {
         setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg('Downloaded vidyavana-my-data.json.'); }
       catch (er) { msg('Could not prepare the file. Please try again.', 1); } };
   }
-  function pick(id) {
+  function pick(id, keepGuest) {
     const a = LS.get('vv-active'), same = a && a.uid === user.uid && a.id === id;
     if (same && resolved) { close(); return; }
-    clearLocal(); LS.set('vv-active', { uid: user.uid, id }); close(); location.reload();
+    if (!keepGuest) clearLocal(); // a brand-new first learner keeps what was done as a guest on this device
+    LS.set('vv-active', { uid: user.uid, id }); close(); location.reload();
   }
   async function out() { clearLocal(); LS.del('vv-active'); try { await A.signOut(auth); } catch (e) {} location.reload(); }
   function delView() {
@@ -185,7 +186,8 @@ async function boot() {
       doc: id => ({
         get: async () => { const s = await F.getDoc(F.doc(fs, name, id)); return s.exists() ? s.data() : null; },
         set: async v => { v = clean(v); if (name === 'shishyas' || name === 'progress') { v.parent = user.uid; v.batch = v.kula && v.level ? v.kula + '-' + v.level : ''; } if (name === 'notes') v.parent = String(id).split('_')[0]; return F.setDoc(F.doc(fs, name, id), v); },
-        del: async () => F.deleteDoc(F.doc(fs, name, id))
+        del: async () => F.deleteDoc(F.doc(fs, name, id)),
+        upd: async v => F.updateDoc(F.doc(fs, name, id), clean(v))
       }),
       onSnapshot: (cb, err) => F.onSnapshot(F.collection(fs, name), s => cb(snap(s)), err),
       where: (f, op, val) => ({ onSnapshot: (cb, err) => F.onSnapshot(F.query(F.collection(fs, name), F.where(f, op, val)), s => cb(snap(s)), err) })
