@@ -6,7 +6,7 @@
 <title>Vidyavana Online Gurukul</title>
 <meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 60 illustrated chapters, daily sadhana and guru mentorship.">
 <meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
-<script src="config.js?v=4"></script>
+<script src="config.js?v=5"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
 <style>
@@ -197,16 +197,25 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .batch{padding:10px 16px;border-top:1px solid var(--line)}.batch h4{margin:0 0 6px;font-size:14px;color:var(--mut)}
 .chip{display:flex;width:100%;justify-content:space-between;gap:8px;padding:8px 0;min-height:40px;font:400 15px Mukta,sans-serif;background:none;border:0;border-bottom:1px dashed var(--line);border-radius:0;color:var(--ink);text-align:left}.chip>span:last-child{white-space:nowrap;color:var(--mut)}
 .ginfo{font-size:13px;color:var(--mut);margin:-2px 0 6px}
-#detail:empty{display:none}#detail{margin-top:18px}
+#detail:empty,#desk:empty{display:none}#detail,#desk{margin-top:18px}
+.clist{display:grid;gap:8px}.cls{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.cls>div{display:grid;gap:2px;min-width:0}.cls .note{font-size:13px}
+.tag{justify-self:start;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--saf2);color:var(--saf);margin-top:3px}
+.btn.sm,button.sm{min-height:36px;padding:6px 14px;font-size:14px;flex:none}.livebtn{background:#1f7a4a;border-color:#1f7a4a;color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.vcard{display:grid;gap:4px;align-content:start}.vcard .note{font-size:13px}.vcard>button.sm{justify-self:start;margin-top:4px}
+.vbox{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111}.vbox iframe,.vthumb{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vthumb{padding:0;border-radius:0;background:#111;min-height:0}.vthumb img{width:100%;height:100%;object-fit:cover;display:block}.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center;font-size:22px}
+.dform{max-width:620px}.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}.frow{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dsub{margin:22px 0 10px;font-size:15px;color:var(--mut)}.checks{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 12px}.checks legend{font-size:14px;color:var(--mut);padding:0 4px}.checks .chk{margin:0;font-size:14px}
 .empty{color:var(--mut);font-size:14px;padding:10px 16px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 </style>
 <section class="band" id="acharya"><div class="wrap">
- <h2>Acharya view: students grouped by kula</h2>
+ <h2 id="acHead">Acharya view: students grouped by kula</h2>
  <p class="lead" id="acNote">Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and write feedback; set a guru and class link for each batch. Only you, the owner, and editors you invite can see the whole class.</p>
  <div class="tools"><button class="ghost" id="sampleBtn">Show a sample class</button><span class="note" id="acStatus">Loading students…</span></div>
  <div class="board" id="board"></div>
  <div class="panel" id="detail"></div>
+ <div class="panel" id="desk"></div>
 </div></section>
 
 <style>
@@ -333,8 +342,8 @@ input,select,textarea{border:1px solid var(--line)!important;border-radius:12px!
 .chip{border-bottom:1px solid var(--line);transform:none!important;box-shadow:none!important;min-height:44px}.chip:hover{color:var(--saf)}
 footer.band{background:var(--vana);color:#a9bcb1}footer .note{color:#a9bcb1}
 </style>
-<script src="anim.js?v=4"></script>
-<script type="module" src="fb.js?v=4"></script>
+<script src="anim.js?v=5"></script>
+<script type="module" src="fb.js?v=5"></script>
 <script>
 {
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -597,9 +606,9 @@ function rGur(){const el=document.getElementById('gur');if(gate(el,rGur))return;
  const s=streaks(prog.days),fd=Object.keys(prog.found).length,rc=Object.values(prog.recite).map(Number);
  const k=prog.kula&&K[prog.kula],b=k?batches[prog.kula+'-'+prog.level]:null;
  el.innerHTML=(k?`<div style="background:${k.c};color:#fff;border-radius:14px;padding:16px 18px"><div class="dv" style="font-size:22px">${k.d}</div><h3 style="margin:0">${k.n} · ${esc(prog.level)} batch</h3>
- ${b&&b.guru?`<p style="margin:.4em 0 0">Guru: <b>${esc(b.guru)}</b>${b.time?` · ${esc(b.time)}`:''}</p>${/^https:\/\//.test(b.link||'')?`<p style="margin:10px 0 0"><a class="btn" style="background:#fff;color:#26170a;border-color:#fff" href="${esc(b.link)}" target="_blank" rel="noopener">Join the live class</a></p>`:''}`:'<p style="margin:.4em 0 0">Your guru and class time will appear here once the Acharya sets up your batch.</p>'}</div>`
+ ${b&&b.guru?`<p style="margin:.4em 0 0">Guru: <b>${esc(b.guru)}</b>${b.time?` · ${esc(b.time)}`:''}</p>${/^https:\/\//.test(b.link||'')?`<p style="margin:10px 0 0"><a class="btn" style="background:#fff;color:#26170a;border-color:#fff" href="${esc(b.link)}" target="_blank" rel="noopener">Join the live class</a></p>`:''}`:`<p style="margin:.4em 0 0">${cloudMode&&classes.some(c=>c.batch===myBatch())?'Your live classes are listed below.':'Your guru and class time will appear here once the Acharya sets up your batch.'}</p>`}</div>`
  :`<p>Take the path finder first so you can be placed in a kula and batch.</p><p><a class="btn" href="#pariksha">Go to path finder</a></p>`)+
- `<h3 style="margin-top:20px">Guru’s feedback</h3>${myNote&&myNote.text?`<div class="hint" style="white-space:pre-wrap">${esc(myNote.text)}</div><p class="note">${myNote.at?esc(new Date(myNote.at).toLocaleDateString()):''}${myNote.guru?' · '+esc(myNote.guru):''}</p>`:'<p class="note">No feedback yet. Your guru writes here after reviewing your progress.</p>'}
+ `${gurLive()}<h3 style="margin-top:20px">Guru’s feedback</h3>${myNote&&myNote.text?`<div class="hint" style="white-space:pre-wrap">${esc(myNote.text)}</div><p class="note">${myNote.at?esc(new Date(myNote.at).toLocaleDateString()):''}${myNote.guru?' · '+esc(myNote.guru):''}</p>`:'<p class="note">No feedback yet. Your guru writes here after reviewing your progress.</p>'}
  <h3 style="margin-top:20px">Your progress check-in</h3><div class="stat"><div><b>${fd}/7</b><span>foundation lessons</span></div><div><b>${s.cur}</b><span>day sadhana streak</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(prog.read).length}/60</b><span>chapters read</span></div></div>
  ${db&&me?'':'<p class="note">Progress is saved on this device. Your guru sees it when you open this page signed in with Contributor access.</p>'}`;
 }
@@ -613,9 +622,9 @@ const LVLS=['Uttama','Madhyama','Prarambha'];
 function draw(){
  let list=[...cloud];const seen=new Set(list.map(x=>x.name+'|'+x.at));local().forEach(x=>{if(!seen.has(x.name+'|'+x.at))list.push(x)});
  if(sample)list=list.concat(SAMPLE);shown=list;
- document.getElementById('board').innerHTML=Object.entries(K).map(([id,k])=>{const m=list.filter(x=>x.kula===id);
+ document.getElementById('board').innerHTML=Object.entries(K).filter(([id])=>isAdmin||!guru||guru.batches.some(b=>b.startsWith(id+'-'))).map(([id,k])=>{const m=list.filter(x=>x.kula===id);
   return `<div class="col"><header style="background:${k.c}"><b>${k.n}</b><span>${m.length} student${m.length===1?'':'s'}</span></header>${LVLS.map(lv=>{const key=id+'-'+lv,bt=batches[key]||{},b=m.filter(x=>x.level===lv).sort((a,c)=>(c.prajna||0)-(a.prajna||0));
-   if(!b.length&&!isAdmin)return '';
+   if(!b.length&&!isAdmin&&!(guru&&guru.batches.includes(key)))return '';
    return `<div class="batch"><h4>${lv} batch</h4>${bt.guru?`<p class="ginfo">Guru ${esc(bt.guru)}${bt.time?' · '+esc(bt.time):''}</p>`:''}${b.map(x=>`<button class="chip" data-i="${list.indexOf(x)}"><span>${esc(x.name)}${x.at?'':' <span class="note">(sample)</span>'}</span><span>${esc(S[x.top]?.n||'')} · ${Number(x.prajna)||0}</span></button>`).join('')}${isAdmin?`<button class="ghost" data-b="${key}" style="margin-top:8px;min-height:36px;padding:6px 12px;font-size:14px">${bt.guru?'Edit guru & class':'Set guru & class'}</button>`:''}</div>`}).join('')||'<div class="empty">No students yet.</div>'}</div>`}).join('');
 }
 document.getElementById('board').onclick=e=>{const c=e.target.closest('[data-i]'),b=e.target.closest('[data-b]');if(c)openStu(shown[+c.dataset.i]);else if(b)openBatch(b.dataset.b)};
@@ -628,12 +637,12 @@ async function openStu(x){if(!x)return;const p=(x.uid&&progMap[x.uid])||{},s=str
  <div class="stat" style="margin-top:12px"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation</span></div><div><b>${s.cur}</b><span>day streak (best ${s.best})</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>chapters read</span></div></div>
  ${Object.keys(p.read||{}).length?`<p class="note" style="margin-top:0">Read: ${Object.entries(p.read).filter(([k])=>S[String(k).split('-')[0]]).map(([k,v])=>esc(chName(k))+' ('+(Number(v.q)||0)+'/3)').join(', ')}</p>`:''}
  ${x.subj?`<div class="legend"><span><i style="background:var(--blue)"></i>Ability</span><span><i style="background:var(--saf)"></i>Interest</span><span>★ tested deeper</span></div>${barsOf(x.subj,x.top3)}`:''}
- ${x.uid&&isAdmin&&db?`<label for="fbk">Feedback for ${esc(x.name)}</label><textarea id="fbk" placeholder="What went well, and what to practise next"></textarea><p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button id="fbs">Send feedback</button><span class="note" id="fbm"></span></p>`:`<p class="note">${x.at?'Feedback can be sent once this student’s result is saved to the class (they need Contributor access).':'Sample student: shown to preview the layout.'}</p>`}`;
+ ${x.uid&&db&&canTeach(x.kula+'-'+x.level)?`<label for="fbk">Feedback for ${esc(x.name)}</label><textarea id="fbk" placeholder="What went well, and what to practise next"></textarea><p style="margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button id="fbs">Send feedback</button><span class="note" id="fbm"></span></p>`:`<p class="note">${x.at?'Feedback can be sent once this student’s result is saved to the class (they need Contributor access).':'Sample student: shown to preview the layout.'}</p>`}`;
  wireClose();det.scrollIntoView({block:'nearest'});
  const ta=document.getElementById('fbk');if(!ta)return;
  try{const n=one(await db.collection('notes').doc(x.uid).get());if(n&&n.text&&!ta.value)ta.value=n.text}catch(e){}
  document.getElementById('fbs').onclick=async()=>{const m=document.getElementById('fbm');m.textContent='Sending…';
-  try{await db.collection('notes').doc(x.uid).set({text:ta.value.trim(),at:Date.now(),guru:bt.guru||''});m.textContent='Sent. The student sees it under My guru.'}catch(e){m.textContent='Could not send. Only the Acharya and editors can write feedback.'}};
+  try{await db.collection('notes').doc(x.uid).set({text:ta.value.trim(),at:Date.now(),guru:(guru&&!isAdmin?guru.name:bt.guru)||''});m.textContent='Sent. The student sees it under My guru.'}catch(e){m.textContent='Could not send. Only the Acharya and this batch’s guru can write feedback.'}};
 }
 function openBatch(key){const [kid,lv]=key.split('-'),bt=batches[key]||{};
  det.innerHTML=`<div class="meta"><span>${esc(K[kid].n)} · ${esc(lv)} batch</span>${closeBtn()}</div><h3>Guru and live class</h3>
@@ -663,19 +672,30 @@ async function useStore(d,u){
   try{myNote=one(await db.collection('notes').doc(me).get())}catch(e){}
   const l=local(),mine=l[l.length-1];if(mine){mine.uid=me;store.set('vv2-local',l);cloudSet('shishyas',mine)}saveProg()}
  db.collection('batches').onSnapshot(s=>{batches={};docsOf(s).forEach(([id,v])=>{batches[v.key||id]=v});draw();if(curTab==='guru')rGur()},()=>{});
+ if(cloudMode){
+  db.collection('classes').onSnapshot(s=>{classes=docsOf(s).map(([id,v])=>Object.assign({},v,{id})).filter(c=>c&&c.batch&&Number(c.at));liveRefresh()},()=>{});
+  db.collection('videos').onSnapshot(s=>{vids=docsOf(s).map(([id,v])=>Object.assign({},v,{id})).filter(v=>v&&/^[A-Za-z0-9_-]{11}$/.test(v.yt||'')&&S[v.subject]);liveRefresh()},()=>{});
+  if(isAdmin)db.collection('gurus').onSnapshot(s=>{gurus=docsOf(s).map(([id,v])=>Object.assign({email:id},v)).sort((a,b)=>String(a.name).localeCompare(b.name));drawDesk()},()=>{});
+  if(guru&&!isAdmin){const byS={},byP={};const tb=teachB();
+   acS.textContent=tb.length?'Loading your students…':'No batches are assigned to you yet.';
+   tb.forEach(b=>{db.collection('shishyas').where('batch','==',b).onSnapshot(s=>{byS[b]=rows(s);cloud=Object.values(byS).flat();acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in your batches.`:'No students in your batches yet.';draw()},()=>{acS.textContent='Could not load your students.'});
+    db.collection('progress').where('batch','==',b).onSnapshot(s=>{byP[b]={};docsOf(s).forEach(([id,v])=>{byP[b][v.uid||id]=v});progMap=Object.assign({},...Object.values(byP))},()=>{})})}
+ }
  if(isAdmin){
   db.collection('shishyas').onSnapshot(s=>{cloud=rows(s);acS.textContent=cloud.length?`${cloud.length} student${cloud.length===1?'':'s'} in the class.`:'No students have finished the path finder yet.';draw()},()=>{acS.textContent=local0});
   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
- }else acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
- draw();drawSubs();show(curTab);
+ }else if(!guru)acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
+ draw();drawSubs();show(curTab);drawDesk();
 }
 async function connect(){
  if(window.VV_CLOUD_READY){
   const ac=document.getElementById('acharya'),acL=document.querySelector('nav a[href="#acharya"]');
   acS.textContent='Connecting…';
   let cl=null;try{cl=await window.VV_CLOUD_READY}catch(e){}
-  if(!cl||!cl.admin){if(ac)ac.hidden=true;if(acL)acL.hidden=true}
-  else{document.getElementById('acNote').textContent='Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and send feedback; set a guru and class link for each batch. Only Acharya accounts can see this page.';document.getElementById('sampleBtn').hidden=false}
+  if(cl){cloudMode=!!cl.cloud;myEmail=cl.email||'';guru=cl.guru||null}
+  if(!cl||!(cl.admin||guru)){if(ac)ac.hidden=true;if(acL)acL.hidden=true}
+  else if(!cl.admin){document.getElementById('acHead').textContent='Guru desk: your batches';if(acL)acL.textContent='Guru desk';document.getElementById('acNote').textContent='Students in the batches you teach appear here. Tap a student to see their progress and send feedback. Below, schedule live classes and add video lessons.'}
+  else{document.getElementById('acNote').textContent='Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and send feedback; set a guru and class link for each batch; schedule live classes, add video lessons and manage gurus below. Only Acharya accounts can see this page.';document.getElementById('sampleBtn').hidden=false}
   if(!cl){acS.textContent=local0;return}
   if(cl.learner){prof={name:cl.learner.name,grp:cl.learner.grp};store.set('vv2-prof',prof);if(!st.name)render()}
   return useStore(cl.db,cl.user);
@@ -690,6 +710,101 @@ async function connect(){
    dict.onState(({state})=>{if(state==='idle'&&rListen){rListen=false;finish(rHeard+' '+rLive)}});}
   await useStore(d,u);
  }catch(e){clearTimeout(timer);acS.textContent=local0}
+}
+/* ---- live classes, guru video lessons, guru accounts ---- */
+const LINKRE=/^https:\/\/(meet\.google\.com|([a-z0-9-]+\.)?zoom\.us|meet\.jit\.si|teams\.microsoft\.com|teams\.live\.com)\/\S*$/i;
+const ytId=u=>{u=String(u||'').trim();let m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$/);return m?m[1]:''};
+const allBatches=()=>Object.keys(K).flatMap(k=>LVLS.map(l=>k+'-'+l));
+const bName=b=>{const [k,l]=String(b).split('-');return K[k]?K[k].n+' · '+l:b};
+const teachB=()=>isAdmin?allBatches():guru?guru.batches.filter(b=>K[b.split('-')[0]]):[];
+const canTeach=b=>isAdmin||!!(guru&&guru.batches.includes(b));
+const myBatch=()=>prog.kula&&prog.level?prog.kula+'-'+prog.level:'';
+const when=t=>new Date(t).toLocaleString('en-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const partName=p=>!p?'All parts':p==1?'Introduction':'Part '+p;
+let deskFlash='',guru=null,cloudMode=false,myEmail='',classes=[],vids=[],gurus=[],deskOpen='cls',editG=null;
+function upcoming(list){const now=Date.now();return list.filter(c=>c.at+(Number(c.mins)||60)*60000>now).sort((a,b)=>a.at-b.at)}
+function clsRow(c,manage){const now=Date.now(),open=now>=c.at-15*60000,live=now>=c.at;
+ return `<div class="cls"><div><b>${esc(c.title)}</b><span class="note">${esc(when(c.at))} · ${Number(c.mins)||60} min${c.guru?' · '+esc(c.guru):''}${manage?' · '+esc(bName(c.batch)):''}</span>${c.rec?'<span class="tag">Will be recorded</span>':''}</div>
+ ${manage?`<button class="ghost sm" data-xc="${esc(c.id)}">Cancel class</button>`:open&&LINKRE.test(c.link||'')?`<a class="btn sm${live?' livebtn':''}" href="${esc(c.link)}" target="_blank" rel="noopener">${live?'Join now':'Join'}</a>`:`<span class="note">Join opens 15 min before</span>`}</div>`}
+function vidCard(v,manage){return `<div class="vcard"><div class="vbox"><button class="vthumb" data-yt="${esc(v.yt)}" aria-label="Play video: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button></div><b>${esc(v.title)}</b><span class="note">${esc(S[v.subject]?S[v.subject].n:'')}${v.part?' · '+partName(v.part):''}${v.guru?' · '+esc(v.guru):''}${manage?' · '+(v.batch?esc(bName(v.batch)):'All students'):''}</span>${manage?`<button class="ghost sm" data-xv="${esc(v.id)}">Remove</button>`:''}</div>`}
+function wireVids(root){root.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>{const id=b.dataset.yt;if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;window.VV_HUSH&&VV_HUSH();
+ const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title=b.getAttribute('aria-label')||'Video lesson';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f)})}
+function seenVid(v){return v.batch?(v.batch===myBatch()||canTeach(v.batch)):true}
+function drawVids(){const box=document.getElementById('rVids');if(!box||!rdId)return;const sid=subOf(rdId),p=partOf(rdId);
+ const l=vids.filter(v=>v.subject===sid&&(!v.part||Number(v.part)===p)&&seenVid(v)).sort((a,b)=>(b.at||0)-(a.at||0));
+ box.closest('section').hidden=!l.length;box.innerHTML=l.map(v=>vidCard(v)).join('');wireVids(box)}
+function liveRefresh(){if(curTab==='guru'&&!document.getElementById('gur').contains(document.activeElement))rGur();drawVids();drawDesk()}
+setInterval(()=>{if(cloudMode&&curTab==='guru'&&!document.hidden)rGur()},60000);
+function gurLive(){if(!cloudMode)return '';const b=myBatch();if(!b)return '';
+ const cl=upcoming(classes.filter(c=>c.batch===b)).slice(0,6),vl=vids.filter(v=>v.batch===b).sort((a,c)=>(c.at||0)-(a.at||0));
+ return `<h3 style="margin-top:20px">Live classes</h3>${cl.length?`<div class="clist">${cl.map(c=>clsRow(c)).join('')}</div>`:'<p class="note">No live classes scheduled yet. Your guru will add them here.</p>'}
+ <p class="note">Classes are for the whole batch, never one-to-one. Join with your camera name set to your first name, and keep a parent nearby for younger learners.</p>
+ ${vl.length?`<h3 style="margin-top:20px">Video lessons for your batch</h3><div class="vgrid">${vl.map(v=>vidCard(v)).join('')}</div>`:''}`}
+function bOpts(list,sel){return list.map(b=>`<option value="${b}"${b===sel?' selected':''}>${esc(bName(b))}</option>`).join('')}
+function drawDesk(force){const el=document.getElementById('desk');if(!el)return;if(!cloudMode||!(isAdmin||guru)){el.innerHTML='';return}
+ const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons']].concat(isAdmin?[['gur','Gurus']]:[]);
+ const af=document.activeElement;if(!force&&af&&af.closest&&af.closest('#desk form')&&(af.value||'').length)return;
+ let h=`<h3>${isAdmin?'Teaching desk':'Your teaching desk'}</h3><div class="chips">${tabs.map(([k,t])=>`<button class="ghost${deskOpen===k?' on':''}" data-dt="${k}">${t}</button>`).join('')}</div>`;
+ if(!tb.length&&deskOpen!=='gur')h+='<p class="note">No batches are assigned to you yet. Ask the Acharya to add them.</p>';
+ else if(deskOpen==='cls'){const t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const mine=upcoming(classes.filter(c=>canTeach(c.batch)));
+  h+=`<form id="lcF" class="dform"><label for="lcB">Batch</label><select id="lcB">${bOpts(tb)}</select>
+  <label for="lcT">Topic</label><input id="lcT" maxlength="80" required placeholder="e.g. Chanting the Shanti mantras">
+  <div class="row3"><div><label for="lcD">Date</label><input id="lcD" type="date" required value="${d}"></div><div><label for="lcH">Start time</label><input id="lcH" type="time" required value="18:00"></div><div><label for="lcM">Length</label><select id="lcM"><option>30</option><option>45</option><option selected>60</option><option>90</option></select></div></div>
+  <label for="lcL">Meeting link (Google Meet, Zoom, Jitsi or Teams)</label><input id="lcL" type="url" required placeholder="https://meet.google.com/abc-defg-hij">
+  <label for="lcR">Repeat</label><select id="lcR"><option value="1">Once</option><option value="4">Weekly for 4 weeks</option><option value="8">Weekly for 8 weeks</option><option value="12">Weekly for 12 weeks</option></select>
+  <label class="chk"><input type="checkbox" id="lcRec"> This class will be recorded (parents and students are told in advance)</label>
+  <p class="note">Turn on the waiting room or host approval in your meeting app, and admit only students you recognise.</p>
+  <p class="frow"><button>Schedule class</button><span class="note" id="lcMsg" role="status"></span></p></form>
+  <h4 class="dsub">Upcoming</h4>${mine.length?`<div class="clist">${mine.map(c=>clsRow(c,1)).join('')}</div>`:'<p class="note">Nothing scheduled yet.</p>'}`}
+ else if(deskOpen==='vid'){const subs=ORDER.filter(s=>isAdmin||(guru&&guru.subjects.includes(s))||tb.length);
+  const ml=vids.filter(v=>v.batch?canTeach(v.batch):(isAdmin||(guru&&guru.subjects.includes(v.subject)))).sort((a,b)=>(b.at||0)-(a.at||0));
+  h+=`<form id="vdF" class="dform"><p class="note" style="margin-top:0">Upload to YouTube as <b>Unlisted</b>, set it as “Made for kids”, then paste the link here.</p>
+  <label for="vdT">Title</label><input id="vdT" maxlength="80" required placeholder="e.g. The seven swaras, sung slowly">
+  <label for="vdU">YouTube link</label><input id="vdU" type="url" required placeholder="https://youtu.be/…">
+  <div class="row3"><div><label for="vdS">Subject</label><select id="vdS">${subs.map(s=>`<option value="${s}">${esc(S[s].n)}</option>`).join('')}</select></div><div><label for="vdP">Part</label><select id="vdP">${[0,1,2,3,4].map(p=>`<option value="${p}">${partName(p)}</option>`).join('')}</select></div></div>
+  <label for="vdB">Who sees it</label><select id="vdB">${isAdmin||(guru&&guru.subjects.length)?'<option value="">All students (in that subject’s reading)</option>':''}${bOpts(tb)}</select>
+  <p class="frow"><button>Add video</button><span class="note" id="vdMsg" role="status"></span></p></form>
+  <h4 class="dsub">Your videos</h4>${ml.length?`<div class="vgrid">${ml.map(v=>vidCard(v,1)).join('')}</div>`:'<p class="note">No videos yet.</p>'}`}
+ else if(deskOpen==='gur'&&isAdmin){const g=editG||{};
+  h+=`<form id="gF" class="dform"><p class="note" style="margin-top:0">Add a guru by the Google email they will sign in with. They see only the batches you tick, and can teach and post videos there.</p>
+  <label for="gN">Guru’s name</label><input id="gN" maxlength="60" required value="${esc(g.name||'')}">
+  <label for="gE">Google email</label><input id="gE" type="email" required value="${esc(g.email||'')}" ${g.email?'readonly':''}>
+  <fieldset class="checks"><legend>Batches they teach</legend>${allBatches().map(b=>`<label class="chk"><input type="checkbox" name="gb" value="${b}"${(g.batches||[]).includes(b)?' checked':''}> ${esc(bName(b))}</label>`).join('')}</fieldset>
+  <fieldset class="checks"><legend>Subjects they can post videos to for all students</legend>${ORDER.map(s=>`<label class="chk"><input type="checkbox" name="gs" value="${s}"${(g.subjects||[]).includes(s)?' checked':''}> ${esc(S[s].n)}</label>`).join('')}</fieldset>
+  <label class="chk"><input type="checkbox" id="gV" required${g.email?' checked':''}> I have checked this guru’s identity and background, and they have agreed to Vidyavana’s child-safety rules.</label>
+  <p class="frow"><button>${g.email?'Save changes':'Add guru'}</button>${g.email?'<button type="button" class="ghost" id="gC">Cancel</button>':''}<span class="note" id="gMsg" role="status"></span></p></form>
+  <h4 class="dsub">Gurus</h4>${gurus.length?gurus.map(x=>`<div class="cls"><div><b>${esc(x.name)}</b><span class="note">${esc(x.email)} · ${(x.batches||[]).length} batch${(x.batches||[]).length===1?'':'es'}${x.active===false?' · paused':''}</span></div><span><button class="ghost sm" data-ge="${esc(x.email)}">Edit</button> <button class="ghost sm" data-gx="${esc(x.email)}">Remove</button></span></div>`).join(''):'<p class="note">No gurus added yet. You are the Acharya and can teach every batch.</p>'}`}
+ el.innerHTML=h;const fm=el.querySelector('#lcMsg,#vdMsg,#gMsg');if(fm&&deskFlash)fm.textContent=deskFlash;wireDesk(el)}
+function twoTap(b,fn){b.onclick=()=>{if(b.dataset.sure){fn();return}b.dataset.sure=1;const t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000)}}
+function wireDesk(el){
+ el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{deskOpen=b.dataset.dt;editG=null;deskFlash='';drawDesk(1)});
+ wireVids(el);
+ el.querySelectorAll('[data-xc]').forEach(b=>twoTap(b,async()=>{try{await db.collection('classes').doc(b.dataset.xc).del()}catch(e){b.textContent='Could not cancel'}}));
+ el.querySelectorAll('[data-xv]').forEach(b=>twoTap(b,async()=>{try{await db.collection('videos').doc(b.dataset.xv).del()}catch(e){b.textContent='Could not remove'}}));
+ el.querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>{editG=gurus.find(x=>x.email===b.dataset.ge)||null;drawDesk(1)});
+ el.querySelectorAll('[data-gx]').forEach(b=>twoTap(b,async()=>{try{await db.collection('gurus').doc(b.dataset.gx).del()}catch(e){b.textContent='Could not remove'}}));
+ const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const gn=b=>guru&&!isAdmin?guru.name:((batches[b]&&batches[b].guru)||'Acharya');
+ const lc=document.getElementById('lcF');if(lc)lc.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('lcMsg');
+  const b=lc.querySelector('#lcB').value,title=lc.querySelector('#lcT').value.trim(),link=lc.querySelector('#lcL').value.trim(),at=new Date(lc.querySelector('#lcD').value+'T'+lc.querySelector('#lcH').value).getTime(),mins=Number(lc.querySelector('#lcM').value),n=Number(lc.querySelector('#lcR').value),rec=lc.querySelector('#lcRec').checked;
+  if(!canTeach(b)){m.textContent='You don’t teach that batch.';return}if(!title){m.textContent='Add a topic.';return}
+  if(!LINKRE.test(link)){m.textContent='Use a Google Meet, Zoom, Jitsi or Teams link starting with https://';return}
+  if(!at||at+mins*60000<Date.now()){m.textContent='Pick a date and time in the future.';return}
+  m.textContent='Saving…';try{for(let i=0;i<n;i++)await db.collection('classes').doc(id('c')).set({batch:b,title,at:at+i*7*864e5,mins,link,rec,guru:gn(b),by:myEmail,created:Date.now()});
+   lc.reset();m.textContent=deskFlash=n>1?`${n} classes scheduled. Students in ${bName(b)} see them under My guru.`:`Scheduled. Students in ${bName(b)} see it under My guru.`;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();setTimeout(()=>drawDesk(1),1500)}
+  catch(x){m.textContent='Could not save. Please check your connection.'}};
+ const vd=document.getElementById('vdF');if(vd)vd.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('vdMsg');
+  const title=vd.querySelector('#vdT').value.trim(),yt=ytId(vd.querySelector('#vdU').value),subject=vd.querySelector('#vdS').value,part=Number(vd.querySelector('#vdP').value),b=vd.querySelector('#vdB').value;
+  if(!yt){m.textContent='That doesn’t look like a YouTube video link.';return}if(!title){m.textContent='Add a title.';return}
+  if(b?!canTeach(b):!(isAdmin||(guru&&guru.subjects.includes(subject)))){m.textContent=b?'You don’t teach that batch.':'You can post to all students only in your own subjects. Pick one of your batches instead.';return}
+  m.textContent='Saving…';try{await db.collection('videos').doc(id('v')).set({title,yt,subject,part,batch:b,guru:b?gn(b):(guru&&!isAdmin?guru.name:'Acharya'),by:myEmail,at:Date.now()});vd.reset();m.textContent=deskFlash='Added. Students see it in '+(part?partName(part)+' of ':'')+S[subject].n+(b?' and under My guru.':'.');document.activeElement&&document.activeElement.blur&&document.activeElement.blur();setTimeout(()=>drawDesk(1),1500)}
+  catch(x){m.textContent='Could not save. Please check your connection.'}};
+ const gf=document.getElementById('gF');if(gf){const c=document.getElementById('gC');if(c)c.onclick=()=>{editG=null;drawDesk(1)};
+  gf.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('gMsg'),em=gf.querySelector('#gE').value.trim().toLowerCase(),name=gf.querySelector('#gN').value.trim();
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Enter a valid email.';return}
+   const v={name,email:em,batches:[...gf.querySelectorAll('[name=gb]:checked')].map(x=>x.value),subjects:[...gf.querySelectorAll('[name=gs]:checked')].map(x=>x.value),active:true,verified:Date.now(),added:(editG&&editG.added)||Date.now()};
+   m.textContent='Saving…';try{await db.collection('gurus').doc(em).set(v);editG=null;document.activeElement&&document.activeElement.blur&&document.activeElement.blur();m.textContent=deskFlash='Saved. Ask '+name+' to sign in with '+em+'.';setTimeout(()=>drawDesk(1),1500)}catch(x){m.textContent='Could not save. Please check your connection.'}}}
 }
 /* ---- subject reader ---- */
 let tts=null;window.VV_NARR=!!store.get('vv2-narr');
@@ -749,6 +864,7 @@ function renderReader(d){
  <nav class="rnav" aria-label="Sections">${secs.map(([a,t])=>`<button class="ghost" data-jump="${a}">${t}</button>`).join('')}</nav>
  <section id="r-intro" class="rsec">${d.intro.map(x=>`<p class="rlead">${esc(x)}</p>`).join('')}${d.note?`<div class="rnote"><b>Please note.</b> ${esc(d.note)}</div>`:''}</section>
  <section id="r-see" class="rsec"><div class="seeh"><h3>See it in action</h3><button class="ghost narr" id="narrBtn" hidden aria-pressed="false"></button></div><div id="rAnim"></div></section>
+ <section id="r-guru" class="rsec" hidden><h3>Video lessons from your guru</h3><div class="vgrid" id="rVids"></div></section>
  <section id="r-ideas" class="rsec"><h3>Key ideas</h3><div class="ideas">${d.ideas.map(x=>`<div class="idea"><b>${esc(x.t)}</b><p>${esc(x.b)}</p></div>`).join('')}</div></section>
  <section id="r-ex" class="rsec"><h3>${esc(d.example.t)}</h3><figure class="rex">${d.example.dv?`<p class="dv rsl">${esc(d.example.dv)}</p>`:''}${d.example.ro?`<p class="rro">${esc(d.example.ro)}</p>`:''}<p>${esc(d.example.b)}</p></figure></section>
  <section id="r-try" class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p></div></section>
@@ -759,7 +875,7 @@ function renderReader(d){
  wirePath();
  document.getElementById('rdBack').onclick=closeReader;
  document.getElementById('rdNext').onclick=()=>go('learn-'+(p<PARTS?keyOf(sid,p+1):nxs));
- drawQuiz(d);
+ drawQuiz(d);drawVids();
  const nb=document.getElementById('narrBtn');const setNb=()=>{nb.textContent=window.VV_NARR?'🔊 Narration on':'🔈 Narration off';nb.setAttribute('aria-pressed',String(!!window.VV_NARR));nb.classList.toggle('on',!!window.VV_NARR)};if(canSpeak()){nb.hidden=false;setNb();nb.onclick=()=>{window.VV_NARR=!window.VV_NARR;store.set('vv2-narr',window.VV_NARR);if(!window.VV_NARR)window.VV_HUSH();setNb()}}
  const an=document.getElementById('rAnim');let ok=false;try{if(window.VV_ANIM){if(p===1&&VV_ANIM[sid]){VV_ANIM[sid](an);ok=true}else if(d.anim&&VV_ANIM.tpl)ok=VV_ANIM.tpl(an,d.anim)}}catch(e){ok=false}if(!ok)an.closest('section').remove()
 }

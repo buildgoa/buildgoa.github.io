@@ -14,6 +14,22 @@ service cloud.firestore {
     // Learner documents are named "<parentUid>_<learnerId>"
     function ownsKey(k) { return signedIn() && k.split('_')[0] == request.auth.uid; }
 
+    // Gurus are added by the Acharya under gurus/<lowercase email>
+    function myEmail() { return request.auth.token.email.lower(); }
+    function verified() { return signedIn() && ('email' in request.auth.token) && request.auth.token.email_verified == true; }
+    function guruDoc() { return get(/databases/$(database)/documents/gurus/$(myEmail())).data; }
+    function isGuru() {
+      return verified()
+        && exists(/databases/$(database)/documents/gurus/$(myEmail()))
+        && guruDoc().active == true;
+    }
+    function teaches(b) { return isAdmin() || (isGuru() && b in guruDoc().batches); }
+    function batchOf(k) { return get(/databases/$(database)/documents/shishyas/$(k)).data.batch; }
+    function goodLink(l) {
+      return l is string && l.size() < 400
+        && l.matches('https://(meet[.]google[.]com|([a-z0-9-]+[.])?zoom[.]us|meet[.]jit[.]si|teams[.]microsoft[.]com|teams[.]live[.]com)/[^ ]*');
+    }
+
     // Parent account, consent record and list of learners
     match /parents/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
@@ -22,20 +38,20 @@ service cloud.firestore {
 
     // Path-finder results and learning progress
     match /shishyas/{k} {
-      allow read: if isAdmin() || ownsKey(k);
+      allow read: if isAdmin() || ownsKey(k) || teaches(resource.data.batch);
       allow create, update: if ownsKey(k) && request.resource.data.parent == request.auth.uid;
       allow delete: if ownsKey(k) || isAdmin();
     }
     match /progress/{k} {
-      allow read: if isAdmin() || ownsKey(k);
+      allow read: if isAdmin() || ownsKey(k) || teaches(resource.data.batch);
       allow create, update: if ownsKey(k) && request.resource.data.parent == request.auth.uid;
       allow delete: if ownsKey(k) || isAdmin();
     }
 
-    // Guru feedback: written by the Acharya, read by that learner's parent
+    // Guru feedback: written by the Acharya or the learner's batch guru, read by that learner's parent
     match /notes/{k} {
-      allow read: if isAdmin() || ownsKey(k);
-      allow create, update: if isAdmin();
+      allow read: if isAdmin() || ownsKey(k) || teaches(batchOf(k));
+      allow create, update: if isAdmin() || teaches(batchOf(k));
       allow delete: if isAdmin() || ownsKey(k);
     }
 
@@ -43,6 +59,39 @@ service cloud.firestore {
     match /batches/{b} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // Guru accounts: managed by the Acharya; a guru may read their own entry
+    match /gurus/{em} {
+      allow read: if isAdmin() || (verified() && myEmail() == em);
+      allow write: if isAdmin();
+    }
+
+    // Live classes: always for a whole batch, scheduled by the Acharya or that batch's guru
+    match /classes/{c} {
+      allow read: if signedIn();
+      allow create: if teaches(request.resource.data.batch)
+        && goodLink(request.resource.data.link)
+        && request.resource.data.title is string && request.resource.data.title.size() <= 80
+        && request.resource.data.at is number && request.resource.data.mins is number
+        && request.resource.data.by == myEmail();
+      allow update: if false;
+      allow delete: if teaches(resource.data.batch);
+    }
+
+    // Video lessons (unlisted YouTube): for one batch, or for all students of a subject
+    match /videos/{v} {
+      allow read: if signedIn();
+      allow create: if request.resource.data.yt is string && request.resource.data.yt.matches('[A-Za-z0-9_-]{11}')
+        && request.resource.data.title is string && request.resource.data.title.size() <= 80
+        && request.resource.data.by == myEmail()
+        && (isAdmin()
+          || (request.resource.data.batch != '' && teaches(request.resource.data.batch))
+          || (request.resource.data.batch == '' && isGuru() && request.resource.data.subject in guruDoc().subjects));
+      allow update: if false;
+      allow delete: if isAdmin()
+        || (resource.data.batch != '' && teaches(resource.data.batch))
+        || (resource.data.batch == '' && isGuru() && resource.data.subject in guruDoc().subjects);
     }
   }
 }

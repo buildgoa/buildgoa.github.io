@@ -21,7 +21,7 @@ async function boot() {
   const app = initializeApp(CFG.firebase), auth = A.getAuth(app), fs = F.getFirestore(app);
   try { auth.languageCode = 'en'; } catch (e) {}
   const admins = (CFG.admins || []).map(e => String(e).toLowerCase());
-  let user = null, parent = null, resolved = false;
+  let user = null, parent = null, guru = null, resolved = false;
   const isAdmin = () => !!(user && user.email && user.emailVerified !== false && admins.includes(user.email.toLowerCase()));
 
   /* ---------- UI shell ---------- */
@@ -104,7 +104,7 @@ async function boot() {
       <label for="aKg">Age group</label><select id="aKg">${GRPS.map(g => `<option>${g}</option>`).join('')}</select>
       <button class="abtn2" style="margin-top:12px">Add learner</button></form></details>
       <p id="aMsg" class="amsg" role="status"></p>
-      <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : ''}</span><span><button class="linkbtn" id="aData">Your data and rights</button> · <button class="linkbtn" id="aOut">Sign out</button></span></div>`);
+      <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : guru ? ' · Guru' : ''}</span><span><button class="linkbtn" id="aData">Your data and rights</button> · <button class="linkbtn" id="aOut">Sign out</button></span></div>`);
     wireX(); $('aOut').onclick = () => out(); $('aData').onclick = rightsView;
     body.querySelectorAll('[data-e]').forEach(b => b.onclick = () => editKid(b.dataset.e));
     body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
@@ -180,14 +180,17 @@ async function boot() {
   /* ---------- storage adapter for the main app ---------- */
   function adapter(key) {
     const clean = v => JSON.parse(JSON.stringify(v));
+    const snap = s => s.docs.map(d => ({ id: d.id, data: () => d.data() }));
     const coll = name => ({
       doc: id => ({
         get: async () => { const s = await F.getDoc(F.doc(fs, name, id)); return s.exists() ? s.data() : null; },
-        set: async v => { v = clean(v); if (name === 'shishyas' || name === 'progress') v.parent = user.uid; if (name === 'notes') v.parent = String(id).split('_')[0]; return F.setDoc(F.doc(fs, name, id), v); }
+        set: async v => { v = clean(v); if (name === 'shishyas' || name === 'progress') { v.parent = user.uid; v.batch = v.kula && v.level ? v.kula + '-' + v.level : ''; } if (name === 'notes') v.parent = String(id).split('_')[0]; return F.setDoc(F.doc(fs, name, id), v); },
+        del: async () => F.deleteDoc(F.doc(fs, name, id))
       }),
-      onSnapshot: (cb, err) => F.onSnapshot(F.collection(fs, name), s => cb(s.docs.map(d => ({ id: d.id, data: () => d.data() }))), err)
+      onSnapshot: (cb, err) => F.onSnapshot(F.collection(fs, name), s => cb(snap(s)), err),
+      where: (f, op, val) => ({ onSnapshot: (cb, err) => F.onSnapshot(F.query(F.collection(fs, name), F.where(f, op, val)), s => cb(snap(s)), err) })
     });
-    return { db: { collection: coll }, user: { id: async () => key, canEdit: async () => isAdmin() }, admin: isAdmin(), learner: active(), parent };
+    return { db: { collection: coll }, user: { id: async () => key, canEdit: async () => isAdmin() }, admin: isAdmin(), guru: guru ? { name: guru.name || '', email: user.email.toLowerCase(), batches: Array.isArray(guru.batches) ? guru.batches : [], subjects: Array.isArray(guru.subjects) ? guru.subjects : [] } : null, email: (user.email || '').toLowerCase(), cloud: true, learner: active(), parent };
   }
 
   /* ---------- auth flow ---------- */
@@ -209,12 +212,14 @@ async function boot() {
     if (!u) { setBtn(); settle(null); if (guest) guest.hidden = false; return; }
     if (guest) guest.hidden = true;
     try { const s = await F.getDoc(F.doc(fs, 'parents', u.uid)); parent = s.exists() ? s.data() : null; } catch (e) { parent = null; }
+    guru = null;
+    if (u.email && u.emailVerified !== false) { try { const g = await F.getDoc(F.doc(fs, 'gurus', u.email.toLowerCase())); if (g.exists() && g.data().active !== false) guru = g.data(); } catch (e) {} }
     setBtn();
     const consented = parent && parent.consent && parent.consent.version === CONSENT_VERSION;
-    if (!consented && !isAdmin()) { settle(null); consentView(); return; }
+    if (!consented && !isAdmin() && !guru) { settle(null); consentView(); return; }
     const cur = active();
     if (!cur) {
-      if (isAdmin() && !kids().length) { settle(adapter(u.uid + '_acharya')); return; }
+      if ((isAdmin() || guru) && !kids().length) { settle(adapter(u.uid + (isAdmin() ? '_acharya' : '_guru'))); return; }
       settle(null); learnersView(); return;
     }
     settle(adapter(u.uid + '_' + cur.id));
@@ -222,8 +227,8 @@ async function boot() {
   function setBtn() {
     if (!btn) return;
     const cur = user && active();
-    btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : 'Account';
-    btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin()) consentView(); else learnersView(); };
+    btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : guru ? 'Guru' : 'Account';
+    btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
   window.VV_ACCOUNT = { open: () => btn && btn.click() };
 }
