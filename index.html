@@ -708,10 +708,9 @@ async function playShloka(mode){const s=curSL();stopPlay();if(!SYN)return;const 
 function finish(text){const w=grade(curSL().ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();rRec()}
 function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const s=curSL(),best=prog.recite[s.id];if(s.id!==rSel)rSel=s.id;
- el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.custom?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
+ el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.audio||x.yt?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
  ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${esc(s.ro)}</p><p style="margin:.6em 0 0">${s.m}</p>`}
  ${guruVoice(s)}
- ${SYN?`<div class="fb" style="margin-top:14px"><b>${s.custom&&(s.audio||s.yt)?'Practise with the phone voice':'Listen first'}</b><p class="note" style="margin:2px 0 8px">Hear the shloka chanted slowly, then repeat it line by line.</p><p class="vwarn"><b>Please note:</b> this is the phone’s computer voice. It is only a practice aid: it can mispronounce Sanskrit and does not chant the Vedic swaras. ${s.custom&&(s.audio||s.yt)?'Learn the true chanting from your guru’s recording above.':`For correct pronunciation, learn from your guru: shlokas marked 🎙 have your guru’s own chanting${allSL().some(x=>x.custom&&(x.audio||x.yt))?'':', and your guru can add one for this shloka'}.`}</p><p class="frow" style="margin:0"><button id="plAll">${rPlay==='all'?'■ Stop':'▶ Listen'}</button><button class="ghost" id="plRep">${rPlay==='rep'?'■ Stop':'🔁 Repeat after me'}</button></p><p class="frow" style="margin:10px 0 0;gap:6px"><span class="note">Speed</span>${RATES.map(([v,t])=>`<button class="ghost sm${rRate===v?' on':''}" data-rate="${v}" aria-pressed="${rRate===v}">${t}</button>`).join('')}</p><p class="note plmsg" id="playMsg" aria-live="polite">${rPlayMsg}</p><p class="note" id="playTip"${rPlayTip?'':' hidden'}>No Hindi voice found on this phone, so the sound may be unclear or silent. Add it: phone Settings → Accessibility → Text-to-speech → Google → Install voice data → Hindi (India).</p></div>`:''}
  <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
  ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, allow the microphone, chant clearly at a steady pace, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
  <div class="fb"><b>Write from memory</b><textarea id="mem" placeholder="Type the shloka in English letters, e.g. gurur brahma…"></textarea><p style="margin-top:8px"><button class="ghost" id="chk">Check my recitation</button></p></div>
@@ -720,10 +719,6 @@ function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const lv=document.getElementById('live');if(lv)lv.textContent=rListen?(rHeard+' '+rLive).trim()||'Listening…':'';
  wireGuruVoice(el,s);
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stopPlay();rSel=b.dataset.s;rRes=null;rRec()});
- const pa=document.getElementById('plAll'),pr=document.getElementById('plRep');
- el.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{rRate=Number(b.dataset.rate);store.set('vv2-rate',rRate);el.querySelectorAll('[data-rate]').forEach(x=>{const on=Number(x.dataset.rate)===rRate;x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})});
- if(pa)pa.onclick=()=>{if(rPlay==='all'){stopPlay();rRec()}else playShloka('all')};
- if(pr)pr.onclick=()=>{if(rPlay==='rep'){stopPlay();rRec()}else playShloka('rep')};
  document.getElementById('hide').onclick=()=>{rHide=!rHide;rRec()};
  document.getElementById('chk').onclick=()=>finish(document.getElementById('mem').value);
  const mic=document.getElementById('mic');
@@ -993,9 +988,11 @@ function wireAwards(el){const cs=certsOf(prog);el.querySelectorAll('[data-cert]'
 let shlApproved=[],shlMine=[],shlAll=[],recSt={rec:null,chunks:[],blob:null,url:'',t0:0,tm:null,stream:null};
 const DEVA=/[ऀ-ॿ]/;
 const shlNorm=d=>({id:'g-'+d.id,doc:d.id,n:esc(d.n||'Shloka'),dv:esc(d.dv||'').replace(/\r?\n/g,'<br>'),ro:String(d.ro||'').toLowerCase().replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim(),m:esc(d.m||''),yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',audio:d.audio||'',guru:d.guru||'',batch:d.batch||'',status:d.status,custom:true});
-function allSL(){const seen=new Set();return SL.concat(shlApproved.filter(d=>!d.batch||d.batch===myBatch()||canTeach(d.batch)).map(shlNorm)).filter(x=>x.ro&&!seen.has(x.id)&&seen.add(x.id))}
+function allSL(){const seen=new Set(),vis=shlApproved.filter(d=>!d.batch||d.batch===myBatch()||canTeach(d.batch)).sort((a,b)=>(b.approvedAt||b.at||0)-(a.approvedAt||a.at||0));
+ const base=SL.map(x=>{const d=vis.find(v=>v.for===x.id&&(v.audio||v.yt));return d?Object.assign({},x,{audio:d.audio||'',yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',guru:d.guru||''}):x});
+ return base.concat(vis.filter(d=>!d.for).map(shlNorm)).filter(x=>x.ro&&!seen.has(x.id)&&seen.add(x.id))}
 const curSL=()=>allSL().find(x=>x.id===rSel)||SL[0];
-function guruVoice(s){if(!s.custom||!(s.audio||s.yt))return '';
+function guruVoice(s){if(!(s.audio||s.yt))return `<div class="fb" style="margin-top:14px"><b>Listen to your guru</b><p class="note" style="margin:2px 0 0">Your guru’s chanting of this shloka is coming soon. Until then, learn it in class from your guru: Sanskrit sounds are best learned from a real voice.</p></div>`;
  return `<div class="fb" style="margin-top:14px"><b>Chanted by ${esc(s.guru||'your guru')}</b><p class="note" style="margin:2px 0 8px">Listen to your guru first: the exact sounds and swaras.</p>${s.audio?`<div id="gAud"><button id="gAudBtn">▶ Play the guru’s chanting</button></div>`:''}${s.yt?`<div class="vbox" style="max-width:420px;margin-top:8px"><button class="vthumb" data-yt="${esc(s.yt)}" aria-label="Play the guru’s chanting video"><img src="https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true">▶</span></button></div>`:''}</div>`}
 async function audioURL(id){const a=one(await db.collection('shlokaAudio').doc(id).get());return a&&/^data:audio\//.test(a.data||'')?a.data:''}
 function wireGuruVoice(el,s){wireVids(el);const b=document.getElementById('gAudBtn');if(!b)return;b.onclick=async()=>{stopPlay();b.disabled=true;b.textContent='Loading…';
@@ -1020,29 +1017,32 @@ async function recStart(){const m=document.getElementById('shMsg');stopPlay();
 function recStop(){try{recSt.rec&&recSt.rec.stop()}catch(e){}}
 const toData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result));f.onerror=rej;f.readAsDataURL(b)});
 function shlRow(d,mode){const st=d.status==='approved';
- return `<div class="cls" style="align-items:flex-start"><div><b>${esc(d.n)}</b><span class="note">${esc(d.guru||'')} · ${d.batch?esc(bName(d.batch)):'All students'}${d.audio?' · 🎙 recording':''}${d.yt?' · ▶ YouTube':''}</span>${st?'<span class="tag" style="background:#e3f1e8;color:#1f7a4a">Live for students</span>':'<span class="tag">Waiting for Acharya’s approval</span>'}
+ return `<div class="cls" style="align-items:flex-start"><div><b>${d.for?'🎙 Chanting: ':''}${esc(d.n)}</b><span class="note">${esc(d.guru||'')} · ${d.batch?esc(bName(d.batch)):'All students'}${d.audio?' · 🎙 recording':''}${d.yt?' · ▶ YouTube':''}</span>${st?'<span class="tag" style="background:#e3f1e8;color:#1f7a4a">Live for students</span>':'<span class="tag">Waiting for Acharya’s approval</span>'}
  ${mode==='review'?`<div class="shrev"><p class="dv">${esc(d.dv).replace(/\r?\n/g,'<br>')}</p><p class="note">${esc(d.ro)}</p><p>${esc(d.m)}</p>${d.audio?`<div data-aud="${esc(d.audio)}"><button type="button" class="ghost sm">▶ Play recording</button></div>`:''}${d.yt?`<p><a href="https://youtu.be/${esc(d.yt)}" target="_blank" rel="noopener">Open the YouTube video</a></p>`:''}</div>`:''}</div>
  <span style="display:grid;gap:6px">${mode==='review'?`<button class="sm" data-ok="${esc(d.id)}">Approve</button>`:''}<button class="ghost sm" data-xs="${esc(d.id)}">${mode==='review'?'Reject':'Remove'}</button></span></div>`}
 function deskShl(tb){const who=`${isAdmin||guru?'<option value="">All students</option>':''}${bOpts(tb)}`;
  const pend=isAdmin?shlAll.filter(d=>d.status!=='approved'):[],live=isAdmin?shlAll.filter(d=>d.status==='approved'):shlMine;
- return `<form id="shF" class="dform"><p class="note" style="margin-top:0">Add a shloka for Recitation. Students hear your chanting, then recite and are checked word by word against your English-letter text. ${isAdmin?'Your own shlokas go live at once.':'The Acharya checks every shloka before students see it.'}</p>
- <label for="shN">Name</label><input id="shN" maxlength="60" required placeholder="e.g. Shanti mantra from the Kena Upanishad">
- <label for="shD">Devanagari text</label><textarea id="shD" maxlength="1500" required class="dv" placeholder="ॐ सह नाववतु …  (press Enter for a new line)"></textarea>
- <label for="shR">Same text in English letters</label><textarea id="shR" maxlength="1500" required placeholder="om saha navavatu …"></textarea><p class="note" style="margin-top:4px">Students’ recitation is checked against this, so write every word.</p>
- <label for="shM">Meaning</label><textarea id="shM" maxlength="600" required></textarea>
+ return `<form id="shF" class="dform"><p class="note" style="margin-top:0">Record your chanting of one of the 10 Recitation shlokas, or add a new shloka. Students hear your chanting, then recite and are checked word by word against your English-letter text. ${isAdmin?'Your own shlokas go live at once.':'The Acharya checks every shloka before students see it.'}</p>
+ <label for="shW">Which shloka</label><select id="shW"><option value="">A new shloka</option>${SL.map(x=>`<option value="${x.id}">${x.n} (record chanting)</option>`).join('')}</select>
+ <div id="shText"><label for="shN">Name</label><input id="shN" maxlength="60" placeholder="e.g. Shanti mantra from the Kena Upanishad">
+ <label for="shD">Devanagari text</label><textarea id="shD" maxlength="1500" class="dv" placeholder="ॐ सह नाववतु …  (press Enter for a new line)"></textarea>
+ <label for="shR">Same text in English letters</label><textarea id="shR" maxlength="1500" placeholder="om saha navavatu …"></textarea><p class="note" style="margin-top:4px">Students’ recitation is checked against this, so write every word.</p>
+ <label for="shM">Meaning</label><textarea id="shM" maxlength="600"></textarea></div><div id="shBuilt" hidden class="shrev"></div>
  <label for="shB">Who sees it</label><select id="shB">${who}</select>
  <fieldset class="checks" style="display:block"><legend>Your chanting (one or both)</legend><div id="recBox"></div>
  <label for="shY" style="margin-top:12px">YouTube link (unlisted)</label><input id="shY" type="url" placeholder="https://youtu.be/…"></fieldset>
  <p class="frow"><button>${isAdmin?'Publish shloka':'Send for approval'}</button><span class="note" id="shMsg" role="status"></span></p></form>
  ${isAdmin?`<h4 class="dsub">Waiting for your approval</h4>${pend.length?pend.map(d=>shlRow(d,'review')).join(''):'<p class="note">Nothing waiting.</p>'}`:''}
  <h4 class="dsub">${isAdmin?'Live shlokas':'Your shlokas'}</h4>${live.length?`<div class="clist">${live.map(d=>shlRow(d,isAdmin?'live':'mine')).join('')}</div>`:'<p class="note">None yet.</p>'}`}
-function wireShl(el){recUI();const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function wireShl(el){recUI();const w=document.getElementById('shW');if(w)w.onchange=()=>{const x=SL.find(y=>y.id===w.value);document.getElementById('shText').hidden=!!x;const bb=document.getElementById('shBuilt');bb.hidden=!x;bb.innerHTML=x?`<p class="dv">${x.dv}</p><p class="note" style="margin:0">${x.ro}</p><p class="note">Record yourself chanting exactly this text.</p>`:''};const id=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
  el.querySelectorAll('[data-aud]').forEach(w=>{const b=w.querySelector('button');b.onclick=async()=>{b.textContent='Loading…';try{const u=await audioURL(w.dataset.aud);if(!u)throw 0;w.innerHTML=`<audio controls autoplay src="${u}" style="width:100%;max-width:420px"></audio>`}catch(e){b.textContent='Could not load'}}});
  el.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const d=shlAll.find(x=>x.id===b.dataset.ok);if(!d)return;b.disabled=true;try{await db.collection('shlokas').doc(d.id).upd({status:'approved',approvedBy:myEmail,approvedAt:Date.now()});deskFlash='Approved. Students can now practise “'+d.n+'”.';drawDesk(1)}catch(e){b.disabled=false;b.textContent='Could not approve'}});
  el.querySelectorAll('[data-xs]').forEach(b=>twoTap(b,async()=>{const d=(isAdmin?shlAll:shlMine).find(x=>x.id===b.dataset.xs);if(!d)return;try{if(d.audio){try{await db.collection('shlokaAudio').doc(d.audio).del()}catch(e){}}await db.collection('shlokas').doc(d.id).del();drawDesk(1)}catch(e){b.textContent='Could not remove'}}));
  const f=document.getElementById('shF');if(!f)return;
  f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('shMsg'),v=k=>f.querySelector(k).value.trim();
-  const n=v('#shN'),dv=v('#shD'),ro=v('#shR'),mn=v('#shM'),b=f.querySelector('#shB').value,ytRaw=v('#shY'),yt=ytRaw?ytId(ytRaw):'';
+  const bi=SL.find(y=>y.id===f.querySelector('#shW').value),tx=t=>String(t).replace(/<br>/g,'\n');
+  const n=bi?bi.n:v('#shN'),dv=bi?tx(bi.dv):v('#shD'),ro=bi?bi.ro:v('#shR'),mn=bi?bi.m:v('#shM'),b=f.querySelector('#shB').value,ytRaw=v('#shY'),yt=ytRaw?ytId(ytRaw):'';
+  if(!n){m.textContent='Give the shloka a name.';return}if(!bi&&!mn){m.textContent='Add the meaning.';return}
   if(!DEVA.test(dv)){m.textContent='The Devanagari box needs the shloka in Devanagari script.';return}
   if(!/\p{L}{2}/u.test(ro)||DEVA.test(ro)){m.textContent='Write the English-letter version using English letters.';return}
   if(ytRaw&&!yt){m.textContent='That doesn’t look like a YouTube video link.';return}
@@ -1053,7 +1053,7 @@ function wireShl(el){recUI();const id=p=>p+Date.now().toString(36)+Math.random()
   try{let audio='';if(recSt.blob){const data=await toData(recSt.blob);if(data.length>950000){m.textContent='The recording is too long. Keep it under about 2 minutes, or use a YouTube link.';return}
     audio=id('a');await db.collection('shlokaAudio').doc(audio).set({data,type:recSt.blob.type,by:myEmail,at:Date.now()})}
    const gname=guru&&!isAdmin?guru.name:'Acharya';
-   await db.collection('shlokas').doc(id('s')).set({n,dv,ro,m:mn,batch:b,yt,audio,guru:gname,by:myEmail,status:isAdmin?'approved':'pending',at:Date.now()});
+   await db.collection('shlokas').doc(id('s')).set({n,dv,ro,m:mn,batch:b,yt,audio,guru:gname,for:bi?bi.id:'',by:myEmail,status:isAdmin?'approved':'pending',at:Date.now()});
    recClear();deskFlash=isAdmin?'Published. Students see it in Recitation.':'Sent. The Acharya will check it before students see it.';f.reset();document.activeElement&&document.activeElement.blur&&document.activeElement.blur();drawDesk(1)}
   catch(x){m.textContent='Could not save. Please check your connection.'}}}
 /* ---- subject reader ---- */
