@@ -1,0 +1,68 @@
+{
+ "title": "Samasa: compound words",
+ "intro": [
+  "Sanskrit loves to pack several words into one long word called a samasa, a compound. A single compound can hold a whole sentence of meaning.",
+  "Grammarians sort compounds into a few main families. Knowing the family tells you how to unpack the meaning."
+ ],
+ "ideas": [
+  {
+   "t": "Tatpurusha: one depends on the other",
+   "b": "Rāja + putra = rājaputra, “the king’s son”. The first word describes the second. Most compounds are of this kind."
+  },
+  {
+   "t": "Dvandva: pairs and lists",
+   "b": "Rāma + lakṣmaṇa = rāmalakṣmaṇau, “Rama and Lakshmana”. Both words are equal, joined by “and”."
+  },
+  {
+   "t": "Bahuvrihi: describing someone else",
+   "b": "Pīta (yellow) + ambara (garment) = pītāmbara, “one whose garment is yellow”, meaning Krishna. Nīla + kaṇṭha = nīlakaṇṭha, “one whose throat is blue”, meaning Shiva. The compound points to a third person."
+  },
+  {
+   "t": "Avyayibhava: adverbs",
+   "b": "Yathā + śakti = yathāśakti, “according to one’s ability”. These compounds act like adverbs and do not change their ending."
+  }
+ ],
+ "example": {
+  "t": "The same words, a different meaning",
+  "b": "Nīlakaṇṭha can be a tatpurusha, “a blue throat”, or a bahuvrihi, “the one with a blue throat”, Shiva. Only the context tells you which, so Sanskrit readers always ask: is the compound describing a thing, or pointing to someone?"
+ },
+ "try": {
+  "t": "Unpack the names",
+  "b": "What do these mean? Chakrapāṇi (chakra + pāṇi, hand): one with a discus in his hand, Vishnu. Gajānana (gaja, elephant + ānana, face): the elephant-faced one, Ganesha. Lambodara (lamba, big + udara, belly): the big-bellied one, Ganesha again."
+ },
+ "quiz": [
+  {
+   "q": "Rājaputra, “the king’s son”, is which kind of compound?",
+   "o": [
+    "Tatpurusha",
+    "Dvandva",
+    "Bahuvrihi"
+   ],
+   "a": 0,
+   "e": "The first word depends on the second: a tatpurusha."
+  },
+  {
+   "q": "Pītāmbara, “one whose garment is yellow”, refers to whom?",
+   "o": [
+    "Krishna",
+    "Shiva",
+    "Ganesha"
+   ],
+   "a": 0,
+   "e": "A bahuvrihi pointing to Krishna."
+  },
+  {
+   "q": "Which family joins equal words with “and”?",
+   "o": [
+    "Dvandva",
+    "Avyayibhava",
+    "Tatpurusha"
+   ],
+   "a": 0,
+   "e": "Dvandva, as in rāmalakṣmaṇau."
+  }
+ ],
+ "id": "sanskrit-6",
+ "subject": "sanskrit",
+ "part": 6
+}

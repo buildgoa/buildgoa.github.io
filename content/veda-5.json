@@ -1,0 +1,68 @@
+{
+ "title": "The six limbs of the Veda",
+ "intro": [
+  "To learn the Vedas properly, students studied six helping sciences called the Vedangas, the “limbs of the Veda”. A famous verse compares them to a body: metre is the feet, ritual the hands, astronomy the eyes, etymology the ears, phonetics the nose and grammar the mouth.",
+  "Each limb answers a practical question: How do I pronounce it? What does this word mean? When should the ritual happen? Together they made Vedic learning exact enough to last thousands of years."
+ ],
+ "ideas": [
+  {
+   "t": "Shiksha and Chhandas",
+   "b": "Shiksha is phonetics: how every sound and accent must be spoken. Chhandas is metre: counting syllables, so a mantra keeps its exact shape."
+  },
+  {
+   "t": "Vyakarana and Nirukta",
+   "b": "Vyakarana is grammar, perfected by Panini. Nirukta, by the scholar Yaska, explains where difficult Vedic words come from and what they mean."
+  },
+  {
+   "t": "Kalpa",
+   "b": "Kalpa gives the rules for rituals and also for daily duties and the home. The Shulba Sutras, with their geometry for building altars, belong here."
+  },
+  {
+   "t": "Jyotisha",
+   "b": "Jyotisha tracked the Sun and Moon to fix the right days and times for rituals. Lagadha’s Vedanga Jyotisha is one of the oldest astronomy texts in India."
+  }
+ ],
+ "example": {
+  "t": "One mantra, six limbs at work",
+  "b": "To chant the Gayatri correctly, Shiksha tells you how to pronounce and accent each syllable; Chhandas tells you it is in gayatri metre (three lines of eight syllables); Vyakarana explains its grammar; Nirukta explains words like savitur and bhargas; Kalpa says when it is chanted, at sunrise and sunset; and Jyotisha tells you when sunrise is."
+ },
+ "try": {
+  "t": "Match the limb",
+  "b": "Which Vedanga would help with each question? “Is this syllable long or short?” (Chhandas) “What does agni mean?” (Nirukta) “Which day is the full moon?” (Jyotisha) “How is the ka sound made?” (Shiksha)"
+ },
+ "quiz": [
+  {
+   "q": "Which Vedanga explains the meaning and origin of difficult words?",
+   "o": [
+    "Nirukta",
+    "Kalpa",
+    "Shiksha"
+   ],
+   "a": 0,
+   "e": "Nirukta, associated with Yaska, is etymology."
+  },
+  {
+   "q": "In the famous comparison, which Vedanga is called the eyes of the Veda?",
+   "o": [
+    "Jyotisha",
+    "Vyakarana",
+    "Chhandas"
+   ],
+   "a": 0,
+   "e": "Jyotisha, astronomy, is the eyes: it sees time."
+  },
+  {
+   "q": "The Shulba Sutras, with altar geometry, belong to which Vedanga?",
+   "o": [
+    "Kalpa",
+    "Nirukta",
+    "Shiksha"
+   ],
+   "a": 0,
+   "e": "They are part of the Kalpa Sutras."
+  }
+ ],
+ "id": "veda-5",
+ "subject": "veda",
+ "part": 5
+}

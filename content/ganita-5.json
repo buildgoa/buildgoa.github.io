@@ -1,0 +1,68 @@
+{
+ "title": "Pingala’s patterns",
+ "intro": [
+  "More than two thousand years ago, Pingala wrote the Chandahshastra, a book about Sanskrit metres. To count all possible metres, he invented methods that are now part of mathematics.",
+  "Later scholars built on his work and discovered patterns that the rest of the world would rediscover centuries later."
+ ],
+ "ideas": [
+  {
+   "t": "Two kinds of syllable",
+   "b": "Pingala wrote metres using only two symbols: light (laghu) and heavy (guru). Listing all patterns of light and heavy is just like counting in binary with 0 and 1."
+  },
+  {
+   "t": "How many patterns?",
+   "b": "With one syllable there are 2 patterns, with two there are 4, with three there are 8. Each extra syllable doubles the number: 2, 4, 8, 16, 32…"
+  },
+  {
+   "t": "The meru prastara",
+   "b": "The commentator Halayudha described a triangle of numbers, the “staircase of Mount Meru”, that counts patterns with a given number of heavy syllables. It is the same as the triangle later named after Pascal."
+  },
+  {
+   "t": "Counting by beats",
+   "b": "If light is 1 beat and heavy is 2, how many rhythms fill n beats? Virahanka and Hemachandra found the answer: 1, 2, 3, 5, 8, 13… each number is the sum of the two before it, long before Fibonacci."
+  }
+ ],
+ "example": {
+  "t": "Rhythms of 4 beats",
+  "b": "Using 1-beat and 2-beat syllables, the 4-beat rhythms are: 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2. That is 5, and 5 = 3 + 2, the counts for 3 beats and 2 beats."
+ },
+ "try": {
+  "t": "Build the sequence",
+  "b": "Start with 1, 2. Keep adding the last two numbers: 3, 5, 8, 13, 21, 34. How many 6-beat rhythms are there? (13.) Now look for this sequence in sunflower seeds and pinecones."
+ },
+ "quiz": [
+  {
+   "q": "How many light-heavy patterns are there for 3 syllables?",
+   "o": [
+    "6",
+    "8",
+    "9"
+   ],
+   "a": 1,
+   "e": "2 × 2 × 2 = 8."
+  },
+  {
+   "q": "The meru prastara is the same as which famous triangle?",
+   "o": [
+    "Pascal’s triangle",
+    "The Pythagorean triangle",
+    "A right triangle"
+   ],
+   "a": 0,
+   "e": "It is the same number triangle."
+  },
+  {
+   "q": "What comes next: 1, 2, 3, 5, 8, …?",
+   "o": [
+    "11",
+    "13",
+    "16"
+   ],
+   "a": 1,
+   "e": "5 + 8 = 13."
+  }
+ ],
+ "id": "ganita-5",
+ "subject": "ganita",
+ "part": 5
+}

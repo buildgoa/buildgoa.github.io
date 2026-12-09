@@ -1,0 +1,69 @@
+{
+ "title": "The three pillars: food, sleep and balance",
+ "intro": [
+  "Ayurveda describes three supporting pillars of health, the trayopastambha: food (ahara), sleep (nidra) and a balanced, self-controlled life.",
+  "Medicines come later. First, these everyday foundations must be strong."
+ ],
+ "note": "These are general traditional ideas for healthy living, not medical advice. Follow a doctor’s guidance for any health problem, allergy or special diet.",
+ "ideas": [
+  {
+   "t": "Ahara: how we eat",
+   "b": "What we eat matters, but so does how: sit down, eat calmly, chew well, eat fresh food, and stop before you are overfull. The stomach is said to be best when half filled with food, a quarter with water and a quarter left empty."
+  },
+  {
+   "t": "Nidra: sleep",
+   "b": "Good sleep repairs the body and mind. Ayurveda prefers early to bed and early to rise, and warns against too little sleep and too much daytime sleep."
+  },
+  {
+   "t": "Balance and self-control",
+   "b": "The third pillar is self-control: using our energy wisely, not overdoing any pleasure, and keeping a steady daily routine."
+  },
+  {
+   "t": "Sattvic food",
+   "b": "The Gita describes three kinds of food. Sattvic food, fresh, wholesome and simple, supports a clear and calm mind; very spicy or stale food is said to disturb it."
+  }
+ ],
+ "example": {
+  "t": "A screen-free supper",
+  "b": "Try one dinner this week sitting down with your family, with no phone or TV. Eat slowly, notice the six tastes, and stop when you feel comfortably full. Many people find they enjoy food more and feel lighter afterwards."
+ },
+ "try": {
+  "t": "Track your sleep",
+  "b": "For one week, write down what time you go to bed and wake up, and how you feel in the morning. Do you feel better after an early night?"
+ },
+ "quiz": [
+  {
+   "q": "What are the three pillars of health in Ayurveda?",
+   "o": [
+    "Food, sleep and balance",
+    "Gold, silver and copper",
+    "Herbs, oils and massage"
+   ],
+   "a": 0,
+   "e": "Ahara, nidra and a balanced life."
+  },
+  {
+   "q": "How full should the stomach be, according to Ayurveda?",
+   "o": [
+    "About half with food",
+    "Completely full",
+    "Empty"
+   ],
+   "a": 0,
+   "e": "Half food, a quarter water, a quarter empty."
+  },
+  {
+   "q": "What kind of food supports a calm, clear mind?",
+   "o": [
+    "Sattvic food",
+    "Stale food",
+    "Very spicy food"
+   ],
+   "a": 0,
+   "e": "Fresh, simple sattvic food."
+  }
+ ],
+ "id": "ayurveda-6",
+ "subject": "ayurveda",
+ "part": 6
+}

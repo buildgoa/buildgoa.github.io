@@ -1,0 +1,295 @@
+{
+"id": "panchatantra",
+"n": "The Panchatantra",
+"dv": "पञ्चतन्त्रम्",
+"eps": [
+{
+"t": "Three princes who would not learn",
+"b": [
+"King Amarashakti of Mahilaropya had three sons who hated their lessons. Teachers came and went, and the princes learned nothing. “Twelve years of grammar alone,” sighed the minister. “Life is too short.”",
+"An old scholar named Vishnu Sharma stepped forward. “Give me six months,” he said, “and I will make your sons wise in the ways of the world.” He did not use dry books. Instead he told them stories about animals: clever jackals, foolish lions, loyal friends and sly enemies.",
+"The princes leaned in to listen and could not wait for the next tale. Inside every story was a lesson about friendship, trust and good judgement. In six months, they were wise. Those stories became the Panchatantra, “the five books”."
+],
+"q": "How did Vishnu Sharma teach the princes?",
+"o": [
+"Through animal stories",
+"Through grammar drills",
+"Through punishment"
+],
+"a": 0,
+"cl": "Moral: the best lessons arrive inside a good story. Tomorrow’s story: a curious monkey and a wedge of wood."
+},
+{
+"t": "The monkey and the wedge",
+"b": [
+"Carpenters were sawing a big log at a temple building site. At lunchtime they stopped halfway, pushed a wooden wedge into the split to keep it open, and went to eat.",
+"A troop of monkeys came to play. One monkey sat right on the split log and began tugging at the wedge, just to see what would happen. Tug, tug, pull! The wedge popped out, and the two halves of the log snapped shut on his tail.",
+"The monkey howled until the carpenters came back and freed him. He had to sit sore for many days, thinking about what he had done."
+],
+"q": "Why did the monkey get hurt?",
+"o": [
+"He meddled with something that was not his business",
+"A carpenter hit him",
+"He fell from a tree"
+],
+"a": 0,
+"cl": "Moral: do not meddle in things you do not understand. Tomorrow: a jackal hears a terrifying sound in the forest."
+},
+{
+"t": "The jackal and the drum",
+"b": [
+"A hungry jackal wandered onto an old battlefield. Suddenly he heard a loud BOOM! BOOM! He shook with fear. “What giant beast makes such a sound?” he thought, and he almost ran away.",
+"But he was very hungry. “Let me look first before I flee,” he told himself, and crept closer. The noise came from a war drum lying near a tree. When the wind blew, a branch beat against it.",
+"The jackal laughed. “I nearly ran from a drum!” He even hoped there might be food inside. There was only air, but he had learned something worth more than a meal."
+],
+"q": "What was making the frightening sound?",
+"o": [
+"A drum hit by a branch",
+"A lion roaring",
+"Thunder"
+],
+"a": 0,
+"cl": "Moral: find out the truth before you fear something. Tomorrow: a clever crow and a deadly snake."
+},
+{
+"t": "The crows and the serpent",
+"b": [
+"Two crows built their nest in a banyan tree. Every time they laid eggs, a black cobra living in a hole at the bottom of the tree crept up and ate them. The crows were heartbroken, but they were too small to fight a cobra.",
+"Their wise friend the jackal said, “Use your head, not your beak.” The mother crow flew to the palace pond where the queen was bathing. She snatched the queen’s golden necklace and flew off slowly, so the guards could follow her.",
+"She dropped the necklace into the cobra’s hole. The guards dug it out, found the snake, and killed it. The crows never lost their eggs again."
+],
+"q": "How did the crows get rid of the cobra?",
+"o": [
+"They led the guards to its hole with a necklace",
+"They pecked it",
+"They moved to another tree"
+],
+"a": 0,
+"cl": "Moral: cleverness can achieve what strength cannot. Tomorrow: a tiny hare faces the fiercest lion."
+},
+{
+"t": "The lion and the clever hare",
+"b": [
+"A fierce lion named Bhasuraka killed animals for fun. The frightened animals made a deal: each day, one animal would come to him to be eaten, so the rest could live in peace.",
+"One day it was the turn of a small hare. He walked very slowly and arrived late. “Why are you late?” roared the lion. “Sire, another lion stopped me on the way,” said the hare. “He says he is the true king of this forest.”",
+"“Show me this rival!” thundered Bhasuraka. The hare led him to a deep well. The lion looked in, saw his own reflection, and roared. The reflection roared back. In a rage, the lion leapt in to fight it, and never came out."
+],
+"q": "What did the lion see in the well?",
+"o": [
+"His own reflection",
+"Another lion",
+"A treasure"
+],
+"a": 0,
+"cl": "Moral: a sharp mind is stronger than a strong body. Tomorrow: a heron with a kind face and a wicked plan."
+},
+{
+"t": "The heron and the crab",
+"b": [
+"An old heron could no longer catch fish easily. So he stood by the lake looking very sad. “The lake will dry up soon,” he told the fish. “I will carry you one by one to a big lake nearby.”",
+"The trusting fish agreed. Each day the heron carried one away in his beak, but instead of a lake, he flew to a rock and ate it. The rock was soon covered with fish bones.",
+"At last a crab asked to go. Riding on the heron’s neck, the crab saw the pile of bones and understood. He gripped the heron’s neck tight with his claws until the wicked bird fell, and then walked back to warn everyone."
+],
+"q": "Who discovered the heron’s trick?",
+"o": [
+"The crab",
+"The biggest fish",
+"A frog"
+],
+"a": 0,
+"cl": "Moral: do not trust sweet words from someone who gains by fooling you. Tomorrow: a tortoise who could not stop talking."
+},
+{
+"t": "The talkative tortoise",
+"b": [
+"A tortoise named Kambugriva had two goose friends. When their lake began to dry up, the geese decided to fly to a new one. “Take me too!” begged the tortoise.",
+"The geese had an idea. “Bite the middle of this stick, and we will hold the ends and fly. But you must not open your mouth, not even once.” The tortoise promised.",
+"As they flew over a village, people pointed up and laughed: “Look, the geese are carrying a tortoise!” The tortoise could not resist answering back. He opened his mouth to speak, and down he fell."
+],
+"q": "Why did the tortoise fall?",
+"o": [
+"He opened his mouth to talk",
+"The stick broke",
+"The geese dropped him"
+],
+"a": 0,
+"cl": "Moral: know when to keep quiet. Tomorrow: a flock of doves caught in a hunter’s net."
+},
+{
+"t": "The doves and the net",
+"b": [
+"A flock of doves led by their king Chitragriva saw grains scattered on the ground and flew down to eat. Too late, they found it was a hunter’s net, and they were trapped.",
+"The doves flapped in panic. “Stop!” said Chitragriva. “If we all fly up together, at the same moment, we can lift the net.” With one great beat of their wings they rose into the sky, net and all, and flew away from the astonished hunter.",
+"They flew to the king’s friend, Hiranyaka the mouse, who gnawed the net and set every dove free. Chitragriva asked him to free his flock first and himself last, as a good leader should."
+],
+"q": "How did the doves escape the hunter?",
+"o": [
+"They all flew up together, lifting the net",
+"They pecked through it",
+"The hunter let them go"
+],
+"a": 0,
+"cl": "Moral: unity is strength. Tomorrow: a crow, a mouse, a tortoise and a deer become friends."
+},
+{
+"t": "Four true friends",
+"b": [
+"The crow Laghupatanaka saw the mouse save the doves and wanted to be his friend. The mouse was careful at first, but the crow proved trustworthy. Soon they were joined by a tortoise named Mantharaka and a deer named Chitranga.",
+"One day the deer was caught in a hunter’s trap. The crow spotted it from the sky, the mouse gnawed the ropes, and the deer ran free. But the slow tortoise was caught by the hunter instead!",
+"The friends made a plan. The deer lay down near a pond as if dead, with the crow pretending to peck it. The hunter dropped the tortoise and ran to grab the deer. Instantly the mouse freed the tortoise, the tortoise slipped into the water, and the deer sprang up and fled."
+],
+"q": "How did the friends save the tortoise?",
+"o": [
+"The deer pretended to be dead to distract the hunter",
+"They fought the hunter",
+"They paid the hunter"
+],
+"a": 0,
+"cl": "Moral: good friends, each with different gifts, can solve any problem together. Tomorrow: three cheats and one goat."
+},
+{
+"t": "The brahmin and the three cheats",
+"b": [
+"A brahmin was carrying a goat home on his shoulders. Three cheats saw him and made a plan to steal it without a fight.",
+"The first cheat met him and said, “Why is a holy man carrying a dog?” The brahmin laughed and walked on. The second cheat said, “What a strange thing, a learned man with a dead calf on his back!” The brahmin began to worry.",
+"The third said, “Carrying a donkey? How shameful!” Now the brahmin was sure the goat must be some kind of demon that kept changing shape. He threw it down and ran home. The three cheats had a feast."
+],
+"q": "Why did the brahmin throw away his goat?",
+"o": [
+"Three people told him it was something else",
+"It bit him",
+"It was too heavy"
+],
+"a": 0,
+"cl": "Moral: do not let others talk you out of what you can see is true. Tomorrow: a clever hare fools an elephant king, using the moon."
+},
+{
+"t": "The elephants and the moon lake",
+"b": [
+"During a drought, a herd of elephants found a beautiful lake, the Moon Lake. But the path to it ran through the home of many hares, and the elephants trampled them as they went.",
+"A clever hare named Vijaya climbed a rock and spoke to the elephant king. “I am the messenger of the Moon,” he said. “The Moon is angry that you disturb his lake and his hares.” The king doubted him. “Come and see the Moon himself.”",
+"At night the hare showed him the Moon’s reflection in the water. When the elephant dipped his trunk to drink, the water rippled and the Moon seemed to shake with anger. Frightened, the elephant king bowed, said sorry, and never came back."
+],
+"q": "What did the hare show the elephant king?",
+"o": [
+"The Moon’s reflection in the lake",
+"A real moon god",
+"A trap"
+],
+"a": 0,
+"cl": "Moral: wisdom can protect the weak from the mighty. Tomorrow: a monkey whose friend wants his heart."
+},
+{
+"t": "The monkey and the crocodile",
+"b": [
+"A monkey lived in a jamun tree beside a river. Every day he gave sweet jamun fruits to a crocodile, and they became friends. The crocodile took some home to his wife.",
+"“If the fruit is this sweet,” said his wife, “imagine how sweet the monkey’s heart must be! Bring it to me.” So the crocodile invited the monkey home, carrying him on his back. In the middle of the river, he told him the truth.",
+"The monkey stayed calm. “Oh, my friend! I left my heart up in the jamun tree. Take me back and I will fetch it.” The foolish crocodile swam back. The monkey leapt into the tree and laughed: “No one keeps their heart in a tree! Our friendship is over.”"
+],
+"q": "How did the monkey escape?",
+"o": [
+"He said he had left his heart in the tree",
+"He bit the crocodile",
+"He swam away"
+],
+"a": 0,
+"cl": "Moral: keep calm in danger and think fast. Tomorrow: a donkey who came back twice."
+},
+{
+"t": "The donkey without ears or heart",
+"b": [
+"A sick lion was too weak to hunt, so his servant, a jackal, went to find him food. The jackal met a thin donkey and said, “Come to the forest. There is green grass, and the lion wants to make you his minister.”",
+"The donkey came, but when the lion sprang, the donkey ran away. The jackal returned and sweet-talked him again: “The lion only wanted to hug you!” The foolish donkey came back a second time, and this time he did not escape.",
+"While the lion went to bathe, the hungry jackal ate the donkey’s ears and heart. “Where are they?” roared the lion. “Sire,” said the jackal, “if he had ears to hear and a heart to think, would he have come back twice?”"
+],
+"q": "What was the donkey’s mistake?",
+"o": [
+"He trusted the jackal again after the danger",
+"He ran too slowly",
+"He ate too much grass"
+],
+"a": 0,
+"cl": "Moral: learn from danger the first time. Tomorrow: a donkey who insisted on singing."
+},
+{
+"t": "The singing donkey",
+"b": [
+"A donkey and a jackal were friends. At night they crept into a farmer’s field to eat juicy cucumbers. One moonlit night, full and happy, the donkey said, “What a beautiful night. I feel like singing!”",
+"“Please don’t,” said the jackal. “We are thieves in a field. The farmer will hear you.” But the donkey was proud of his voice. “You know nothing about music,” he said, and began to bray loudly.",
+"The jackal ran off and hid. The farmers woke, came running with sticks, and gave the donkey a beating he never forgot."
+],
+"q": "Why did the jackal tell the donkey not to sing?",
+"o": [
+"The farmer would hear them",
+"The donkey sang badly",
+"It was too late at night"
+],
+"a": 0,
+"cl": "Moral: there is a right time and place for everything. Tomorrow: a loyal mongoose and a terrible mistake."
+},
+{
+"t": "The brahmin’s wife and the mongoose",
+"b": [
+"A brahmin’s wife had a baby son and also kept a pet mongoose, which she raised like a second child. One day she went to fetch water and left the baby asleep with the brahmin at home. But the brahmin went out too.",
+"A cobra crawled towards the sleeping baby. The brave mongoose fought it and killed it, and ran proudly to the door to meet the mother, its mouth stained red.",
+"The mother saw the red mouth and thought the mongoose had harmed her baby. In a flash of anger she threw her heavy water pot on it. Then she ran inside, found her baby safe and the dead snake beside him, and wept for the faithful friend she had lost."
+],
+"q": "Why was the mongoose’s mouth red?",
+"o": [
+"It had fought a cobra to save the baby",
+"It had hurt the baby",
+"It had eaten berries"
+],
+"a": 0,
+"cl": "Moral: never act in haste without knowing the facts. Tomorrow: four scholars and a heap of bones."
+},
+{
+"t": "The lion makers",
+"b": [
+"Four brahmins were friends. Three were very learned in books; the fourth had little learning but plenty of common sense. Together they set off to earn their fortune.",
+"In a forest they found the bones of a dead lion. “Let us show our learning,” said the first, and he joined the bones together. The second added flesh and skin. The third said, “I will give it life!”",
+"“Wait!” cried the fourth friend. “That is a lion. If you bring it to life, it will eat us all.” The scholars laughed at him. “Then at least wait until I climb a tree,” he said. The lion came to life, and the man of common sense was the only one who walked home."
+],
+"q": "Who survived in the story?",
+"o": [
+"The friend with common sense",
+"The most learned scholar",
+"The lion"
+],
+"a": 0,
+"cl": "Moral: learning without common sense is dangerous. Tomorrow: a man who built a palace in a pot of flour."
+},
+{
+"t": "The pot of flour",
+"b": [
+"A poor brahmin was given barley flour as alms. He filled a pot with what was left over, hung it from a peg above his bed, and lay down to dream.",
+"“If there is a famine, I will sell this flour for a hundred coins. I will buy goats, then cows, then horses. I will grow rich and build a fine house, marry, and have a son. If my son is naughty, I will tell him off, like this!” And he kicked out with his foot.",
+"His foot hit the pot. It broke, and the flour poured all over him, covering him in white dust. His palace, his riches and his son vanished with the dream."
+],
+"q": "What happened to the pot of flour?",
+"o": [
+"He kicked it while dreaming and it broke",
+"A mouse ate it",
+"He sold it"
+],
+"a": 0,
+"cl": "Moral: do not count your gains before you have them. Tomorrow: the last story, about a friendship tested by a tree."
+},
+{
+"t": "The honest friend and the clever cheat",
+"b": [
+"Two friends, Dharmabuddhi (“honest mind”) and Papabuddhi (“crooked mind”), found a pot of a thousand gold coins. Papabuddhi said, “Let us bury it under a tree and share it later.” Then, secretly, he dug it up and kept it all.",
+"When they came back and found the hole empty, Papabuddhi blamed Dharmabuddhi and took him to court. “The tree itself will tell the truth,” he said. Then he hid his own father inside the hollow trunk to speak.",
+"The judges asked the tree who took the gold. A voice said, “Dharmabuddhi.” But the wise judges lit a fire at the foot of the tree. Out jumped the coughing father, and the truth came out. The honest friend got the gold back."
+],
+"q": "How was the lie discovered?",
+"o": [
+"The judges lit a fire and the father jumped out of the tree",
+"The gold was found in Dharmabuddhi’s house",
+"A bird told the truth"
+],
+"a": 0,
+"cl": "Moral: lies are found out in the end. You have finished the Panchatantra! Like the princes, you now carry its wisdom with you."
+}
+]
+}

@@ -1,0 +1,68 @@
+{
+ "title": "Ancient trade routes and guilds",
+ "intro": [
+  "Long before modern shipping, India traded by land and sea with Mesopotamia, Rome, Southeast Asia and China. Spices, cotton, gems and steel flowed out; gold, wine and horses came in.",
+  "This wealth was organised by merchants and craft guilds with clever ideas about money and trust."
+ ],
+ "ideas": [
+  {
+   "t": "Lothal’s dockyard",
+   "b": "At Lothal in Gujarat, Harappan people built one of the world’s oldest known dockyards, over 4,000 years ago, connecting to sea trade."
+  },
+  {
+   "t": "Muziris and black gold",
+   "b": "Muziris on the Kerala coast traded pepper, called “black gold”, with Roman ships that used the monsoon winds to sail across the Arabian Sea."
+  },
+  {
+   "t": "Shrenis: the guilds",
+   "b": "Craftsmen and merchants formed guilds called shrenis, with their own rules, leaders and even funds for charity. Inscriptions show guilds receiving donations and paying interest."
+  },
+  {
+   "t": "Hundi: trust on paper",
+   "b": "The hundi was a written promise of payment. A merchant could deposit money in one city and collect it in another with a hundi, without carrying gold on dangerous roads."
+  }
+ ],
+ "example": {
+  "t": "Riding the monsoon",
+  "b": "Sailors learned that the monsoon winds blow towards India in summer and away from India in winter. Ships timed their journeys with the winds, so a round trip between Egypt and Kerala could be made within a year."
+ },
+ "try": {
+  "t": "Spice detective",
+  "b": "Look in your kitchen for pepper, cardamom, cinnamon and turmeric. Find out which part of India each traditionally came from, and imagine the ships that carried them to faraway lands."
+ },
+ "quiz": [
+  {
+   "q": "Which spice was called “black gold”?",
+   "o": [
+    "Pepper",
+    "Turmeric",
+    "Saffron"
+   ],
+   "a": 0,
+   "e": "Black pepper from Kerala."
+  },
+  {
+   "q": "Where was the ancient Harappan dockyard?",
+   "o": [
+    "Lothal",
+    "Muziris",
+    "Takshashila"
+   ],
+   "a": 0,
+   "e": "Lothal, in Gujarat."
+  },
+  {
+   "q": "What was a hundi?",
+   "o": [
+    "A written promise of payment",
+    "A ship",
+    "A guild leader"
+   ],
+   "a": 0,
+   "e": "A paper instrument for moving money safely."
+  }
+ ],
+ "id": "artha-6",
+ "subject": "artha",
+ "part": 6
+}

@@ -1,0 +1,68 @@
+{
+ "title": "Forts, palaces and an observatory of stone",
+ "intro": [
+  "Indian builders designed not only temples but also great forts, palaces and even scientific instruments the size of buildings.",
+  "Each was shaped by its purpose: defence, comfort in a hot climate, or measuring the sky."
+ ],
+ "ideas": [
+  {
+   "t": "Hill forts",
+   "b": "Forts like Chittorgarh and Kumbhalgarh sit on hilltops with long walls; Kumbhalgarh’s wall runs for about 36 kilometres. Forts like Raigad and Sindhudurg guarded Shivaji Maharaj’s kingdom on hill and sea."
+  },
+  {
+   "t": "Golconda’s sound trick",
+   "b": "At Golconda fort near Hyderabad, a clap under the entrance dome can be heard far above, near the hilltop pavilion. Guards could pass warnings without running."
+  },
+  {
+   "t": "Cool palaces",
+   "b": "Palaces used courtyards, jaalis (stone lattice screens) and water channels to cool the air. Jaipur’s Hawa Mahal has 953 small windows that let breezes flow through."
+  },
+  {
+   "t": "Jantar Mantar",
+   "b": "In the early 1700s, Maharaja Sawai Jai Singh II built five observatories with giant stone instruments. The Samrat Yantra in Jaipur is a sundial about 27 metres tall that tells local time to within a few seconds."
+  }
+ ],
+ "example": {
+  "t": "A sundial as big as a building",
+  "b": "The bigger a sundial, the faster its shadow moves. On the Samrat Yantra the shadow moves about a millimetre every second, so you can watch time passing with your own eyes."
+ },
+ "try": {
+  "t": "Make a mini sundial",
+  "b": "Stand a pencil upright in clay on a sheet of paper in the sun. Mark the tip of its shadow every hour. The next day, your marks will tell you the time."
+ },
+ "quiz": [
+  {
+   "q": "Who built the Jantar Mantar observatories?",
+   "o": [
+    "Sawai Jai Singh II",
+    "Akbar",
+    "Ashoka"
+   ],
+   "a": 0,
+   "e": "Maharaja Sawai Jai Singh II, early 1700s."
+  },
+  {
+   "q": "What do jaalis help a palace do?",
+   "o": [
+    "Let breezes through and keep it cool",
+    "Store water",
+    "Keep out sound"
+   ],
+   "a": 0,
+   "e": "Stone lattices cool the air."
+  },
+  {
+   "q": "What is the Samrat Yantra?",
+   "o": [
+    "A giant sundial",
+    "A fort gate",
+    "A water tank"
+   ],
+   "a": 0,
+   "e": "A huge sundial in Jaipur."
+  }
+ ],
+ "id": "vastu-6",
+ "subject": "vastu",
+ "part": 6
+}

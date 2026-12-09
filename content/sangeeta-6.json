@@ -1,0 +1,68 @@
+{
+ "title": "Tala: counting the rhythm",
+ "intro": [
+  "Tala is the rhythmic cycle that holds music together. A tala has a fixed number of beats (matras) that repeat again and again.",
+  "Musicians keep tala with claps and waves of the hand, so that everyone, singer and drummer alike, always knows where they are in the cycle."
+ ],
+ "ideas": [
+  {
+   "t": "Teentaal: 16 beats",
+   "b": "The most popular Hindustani tala has 16 beats in four groups of four: 4 + 4 + 4 + 4."
+  },
+  {
+   "t": "Sam, tali and khali",
+   "b": "The first beat, sam, is the strongest; music often lands on it. Tali means a clap. Khali, “empty”, is shown by a wave of the hand. In Teentaal, claps fall on beats 1, 5 and 13, and the wave on beat 9."
+  },
+  {
+   "t": "Bols: speaking the drum",
+   "b": "Tabla strokes have spoken names called bols. Teentaal’s theka is: dha dhin dhin dha | dha dhin dhin dha | dha tin tin ta | ta dhin dhin dha."
+  },
+  {
+   "t": "Adi tala in Carnatic music",
+   "b": "The most common Carnatic tala, Adi tala, has 8 beats: a clap with finger counts for four, then clap-wave, clap-wave."
+  }
+ ],
+ "example": {
+  "t": "Keeping Teentaal with your hand",
+  "b": "Clap on 1, count 2 3 4. Clap on 5, count 6 7 8. Wave on 9, count 10 11 12. Clap on 13, count 14 15 16. Then land firmly on 1 again: sam! Musicians often nod or smile together when they reach sam."
+ },
+ "try": {
+  "t": "Speak the theka",
+  "b": "Say Teentaal’s bols slowly while keeping the claps and wave: dha dhin dhin dha, dha dhin dhin dha, dha tin tin ta, ta dhin dhin dha. Speed up a little each time."
+ },
+ "quiz": [
+  {
+   "q": "How many beats does Teentaal have?",
+   "o": [
+    "8",
+    "12",
+    "16"
+   ],
+   "a": 2,
+   "e": "Sixteen beats, in four groups of four."
+  },
+  {
+   "q": "What is the first, strongest beat of a tala called?",
+   "o": [
+    "Sam",
+    "Khali",
+    "Bol"
+   ],
+   "a": 0,
+   "e": "Sam."
+  },
+  {
+   "q": "How many beats does Carnatic Adi tala have?",
+   "o": [
+    "8",
+    "10",
+    "16"
+   ],
+   "a": 0,
+   "e": "Adi tala has 8 beats."
+  }
+ ],
+ "id": "sangeeta-6",
+ "subject": "sangeeta",
+ "part": 6
+}

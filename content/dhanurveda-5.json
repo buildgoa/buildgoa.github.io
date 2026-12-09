@@ -1,0 +1,69 @@
+{
+ "title": "The archer’s steps: from stance to release",
+ "intro": [
+  "Archery is about much more than strength. Every good shot follows the same careful steps, done the same way every time.",
+  "The Dhanurveda texts describe stances, grips and ways of drawing. Modern archery teaches similar steps, which you can practise safely with a teacher."
+ ],
+ "note": "Practise archery only with a trained coach, at a proper range, with safe equipment. Never point a bow, even a toy one, at a person or animal.",
+ "ideas": [
+  {
+   "t": "Stance (sthana)",
+   "b": "Stand side-on to the target, feet shoulder-width apart, weight even. The texts name several stances; the simplest is an even, steady one."
+  },
+  {
+   "t": "Nock and grip",
+   "b": "Place the arrow on the rest and fit its notch onto the string. Hold the bow lightly, without squeezing, so it does not twist."
+  },
+  {
+   "t": "Draw and anchor",
+   "b": "Pull the string back smoothly with the back muscles, not just the arm, to the same anchor point on your face every time, such as the corner of the mouth."
+  },
+  {
+   "t": "Aim, release, follow through",
+   "b": "Focus on the target, breathe out slowly, and let the string roll off the fingers. Hold still afterwards until the arrow lands. Arjuna’s secret was this complete focus."
+  }
+ ],
+ "example": {
+  "t": "Why the anchor point matters",
+  "b": "If you draw the string to a slightly different place each time, the arrow flies differently each time. A fixed anchor point makes every shot the same, so you can correct your aim step by step."
+ },
+ "try": {
+  "t": "Focus drill without a bow",
+  "b": "Stick a small dot on a wall. Stand side-on, raise your arm as if holding a bow, and practise drawing back to your anchor point slowly ten times, eyes always on the dot. This trains focus and posture."
+ },
+ "quiz": [
+  {
+   "q": "How should an archer stand to the target?",
+   "o": [
+    "Side-on",
+    "Facing it directly",
+    "With back turned"
+   ],
+   "a": 0,
+   "e": "Side-on, feet shoulder-width apart."
+  },
+  {
+   "q": "Why use the same anchor point every time?",
+   "o": [
+    "So every shot is consistent",
+    "To look stylish",
+    "To pull harder"
+   ],
+   "a": 0,
+   "e": "Consistency lets you correct your aim."
+  },
+  {
+   "q": "What should you do just after releasing?",
+   "o": [
+    "Stay still and follow through",
+    "Drop the bow at once",
+    "Turn around"
+   ],
+   "a": 0,
+   "e": "Hold the follow-through."
+  }
+ ],
+ "id": "dhanurveda-5",
+ "subject": "dhanurveda",
+ "part": 5
+}

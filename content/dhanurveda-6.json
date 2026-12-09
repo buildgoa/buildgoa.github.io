@@ -1,0 +1,69 @@
+{
+ "title": "Martial arts of India",
+ "intro": [
+  "Every region of India developed its own martial art, shaped by its land, its history and its weapons. Many are still practised today as sport, fitness and heritage.",
+  "All of them share the gurukul spirit: respect for the teacher, discipline, and using strength only to protect."
+ ],
+ "note": "Martial arts must be learned only from a qualified teacher, with proper safety. Never copy weapon moves on your own.",
+ "ideas": [
+  {
+   "t": "Silambam",
+   "b": "From Tamil Nadu: a long bamboo staff spun at great speed in circles and figures of eight, with intricate footwork patterns drawn on the ground."
+  },
+  {
+   "t": "Gatka",
+   "b": "From Punjab: a Sikh martial art with sticks and swords, practised by the Nihangs and shown at festivals like Hola Mohalla."
+  },
+  {
+   "t": "Thang-ta",
+   "b": "From Manipur: thang means sword and ta means spear. It flows like a dance and is connected to Manipuri culture and breathing techniques."
+  },
+  {
+   "t": "Mardani khel and lathi",
+   "b": "Mardani khel of Maharashtra, linked with Shivaji Maharaj’s soldiers, uses the patta (gauntlet sword) and lathi. Lathi khela, the art of the stick, is practised in Bengal and many villages across India."
+  }
+ ],
+ "example": {
+  "t": "The salute before practice",
+  "b": "In Kalaripayattu, students touch the floor and the guru’s feet before training, and bow to the kalari. In Silambam and Gatka too, practice begins with a salute. It reminds the student that skill comes with responsibility."
+ },
+ "try": {
+  "t": "Martial arts map",
+  "b": "On an outline map of India, mark Kalaripayattu (Kerala), Silambam (Tamil Nadu), Gatka (Punjab), Thang-ta (Manipur), Mardani khel (Maharashtra) and Lathi khela (Bengal). Which one is closest to your home?"
+ },
+ "quiz": [
+  {
+   "q": "Silambam, the staff art, comes from which state?",
+   "o": [
+    "Tamil Nadu",
+    "Punjab",
+    "Manipur"
+   ],
+   "a": 0,
+   "e": "Tamil Nadu."
+  },
+  {
+   "q": "In Thang-ta, what do “thang” and “ta” mean?",
+   "o": [
+    "Sword and spear",
+    "Bow and arrow",
+    "Stick and shield"
+   ],
+   "a": 0,
+   "e": "Sword and spear."
+  },
+  {
+   "q": "Mardani khel is linked with which great king’s soldiers?",
+   "o": [
+    "Shivaji Maharaj",
+    "Ashoka",
+    "Akbar"
+   ],
+   "a": 0,
+   "e": "Shivaji Maharaj."
+  }
+ ],
+ "id": "dhanurveda-6",
+ "subject": "dhanurveda",
+ "part": 6
+}

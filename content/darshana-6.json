@@ -1,0 +1,68 @@
+{
+ "title": "Three paths of Vedanta",
+ "intro": [
+  "Vedanta studies the Upanishads, the Brahma Sutras and the Bhagavad Gita. Three great teachers read them in three different ways, and each started a living tradition.",
+  "Their big question: how is the individual soul (atman) related to Brahman, the ultimate reality, or God?"
+ ],
+ "ideas": [
+  {
+   "t": "Advaita: not two",
+   "b": "Adi Shankaracharya (8th century) taught that atman and Brahman are one. The world of many separate things is like a rope seen as a snake in dim light: real knowledge removes the mistake."
+  },
+  {
+   "t": "Vishishtadvaita: one, with qualities",
+   "b": "Ramanujacharya (11th–12th century) taught that souls and the world are real, and are like the body of God. They are one whole, the way a body and soul are one person."
+  },
+  {
+   "t": "Dvaita: two",
+   "b": "Madhvacharya (13th century), from the region of Udupi, taught that God and souls are forever distinct. The soul is a loving servant of God, never the same as God."
+  },
+  {
+   "t": "Shared ground",
+   "b": "All three value the Upanishads, devotion and right living. They disagree about how deep the oneness goes, and they debated with respect for centuries."
+  }
+ ],
+ "example": {
+  "t": "The ocean and the waves",
+  "b": "An Advaita teacher might say: the wave is nothing but ocean. A Vishishtadvaita teacher: the wave is truly real, but it is part of the ocean. A Dvaita teacher: the wave and the ocean are always different, and the wave depends on the ocean."
+ },
+ "try": {
+  "t": "Find your own analogy",
+  "b": "Think of another pair, like the sun and its rays, or a song and its notes. How would each of the three teachers describe it? Share your ideas with your guru."
+ },
+ "quiz": [
+  {
+   "q": "Which teacher taught Advaita, non-dualism?",
+   "o": [
+    "Adi Shankaracharya",
+    "Ramanujacharya",
+    "Madhvacharya"
+   ],
+   "a": 0,
+   "e": "Shankara taught Advaita."
+  },
+  {
+   "q": "Which school says God and souls are forever distinct?",
+   "o": [
+    "Dvaita",
+    "Advaita",
+    "Vishishtadvaita"
+   ],
+   "a": 0,
+   "e": "Madhva’s Dvaita."
+  },
+  {
+   "q": "Ramanuja compared souls and the world to what?",
+   "o": [
+    "The body of God",
+    "A dream",
+    "A snake on a rope"
+   ],
+   "a": 0,
+   "e": "They are like God’s body."
+  }
+ ],
+ "id": "darshana-6",
+ "subject": "darshana",
+ "part": 6
+}

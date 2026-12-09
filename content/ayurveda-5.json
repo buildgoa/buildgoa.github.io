@@ -1,0 +1,69 @@
+{
+ "title": "Ritucharya: living with the seasons",
+ "intro": [
+  "Ayurveda teaches that our bodies change with the seasons, so our food and habits should change too. This is ritucharya, the seasonal routine.",
+  "The year is divided into six ritus of about two months each. Here is the traditional advice, in a simple form."
+ ],
+ "note": "These are general traditional ideas for healthy living, not medical advice. Follow a doctor’s guidance for any health problem, allergy or special diet.",
+ "ideas": [
+  {
+   "t": "Six seasons",
+   "b": "Vasanta (spring), Grishma (summer), Varsha (monsoon), Sharad (autumn), Hemanta (early winter) and Shishira (late winter)."
+  },
+  {
+   "t": "Summer and spring",
+   "b": "In Grishma, the heat drains energy, so Ayurveda suggests cooling, juicy foods, plenty of water, and rest in the hot afternoon. In Vasanta, lighter food and more exercise are recommended."
+  },
+  {
+   "t": "Monsoon",
+   "b": "In Varsha, digestion is thought to be weak and water can be unsafe. The advice is light, warm, freshly cooked food and boiled drinking water."
+  },
+  {
+   "t": "Winter",
+   "b": "In Hemanta and Shishira, appetite is strong, so nourishing foods, warm drinks, oil massage and exercise are suggested."
+  }
+ ],
+ "example": {
+  "t": "Seasonal food in your kitchen",
+  "b": "Many Indian families already follow ritucharya without naming it: buttermilk, kokum and watermelon in summer; ginger tea and light khichdi in the rains; til laddoos and jaggery in winter around Makar Sankranti."
+ },
+ "try": {
+  "t": "Your season diary",
+  "b": "Ask an elder what your family eats more of in summer, monsoon and winter. Make a three-column list. Which foods are cooling, and which are warming?"
+ },
+ "quiz": [
+  {
+   "q": "Which season is Varsha?",
+   "o": [
+    "Monsoon",
+    "Spring",
+    "Late winter"
+   ],
+   "a": 0,
+   "e": "Varsha is the rainy season."
+  },
+  {
+   "q": "What does Ayurveda advise in the monsoon?",
+   "o": [
+    "Light, warm food and boiled water",
+    "Heavy fried food",
+    "Cold drinks all day"
+   ],
+   "a": 0,
+   "e": "Digestion is weaker in the rains."
+  },
+  {
+   "q": "How many ritus are there in the traditional year?",
+   "o": [
+    "Four",
+    "Six",
+    "Twelve"
+   ],
+   "a": 1,
+   "e": "Six seasons of about two months."
+  }
+ ],
+ "id": "ayurveda-5",
+ "subject": "ayurveda",
+ "part": 5
+}

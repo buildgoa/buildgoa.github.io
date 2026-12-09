@@ -1,0 +1,68 @@
+{
+ "title": "Folk theatre and puppetry",
+ "intro": [
+  "Alongside the classical dances, India has a rich world of folk theatre, performed in villages, temple courtyards and fairs, often all night long.",
+  "These forms use local languages, songs, bright make-up and lots of humour, and they carry the epics to everyone."
+ ],
+ "ideas": [
+  {
+   "t": "Yakshagana and Dashavatara",
+   "b": "Yakshagana of coastal Karnataka has huge headdresses, drums and stories from the epics. Dashavatara theatre of the Konkan and Goa shows the avatars of Vishnu, performed by villagers through the night."
+  },
+  {
+   "t": "Tamasha, Bhavai and Ramlila",
+   "b": "Tamasha is Maharashtra’s lively song-and-dance theatre. Bhavai is a travelling theatre of Gujarat. Ramlila enacts the Ramayana across north India before Dussehra."
+  },
+  {
+   "t": "String and shadow puppets",
+   "b": "Kathputli string puppets come from Rajasthan. In Kerala, tholpavakoothu shadow puppets act out the Ramayana on a lit screen; Andhra has tholu bommalata, shadow puppets of coloured leather."
+  },
+  {
+   "t": "Tiatr and Jatra",
+   "b": "Tiatr is Goa’s Konkani musical theatre, full of songs and social comedy. Jatra is the open-air theatre of Bengal and Odisha."
+  }
+ ],
+ "example": {
+  "t": "A night of Dashavatara",
+  "b": "In a Goan or Konkan village, a stage is set up in front of the temple. Ganesha appears first, then the sutradhara (narrator), then the story begins and runs until dawn, mixing devotion, music and jokes in the local language."
+ },
+ "try": {
+  "t": "Make a shadow puppet",
+  "b": "Cut an animal shape from card, tape it to a stick, and shine a torch at a white sheet or wall. Move the puppet between the light and the screen and tell a short Panchatantra story."
+ },
+ "quiz": [
+  {
+   "q": "Which folk theatre comes from coastal Karnataka?",
+   "o": [
+    "Yakshagana",
+    "Tamasha",
+    "Bhavai"
+   ],
+   "a": 0,
+   "e": "Yakshagana."
+  },
+  {
+   "q": "What is Tiatr?",
+   "o": [
+    "Goa’s Konkani musical theatre",
+    "A puppet from Rajasthan",
+    "A drum"
+   ],
+   "a": 0,
+   "e": "Tiatr is Konkani theatre from Goa."
+  },
+  {
+   "q": "Kathputli puppets, worked with strings, come from which state?",
+   "o": [
+    "Rajasthan",
+    "Kerala",
+    "Assam"
+   ],
+   "a": 0,
+   "e": "Rajasthan."
+  }
+ ],
+ "id": "natya-6",
+ "subject": "natya",
+ "part": 6
+}

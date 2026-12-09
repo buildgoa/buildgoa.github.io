@@ -1,0 +1,68 @@
+{
+ "title": "The Puranas and the ten avatars",
+ "intro": [
+  "The Puranas, “ancient tales”, are a huge library of stories about creation, gods, sages and kings. There are eighteen great ones, the Mahapuranas, such as the Vishnu Purana and the Bhagavata Purana.",
+  "Their best-loved stories tell of the avatars of Vishnu, who comes down to the world whenever dharma is in danger."
+ ],
+ "ideas": [
+  {
+   "t": "Five subjects",
+   "b": "A Purana is said to cover five things: the creation of the world, its re-creation after dissolution, the family lines of gods and sages, the ages of the Manus, and the histories of royal dynasties."
+  },
+  {
+   "t": "The first avatars",
+   "b": "Matsya the fish saved Manu and the Vedas from a great flood. Kurma the tortoise held up the mountain as gods and asuras churned the ocean. Varaha the boar lifted the Earth from the cosmic waters."
+  },
+  {
+   "t": "Narasimha and Vamana",
+   "b": "Narasimha, half man and half lion, protected young Prahlada. Vamana, a small boy, asked King Bali for three steps of land and then covered the worlds with them."
+  },
+  {
+   "t": "Later avatars",
+   "b": "Parashurama, Rama and Krishna follow. Many lists then include Balarama or the Buddha, and finally Kalki, who is yet to come."
+  }
+ ],
+ "example": {
+  "t": "Churning the ocean",
+  "b": "Gods and asuras used the serpent Vasuki as a rope and Mount Mandara as a churning rod. When the mountain began to sink, Vishnu as Kurma held it on his back. Out of the ocean came wonders, poison that Shiva drank, and finally amrita, the nectar of immortality."
+ },
+ "try": {
+  "t": "Draw the ten avatars",
+  "b": "Draw a strip of ten small boxes and sketch one avatar in each, in order: Matsya, Kurma, Varaha, Narasimha, Vamana, Parashurama, Rama, Krishna, Buddha (or Balarama), Kalki. Some people see in it a story of life evolving from water to land to human beings."
+ },
+ "quiz": [
+  {
+   "q": "Which avatar held up the mountain during the churning of the ocean?",
+   "o": [
+    "Kurma, the tortoise",
+    "Matsya, the fish",
+    "Varaha, the boar"
+   ],
+   "a": 0,
+   "e": "Kurma."
+  },
+  {
+   "q": "How many Mahapuranas are there?",
+   "o": [
+    "Four",
+    "Eighteen",
+    "108"
+   ],
+   "a": 1,
+   "e": "Eighteen great Puranas."
+  },
+  {
+   "q": "Vamana asked King Bali for how many steps of land?",
+   "o": [
+    "One",
+    "Three",
+    "Ten"
+   ],
+   "a": 1,
+   "e": "Three steps."
+  }
+ ],
+ "id": "itihasa-5",
+ "subject": "itihasa",
+ "part": 5
+}

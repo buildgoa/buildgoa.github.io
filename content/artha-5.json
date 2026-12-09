@@ -1,0 +1,68 @@
+{
+ "title": "Diplomacy: the six policies",
+ "intro": [
+  "Kautilya’s Arthashastra treats diplomacy like a careful game. A king must understand his neighbours and choose the right policy for each moment.",
+  "He called the main choices the shadgunya, the six policies, and taught when each one is wise."
+ ],
+ "ideas": [
+  {
+   "t": "The mandala of kingdoms",
+   "b": "Picture rings of kingdoms around you. Your neighbour is often your rival; your neighbour’s neighbour is often your friend, because you share a rival."
+  },
+  {
+   "t": "Peace and war",
+   "b": "Sandhi is a peace treaty, best when you are weaker. Vigraha is hostility or war, only when you are clearly stronger."
+  },
+  {
+   "t": "Waiting and marching",
+   "b": "Asana means staying put and watching, when both sides are equal. Yana means marching out, preparing to act when the moment is right."
+  },
+  {
+   "t": "Alliances and double policy",
+   "b": "Samshraya is seeking the protection of a stronger ally. Dvaidhibhava is the “double policy”: peace with one kingdom while opposing another."
+  }
+ ],
+ "example": {
+  "t": "The six policies in the playground",
+  "b": "Two classmates argue over a game. You can make peace and share (sandhi), keep playing and wait (asana), ask a teacher for help (samshraya), or stay friends with one while avoiding the other (dvaidhibhava). Kautilya’s choices apply to everyday life too."
+ },
+ "try": {
+  "t": "Which policy?",
+  "b": "A small kingdom is threatened by a huge army. Which policy would Kautilya suggest, and why? (Probably sandhi or samshraya: make peace or find a strong ally, because fighting would be foolish.)"
+ },
+ "quiz": [
+  {
+   "q": "What does sandhi mean in diplomacy?",
+   "o": [
+    "A peace treaty",
+    "A war",
+    "A spy"
+   ],
+   "a": 0,
+   "e": "Sandhi is peace."
+  },
+  {
+   "q": "In the mandala theory, your neighbour’s neighbour is often…",
+   "o": [
+    "Your friend",
+    "Your rival",
+    "Unimportant"
+   ],
+   "a": 0,
+   "e": "They share your rival."
+  },
+  {
+   "q": "What is dvaidhibhava?",
+   "o": [
+    "Peace with one, opposition to another",
+    "Running away",
+    "Paying taxes"
+   ],
+   "a": 0,
+   "e": "The double policy."
+  }
+ ],
+ "id": "artha-5",
+ "subject": "artha",
+ "part": 5
+}

@@ -180,7 +180,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 <section class="band" id="shishya"><div class="wrap">
  <h2>Shishya space</h2>
  <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
- <p id="guestNote" class="gnote" hidden>Sign in free to unlock Parts 2–4 of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
+ <p id="guestNote" class="gnote" hidden>Sign in free to unlock every part of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
@@ -541,7 +541,7 @@ function accessLine(){const e=prog.enr;if(!CFG.paywall)return 'Free during our l
 function enrollCard(kula,level,via){const k=K[kula],e=prog.enr,same=e&&e.kula===kula&&e.level===level;
  if(same)return `<div class="enr on"><b>✓ Enrolled in ${k.n} · ${esc(level)} batch</b><p class="note">Since ${fmtD(e.at)}. ${accessLine()}</p><p class="frow" style="margin-top:8px"><a class="btn" href="#learn-${k.s[0]}">Start learning</a><a class="btn ghost" href="#guru">My guru</a></p></div>`;
  if(e&&K[e.kula])return `<div class="enr"><b>You are enrolled in ${K[e.kula].n} · ${esc(e.level)} batch.</b><p class="note">This result points to ${k.n} · ${esc(level)}. You can move, or stay where you are.</p><p class="frow" style="margin-top:8px"><button data-enroll="${kula}|${level}|${via}">Move me to ${k.n} · ${esc(level)}</button></p></div>`;
- return `<div class="enr"><b>Enroll in ${k.n} · ${esc(level)} batch</b><p class="note" style="margin-bottom:0">Unlock all four parts of every subject, live classes with your batch, your guru’s videos and feedback, progress reports and certificates.</p><p class="note"><b>${accessLine()}</b></p><p class="frow"><button data-enroll="${kula}|${level}|${via}">Enroll now</button><span class="note" id="enrMsg" role="status"></span></p></div>`}
+ return `<div class="enr"><b>Enroll in ${k.n} · ${esc(level)} batch</b><p class="note" style="margin-bottom:0">Unlock every part of every subject, through the Prarambha, Madhyama and Uttama tracks, live classes with your batch, your guru’s videos and feedback, progress reports and certificates.</p><p class="note"><b>${accessLine()}</b></p><p class="frow"><button data-enroll="${kula}|${level}|${via}">Enroll now</button><span class="note" id="enrMsg" role="status"></span></p></div>`}
 function enroll(kula,level,via){
  if(window.VV_CLOUD_READY&&!me){const m=document.getElementById('enrMsg');if(m)m.textContent='Sign in as a parent to enroll. Your result is kept.';window.VV_ACCOUNT&&VV_ACCOUNT.open();return}
  const moving=!!prog.enr;prog.enr={at:moving?prog.enr.at:Date.now(),via:moving?prog.enr.via:via,kula,level,status:prog.enr&&prog.enr.status==='active'?'active':CFG.paywall?'trial':'free',until:prog.enr&&prog.enr.until?prog.enr.until:CFG.paywall?Date.now()+(CFG.trialDays||7)*864e5:0};
@@ -754,7 +754,7 @@ function rGur(){const el=document.getElementById('gur');if(gate(el,rGur))return;
  ${b&&b.guru?`<p style="margin:.4em 0 0">Guru: <b>${esc(b.guru)}</b>${b.time?` · ${esc(b.time)}`:''}</p>${/^https:\/\//.test(b.link||'')?`<p style="margin:10px 0 0"><a class="btn" style="background:#fff;color:#26170a;border-color:#fff" href="${esc(b.link)}" target="_blank" rel="noopener">Join the live class</a></p>`:''}`:`<p style="margin:.4em 0 0">${cloudMode&&classes.some(c=>c.batch===myBatch())?'Your live classes are listed below.':'Your guru and class time will appear here once the Acharya sets up your batch.'}</p>`}</div>`
  :`<p>Enroll first, with the path finder or directly, so you can be placed in a kula and batch.</p><p><a class="btn" href="#pariksha">Enroll</a></p>`)+
  `${gurLive()}<h3 style="margin-top:20px">Guru’s feedback</h3>${myNote&&myNote.text?`<div class="hint" style="white-space:pre-wrap">${esc(myNote.text)}</div><p class="note">${myNote.at?esc(new Date(myNote.at).toLocaleDateString()):''}${myNote.guru?' · '+esc(myNote.guru):''}</p>`:'<p class="note">No feedback yet. Your guru writes here after reviewing your progress.</p>'}
- <h3 style="margin-top:20px">Your progress check-in</h3><div class="stat"><div><b>${fd}/7</b><span>foundation lessons</span></div><div><b>${s.cur}</b><span>day sadhana streak</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(prog.read).length}/60</b><span>chapters read</span></div></div>
+ <h3 style="margin-top:20px">Your progress check-in</h3><div class="stat"><div><b>${fd}/7</b><span>foundation lessons</span></div><div><b>${s.cur}</b><span>day sadhana streak</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(prog.read).length}/${TOT()}</b><span>chapters read</span></div></div>
  ${db&&me?'':'<p class="note">Progress is saved on this device. Sign in so your guru can see it.</p>'}${gurAwards()}${prog.movedAt&&Date.now()-prog.movedAt<14*864e5&&K[prog.kula]?`<p class="hint">Your guru moved you to ${K[prog.kula].n} · ${esc(prog.level)} batch.</p>`:''}`;
  wireAwards(el);
 }
@@ -780,7 +780,7 @@ async function openStu(x){if(!x)return;const p=(x.uid&&progMap[x.uid])||{},s=str
  const bt=batches[x.kula+'-'+x.level]||{};
  det.innerHTML=`<div class="meta"><span>${esc(K[x.kula]?.n||'')} · ${esc(x.level)} batch</span>${closeBtn()}</div>
  <h3>${esc(x.name)}</h3><p class="note" style="margin:0 0 4px">${x.via==='direct'?'Enrolled directly (5-riddle placement check)':'Joined through the path finder'} · ${x.enrolled?'enrolled '+esc(fmtD(x.enrolled)):'<b>not enrolled yet</b>'}${x.suggest&&K[x.suggest.kula]?' · path finder suggested '+esc(K[x.suggest.kula].n+' · '+x.suggest.level):''}</p><p class="note" style="margin:0">${esc(x.grp||'')}${x.pct!=null?` · ${Number(x.pct)||0}% correct`:''} · Prajna ${Number(x.prajna)||0}/100</p>
- <div class="stat" style="margin-top:12px"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation</span></div><div><b>${s.cur}</b><span>day streak (best ${s.best})</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>chapters read</span></div></div>
+ <div class="stat" style="margin-top:12px"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation</span></div><div><b>${s.cur}</b><span>day streak (best ${s.best})</span></div><div><b>${rc.length?Math.max(...rc)+'%':'–'}</b><span>best recitation</span></div><div><b>${Object.keys(p.read||{}).length}/${TOT()}</b><span>chapters read</span></div></div>
  ${Object.keys(p.read||{}).length?`<p class="note" style="margin-top:0">Read: ${Object.entries(p.read).filter(([k])=>S[String(k).split('-')[0]]).map(([k,v])=>esc(chName(k))+' ('+(Number(v.q)||0)+'/3)').join(', ')}</p>`:''}
  ${x.subj?`<div class="legend"><span><i style="background:var(--blue)"></i>Ability</span><span><i style="background:var(--saf)"></i>Interest</span><span>★ tested deeper</span></div>${barsOf(x.subj,x.top3)}`:''}
  ${cloudMode&&x.uid&&db&&canTeach(x.kula+'-'+x.level)?`<div class="frow" style="margin:14px 0 4px"><label for="mvB" style="margin:0">Move to</label><select id="mvB" style="width:auto;flex:1;min-width:180px">${bOpts(allBatches(),x.kula+'-'+x.level)}</select><button class="ghost sm" id="mvGo">Move</button><button class="ghost sm" id="stRep">Progress report</button></div><p class="note" id="mvMsg" role="status"></p>`:''}
@@ -809,6 +809,8 @@ function openBatch(key){const [kid,lv]=key.split('-'),bt=batches[key]||{};
 document.getElementById('sampleBtn').onclick=e=>{sample=!sample;e.currentTarget.textContent=sample?'Hide the sample class':'Show a sample class';draw()};
 const rows=s=>docsOf(s).map(x=>x[1]).filter(x=>x&&x.name&&K[x.kula]);
 function merge(cp){Object.assign(prog.found,cp.found||{});
+ if(cp.enr&&K[cp.enr.kula]&&(!prog.enr||(Number(cp.enr.at)||0)<(Number(prog.enr.at)||Infinity)))prog.enr=cp.enr;
+ if(cp.foundAt&&!prog.foundAt)prog.foundAt=cp.foundAt;if(Number(cp.movedAt)>(Number(prog.movedAt)||0))prog.movedAt=cp.movedAt;
  if(cp.pts&&(Number(cp.pts.total)||0)>((prog.pts&&Number(prog.pts.total))||0))prog.pts=cp.pts;
  if(cp.dr&&(!prog.dr||(cp.dr.last||'')>(prog.dr.last||'')))prog.dr=cp.dr;
  if(cp.ep&&(Number(cp.ep.done)||0)>((prog.ep&&Number(prog.ep.done))||0))prog.ep=cp.ep;
@@ -971,25 +973,29 @@ function wireDesk(el){
 }
 /* ---- progress reports, certificates, badges ---- */
 const cid=t=>{let h=2166136261;for(const c of String(t)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return 'VV-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0')};
-const partsOf=(p,k)=>[1,2,3,4].filter(q=>(p.read||{})[keyOf(k,q)]);
-function badgesOf(p){const s=streaks(p.days),b=[],fd=Object.keys(p.found||{}).length,done=ORDER.filter(k=>partsOf(p,k).length===4);
+const partsOf=(p,k)=>rng(NP(k)).filter(q=>(p.read||{})[keyOf(k,q)]);
+const hasAll=(p,k,a,b)=>rng(b).slice(a-1).every(q=>(p.read||{})[keyOf(k,q)]);
+function badgesOf(p){const s=streaks(p.days),b=[],fd=Object.keys(p.found||{}).length,done=ORDER.filter(k=>hasAll(p,k,1,4));
  [[7,'7-day sadhana'],[21,'21-day sadhana'],[48,'48-day mandala'],[108,'108-day tapas']].forEach(([n,t])=>{if(s.best>=n)b.push(['🔥',t])});
  if(fd>=7)b.push(['🪔','Upanayana complete']);if(done.length)b.push(['📜',done.length+' subject'+(done.length>1?'s':'')+' complete']);
  if(Object.values(p.recite||{}).some(v=>Number(v)>=90))b.push(['🎵','Recitation 90%+']);
  if(done.some(k=>[1,2,3,4].every(q=>Number(((p.read||{})[keyOf(k,q)]||{}).q)===3)))b.push(['⭐','Perfect quizzes in a subject']);return b}
 function certsOf(p){const c=[];if(Object.keys(p.found||{}).length>=7)c.push({k:'upa',t:'Upanayana foundation course',dv:'उपनयनम्',at:Number(p.foundAt)||Number(p.at)||Date.now(),c:'#1d4a35'});
- ORDER.forEach(k=>{if(partsOf(p,k).length===4)c.push({k,t:'four-part course in '+S[k].n,dv:S[k].d,at:Math.max(...[1,2,3,4].map(q=>Number(p.read[keyOf(k,q)].at)||0))||Date.now(),c:K[S[k].k].c})});return c}
+ const when=(k,a,b)=>Math.max(...rng(b).slice(a-1).map(q=>Number(p.read[keyOf(k,q)].at)||0))||Date.now();
+ ORDER.forEach(k=>{if(hasAll(p,k,1,4))c.push({k,lab:S[k].n,t:'Prarambha course in '+S[k].n,dv:S[k].d,at:when(k,1,4),c:K[S[k].k].c});
+  if(NP(k)>=6&&hasAll(p,k,5,6))c.push({k:k+'-m',lab:S[k].n+' · Madhyama',t:'Madhyama course in '+S[k].n,dv:S[k].d,at:when(k,5,6),c:K[S[k].k].c});
+  if(NP(k)>=8&&hasAll(p,k,7,8))c.push({k:k+'-u',lab:S[k].n+' · Uttama',t:'Uttama course in '+S[k].n,dv:S[k].d,at:when(k,7,8),c:K[S[k].k].c})});return c}
 function certHTML(ct,name){const id=cid(name+'|'+ct.k+'|'+new Date(ct.at).toDateString());
  return `<div class="cert" style="--kc:${ct.c}"><div class="cin"><div class="cseal">वि</div><p class="corg">Vidyavana Online Gurukul</p><h1>Certificate of completion</h1><p class="csm">This is to certify that</p><p class="cname">${esc(name)}</p><p class="csm">has completed the ${esc(ct.t)}</p><p class="cdv">${ct.dv}</p><p class="cbless">विद्या ददाति विनयम् · knowledge gives humility</p>
  <div class="cfoot"><div><span class="cline"></span>Acharya, Vidyavana</div><div style="text-align:right">${esc(fmtD(ct.at))}<br><small>Certificate no. ${id}</small></div></div></div></div>`}
 function reportHTML(p,name,kula,level,note,rec){p=p||{};const s=streaks(p.days),mo=new Date(),pre=dk(mo).slice(0,7),k=K[kula];
  const monthDays=Object.entries(p.days||{}).filter(([d,v])=>d.startsWith(pre)&&Array.isArray(v)&&v.length>=4).length;
- const rows=ORDER.map(sb=>{const pr=partsOf(p,sb);if(!pr.length)return '';const q=pr.map(n=>Number(p.read[keyOf(sb,n)].q)||0);return `<tr><td>${S[sb].n}</td><td>${pr.length} of 4${pr.length===4?' ✓':''}</td><td>${Math.round(q.reduce((a,b)=>a+b,0)/q.length/3*100)}%</td></tr>`}).join('');
+ const rows=ORDER.map(sb=>{const pr=partsOf(p,sb);if(!pr.length)return '';const q=pr.map(n=>Number(p.read[keyOf(sb,n)].q)||0);return `<tr><td>${S[sb].n}</td><td>${pr.length} of ${NP(sb)}${pr.length===NP(sb)?' ✓':''}</td><td>${Math.round(q.reduce((a,b)=>a+b,0)/q.length/3*100)}%</td></tr>`}).join('');
  const rc=Object.entries(p.recite||{}).map(([id,v])=>{const sl=allSL().find(x=>x.id===id);return sl?`<li>${sl.n}: best ${Number(v)||0}%</li>`:''}).join('');
- const bd=badgesOf(p),next=k?k.s.find(sb=>partsOf(p,sb).length<4):null,nx=next?`${S[next].n}, ${partsOf(p,next).length?'Part '+(partsOf(p,next).length+1):'the introduction'}`:'';
+ const bd=badgesOf(p),next=k?k.s.find(sb=>partsOf(p,sb).length<NP(sb)):null,nx=next?`${S[next].n}, ${partsOf(p,next).length?'Part '+(partsOf(p,next).length+1):'the introduction'}`:'';
  return `<div class="rep"><div class="rhead"><div><p class="corg">Vidyavana Online Gurukul</p><h1>Progress report</h1><p><b>${esc(name)}</b>${k?' · '+k.n+' · '+esc(level)+' batch':''}</p></div><div class="rmo">${mo.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}<br><small>Prepared ${esc(fmtD(Date.now()))}</small></div></div>
  ${rec?`<p class="note">${rec.via==='direct'?'Enrolled directly':'Joined through the path finder'}${rec.enrolled?' · enrolled '+esc(fmtD(rec.enrolled)):''}</p>`:p.enr?`<p class="note">Enrolled ${esc(fmtD(p.enr.at))}</p>`:''}
- <div class="stat"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation lessons</span></div><div><b>${Object.keys(p.read||{}).length}/60</b><span>parts completed</span></div><div><b>${monthDays}</b><span>full sadhana days this month</span></div><div><b>${s.cur} / ${s.best}</b><span>current / best streak</span></div><div><b>${(p.pts&&Number(p.pts.total))||0}</b><span>points · ${rankOf((p.pts&&Number(p.pts.total))||0).r[1]}</span></div></div>
+ <div class="stat"><div><b>${Object.keys(p.found||{}).length}/7</b><span>foundation lessons</span></div><div><b>${Object.keys(p.read||{}).length}/${TOT()}</b><span>parts completed</span></div><div><b>${monthDays}</b><span>full sadhana days this month</span></div><div><b>${s.cur} / ${s.best}</b><span>current / best streak</span></div><div><b>${(p.pts&&Number(p.pts.total))||0}</b><span>points · ${rankOf((p.pts&&Number(p.pts.total))||0).r[1]}</span></div></div>
  <h3>Subjects</h3>${rows?`<table class="rtab"><thead><tr><th>Subject</th><th>Parts</th><th>Quiz score</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="note">No subject parts completed yet.</p>'}
  ${rc?`<h3>Recitation</h3><ul>${rc}</ul>`:''}
  ${bd.length?`<h3>Badges</h3><p>${bd.map(([i,t])=>`<span class="badge">${i} ${esc(t)}</span>`).join(' ')}</p>`:''}
@@ -1002,7 +1008,7 @@ document.getElementById('pvClose').onclick=closePV;document.getElementById('pvPr
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)closePV()});
 function gurAwards(){const bd=badgesOf(prog),cs=certsOf(prog),earned=!!prog.enr||staff();
  return `<h3 style="margin-top:20px">Badges</h3>${bd.length?`<p>${bd.map(([i,t])=>`<span class="badge">${i} ${esc(t)}</span>`).join(' ')}</p>`:'<p class="note">Earn badges with a 7-day sadhana streak, the Upanayana course, a finished subject or a 90% recitation.</p>'}
- <h3 style="margin-top:20px">Certificates</h3>${!earned?`<p class="note">Certificates and monthly progress reports are for enrolled students.${cs.length?` You have already completed ${cs.length===1?'a course':cs.length+' courses'}: enroll and your certificate${cs.length>1?'s':''} will be ready.`:''} <a href="#pariksha">Enroll</a></p>`:cs.length?`<div class="chips">${cs.map((c,i)=>`<button class="ghost" data-cert="${i}">📜 ${esc(c.k==='upa'?'Upanayana':S[c.k].n)}</button>`).join('')}</div><p class="note">Open one to print it or save it as a PDF.</p>`:'<p class="note">Finish all four parts of a subject, or the Upanayana course, to earn a certificate.</p>'}
+ <h3 style="margin-top:20px">Certificates</h3>${!earned?`<p class="note">Certificates and monthly progress reports are for enrolled students.${cs.length?` You have already completed ${cs.length===1?'a course':cs.length+' courses'}: enroll and your certificate${cs.length>1?'s':''} will be ready.`:''} <a href="#pariksha">Enroll</a></p>`:cs.length?`<div class="chips">${cs.map((c,i)=>`<button class="ghost" data-cert="${i}">📜 ${esc(c.k==='upa'?'Upanayana':c.lab)}</button>`).join('')}</div><p class="note">Open one to print it or save it as a PDF.</p>`:'<p class="note">Finish a track of a subject (Parts 1–4, 5–6 or 7–8), or the Upanayana course, to earn a certificate.</p>'}
  ${earned?'<p class="frow" style="margin-top:16px"><button class="ghost" id="myRep">📄 Progress report for parents</button></p>':''}`}
 function wireAwards(el){const cs=certsOf(prog);el.querySelectorAll('[data-cert]').forEach(b=>b.onclick=()=>openPV(certHTML(cs[+b.dataset.cert],prof.name||prog.name||'Student'),true));
  const r=document.getElementById('myRep');if(r)r.onclick=()=>openPV(reportHTML(prog,prof.name||'Student',prog.kula,prog.level,myNote),false)}
@@ -1093,7 +1099,7 @@ function backfill(){const P=pts();if(P.init)return;P.init=1;let n=0;const add=(k
 function award(key,n,why){backfill();const P=pts();if(P.log[key])return 0;n=Math.max(1,Math.min(30,Math.round(n)));const before=rankOf(P.total).r;P.log[key]=1;P.total+=n;const w=wkKey();if(P.wk!==w){P.wk=w;P.wn=0}P.wn+=n;saveProg();
  if(cloudMode&&db&&me&&K[prog.kula]){try{Promise.resolve(db.collection('kulaPoints').doc(w).inc(prog.kula,n)).then(()=>{lbAt=0;if(curTab==='aaj')drawLB()}).catch(()=>{})}catch(e){}}
  const after=rankOf(P.total).r;toast(after!==before?`🎉 New rank: ${after[1]} (${after[2]})!`:`+${n} points${why?' '+why:''}${K[prog.kula]?' · '+K[prog.kula].n:''}`);return n}
-const SERIES=['ramayana','mahabharata'];let DR=null,EPS={},EP=null,epOpen=false,epPick=-1,epSer=store.get('vv2-ser')||'';
+const SERIES=['ramayana','mahabharata','panchatantra'];let DR=null,EPS={},EP=null,epOpen=false,epPick=-1,epSer=store.get('vv2-ser')||'';
 const loadJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()};
 function drToday(){const n=DR.length,h=i=>((i+7)*2654435761>>>0)%1000003,perm=[...Array(n).keys()].sort((a,b)=>h(a)-h(b));return perm[dayNo()%n]}
 function drState(){const s=prog.dr=prog.dr||{};s.days=s.days||{};s.streak=Number(s.streak)||0;s.best=Number(s.best)||0;return s}
@@ -1156,40 +1162,41 @@ const MINS={};
 const libCache={};
 const rd=document.getElementById('reader'),rdBody=document.getElementById('rdBody');
 let rdId=null,rdQ={},lastFocus=null;
-const PARTS=4,subOf=id=>String(id).split('-')[0],partOf=id=>Number(String(id).split('-')[1]||1),keyOf=(s,p)=>p===1?s:s+'-'+p;
-const partsDone=s=>[1,2,3,4].filter(p=>prog.read[keyOf(s,p)]).length;
+const MAXP={veda:6,sanskrit:6,dharma:6,sangeeta:6,natya:6,kavya:6,vastu:6,ganita:6,jyotisha:6,darshana:6,itihasa:6,ayurveda:6,yoga:6,dhanurveda:6,artha:6},NP=s=>MAXP[s]||4,TRACK=p=>p<=4?'Prarambha':p<=6?'Madhyama':'Uttama',PARTS=4,subOf=id=>String(id).split('-')[0],partOf=id=>Number(String(id).split('-')[1]||1),keyOf=(s,p)=>p===1?s:s+'-'+p;
+const rng=n=>Array.from({length:n},(_,i)=>i+1),TOT=()=>ORDER.reduce((a,x)=>a+NP(x),0);
+const partsDone=s=>rng(NP(s)).filter(p=>prog.read[keyOf(s,p)]).length;
 const unlocked=(s,p)=>p===1||!!prog.read[keyOf(s,p-1)];
 const chName=k=>{const s=subOf(k),p=partOf(k);return S[s]?(S[s].n+(p>1?' · Part '+p:'')):k};
 function drawSubs(){
  document.getElementById('subGrid').innerHTML=ORDER.map(k=>{const s=S[k],n=partsDone(k);
-  const lab=n===PARTS?'Course complete ✓':n?`Part ${n+1} of 4 →`:'Start reading →';
-  return `<button class="sub" data-learn="${k}" aria-label="Read about ${s.n}"><span class="dv">${s.d}</span><b>${s.n}</b><p>${s.p}</p><span class="pbar" aria-hidden="true">${[1,2,3,4].map(p=>`<i class="${prog.read[keyOf(k,p)]?'on':''}"></i>`).join('')}</span><span class="sfoot"><span class="kt"><i style="background:${K[s.k].c}"></i>${K[s.k].n}</span><span class="rs${n===PARTS?' done':''}">${lab}</span></span></button>`}).join('');
+  const lab=n>=NP(k)?'Course complete ✓':n?`Part ${n+1} of ${NP(k)} →`:'Start reading →';
+  return `<button class="sub" data-learn="${k}" aria-label="Read about ${s.n}"><span class="dv">${s.d}</span><b>${s.n}</b><p>${s.p}</p><span class="pbar" aria-hidden="true">${rng(NP(k)).map(p=>`<i class="${prog.read[keyOf(k,p)]?'on':''}"></i>`).join('')}</span><span class="sfoot"><span class="kt"><i style="background:${K[s.k].c}"></i>${K[s.k].n}</span><span class="rs${n===PARTS?' done':''}">${lab}</span></span></button>`}).join('');
 }
-document.getElementById('subGrid').onclick=e=>{const b=e.target.closest('[data-learn]');if(!b)return;const s=b.dataset.learn,n=partsDone(s);go('learn-'+keyOf(s,n>=PARTS?1:n+1))};
+document.getElementById('subGrid').onclick=e=>{const b=e.target.closest('[data-learn]');if(!b)return;const s=b.dataset.learn,n=partsDone(s);go('learn-'+keyOf(s,n>=NP(s)?1:n+1))};
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 async function loadSub(id){if(libCache[id])return libCache[id];const r=await fetch('content/'+id+'.json');if(!r.ok)throw new Error(r.status);return libCache[id]=await r.json()}
-function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${[1,2,3,4].map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}" ${open?`data-go="${k}"`:'disabled'} aria-label="Part ${p}${done?', completed':open?'':', locked'}"><b>${done?'✓':open?p:'🔒'}</b><span>${p===1?'Intro':'Part '+p}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
+function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${rng(NP(sid)).map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}" ${open?`data-go="${k}"`:'disabled'} aria-label="Part ${p}${done?', completed':open?'':', locked'}"><b>${done?'✓':open?p:'🔒'}</b><span>${p===1?'Intro':'Part '+p}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
 async function openReader(id){
- const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>PARTS)return;rdId=id;rdQ={};
+ const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>NP(sid))return;rdId=id;rdQ={};
  if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
  window.VV_HUSH&&window.VV_HUSH();
  const s=S[sid],k=K[s.k];
  document.getElementById('rdTitle').textContent=s.n+(p>1?' · Part '+p:'');
  rd.style.setProperty('--kc',k.c);
- if(p>1&&!access()){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · Part ${p} of 4</p><h2>${s.n}</h2><p class="rmeta">For enrolled students</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Parts 2 to 4 of every subject are for enrolled students. ${accessLine()}</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><a class="btn" href="#pariksha">Enroll</a></div>`;
+ if(p>1&&!access()){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">For enrolled students</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Parts 2 onwards of every subject are for enrolled students. ${accessLine()}</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><a class="btn" href="#pariksha">Enroll</a></div>`;
   wirePath();document.getElementById('rdBack').onclick=closeReader;rd.scrollTop=0;return}
- if(!unlocked(sid,p)){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · Part ${p} of 4</p><h2>${s.n}</h2><p class="rmeta">Locked</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Finish the quiz in ${p-1===1?'the introduction':'Part '+(p-1)} to unlock Part ${p}.</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><button id="rdPrev">Go to ${p-1===1?'the introduction':'Part '+(p-1)} →</button></div>`;
+ if(!unlocked(sid,p)){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">Locked</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Finish the quiz in ${p-1===1?'the introduction':'Part '+(p-1)} to unlock Part ${p}.</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><button id="rdPrev">Go to ${p-1===1?'the introduction':'Part '+(p-1)} →</button></div>`;
   wirePath();document.getElementById('rdBack').onclick=closeReader;document.getElementById('rdPrev').onclick=()=>go('learn-'+keyOf(sid,p-1));rd.scrollTop=0;return}
- rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${p>1?'Part '+p+' of 4':s.p}</p><h2>${s.n}</h2><p class="rmeta">Loading…</p></div>`;
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${p>1?TRACK(p)+' · Part '+p+' of '+NP(sid):s.p}</p><h2>${s.n}</h2><p class="rmeta">Loading…</p></div>`;
  rd.scrollTop=0;document.getElementById('rdClose').focus();
  try{const d=await loadSub(id);if(rdId===id){if(p>1&&guestWall())renderWall(d);else renderReader(d)}}
  catch(e){if(rdId===id)rdBody.querySelector('.rmeta').textContent='This reading could not be loaded. Check your connection and try again.'}
 }
 const guestWall=()=>!!window.VV_CLOUD_READY&&!me&&!staff();
 function renderWall(d){const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k];
- rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · Part ${p} of 4</p><h2>${esc(d.title||s.n)}</h2><p class="rmeta">${d.ideas.length} key ideas · 3-question quiz</p></div>${pathNav(sid,p)}
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${esc(d.title||s.n)}</h2><p class="rmeta">${d.ideas.length} key ideas · 3-question quiz</p></div>${pathNav(sid,p)}
  <div class="wall"><p class="rlead">${esc(d.intro[0]||'')}</p></div>
- <div class="wallbox"><b>Sign in free to keep reading</b><p class="note">Parts 2 to 4 of all 15 subjects, saved on every device. Everything you have done so far comes with you.${CFG.paywall?'':' Free during our launch period.'}</p>
+ <div class="wallbox"><b>Sign in free to keep reading</b><p class="note">Every part of all 15 subjects, through the Prarambha, Madhyama and Uttama tracks, saved on every device. Everything you have done so far comes with you.${CFG.paywall?'':' Free during our launch period.'}</p>
  <button class="abtn" id="wG"><span class="gmark">G</span> Continue with Google</button><p class="note" style="margin:10px 0 0"><button class="linkbtn" id="wO">Other ways to sign in (email)</button></p></div>
  <div class="rend"><button class="ghost" id="rdBack">All subjects</button></div>`;
  wirePath();document.getElementById('rdBack').onclick=closeReader;
@@ -1204,9 +1211,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
 function renderReader(d){
  const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k],i=ORDER.indexOf(sid),nxs=ORDER[(i+1)%ORDER.length],r=prog.read[d.id];
  const words=[...d.intro,...d.ideas.map(x=>x.b),d.example.b,d.try.b].join(' ').split(/\s+/).length,mins=Math.max(3,Math.round(words/170)+1);
- const secs=[['r-intro','Introduction'],['r-see','See it'],['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']].concat(d.deeper?[['r-more','Go deeper']]:[]);
- const nextBtn=p<PARTS?`<button id="rdNext" ${r?'':'disabled'}>${r?`Next: Part ${p+1} →`:`Finish the quiz to unlock Part ${p+1}`}</button>`:`<button id="rdNext">Next subject: ${S[nxs].n} →</button>`;
- rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${p>1?'Part '+p+' of 4':'Introduction'}</p><h2>${esc(p>1?d.title:s.n)}</h2><p class="rmeta">About ${mins} minutes · ${d.ideas.length} key ideas · 3-question quiz${r?` · <b>completed</b>`:''}</p></div>
+ const secs=[['r-intro','Introduction']].concat(p===1||d.anim?[['r-see','See it']]:[]).concat([['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']]).concat(d.deeper?[['r-more','Go deeper']]:[]);
+ const nextBtn=p<NP(sid)?`<button id="rdNext" ${r?'':'disabled'}>${r?`Next: Part ${p+1} →`:`Finish the quiz to unlock Part ${p+1}`}</button>`:`<button id="rdNext">Next subject: ${S[nxs].n} →</button>`;
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${p>1?TRACK(p)+' · Part '+p+' of '+NP(sid):'Introduction'}</p><h2>${esc(p>1?d.title:s.n)}</h2><p class="rmeta">About ${mins} minutes · ${d.ideas.length} key ideas · 3-question quiz${r?` · <b>completed</b>`:''}</p></div>
  ${pathNav(sid,p)}
  <nav class="rnav" aria-label="Sections">${secs.map(([a,t])=>`<button class="ghost" data-jump="${a}">${t}</button>`).join('')}</nav>
  <section id="r-intro" class="rsec">${d.intro.map(x=>`<p class="rlead">${esc(x)}</p>`).join('')}${d.note?`<div class="rnote"><b>Please note.</b> ${esc(d.note)}</div>`:''}</section>
@@ -1216,12 +1223,12 @@ function renderReader(d){
  <section id="r-ex" class="rsec"><h3>${esc(d.example.t)}</h3><figure class="rex">${d.example.dv?`<p class="dv rsl">${esc(d.example.dv)}</p>`:''}${d.example.ro?`<p class="rro">${esc(d.example.ro)}</p>`:''}<p>${esc(d.example.b)}</p></figure></section>
  <section id="r-try" class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p></div></section>
  <section id="r-quiz" class="rsec"><h3>Check your understanding</h3><div id="rq"></div></section>
- ${d.deeper?`<section id="r-more" class="rsec"><h3>Go deeper</h3><p class="note" style="margin-top:0">Parts 2 to 4 of this subject go deeper in the app. Beyond that, explore these:</p><ul class="rmore">${d.deeper.map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.b)}</span></li>`).join('')}</ul></section>`:''}
+ ${d.deeper?`<section id="r-more" class="rsec"><h3>Go deeper</h3><p class="note" style="margin-top:0">Parts 2 onwards of this subject go deeper in the app, through the Prarambha, Madhyama and Uttama tracks. Beyond that, explore these:</p><ul class="rmore">${d.deeper.map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.b)}</span></li>`).join('')}</ul></section>`:''}
  <div class="rend"><button class="ghost" id="rdBack">All subjects</button>${nextBtn}</div>`;
  rdBody.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);rd.scrollTo({top:t.offsetTop-64,behavior:'smooth'})});
  wirePath();
  document.getElementById('rdBack').onclick=closeReader;
- document.getElementById('rdNext').onclick=()=>go('learn-'+(p<PARTS?keyOf(sid,p+1):nxs));
+ document.getElementById('rdNext').onclick=()=>go('learn-'+(p<NP(sid)?keyOf(sid,p+1):nxs));
  drawQuiz(d);drawVids();
  const nb=document.getElementById('narrBtn');const setNb=()=>{nb.textContent=window.VV_NARR?'🔊 Narration on':'🔈 Narration off';nb.setAttribute('aria-pressed',String(!!window.VV_NARR));nb.classList.toggle('on',!!window.VV_NARR)};if(canSpeak()){nb.hidden=false;setNb();nb.onclick=()=>{window.VV_NARR=!window.VV_NARR;store.set('vv2-narr',window.VV_NARR);if(!window.VV_NARR)window.VV_HUSH();setNb()}}
  const an=document.getElementById('rAnim');let ok=false;try{if(window.VV_ANIM){if(p===1&&VV_ANIM[sid]){VV_ANIM[sid](an);ok=true}else if(d.anim&&VV_ANIM.tpl)ok=VV_ANIM.tpl(an,d.anim)}}catch(e){ok=false}if(!ok)an.closest('section').remove()
@@ -1229,10 +1236,10 @@ function renderReader(d){
 function drawQuiz(d){
  const box=document.getElementById('rq'),n=Object.keys(rdQ).length,score=d.quiz.filter((q,i)=>rdQ[i]===q.a).length,p=partOf(d.id);
  box.innerHTML=d.quiz.map((q,i)=>{const a=rdQ[i];return `<div class="rqq"><p class="rqt">${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt${a!=null&&j===q.a?' ok':a===j?' no':''}" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="note" style="margin:8px 0 0"><b style="color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+
- (n===d.quiz.length?`<div class="rdone"><b>${score} of ${d.quiz.length} correct.</b> ${score===3?'Excellent!':'Well done for finishing.'} ${p<PARTS?`Part ${p+1} is now unlocked.`:'You have completed this subject’s course.'} <button class="ghost" id="rqAgain" style="margin-left:6px;min-height:38px;padding:8px 14px">Try the quiz again</button></div>`:'');
+ (n===d.quiz.length?`<div class="rdone"><b>${score} of ${d.quiz.length} correct.</b> ${score===3?'Excellent!':'Well done for finishing.'} ${p<NP(subOf(d.id))?(TRACK(p+1)!==TRACK(p)?`🎉 You finished the ${TRACK(p)} track! The ${TRACK(p+1)} track starts with Part ${p+1}, now unlocked.`:`Part ${p+1} is now unlocked.`):'You have completed every part of this subject.'} <button class="ghost" id="rqAgain" style="margin-left:6px;min-height:38px;padding:8px 14px">Try the quiz again</button></div>`:'');
  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{rdQ[+b.dataset.q]=+b.dataset.j;
   if(Object.keys(rdQ).length===d.quiz.length){const sc=d.quiz.filter((q,i)=>rdQ[i]===q.a).length;const old=prog.read[d.id];const first=!old;prog.read[d.id]={at:Date.now(),q:Math.max(sc,old?Number(old.q)||0:0)};saveProg();award('read:'+d.id,10+5*sc,'for finishing the part');
-   if(first){const sid=subOf(d.id),pp=partOf(d.id);const cpn=rdBody.querySelector('.cpath');if(cpn)cpn.outerHTML=pathNav(sid,pp);wirePath();const nb=document.getElementById('rdNext');if(nb&&pp<PARTS){nb.disabled=false;nb.textContent=`Next: Part ${pp+1} →`}}}
+   if(first){const sid=subOf(d.id),pp=partOf(d.id);const cpn=rdBody.querySelector('.cpath');if(cpn)cpn.outerHTML=pathNav(sid,pp);wirePath();const nb=document.getElementById('rdNext');if(nb&&pp<NP(sid)){nb.disabled=false;nb.textContent=`Next: Part ${pp+1} →`}}}
   drawQuiz(d)});
  const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
 }

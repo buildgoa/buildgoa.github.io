@@ -1,0 +1,68 @@
+{
+ "title": "Madhava and the infinite",
+ "intro": [
+  "In 14th-century Kerala, a mathematician-astronomer named Madhava of Sangamagrama started a school of brilliant thinkers. They were studying the movement of the planets and needed very accurate values of pi and of the sine of an angle.",
+  "To get them, Madhava did something remarkable: he added up infinitely many smaller and smaller terms. Europe reached the same ideas about 250 years later."
+ ],
+ "ideas": [
+  {
+   "t": "An endless sum for pi",
+   "b": "Madhava found that π/4 = 1 − 1/3 + 1/5 − 1/7 + … forever. Each term makes the answer a little more exact."
+  },
+  {
+   "t": "Making it faster",
+   "b": "That sum grows accurate very slowly, so Madhava found clever corrections to speed it up. He calculated π correctly to 11 decimal places."
+  },
+  {
+   "t": "Series for sine and cosine",
+   "b": "He also found infinite series for the sine and cosine of an angle, the foundations of what is now called calculus."
+  },
+  {
+   "t": "Writing it down",
+   "b": "His students Nilakantha Somayaji and Jyeshthadeva recorded the work. Jyeshthadeva’s Yuktibhasha, written in Malayalam, explains the proofs."
+  }
+ ],
+ "example": {
+  "t": "Watching the sum grow",
+  "b": "1 = 1. 1 − 1/3 ≈ 0.667. Add 1/5: ≈ 0.867. Subtract 1/7: ≈ 0.724. The answers swing up and down, closing in on π/4 ≈ 0.785. Multiply by 4 and you approach 3.14159…"
+ },
+ "try": {
+  "t": "Calculate a few terms",
+  "b": "With a calculator, work out 1 − 1/3 + 1/5 − 1/7 + 1/9 and multiply by 4. Then add − 1/11 + 1/13 and multiply by 4 again. Are you getting closer to 3.1416?"
+ },
+ "quiz": [
+  {
+   "q": "In which region did Madhava’s school work?",
+   "o": [
+    "Kerala",
+    "Kashmir",
+    "Bengal"
+   ],
+   "a": 0,
+   "e": "The Kerala school."
+  },
+  {
+   "q": "What is the next term after 1 − 1/3 + 1/5 − 1/7 …?",
+   "o": [
+    "+ 1/9",
+    "− 1/9",
+    "+ 1/8"
+   ],
+   "a": 0,
+   "e": "The pattern continues + 1/9."
+  },
+  {
+   "q": "Which book by Jyeshthadeva explains the proofs?",
+   "o": [
+    "Yuktibhasha",
+    "Lilavati",
+    "Aryabhatiya"
+   ],
+   "a": 0,
+   "e": "Yuktibhasha, written in Malayalam."
+  }
+ ],
+ "id": "ganita-6",
+ "subject": "ganita",
+ "part": 6
+}

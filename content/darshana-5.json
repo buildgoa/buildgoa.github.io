@@ -1,0 +1,68 @@
+{
+ "title": "Atoms and categories: Vaisheshika",
+ "intro": [
+  "The Vaisheshika school, founded by the sage Kanada, tried to list everything that exists. Kanada’s name may come from kana, a tiny particle, because he taught that the world is built from atoms.",
+  "Vaisheshika later joined with Nyaya, the school of logic, to become one combined system of knowledge."
+ ],
+ "ideas": [
+  {
+   "t": "Paramanu: the atom",
+   "b": "Matter can be divided again and again, but not forever. The smallest part, which cannot be divided, is the paramanu. It is eternal and invisible."
+  },
+  {
+   "t": "Building up",
+   "b": "Two atoms join to make a dyad (dvyanuka). Three dyads make a triad (tryanuka), the smallest thing you can see, like a speck of dust shining in a sunbeam."
+  },
+  {
+   "t": "Categories of reality",
+   "b": "Everything that exists falls into categories (padarthas): substance, quality, action, the general, the particular and inherence. Later thinkers added a seventh: absence."
+  },
+  {
+   "t": "Thinking clearly",
+   "b": "Sorting things into categories helps us ask precise questions: is “red” a thing, or a quality of a thing? Is “running” a thing, or an action?"
+  }
+ ],
+ "example": {
+  "t": "A red ball rolling",
+  "b": "In Vaisheshika terms, the ball is a substance (dravya). Its redness and roundness are qualities (guna). Its rolling is an action (karma). “Ball-ness”, shared by all balls, is the general (samanya)."
+ },
+ "try": {
+  "t": "Sort it out",
+  "b": "Pick three things around you, like a cup of tea. Name the substance, two qualities, and an action it can have. (Tea: substance; hot and sweet: qualities; being poured: action.)"
+ },
+ "quiz": [
+  {
+   "q": "Who founded the Vaisheshika school?",
+   "o": [
+    "Kanada",
+    "Kapila",
+    "Patanjali"
+   ],
+   "a": 0,
+   "e": "The sage Kanada."
+  },
+  {
+   "q": "What is a paramanu?",
+   "o": [
+    "The smallest, indivisible particle",
+    "A kind of prayer",
+    "A planet"
+   ],
+   "a": 0,
+   "e": "An atom."
+  },
+  {
+   "q": "In a red ball, what category is its redness?",
+   "o": [
+    "A quality (guna)",
+    "A substance",
+    "An action"
+   ],
+   "a": 0,
+   "e": "Colour is a quality."
+  }
+ ],
+ "id": "darshana-5",
+ "subject": "darshana",
+ "part": 5
+}

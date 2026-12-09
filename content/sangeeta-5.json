@@ -1,0 +1,68 @@
+{
+ "title": "Families of ragas: thaats and melakartas",
+ "intro": [
+  "There are hundreds of ragas. To make sense of them, musicians group them into families according to which notes they use.",
+  "Hindustani music uses ten parent scales called thaats. Carnatic music uses a complete system of 72 melakarta ragas."
+ ],
+ "ideas": [
+  {
+   "t": "The ten thaats",
+   "b": "In the early 20th century, Vishnu Narayan Bhatkhande grouped Hindustani ragas into ten thaats, such as Bilaval, Kalyan, Khamaj, Bhairav, Bhairavi, Kafi, Asavari, Todi, Purvi and Marwa."
+  },
+  {
+   "t": "Same notes, different raga",
+   "b": "Two ragas can use the same notes yet sound different, because of which notes they stress, how they move and how they rest. A thaat is a family, not the raga itself."
+  },
+  {
+   "t": "The 72 melakartas",
+   "b": "In the 17th century, Venkatamakhin worked out that seven-note scales can be arranged in exactly 72 ways under certain rules. Every melakarta uses all seven notes in order, going up and down."
+  },
+  {
+   "t": "Janya ragas",
+   "b": "Ragas born from a melakarta are called janya ragas. Many leave out notes or zigzag through them."
+  }
+ ],
+ "example": {
+  "t": "Kalyan thaat and Raga Yaman",
+  "b": "Kalyan thaat is like the major scale but with a raised Ma (tivra Ma). Raga Yaman belongs to it. Its gentle, devotional mood comes from that sharp Ma and from phrases that glide from Ni to Re."
+ },
+ "try": {
+  "t": "Hear the difference",
+  "b": "Sing Sa Re Ga Ma Pa with a normal Ma, then with a slightly higher Ma. The second has the bright colour of Kalyan thaat. Ask a music teacher to play Yaman for you and listen for that note."
+ },
+ "quiz": [
+  {
+   "q": "How many thaats did Bhatkhande describe?",
+   "o": [
+    "Seven",
+    "Ten",
+    "Seventy-two"
+   ],
+   "a": 1,
+   "e": "Ten thaats."
+  },
+  {
+   "q": "How many melakarta ragas are there?",
+   "o": [
+    "36",
+    "72",
+    "108"
+   ],
+   "a": 1,
+   "e": "Venkatamakhin’s system has 72."
+  },
+  {
+   "q": "Which thaat does Raga Yaman belong to?",
+   "o": [
+    "Kalyan",
+    "Bhairav",
+    "Kafi"
+   ],
+   "a": 0,
+   "e": "Yaman is in Kalyan thaat."
+  }
+ ],
+ "id": "sangeeta-5",
+ "subject": "sangeeta",
+ "part": 5
+}

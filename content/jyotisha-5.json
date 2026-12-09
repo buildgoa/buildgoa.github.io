@@ -1,0 +1,68 @@
+{
+ "title": "The grahas and the week",
+ "intro": [
+  "Ancient sky-watchers noticed that a few lights moved against the fixed stars. They called them grahas, “those that seize”. Jyotisha counts nine: the Sun, the Moon, five planets and two shadow points.",
+  "The seven visible grahas also gave their names to the days of the week, a system India shares with many other cultures."
+ ],
+ "ideas": [
+  {
+   "t": "The seven visible grahas",
+   "b": "Surya (Sun), Chandra or Soma (Moon), Mangala (Mars), Budha (Mercury), Guru or Brihaspati (Jupiter), Shukra (Venus) and Shani (Saturn)."
+  },
+  {
+   "t": "Rahu and Ketu",
+   "b": "These are not objects but the two points where the Moon’s path crosses the Sun’s. Eclipses happen near them, which is why stories say Rahu “swallows” the Sun."
+  },
+  {
+   "t": "Days of the week",
+   "b": "Ravivara (Sunday), Somavara (Monday), Mangalavara (Tuesday), Budhavara (Wednesday), Guruvara (Thursday), Shukravara (Friday) and Shanivara (Saturday)."
+  },
+  {
+   "t": "Vakri: moving backwards?",
+   "b": "Sometimes Mars or Jupiter seems to move backwards for a while. This is vakri gati, retrograde motion. It happens because Earth is overtaking them on its own path around the Sun."
+  }
+ ],
+ "example": {
+  "t": "Spotting a planet",
+  "b": "Planets usually shine steadily, while stars twinkle. Venus, Shukra, is the brightest: look low in the west after sunset or in the east before sunrise. It is often called the evening or morning star."
+ },
+ "try": {
+  "t": "Planet watch",
+  "b": "Use a free sky map app or a newspaper sky chart to find which planets are visible this week. Spot one, and check again a week later. Has it moved against the stars?"
+ },
+ "quiz": [
+  {
+   "q": "Which graha gives its name to Thursday, Guruvara?",
+   "o": [
+    "Jupiter (Brihaspati)",
+    "Saturn",
+    "Mars"
+   ],
+   "a": 0,
+   "e": "Guru is Jupiter."
+  },
+  {
+   "q": "What are Rahu and Ketu?",
+   "o": [
+    "Points where the Moon’s path crosses the Sun’s",
+    "Two bright planets",
+    "Two stars"
+   ],
+   "a": 0,
+   "e": "They are the lunar nodes."
+  },
+  {
+   "q": "Why do planets sometimes seem to move backwards?",
+   "o": [
+    "Earth overtakes them on its own path",
+    "They really turn around",
+    "Clouds hide them"
+   ],
+   "a": 0,
+   "e": "Retrograde motion is an effect of our moving viewpoint."
+  }
+ ],
+ "id": "jyotisha-5",
+ "subject": "jyotisha",
+ "part": 5
+}

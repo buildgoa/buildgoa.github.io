@@ -1,0 +1,68 @@
+{
+ "title": "Famous hymns of the Rigveda",
+ "intro": [
+  "The Rigveda has 1,028 hymns, called suktas. Some are prayers to gods like Agni and Indra, but a few ask the biggest questions anyone has ever asked.",
+  "In this part you will meet four famous suktas: a prayer for wisdom, a vision of a cosmic being, a hymn of doubt about creation, and a final hymn about living in harmony."
+ ],
+ "ideas": [
+  {
+   "t": "The Gayatri (3.62.10)",
+   "b": "A prayer to Savitr, the inspiring Sun, asking that our minds be illumined. It is chanted every day by millions and taught to every student at upanayana."
+  },
+  {
+   "t": "The Purusha Sukta (10.90)",
+   "b": "It imagines a cosmic person with a thousand heads, eyes and feet, larger than the whole universe, from whom the world and all beings come."
+  },
+  {
+   "t": "The Nasadiya Sukta (10.129)",
+   "b": "The hymn of creation asks what existed before the beginning: neither being nor non-being, no sky, no death, no night. It ends, “Who really knows? Perhaps even the one who watches from the highest heaven does not know.”"
+  },
+  {
+   "t": "The Aikya Sukta (10.191)",
+   "b": "The very last hymn of the Rigveda: “Samgacchadhvam, samvadadhvam”, move together, speak together, let your minds be in harmony."
+  }
+ ],
+ "example": {
+  "t": "A hymn that asks rather than tells",
+  "b": "Most ancient texts state how the world began. The Nasadiya Sukta instead wonders, and admits it might not know. That honest questioning is why scientists and philosophers still quote it today."
+ },
+ "try": {
+  "t": "Write your own question hymn",
+  "b": "Write four short lines, each one asking a big question about the world or the sky, like the Nasadiya Sukta does. You do not need answers, only good questions."
+ },
+ "quiz": [
+  {
+   "q": "Which hymn asks “Who really knows?” about creation?",
+   "o": [
+    "The Nasadiya Sukta",
+    "The Gayatri",
+    "The Purusha Sukta"
+   ],
+   "a": 0,
+   "e": "The Nasadiya Sukta, Rigveda 10.129."
+  },
+  {
+   "q": "What does the last hymn of the Rigveda ask people to do?",
+   "o": [
+    "Move and speak together in harmony",
+    "Build bigger fires",
+    "Fight bravely"
+   ],
+   "a": 0,
+   "e": "Samgacchadhvam, samvadadhvam: go together, speak together."
+  },
+  {
+   "q": "Roughly how many hymns are in the Rigveda?",
+   "o": [
+    "About 100",
+    "About 1,000",
+    "About 10,000"
+   ],
+   "a": 1,
+   "e": "There are 1,028 suktas."
+  }
+ ],
+ "id": "veda-6",
+ "subject": "veda",
+ "part": 6
+}

@@ -1,0 +1,68 @@
+{
+ "title": "The nine rasas",
+ "intro": [
+  "Rasa means “flavour” or “essence”. In Indian theatre and dance, the goal is to let the audience taste an emotion, the way we taste food.",
+  "Bharata’s Natyashastra named eight rasas. Later thinkers added an important ninth, shanta, peace. Together they are the navarasa."
+ ],
+ "ideas": [
+  {
+   "t": "Love, laughter and compassion",
+   "b": "Shringara is love and beauty; hasya is laughter; karuna is compassion and sorrow."
+  },
+  {
+   "t": "Anger, courage and fear",
+   "b": "Raudra is fury; veera is courage and heroism; bhayanaka is fear."
+  },
+  {
+   "t": "Disgust, wonder and peace",
+   "b": "Bibhatsa is disgust; adbhuta is wonder and amazement; shanta is deep peace."
+  },
+  {
+   "t": "Bhava becomes rasa",
+   "b": "Each rasa grows from a lasting emotion (sthayi bhava). Love grows from rati, courage from utsaha (energy), wonder from vismaya. The actor shows the bhava; the audience tastes the rasa."
+  }
+ ],
+ "example": {
+  "t": "Hanuman finds Sita",
+  "b": "A dancer can show this scene in many rasas: adbhuta as Hanuman gazes at golden Lanka, karuna when he sees Sita’s sadness, veera as he promises Rama will come, and raudra as he sets Lanka on fire."
+ },
+ "try": {
+  "t": "Nine faces",
+  "b": "In front of a mirror, try showing all nine rasas with your face alone: love, laughter, sorrow, anger, courage, fear, disgust, wonder and peace. Ask someone to guess which is which."
+ },
+ "quiz": [
+  {
+   "q": "How many rasas did Bharata name in the Natyashastra?",
+   "o": [
+    "Eight",
+    "Nine",
+    "Ten"
+   ],
+   "a": 0,
+   "e": "Eight; shanta was added later to make nine."
+  },
+  {
+   "q": "Which rasa means wonder?",
+   "o": [
+    "Adbhuta",
+    "Bibhatsa",
+    "Hasya"
+   ],
+   "a": 0,
+   "e": "Adbhuta is wonder."
+  },
+  {
+   "q": "Veera rasa grows from which lasting emotion?",
+   "o": [
+    "Utsaha, energy and enthusiasm",
+    "Bhaya, fear",
+    "Shoka, grief"
+   ],
+   "a": 0,
+   "e": "Courage grows from utsaha."
+  }
+ ],
+ "id": "natya-5",
+ "subject": "natya",
+ "part": 5
+}

@@ -1,0 +1,68 @@
+{
+ "title": "Subhashitas: wise little verses",
+ "intro": [
+  "A subhashita is a “well-said” verse: a short poem holding a piece of wisdom. Thousands were collected in books like the Hitopadesha and Bhartrihari’s Shatakas.",
+  "They are easy to learn by heart and are still quoted in speeches, school mottos and family conversations."
+ ],
+ "ideas": [
+  {
+   "t": "Vidya dadati vinayam",
+   "b": "From the Hitopadesha: knowledge gives humility; humility makes one worthy; worthiness brings wealth; wealth used with dharma brings happiness."
+  },
+  {
+   "t": "Udyamena hi sidhyanti",
+   "b": "Also from the Hitopadesha: tasks are achieved by effort, not by wishing. A deer does not walk into the mouth of a sleeping lion."
+  },
+  {
+   "t": "Vasudhaiva kutumbakam",
+   "b": "The whole world is one family. Small minds count “mine and yours”; the generous see everyone as kin."
+  },
+  {
+   "t": "Sarve bhavantu sukhinah",
+   "b": "May all be happy, may all be free from illness, may all see goodness, may no one suffer. A prayer for everyone, not just ourselves."
+  }
+ ],
+ "example": {
+  "t": "The lion and the deer",
+  "b": "“Na hi suptasya siṃhasya praviśanti mukhe mṛgāḥ.” Even a lion must hunt; food does not walk into its mouth while it sleeps. The verse is a playful way of saying: you have to do the work yourself."
+ },
+ "try": {
+  "t": "Your own subhashita",
+  "b": "Learn “udyamena hi sidhyanti kāryāṇi na manorathaiḥ” by heart. Then write your own two-line wise saying in English or your language, about effort, kindness or friendship."
+ },
+ "quiz": [
+  {
+   "q": "According to the subhashita, what does knowledge give first?",
+   "o": [
+    "Humility",
+    "Wealth",
+    "Power"
+   ],
+   "a": 0,
+   "e": "Vidya dadati vinayam: knowledge gives humility."
+  },
+  {
+   "q": "What does “vasudhaiva kutumbakam” mean?",
+   "o": [
+    "The whole world is one family",
+    "Work hard every day",
+    "Truth always wins"
+   ],
+   "a": 0,
+   "e": "The world is one family."
+  },
+  {
+   "q": "In “udyamena hi sidhyanti”, how are tasks achieved?",
+   "o": [
+    "By effort",
+    "By wishing",
+    "By luck"
+   ],
+   "a": 0,
+   "e": "By effort, not by wishes."
+  }
+ ],
+ "id": "kavya-6",
+ "subject": "kavya",
+ "part": 6
+}

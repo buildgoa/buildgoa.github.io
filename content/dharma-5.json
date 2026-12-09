@@ -1,0 +1,68 @@
+{
+ "title": "Samskaras: the milestones of life",
+ "intro": [
+  "A samskara is a ceremony that marks an important step in life, refining and blessing the person. Traditional texts list sixteen main samskaras, from before birth to the last rites.",
+  "Families today keep some of them, adapted to modern life: the naming ceremony, the first solid food, the start of learning, and marriage are the most common."
+ ],
+ "ideas": [
+  {
+   "t": "Childhood samskaras",
+   "b": "Namakarana gives the baby a name; annaprashana is the first taste of rice; chudakarana is the first haircut (mundan); karnavedha is ear-piercing."
+  },
+  {
+   "t": "Beginning to learn",
+   "b": "Vidyarambha marks the first letters, often written in rice grains. Upanayana, the sacred thread ceremony, began a student’s life with a guru."
+  },
+  {
+   "t": "Finishing studies and marriage",
+   "b": "Samavartana marked the return home after study. Vivaha, marriage, begins the grihastha (householder) stage."
+  },
+  {
+   "t": "The meaning behind them",
+   "b": "Samskaras remind the family and the community that life is a journey with stages, and that each stage brings new duties and blessings."
+  }
+ ],
+ "example": {
+  "t": "Vidyarambha on Vijayadashami",
+  "b": "In many parts of India, especially Kerala, small children begin learning on Vijayadashami. An elder holds the child’s finger and writes the first letters in a plate of rice, often “Om” and the name of Saraswati."
+ },
+ "try": {
+  "t": "Ask your family",
+  "b": "Ask an elder which samskaras were done for you or your parents. What was your name ceremony like? When was your first rice? Write down one family story about it."
+ },
+ "quiz": [
+  {
+   "q": "Which samskara gives a baby its name?",
+   "o": [
+    "Namakarana",
+    "Annaprashana",
+    "Upanayana"
+   ],
+   "a": 0,
+   "e": "Nama means name."
+  },
+  {
+   "q": "What does annaprashana mark?",
+   "o": [
+    "The first solid food",
+    "The first haircut",
+    "The start of school"
+   ],
+   "a": 0,
+   "e": "Anna means food: the first taste of rice."
+  },
+  {
+   "q": "How many main samskaras do traditional texts list?",
+   "o": [
+    "Four",
+    "Sixteen",
+    "Twenty-seven"
+   ],
+   "a": 1,
+   "e": "Sixteen, the shodasha samskaras."
+  }
+ ],
+ "id": "dharma-5",
+ "subject": "dharma",
+ "part": 5
+}

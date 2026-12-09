@@ -1,0 +1,68 @@
+{
+ "title": "Measuring time, from a blink to a kalpa",
+ "intro": [
+  "Indian astronomers measured time on every scale, from the blink of an eye to ages lasting billions of years.",
+  "Some of these units are still used to choose muhurtas, the auspicious times, in calendars today."
+ ],
+ "ideas": [
+  {
+   "t": "Small units",
+   "b": "A nimesha is about the blink of an eye. A pala is about 24 seconds, and 60 palas make a ghati (or nadi) of 24 minutes."
+  },
+  {
+   "t": "Muhurta and prahara",
+   "b": "A muhurta is 48 minutes, so a full day and night has 30 muhurtas. A prahara is a watch of about 3 hours. Brahma muhurta, the one before sunrise, is best for study."
+  },
+  {
+   "t": "Day, tithi and month",
+   "b": "A solar day runs sunrise to sunrise. A tithi is a lunar day, the time the Moon takes to gain 12 degrees on the Sun. There are 30 tithis in a lunar month."
+  },
+  {
+   "t": "Yugas and kalpas",
+   "b": "Four yugas, Krita, Treta, Dvapara and Kali, make a mahayuga of 4,320,000 years. A thousand mahayugas make a kalpa, one day of Brahma: about 4.32 billion years."
+  }
+ ],
+ "example": {
+  "t": "A ghati in minutes",
+  "b": "60 ghatis fill a day of 24 hours. So one ghati is 24 × 60 ÷ 60 = 24 minutes. Old water clocks, a bowl with a tiny hole that slowly sinks, were made to measure one ghati."
+ },
+ "try": {
+  "t": "Find your muhurta",
+  "b": "If sunrise is at 6:00 a.m., when does brahma muhurta begin? (Two muhurtas before: 96 minutes earlier, at 4:24 a.m.) Work it out for tomorrow’s real sunrise time."
+ },
+ "quiz": [
+  {
+   "q": "How long is one muhurta?",
+   "o": [
+    "24 minutes",
+    "48 minutes",
+    "3 hours"
+   ],
+   "a": 1,
+   "e": "48 minutes."
+  },
+  {
+   "q": "How many ghatis are in a full day?",
+   "o": [
+    "24",
+    "30",
+    "60"
+   ],
+   "a": 2,
+   "e": "60 ghatis of 24 minutes."
+  },
+  {
+   "q": "About how long is a kalpa, one day of Brahma?",
+   "o": [
+    "432 years",
+    "4.32 million years",
+    "4.32 billion years"
+   ],
+   "a": 2,
+   "e": "1,000 mahayugas: about 4.32 billion years."
+  }
+ ],
+ "id": "jyotisha-6",
+ "subject": "jyotisha",
+ "part": 6
+}

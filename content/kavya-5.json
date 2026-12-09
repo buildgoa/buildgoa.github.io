@@ -1,0 +1,68 @@
+{
+ "title": "Chhandas: the music of metre",
+ "intro": [
+  "Sanskrit poetry has a heartbeat. Every syllable is either light (laghu) or heavy (guru), and each metre is a fixed pattern of them.",
+  "Because the pattern never changes, a verse is easy to remember, and a single wrong syllable stands out at once. This is one reason ancient poems survived by memory."
+ ],
+ "ideas": [
+  {
+   "t": "Laghu and guru",
+   "b": "A short vowel is laghu, worth one beat. A long vowel, or a short vowel followed by two consonants, is guru, worth two beats."
+  },
+  {
+   "t": "Ganas: groups of three",
+   "b": "Poets count in groups of three syllables called ganas. A memory sentence holds all eight: “ya-mā-tā-rā-ja-bhā-na-sa-la-gām”. Each three-syllable stretch of it shows one gana’s pattern."
+  },
+  {
+   "t": "Anushtubh",
+   "b": "The most common metre: four quarters of eight syllables each. Most of the Ramayana, the Mahabharata and the Gita is in anushtubh."
+  },
+  {
+   "t": "Longer metres",
+   "b": "Kalidasa wrote the Meghaduta in mandakranta, a slow metre of 17 syllables per line, perfect for a drifting cloud. Vasantatilaka, “ornament of spring”, has 14."
+  }
+ ],
+ "example": {
+  "t": "Counting a famous line",
+  "b": "“karmaṇy evādhikāras te” has eight syllables: kar-maṇ-ye-vā-dhi-kā-ras-te. Count them on your fingers: it is one quarter of an anushtubh verse from the Gita."
+ },
+ "try": {
+  "t": "Count the syllables",
+  "b": "Count the syllables in the first line of a shloka you know, like “vakratuṇḍa mahākāya”. (va-kra-tuṇ-ḍa ma-hā-kā-ya: eight, an anushtubh quarter.) Then mark each as light or heavy."
+ },
+ "quiz": [
+  {
+   "q": "How many syllables are in each quarter of an anushtubh verse?",
+   "o": [
+    "Six",
+    "Eight",
+    "Twelve"
+   ],
+   "a": 1,
+   "e": "Eight syllables per quarter."
+  },
+  {
+   "q": "A long vowel makes a syllable…",
+   "o": [
+    "Guru (heavy)",
+    "Laghu (light)",
+    "Silent"
+   ],
+   "a": 0,
+   "e": "Long vowels are guru."
+  },
+  {
+   "q": "Which metre did Kalidasa use for the Meghaduta?",
+   "o": [
+    "Mandakranta",
+    "Anushtubh",
+    "Gayatri"
+   ],
+   "a": 0,
+   "e": "The slow, flowing mandakranta."
+  }
+ ],
+ "id": "kavya-5",
+ "subject": "kavya",
+ "part": 5
+}

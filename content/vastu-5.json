@@ -1,0 +1,68 @@
+{
+ "title": "Masters of metal",
+ "intro": [
+  "Ancient Indian metalworkers achieved things that still amaze scientists. Their skill shows in an iron pillar, in legendary steel and in one of the world’s earliest ways of making zinc.",
+  "These were not lucky accidents. They came from careful experiment, passed from guru to apprentice in workshops over generations."
+ ],
+ "ideas": [
+  {
+   "t": "The iron pillar of Delhi",
+   "b": "About 1,600 years old and over seven metres tall, the iron pillar now at the Qutb complex has hardly rusted. A thin protective film, helped by phosphorus in the iron, shields it."
+  },
+  {
+   "t": "Wootz steel",
+   "b": "South Indian smiths made wootz, a high-carbon steel melted in small clay crucibles. Traded far and wide, it was forged into the famous patterned “Damascus” blades."
+  },
+  {
+   "t": "Zinc from Zawar",
+   "b": "Zinc boils away before it melts out of ore, so it is hard to make. At Zawar in Rajasthan, smiths heated ore in clay retorts placed upside down, so zinc vapour cooled and dripped below. India was making zinc on a large scale centuries before Europe."
+  },
+  {
+   "t": "Bronze and bidri",
+   "b": "Chola bronzes were cast by the lost-wax method. Bidri ware from Bidar inlays silver into a dark alloy of zinc and copper, blackened with special soil."
+  }
+ ],
+ "example": {
+  "t": "Why rust matters",
+  "b": "Iron left outside in rain usually rusts within a few years. A pillar standing in the open for 1,600 years with so little rust shows how deeply ancient smiths understood their material."
+ },
+ "try": {
+  "t": "A rust experiment",
+  "b": "Put an iron nail in water, one in oil, and one in a dry jar. Check them after a week. Which one rusted? This shows why a protective layer, like the pillar’s, matters."
+ },
+ "quiz": [
+  {
+   "q": "What is special about the iron pillar of Delhi?",
+   "o": [
+    "It has hardly rusted in about 1,600 years",
+    "It is made of gold",
+    "It can bend"
+   ],
+   "a": 0,
+   "e": "A protective film keeps rust away."
+  },
+  {
+   "q": "What was wootz?",
+   "o": [
+    "A high-carbon crucible steel",
+    "A kind of clay",
+    "A temple tower"
+   ],
+   "a": 0,
+   "e": "Wootz steel made the famous Damascus blades."
+  },
+  {
+   "q": "Where in Rajasthan was zinc made in clay retorts?",
+   "o": [
+    "Zawar",
+    "Jaipur",
+    "Pushkar"
+   ],
+   "a": 0,
+   "e": "Zawar."
+  }
+ ],
+ "id": "vastu-5",
+ "subject": "vastu",
+ "part": 5
+}

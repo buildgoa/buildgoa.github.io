@@ -1,0 +1,68 @@
+{
+ "title": "Sandhi: how sounds join",
+ "intro": [
+  "When we speak quickly, sounds that meet at the end of one word and the start of the next melt together. Sanskrit writes this down. The rules are called sandhi, “joining”.",
+  "Once you know a few sandhi rules, many long Sanskrit words suddenly make sense, because you can see the two smaller words hiding inside."
+ ],
+ "ideas": [
+  {
+   "t": "a + a becomes ā",
+   "b": "Two short or long a sounds join into one long ā. Deva (god) + ālaya (home) = devālaya, a temple, “the home of god”. Vidyā + arthī = vidyārthī, a student, “one who seeks knowledge”."
+  },
+  {
+   "t": "a + i becomes e",
+   "b": "When a meets i, they make e. Mahā (great) + īśvara (lord) = maheśvara, “the great lord”, a name of Shiva."
+  },
+  {
+   "t": "a + u becomes o",
+   "b": "When a meets u, they make o. Sūrya (sun) + udaya (rising) = sūryodaya, sunrise."
+  },
+  {
+   "t": "Visarga sandhi",
+   "b": "The breathy h (visarga) changes before other sounds. Namaḥ + te becomes namaste, “salutations to you”."
+  }
+ ],
+ "example": {
+  "t": "Taking a word apart",
+  "b": "Mahotsava means a great festival. Split it: mahā + utsava. The a and u joined to make o. Many festival and temple names work the same way: Ganeshotsava is Ganesha + utsava."
+ },
+ "try": {
+  "t": "Join and split",
+  "b": "Join: sūrya + asta (setting) = ? (sūryāsta, sunset). Split: gaṇeśa = gaṇa + īśa (lord of the ganas). Join: hima + ālaya = ? (himālaya, the home of snow)."
+ },
+ "quiz": [
+  {
+   "q": "What is vidyā + arthī joined by sandhi?",
+   "o": [
+    "Vidyārthī",
+    "Vidyeyārthī",
+    "Vidyorthī"
+   ],
+   "a": 0,
+   "e": "a + a becomes long ā: vidyārthī."
+  },
+  {
+   "q": "Which two sounds join to make e?",
+   "o": [
+    "a and i",
+    "a and u",
+    "i and u"
+   ],
+   "a": 0,
+   "e": "a + i = e, as in maheśvara."
+  },
+  {
+   "q": "Namaste comes from which two words?",
+   "o": [
+    "Namaḥ + te",
+    "Nama + aste",
+    "Na + maste"
+   ],
+   "a": 0,
+   "e": "Namaḥ (salutation) + te (to you), with visarga sandhi."
+  }
+ ],
+ "id": "sanskrit-5",
+ "subject": "sanskrit",
+ "part": 5
+}
