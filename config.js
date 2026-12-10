@@ -3,10 +3,10 @@
    Firestore security rules (firestore.rules), not by hiding these values. */
 window.VV_CONFIG = {
   orgName: 'Vidyavana Online Gurukul',
-  contactEmail: 'vidyavana.gurukul@gmail.com',
+  contactEmail: 'contact@vidyavanagurukul.in',
   legalName: '',                          // registered business name, e.g. the Pvt Ltd company that runs Vidyavana
   address: '',                            // registered office address
-  grievance: { name: '', email: 'vidyavana.gurukul@gmail.com', phone: '' },  // grievance officer for privacy complaints                       // shown in the footer and privacy notice
+  grievance: { name: '', email: 'contact@vidyavanagurukul.in', phone: '' },  // grievance officer for privacy complaints                       // shown in the footer and privacy notice
   paywall: false,                         // false = everything free during launch. true = parts 2-4, live classes and batch videos need enrollment
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
