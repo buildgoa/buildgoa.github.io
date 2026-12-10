@@ -48,7 +48,7 @@ async function boot() {
       <p class="note">By continuing you agree to our <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>`);
     wireX();
     $('aG').onclick = async () => { msg('Opening Google…'); const p = new A.GoogleAuthProvider();
-      try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { await A.signInWithRedirect(auth, p); } catch (e2) { msg(nice(e2), 1); } } else msg(nice(e), 1); } };
+      try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); } catch (e2) { msg(nice(e2), 1); } } else msg(nice(e), 1); } };
     $('aEf').onsubmit = async e => { e.preventDefault(); const em = $('aE').value.trim(); msg('Sending link…');
       try { await A.sendSignInLinkToEmail(auth, em, { url: location.origin + location.pathname, handleCodeInApp: true }); LS.set('vv-email', em); msg(`Link sent to ${em}. Open it on this phone to sign in. Check spam if you don’t see it.`); } catch (er) { msg(nice(er), 1); } };
     let conf = null, verifier = null;
@@ -165,7 +165,7 @@ async function boot() {
     if (!keepGuest) clearLocal(); // a brand-new first learner keeps what was done as a guest on this device
     LS.set('vv-active', { uid: user.uid, id }); close(); location.reload();
   }
-  async function out() { clearLocal(); LS.del('vv-active'); try { await A.signOut(auth); } catch (e) {} location.reload(); }
+  async function out() { clearLocal(); LS.del('vv-active'); LS.del('vv-auth'); try { await A.signOut(auth); } catch (e) {} location.reload(); }
   function delView() {
     open(head('Delete account and data?', 'This permanently erases your account, every learner’s progress, results and guru feedback. It cannot be undone.') + `
       <button class="abtn2 dangerbg" id="aDy">Yes, delete everything</button> <button class="ghost" id="aDn">Cancel</button><p id="aMsg" class="amsg" role="status"></p>`);
@@ -210,14 +210,16 @@ async function boot() {
   try { await A.getRedirectResult(auth); } catch (e) {}
 
   const settle = v => { if (!resolved) { resolved = true; done(v); } else if (v) location.reload(); };
+  let authKnown; const authReady = new Promise(r => { authKnown = r; });
   A.onAuthStateChanged(auth, async u => {
     user = u;
-    if (!u) { setBtn(); settle(null); if (guest) guest.hidden = false; return; }
+    if (!u) { LS.del('vv-auth'); setBtn(); authKnown(); settle(null); if (guest) guest.hidden = false; return; }
+    LS.set('vv-auth', 1);
     if (guest) guest.hidden = true;
     try { const s = await F.getDoc(F.doc(fs, 'parents', u.uid)); parent = s.exists() ? s.data() : null; } catch (e) { parent = null; }
     guru = null;
     if (u.email && u.emailVerified !== false) { try { const g = await F.getDoc(F.doc(fs, 'gurus', u.email.toLowerCase())); if (g.exists() && g.data().active !== false) guru = g.data(); } catch (e) {} }
-    setBtn();
+    setBtn(); authKnown();
     const consented = parent && parent.consent && parent.consent.version === CONSENT_VERSION;
     if (!consented && !isAdmin() && !guru) { settle(null); consentView(); return; }
     const cur = active();
@@ -233,7 +235,8 @@ async function boot() {
     btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : guru ? 'Guru' : 'Account';
     btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
-  window.VV_ACCOUNT = { open: () => btn && btn.click(),
-    google: async () => { if (user) { btn && btn.click(); return; } const p = new A.GoogleAuthProvider();
-      try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { await A.signInWithRedirect(auth, p); return; } catch (e2) {} } signInView(); msg(nice(e), 1); } } };
+  window.VV_ACCOUNT = { open: async () => { await authReady; btn && btn.click(); },
+    google: async () => { await authReady; if (user) { btn && btn.click(); return; } const p = new A.GoogleAuthProvider();
+      try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); return; } catch (e2) {} } signInView(); msg(nice(e), 1); } } };
+  window.dispatchEvent(new Event('vv-account-ready'));
 }
