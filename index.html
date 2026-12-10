@@ -6,7 +6,7 @@
 <title>Vidyavana Online Gurukul</title>
 <meta name="description" content="An online gurukul: a riddle path finder, 15 traditional Indian subjects in 120 illustrated chapters (8 parts each), daily sadhana and guru mentorship.">
 <meta property="og:title" content="Vidyavana Online Gurukul"><meta property="og:description" content="Find your path through 15 traditional Indian subjects with riddles, animated lessons and guru guidance."><meta property="og:type" content="website"><meta name="theme-color" content="#0f2a22">
-<script src="config.js?v=9" defer></script>
+<script src="config.js?v=10" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -422,6 +422,27 @@ nav .links a{min-height:44px;display:inline-flex;align-items:center}
 footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 .tag,.cliff,.motto .dv,.batch h4,.addk summary,.linkbtn{color:var(--safT)!important}
 @media(max-width:599px){
+ /* fixed bottom toolbar on phones */
+ .menub{display:none!important}
+ body>nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--vana)}
+ nav .acct{margin-left:auto}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--vana) 96%,transparent);backdrop-filter:blur(10px);border-top:1px solid rgba(214,174,92,.35);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+ .tabbar a,.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;background:none!important;border:0!important;border-radius:14px;color:#b9c8bf!important;text-decoration:none;font:500 11.5px/1.2 inherit;font-family:inherit;box-shadow:none!important;transform:none!important}
+ .tabbar svg{width:24px;height:24px}.tabbar .om{font:400 23px/24px "Tiro Devanagari Sanskrit",serif;height:24px}
+ .tabbar [aria-current="page"],.tabbar [aria-expanded="true"]{color:var(--gold)!important}
+ .tabbar [aria-current="page"]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+ .tabbar a:focus-visible,.tabbar button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+ .tdot{position:absolute;top:8px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#e9a23b;box-shadow:0 0 0 2px var(--vana)}
+ body.typing .tabbar{display:none}body.typing{padding-bottom:0}
+ nav .links{position:fixed;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;width:auto!important;box-sizing:border-box;background:var(--vana);border:1px solid rgba(214,174,92,.4);border-radius:18px;padding:10px!important;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+ nav.open::before{content:"";position:fixed;inset:0;background:rgba(8,20,16,.45)}
+ nav.open .links{grid-template-columns:1fr 1fr;gap:6px}
+ nav .links a[href="#subjects"],nav .links a[href="#aaj"],nav .links a[href="#recite"]{display:none}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(min-width:600px){.tabbar{display:none}}
+@media(max-width:599px){
  nav .wrap{flex-wrap:wrap;gap:8px;position:relative;padding:10px 14px}
  nav .brand{font-size:19px;gap:8px}nav .brand i{width:30px;height:30px;font-size:18px}
  .acct{position:static!important;margin-left:auto;order:1;padding:8px 14px!important}
@@ -430,6 +451,9 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
  nav.open .links{display:grid;grid-template-columns:1fr 1fr}
  nav .links a{padding:0 12px;border-radius:10px;font-size:16px;background:rgba(255,255,255,.05)}
  nav .links a[hidden]{display:none}
+ nav .acct[data-ini]{width:44px;min-width:44px;height:44px;max-width:none;padding:0!important;border-radius:50%;font-size:0!important;line-height:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(214,174,92,.22)}
+ nav .acct[data-ini]::before{content:attr(data-ini);font-size:16px;font-weight:700;line-height:1;letter-spacing:.02em;color:#13221c}
+ nav .acct[data-ini=""]::before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2313221c'%3E%3Ccircle cx='12' cy='8' r='4.2'/%3E%3Cpath d='M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z'/%3E%3C/svg%3E") center/contain no-repeat}
  .cpath{display:grid;grid-template-columns:repeat(4,1fr);row-gap:8px}
  .cpath .cpl{display:none}
  .cp span{font-size:12px;white-space:nowrap;visibility:visible;color:var(--mut)}
@@ -440,15 +464,27 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 .epmedia{margin:10px 0}.epbtns{display:flex;flex-wrap:wrap;gap:8px}.epbtns button{min-height:44px;flex:1 1 150px;white-space:nowrap}
 .epvl{margin:0 0 6px}.epvid{margin-bottom:10px}.epplay:empty{display:none}.epplay{margin-top:10px}.epbox video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#000}.epbox audio{display:block;width:100%;min-height:44px}.epbox .note{margin:6px 0 0}
 </style>
+<div class="tabbar" id="tabbar" role="navigation" aria-label="Quick menu">
+ <a href="#top" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.7h4.4v-5.6h3.6v5.6h4.4V9"/></svg><span>Home</span></a>
+ <a href="#subjects" data-tb="subjects"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2z"/><path d="M12 6.4v13.2"/></svg><span>Subjects</span></a>
+ <a href="#aaj" data-tb="aaj"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5h18"/><path d="M6.5 17.5a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5v2.2M5.6 8.4l1.5 1.5M18.4 8.4l-1.5 1.5M3.5 13.5h1.6M18.9 13.5h1.6"/><path d="M8 20.5h8"/></svg><span>Today</span><i class="tdot" hidden></i></a>
+ <a href="#recite" data-tb="recite"><b class="om" aria-hidden="true">ॐ</b><span>Recite</span></a>
+ <button type="button" id="moreBtn" data-tb="more" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg><span>More</span></button>
+</div>
 <script>
-(function(){var n=document.querySelector('nav'),b=document.getElementById('menuBtn');if(!n||!b)return;
- function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
+(function(){var n=document.querySelector('nav'),b=document.getElementById('menuBtn'),m=document.getElementById('moreBtn');if(!n||!b)return;
+ function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));if(m)m.setAttribute('aria-expanded',String(o))}
  b.onclick=function(){set(!n.classList.contains('open'))};
+ if(m)m.onclick=function(){set(!n.classList.contains('open'))};
+ n.addEventListener('click',function(e){if(e.target===n)set(false)});
+ document.getElementById('tabbar').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;set(false);if(a.dataset.tb==='home'){e.preventDefault();if(location.hash&&location.hash!=='#top')location.hash='top';window.scrollTo({top:0,behavior:'instant'})}});
+ document.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select'))document.body.classList.add('typing')});
+ document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
  n.querySelector('.links').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);(m&&getComputedStyle(m).display!=='none'?m:b).focus()}});
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=13" defer></script>
 </body>
 </html>

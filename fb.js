@@ -233,6 +233,11 @@ async function boot() {
     if (!btn) return;
     const cur = user && active();
     btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : guru ? 'Guru' : 'Account';
+    // on phones the signed-in button becomes a round badge with initials (full name stays in the label)
+    if (user) { const label = btn.textContent, w = String(cur ? cur.name : '').trim().split(/\s+/).filter(Boolean);
+      btn.dataset.ini = w.length ? w.slice(0, 2).map(x => Array.from(x)[0]).join('').toUpperCase() : isAdmin() ? 'A' : guru ? 'G' : '';
+      btn.setAttribute('aria-label', label + ' – account'); btn.title = label;
+    } else { delete btn.dataset.ini; btn.removeAttribute('aria-label'); btn.removeAttribute('title'); }
     btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
   window.VV_ACCOUNT = { open: async () => { await authReady; btn && btn.click(); },

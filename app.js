@@ -766,7 +766,7 @@ function wireEpMedia(el,kept=[]){const take=(k,mode)=>{const i=kept.findIndex(b=
   else{const box=epPlayer(k,'listen');slot.appendChild(box);epMedia=k;const md=box.querySelector('audio');const p=md&&md.play();if(p&&p.catch)p.catch(()=>{})}
   const on=epMedia===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})});
  kept.forEach(b=>{const md=b.querySelector('video,audio');if(md)try{md.pause()}catch(e){}})}
-function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();
+function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
  const keepBox=[...el.querySelectorAll('.epbox')];keepBox.forEach(b=>b.remove()); // detached and re-attached in the same task, so playback continues
@@ -909,6 +909,13 @@ function drawQuiz(d){
 
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
+
+/* ---- bottom toolbar (phones): mark the current place, dot on Today until the riddle is answered ---- */
+function tbSync(){const T=document.getElementById('tabbar');if(!T)return;const h=location.hash.slice(1);
+ const cur=!h||h==='top'?'home':h==='subjects'||h.startsWith('learn-')?'subjects':h==='aaj'?'aaj':h==='recite'?'recite':'more';
+ T.querySelectorAll('a[data-tb]').forEach(a=>{if(a.dataset.tb===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const d=T.querySelector('.tdot');if(d){let un=false;try{un=drState().days[dk(new Date())]===undefined}catch(e){}d.hidden=!un;d.closest('a').setAttribute('aria-label',un?'Today – new riddle waiting':'Today')}}
+addEventListener('hashchange',tbSync);tbSync();
 
 /* ---- Living arch: the home picture opens onto today (dawn scene, three story episodes, riddle, shloka) ---- */
 {const W=document.getElementById('archWin');if(W){

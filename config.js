@@ -30,7 +30,7 @@ window.VV_CONFIG = {
   window.VV_CLOUD_READY = new Promise(function (r) { resolve = r; window.__vvCloudResolve = r; });
   function load() {
     if (loading) return; loading = true;
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=9';
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=10';
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
     setTimeout(function () { resolve(null); }, 20000); // never leave the page waiting if Firebase can't load
@@ -44,7 +44,7 @@ window.VV_CONFIG = {
   var known = false; try { known = !!(localStorage.getItem('vv-auth') || localStorage.getItem('vv-active')); } catch (e) {}
   var q = location.search, emailLink = /[?&]oobCode=/.test(q) && /[?&]mode=signIn/.test(q);
   var btn = document.getElementById('acctBtn');
-  if (btn) { btn.hidden = false; btn.textContent = known ? 'Account' : 'Sign in'; btn.onclick = function () { stub.open(); }; }
+  if (btn) { btn.hidden = false; btn.textContent = known ? 'Account' : 'Sign in'; if (known) { btn.dataset.ini = ''; btn.setAttribute('aria-label', 'Account'); } btn.onclick = function () { stub.open(); }; }
   function later() {
     var go = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(load, { timeout: 2000 }); };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
