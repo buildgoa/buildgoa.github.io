@@ -735,9 +735,38 @@ function drState(){const s=prog.dr=prog.dr||{};s.days=s.days||{};s.streak=Number
 function epAll(){const a=prog.eps=prog.eps||{};if(prog.ep&&!a.ramayana){a.ramayana={done:Number(prog.ep.done)||0,at:prog.ep.at||''}}return a}
 function epState(id){const a=epAll(),k=id||EP.id,s=a[k]=a[k]||{};s.done=Number(s.done)||0;s.at=s.at||'';return s}
 function epToday(){const s=epState(),t=dk(new Date());if(s.done>=EP.eps.length)return {end:true};if(s.done&&s.at===t)return {wait:true,last:EP.eps[s.done-1],next:EP.eps[s.done]};return {n:s.done+1,e:EP.eps[s.done]}}
+/* ---- watch or listen to a story episode (recorded storyteller: never the browser's voice) ---- */
+let epMedia=null; // {key, mode:'watch'|'listen'}
+const epKey=(id,n)=>id+'-'+String(n).padStart(2,'0');
+const posKey='vv2-audpos';
+function epMediaHTML(id,n,lead=''){const k=epKey(id,n),on=epMedia&&epMedia.key===k?epMedia.mode:'';
+ return `<div class="epmedia" data-key="${k}"><div class="epbtns">${lead}<button class="ghost${on==='watch'?' on':''}" data-epm="watch" aria-pressed="${on==='watch'}">🎬 Watch the story</button><button class="ghost${on==='listen'?' on':''}" data-epm="listen" aria-pressed="${on==='listen'}">🎧 Listen to the story</button></div><div class="epplay"></div></div>`}
+function epPlayer(k,mode){
+ const box=document.createElement('div');box.className='epbox';box.dataset.key=k;box.dataset.mode=mode;
+ const m=document.createElement(mode==='watch'?'video':'audio');m.controls=true;m.preload='none';
+ if(mode==='watch'){m.setAttribute('playsinline','');m.poster='video/stories/'+k+'.jpg';m.src='video/stories/'+k+'-mobile.mp4'}
+ else{m.src='audio/stories/'+k+'.mp3'}
+ m.setAttribute('aria-label',(mode==='watch'?'Story video, ':'Story narration, ')+k.replace(/-(\d+)$/,' episode $1'));
+ const fail=()=>{m.remove();if(!box.querySelector('.epna'))box.insertAdjacentHTML('beforeend','<p class="note epna">Not available right now.</p>')};
+ m.addEventListener('error',fail);
+ m.addEventListener('play',()=>{window.__vvKeep=m;try{window.VV_HUSH&&VV_HUSH()}finally{window.__vvKeep=null}});
+ if(mode==='listen'){let last=0;const pos=()=>{try{return JSON.parse(localStorage.getItem(posKey))||{}}catch(e){return {}}},save=v=>{try{const p=pos();if(v==null)delete p[k];else p[k]=v;localStorage.setItem(posKey,JSON.stringify(p))}catch(e){}};
+  m.addEventListener('loadedmetadata',()=>{const t=Number(pos()[k])||0;if(t>2&&(!m.duration||t<m.duration-3))m.currentTime=t});
+  m.addEventListener('timeupdate',()=>{if(Math.abs(m.currentTime-last)>=3){last=m.currentTime;save(Math.floor(m.currentTime))}});
+  m.addEventListener('pause',()=>{if(m.currentTime>2&&!m.ended)save(Math.floor(m.currentTime))});
+  m.addEventListener('ended',()=>save(null));
+  const t0=Number(pos()[k])||0;if(t0>2)box.insertAdjacentHTML('beforeend',`<p class="note eprs">Continuing from ${Math.floor(t0/60)}:${String(t0%60).padStart(2,'0')}.</p>`)}
+ box.prepend(m);return box}
+function wireEpMedia(el){el.querySelectorAll('.epmedia').forEach(w=>{const k=w.dataset.key,slot=w.querySelector('.epplay');
+ w.querySelectorAll('[data-epm]').forEach(b=>b.onclick=()=>{const mode=b.dataset.epm,cur=slot.querySelector('.epbox');
+  if(cur&&cur.dataset.mode===mode){const md=cur.querySelector('video,audio');if(md)md.pause();cur.remove();epMedia=null}
+  else{if(cur){const md=cur.querySelector('video,audio');if(md)md.pause();cur.remove()}const box=epPlayer(k,mode);slot.appendChild(box);epMedia={key:k,mode};
+   const md=box.querySelector('video,audio');const p=md.play();if(p&&p.catch)p.catch(()=>{})}
+  w.querySelectorAll('[data-epm]').forEach(x=>{const on=!!(epMedia&&epMedia.key===k&&epMedia.mode===x.dataset.epm);x.classList.toggle('on',on);x.setAttribute('aria-pressed',String(on))})})})}
 function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
+ const keepBox=el.querySelector('.epbox');if(keepBox)keepBox.remove(); // detached and re-attached in the same task, so playback continues
  const P=pts(),{r,nx}=rankOf(P.total),k=K[prog.kula],t=dk(new Date()),wn=P.wk===wkKey()?P.wn:0;
  const pct=nx?Math.round((P.total-r[0])/(nx[0]-r[0])*100):100;
  const ds=drState(),di=drToday(),dq=DR[di],da=ds.days[t];
@@ -752,17 +781,19 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return
  <div class="aajc epic"><div class="chips" style="margin:0 0 10px">${SERIES.map(x=>{const st=epState(x),e=EPS[x],t2=dk(new Date()),fresh=st.done<e.eps.length&&st.at!==t2;return `<button class="ghost sm${x===epSer?' on':''}" data-ser="${x}">${e.n.replace('The ','')}${fresh?' •':''}</button>`}).join('')}</div>
   <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div>
   ${et.end?`<p>You have finished the whole ${EP.n.replace('The ','')}. 🎉 ${SERIES.some(x=>epState(x).done<EPS[x].eps.length)?'Try the other series above.':'You have completed all three story series: the Ramayana, the Mahabharata and the Panchatantra. Well done, true shishya!'}</p>`
-  :et.wait?`<p><b>Today’s episode is done.</b></p><p class="cliff">“${esc(et.last.cl)}”</p><p class="note">Tomorrow: Episode ${epState().done+1}, <b>${esc(et.next.t)}</b>. Come back to find out what happens!</p>`
+  :et.wait?`<p><b>Today’s episode is done.</b></p>${epMediaHTML(EP.id,epState().done)}<p class="cliff">“${esc(et.last.cl)}”</p><p class="note">Tomorrow: Episode ${epState().done+1}, <b>${esc(et.next.t)}</b>. Come back to find out what happens!</p>`
   :et.n>2&&guestWall()?`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">Sign in free to keep following the story.</p><p><button class="abtn" id="epG" style="max-width:320px"><span class="gmark">G</span> Continue with Google</button></p><p class="note" style="margin-top:6px"><button class="linkbtn" id="epO">Other ways: email link or +91 mobile OTP</button></p>`
-  :epOpen?`<p class="note" style="margin:0">Episode ${et.n}</p><h3 style="margin:2px 0 8px">${esc(et.e.t)}</h3>${et.e.b.map(x=>`<p>${esc(x)}</p>`).join('')}
+  :epOpen?`<p class="note" style="margin:0">Episode ${et.n}</p><h3 style="margin:2px 0 8px">${esc(et.e.t)}</h3>${epMediaHTML(EP.id,et.n)}${et.e.b.map(x=>`<p>${esc(x)}</p>`).join('')}
    <div class="fb"><b>${esc(et.e.q)}</b><div class="opts" style="margin-top:8px">${et.e.o.map((o,j)=>`<button class="opt${epPick>=0?(j===et.e.a?' ok':j===epPick?' no':''):''}" data-ep="${j}"${epPick>=0?' disabled':''}>${esc(o)}</button>`).join('')}</div>
    ${epPick>=0?`<p class="cliff" style="margin-top:12px">“${esc(et.e.cl)}”</p><p><button id="epDone">${et.n<EP.eps.length?'Finish today’s episode':'Finish the Ramayana'}</button></p>`:''}</div>`
-  :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question.</p><p><button id="epGo">Read today’s episode</button></p>`}</div>
+  :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question. Or watch or listen first.</p>${epMediaHTML(EP.id,et.n,'<button id="epGo">Read today’s episode</button>')}`}</div>
  <div class="aajc"><div class="aajh"><b>🏆 Kula leaderboard · this week</b></div><div id="lb"><p class="note">Loading…</p></div></div>
  <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Each day’s episode of a series: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
+ if(keepBox){const slot=el.querySelector(`.epmedia[data-key="${keepBox.dataset.key}"] .epplay`);if(slot)slot.appendChild(keepBox);else{const md=keepBox.querySelector('video,audio');if(md)md.pause();epMedia=null}}
+ wireEpMedia(el);
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
   const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
- el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
+ el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{const kb=el.querySelector('.epbox video,.epbox audio');if(kb)kb.pause();el.querySelectorAll('.epbox').forEach(x=>x.remove());epMedia=null;epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
  const go=document.getElementById('epGo');if(go)go.onclick=()=>{epOpen=true;epPick=-1;rAaj()};
  el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{epPick=+b.dataset.ep;rAaj()});
  const dn=document.getElementById('epDone');if(dn)dn.onclick=()=>{const s=epState();award('ep:'+EP.id+':'+et.n,8,'for the episode');s.done=et.n;s.at=t;saveProg();epOpen=false;epPick=-1;rAaj();el.scrollIntoView({block:'start'})};
@@ -787,7 +818,7 @@ try{WS&&WS.getVoices();WS&&WS.addEventListener&&WS.addEventListener('voiceschang
 function wsSay(t){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(t);const v=wsVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-IN';u.rate=.92;let done=false;const fin=()=>{if(!done){done=true;clearTimeout(tm);res()}};u.onend=fin;u.onerror=fin;const tm=setTimeout(fin,t.length*90+4000);WS.cancel();WS.speak(u)}catch(e){res()}})}
 const canSpeak=()=>!!(tts||WS);
 window.VV_SAY=t=>{if(inVoice())return wsSay(sayClean(t));if(tts)return Promise.resolve().then(()=>tts.speak(sayClean(t),{language:'en',rate:.95})).catch(()=>{});if(WS)return wsSay(sayClean(t));return null};
-window.VV_HUSH=()=>{try{tts&&tts.stop()}catch(e){}try{WS&&WS.cancel()}catch(e){}};
+window.VV_HUSH=()=>{try{tts&&tts.stop()}catch(e){}try{WS&&WS.cancel()}catch(e){}document.querySelectorAll('video,audio').forEach(m=>{if(m!==window.__vvKeep&&!m.paused)try{m.pause()}catch(e){}})};
 const MINS={};
 const libCache={};
 const rd=document.getElementById('reader'),rdBody=document.getElementById('rdBody');
