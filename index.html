@@ -451,9 +451,7 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
  nav.open .links{display:grid;grid-template-columns:1fr 1fr}
  nav .links a{padding:0 12px;border-radius:10px;font-size:16px;background:rgba(255,255,255,.05)}
  nav .links a[hidden]{display:none}
- nav .acct[data-ini]{width:44px;min-width:44px;height:44px;max-width:none;padding:0!important;border-radius:50%;font-size:0!important;line-height:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(214,174,92,.22)}
- nav .acct[data-ini]::before{content:attr(data-ini);font-size:16px;font-weight:700;line-height:1;letter-spacing:.02em;color:#13221c}
- nav .acct[data-ini=""]::before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2313221c'%3E%3Ccircle cx='12' cy='8' r='4.2'/%3E%3Cpath d='M3.5 21c.8-4.4 4.2-7 8.5-7s7.7 2.6 8.5 7z'/%3E%3C/svg%3E") center/contain no-repeat}
+ nav .acct{max-width:min(50vw,200px)}
  .cpath{display:grid;grid-template-columns:repeat(4,1fr);row-gap:8px}
  .cpath .cpl{display:none}
  .cp span{font-size:12px;white-space:nowrap;visibility:visible;color:var(--mut)}
