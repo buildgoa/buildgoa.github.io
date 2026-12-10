@@ -910,4 +910,58 @@ function drawQuiz(d){
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
 
+/* ---- Living arch: the home picture opens onto today (dawn scene, three story episodes, riddle, shloka) ---- */
+{const W=document.getElementById('archWin');if(W){
+ const box=W.querySelector('.aslides'),dots=document.getElementById('archDots'),pb=document.getElementById('archPause'),cd=document.getElementById('archNext'),
+  calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let i=0,n=1,timer=null,userPaused=calm,hover=false,seen=true,built=false;
+ const two=x=>String(x).padStart(2,'0');
+ function storyInfo(id){const E=EPS[id];if(!E)return null;const s=epState(id),L=E.eps.length;
+  if(s.done>=L)return {n:L,e:E.eps[L-1],tag:'Series complete ✓'};
+  if(s.done&&s.at===dk(new Date()))return {n:s.done+1,e:E.eps[s.done],tag:'Unlocks tomorrow'};
+  return {n:s.done+1,e:E.eps[s.done],tag:s.done?'Today’s episode':'Start here'}}
+ function slides(){const out=[`<div class="as as0" role="group" aria-roledescription="slide" aria-label="Guru and shishyas at dawn"></div>`];
+  const story=id=>{const E=EPS[id],x=storyInfo(id);if(!x)return '';const k=id+'-'+two(x.n),src='video/stories/'+k+'.jpg',t=String(x.e.b[0]||'');
+   return `<a class="as ast" href="#aaj" data-go="story" data-ser="${id}" role="group" aria-roledescription="slide" aria-label="${esc(E.n)}, episode ${x.n}: ${esc(x.e.t)}"><img class="abg" alt="" data-src="${src}"><span class="ain"><span class="akick">📜 ${esc(x.tag)} · <span class="dv">${esc(E.dv)}</span></span><span class="apost"><img alt="" data-src="${src}"><span class="aplay" aria-hidden="true">▶</span></span><span class="atitle">${esc(E.n.replace(/^The /,''))} · Episode ${x.n}<b>${esc(x.e.t)}</b></span><span class="atease">${esc(t.length>110?t.slice(0,t.lastIndexOf(' ',105))+'…':t)}</span><span class="acta">Watch · Listen · Read →</span></span></a>`};
+  const riddle=()=>{if(!DR)return '';const q=DR[drToday()],sb=S[q.s]||{},kc=(K[sb.k]||{}).c||'#3f2f5c',done=drState().days[dk(new Date())]!==undefined;
+   return `<a class="as aqz" href="#aaj" data-go="riddle" style="--kc:${kc}" role="group" aria-roledescription="slide" aria-label="Riddle of the day"><span class="awm dv" aria-hidden="true">${esc(sb.d||'')}</span><span class="ain"><span class="akick">🧩 Riddle of the day · ${esc(sb.n||'')}</span><span class="aq">${esc(q.q)}</span><span class="aopts">${q.o.map(o=>`<span>${esc(o)}</span>`).join('')}</span><span class="acta">${done?'✓ Solved today · see your streak →':'Answer it for kula points →'}</span></span></a>`};
+  const shloka=()=>{const x=SL[dayNo()%SL.length];
+   return `<a class="as asl" href="#recite" data-go="recite" role="group" aria-roledescription="slide" aria-label="Shloka of the day: ${esc(x.n)}"><span class="ain"><span class="akick">🕉 Shloka of the day · ${esc(x.n)}</span><span class="asv dv">${x.dv.replace(/ ([।॥])/g,'&nbsp;$1')}</span><span class="atease">${esc(x.m.length>120?x.m.slice(0,x.m.lastIndexOf(' ',115))+'…':x.m)}</span><span class="acta">Learn to recite it →</span></span></a>`};
+  out.push(story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
+ const all=()=>[...box.querySelectorAll('.as')];
+ function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
+ function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
+  a.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));s.tabIndex=on&&k?0:-1;if(on)s.removeAttribute('inert');else s.setAttribute('inert','')});
+  [...dots.children].forEach((d,k)=>{d.setAttribute('aria-current',String(k===i))});warm(i);warm((i+1)%n);if(focus&&i&&a[i])a[i].focus({preventScroll:true})}
+ function build(){if(!DR||SERIES.some(x=>!EPS[x]))return;box.innerHTML=slides();built=true;const a=all();
+  dots.innerHTML=a.map((s,k)=>`<button type="button" aria-label="Show ${esc(s.getAttribute('aria-label'))}"><i></i></button>`).join('');
+  [...dots.children].forEach((d,k)=>d.onclick=()=>{showI(k);tick()});
+  a.forEach(s=>s.onclick=e=>{const g=s.dataset.go;if(!g)return;e.preventDefault();stop();
+   if(g==='story'){epSer=s.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1}
+   if(g==='recite'){go('recite');return}
+   const jump=()=>setTimeout(()=>{const c=document.querySelector(g==='story'?'#aajP .epic':'#aajP [data-dr]');const t=c&&c.closest('.aajc');if(t)t.scrollIntoView({block:'start',behavior:'instant'})},60);
+   if(location.hash==='#aaj'){go('aaj');jump()}else{addEventListener('hashchange',jump,{once:true});go('aaj')}});
+  W.classList.add('live');showI(i>=a.length?0:i);tick()}
+ function stop(){clearTimeout(timer);timer=null}
+ function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
+  if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},i===0?8000:6500)}
+ pb.onclick=()=>{userPaused=!userPaused;tick()};
+ W.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop()}});W.addEventListener('pointerleave',()=>{hover=false;tick()});
+ W.addEventListener('focusin',()=>{hover=true;stop()});W.addEventListener('focusout',()=>{hover=false;tick()});
+ document.addEventListener('visibilitychange',tick);
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()}).observe(W);
+ let x0=null,y0=0;box.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+ box.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){box.dataset.swiped='1';setTimeout(()=>delete box.dataset.swiped,350);showI(i+(dx<0?1:-1));tick()}});
+ box.addEventListener('click',e=>{if(box.dataset.swiped){e.preventDefault();e.stopPropagation()}},true);
+ W.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showI(i+(e.key==='ArrowRight'?1:-1),true)}});
+ function clock(){const d=new Date(),m=new Date(d);m.setHours(24,0,0,0);const mins=Math.max(1,Math.round((m-d)/6e4)),h=Math.floor(mins/60);
+  cd.textContent=`New riddle & episodes in ${h?h+'h ':''}${mins%60}m`}
+ clock();setInterval(clock,30000);
+ const start=()=>{if(DR&&SERIES.every(x=>EPS[x])){build();return}
+  Promise.all([DR?DR:loadJ('content/daily-riddles.json'),...SERIES.map(x=>EPS[x]||loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);build()}).catch(()=>{})};
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,600));
+ if(document.readyState==='complete')idle(start);else addEventListener('load',()=>idle(start),{once:true});
+ addEventListener('hashchange',()=>{if(built)build()}); // progress may have changed (episode finished, riddle solved)
+}}
+
 }

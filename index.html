@@ -57,7 +57,40 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(214,174,92,.3);max-width:540px}
 .facts b{display:block;font:400 clamp(30px,4vw,40px)/1 Marcellus,serif;color:var(--gold)}.facts span{font-size:14px;color:#a9bcb1}
 .scene{width:100%;max-width:440px;height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .scene{order:-1;width:min(100%,290px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.archwin{width:100%;max-width:440px;margin-inline:auto}.archpic{position:relative}
+.archwin .scene{max-width:none}
+.aslides{position:absolute;left:6%;right:6%;top:7.6%;bottom:0;border-radius:50% 50% 0 0/38.1% 38.1% 0 0;overflow:hidden;touch-action:pan-y}
+.aframe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.as{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;color:#fbf6ea;opacity:0;transition:opacity .9s ease;overflow:hidden}
+.as.on{opacity:1;z-index:1}.as0{pointer-events:none}.as:not(.on){pointer-events:none}
+.as:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--gold)}
+.abg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(7px) brightness(.42) saturate(1.2)}
+.ast{background:#0f2a22}.aqz{background:radial-gradient(ellipse 90% 60% at 50% 18%,rgba(255,255,255,.12),transparent 70%),var(--kc)}
+.asl{background:radial-gradient(ellipse 80% 55% at 50% 30%,rgba(214,174,92,.28),transparent 70%),#0f2a22}
+.ain{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 7% 7%}
+.akick{font-size:12.5px;letter-spacing:.04em;color:var(--gold);font-weight:600}.akick .dv{font-weight:400}
+.apost{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);background:#173d31}
+.apost img{width:100%;height:100%;object-fit:cover;display:block}
+.aplay{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;background:rgba(15,42,34,.78);border:2px solid var(--gold);color:#fbf6ea;display:grid;place-items:center;font-size:17px;padding-left:3px}
+.atitle{font-size:13px;color:#c9d6ce}.atitle b{display:block;font:400 clamp(18px,2vw,21px)/1.25 Marcellus,serif;color:#fbf6ea;margin-top:2px}
+.atease{font-size:13.5px;line-height:1.5;color:#dbe4de;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acta{font-size:14px;font-weight:600;color:var(--gold)}
+.aq{font:400 clamp(17px,1.9vw,20px)/1.4 Marcellus,serif;color:#fff;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.aopts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.aopts span{font-size:13px;border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:3px 11px;color:#fff}
+.awm{position:absolute;top:16%;left:0;right:0;text-align:center;font-size:84px;line-height:1.2;opacity:.09;color:#fff;white-space:nowrap}
+.asv{font-size:clamp(17px,1.9vw,21px);line-height:1.75;color:#f3dfae}
+.acap{text-align:center;margin-top:10px}.akick2{margin:0;font-size:13px;color:var(--gold);letter-spacing:.06em}
+.actl{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:2px}.adots{display:flex}
+.adots button,.apause{min-height:44px;min-width:34px;padding:0;background:none;border:0;color:var(--gold);display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.adots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold);transition:width .3s,background .3s}
+.adots button[aria-current="true"] i{background:var(--gold);width:22px;border-radius:99px}
+.apause{min-width:44px;font-size:13px;letter-spacing:-2px}
+.adots button:focus-visible,.apause:focus-visible{outline:2px solid var(--gold)}
+.anext{margin:0;font-size:13px;color:#a9bcb1}#aajP .aajc{scroll-margin-top:84px}
+@media(max-width:760px){.apost{width:84%}.ast .atease{-webkit-line-clamp:2}.ain{gap:5px;padding:0 6% 6%}.asv{font-size:15.5px;line-height:1.7}.atitle b{font-size:17.5px}}
+.archwin:not(.live) .actl,.archwin:not(.live) .akick2{visibility:hidden}
+
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
@@ -69,6 +102,8 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
   <p class="note" style="margin:10px 0 0">Free · about 12 minutes · discover your kula</p>
   <div class="facts"><div><b>15</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>45</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
  </div>
+ <div class="archwin" id="archWin" aria-roledescription="carousel" aria-label="Today at Vidyavana">
+ <div class="archpic">
  <svg class="scene" viewBox="0 0 400 500" role="img" aria-label="A guru and students under a great banyan tree at dawn, seen through a temple arch">
   <defs>
    <clipPath id="arch"><path d="M24 500V214A176 176 0 0 1 376 214V500Z"/></clipPath>
@@ -97,6 +132,11 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
   <path d="M10 500V214A190 190 0 0 1 390 214V500" fill="none" stroke="#d6ae5c" stroke-width=".8" opacity=".5"/>
   <path d="M200 16l8 14h-16z" fill="#d6ae5c"/>
  </svg>
+  <div class="aslides"><div class="as as0 on"></div></div>
+  <svg class="aframe" viewBox="0 0 400 500" aria-hidden="true"><path d="M24 500V214A176 176 0 0 1 376 214V500" fill="none" stroke="#d6ae5c" stroke-width="2"/></svg>
+ </div>
+ <div class="acap"><p class="akick2">✨ Today at Vidyavana</p><div class="actl"><div class="adots" id="archDots"></div><button type="button" class="apause" id="archPause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button></div><p class="anext" id="archNext" aria-live="off"></p></div>
+ </div>
 </div></header>
 
 <style>
@@ -409,6 +449,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>
