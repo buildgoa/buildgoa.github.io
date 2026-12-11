@@ -820,7 +820,7 @@ function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L
   pjC={key,html:o?pjRender(o,L,y,m,d):`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">The Sun does not rise or set here today, so a panchang cannot be calculated.</p><p class="pjloc"><button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button></p>`};
   pjBusy=false;const b=document.querySelector('#aajP #pjCard');if(b){b.innerHTML=pjC.html;pjFill(document.getElementById('aajP'))}})
  .catch(()=>{pjBusy=false;box.innerHTML=`<div class="aajh"><b>📅 Today’s panchang</b></div><p class="note">The panchang could not load. Check your connection and open Today again.</p>`})}
-function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
+function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj)){el.insertAdjacentHTML('afterbegin',`<div class="aajc pj pjflat" id="pjCard">${pjHTML()}</div>`);pjFill(el);return}backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
  const keepBox=[...el.querySelectorAll('.epbox')];keepBox.forEach(b=>b.remove()); // detached and re-attached in the same task, so playback continues
@@ -976,7 +976,7 @@ addEventListener('hashchange',tbSync);tbSync();
 {const W=document.getElementById('archWin');if(W){
  const box=W.querySelector('.aslides'),dots=document.getElementById('archDots'),pb=document.getElementById('archPause'),cd=document.getElementById('archNext'),
   calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let i=0,n=1,timer=null,userPaused=calm,hover=false,seen=true,built=false;
+ let i=0,n=1,timer=null,userPaused=calm,hover=false,seen=true,built=false,pjA=null,pjKey='';
  const two=x=>String(x).padStart(2,'0');
  function storyInfo(id){const E=EPS[id];if(!E)return null;const s=epState(id),L=E.eps.length;
   if(s.done>=L)return {n:L,e:E.eps[L-1],tag:'Series complete ✓'};
@@ -989,7 +989,14 @@ addEventListener('hashchange',tbSync);tbSync();
    return `<a class="as aqz" href="#aaj" data-go="riddle" style="--kc:${kc}" role="group" aria-roledescription="slide" aria-label="Riddle of the day"><span class="awm dv" aria-hidden="true">${esc(sb.d||'')}</span><span class="ain"><span class="akick">🧩 Riddle of the day · ${esc(sb.n||'')}</span><span class="aq">${esc(q.q)}</span><span class="aopts">${q.o.map(o=>`<span>${esc(o)}</span>`).join('')}</span><span class="acta">${done?'✓ Solved today · see your streak →':'Answer it for kula points →'}</span></span></a>`};
   const shloka=()=>{const x=SL[dayNo()%SL.length];
    return `<a class="as asl" href="#recite" data-go="recite" role="group" aria-roledescription="slide" aria-label="Shloka of the day: ${esc(x.n)}"><span class="ain"><span class="akick">🕉 Shloka of the day · ${esc(x.n)}</span><span class="asv dv">${x.dv.replace(/ ([।॥])/g,'&nbsp;$1')}</span><span class="atease">${esc(x.m.length>120?x.m.slice(0,x.m.lastIndexOf(' ',115))+'…':x.m)}</span><span class="acta">Learn to recite it →</span></span></a>`};
-  out.push(story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
+  out.push(panch(),story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
+ function moonSVG(e){const r=26,cx=32,cy=32,c=Math.cos(e*Math.PI/180),rx=Math.max(.01,Math.abs(c)*r),wax=e<180,o=wax?1:0,t=wax?(c>0?0:1):(c>0?1:0);
+  return `<svg class="apjmoon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="#24412f" stroke="rgba(243,223,174,.35)"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx.toFixed(2)} ${r} 0 0 ${t} ${cx} ${cy-r}Z" fill="#f3dfae"/></svg>`}
+ function panch(){if(!pjA)return '';const {o,L}=pjA,tz=L.tz;
+  const ft=dt=>{if(!dt)return '—';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return h+':'+mi+' '+ap};
+  const t=o.tithi[0].name,tn=t.en==='Purnima'||t.en==='Amavasya'?t.en:t.paksha+' '+t.en,nk=o.nakshatra[0],yg=o.yoga[0],te=o.tithi[0].end,nr=o.nextRise.getTime();
+  const till=x=>!x.end||x.end.getTime()>=nr?'all day':'till '+ft(x.end);
+  return `<a class="as apj" href="#aaj" data-go="panchang" role="group" aria-roledescription="slide" aria-label="Today’s panchang: ${esc(o.vara.en)}, ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="acta">Full panchang →</span></span></a>`}
  const all=()=>[...box.querySelectorAll('.as')];
  function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
  function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
@@ -1001,9 +1008,13 @@ addEventListener('hashchange',tbSync);tbSync();
   a.forEach(s=>s.onclick=e=>{const g=s.dataset.go;if(!g)return;e.preventDefault();stop();
    if(g==='story'){epSer=s.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1}
    if(g==='recite'){go('recite');return}
-   const jump=()=>setTimeout(()=>{const c=document.querySelector(g==='story'?'#aajP .epic':'#aajP [data-dr]');const t=c&&c.closest('.aajc');if(t)t.scrollIntoView({block:'start',behavior:'instant'})},60);
+   const jump=()=>setTimeout(()=>{const c=document.querySelector(g==='story'?'#aajP .epic':g==='panchang'?'#aajP #pjCard':'#aajP [data-dr]');const t=c&&c.closest('.aajc');if(t)t.scrollIntoView({block:'start',behavior:'instant'})},60);
    if(location.hash==='#aaj'){go('aaj');jump()}else{addEventListener('hashchange',jump,{once:true});go('aaj')}});
-  W.classList.add('live');showI(i>=a.length?0:i);tick()}
+  W.classList.add('live');showI(i>=a.length?0:i);tick();addPanch()}
+ // the panchang slide: engine loads after the page is idle, then the slide is slipped in second
+ function addPanch(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');if(pjKey===key)return;pjKey=key;
+  pjLoad().then(()=>{const o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz);if(!o)return;const had=!!pjA;pjA={o,L,e:Astronomy.MoonPhase(new Date())};
+   if(!had&&i>=1)i++;build()}).catch(()=>{pjKey=''})}
  function stop(){clearTimeout(timer);timer=null}
  function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
   if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},i===0?8000:6500)}
