@@ -1017,7 +1017,7 @@ addEventListener('hashchange',tbSync);tbSync();
    if(!had&&i>=1)i++;build()}).catch(()=>{pjKey=''})}
  function stop(){clearTimeout(timer);timer=null}
  function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
-  if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},i===0?8000:6500)}
+  if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},i===0?2500:6500)}
  pb.onclick=()=>{userPaused=!userPaused;tick()};
  W.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop()}});W.addEventListener('pointerleave',()=>{hover=false;tick()});
  W.addEventListener('focusin',()=>{hover=true;stop()});W.addEventListener('focusout',()=>{hover=false;tick()});
