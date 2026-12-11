@@ -766,6 +766,60 @@ function wireEpMedia(el,kept=[]){const take=(k,mode)=>{const i=kept.findIndex(b=
   else{const box=epPlayer(k,'listen');slot.appendChild(box);epMedia=k;const md=box.querySelector('audio');const p=md&&md.play();if(p&&p.catch)p.catch(()=>{})}
   const on=epMedia===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})});
  kept.forEach(b=>{const md=b.querySelector('video,audio');if(md)try{md.pause()}catch(e){}})}
+
+/* ---- Today's panchang (calculated on the device by panchang.js; loaded only when the Today tab opens) ---- */
+const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
+let pjP=null,pjC={key:'',html:''},pjBusy=false;
+const pjScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const pjLoad=()=>window.VV_PANCHANG?Promise.resolve():(pjP=pjP||pjScript('vendor/astronomy.min.js?v=1').then(()=>pjScript('panchang.js?v=1')).catch(e=>{pjP=null;throw e}));
+const pjLoc=()=>{const l=store.get('vv2-loc');return l&&isFinite(l.lat)&&isFinite(l.lon)?l:PJ_HOME};
+const pjToday=L=>{const x=new Date(Date.now()+L.tz*3600e3);return [x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]};
+function pjHTML(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');return pjC.key===key?pjC.html:`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">Calculating today’s panchang…</p>`}
+function pjRender(o,L,y,m,d){
+ const tz=L.tz,day=Date.UTC(y,m-1,d);
+ const ft=dt=>{if(!dt)return '';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;
+  const dd=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate());return `${h}:${mi} ${ap}${dd!==day?` <span class="pjn">(${x.getUTCDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]})</span>`:''}`};
+ const fr=p=>p?`${ft(p[0])} – ${ft(p[1])}`:'None today';
+ const tn=n=>n.en==='Purnima'||n.en==='Amavasya'?n.en:`${n.paksha} ${n.en}`;
+ const row=(lab,arr,nm)=>{const a=arr[0],b=arr[1],nr=o.nextRise.getTime();
+  const till=!a.end||a.end.getTime()>=nr?`all day, till ${ft(a.end)}`:`till ${ft(a.end)}${b?`, then ${esc(nm(b.name))}`:''}`;
+  return `<tr><th scope="row">${lab}</th><td><b>${esc(nm(a.name))}</b> <span class="dv">${a.name.dv}</span><small>${till}</small></td></tr>`};
+ const ma=o.masa;
+ return `<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div>
+ <p class="pjday"><span class="dv">${o.vara.dv}</span> · ${o.vara.en} · ${ma.adhika?'Adhika ':''}${ma.en} <span class="dv">${ma.adhika?'अधिक ':''}${ma.dv}</span>, ${o.paksha} paksha</p>
+ <table class="pjt"><tbody>${row('Tithi',o.tithi,tn)}${row('Nakshatra',o.nakshatra,n=>n.en)}${row('Yoga',o.yoga,n=>n.en)}${row('Karana',o.karana,n=>n.en)}</tbody></table>
+ <div class="pjsun"><span>🌅 Sunrise<b>${ft(o.rise)}</b></span><span>🌇 Sunset<b>${ft(o.set)}</b></span><span>🌙 Moonrise<b>${o.moonrise?ft(o.moonrise):'None today'}</b></span><span>🌘 Moonset<b>${o.moonset?ft(o.moonset):'None today'}</b></span></div>
+ <details class="pjd"><summary>More timings</summary><table class="pjt"><tbody>
+  <tr><th scope="row">Brahma muhurta</th><td>${fr(o.brahma)}</td></tr>
+  <tr><th scope="row">Abhijit muhurta</th><td>${o.abhijit?fr(o.abhijit):'None on Wednesdays'}</td></tr>
+  <tr><th scope="row">Rahu Kalam</th><td>${fr(o.rahu)}</td></tr><tr><th scope="row">Yamaganda</th><td>${fr(o.yama)}</td></tr><tr><th scope="row">Gulika Kalam</th><td>${fr(o.gulika)}</td></tr>
+  <tr><th scope="row">Sun sign</th><td>${o.sunRashi.en} <span class="dv">${o.sunRashi.dv}</span></td></tr><tr><th scope="row">Moon sign</th><td>${o.moonRashi.en} <span class="dv">${o.moonRashi.dv}</span></td></tr>
+  <tr><th scope="row">Year</th><td>Shaka ${o.shaka}, ${o.samvatsara} samvatsara</td></tr></tbody></table></details>
+ <details class="pjd"><summary>What do these mean?</summary><ul class="pjl">
+  <li><b>Tithi</b>, the lunar day: each time the Moon moves 12° further ahead of the Sun. Thirty tithis make a lunar month.</li>
+  <li><b>Nakshatra</b>: which of the 27 star groups the Moon is passing through.</li>
+  <li><b>Yoga</b>: the Sun’s and Moon’s positions added together and divided into 27 parts.</li>
+  <li><b>Karana</b>: half of a tithi. There are 11 karanas.</li>
+  <li><b>Vara</b>: the weekday, named after the planet said to rule its first hour.</li>
+  <li><b>Brahma muhurta</b>: about 48 minutes, ending some 48 minutes before sunrise. Traditionally the best time for study, chanting and meditation.</li>
+  <li><b>Rahu Kalam, Yamaganda, Gulika</b>: parts of the day that tradition avoids for starting new work.</li></ul></details>
+ <p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
+ <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}
+function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
+ const wire=()=>{const me=box.querySelector('#pjMe'),hm=box.querySelector('#pjHome');
+  if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
+   navigator.geolocation.getCurrentPosition(p=>{store.set('vv2-loc',{lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'Your location',tz:-new Date().getTimezoneOffset()/60});pjFill(el)},
+    ()=>{me.disabled=false;me.textContent='📍 Use my location';toast('Could not get your location, so the panchang stays on Panaji, Goa.')},{timeout:15000,maximumAge:36e5})};
+  if(hm)hm.onclick=()=>{try{localStorage.removeItem('vv2-loc')}catch(e){}pjFill(el)}};
+ if(pjC.key===key){if(box.innerHTML!==pjC.html)box.innerHTML=pjC.html;wire();return}
+ box.innerHTML=pjHTML();if(pjBusy)return;
+ // load the astronomy engine only when the card comes into view (keeps the home page light)
+ if(!window.VV_PANCHANG&&'IntersectionObserver' in window&&!box.dataset.seen){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();box.dataset.seen='1';const b2=document.querySelector('#aajP #pjCard');if(b2)b2.dataset.seen='1';pjFill(document.getElementById('aajP'))}},{rootMargin:'300px'});io.observe(box);return}
+ pjBusy=true;
+ pjLoad().then(()=>new Promise(r=>setTimeout(r,30))).then(()=>{const o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz);
+  pjC={key,html:o?pjRender(o,L,y,m,d):`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">The Sun does not rise or set here today, so a panchang cannot be calculated.</p><p class="pjloc"><button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button></p>`};
+  pjBusy=false;const b=document.querySelector('#aajP #pjCard');if(b){b.innerHTML=pjC.html;pjFill(document.getElementById('aajP'))}})
+ .catch(()=>{pjBusy=false;box.innerHTML=`<div class="aajh"><b>📅 Today’s panchang</b></div><p class="note">The panchang could not load. Check your connection and open Today again.</p>`})}
 function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return;backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
@@ -777,6 +831,7 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return
  el.innerHTML=`<div class="rankc" style="--kc:${k?k.c:'#1d4a35'}"><span class="rsig">${k?sigil(prog.kula,48):'<span class="dv" style="font-size:30px">वि</span>'}</span><div style="flex:1;min-width:0"><p class="rk">${k?esc(k.n):'Join a kula to earn points for it'}</p><h3><span class="dv">${r[2]}</span> · ${r[1]}</h3>
   <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:#f6e7c1"></i></div><p class="rk">${P.total} points${nx?` · ${nx[0]-P.total} more to become ${nx[1]}`:' · the highest rank'}${k?` · ${wn} for your kula this week`:''}</p></div></div>
  ${k?`<p class="motto"><span class="dv">${MOTTO[prog.kula][0]}</span> · ${MOTTO[prog.kula][1]}</p>`:''}
+ <div class="aajc pj" id="pjCard">${pjHTML()}</div>
  <div class="aajc"><div class="aajh"><b>🧩 Riddle of the day</b><span class="note">${ds.streak?`🔥 ${ds.streak}-day streak`:''}</span></div>
   <span class="tag" style="background:${K[S[dq.s].k].c};margin:6px 0 0">${S[dq.s].n}</span><p class="q" style="font-size:18px">${esc(dq.q)}</p>
   <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
@@ -792,7 +847,7 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj))return
   :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question. Or watch or listen first.</p>${epMediaHTML(EP.id,et.n,'<button id="epGo">Read today’s episode</button>')}`}</div>
  <div class="aajc"><div class="aajh"><b>🏆 Kula leaderboard · this week</b></div><div id="lb"><p class="note">Loading…</p></div></div>
  <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Each day’s episode of a series: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
- wireEpMedia(el,keepBox);
+ wireEpMedia(el,keepBox);pjFill(el);
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
   const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
  el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{el.querySelectorAll('.epbox video,.epbox audio').forEach(m=>{try{m.pause()}catch(e){}});el.querySelectorAll('.epbox').forEach(x=>x.remove());epMedia=null;epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
