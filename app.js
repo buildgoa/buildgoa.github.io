@@ -769,6 +769,7 @@ function wireEpMedia(el,kept=[]){const take=(k,mode)=>{const i=kept.findIndex(b=
 
 /* ---- Today's panchang (calculated on the device by panchang.js; loaded only when the Today tab opens) ---- */
 const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
+const pjDate=(y,m,d)=>`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`;
 let pjP=null,pjC={key:'',html:''},pjBusy=false;
 const pjScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
 const pjLoad=()=>window.VV_PANCHANG?Promise.resolve():(pjP=pjP||pjScript('vendor/astronomy.min.js?v=1').then(()=>pjScript('panchang.js?v=1')).catch(e=>{pjP=null;throw e}));
@@ -786,7 +787,7 @@ function pjRender(o,L,y,m,d){
   return `<tr><th scope="row">${lab}</th><td><b>${esc(nm(a.name))}</b> <span class="dv">${a.name.dv}</span><small>${till}</small></td></tr>`};
  const ma=o.masa;
  return `<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div>
- <p class="pjday"><span class="dv">${o.vara.dv}</span> · ${o.vara.en} · ${ma.adhika?'Adhika ':''}${ma.en} <span class="dv">${ma.adhika?'अधिक ':''}${ma.dv}</span>, ${o.paksha} paksha</p>
+ <p class="pjdate">${pjDate(y,m,d)}</p><p class="pjday"><span class="dv">${o.vara.dv}</span> · ${o.vara.en} · ${ma.adhika?'Adhika ':''}${ma.en} <span class="dv">${ma.adhika?'अधिक ':''}${ma.dv}</span>, ${o.paksha} paksha</p>
  <table class="pjt"><tbody>${row('Tithi',o.tithi,tn)}${row('Nakshatra',o.nakshatra,n=>n.en)}${row('Yoga',o.yoga,n=>n.en)}${row('Karana',o.karana,n=>n.en)}</tbody></table>
  <div class="pjsun"><span>🌅 Sunrise<b>${ft(o.rise)}</b></span><span>🌇 Sunset<b>${ft(o.set)}</b></span><span>🌙 Moonrise<b>${o.moonrise?ft(o.moonrise):'None today'}</b></span><span>🌘 Moonset<b>${o.moonset?ft(o.moonset):'None today'}</b></span></div>
  <details class="pjd"><summary>More timings</summary><table class="pjt"><tbody>
@@ -996,7 +997,7 @@ addEventListener('hashchange',tbSync);tbSync();
   const ft=dt=>{if(!dt)return '—';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return h+':'+mi+' '+ap};
   const t=o.tithi[0].name,tn=t.en==='Purnima'||t.en==='Amavasya'?t.en:t.paksha+' '+t.en,nk=o.nakshatra[0],yg=o.yoga[0],te=o.tithi[0].end,nr=o.nextRise.getTime();
   const till=x=>!x.end||x.end.getTime()>=nr?'all day':'till '+ft(x.end);
-  return `<a class="as apj" href="#aaj" data-go="panchang" role="group" aria-roledescription="slide" aria-label="Today’s panchang: ${esc(o.vara.en)}, ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="acta">Full panchang →</span></span></a>`}
+  return `<a class="as apj" href="#aaj" data-go="panchang" role="group" aria-roledescription="slide" aria-label="Today’s panchang, ${pjA.date}: ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjdate">${pjA.date}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="acta">Full panchang →</span></span></a>`}
  const all=()=>[...box.querySelectorAll('.as')];
  function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
  function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
@@ -1013,7 +1014,7 @@ addEventListener('hashchange',tbSync);tbSync();
   W.classList.add('live');showI(i>=a.length?0:i);tick();addPanch()}
  // the panchang slide: engine loads after the page is idle, then the slide is slipped in second
  function addPanch(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');if(pjKey===key)return;pjKey=key;
-  pjLoad().then(()=>{const o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz);if(!o)return;const had=!!pjA;pjA={o,L,e:Astronomy.MoonPhase(new Date())};
+  pjLoad().then(()=>{const o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz);if(!o)return;const had=!!pjA;pjA={o,L,e:Astronomy.MoonPhase(new Date()),date:pjDate(y,m,d)};
    if(!had&&i>=1)i++;build()}).catch(()=>{pjKey=''})}
  function stop(){clearTimeout(timer);timer=null}
  function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
