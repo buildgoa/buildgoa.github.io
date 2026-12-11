@@ -247,6 +247,7 @@ function show(t,scroll){curTab=t;TABS.forEach(([id])=>{document.getElementById(i
 tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 function route(){const h=location.hash.slice(1);
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
+ if(h==='learn-panchang'){openPj();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
  if(!rd.hidden){rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs()}
  if(TABS.some(([id])=>id===h))show(h,true)}
@@ -772,7 +773,7 @@ const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
 const pjDate=(y,m,d)=>`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`;
 let pjP=null,pjC={key:'',html:''},pjBusy=false;
 const pjScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-const pjLoad=()=>window.VV_PANCHANG?Promise.resolve():(pjP=pjP||pjScript('vendor/astronomy.min.js?v=1').then(()=>pjScript('panchang.js?v=1')).catch(e=>{pjP=null;throw e}));
+const pjLoad=()=>window.VV_PANCHANG?Promise.resolve():(pjP=pjP||pjScript('vendor/astronomy.min.js?v=1').then(()=>pjScript('panchang.js?v=2')).catch(e=>{pjP=null;throw e}));
 const pjLoc=()=>{const l=store.get('vv2-loc');return l&&isFinite(l.lat)&&isFinite(l.lon)?l:PJ_HOME};
 const pjToday=L=>{const x=new Date(Date.now()+L.tz*3600e3);return [x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]};
 function pjHTML(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');return pjC.key===key?pjC.html:`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">Calculating today’s panchang…</p>`}
@@ -804,6 +805,7 @@ function pjRender(o,L,y,m,d){
   <li><b>Vara</b>: the weekday, named after the planet said to rule its first hour.</li>
   <li><b>Brahma muhurta</b>: about 48 minutes, ending some 48 minutes before sunrise. Traditionally the best time for study, chanting and meditation.</li>
   <li><b>Rahu Kalam, Yamaganda, Gulika</b>: parts of the day that tradition avoids for starting new work.</li></ul></details>
+ <p class="pjlearn"><a class="btn" href="#learn-panchang">📖 Learn to read the panchang</a></p>
  <p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
  <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
@@ -821,6 +823,91 @@ function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L
   pjC={key,html:o?pjRender(o,L,y,m,d):`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">The Sun does not rise or set here today, so a panchang cannot be calculated.</p><p class="pjloc"><button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button></p>`};
   pjBusy=false;const b=document.querySelector('#aajP #pjCard');if(b){b.innerHTML=pjC.html;pjFill(document.getElementById('aajP'))}})
  .catch(()=>{pjBusy=false;box.innerHTML=`<div class="aajh"><b>📅 Today’s panchang</b></div><p class="note">The panchang could not load. Check your connection and open Today again.</p>`})}
+
+/* ---- Bonus lesson: Learn to read the panchang (uses today's real sky) ---- */
+let pjQ={},pjOff=0;
+const PJQ=[
+ {q:'The Moon is 30° ahead of the Sun. Which tithi is it?',o:['Shukla Dwitiya','Shukla Tritiya','Shukla Panchami'],a:1,e:'30 ÷ 12 = 2.5, so two full tithis are over and the third has begun: Shukla Tritiya.'},
+ {q:'How many nakshatras does the Moon pass through in one round of the sky?',o:['12','27','30'],a:1,e:'27 nakshatras of 13°20′ each make the full 360°. The Moon visits about one a day.'},
+ {q:'In Goa months are amanta. An amanta month ends on…',o:['Amavasya, the new moon','Purnima, the full moon','Sankranti, when the Sun changes sign'],a:0,e:'“Amanta” means “ending at Amavasya”. Most of North India uses purnimanta months, which end at Purnima.'},
+ {q:'Rahu Kalam is what part of the daytime?',o:['One-quarter','One-eighth','One-fifteenth'],a:1,e:'Daytime, sunrise to sunset, is split into 8 equal parts; the weekday decides which part is Rahu Kalam.'}];
+async function openPj(){rdId='pj';pjQ={};pjOff=0;
+ if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
+ window.VV_HUSH&&window.VV_HUSH();
+ document.getElementById('rdClose').textContent='← Back';document.getElementById('rdTitle').textContent='Learn to read the panchang';
+ rd.style.setProperty('--kc',(K[(S.jyotisha||{}).k]||{}).c||'#1d4a35');
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">पञ्चाङ्ग</span><p class="note">Jyotisha · Bonus lesson</p><h2>Learn to read the panchang</h2><p class="rmeta">Loading today’s sky…</p></div>`;rd.scrollTop=0;
+ try{await pjLoad();if(rdId==='pj')pjLesson()}catch(e){if(rdId==='pj')rdBody.querySelector('.rmeta').textContent='The lesson could not load. Check your connection and try again.'}}
+const pjT=(dt,tz,withDay)=>{const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;
+ return (withDay?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]+' '+x.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]+', ':'')+h+':'+mi+' '+ap};
+function pjTithi(i){const N=VV_PANCHANG.names;return i===14?'Purnima':i===29?'Amavasya':(i<15?'Shukla ':'Krishna ')+N.tithi[i%15][0]}
+function pjKar(i){const N=VV_PANCHANG.names;return i===0?N.kim[0]:i>=57?N.karF[i-57][0]:N.kar7[(i-1)%7][0]}
+const pjXY=(deg,r)=>{const a=deg*Math.PI/180;return [150+r*Math.sin(a),150-r*Math.cos(a)]};
+function pjWedge(a0,a1,r0,r1){const [x0,y0]=pjXY(a0,r1),[x1,y1]=pjXY(a1,r1),[x2,y2]=pjXY(a1,r0),[x3,y3]=pjXY(a0,r0),lg=a1-a0>180?1:0;
+ return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 ${lg} 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`}
+function pjWheelT(P){const e=P.elong,cur=Math.floor(e/12);let g='';
+ for(let i=0;i<30;i++){const on=i===cur;g+=`<path d="${pjWedge(i*12+.4,i*12+11.6,96,128)}" fill="${on?'#d6ae5c':i<15?'#fbf0d6':'#dfe6e1'}" stroke="none"/>`;
+  const [lx,ly]=pjXY(i*12+6,112);g+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="${on?700:500}" fill="${on?'#13221c':'#5b6b62'}">${i===14?'P':i===29?'A':i%15+1}</text>`}
+ const [mx,my]=pjXY(e,142),[ax,ay]=pjXY(e,80),lg=e>180?1:0;
+ g+=`<path d="M150 70A80 80 0 ${lg} 1 ${ax.toFixed(1)} ${ay.toFixed(1)}" fill="none" stroke="#e9a23b" stroke-width="4" stroke-linecap="round"/>`;
+ g+=`<circle cx="150" cy="8" r="8" fill="#e9a23b"/><text x="162" y="12" font-size="10" font-weight="600" fill="#8a5a00">Sun</text>`;
+ g+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="7.5" fill="#f3dfae" stroke="#5b6b62"/>`;
+ g+=`<text x="150" y="140" text-anchor="middle" font-size="22" font-weight="700" fill="#13221c">${e.toFixed(1)}°</text><text x="150" y="160" text-anchor="middle" font-size="11" fill="#5b6b62">Moon ahead of Sun</text><text x="150" y="178" text-anchor="middle" font-size="12" font-weight="600" fill="#8a5a00">${esc(pjTithi(cur))}</text>`;
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="Tithi wheel: the Moon is ${e.toFixed(1)} degrees ahead of the Sun, so the tithi is ${esc(pjTithi(cur))}">${g}</svg>`}
+function pjWheelN(P){const N=VV_PANCHANG.names,m=P.sidMoon,s=P.sidSun,cur=Math.floor(m/(360/27));let g='';
+ for(let i=0;i<27;i++){const a0=i*360/27,on=i===cur;g+=`<path d="${pjWedge(a0+.4,a0+360/27-.4,96,128)}" fill="${on?'#d6ae5c':i%2?'#e8eef0':'#f4f1e8'}"/>`;
+  const [lx,ly]=pjXY(a0+180/27,112);g+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="${on?700:500}" fill="${on?'#13221c':'#5b6b62'}">${i+1}</text>`}
+ const [mx,my]=pjXY(m,142),[sx,sy]=pjXY(s,142);
+ g+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="7" fill="#e9a23b" opacity=".55"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="7.5" fill="#f3dfae" stroke="#5b6b62"/>`;
+ g+=`<text x="150" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#13221c">${esc(N.nak[cur][0])}</text><text x="150" y="158" text-anchor="middle" font-size="15" fill="#13221c" font-family="'Tiro Devanagari Sanskrit',serif">${N.nak[cur][1]}</text><text x="150" y="178" text-anchor="middle" font-size="11" fill="#5b6b62">Moon at ${m.toFixed(1)}°</text>`;
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="Nakshatra wheel: the Moon is at ${m.toFixed(1)} degrees, in ${esc(N.nak[cur][0])}, nakshatra ${cur+1} of 27">${g}</svg>`}
+function pjDayBar(o,tz){const R=o.rise.getTime(),Ld=o.set.getTime()-R,seg=Ld/8,w=o.vara.w,rk=[8,2,7,5,6,4,3][w]-1,ym=[5,4,3,2,1,7,6][w]-1,gk=[7,6,5,4,3,2,1][w]-1;let g='';
+ for(let k=0;k<8;k++){const x=10+k*37.5,lab=k===rk?'Rahu':k===ym?'Yama':k===gk?'Gulika':'';g+=`<rect x="${x+1}" y="14" width="35.5" height="34" rx="5" fill="${k===rk?'#c0392b':k===ym?'#b9770e':k===gk?'#7d6608':'#eaf0ec'}" opacity="${lab?.85:1}"/>${lab?`<text x="${x+18.75}" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${lab}</text>`:''}`}
+ if(o.abhijit){const a=(o.abhijit[0].getTime()-R)/Ld*300+10,b=(o.abhijit[1].getTime()-R)/Ld*300+10;g+=`<rect x="${a.toFixed(1)}" y="52" width="${(b-a).toFixed(1)}" height="7" rx="3" fill="#1e8449"/><text x="${((a+b)/2).toFixed(1)}" y="70" text-anchor="middle" font-size="9" fill="#1e8449">Abhijit</text>`}
+ g+=`<text x="10" y="9" font-size="9.5" fill="#5b6b62">🌅 ${pjT(o.rise,tz)}</text><text x="310" y="9" text-anchor="end" font-size="9.5" fill="#5b6b62">${pjT(o.set,tz)} 🌇</text>`;
+ return `<svg viewBox="0 0 320 76" role="img" aria-label="Today's daytime from sunrise to sunset in 8 parts. Rahu Kalam is part ${rk+1}.">${g}</svg>`}
+function pjLesson(){const L=pjLoc(),[y,m,d]=pjToday(L),o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz),N=VV_PANCHANG.names,tz=L.tz;
+ if(!o){rdBody.querySelector('.rmeta').textContent='The Sun does not rise or set here today. Choose “Show Panaji, Goa” on the panchang card and open the lesson again.';return}
+ const P=VV_PANCHANG.at(new Date()),ti=Math.floor(P.elong/12),ni=Math.floor(P.sidMoon/(360/27)),ysum=P.sidSun+P.sidMoon,yarc=ysum%360,yi=Math.floor(yarc/(360/27)),ki=Math.floor(P.elong/6),done=pts().log['learn:panchang'];
+ const chip=(a,b)=>`<span class="pjchip"><small>${a}</small><b>${b}</b></span>`;
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">पञ्चाङ्ग</span><p class="note">Jyotisha · Bonus lesson</p><h2>Learn to read the panchang</h2><p class="rmeta">About 8 minutes · built on today’s real sky · 4-question quiz${done?' · <b>completed</b>':''}</p></div>
+ <nav class="rnav" aria-label="Sections">${[['pl-intro','The five limbs'],['pl-sky','Watch the sky'],['pl-yk','Yoga and karana'],['pl-month','Month and year'],['pl-day','Times of the day'],['pl-quiz','Quiz']].map(([a,t])=>`<button class="ghost" data-jump="${a}">${t}</button>`).join('')}</nav>
+ <section id="pl-intro" class="rsec"><p class="rlead">A panchang (<span class="dv">पञ्चाङ्ग</span>, “five limbs”) is the Hindu almanac. For every day it gives five things, all worked out from where the Sun and the Moon are in the sky. Here they are for today, ${pjDate(y,m,d)}, in ${esc(L.name)}:</p>
+  <div class="pjchips">${chip('Tithi',esc(pjTithi(o.tithi[0].i)))}${chip('Vara',o.vara.en)}${chip('Nakshatra',o.nakshatra[0].name.en)}${chip('Yoga',o.yoga[0].name.en)}${chip('Karana',o.karana[0].name.en)}</div>
+  <p class="note">These are the values at sunrise, because a Hindu day runs from one sunrise to the next. Below you will see exactly how each one is found.</p></section>
+ <section id="pl-sky" class="rsec"><h3>1 · Tithi and 2 · Nakshatra: watch the sky</h3>
+  <p><b>Tithi, the lunar day.</b> The Moon moves faster than the Sun. Each time it gets another <b>12°</b> ahead, a new tithi begins: 30 tithis × 12° = 360°, one full lunar month. The first 15 are Shukla (bright, waxing), the next 15 Krishna (dark, waning).</p>
+  <p><b>Nakshatra.</b> The sky is divided into <b>27 star groups</b> of 13°20′ each. The nakshatra is simply the one the Moon is passing through.</p>
+  <div class="pjwheels"><figure><div id="pjWT"></div><figcaption>Tithi wheel: Sun fixed at the top, Moon racing ahead. P = Purnima, A = Amavasya.</figcaption></figure><figure><div id="pjWN"></div><figcaption>Nakshatra wheel: the 27 star groups, starting with Ashwini at the top. Pale disc = Sun.</figcaption></figure></div>
+  <div class="pjslide"><label for="pjS">Move time: <b id="pjSl">now</b></label><input type="range" id="pjS" min="-60" max="60" step="1" value="0"><button type="button" class="ghost" id="pjNow">Back to now</button></div>
+  <p class="rnote" id="pjWork"></p></section>
+ <section id="pl-yk" class="rsec"><h3>3 · Yoga and 4 · Karana</h3><div class="ideas">
+  <div class="idea"><b>Yoga: add the Sun and Moon</b><p>Add the Sun’s and the Moon’s positions and divide by 13°20′. Right now: Sun ${P.sidSun.toFixed(1)}° + Moon ${P.sidMoon.toFixed(1)}° = ${ysum.toFixed(1)}°${ysum>=360?`, minus 360° = ${yarc.toFixed(1)}°`:''}. ${yarc.toFixed(1)} ÷ 13.33 = ${(yarc/(360/27)).toFixed(2)}, so we are in yoga number ${yi+1}: <b>${esc(N.yoga[yi][0])}</b> (<span class="dv">${N.yoga[yi][1]}</span>).</p></div>
+  <div class="idea"><b>Karana: half a tithi</b><p>Each tithi has two halves, so a month has 60 karanas. Right now the Moon is ${P.elong.toFixed(1)}° ahead: ${P.elong.toFixed(1)} ÷ 6 = ${(P.elong/6).toFixed(2)}, karana number ${ki+1} of the month: <b>${esc(pjKar(ki))}</b>. Seven “moving” karanas (Bava to Vishti) repeat eight times, and four fixed ones fill the gaps around Amavasya.</p></div>
+  <div class="idea"><b>5 · Vara: the weekday</b><p>The weekday counts from sunrise, not midnight, and is named after a graha: Ravi (Sun), Soma (Moon), Mangala (Mars), Budha (Mercury), Guru (Jupiter), Shukra (Venus) and Shani (Saturn). Today is <b>${o.vara.en}</b> (<span class="dv">${o.vara.dv}</span>).</p></div></div></section>
+ <section id="pl-month" class="rsec"><h3>The month and the year</h3><div class="ideas">
+  <div class="idea"><b>Amanta and purnimanta</b><p>A lunar month runs from one new moon to the next. In Goa, Maharashtra, Gujarat and South India the month ends at Amavasya (amanta). Most of North India ends it at Purnima (purnimanta), so for half of each month the two systems give different month names.</p></div>
+  <div class="idea"><b>How a month gets its name</b><p>A month is named by the sign the Sun is in when the month begins. Today is ${o.masa.adhika?'Adhika ':''}<b>${esc(o.masa.en)}</b> (<span class="dv">${o.masa.dv}</span>), ${esc(o.paksha)} paksha.</p></div>
+  <div class="idea"><b>Adhika masa, the extra month</b><p>Twelve lunar months are about 11 days shorter than a solar year. When a lunar month passes with no sankranti (the Sun does not change sign), it becomes an extra month, adhika masa. This keeps festivals in their seasons. In 2026, May to June was Adhika Jyeshtha.</p></div>
+  <div class="idea"><b>The year</b><p>The Shaka year begins on Gudi Padwa, Chaitra Shukla Pratipada. It is now Shaka ${o.shaka}, the ${esc(o.samvatsara)} year of the 60-year cycle.</p></div></div></section>
+ <section id="pl-day" class="rsec"><h3>Times of the day</h3><p>Daytime, from sunrise to sunset, is split into 8 equal parts. Depending on the weekday, one part is Rahu Kalam, one Yamaganda and one Gulika: times that tradition avoids for starting new work. Abhijit, around midday, is the 8th of 15 daytime muhurtas.</p>
+  <div class="pjbar">${pjDayBar(o,tz)}</div>
+  <p>Before sunrise comes <b>Brahma muhurta</b> (${pjT(o.brahma[0],tz)} – ${pjT(o.brahma[1],tz)} today), traditionally the best time to study, chant and meditate.</p>
+  <div class="rtry"><h3>Try it: predict tomorrow</h3><p>Tomorrow, before you open the panchang card, guess the tithi. Usually it is the next one, but not always: when a tithi is short it can start and end between two sunrises and is skipped (kshaya), and a long one can cover two sunrises and repeat (vriddhi). Spot one and you are reading the panchang like a jyotishi!</p></div></section>
+ <section id="pl-quiz" class="rsec"><h3>Check your understanding</h3><div id="pjq"></div></section>
+ <div class="rend"><button class="ghost" id="pjToCard">Back to today’s panchang</button><button id="pjToJy">The Jyotisha path →</button></div>`;
+ rdBody.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({block:'start',behavior:'smooth'})});
+ const sky=()=>{const t=new Date(Date.now()+pjOff*6*3600e3),Q=VV_PANCHANG.at(t),c=Math.floor(Q.elong/12),n=Math.floor(Q.sidMoon/(360/27));
+  document.getElementById('pjWT').innerHTML=pjWheelT(Q);document.getElementById('pjWN').innerHTML=pjWheelN(Q);
+  document.getElementById('pjSl').textContent=pjOff===0?'now':(pjOff>0?'+':'−')+(Math.abs(pjOff)>=4?Math.floor(Math.abs(pjOff)/4)+' d ':'')+(Math.abs(pjOff)%4?Math.abs(pjOff)%4*6+' h':'')+' · '+pjT(t,tz,true);
+  document.getElementById('pjWork').innerHTML=`${pjOff===0?'Right now':'At that time'} the Moon is <b>${Q.elong.toFixed(1)}°</b> ahead of the Sun. ${Q.elong.toFixed(1)} ÷ 12 = ${(Q.elong/12).toFixed(2)}, so ${c} tithi${c===1?' is':'s are'} complete and we are in tithi ${c+1}: <b>${esc(pjTithi(c))}</b>. The Moon is at ${Q.sidMoon.toFixed(1)}° among the stars: ${Q.sidMoon.toFixed(1)} ÷ 13.33 = ${(Q.sidMoon/(360/27)).toFixed(2)}, nakshatra ${n+1}: <b>${esc(N.nak[n][0])}</b>.${pjOff===0&&c!==o.tithi[0].i&&o.tithi[0].end?` (At sunrise it was ${esc(pjTithi(o.tithi[0].i))}; that tithi ended at ${pjT(o.tithi[0].end,tz)}. The panchang card always shows the tithi at sunrise.)`:''}`};
+ const S2=document.getElementById('pjS');S2.oninput=()=>{pjOff=+S2.value;sky()};document.getElementById('pjNow').onclick=()=>{pjOff=0;S2.value=0;sky()};sky();
+ const quiz=()=>{const box=document.getElementById('pjq'),n=Object.keys(pjQ).length,sc=PJQ.filter((q,i)=>pjQ[i]===q.a).length;
+  box.innerHTML=PJQ.map((q,i)=>{const a=pjQ[i];return `<div class="rqq"><p class="rqt">${i+1}. ${esc(q.q)}</p><div class="opts">${q.o.map((x,j)=>`<button class="opt${a!=null&&j===q.a?' ok':a===j?' no':''}" data-q="${i}" data-j="${j}" ${a!=null?'disabled':''}>${esc(x)}</button>`).join('')}</div>${a!=null?`<p class="note" style="margin:8px 0 0"><b style="color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'Correct.':'Not quite.'}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')+(n===PJQ.length?`<div class="rdone"><b>${sc} of ${PJQ.length} correct.</b> ${sc===PJQ.length?'Excellent: you can read a panchang!':'Well done for finishing.'} <button class="ghost" id="pjAgain" style="margin-left:6px;min-height:38px;padding:8px 14px">Try the quiz again</button></div>`:'');
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{pjQ[+b.dataset.q]=+b.dataset.j;if(Object.keys(pjQ).length===PJQ.length){const s3=PJQ.filter((q,i)=>pjQ[i]===q.a).length;award('learn:panchang',5+3*s3,'for learning the panchang')}quiz()});
+  const ag=document.getElementById('pjAgain');if(ag)ag.onclick=()=>{pjQ={};quiz()}};quiz();
+ document.getElementById('pjToCard').onclick=closeReader;document.getElementById('pjToJy').onclick=()=>go('learn-jyotisha');
+ document.getElementById('rdClose').focus()}
 function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj)){el.insertAdjacentHTML('afterbegin',`<div class="aajc pj pjflat" id="pjCard">${pjHTML()}</div>`);pjFill(el);return}backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
@@ -896,7 +983,7 @@ function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 async function loadSub(id){if(libCache[id])return libCache[id];const r=await fetch('content/'+id+'.json');if(!r.ok)throw new Error(r.status);return libCache[id]=await r.json()}
 function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${rng(NP(sid)).map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}" ${open?`data-go="${k}"`:'disabled'} aria-label="Part ${p}${done?', completed':open?'':', locked'}"><b>${done?'✓':open?p:'🔒'}</b><span>${p===1?'Intro':`<i class="lg">Part </i>${p}`}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
 async function openReader(id){
- const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>NP(sid))return;rdId=id;rdQ={};
+ const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>NP(sid))return;rdId=id;rdQ={};document.getElementById('rdClose').textContent='← Subjects';
  if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
  window.VV_HUSH&&window.VV_HUSH();
  const s=S[sid],k=K[s.k];
@@ -922,8 +1009,9 @@ function renderWall(d){const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k];
  document.getElementById('wG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();
  document.getElementById('wO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open()}
 function wirePath(){rdBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('learn-'+b.dataset.go))}
-function closeReader(){if(rd.hidden)return;window.VV_HUSH();rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
- if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'','#subjects')}catch(e){}}
+function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj';window.VV_HUSH();rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
+ if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'',wasPj?'#aaj':'#subjects')}catch(e){}}
+ if(wasPj){show('aaj');const c=document.querySelector('#aajP #pjCard')||document.getElementById('shishya');c.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});return}
  const el=document.getElementById('subjects');el.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.getElementById('rdClose').onclick=closeReader;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
@@ -940,7 +1028,7 @@ function renderReader(d){
  <section id="r-guru" class="rsec" hidden><h3>Video lessons from your guru</h3><div class="vgrid" id="rVids"></div></section>
  <section id="r-ideas" class="rsec"><h3>Key ideas</h3><div class="ideas">${d.ideas.map(x=>`<div class="idea"><b>${esc(x.t)}</b><p>${esc(x.b)}</p></div>`).join('')}</div></section>
  <section id="r-ex" class="rsec"><h3>${esc(d.example.t)}</h3><figure class="rex">${d.example.dv?`<p class="dv rsl">${esc(d.example.dv)}</p>`:''}${d.example.ro?`<p class="rro">${esc(d.example.ro)}</p>`:''}<p>${esc(d.example.b)}</p></figure></section>
- <section id="r-try" class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p></div></section>
+ <section id="r-try" class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p>${sid==='jyotisha'&&(p===1||p===6)?`<p style="margin:12px 0 0"><a class="btn" href="#learn-panchang">📖 Bonus lesson: Learn to read the panchang</a></p>`:''}</div></section>
  <section id="r-quiz" class="rsec"><h3>Check your understanding</h3><div id="rq"></div></section>
  ${d.deeper?`<section id="r-more" class="rsec"><h3>Go deeper</h3><p class="note" style="margin-top:0">Parts 2 onwards of this subject go deeper in the app, through the Prarambha, Madhyama and Uttama tracks. Beyond that, explore these:</p><ul class="rmore">${d.deeper.map(x=>`<li><b>${esc(x.t)}</b><span>${esc(x.b)}</span></li>`).join('')}</ul></section>`:''}
  <div class="rend"><button class="ghost" id="rdBack">All subjects</button>${nextBtn}</div>`;

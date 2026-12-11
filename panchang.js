@@ -101,5 +101,7 @@
     var nmu = (rise.date - prevSet.date) / 15; out.brahma = [new Date(R - 2 * nmu), new Date(R - nmu)];
     return out;
   }
-  window.VV_PANCHANG = { compute: compute, ayanamsa: ayanamsa };
+  // positions at any moment, for the lesson: elongation and sidereal (Lahiri) longitudes in degrees
+  function at(date) { var t = A.MakeTime(date); return { elong: elong(t), sidMoon: sidMoon(t), sidSun: sidSun(t), ayanamsa: ayanamsa(t), phase: A.MoonPhase(date) }; }
+  window.VV_PANCHANG = { compute: compute, ayanamsa: ayanamsa, at: at, names: T };
 })();
