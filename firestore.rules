@@ -136,5 +136,34 @@ service cloud.firestore {
         || (resource.data.batch != '' && teaches(resource.data.batch))
         || (resource.data.batch == '' && isGuru() && resource.data.subject in guruDoc().subjects);
     }
+
+    // Anonymous interest counters: day totals only (no user or device ids). Anyone may add 1 to 20 to a known counter; only the Acharya reads them.
+    match /stats/{id} {
+      function statKeys() { return [
+        'visit', 'visit-new', 'visit-m', 'visit-d', 'visit-signed', 'src-google', 'src-whatsapp', 'src-facebook',
+        'src-instagram', 'src-youtube', 'src-direct', 'src-other', 'tab-aaj', 'tab-pariksha', 'tab-foundation', 'tab-sadhana',
+        'tab-recite', 'tab-guru', 'sub-veda', 'sub-sanskrit', 'sub-jyotisha', 'sub-ganita', 'sub-ayurveda', 'sub-yoga',
+        'sub-dhanurveda', 'sub-artha', 'sub-dharma', 'sub-itihasa', 'sub-darshana', 'sub-kavya', 'sub-sangeeta', 'sub-natya',
+        'sub-vastu', 'quiz-done', 'ep-read-ramayana', 'ep-read-mahabharata', 'ep-read-panchatantra', 'ep-watch-ramayana', 'ep-watch-mahabharata', 'ep-watch-panchatantra',
+        'ep-listen-ramayana', 'ep-listen-mahabharata', 'ep-listen-panchatantra', 'ep-done', 'riddle', 'pj-card', 'pj-learn', 'pj-quiz',
+        'pj-myloc', 'sl-story', 'sl-riddle', 'sl-shloka', 'sl-pj', 'sl-learn', 'pf-start', 'pf-finish',
+        'enroll-start', 'enroll-finish', 'signin-open', 'recite-try', 'sadhana', 'fnd', 'mins', 'stay-1',
+        'stay-3', 'stay-10', 'stay-30', 'want-veda', 'want-sanskrit', 'want-jyotisha', 'want-ganita', 'want-ayurveda',
+        'want-yoga', 'want-dhanurveda', 'want-artha', 'want-dharma', 'want-itihasa', 'want-darshana', 'want-kavya', 'want-sangeeta',
+        'want-natya', 'want-vastu', 'int-veda', 'int-sanskrit', 'int-jyotisha', 'int-ganita', 'int-ayurveda', 'int-yoga',
+        'int-dhanurveda', 'int-artha', 'int-dharma', 'int-itihasa', 'int-darshana', 'int-kavya', 'int-sangeeta', 'int-natya',
+        'int-vastu', 'not-veda', 'not-sanskrit', 'not-jyotisha', 'not-ganita', 'not-ayurveda', 'not-yoga', 'not-dhanurveda',
+        'not-artha', 'not-dharma', 'not-itihasa', 'not-darshana', 'not-kavya', 'not-sangeeta', 'not-natya', 'not-vastu']; }
+      function okKey(k) { return k in statKeys() || (k.matches('[a-z0-9-]+@[cta]') && k.split('@')[0] in statKeys()); }
+      allow read: if isAdmin();
+      allow create: if id.matches('20[0-9]{2}-[01][0-9]-[0-3][0-9]_[a-z0-9@-]{2,40}')
+        && request.resource.data.keys().hasOnly(['d', 'k', 'n'])
+        && request.resource.data.d == id.split('_')[0] && request.resource.data.k == id.split('_')[1]
+        && okKey(request.resource.data.k)
+        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 20;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n is int && request.resource.data.n - resource.data.n >= 1 && request.resource.data.n - resource.data.n <= 20;
+      allow delete: if isAdmin();
+    }
   }
 }

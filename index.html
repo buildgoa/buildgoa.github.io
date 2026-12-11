@@ -486,6 +486,11 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 .pjslide{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pjslide label{flex:1 1 100%;font-size:14.5px}.pjslide input{flex:1 1 200px;min-height:44px;accent-color:var(--kc)}.pjslide button{min-height:44px}
 .pjbar{margin:12px 0}.pjbar svg{width:100%;height:auto;display:block}
 .pjlearn{margin:12px 0 0}.pjlearn .btn{min-height:44px;display:inline-flex;align-items:center}
+.istat{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.istat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.istat b{display:block;font-size:24px}.istat span{font-size:13px;color:var(--mute,#5b6b62)}
+@media(max-width:600px){.istat{grid-template-columns:repeat(2,1fr)}}
+.idays{display:flex;align-items:flex-end;gap:3px;height:120px;padding:8px 0;border-bottom:1px solid var(--line)}.idays span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}.idays i{display:block;width:100%;max-width:26px;background:var(--saf,#d6ae5c);border-radius:4px 4px 0 0;min-height:2px}.idays small{font-size:10px;color:var(--mute,#5b6b62);margin-top:3px}
+.itab{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14.5px}.itab th,.itab td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.itab thead th{font-size:13px;color:var(--mute,#5b6b62);font-weight:600}.itab td{font-variant-numeric:tabular-nums}
+.iscroll{overflow-x:auto}.ibar{display:block;min-width:70px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--saf,#d6ae5c)}
 </style>
 <div class="tabbar" id="tabbar" role="navigation" aria-label="Quick menu">
  <a href="#top" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.7h4.4v-5.6h3.6v5.6h4.4V9"/></svg><span>Home</span></a>
@@ -508,6 +513,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="app.js?v=19" defer></script>
+<script src="app.js?v=20" defer></script>
 </body>
 </html>
