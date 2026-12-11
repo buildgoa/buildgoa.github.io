@@ -1085,7 +1085,7 @@ addEventListener('hashchange',tbSync);tbSync();
   const ft=dt=>{if(!dt)return '—';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return h+':'+mi+' '+ap};
   const t=o.tithi[0].name,tn=t.en==='Purnima'||t.en==='Amavasya'?t.en:t.paksha+' '+t.en,nk=o.nakshatra[0],yg=o.yoga[0],te=o.tithi[0].end,nr=o.nextRise.getTime();
   const till=x=>!x.end||x.end.getTime()>=nr?'all day':'till '+ft(x.end);
-  return `<a class="as apj" href="#aaj" data-go="panchang" role="group" aria-roledescription="slide" aria-label="Today’s panchang, ${pjA.date}: ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjdate">${pjA.date}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="acta">Full panchang →</span></span></a>`}
+  return `<div class="as apj" role="group" aria-roledescription="slide" aria-label="Today’s panchang, ${pjA.date}: ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjdate">${pjA.date}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="apjcta"><button type="button" class="apjb" data-pj="card">Full panchang →</button><button type="button" class="apjb apjl" data-pj="learn">📖 Learn to read it</button></span></span></div>`}
  const all=()=>[...box.querySelectorAll('.as')];
  function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
  function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
@@ -1099,6 +1099,10 @@ addEventListener('hashchange',tbSync);tbSync();
    if(g==='recite'){go('recite');return}
    const jump=()=>setTimeout(()=>{const c=document.querySelector(g==='story'?'#aajP .epic':g==='panchang'?'#aajP #pjCard':'#aajP [data-dr]');const t=c&&c.closest('.aajc');if(t)t.scrollIntoView({block:'start',behavior:'instant'})},60);
    if(location.hash==='#aaj'){go('aaj');jump()}else{addEventListener('hashchange',jump,{once:true});go('aaj')}});
+  box.querySelectorAll('[data-pj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();stop();
+   if(b.dataset.pj==='learn'){go('learn-panchang');return}
+   const j=()=>setTimeout(()=>{const c=document.querySelector('#aajP #pjCard');if(c)c.scrollIntoView({block:'start',behavior:'instant'})},60);
+   if(location.hash==='#aaj'){go('aaj');j()}else{addEventListener('hashchange',j,{once:true});go('aaj')}});
   W.classList.add('live');showI(i>=a.length?0:i);tick();addPanch()}
  // the panchang slide: engine loads after the page is idle, then the slide is slipped in second
  function addPanch(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');if(pjKey===key)return;pjKey=key;
