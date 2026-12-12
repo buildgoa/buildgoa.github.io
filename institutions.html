@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For schools and colleges · Vidyavana</title>
+<meta name="description" content="Vidyavana for schools and colleges: engaging Indian Knowledge Systems lessons, a riddle-based path finder to group students, and daily content for assembly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f4,#0b1813);--ink:light-dark(#13221c,#eee8db);--mut:light-dark(#5b6a62,#9fb1a6);--card:light-dark(#ffffff,#10211a);--line:light-dark(#e4ddcd,#22362d);--saf2:light-dark(#f2ede1,#11221b);--safT:light-dark(#86601c,#d8ab52);--vana:#0f2a22;--gold:#d6ae5c;--btn:light-dark(#0f2a22,#d6ae5c);--btnInk:light-dark(#f6f1e6,#13221c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .45em;text-wrap:balance}
+a{color:var(--safT)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+.note{color:var(--mut)}
+header.top{background:var(--vana);color:#f6f1e6}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{color:#f6f1e6;text-decoration:none;font:22px Marcellus,serif;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;font-family:"Tiro Devanagari Sanskrit",serif;color:var(--gold);font-size:26px}
+.top a.back{color:var(--gold);text-decoration:none;font-size:15px}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#1d4a3b 0%,var(--vana) 60%);color:#f6f1e6;padding:56px 0 64px}
+.hero .eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6.4vw,58px);max-width:17ch}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#cfdad3;max-width:56ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.gold{background:var(--gold);color:#13221c}
+.btn.line{border-color:rgba(214,174,92,.6);color:#f6f1e6}
+.btn.dark{background:var(--btn);color:var(--btnInk)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:40px;max-width:720px}
+.facts div{border:1px solid rgba(214,174,92,.3);border-radius:16px;padding:14px 16px}
+.facts b{display:block;font:30px Marcellus,serif;color:var(--gold)}
+.facts span{font-size:14px;color:#b9c8bf}
+section{padding:56px 0}
+section.alt{background:var(--saf2)}
+section h2{font-size:clamp(28px,4.4vw,40px)}
+.sub{max-width:62ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;position:relative}
+.card .ic{font:30px "Tiro Devanagari Sanskrit",serif;color:var(--safT);line-height:1;margin-bottom:10px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0 0 10px}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:var(--saf2);color:var(--safT);border:1px solid var(--line);margin-bottom:10px}
+.card.k1{border-top:4px solid #b8341f}.card.k2{border-top:4px solid #7a3e9d}.card.k3{border-top:4px solid #1c3a6b}.card.k4{border-top:4px solid #2a6b44}.card.k5{border-top:4px solid #b0802a}.card.k6{border-top:4px solid #2a7a82}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why div{border-left:3px solid var(--gold);padding:4px 0 4px 16px}
+.why b{display:block;font:20px Marcellus,serif;margin-bottom:4px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--vana);color:var(--gold);font:18px Marcellus,serif;margin-bottom:10px}
+ol.steps b{display:block;font-size:18px;margin-bottom:4px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);box-shadow:0 18px 40px -24px rgba(15,42,34,.4)}
+.plan h3{font-size:22px;margin-bottom:2px}.plan .tag{align-self:flex-start}
+.plan .price{font:26px Marcellus,serif;margin:8px 0 2px}
+.plan .per{font-size:14px;color:var(--mut);margin:0 0 12px}
+.plan ul{padding-left:18px;margin:0 0 16px;flex:1}.plan li{margin:4px 0}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.safe li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.safe b{display:block}
+.cta{background:var(--vana);color:#f6f1e6;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:18px}
+.cta h2{color:#f6f1e6}
+.cta p{color:#cfdad3;margin:0;max-width:60ch}
+footer{background:var(--vana);color:#a9bcb1;padding:36px 0;font-size:15px}
+footer a{color:var(--gold);display:inline-block;padding:8px 6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./"><i>वि</i>Vidyavana</a><a class="back" href="./">← Back to Vidyavana</a></div></header>
+
+<div class="hero"><div class="wrap">
+<p class="eyebrow">For schools and colleges</p>
+<h1>Indian Knowledge Systems your students will enjoy</h1>
+<p class="lead">Ready-made lessons, riddles and stories across 15 traditional subjects, a fair way to group students, and something fresh for every morning assembly. Built for NEP 2020 classrooms.</p>
+<div class="btns"><a class="btn gold" id="ctaTop" href="#contact">Request a free pilot</a><a class="btn line" href="./">See it live</a></div>
+<div class="facts">
+<div><b>15</b><span>subjects, from Veda to Arthashastra</span></div>
+<div><b>8</b><span>parts per subject, each with a quiz</span></div>
+<div><b>6</b><span>kulas for grouping students</span></div>
+<div><b>54</b><span>story episodes with video and audio</span></div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Why schools and colleges need this now</h2>
+<p class="sub note">Indian Knowledge Systems are now part of every level of education, but most institutions do not have engaging material or trained teachers for them yet.</p>
+<div class="why">
+<div><b>Colleges</b>UGC asks every UG and PG student to earn at least 5% of their credits in IKS courses.</div>
+<div><b>Schools</b>NEP 2020 brings IKS into school education, and the new CBSE scheme reaches Class 9 from 2026-27.</div>
+<div><b>Teachers</b>Our lessons come ready to teach, with quizzes and answers, so no special training is needed to start.</div>
+<div><b>Students</b>Riddles, stories and daily challenges hold attention far better than textbook chapters.</div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>What we offer</h2>
+<p class="sub note">Choose one or combine them. Every product runs in a browser on any phone, tablet, laptop or classroom screen.</p>
+<div class="grid">
+<div class="card k1"><div class="ic">ज्ञान</div><span class="tag">Main product</span><h3>IKS Classroom</h3><p>The full Vidyavana course for your students, with a dashboard for teachers.</p><ul><li>15 subjects, 8 parts each, with quizzes</li><li>Ramayana, Mahabharata and Panchatantra stories</li><li>Class progress reports for teachers</li></ul></div>
+<div class="card k2"><div class="ic">मार्ग</div><span class="tag">Unique to Vidyavana</span><h3>Path Finder for schools</h3><p>A 12-minute riddle test that shows each student's strengths and interests.</p><ul><li>Groups students into houses, clubs or sections</li><li>Weighs ability, speed and curiosity</li><li>Report for each class and each student</li></ul></div>
+<div class="card k3"><div class="ic">आज</div><h3>Daily content for assembly</h3><p>Today's panchang, a riddle, a shloka and a story, on your website or assembly screen.</p><ul><li>Accurate panchang for your town</li><li>One line to add to your website</li><li>Changes every day by itself</li></ul></div>
+<div class="card k4"><div class="ic">ॐ</div><h3>Recitation practice</h3><p>Students recite a shloka and see at once which words they missed.</p><ul><li>For Sanskrit classes and pathshalas</li><li>Students practise at home</li><li>No recordings of children are kept</li></ul></div>
+<div class="card k5"><div class="ic">गुरु</div><h3>Your own gurukul</h3><p>The whole platform under your institution's name, for gurukuls, trusts and school chains.</p><ul><li>Your name and colours</li><li>Your gurus, batches and live classes</li><li>Setup and support from our team</li></ul></div>
+<div class="card k6"><div class="ic">पञ्चाङ्ग</div><span class="tag">Coming soon</span><h3>Panchang API</h3><p>For app makers and websites that need an accurate daily panchang.</p><ul><li>Tithi, nakshatra, yoga, karana and muhurtas</li><li>Any place in India</li><li>Simple keys and monthly plans</li></ul></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>How a pilot works</h2>
+<p class="sub note">Try Vidyavana with one class for a month at no cost. Pilot places for the 2027 session are limited.</p>
+<ol class="steps">
+<li><b>Talk to us</b>A short call or visit to understand your classes and goals.</li>
+<li><b>One class, one month</b>Your students use Vidyavana and take the Path Finder test.</li>
+<li><b>See the results</b>You get class reports and teachers' feedback in writing.</li>
+<li><b>Choose a plan</b>Continue with a yearly plan for the classes you choose.</li>
+</ol>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Plans</h2>
+<p class="sub note">Simple yearly plans, priced per student. We share a quote for your institution after the pilot.</p>
+<div class="plans">
+<div class="plan"><h3>School</h3><p class="price">Per student</p><p class="per">yearly licence</p><ul><li>IKS Classroom</li><li>Path Finder once a year</li><li>Daily content for assembly</li><li>Teacher dashboard and reports</li></ul><a class="btn dark plan-cta" href="#contact" data-plan="School">Ask for a quote</a></div>
+<div class="plan best"><span class="tag">Popular for NEP</span><h3>College</h3><p class="price">Per student</p><p class="per">per course</p><ul><li>IKS elective content and quizzes</li><li>Fits UGC's IKS credit rule</li><li>Recitation practice</li><li>Reports for the IKS cell</li></ul><a class="btn dark plan-cta" href="#contact" data-plan="College">Ask for a quote</a></div>
+<div class="plan"><h3>Gurukul or trust</h3><p class="price">Setup + yearly</p><p class="per">support</p><ul><li>Your own gurukul platform</li><li>Your gurus and batches</li><li>Live classes and recitation</li><li>Setup and training</li></ul><a class="btn dark plan-cta" href="#contact" data-plan="Gurukul or trust">Ask for a quote</a></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Children's safety and privacy</h2>
+<p class="sub note">Vidyavana is designed for India's Digital Personal Data Protection Act.</p>
+<ul class="safe">
+<li><b>Student codes, not names</b>Your school keeps the list of names; we work with codes.</li>
+<li><b>No tracking of children</b>No advertising, no profiling, no selling of data.</li>
+<li><b>Data kept in India</b>Stored in Mumbai, and deleted when the contract ends.</li>
+<li><b>Written agreement</b>A data processing agreement is signed with every institution.</li>
+</ul>
+</div></section>
+
+<section id="contact" style="padding-top:8px"><div class="wrap">
+<div class="cta">
+<h2>Bring Vidyavana to your institution</h2>
+<p>Write to us with your institution's name, city, number of students and the classes you have in mind. We will get back to you quickly.</p>
+<div class="btns"><a class="btn gold" id="mailBtn" href="mailto:contact@vidyavanagurukul.in">Email us</a></div>
+<p style="font-size:15px">contact@vidyavanagurukul.in</p>
+</div>
+</div></section>
+
+<footer><div class="wrap"><p class="dv" style="font-size:22px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0">Vidyavana Online Gurukul · <a href="./">Home</a> · <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms of use</a></p></div></footer>
+
+<script>
+(function(){
+  var mail='contact@vidyavanagurukul.in';
+  function link(plan){
+    var s='Vidyavana for institutions'+(plan?': '+plan+' plan':': pilot request');
+    var b='Institution name:\nCity:\nNumber of students:\nClasses or courses:\nContact person and phone:\n\nWhat we would like:\n';
+    return 'mailto:'+mail+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);
+  }
+  document.getElementById('mailBtn').href=link('');
+  document.querySelectorAll('.plan-cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();location.href=link(a.dataset.plan);});});
+})();
+</script>
+</body>
+</html>
