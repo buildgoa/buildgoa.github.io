@@ -92,7 +92,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#aaj">Today</a><a href="#katha">Stories</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a><a href="institutions.html">For schools</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#aaj">Today</a><a href="#katha">Stories</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a><a href="institutions.html">For schools</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -165,7 +165,19 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 .lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
 .lv div{border-top:1px solid var(--saf);padding:14px 4px 0}.lv b{font:400 19px Marcellus,serif}
 </style>
-<section class="band" id="kulas" style="background:var(--saf2)"><div class="wrap">
+<section class="band" id="shishya"><div class="wrap">
+ <h2>Shishya space</h2>
+ <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
+ <p id="guestNote" class="gnote" hidden>Sign in free (Google, an email link or a +91 mobile OTP) to unlock every part of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
+ <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
+ <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
+ <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
+ <div data-panel="recite" id="recite" hidden><p class="lead">Recite aloud and the page listens, or write the shloka from memory. Words you missed are marked so you know what to practise.</p><div class="panel" id="rec"></div></div>
+ <div data-panel="guru" id="guru" hidden><p class="lead">Your batch, your guru, your class link and the guru's latest feedback on your progress.</p><div class="panel" id="gur"></div></div>
+</div></section>
+<section class="band" id="kulas"><div class="wrap">
  <h2>Six kulas, three batches</h2>
  <p class="lead">After the test, each student joins the kula of the subject where their ability and interest are strongest together. Inside each kula, students are placed in a batch by their overall score.</p>
  <div class="kulas" id="kulaGrid"></div>
@@ -221,18 +233,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .big{font:800 clamp(34px,7vw,52px)/1 Marcellus,serif}
 .note{font-size:14px;color:var(--mut)}
 </style>
-<section class="band" id="shishya"><div class="wrap">
- <h2>Shishya space</h2>
- <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
- <p id="guestNote" class="gnote" hidden>Sign in free (Google, an email link or a +91 mobile OTP) to unlock every part of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
- <div class="tabs" role="tablist" id="tabs"></div>
- <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
- <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
- <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
- <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
- <div data-panel="recite" id="recite" hidden><p class="lead">Recite aloud and the page listens, or write the shloka from memory. Words you missed are marked so you know what to practise.</p><div class="panel" id="rec"></div></div>
- <div data-panel="guru" id="guru" hidden><p class="lead">Your batch, your guru, your class link and the guru's latest feedback on your progress.</p><div class="panel" id="gur"></div></div>
-</div></section>
+
 
 <style>
 #acharya{background:var(--saf2)}
@@ -558,6 +559,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="app.js?v=27" defer></script>
+<script src="app.js?v=28" defer></script>
 </body>
 </html>

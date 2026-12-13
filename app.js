@@ -519,7 +519,7 @@ async function useStore(d,u){
   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
  }else if(!guru)acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
  if(prog.kula&&curTab==='pariksha'&&!/^#(pariksha|direct)$/.test(location.hash))curTab='aaj';
- draw();drawSubs();show(curTab);drawDesk();
+ draw();drawSubs();show(curTab);drawDesk();orderHome();
  if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
  if(me&&!kp.hidden&&kpBody.querySelector('.kgate'))kpOpen(kpCur,false);
 }
@@ -1194,7 +1194,8 @@ function drawQuiz(d){
 }
 
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
-draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
+function orderHome(){const sh=document.getElementById('shishya'),su=document.getElementById('subjects'),ku=document.getElementById('kulas');if(!sh||!su||!ku)return;if(scrollY>300&&orderHome.done)return;orderHome.done=1;if(prog.kula){if(su.previousElementSibling!==sh&&sh.nextElementSibling!==su)su.before(sh)}else if(sh.nextElementSibling!==ku)ku.before(sh);let i=0;document.querySelectorAll('section.band').forEach(b=>{if(['subjects','kulas','shishya','acharya'].includes(b.id)){b.style.background=i%2?'var(--saf2)':'';i++}})}
+orderHome();draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
 
 /* ---- bottom toolbar (phones): mark the current place, dot on Today until the riddle is answered ---- */
 function tbSync(){const T=document.getElementById('tabbar');if(!T)return;const h=location.hash.slice(1);
