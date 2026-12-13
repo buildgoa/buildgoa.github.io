@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="img/logo-192.png?v=3"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><meta property="og:image" content="https://vidyavanagurukul.in/img/og-image.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us · Vidyavana Online Gurukul</title>
+<meta name="description" content="Vidyavana Online Gurukul is a social initiative to share the sacred, ancient knowledge of India with children and people around the world, founded and funded by Goan entrepreneur and social worker Shri Chetan Salelkar.">
+<meta property="og:title" content="About Vidyavana Online Gurukul">
+<meta property="og:description" content="A social initiative to share India's sacred, ancient knowledge with children and people around the world.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f4,#0b1813);--ink:light-dark(#13221c,#eee8db);--mut:light-dark(#5b6a62,#9fb1a6);--card:light-dark(#ffffff,#10211a);--line:light-dark(#e4ddcd,#22362d);--saf2:light-dark(#f2ede1,#11221b);--safT:light-dark(#86601c,#d8ab52);--vana:#0f2a22;--gold:#d6ae5c;--btn:light-dark(#0f2a22,#d6ae5c);--btnInk:light-dark(#f6f1e6,#13221c)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .45em;text-wrap:balance}
+a{color:var(--safT)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.dv{font-family:"Tiro Devanagari Sanskrit",serif}
+.note{color:var(--mut)}
+header.top{background:var(--vana);color:#f6f1e6}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{color:#f6f1e6;text-decoration:none;font:22px Marcellus,serif;display:flex;align-items:center;gap:10px}
+.brand i{font-style:normal;font-family:"Tiro Devanagari Sanskrit",serif;color:var(--gold);font-size:26px}
+.top a.back{color:var(--gold);text-decoration:none;font-size:15px}
+.hero{background:radial-gradient(120% 90% at 85% 0%,#1d4a3b 0%,var(--vana) 60%);color:#f6f1e6;padding:56px 0 64px}
+.hero .eyebrow{color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600;margin:0 0 10px}
+.hero h1{font-size:clamp(34px,6.4vw,58px);max-width:17ch}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);color:#cfdad3;max-width:56ch;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn.gold{background:var(--gold);color:#13221c}
+.btn.line{border-color:rgba(214,174,92,.6);color:#f6f1e6}
+.btn.dark{background:var(--btn);color:var(--btnInk)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:40px;max-width:720px}
+.facts div{border:1px solid rgba(214,174,92,.3);border-radius:16px;padding:14px 16px}
+.facts b{display:block;font:30px Marcellus,serif;color:var(--gold)}
+.facts span{font-size:14px;color:#b9c8bf}
+section{padding:56px 0}
+section.alt{background:var(--saf2)}
+section h2{font-size:clamp(28px,4.4vw,40px)}
+.sub{max-width:62ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;position:relative}
+.card .ic{font:30px "Tiro Devanagari Sanskrit",serif;color:var(--safT);line-height:1;margin-bottom:10px}
+.card h3{font-size:22px;margin-bottom:6px}
+.card p{margin:0 0 10px}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;background:var(--saf2);color:var(--safT);border:1px solid var(--line);margin-bottom:10px}
+.card.k1{border-top:4px solid #b8341f}.card.k2{border-top:4px solid #7a3e9d}.card.k3{border-top:4px solid #1c3a6b}.card.k4{border-top:4px solid #2a6b44}.card.k5{border-top:4px solid #b0802a}.card.k6{border-top:4px solid #2a7a82}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.why div{border-left:3px solid var(--gold);padding:4px 0 4px 16px}
+.why b{display:block;font:20px Marcellus,serif;margin-bottom:4px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--vana);color:var(--gold);font:18px Marcellus,serif;margin-bottom:10px}
+ol.steps b{display:block;font-size:18px;margin-bottom:4px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);box-shadow:0 18px 40px -24px rgba(15,42,34,.4)}
+.plan h3{font-size:22px;margin-bottom:2px}.plan .tag{align-self:flex-start}
+.plan .price{font:26px Marcellus,serif;margin:8px 0 2px}
+.plan .per{font-size:14px;color:var(--mut);margin:0 0 12px}
+.plan ul{padding-left:18px;margin:0 0 16px;flex:1}.plan li{margin:4px 0}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.safe li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.safe b{display:block}
+.cta{background:var(--vana);color:#f6f1e6;border-radius:28px;padding:clamp(24px,4vw,44px);display:grid;gap:18px}
+.cta h2{color:#f6f1e6}
+.cta p{color:#cfdad3;margin:0;max-width:60ch}
+footer{background:var(--vana);color:#a9bcb1;padding:36px 0;font-size:15px}
+footer a{color:var(--gold);display:inline-block;padding:8px 6px}
+.brand .blogo{width:44px;height:44px;border-radius:50%;flex:none;display:block;box-shadow:0 0 0 1px rgba(214,174,92,.5)}@media (max-width:640px){.brand .blogo{width:38px;height:38px}}
+
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.vm>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;position:relative;overflow:hidden}
+.vm>div::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#1c8a3e,var(--gold))}
+.vm h3{font-family:Marcellus,serif;font-weight:400;font-size:22px;margin:4px 0 8px}
+.vm .dvh{font-family:"Tiro Devanagari Sanskrit",serif;color:var(--safT);font-size:18px;margin:0}
+.vm p{margin:0;color:var(--ink);line-height:1.6}
+.founder{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start;margin-top:22px}
+@media (max-width:700px){.founder{grid-template-columns:1fr;justify-items:center;text-align:left}}
+.fmed{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d4a35,#0b221a);border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(214,174,92,.18);display:grid;place-items:center;color:var(--gold);font:56px Marcellus,serif;letter-spacing:2px}
+.fmed img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.fname{font-family:Marcellus,serif;font-size:30px;margin:0}
+.frole{color:var(--safT);font-weight:600;margin:4px 0 14px}
+.founder p{line-height:1.7;margin:0 0 12px}
+.tl{list-style:none;padding:0;margin:18px 0 0;border-left:2px solid var(--gold)}
+.tl li{position:relative;padding:0 0 14px 20px;line-height:1.55}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--bg)}
+.tl b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:17px}
+.fund{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#0f2a22,#1d4a35);color:#f6f1e6;border-radius:20px;padding:24px 26px;margin-top:8px}
+.fund .big{font:44px "Tiro Devanagari Sanskrit",serif;color:var(--gold);flex:none}
+.fund p{margin:0;line-height:1.65}
+.fund h2{color:#f6f1e6;margin:0 0 6px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;line-height:1.55}
+.vals b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-bottom:4px}
+.heroimg{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:block}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><a class="back" href="./">← Back to Vidyavana</a></div></header>
+
+<div class="hero"><div class="wrap" style="text-align:center">
+<img class="heroimg" src="img/logo-512.png?v=3" alt="Vidyavana logo: a banyan tree growing from an open book">
+<p class="eyebrow">About us</p>
+<h1 style="margin-left:auto;margin-right:auto">Sharing India’s sacred knowledge with every child</h1>
+<p class="lead" style="margin-left:auto;margin-right:auto">Vidyavana Online Gurukul is a social initiative. Its purpose is to bring the ancient wisdom of India to children and people everywhere, in a way that is joyful, simple and true to the tradition.</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>Our vision and mission</h2>
+<div class="vm">
+<div><p class="dvh">दृष्टिः</p><h3>Vision</h3><p>A world where every child, in India and around the globe, grows up knowing, loving and living the wisdom of India’s rishis: its sciences, arts, values and stories.</p></div>
+<div><p class="dvh">ध्येयम्</p><h3>Mission</h3><p>To teach the sacred, ancient knowledge of India, from the Vedas, Yoga and Ayurveda to the Ramayana, Mahabharata and Bhagavad Gita, through lessons, riddles, stories and recitation that anyone can open on a phone, at any age, anywhere.</p></div>
+<div><p class="dvh">सेवा</p><h3>A social cause</h3><p>Vidyavana is not built to make profit. It is a service to society, so that this precious heritage is not lost and reaches every home that wants it.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>Our founder</h2>
+<div class="founder">
+<div class="fmed" aria-hidden="true">CS</div>
+<div>
+<p class="fname">Shri Chetan Salelkar</p>
+<p class="frole">Founder and patron · Entrepreneur and social worker, Goa</p>
+<p>The vision and mission of Vidyavana belong to Shri Chetan Salelkar, a well-known entrepreneur and social worker from Sanquelim (Sankhali) in North Goa.</p>
+<p>His own life shows what learning can do. He began as a student of the fitter trade at Sesa Technical School in Sanquelim, earned a campus placement, and went on to build ventures in garments and resorts before making his name in real estate. In 2010 he founded Aaradhya Realtors in Sanquelim, which has since helped thousands of Goan families find land and homes.</p>
+<p>Alongside his business, he is known in Goa for his social work, and he shares his journey with young people to encourage them, including on a youth panel at Narayan Zantye College for International Youth Day. Vidyavana is his way of giving back: passing on the gift of knowledge, the oldest and greatest gift of India, to the next generation.</p>
+<ul class="tl">
+<li><b>Sanquelim, Goa</b>Grew up in a small town in Sankhali taluka.</li>
+<li><b>Sesa Technical School</b>Trained in the fitter trade, and was placed through the campus.</li>
+<li><b>Entrepreneur</b>Built businesses in garments, resorts and then real estate.</li>
+<li><b>2010: Aaradhya Realtors</b>Founded his real-estate firm in Sanquelim.</li>
+<li><b>Vidyavana Online Gurukul</b>Founded and funds this mission to share India’s ancient knowledge with the world.</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="fund">
+<div class="big" aria-hidden="true">दानम्</div>
+<div><h2>How Vidyavana is funded</h2><p>The whole mission is funded by Shri Chetan Salelkar from his other businesses. There is no advertising on Vidyavana and we never sell anyone’s data. Every rupee goes into better lessons, stories and tools for learners.</p></div>
+</div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>What we stand for</h2>
+<div class="vals">
+<div><b>Authentic</b>Shlokas and teachings are checked against trusted sources before they go on the site.</div>
+<div><b>Joyful</b>Riddles, stories, animations and games, because children learn best when they enjoy it.</div>
+<div><b>For everyone</b>For children and adults, in India and abroad, whatever their background.</div>
+<div><b>Safe</b>A clean space for children: no advertising, no tracking, no selling of data.</div>
+</div>
+</div></section>
+
+<section id="contact" style="padding-top:8px"><div class="wrap">
+<div class="cta">
+<h2>Join the mission</h2>
+<p>Teachers, scholars, artists, parents and volunteers who want to help share India’s knowledge are welcome. Write to us and tell us how you would like to help.</p>
+<div class="btns"><a class="btn gold" id="mailBtn" href="mailto:contact@vidyavanagurukul.in">Email us</a><a class="btn line" href="./">Start learning</a></div>
+<p style="font-size:15px">contact@vidyavanagurukul.in</p>
+</div>
+</div></section>
+
+<footer><div class="wrap"><p class="dv" style="font-size:22px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0">Vidyavana Online Gurukul · <a href="./">Home</a> · <a href="institutions.html">For schools</a> · <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms of use</a></p></div></footer>
+<script>
+document.getElementById('mailBtn').href='mailto:contact@vidyavanagurukul.in?subject='+encodeURIComponent('I would like to help Vidyavana')+'&body='+encodeURIComponent('Name:\nCity and country:\nHow I would like to help:\n');
+</script>
+</body>
+</html>
