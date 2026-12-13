@@ -700,7 +700,7 @@ function certsOf(p){const c=[];if(Object.keys(p.found||{}).length>=7)c.push({k:'
   if(NP(k)>=6&&hasAll(p,k,5,6))c.push({k:k+'-m',lab:S[k].n+' · Madhyama',t:'Madhyama course in '+S[k].n,dv:S[k].d,at:when(k,5,6),c:K[S[k].k].c});
   if(NP(k)>=8&&hasAll(p,k,7,8))c.push({k:k+'-u',lab:S[k].n+' · Uttama',t:'Uttama course in '+S[k].n,dv:S[k].d,at:when(k,7,8),c:K[S[k].k].c})});return c}
 function certHTML(ct,name){const id=cid(name+'|'+ct.k+'|'+new Date(ct.at).toDateString());
- return `<div class="cert" style="--kc:${ct.c}"><div class="cin"><div class="cseal"><img src="img/logo-192.png?v=2" alt=""></div><p class="corg">Vidyavana Online Gurukul</p><h1>Certificate of completion</h1><p class="csm">This is to certify that</p><p class="cname">${esc(name)}</p><p class="csm">has completed the ${esc(ct.t)}</p><p class="cdv">${ct.dv}</p><p class="cbless">विद्या ददाति विनयम् · knowledge gives humility</p>
+ return `<div class="cert" style="--kc:${ct.c}"><div class="cin"><div class="cseal"><img src="img/cert-seal.png" alt=""></div><p class="corg">Vidyavana Online Gurukul</p><h1>Certificate of completion</h1><p class="csm">This is to certify that</p><p class="cname">${esc(name)}</p><p class="csm">has completed the ${esc(ct.t)}</p><p class="cdv">${ct.dv}</p><p class="cbless">विद्या ददाति विनयम् · knowledge gives humility</p>
  <div class="cfoot"><div><span class="cline"></span>Acharya, Vidyavana</div><div style="text-align:right">${esc(fmtD(ct.at))}<br><small>Certificate no. ${id}</small></div></div></div></div>`}
 function reportHTML(p,name,kula,level,note,rec){p=p||{};const s=streaks(p.days),mo=new Date(),pre=dk(mo).slice(0,7),k=K[kula];
  const monthDays=Object.entries(p.days||{}).filter(([d,v])=>d.startsWith(pre)&&Array.isArray(v)&&v.length>=4).length;
