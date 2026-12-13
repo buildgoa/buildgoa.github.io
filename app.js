@@ -286,6 +286,9 @@ tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 function route(){const h=location.hash.slice(1);
  if(h==='katha'||h.startsWith('katha-')){kpOpen(h.slice(6),false);return}
  if(!kp.hidden)kpClose();
+ if(h==='gita'){gHome();return}
+ if(h.startsWith('gita-')){gOpen(h.slice(5));return}
+ if(!gt.hidden)gClose(true);
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
  if(h==='learn-panchang'){openPj();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
@@ -395,8 +398,9 @@ async function playShloka(mode){const s=curSL();stopPlay();if(!SYN)return;const 
 function finish(text){const w=grade(curSL().ro,text||''),pct=Math.round(w.filter(x=>x[1]).length/w.length*100);rRes={w,pct};prog.recite[rSel]=Math.max(prog.recite[rSel]||0,pct);saveProg();if(pct>=90)award('rec90:'+rSel,15,'for your recitation');rRec()}
 function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const s=curSL(),best=prog.recite[s.id];if(s.id!==rSel)rSel=s.id;
- el.innerHTML=`<div class="chips">${allSL().map(x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.audio||x.yt?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`).join('')}</div>
- ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${esc(s.ro)}</p><p style="margin:.6em 0 0">${s.m}</p>`}
+ const isG=/^g\d+\.\d+$/.test(s.id),gch=isG?(GSL.find(x=>x.id===s.id)||{}).ch:0,chip=x=>`<button class="ghost${x.id===rSel?' on':''}" data-s="${x.id}">${x.audio||x.yt?'🎙 ':''}${x.n}${prog.recite[x.id]!=null?` · ${prog.recite[x.id]}%`:''}</button>`;
+ el.innerHTML=`<div class="rgrp" role="group" aria-label="Shloka collection"><button class="${isG?'':'on'}" data-rg="p">🙏 Prayers</button>${GSL.length?`<button class="${isG?'on':''}" data-rg="g">📜 Bhagavad Gita (${GSL.length})</button>`:''}</div>${isG?`<label class="rchl">Chapter <select id="rCh">${GCH.map(c=>`<option value="${c.n}"${c.n===gch?' selected':''}>${c.n}. ${esc(c.en)}</option>`).join('')}</select></label><div class="chips">${allSL().filter(x=>/^g\d/.test(x.id)&&(GSL.find(y=>y.id===x.id)||{}).ch===gch).map(chip).join('')}</div>`:`<div class="chips">${allSL().filter(x=>!/^g\d+\.\d+$/.test(x.id)).map(chip).join('')}</div>`}
+ ${rHide?`<p class="note">Text hidden. Recite or write it from memory.</p>`:`<div class="sl dv">${s.dv}</div><p class="note" style="margin:0">${esc(s.ia||s.ro)}</p><p style="margin:.6em 0 0">${s.m}</p>`}
  ${guruVoice(s)}
  <p style="margin:14px 0"><button class="ghost" id="hide">${rHide?'Show the text':'Hide the text'}</button></p>
  ${dict?`<div class="fb"><b>Recite aloud</b><p class="note" style="margin:2px 0 8px">Press start, allow the microphone, chant clearly at a steady pace, then press stop.</p><button id="mic">${rListen?'Stop and check':'Start listening'}</button><p class="note" id="live" style="min-height:1.5em"></p></div>`:''}
@@ -406,6 +410,8 @@ function rRec(){const el=document.getElementById('rec');if(gate(el,rRec))return;
  const lv=document.getElementById('live');if(lv)lv.textContent=rListen?(rHeard+' '+rLive).trim()||'Listening…':'';
  wireGuruVoice(el,s);
  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{stopPlay();rSel=b.dataset.s;rRes=null;rRec()});
+ el.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{stopPlay();rSel=b.dataset.rg==='g'?(GSL[0]||SL[0]).id:SL[0].id;rRes=null;rRec()});
+ {const rc=document.getElementById('rCh');if(rc)rc.onchange=()=>{const f=GSL.find(x=>x.ch===+rc.value);if(f){stopPlay();rSel=f.id;rRes=null;rRec()}}}
  document.getElementById('hide').onclick=()=>{rHide=!rHide;rRec()};
  document.getElementById('chk').onclick=()=>finish(document.getElementById('mem').value);
  const mic=document.getElementById('mic');
@@ -478,7 +484,7 @@ function openBatch(key){const [kid,lv]=key.split('-'),bt=batches[key]||{};
 }
 document.getElementById('sampleBtn').onclick=e=>{sample=!sample;e.currentTarget.textContent=sample?'Hide the sample class':'Show a sample class';draw()};
 const rows=s=>docsOf(s).map(x=>x[1]).filter(x=>x&&x.name&&K[x.kula]);
-function merge(cp){Object.assign(prog.found,cp.found||{});
+function merge(cp){Object.assign(prog.found,cp.found||{});if(cp.gita){const g=prog.gita=prog.gita||{};Object.entries(cp.gita).forEach(([k,v])=>{if(v&&!g[k])g[k]=v})}
  if(cp.enr&&K[cp.enr.kula]&&(!prog.enr||(Number(cp.enr.at)||0)<(Number(prog.enr.at)||Infinity)))prog.enr=cp.enr;
  if(cp.foundAt&&!prog.foundAt)prog.foundAt=cp.foundAt;if(Number(cp.movedAt)>(Number(prog.movedAt)||0))prog.movedAt=cp.movedAt;
  if(cp.pts&&(Number(cp.pts.total)||0)>((prog.pts&&Number(prog.pts.total))||0))prog.pts=cp.pts;
@@ -522,6 +528,7 @@ async function useStore(d,u){
  draw();drawSubs();show(curTab);drawDesk();orderHome();
  if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
  if(me&&!kp.hidden&&kpBody.querySelector('.kgate'))kpOpen(kpCur,false);
+ drawGitaCard();if(me&&!gt.hidden&&gtCh>1&&gtBody.querySelector('.wallbox'))gOpen(gtCh);
 }
 async function connect(){
  if(window.VV_CLOUD_READY){
@@ -688,6 +695,7 @@ function badgesOf(p){const s=streaks(p.days),b=[],fd=Object.keys(p.found||{}).le
  if(done.some(k=>[1,2,3,4].every(q=>Number(((p.read||{})[keyOf(k,q)]||{}).q)===3)))b.push(['⭐','Perfect quizzes in a subject']);return b}
 function certsOf(p){const c=[];if(Object.keys(p.found||{}).length>=7)c.push({k:'upa',t:'Upanayana foundation course',dv:'उपनयनम्',at:Number(p.foundAt)||Number(p.at)||Date.now(),c:'#1d4a35'});
  const when=(k,a,b)=>Math.max(...rng(b).slice(a-1).map(q=>Number(p.read[keyOf(k,q)].at)||0))||Date.now();
+ {const g=p.gita||{};if(Array.from({length:18},(_,i)=>g[i+1]).every(Boolean))c.push({k:'gita',lab:'Bhagavad Gita',t:'Gita Path: all 18 chapters of the Shrimad Bhagavad Gita',dv:'श्रीमद्भगवद्गीता',at:Math.max(...Object.values(g).map(x=>Number(x.at)||0))||Date.now(),c:'#8a5a12'})}
  ORDER.forEach(k=>{if(hasAll(p,k,1,4))c.push({k,lab:S[k].n,t:'Prarambha course in '+S[k].n,dv:S[k].d,at:when(k,1,4),c:K[S[k].k].c});
   if(NP(k)>=6&&hasAll(p,k,5,6))c.push({k:k+'-m',lab:S[k].n+' · Madhyama',t:'Madhyama course in '+S[k].n,dv:S[k].d,at:when(k,5,6),c:K[S[k].k].c});
   if(NP(k)>=8&&hasAll(p,k,7,8))c.push({k:k+'-u',lab:S[k].n+' · Uttama',t:'Uttama course in '+S[k].n,dv:S[k].d,at:when(k,7,8),c:K[S[k].k].c})});return c}
@@ -723,7 +731,7 @@ let shlApproved=[],shlMine=[],shlAll=[],recSt={rec:null,chunks:[],blob:null,url:
 const DEVA=/[ऀ-ॿ]/;
 const shlNorm=d=>({id:'g-'+d.id,doc:d.id,n:esc(d.n||'Shloka'),dv:esc(d.dv||'').replace(/\r?\n/g,'<br>'),ro:String(d.ro||'').toLowerCase().replace(/[^\p{L}\s'-]/gu,' ').replace(/\s+/g,' ').trim(),m:esc(d.m||''),yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',audio:d.audio||'',guru:d.guru||'',batch:d.batch||'',status:d.status,custom:true});
 function allSL(){const seen=new Set(),vis=shlApproved.filter(d=>!d.batch||d.batch===myBatch()||canTeach(d.batch)).sort((a,b)=>(b.approvedAt||b.at||0)-(a.approvedAt||a.at||0));
- const base=SL.map(x=>{const d=vis.find(v=>v.for===x.id&&(v.audio||v.yt));return d?Object.assign({},x,{audio:d.audio||'',yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',guru:d.guru||''}):x});
+ const base=SL.concat(GSL).map(x=>{const d=vis.find(v=>v.for===x.id&&(v.audio||v.yt));return d?Object.assign({},x,{audio:d.audio||'',yt:/^[A-Za-z0-9_-]{11}$/.test(d.yt||'')?d.yt:'',guru:d.guru||''}):x});
  return base.concat(vis.filter(d=>!d.for).map(shlNorm)).filter(x=>x.ro&&!seen.has(x.id)&&seen.add(x.id))}
 const curSL=()=>allSL().find(x=>x.id===rSel)||SL[0];
 function guruVoice(s){if(!(s.audio||s.yt))return `<div class="fb" style="margin-top:14px"><b>Listen to your guru</b><p class="note" style="margin:2px 0 0">Your guru’s chanting of this shloka is coming soon. Until then, learn it in class from your guru: Sanskrit sounds are best learned from a real voice.</p></div>`;
@@ -900,6 +908,70 @@ function kpClose(){if(kp.hidden)return;kpStop();kp.hidden=true;document.body.sty
 document.getElementById('kpClose').onclick=kpClose;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!kp.hidden)kpClose()});
 
+/* ---- Gita Path: Shrimad Bhagavad Gita course (18 chapters, two levels). Data from gita-data.js; chapter lessons from content/gita/chNN.json ---- */
+const GITA=window.VV_GITA||{ch:[],sl:[]},GSL=GITA.sl||[],GCH=GITA.ch||[];
+const gt=document.getElementById('gt'),gtBody=document.getElementById('gtBody');
+let gtCh=0,gtPrev='',gtQ={},gtCache={};
+const gDone=()=>{const g=prog.gita=prog.gita||{};return g};
+const gLevel=()=>store.get('vv2-glvl')||'kid';
+const gNum=n=>String(n).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const GSHAT=[['karma','Karma Shatka','कर्मषट्कम्',1,6,'#8a2c1c'],['bhakti','Bhakti Shatka','भक्तिषट्कम्',7,12,'#5a2d6b'],['jnana','Jnana Shatka','ज्ञानषट्कम्',13,18,'#1c3a6b']];
+function gCount(){return GCH.filter(c=>gDone()[c.n]).length}
+function gCardHTML(){if(!GCH.length)return '';const n=gCount(),nx=(GCH.find(c=>!gDone()[c.n])||GCH[0]).n;
+ return `<a class="gcard" href="#gita"><span class="gwm dv" aria-hidden="true">गीता</span><span class="gcl"><span class="gkick">Featured course · Free</span><span class="gtt dv">श्रीमद्भगवद्गीता</span><b>Gita Path: Shrimad Bhagavad Gita</b><span class="gsub">18 chapters · ${GSL.length} key shlokas · a story-first level for children and a deeper level for teens and adults</span>
+  <span class="gprog" aria-hidden="true">${GCH.map(c=>`<i class="${gDone()[c.n]?'on':''}"></i>`).join('')}</span><span class="gcta">${n?n>=18?'All 18 chapters complete ✓ · see your certificate →':`${n} of 18 chapters · continue with Chapter ${nx} →`:'Begin with Chapter 1 →'}</span></span>${gChakra()}</a>`}
+function gChakra(){return `<svg class="gchak" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#d6ae5c" stroke-width="2"/><circle cx="60" cy="60" r="47" fill="none" stroke="#d6ae5c" stroke-opacity=".5" stroke-dasharray="2 4"/><circle cx="60" cy="60" r="9" fill="#d6ae5c"/>${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return `<line x1="${60+12*Math.cos(a)}" y1="${60+12*Math.sin(a)}" x2="${60+44*Math.cos(a)}" y2="${60+44*Math.sin(a)}" stroke="#d6ae5c" stroke-width="1.6"/>`}).join('')}</svg>`}
+function drawGitaCard(){const b=document.getElementById('gitaCard');if(b)b.innerHTML=gCardHTML()}
+function gOpenOverlay(){if(gt.hidden){gtPrev=location.hash&&!location.hash.startsWith('#gita')?location.hash:gtPrev;lastFocus=document.activeElement;gt.hidden=false;document.body.style.overflow='hidden'}window.VV_HUSH&&VV_HUSH()}
+function gHome(){gOpenOverlay();gtCh=0;document.getElementById('gtT').textContent='Gita Path';const n=gCount();
+ const sh=GSHAT.map(([k,t,dv,a,b,c])=>{const got=GCH.filter(x=>x.n>=a&&x.n<=b).every(x=>gDone()[x.n]);return `<div class="gbadge${got?' got':''}" style="--kc:${c}"><span class="dv">${dv}</span><b>${t}</b><em>Chapters ${a}–${b}${got?' · earned':''}</em></div>`}).join('');
+ gtBody.innerHTML=`<div class="ghero"><span class="dv gbig">श्रीमद्भगवद्गीता</span><h2>Gita Path</h2><p>The song of the Divine: Shri Krishna’s teaching to Arjuna on the battlefield of Kurukshetra, in 18 chapters and 700 shlokas. Each chapter here has a story, its key shlokas in Sanskrit with meanings, simple practices and a short quiz.</p>
+  <p class="gstat"><b>${n}</b> of 18 chapters complete${n>=18?' · 🎉 Certificate earned':''}</p>${n>=18?'<p><button id="gCert" class="gbtn">🏅 View my certificate</button></p>':''}</div>
+  <div class="gbadges">${sh}</div>
+  <h3 class="gh3">Chapters</h3><div class="ggrid">${GCH.map(c=>`<button class="gtile${gDone()[c.n]?' done':''}" data-gch="${c.n}"><span class="gnum">${gNum(c.n)}</span><span class="gtx"><em>Chapter ${c.n} · ${c.verses} shlokas</em><b>${esc(c.en)}</b><span class="dv">${esc(c.dv)}</span></span>${gDone()[c.n]?'<i class="gok">✓</i>':''}</button>`).join('')}</div>
+  <p class="note" style="margin-top:22px">Sanskrit text checked against two independent public-domain editions. Shloka numbering follows the common 700-verse edition. Meanings are written for Vidyavana in simple language.</p>`;
+ gtBody.querySelectorAll('[data-gch]').forEach(b=>b.onclick=()=>gOpen(+b.dataset.gch));
+ const cb=document.getElementById('gCert');if(cb)cb.onclick=()=>{const ct=certsOf(prog).find(x=>x.k==='gita');if(ct)openPV(certHTML(ct,prof.name||prog.name||'Student'),true)};
+ gt.scrollTop=0;try{if(location.hash!=='#gita')history.replaceState(null,'','#gita')}catch(e){}}
+async function gOpen(n){n=Number(n)||1;if(n<1||n>18)return gHome();gOpenOverlay();gtCh=n;gtQ={};const m=GCH[n-1];
+ document.getElementById('gtT').textContent='Gita · Chapter '+n;try{if(location.hash!=='#gita-'+n)history.replaceState(null,'','#gita-'+n)}catch(e){}
+ if(n>1&&guestWall()){gWall(m);return}
+ gtBody.innerHTML='<p class="note" style="padding:20px">Loading the chapter…</p>';
+ let d=gtCache[n];if(!d){try{d=gtCache[n]=await loadJ('content/gita/ch'+String(n).padStart(2,'0')+'.json')}catch(e){gtBody.innerHTML='<p class="note" style="padding:20px">This chapter could not load. Check your connection and try again.</p>';return}}
+ if(gtCh===n)gRender(d)}
+function gWall(m){gtBody.innerHTML=`<div class="ghero gch"><span class="gnum big">${gNum(m.n)}</span><p class="gkick">Chapter ${m.n} of 18 · ${m.verses} shlokas</p><h2>${esc(m.en)}</h2><p class="dv gdv">${esc(m.dv)}</p><p>${esc(m.sum)}</p></div>
+ <div class="wallbox"><b>Sign in free to continue the Gita Path</b><p class="note">Chapter 1 is open to everyone. Sign in free to study all 18 chapters, practise every key shloka and earn your Gita certificate. Your progress is saved on every device.</p>
+ <button class="abtn" id="gwG"><span class="gmark">G</span> Continue with Google</button><p class="note" style="margin:10px 0 0"><button class="linkbtn" id="gwO">Other ways: email link or +91 mobile OTP</button></p></div>
+ <div class="rend"><button class="ghost" id="gBack">All chapters</button><button id="g1">Read Chapter 1 →</button></div>`;
+ document.getElementById('gwG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();
+ document.getElementById('gwO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open();
+ document.getElementById('gBack').onclick=gHome;document.getElementById('g1').onclick=()=>gOpen(1);gt.scrollTop=0}
+function gRender(d){const n=d.n,lv=gLevel(),kid=lv==='kid',done=gDone()[n],nq=d.quiz.length,ans=Object.keys(gtQ).length,score=d.quiz.filter((q,i)=>gtQ[i]===q.a).length;
+ const vid=/^[A-Za-z0-9_-]{11}$/.test(d.video||'')?d.video:'';
+ gtBody.innerHTML=`<div class="ghero gch"><span class="gnum big">${gNum(n)}</span><p class="gkick">Chapter ${n} of 18 · ${d.verses} shlokas · ${esc(d.yoga)}</p><h2>${esc(d.en)}</h2><p class="dv gdv">${esc(d.dv)}</p><p>${esc(d.sum)}</p>${done?'<p class="gstat">✓ Completed</p>':''}</div>
+ <div class="glvl" role="group" aria-label="Level"><button class="${kid?'on':''}" data-lv="kid" aria-pressed="${kid}">🌱 Children</button><button class="${kid?'':'on'}" data-lv="deep" aria-pressed="${!kid}">📖 Teens and adults</button></div>
+ <section class="rsec"><h3>Watch</h3>${vid?`<div class="lvbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${vid}?rel=0&modestbranding=1" title="Gita chapter ${n} video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`:`<div class="gvsoon"><span>▶</span><p><b>Chapter ${n} video coming soon</b><br>Until then, read the story below.</p></div>`}</section>
+ <section class="rsec"><h3>${kid?'The story':'The teaching'}</h3>${(kid?d.kid:d.deep).map(x=>`<p class="rlead">${esc(x)}</p>`).join('')}</section>
+ <section class="rsec"><h3>Key shlokas</h3><div class="gsls">${d.keys.map(k=>`<figure class="gsl"><figcaption><b>${n}.${k.v}</b> · ${esc({Krishna:'Shri Krishna',Arjuna:'Arjuna',Sanjaya:'Sanjaya',Dhritarashtra:'Dhritarashtra'}[k.sp]||k.sp)} speaks</figcaption><p class="dv gsdv">${k.dv}</p><p class="gia">${esc(k.ia)}</p>${kid?`<p class="gkid">🌱 ${esc(k.kid)}</p><details><summary>Full meaning</summary><p>${esc(k.m)}</p></details>`:`<p class="gm">${esc(k.m)}</p>`}<button class="ghost sm" data-rec="${k.id}">🎙 Practise reciting</button></figure>`).join('')}</div></section>
+ <section class="rsec"><h3>Key ideas</h3><div class="ideas">${d.ideas.map(x=>`<div class="idea"><b>${esc(x.t)}</b><p>${esc(x.b)}</p></div>`).join('')}</div></section>
+ <section class="rsec"><div class="rtry"><h3>Try it: ${esc(d.try.t)}</h3><p>${esc(d.try.b)}</p></div></section>
+ <section class="rsec"><h3>Quiz</h3>${d.quiz.map((q,i)=>{const a=gtQ[i];return `<div class="fb"><b>${i+1}. ${esc(q.q)}</b><div class="opts" style="margin-top:8px">${q.o.map((o,j)=>`<button class="opt${a!=null?(j===q.a?' ok':j===a?' no':''):''}" data-gq="${i}:${j}"${a!=null?' disabled':''}>${esc(o)}</button>`).join('')}</div>${a!=null?`<p class="note" style="margin:8px 0 0"><b style="color:var(${a===q.a?'--ok':'--bad'})">${a===q.a?'Correct!':'Not quite.'}</b> ${esc(q.e)}</p>`:''}</div>`}).join('')}
+ ${ans===nq?`<div class="rdone"><b>${score} of ${nq} correct.</b> ✓ Chapter ${n} complete.${n<18?` Chapter ${n+1} is next.`:' You have finished all 18 chapters of the Gita Path!'}</div>`:''}</section>
+ <div class="rend"><button class="ghost" id="gBack">All chapters</button>${n<18?`<button id="gNext">Chapter ${n+1} →</button>`:'<button id="gHomeB">See my Gita Path →</button>'}</div>`;
+ gtBody.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{store.set('vv2-glvl',b.dataset.lv);gRender(d)});
+ gtBody.querySelectorAll('[data-rec]').forEach(b=>b.onclick=()=>{rSel=b.dataset.rec;rRes=null;gClose(true);go('recite')});
+ gtBody.querySelectorAll('[data-gq]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.gq.split(':').map(Number);gtQ[i]=j;
+  if(Object.keys(gtQ).length===nq&&!gDone()[n]){const sc=d.quiz.filter((q,x)=>gtQ[x]===q.a).length;gDone()[n]={at:Date.now(),q:sc};award('gita:'+n,10+5*sc,'for Gita chapter '+n);saveProg();drawGitaCard()}
+  const y=gt.scrollTop;gRender(d);gt.scrollTop=y});
+ document.getElementById('gBack').onclick=gHome;const nb=document.getElementById('gNext');if(nb)nb.onclick=()=>gOpen(n+1);const hb=document.getElementById('gHomeB');if(hb)hb.onclick=gHome;
+ if(!Object.keys(gtQ).length)gt.scrollTop=0}
+function gClose(silent){if(gt.hidden)return;gt.hidden=true;document.body.style.overflow='';gtBody.innerHTML='';const back=gtPrev&&gtPrev!=='#'?gtPrev:'#subjects';gtPrev='';
+ if(silent)return;try{history.replaceState(null,'',back)}catch(e){}const id=back.slice(1);if(TABS.some(([t])=>t===id))show(id,true);else{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});drawGitaCard()}
+document.getElementById('gtClose').onclick=()=>gClose();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!gt.hidden)gClose()});
+const gToday=()=>GSL.length?GSL[dayNo()%GSL.length]:null;
+
 /* ---- Today's panchang (calculated on the device by panchang.js; loaded only when the Today tab opens) ---- */
 const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
 const pjDate=(y,m,d)=>`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`;
@@ -1064,6 +1136,7 @@ function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout((
   <span class="tag" style="background:${K[S[dq.s].k].c};margin:6px 0 0">${S[dq.s].n}</span><p class="q" style="font-size:18px">${esc(dq.q)}</p>
   <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
   ${da?`<p class="note" style="margin:10px 0 0"><b style="color:var(${da[1]===dq.a?'--ok':'--bad'})">${da[1]===dq.a?'Correct!':'Not quite.'}</b> ${esc(dq.e)} A new riddle comes tomorrow.</p>`:''}</div>
+${(()=>{const x=gToday();if(!x)return '';const c=GCH[x.ch-1]||{};return `<div class="aajc gday"><div class="aajh"><b>🕉 Gita shloka of the day</b><span class="note">${x.n}</span></div><p class="dv gsdv">${x.dv}</p><p class="gia">${esc(x.ia)}</p><p>${esc(x.m)}</p><p class="gdbtn"><button class="ghost sm" id="gdRec">🎙 Practise reciting</button><a class="btn sm" href="#gita-${x.ch}">📖 Chapter ${x.ch}: ${esc(c.en||'')} →</a></p></div>`})()}
  <div class="aajc epic"><div class="chips" style="margin:0 0 10px">${SERIES.map(x=>{const st=epState(x),e=EPS[x],t2=dk(new Date()),fresh=st.done<e.eps.length&&st.at!==t2;return `<button class="ghost sm${x===epSer?' on':''}" data-ser="${x}">${e.n.replace('The ','')}${fresh?' •':''}</button>`}).join('')}</div>
   <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div><p class="note" style="margin:0 0 10px"><a href="#katha">🎬 Watch every episode in Stories →</a></p>
   ${et.end?`<p>You have finished the whole ${EP.n.replace('The ','')}. 🎉 ${SERIES.some(x=>epState(x).done<EPS[x].eps.length)?'Try the other series above.':'You have completed all three story series: the Ramayana, the Mahabharata and the Panchatantra. Well done, true shishya!'}</p>`
@@ -1079,6 +1152,7 @@ function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout((
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
   const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
  el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{el.querySelectorAll('.epbox video,.epbox audio').forEach(m=>{try{m.pause()}catch(e){}});el.querySelectorAll('.epbox').forEach(x=>x.remove());epMedia=null;epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
+ {const gr=document.getElementById('gdRec');if(gr)gr.onclick=()=>{const x=gToday();if(x){rSel=x.id;rRes=null;if(location.hash==='#recite')show('recite',true);else location.hash='#recite'}}}
  const go=document.getElementById('epGo');if(go)go.onclick=()=>{vvStat('ep-read-'+EP.id);epOpen=true;epPick=-1;rAaj()};
  el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{epPick=+b.dataset.ep;rAaj()});
  const dn=document.getElementById('epDone');if(dn)dn.onclick=()=>{const s=epState();award('ep:'+EP.id+':'+et.n,8,'for the episode');s.done=et.n;s.at=t;saveProg();epOpen=false;epPick=-1;rAaj();el.scrollIntoView({block:'start'})};
@@ -1197,7 +1271,7 @@ function drawQuiz(d){
 
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 function orderHome(){const sh=document.getElementById('shishya'),su=document.getElementById('subjects'),ku=document.getElementById('kulas');if(!sh||!su||!ku)return;if(scrollY>300&&orderHome.done)return;orderHome.done=1;if(prog.kula){if(su.previousElementSibling!==sh&&sh.nextElementSibling!==su)su.before(sh)}else if(sh.nextElementSibling!==ku)ku.before(sh);let i=0;document.querySelectorAll('section.band').forEach(b=>{if(['subjects','kulas','shishya','acharya'].includes(b.id)){b.style.background=i%2?'var(--saf2)':'';i++}})}
-orderHome();draw();drawSubs();render();show('aaj');route();connect();
+orderHome();drawGitaCard();draw();drawSubs();render();show('aaj');route();connect();
 
 /* ---- bottom toolbar (phones): mark the current place, dot on Today until the riddle is answered ---- */
 function tbSync(){const T=document.getElementById('tabbar');if(!T)return;const h=location.hash.slice(1);
@@ -1221,8 +1295,8 @@ addEventListener('hashchange',tbSync);tbSync();
    return `<a class="as ast" href="#aaj" data-go="story" data-ser="${id}" role="group" aria-roledescription="slide" aria-label="${esc(E.n)}, episode ${x.n}: ${esc(x.e.t)}"><img class="abg" alt="" data-src="${src}"><span class="ain"><span class="akick">📜 ${esc(x.tag)} · <span class="dv">${esc(E.dv)}</span></span><span class="apost"><img alt="" data-src="${src}"><span class="aplay" aria-hidden="true">▶</span></span><span class="atitle">${esc(E.n.replace(/^The /,''))} · Episode ${x.n}<b>${esc(x.e.t)}</b></span><span class="atease">${esc(t.length>110?t.slice(0,t.lastIndexOf(' ',105))+'…':t)}</span><span class="acta">Watch · Listen · Read →</span></span></a>`};
   const riddle=()=>{if(!DR)return '';const q=DR[drToday()],sb=S[q.s]||{},kc=(K[sb.k]||{}).c||'#3f2f5c',done=drState().days[dk(new Date())]!==undefined;
    return `<a class="as aqz" href="#aaj" data-go="riddle" style="--kc:${kc}" role="group" aria-roledescription="slide" aria-label="Riddle of the day"><span class="awm dv" aria-hidden="true">${esc(sb.d||'')}</span><span class="ain"><span class="akick">🧩 Riddle of the day · ${esc(sb.n||'')}</span><span class="aq">${esc(q.q)}</span><span class="aopts">${q.o.map(o=>`<span>${esc(o)}</span>`).join('')}</span><span class="acta">${done?'✓ Solved today · see your streak →':'Answer it for kula points →'}</span></span></a>`};
-  const shloka=()=>{const x=SL[dayNo()%SL.length];
-   return `<a class="as asl" href="#recite" data-go="recite" role="group" aria-roledescription="slide" aria-label="Shloka of the day: ${esc(x.n)}"><span class="ain"><span class="akick">🕉 Shloka of the day · ${esc(x.n)}</span><span class="asv dv">${x.dv.replace(/ ([।॥])/g,'&nbsp;$1')}</span><span class="atease">${esc(x.m.length>120?x.m.slice(0,x.m.lastIndexOf(' ',115))+'…':x.m)}</span><span class="acta">Learn to recite it →</span></span></a>`};
+  const shloka=()=>{const x=gToday()||SL[dayNo()%SL.length];
+   return `<a class="as asl" href="#recite" data-go="recite" data-sl="${x.id}" role="group" aria-roledescription="slide" aria-label="Shloka of the day: ${esc(x.n)}"><span class="ain"><span class="akick">🕉 Shloka of the day · ${esc(x.n)}</span><span class="asv dv">${x.dv.replace(/ ([।॥])/g,'&nbsp;$1')}</span><span class="atease">${esc(x.m.length>120?x.m.slice(0,x.m.lastIndexOf(' ',115))+'…':x.m)}</span><span class="acta">Learn to recite it →</span></span></a>`};
   out.push(panch(),story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
  function moonSVG(e){const r=26,cx=32,cy=32,c=Math.cos(e*Math.PI/180),rx=Math.max(.01,Math.abs(c)*r),wax=e<180,o=wax?1:0,t=wax?(c>0?0:1):(c>0?1:0);
   return `<svg class="apjmoon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="#24412f" stroke="rgba(243,223,174,.35)"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx.toFixed(2)} ${r} 0 0 ${t} ${cx} ${cy-r}Z" fill="#f3dfae"/></svg>`}
@@ -1241,7 +1315,7 @@ addEventListener('hashchange',tbSync);tbSync();
   [...dots.children].forEach((d,k)=>d.onclick=()=>{showI(k);tick()});
   a.forEach(s=>s.onclick=e=>{const g=s.dataset.go;if(!g)return;e.preventDefault();stop();vvStat({story:'sl-story',riddle:'sl-riddle',recite:'sl-shloka'}[g]);
    if(g==='story'){epSer=s.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1}
-   if(g==='recite'){go('recite');return}
+   if(g==='recite'){if(s.dataset.sl){rSel=s.dataset.sl;rRes=null}go('recite');return}
    const jump=()=>setTimeout(()=>{const c=document.querySelector(g==='story'?'#aajP .epic':g==='panchang'?'#aajP #pjCard':'#aajP [data-dr]');const t=c&&c.closest('.aajc');if(t)t.scrollIntoView({block:'start',behavior:'instant'})},60);
    if(location.hash==='#aaj'){go('aaj');jump()}else{addEventListener('hashchange',jump,{once:true});go('aaj')}});
   box.querySelectorAll('[data-pj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();stop();vvStat(b.dataset.pj==='learn'?'sl-learn':'sl-pj');
