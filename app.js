@@ -521,6 +521,7 @@ async function useStore(d,u){
  if(prog.kula&&curTab==='pariksha'&&!/^#(pariksha|direct)$/.test(location.hash))curTab='aaj';
  draw();drawSubs();show(curTab);drawDesk();
  if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
+ if(me&&!kp.hidden&&kpBody.querySelector('.kgate'))kpOpen(kpCur,false);
 }
 async function connect(){
  if(window.VV_CLOUD_READY){
@@ -853,19 +854,20 @@ const kpEp=k=>{const m=/^([a-z]+)-(\d+)$/.exec(k||'');if(!m||!EPS[m[1]])return n
 const kpNext=k=>{const x=kpEp(k);if(!x)return '';if(x.n<EPS[x.ser].eps.length)return epKey(x.ser,x.n+1);const i=SERIES.indexOf(x.ser);return i<SERIES.length-1?epKey(SERIES[i+1],1):''};
 function kpTile(k,wide){const x=kpEp(k);if(!x)return '';const w=kpGet('vv2-watched')[k],p=Number(kpGet('vv2-vidpos')[k])||0,d=KDUR[k]||0,pc=w?100:d?Math.min(96,Math.round(p/d*100)):0;
  return `<button class="ktile${k===kpCur?' now':''}${wide?' wide':''}" data-kp="${k}" aria-label="${esc(EPS[x.ser].n.replace('The ',''))}, episode ${x.n}: ${esc(x.e.t)}${w?', watched':''}"><span class="kth"><img loading="lazy" decoding="async" src="video/stories/${k}.jpg" alt=""><i class="kdur">${d?kpFmt(d):''}</i>${w?'<i class="kw">✓ Watched</i>':''}${k===kpCur?'<i class="know">▶ Now playing</i>':'<i class="kpl" aria-hidden="true"></i>'}${pc?`<i class="kbar"><b style="width:${pc}%"></b></i>`:''}</span><span class="ktx"><em>Episode ${x.n}</em><b>${esc(x.e.t)}</b></span></button>`}
-function kpRender(){const x=kpEp(kpCur);if(!x)return;const S0=EPS[x.ser],nx=kpNext(kpCur),pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');
+function kpRender(){const x=kpEp(kpCur);if(!x)return;const kpGuest=guestWall();const S0=EPS[x.ser],nx=kpNext(kpCur),pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');
  const cont=Object.keys(pos).filter(k=>kpEp(k)&&!wat[k]&&k!==kpCur&&Number(pos[k])>3).slice(0,8);
  const upn=[];let u=kpCur;for(let i=0;i<5;i++){u=kpNext(u);if(!u)break;upn.push(u)}
  kpBody.innerHTML=`<div class="kstage"><div class="kmain">
-  <div class="kscreen"><video id="kpV" controls playsinline preload="metadata" poster="video/stories/${kpCur}.jpg" src="video/stories/${kpCur}-mobile.mp4" aria-label="${esc(S0.n)}, episode ${x.n}: ${esc(x.e.t)}"></video><div class="knext" id="kpN" hidden></div></div>
+  ${kpGuest?`<div class="kscreen kgate"><img src="video/stories/${kpCur}.jpg" alt=""><button class="kgplay" id="kpGate" aria-label="Play ${esc(x.e.t)}: sign in to watch"></button><div class="kgbox" id="kpGB" hidden><b>Sign in free to watch</b><p>All 54 story episodes, and your place in every story saved on all your devices.</p><button class="abtn" id="kwG"><span class="gmark">G</span> Continue with Google</button><button class="linkbtn" id="kwO">Other ways: email link or +91 mobile OTP</button></div></div>`:`<div class="kscreen"><video id="kpV" controls playsinline preload="metadata" poster="video/stories/${kpCur}.jpg" src="video/stories/${kpCur}-mobile.mp4" aria-label="${esc(S0.n)}, episode ${x.n}: ${esc(x.e.t)}"></video><div class="knext" id="kpN" hidden></div></div>`}
   <div class="kinfo"><p class="kser"><span class="dv">${S0.dv}</span> · ${esc(S0.n)} · Episode ${x.n} of ${S0.eps.length}</p><h2>${esc(x.e.t)}</h2>
-   <p class="kmeta">${KDUR[kpCur]?kpFmt(KDUR[kpCur])+' · ':''}Free for everyone${wat[kpCur]?' · <b>✓ Watched</b>':''}</p>
+   <p class="kmeta">${KDUR[kpCur]?kpFmt(KDUR[kpCur])+' · ':''}${kpGuest?'Free · sign in to watch':'Free for everyone'}${wat[kpCur]?' · <b>✓ Watched</b>':''}</p>
    <div class="kact"><button class="kbtn" id="kpL" aria-pressed="false">🎧 Listen only</button><button class="kbtn" id="kpR" aria-expanded="false">📖 Read the story</button>${x.n>1?`<button class="kbtn" data-kp="${epKey(x.ser,x.n-1)}">← Episode ${x.n-1}</button>`:''}${nx?`<button class="kbtn gold" data-kp="${nx}">Next episode →</button>`:''}</div>
    <div id="kpA"></div><div class="kread" id="kpRT" hidden>${x.e.b.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="cliff">“${esc(x.e.cl)}”</p><p class="note">Answer the question for this episode and earn points on the <a href="#aaj">Today</a> tab.</p></div></div></div>
   <aside class="kside"><h3>Up next</h3>${upn.length?upn.map(k=>kpTile(k,true)).join(''):'<p class="note">You are at the last episode of all three series.</p>'}</aside></div>
   ${cont.length?`<section class="krow"><div class="krh"><h3>Continue watching</h3></div><div class="kscroll">${cont.map(k=>kpTile(k)).join('')}</div></section>`:''}
   ${SERIES.map(s=>{const E=EPS[s],nw=E.eps.filter((_,i)=>wat[epKey(s,i+1)]).length;return `<section class="krow"><div class="krh"><h3><span class="dv">${E.dv}</span> ${esc(E.n)}</h3><span class="note">${E.eps.length} episodes${nw?` · ${nw} watched`:''}</span></div><div class="kscroll" data-ser="${s}">${E.eps.map((_,i)=>kpTile(epKey(s,i+1))).join('')}</div></section>`}).join('')}`;
  document.getElementById('kpT').textContent=S0.n.replace('The ','')+' · Episode '+x.n;
+ if(kpGuest){const gb=document.getElementById('kpGB'),ask=()=>{gb.hidden=false;vvStat('signin-open')};document.getElementById('kpGate').onclick=ask;document.getElementById('kwG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();document.getElementById('kwO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open();document.getElementById('kpL').onclick=()=>{ask();document.querySelector('.kscreen').scrollIntoView({block:'center',behavior:'smooth'})};document.getElementById('kpR').onclick=e=>{const r=document.getElementById('kpRT'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o))};kpBody.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>kpOpen(b.dataset.kp,false));kpBody.querySelectorAll('.kscroll').forEach(r=>{const t=r.querySelector('.now');if(t)r.scrollLeft=Math.max(0,t.offsetLeft-r.offsetLeft-12)});return}
  const v=document.getElementById('kpV'),saveP=t=>{const p=kpGet('vv2-vidpos');if(t==null)delete p[kpCur];else p[kpCur]=t;kpSet('vv2-vidpos',p)};let last=0;
  v.addEventListener('loadedmetadata',()=>{const t=Number(kpGet('vv2-vidpos')[kpCur])||0;if(t>3&&(!v.duration||t<v.duration-3))v.currentTime=t});
  v.addEventListener('play',()=>{if(!kpStatSeen[kpCur]){kpStatSeen[kpCur]=1;vvStat('ep-watch-'+x.ser)}window.__vvKeep=v;try{window.VV_HUSH&&VV_HUSH()}finally{window.__vvKeep=null}});
