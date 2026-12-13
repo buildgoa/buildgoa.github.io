@@ -1051,6 +1051,9 @@ const MAXP={veda:8,sanskrit:8,dharma:8,sangeeta:8,natya:8,kavya:8,vastu:8,ganita
 const rng=n=>Array.from({length:n},(_,i)=>i+1),TOT=()=>ORDER.reduce((a,x)=>a+NP(x),0);
 const partsDone=s=>rng(NP(s)).filter(p=>prog.read[keyOf(s,p)]).length;
 const unlocked=(s,p)=>p===1||!!prog.read[keyOf(s,p-1)];
+const LESSON_VIDS={"artha":["n7VeOUv41DI","xeDx5mF1jq4","WdI7IIm41y4","W1PByRKZHR8","LtNXTzlJ8jg","A7nt_0Ji72I","OYJIVcsRuzs","9Mhx6CUPXCI"],"ayurveda":["Iobd-WzWKc4","DVoyiQ6NM2c","zUSBQjzu21Y","sfNcTH-yD68","spXc4s8uNW4","n8bRf61mUzg","rSty1F2h2-o","zVI4a4BNlXM"],"darshana":["nasb0OassAg","2zmys7iPYlM","fj-vvIWMR5U","iNcKfYdMqPM","J7ZD_AoLJH0","PZEJzlVLVpg","I_XH9BNlibI","Lv2BGab3Zlc"],"dhanurveda":["66-4duPAeVE","XWcJ7GR9AQU","_Mxy6Nc3vgw","iaLmc5yyMPc","_h5ISXlHrZU","4s4cA9CQiZw","IohXPQvyTtw","ntqNC9VSATI"],"dharma":["AfAyiKNevnI","9cIj4xRFCGI","KV-svz0dI9k","uRpudI4UloY","8tAU8NX2-ZI","LoZFAabazBQ","-j5UABn9P6E","-fAVe0XZtdU"],"ganita":["B_9qXOvWRtY","cwnSFaR0dfA","x1PGmOBM9AA","NS-e0IQthmI","etU1XfbNAKk","Hnau85dyGsw","Q9nnMR8O2zI","CMqQVw2RPeo"],"itihasa":["YYhHVh_-Xqo","gstyl-dRRdY","qTRPz6NJTkE","tSrcxlNxyjc","EuHS7h4zEmA","QyjoB-G_y9U","2k10DzA2-sE","4y_yeKAdm8U"],"jyotisha":["fHzIxeZilZU","EJBYFUGpXEc","4KHSDPhD-IM","w8nV8fDhnx0","rP_qpAWHPFo","ZmxSdvziw1Q","QzaltcNRXSo","qdCayEoANw4"],"kavya":["PRB268kNhQo","w3v-kjJ2hHk","SMZyZGVfnlE","Pj35YNk06vE","Zsq1gtmvDmI","f_iTRF7zqC4","_Jjlg2zk39k","gpOTnG8J-Lw"],"natya":["U9vT7ytW5Bs","o_LdpLLMc4g","vEfKrr46hMo","TEuhsC5y8mk","PCEYmBK9YOI","CPHSOPkAzYk","glbys3-CCWE","bbgX-KT4v7k"],"sangeeta":["lAJIbgaouqI","45e7ZkDZuGQ","fCPGVosvJHA","zS0Kk_hN7GE","eoMucW28x-Y","AS18wNzyLL0","1T_dJi4Un08","RFnJgifPXg4"],"sanskrit":["VwQKtePVVms","SNN7uIrbcgM","9_us-xporyU","LGOHYTK_TJc","vl5KRueIaJ4","dst3iH_eQHU","FPa3D2JrxVM","RVWqz88aTHQ"],"vastu":["6ypSSVdjuVQ","6EfWIy99Hkc","fgJ1WVLQ6xY","Taj4GfKbOjQ","XVEKDGxMu3Y","pc0yrKRA3HA","eR1HV56F8YE","fdsHJkdSREg"],"veda":["GffLiw3l4k4","nsImY4B1zVg","7dYk1zcAWkc","YWZHgWBAEl4","dDFTRDqNlOM","Ym9TvkE_gdU","hEZv5NKwf8w","cH1y8lkSe9Q"],"yoga":["5Sg6wSOmDQE","IGxLtgBRYuA","ivaEs0ac9pc","r73wE2Q9600","HquW7EJvYwg","5tOXJHTUQkg","oGdcI_fWP-o","CP9apRJ5CIY"]};
+const lvId=(s,p)=>(LESSON_VIDS[s]||[])[p-1]||'';
+function lvHTML(sid,p,t){const v=lvId(sid,p);if(!v)return '';return `<section id="r-video" class="rsec"><h3>Watch the lesson</h3><div class="lvbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v}?rel=0&modestbranding=1" title="${esc((t||S[sid].n)+' · video lesson')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="note lvn">Free for everyone · <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`}
 const chName=k=>{const s=subOf(k),p=partOf(k);return S[s]?(S[s].n+(p>1?' · Part '+p:'')):k};
 function drawSubs(){
  document.getElementById('subGrid').innerHTML=ORDER.map(k=>{const s=S[k],n=partsDone(k);
@@ -1060,7 +1063,7 @@ function drawSubs(){
 document.getElementById('subGrid').onclick=e=>{const b=e.target.closest('[data-learn]');if(!b)return;const s=b.dataset.learn,n=partsDone(s);go('learn-'+keyOf(s,n>=NP(s)?1:n+1))};
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 async function loadSub(id){if(libCache[id])return libCache[id];const r=await fetch('content/'+id+'.json');if(!r.ok)throw new Error(r.status);return libCache[id]=await r.json()}
-function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${rng(NP(sid)).map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}" ${open?`data-go="${k}"`:'disabled'} aria-label="Part ${p}${done?', completed':open?'':', locked'}"><b>${done?'✓':open?p:'🔒'}</b><span>${p===1?'Intro':`<i class="lg">Part </i>${p}`}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
+function pathNav(sid,cur){return `<nav class="cpath" aria-label="Course path">${rng(NP(sid)).map(p=>{const k=keyOf(sid,p),done=!!prog.read[k],open=unlocked(sid,p);return `<button class="cp${p===cur?' cur':''}${done?' done':''}${open?'':' soon'}" data-go="${k}" aria-label="Part ${p}${done?', completed':open?'':', video only until the previous quiz is done'}"><b>${done?'✓':p}</b><span>${p===1?'Intro':`<i class="lg">Part </i>${p}`}</span></button>`}).join('<i class="cpl"></i>')}</nav>`}
 async function openReader(id){
  const sid=subOf(id),p=partOf(id);if(!S[sid]||p<1||p>NP(sid))return;if(rdId!==id)vvStat('sub-'+sid);rdId=id;rdQ={};document.getElementById('rdClose').textContent='← Subjects';
  if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
@@ -1068,9 +1071,9 @@ async function openReader(id){
  const s=S[sid],k=K[s.k];
  document.getElementById('rdTitle').textContent=s.n+(p>1?' · Part '+p:'');
  rd.style.setProperty('--kc',k.c);
- if(p>1&&!access()){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">For enrolled students</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Parts 2 onwards of every subject are for enrolled students. ${accessLine()}</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><a class="btn" href="#pariksha">Enroll</a></div>`;
+ if(p>1&&!access()){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">Video lesson · free for everyone</p></div>${pathNav(sid,p)}${lvHTML(sid,p)}<div class="rnote" style="margin-top:20px">The video is free for everyone. The reading and quiz for Parts 2 onwards are for enrolled students. ${accessLine()}</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><a class="btn" href="#pariksha">Enroll</a></div>`;
   wirePath();document.getElementById('rdBack').onclick=closeReader;rd.scrollTop=0;return}
- if(!unlocked(sid,p)){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">Locked</p></div>${pathNav(sid,p)}<div class="rnote" style="margin-top:20px">Finish the quiz in ${p-1===1?'the introduction':'Part '+(p-1)} to unlock Part ${p}.</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><button id="rdPrev">Go to ${p-1===1?'the introduction':'Part '+(p-1)} →</button></div>`;
+ if(!unlocked(sid,p)){rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${s.n}</h2><p class="rmeta">Video lesson · free for everyone</p></div>${pathNav(sid,p)}${lvHTML(sid,p)}<div class="rnote" style="margin-top:20px">Watch the video any time. The reading and quiz for Part ${p} open when you finish the quiz in ${p-1===1?'the introduction':'Part '+(p-1)}.</div><div class="rend"><button class="ghost" id="rdBack">All subjects</button><button id="rdPrev">Go to ${p-1===1?'the introduction':'Part '+(p-1)} →</button></div>`;
   wirePath();document.getElementById('rdBack').onclick=closeReader;document.getElementById('rdPrev').onclick=()=>go('learn-'+keyOf(sid,p-1));rd.scrollTop=0;return}
  rdBody.innerHTML=`<div class="rhero"><span class="dv">${s.d}</span><p class="note">${k.n} · ${p>1?TRACK(p)+' · Part '+p+' of '+NP(sid):s.p}</p><h2>${s.n}</h2><p class="rmeta">Loading…</p></div>`;
  rd.scrollTop=0;document.getElementById('rdClose').focus();
@@ -1079,16 +1082,16 @@ async function openReader(id){
 }
 const guestWall=()=>!!window.VV_CLOUD_READY&&!me&&!staff();
 function renderWall(d){const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k];
- rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${esc(d.title||s.n)}</h2><p class="rmeta">${d.ideas.length} key ideas · 3-question quiz</p></div>${pathNav(sid,p)}
+ rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${TRACK(p)} · Part ${p} of ${NP(sid)}</p><h2>${esc(d.title||s.n)}</h2><p class="rmeta">${d.ideas.length} key ideas · 3-question quiz</p></div>${pathNav(sid,p)}${lvHTML(sid,p,d.title)}
  <div class="wall"><p class="rlead">${esc(d.intro[0]||'')}</p></div>
- <div class="wallbox"><b>Sign in free to keep reading</b><p class="note">Every part of all 15 subjects, through the Prarambha, Madhyama and Uttama tracks, saved on every device. Everything you have done so far comes with you.${CFG.paywall?'':' Free during our launch period.'}</p>
+ <div class="wallbox"><b>Sign in free to read the full lesson and take the quiz</b><p class="note">Every part of all 15 subjects, through the Prarambha, Madhyama and Uttama tracks, saved on every device. Everything you have done so far comes with you.${CFG.paywall?'':' Free during our launch period.'}</p>
  <button class="abtn" id="wG"><span class="gmark">G</span> Continue with Google</button><p class="note" style="margin:10px 0 0"><button class="linkbtn" id="wO">Other ways: email link or +91 mobile OTP</button></p></div>
  <div class="rend"><button class="ghost" id="rdBack">All subjects</button></div>`;
  wirePath();document.getElementById('rdBack').onclick=closeReader;
  document.getElementById('wG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();
  document.getElementById('wO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open()}
 function wirePath(){rdBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('learn-'+b.dataset.go))}
-function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj';window.VV_HUSH();rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
+function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj';window.VV_HUSH();rdBody.querySelectorAll('.lvbox iframe').forEach(f=>f.remove());rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
  if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'',wasPj?'#aaj':'#subjects')}catch(e){}}
  if(wasPj){show('aaj');const c=document.querySelector('#aajP #pjCard')||document.getElementById('shishya');c.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});return}
  const el=document.getElementById('subjects');el.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus()}
@@ -1097,10 +1100,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
 function renderReader(d){
  const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k],i=ORDER.indexOf(sid),nxs=ORDER[(i+1)%ORDER.length],r=prog.read[d.id];
  const words=[...d.intro,...d.ideas.map(x=>x.b),d.example.b,d.try.b].join(' ').split(/\s+/).length,mins=Math.max(3,Math.round(words/170)+1);
- const secs=[['r-intro','Introduction']].concat(p===1||d.anim?[['r-see','See it']]:[]).concat([['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']]).concat(d.deeper?[['r-more','Go deeper']]:[]);
+ const secs=(lvId(sid,p)?[['r-video','Video']]:[]).concat([['r-intro','Introduction']]).concat(p===1||d.anim?[['r-see','See it']]:[]).concat([['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']]).concat(d.deeper?[['r-more','Go deeper']]:[]);
  const nextBtn=p<NP(sid)?`<button id="rdNext" ${r?'':'disabled'}>${r?`Next: Part ${p+1} →`:`Finish the quiz to unlock Part ${p+1}`}</button>`:`<button id="rdNext">Next subject: ${S[nxs].n} →</button>`;
  rdBody.innerHTML=`<div class="rhero"><span class="dv">${esc(s.d)}</span><p class="note">${k.n} · ${p>1?TRACK(p)+' · Part '+p+' of '+NP(sid):'Introduction'}</p><h2>${esc(p>1?d.title:s.n)}</h2><p class="rmeta">About ${mins} minutes · ${d.ideas.length} key ideas · 3-question quiz${r?` · <b>completed</b>`:''}</p></div>
- ${pathNav(sid,p)}
+ ${pathNav(sid,p)}${lvHTML(sid,p,p>1?d.title:s.n)}
  <nav class="rnav" aria-label="Sections">${secs.map(([a,t])=>`<button class="ghost" data-jump="${a}">${t}</button>`).join('')}</nav>
  <section id="r-intro" class="rsec">${d.intro.map(x=>`<p class="rlead">${esc(x)}</p>`).join('')}${d.note?`<div class="rnote"><b>Please note.</b> ${esc(d.note)}</div>`:''}</section>
  <section id="r-see" class="rsec"><div class="seeh"><h3>See it in action</h3><button class="ghost narr" id="narrBtn" hidden aria-pressed="false"></button></div><div id="rAnim"></div></section>
