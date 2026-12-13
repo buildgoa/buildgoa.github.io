@@ -92,7 +92,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a><a href="institutions.html">For schools</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><i>वि</i>Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#kulas">Kulas</a><a href="#aaj">Today</a><a href="#katha">Stories</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#acharya">Acharya</a><a href="institutions.html">For schools</a></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -287,6 +287,46 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 
 <style>
 .reader{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;--kc:#1d4a35}
+
+/* Stories video platform */
+.kp{background:#0b1813;color:#eee8db;--line:#22362d;--mut:#9fb1a6}
+.kp .rbar{background:#07110d}
+#kpBody{max-width:1240px;margin:0 auto;padding:18px max(4vw,14px) 90px}
+.kstage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media(max-width:900px){.kstage{grid-template-columns:1fr}}
+.kscreen{position:relative;aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8);border:1px solid rgba(214,174,92,.25)}
+.kscreen video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.knext{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,13,.55),rgba(7,17,13,.92));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px}
+.knext p{margin:0;color:#d6ae5c;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}.knext b{font:22px Marcellus,serif;color:#f6f1e6}.knext span{color:#cfdad3}.knext div{display:flex;gap:10px;margin-top:12px}.knext em{font-style:normal;color:#9fb1a6;font-size:14px;margin-top:6px}
+.kinfo{padding:14px 2px 0}.kser{margin:0;color:#d6ae5c;font-size:14px}.kser .dv{font-size:16px}
+.kinfo h2{font:400 clamp(24px,3.2vw,32px)/1.15 Marcellus,serif;margin:4px 0 4px;color:#f6f1e6}
+.kmeta{margin:0 0 12px;color:#9fb1a6;font-size:14px}.kmeta b{color:#7fd39a;font-weight:500}
+.kact{display:flex;flex-wrap:wrap;gap:8px}
+.kbtn{min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid rgba(214,174,92,.4);background:rgba(255,255,255,.04);color:#eee8db;font:500 15px Mukta,system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.kbtn:hover,.kbtn.on{background:rgba(214,174,92,.16);border-color:#d6ae5c}.kbtn.gold{background:#d6ae5c;color:#13221c;border-color:#d6ae5c}
+#kpA:not(:empty){margin-top:12px}#kpA audio{width:100%}
+.kread{margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid #22362d;max-width:70ch}.kread p{margin:.4em 0}.kread a{color:#d6ae5c}
+.kside h3,.krh h3{font:400 20px Marcellus,serif;margin:0 0 10px;color:#f6f1e6}.krh h3 .dv{color:#d6ae5c;font-size:18px;margin-right:6px}
+.kside{display:grid;gap:10px}
+.krow{margin-top:34px}.krh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.kscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 12px;scrollbar-width:thin}
+.ktile{flex:none;width:228px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit;box-shadow:none;min-height:0}
+.ktile.wide{width:auto;flex-direction:row;align-items:center;gap:12px}.ktile.wide .kth{width:150px;flex:none}
+.kth{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#11221b;border:1px solid #22362d;transition:transform .25s,border-color .25s}
+.kth img{width:100%;height:100%;object-fit:cover;display:block}
+.ktile:hover .kth,.ktile:focus-visible .kth{transform:translateY(-3px);border-color:#d6ae5c}
+.ktile.now .kth{border:2px solid #d6ae5c}
+.kdur{position:absolute;right:6px;bottom:8px;font:600 12px/1 Mukta,sans-serif;font-style:normal;background:rgba(0,0,0,.78);color:#fff;padding:4px 6px;border-radius:6px}
+.kw{position:absolute;left:6px;top:6px;font:600 11.5px/1 Mukta,sans-serif;font-style:normal;background:rgba(18,90,52,.9);color:#e9fbe9;padding:4px 7px;border-radius:6px}
+.know{position:absolute;left:6px;bottom:8px;font:600 11.5px/1 Mukta,sans-serif;font-style:normal;background:#d6ae5c;color:#13221c;padding:4px 7px;border-radius:6px}
+.kpl{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(7,17,13,.72);box-shadow:0 0 0 2px rgba(214,174,92,.85);opacity:0;transition:opacity .2s}
+.kpl::after{content:'';position:absolute;left:16px;top:12px;border-left:12px solid #d6ae5c;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ktile:hover .kpl,.ktile:focus-visible .kpl{opacity:1}
+@media(hover:none){.kpl{opacity:.9}}
+.kbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}.kbar b{display:block;height:100%;background:#c0392b}
+.ktx{display:flex;flex-direction:column;gap:1px;min-width:0}.ktx em{font-style:normal;font-size:12.5px;color:#d6ae5c;font-weight:600}.ktx b{font-weight:500;font-size:15px;line-height:1.3;color:#eee8db}
+.ktile.wide .ktx b{font-size:14.5px}
+@media(max-width:600px){.ktile{width:180px}#kpBody{padding-top:0;padding-left:0;padding-right:0}.kscreen{border-radius:0;border-left:0;border-right:0}.kinfo,.kside,.krow{padding-left:14px;padding-right:14px}.kscroll{padding-left:14px;padding-right:14px;margin:0 -14px}}
 .rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:10px max(4vw,14px);background:var(--vana);color:#f6f1e6;border-bottom:1px solid rgba(214,174,92,.3)}
 .rbar button{background:transparent;border-color:rgba(246,241,230,.35);color:#f6f1e6;min-height:40px;padding:8px 16px;flex:none}
 .rbar span{font:18px Marcellus,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -354,6 +394,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 </style>
 <div id="pv" class="pv" hidden role="dialog" aria-modal="true" aria-label="Print view"><div class="pvbar"><button id="pvPrint">Print or save as PDF</button><button class="ghost" id="pvClose">Close</button></div><div id="pvBody"></div></div><style id="pageSz"></style>
 <div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rdTitle"><div class="rbar"><button id="rdClose">← Subjects</button><span id="rdTitle"></span></div><div id="rdBody"></div></div>
+<div id="kp" class="reader kp" hidden role="dialog" aria-modal="true" aria-labelledby="kpT"><div class="rbar"><button id="kpClose">← Back</button><span id="kpT">Stories</span></div><div id="kpBody"></div></div>
 
 <style>
 .acct{flex:none;min-height:38px;padding:8px 16px;font-size:14px;background:var(--gold)!important;border-color:var(--gold)!important;color:#13221c!important;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
@@ -441,7 +482,7 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
  nav .links{position:fixed;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:2;width:auto!important;box-sizing:border-box;background:var(--vana);border:1px solid rgba(214,174,92,.4);border-radius:18px;padding:10px!important;box-shadow:0 18px 40px rgba(0,0,0,.4)}
  nav.open::before{content:"";position:fixed;inset:0;background:rgba(8,20,16,.45)}
  nav.open .links{grid-template-columns:1fr 1fr;gap:6px}
- nav .links a[href="#subjects"],nav .links a[href="#aaj"],nav .links a[href="#recite"]{display:none}
+ nav .links a[href="#subjects"],nav .links a[href="#aaj"],nav .links a[href="#katha"]{display:none}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media(min-width:600px){.tabbar{display:none}}
@@ -499,7 +540,7 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
  <a href="#top" data-tb="home"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.8l8.5 6.7"/><path d="M5.8 9v10.7h4.4v-5.6h3.6v5.6h4.4V9"/></svg><span>Home</span></a>
  <a href="#subjects" data-tb="subjects"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2z"/><path d="M12 6.4v13.2"/></svg><span>Subjects</span></a>
  <a href="#aaj" data-tb="aaj"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5h18"/><path d="M6.5 17.5a5.5 5.5 0 0 1 11 0"/><path d="M12 5.5v2.2M5.6 8.4l1.5 1.5M18.4 8.4l-1.5 1.5M3.5 13.5h1.6M18.9 13.5h1.6"/><path d="M8 20.5h8"/></svg><span>Today</span><i class="tdot" hidden></i></a>
- <a href="#recite" data-tb="recite"><b class="om" aria-hidden="true">ॐ</b><span>Recite</span></a>
+ <a href="#katha" data-tb="katha"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.2 9.8v5.4l4.6-2.7z"/><path d="M7 3.5l2.5 2.5M17 3.5L14.5 6"/></svg><span>Stories</span></a>
  <button type="button" id="moreBtn" data-tb="more" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/></svg><span>More</span></button>
 </div>
 <script>
@@ -516,6 +557,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="app.js?v=24" defer></script>
+<script src="app.js?v=25" defer></script>
 </body>
 </html>

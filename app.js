@@ -284,6 +284,8 @@ function show(t,scroll){if(vvShown++)vvStat('tab-'+t);curTab=t;TABS.forEach(([id
  if(scroll)document.getElementById('shishya').scrollIntoView({block:'start'})}
 tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 function route(){const h=location.hash.slice(1);
+ if(h==='katha'||h.startsWith('katha-')){kpOpen(h.slice(6),false);return}
+ if(!kp.hidden)kpClose();
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
  if(h==='learn-panchang'){openPj();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
@@ -841,6 +843,59 @@ function wireEpMedia(el,kept=[]){const take=(k,mode)=>{const i=kept.findIndex(b=
   const on=epMedia===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})});
  kept.forEach(b=>{const md=b.querySelector('video,audio');if(md)try{md.pause()}catch(e){}})}
 
+/* ---- Stories: a video-platform page (#katha). Every episode can be watched any time; the one-a-day read + question stays on Today ---- */
+const KDUR={"mahabharata-01":62,"mahabharata-02":80,"mahabharata-03":56,"mahabharata-04":75,"mahabharata-05":63,"mahabharata-06":53,"mahabharata-07":64,"mahabharata-08":62,"mahabharata-09":64,"mahabharata-10":67,"mahabharata-11":75,"mahabharata-12":58,"mahabharata-13":63,"mahabharata-14":60,"mahabharata-15":62,"mahabharata-16":60,"mahabharata-17":60,"mahabharata-18":52,"mahabharata-19":57,"mahabharata-20":58,"mahabharata-21":57,"mahabharata-22":57,"mahabharata-23":63,"mahabharata-24":62,"panchatantra-01":67,"panchatantra-02":50,"panchatantra-03":55,"panchatantra-04":53,"panchatantra-05":61,"panchatantra-06":56,"panchatantra-07":51,"panchatantra-08":54,"panchatantra-09":60,"panchatantra-10":54,"panchatantra-11":58,"panchatantra-12":63,"panchatantra-13":61,"panchatantra-14":52,"panchatantra-15":57,"panchatantra-16":60,"panchatantra-17":56,"panchatantra-18":63,"ramayana-01":67,"ramayana-02":69,"ramayana-03":61,"ramayana-04":57,"ramayana-05":61,"ramayana-06":60,"ramayana-07":62,"ramayana-08":60,"ramayana-09":59,"ramayana-10":51,"ramayana-11":63,"ramayana-12":61};
+const kp=document.getElementById('kp'),kpBody=document.getElementById('kpBody');
+let kpCur='',kpPrev='',kpTimer=null,kpStatSeen={};
+const kpGet=n=>{try{return JSON.parse(localStorage.getItem(n))||{}}catch(e){return {}}},kpSet=(n,v)=>{try{localStorage.setItem(n,JSON.stringify(v))}catch(e){}};
+const kpFmt=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const kpEp=k=>{const m=/^([a-z]+)-(\d+)$/.exec(k||'');if(!m||!EPS[m[1]])return null;const n=+m[2],e=EPS[m[1]].eps[n-1];return e?{ser:m[1],n,e,k}:null};
+const kpNext=k=>{const x=kpEp(k);if(!x)return '';if(x.n<EPS[x.ser].eps.length)return epKey(x.ser,x.n+1);const i=SERIES.indexOf(x.ser);return i<SERIES.length-1?epKey(SERIES[i+1],1):''};
+function kpTile(k,wide){const x=kpEp(k);if(!x)return '';const w=kpGet('vv2-watched')[k],p=Number(kpGet('vv2-vidpos')[k])||0,d=KDUR[k]||0,pc=w?100:d?Math.min(96,Math.round(p/d*100)):0;
+ return `<button class="ktile${k===kpCur?' now':''}${wide?' wide':''}" data-kp="${k}" aria-label="${esc(EPS[x.ser].n.replace('The ',''))}, episode ${x.n}: ${esc(x.e.t)}${w?', watched':''}"><span class="kth"><img loading="lazy" decoding="async" src="video/stories/${k}.jpg" alt=""><i class="kdur">${d?kpFmt(d):''}</i>${w?'<i class="kw">✓ Watched</i>':''}${k===kpCur?'<i class="know">▶ Now playing</i>':'<i class="kpl" aria-hidden="true"></i>'}${pc?`<i class="kbar"><b style="width:${pc}%"></b></i>`:''}</span><span class="ktx"><em>Episode ${x.n}</em><b>${esc(x.e.t)}</b></span></button>`}
+function kpRender(){const x=kpEp(kpCur);if(!x)return;const S0=EPS[x.ser],nx=kpNext(kpCur),pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');
+ const cont=Object.keys(pos).filter(k=>kpEp(k)&&!wat[k]&&k!==kpCur&&Number(pos[k])>3).slice(0,8);
+ const upn=[];let u=kpCur;for(let i=0;i<5;i++){u=kpNext(u);if(!u)break;upn.push(u)}
+ kpBody.innerHTML=`<div class="kstage"><div class="kmain">
+  <div class="kscreen"><video id="kpV" controls playsinline preload="metadata" poster="video/stories/${kpCur}.jpg" src="video/stories/${kpCur}-mobile.mp4" aria-label="${esc(S0.n)}, episode ${x.n}: ${esc(x.e.t)}"></video><div class="knext" id="kpN" hidden></div></div>
+  <div class="kinfo"><p class="kser"><span class="dv">${S0.dv}</span> · ${esc(S0.n)} · Episode ${x.n} of ${S0.eps.length}</p><h2>${esc(x.e.t)}</h2>
+   <p class="kmeta">${KDUR[kpCur]?kpFmt(KDUR[kpCur])+' · ':''}Free for everyone${wat[kpCur]?' · <b>✓ Watched</b>':''}</p>
+   <div class="kact"><button class="kbtn" id="kpL" aria-pressed="false">🎧 Listen only</button><button class="kbtn" id="kpR" aria-expanded="false">📖 Read the story</button>${x.n>1?`<button class="kbtn" data-kp="${epKey(x.ser,x.n-1)}">← Episode ${x.n-1}</button>`:''}${nx?`<button class="kbtn gold" data-kp="${nx}">Next episode →</button>`:''}</div>
+   <div id="kpA"></div><div class="kread" id="kpRT" hidden>${x.e.b.map(t=>`<p>${esc(t)}</p>`).join('')}<p class="cliff">“${esc(x.e.cl)}”</p><p class="note">Answer the question for this episode and earn points on the <a href="#aaj">Today</a> tab.</p></div></div></div>
+  <aside class="kside"><h3>Up next</h3>${upn.length?upn.map(k=>kpTile(k,true)).join(''):'<p class="note">You are at the last episode of all three series.</p>'}</aside></div>
+  ${cont.length?`<section class="krow"><div class="krh"><h3>Continue watching</h3></div><div class="kscroll">${cont.map(k=>kpTile(k)).join('')}</div></section>`:''}
+  ${SERIES.map(s=>{const E=EPS[s],nw=E.eps.filter((_,i)=>wat[epKey(s,i+1)]).length;return `<section class="krow"><div class="krh"><h3><span class="dv">${E.dv}</span> ${esc(E.n)}</h3><span class="note">${E.eps.length} episodes${nw?` · ${nw} watched`:''}</span></div><div class="kscroll" data-ser="${s}">${E.eps.map((_,i)=>kpTile(epKey(s,i+1))).join('')}</div></section>`}).join('')}`;
+ document.getElementById('kpT').textContent=S0.n.replace('The ','')+' · Episode '+x.n;
+ const v=document.getElementById('kpV'),saveP=t=>{const p=kpGet('vv2-vidpos');if(t==null)delete p[kpCur];else p[kpCur]=t;kpSet('vv2-vidpos',p)};let last=0;
+ v.addEventListener('loadedmetadata',()=>{const t=Number(kpGet('vv2-vidpos')[kpCur])||0;if(t>3&&(!v.duration||t<v.duration-3))v.currentTime=t});
+ v.addEventListener('play',()=>{if(!kpStatSeen[kpCur]){kpStatSeen[kpCur]=1;vvStat('ep-watch-'+x.ser)}window.__vvKeep=v;try{window.VV_HUSH&&VV_HUSH()}finally{window.__vvKeep=null}});
+ v.addEventListener('timeupdate',()=>{if(Math.abs(v.currentTime-last)>=3){last=v.currentTime;saveP(Math.floor(v.currentTime))}if(v.duration&&v.currentTime/v.duration>.92){const w=kpGet('vv2-watched');if(!w[kpCur]){w[kpCur]=1;kpSet('vv2-watched',w)}}});
+ v.addEventListener('ended',()=>{saveP(null);const w=kpGet('vv2-watched');w[kpCur]=1;kpSet('vv2-watched',w);if(!nx)return;const N=document.getElementById('kpN'),y=kpEp(nx);let c=5;
+  N.innerHTML=`<p>Up next</p><b>${esc(EPS[y.ser].n.replace('The ',''))} · Episode ${y.n}</b><span>${esc(y.e.t)}</span><div><button class="kbtn gold" id="kpGo">Play now</button><button class="kbtn" id="kpStop">Cancel</button></div><em id="kpC">Playing in ${c}…</em>`;N.hidden=false;
+  const go=()=>{clearInterval(kpTimer);kpOpen(nx,true)};document.getElementById('kpGo').onclick=go;document.getElementById('kpStop').onclick=()=>{clearInterval(kpTimer);N.hidden=true};
+  clearInterval(kpTimer);kpTimer=setInterval(()=>{c--;const C=document.getElementById('kpC');if(C)C.textContent=`Playing in ${c}…`;if(c<=0)go()},1000)});
+ document.getElementById('kpR').onclick=e=>{const r=document.getElementById('kpRT'),o=r.hidden;r.hidden=!o;e.currentTarget.setAttribute('aria-expanded',String(o));if(o)vvStat('ep-read-'+x.ser)};
+ document.getElementById('kpL').onclick=e=>{const A=document.getElementById('kpA'),b=e.currentTarget;if(A.firstChild){A.innerHTML='';b.setAttribute('aria-pressed','false');b.classList.remove('on');return}
+  v.pause();const box=epPlayer(kpCur,'listen');A.appendChild(box);b.setAttribute('aria-pressed','true');b.classList.add('on');const m=box.querySelector('audio');const p=m&&m.play();if(p&&p.catch)p.catch(()=>{})};
+ kpBody.querySelectorAll('[data-kp]').forEach(b=>b.onclick=()=>kpOpen(b.dataset.kp,true));
+ kpBody.querySelectorAll('.kscroll').forEach(r=>{const t=r.querySelector('.now');if(t)r.scrollLeft=Math.max(0,t.offsetLeft-r.offsetLeft-12)})}
+function kpStop(){clearInterval(kpTimer);kpBody.querySelectorAll('video,audio').forEach(m=>{try{m.pause()}catch(e){}})}
+async function kpOpen(k,play){
+ if(kp.hidden){kpPrev=location.hash&&!location.hash.startsWith('#katha')?location.hash:kpPrev;lastFocus=document.activeElement;kp.hidden=false;document.body.style.overflow='hidden'}
+ window.VV_HUSH&&VV_HUSH();kpStop();
+ if(SERIES.some(x=>!EPS[x])){kpBody.innerHTML='<p class="note" style="padding:24px">Loading the stories…</p>';try{const b=await Promise.all(SERIES.map(x=>EPS[x]||loadJ('content/'+x+'.json')));b.forEach(x=>EPS[x.id]=x)}catch(e){kpBody.innerHTML='<p class="note" style="padding:24px">The stories could not load. Check your connection and try again.</p>';return}}
+ if(!kpEp(k)){const pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');k=Object.keys(pos).find(x=>kpEp(x)&&!wat[x])||'';if(!k){for(const s of SERIES){const i=EPS[s].eps.findIndex((_,j)=>!wat[epKey(s,j+1)]);if(i>=0){k=epKey(s,i+1);break}}}if(!k)k=epKey(SERIES[0],1)}
+ kpCur=k;kpRender();kp.scrollTop=0;
+ const h='#katha-'+k;if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){}}
+ if(play){const v=document.getElementById('kpV');const p=v&&v.play();if(p&&p.catch)p.catch(()=>{})}
+ tbSync&&tbSync()}
+function kpClose(){if(kp.hidden)return;kpStop();kp.hidden=true;document.body.style.overflow='';kpBody.innerHTML='';
+ const back=kpPrev&&kpPrev!=='#'?kpPrev:'#top';try{history.replaceState(null,'',back)}catch(e){}kpPrev='';
+ const id=back.slice(1);if(TABS.some(([t])=>t===id))show(id,true);else{const el=document.getElementById(id);if(el)el.scrollIntoView({block:'start'})}
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});tbSync&&tbSync()}
+document.getElementById('kpClose').onclick=kpClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!kp.hidden)kpClose()});
+
 /* ---- Today's panchang (calculated on the device by panchang.js; loaded only when the Today tab opens) ---- */
 const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
 const pjDate=(y,m,d)=>`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(Date.UTC(y,m-1,d)).getUTCDay()]}, ${d} ${['January','February','March','April','May','June','July','August','September','October','November','December'][m-1]} ${y}`;
@@ -1006,7 +1061,7 @@ function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj)){el.in
   <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
   ${da?`<p class="note" style="margin:10px 0 0"><b style="color:var(${da[1]===dq.a?'--ok':'--bad'})">${da[1]===dq.a?'Correct!':'Not quite.'}</b> ${esc(dq.e)} A new riddle comes tomorrow.</p>`:''}</div>
  <div class="aajc epic"><div class="chips" style="margin:0 0 10px">${SERIES.map(x=>{const st=epState(x),e=EPS[x],t2=dk(new Date()),fresh=st.done<e.eps.length&&st.at!==t2;return `<button class="ghost sm${x===epSer?' on':''}" data-ser="${x}">${e.n.replace('The ','')}${fresh?' •':''}</button>`}).join('')}</div>
-  <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div>
+  <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div><p class="note" style="margin:0 0 10px"><a href="#katha">🎬 Watch every episode in Stories →</a></p>
   ${et.end?`<p>You have finished the whole ${EP.n.replace('The ','')}. 🎉 ${SERIES.some(x=>epState(x).done<EPS[x].eps.length)?'Try the other series above.':'You have completed all three story series: the Ramayana, the Mahabharata and the Panchatantra. Well done, true shishya!'}</p>`
   :et.wait?`<p><b>Today’s episode is done.</b></p>${epMediaHTML(EP.id,epState().done)}<p class="cliff">“${esc(et.last.cl)}”</p><p class="note">Tomorrow: Episode ${epState().done+1}, <b>${esc(et.next.t)}</b>. Come back to find out what happens!</p>`
   :et.n>2&&guestWall()?`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">Sign in free to keep following the story.</p><p><button class="abtn" id="epG" style="max-width:320px"><span class="gmark">G</span> Continue with Google</button></p><p class="note" style="margin-top:6px"><button class="linkbtn" id="epO">Other ways: email link or +91 mobile OTP</button></p>`
@@ -1141,7 +1196,7 @@ draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
 
 /* ---- bottom toolbar (phones): mark the current place, dot on Today until the riddle is answered ---- */
 function tbSync(){const T=document.getElementById('tabbar');if(!T)return;const h=location.hash.slice(1);
- const cur=!h||h==='top'?'home':h==='subjects'||h.startsWith('learn-')?'subjects':h==='aaj'?'aaj':h==='recite'?'recite':'more';
+ const cur=!h||h==='top'?'home':h==='subjects'||h.startsWith('learn-')?'subjects':h==='aaj'?'aaj':h.startsWith('katha')?'katha':'more';
  T.querySelectorAll('a[data-tb]').forEach(a=>{if(a.dataset.tb===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const d=T.querySelector('.tdot');if(d){let un=false;try{un=drState().days[dk(new Date())]===undefined}catch(e){}d.hidden=!un;d.closest('a').setAttribute('aria-label',un?'Today – new riddle waiting':'Today')}}
 addEventListener('hashchange',tbSync);tbSync();
