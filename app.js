@@ -1046,7 +1046,7 @@ function pjLesson(){const L=pjLoc(),[y,m,d]=pjToday(L),o=VV_PANCHANG.compute(y,m
   const ag=document.getElementById('pjAgain');if(ag)ag.onclick=()=>{pjQ={};quiz()}};quiz();
  document.getElementById('pjToCard').onclick=closeReader;document.getElementById('pjToJy').onclick=()=>go('learn-jyotisha');
  document.getElementById('rdClose').focus()}
-function rAaj(){const el=document.getElementById('aajP');if(gate(el,rAaj)){el.insertAdjacentHTML('afterbegin',`<div class="aajc pj pjflat" id="pjCard">${pjHTML()}</div>`);pjFill(el);return}backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
+function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout(()=>{try{tbSync()}catch(e){}},0);
  if(!DR||SERIES.some(x=>!EPS[x])){el.innerHTML='<p class="note">Loading today…</p>';Promise.all([loadJ('content/daily-riddles.json'),...SERIES.map(x=>loadJ('content/'+x+'.json'))]).then(([a,...b])=>{DR=a;b.forEach(x=>EPS[x.id]=x);if(curTab==='aaj')rAaj()}).catch(()=>{el.innerHTML='<p class="note">Today’s activities could not load. Check your connection and try again.</p>'});return}
  if(!EPS[epSer])epSer=SERIES.find(x=>epState(x).done<EPS[x].eps.length)||SERIES[0];EP=EPS[epSer];
  const keepBox=[...el.querySelectorAll('.epbox')];keepBox.forEach(b=>b.remove()); // detached and re-attached in the same task, so playback continues
@@ -1195,7 +1195,7 @@ function drawQuiz(d){
 
 {const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 function orderHome(){const sh=document.getElementById('shishya'),su=document.getElementById('subjects'),ku=document.getElementById('kulas');if(!sh||!su||!ku)return;if(scrollY>300&&orderHome.done)return;orderHome.done=1;if(prog.kula){if(su.previousElementSibling!==sh&&sh.nextElementSibling!==su)su.before(sh)}else if(sh.nextElementSibling!==ku)ku.before(sh);let i=0;document.querySelectorAll('section.band').forEach(b=>{if(['subjects','kulas','shishya','acharya'].includes(b.id)){b.style.background=i%2?'var(--saf2)':'';i++}})}
-orderHome();draw();drawSubs();render();show(prog.kula?'aaj':'pariksha');route();connect();
+orderHome();draw();drawSubs();render();show('aaj');route();connect();
 
 /* ---- bottom toolbar (phones): mark the current place, dot on Today until the riddle is answered ---- */
 function tbSync(){const T=document.getElementById('tabbar');if(!T)return;const h=location.hash.slice(1);
