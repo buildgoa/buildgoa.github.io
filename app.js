@@ -937,7 +937,7 @@ async function gOpen(n){n=Number(n)||1;if(n<1||n>18)return gHome();gOpenOverlay(
  document.getElementById('gtT').textContent='Gita · Chapter '+n;try{if(location.hash!=='#gita-'+n)history.replaceState(null,'','#gita-'+n)}catch(e){}
  if(n>1&&guestWall()){gWall(m);return}
  gtBody.innerHTML='<p class="note" style="padding:20px">Loading the chapter…</p>';
- let d=gtCache[n];if(!d){try{d=gtCache[n]=await loadJ('content/gita/ch'+String(n).padStart(2,'0')+'.json?v=2')}catch(e){gtBody.innerHTML='<p class="note" style="padding:20px">This chapter could not load. Check your connection and try again.</p>';return}}
+ let d=gtCache[n];if(!d){try{d=gtCache[n]=await loadJ('content/gita/ch'+String(n).padStart(2,'0')+'.json?v=3')}catch(e){gtBody.innerHTML='<p class="note" style="padding:20px">This chapter could not load. Check your connection and try again.</p>';return}}
  if(gtCh===n)gRender(d)}
 function gWall(m){gtBody.innerHTML=`<div class="ghero gch"><span class="gnum big">${gNum(m.n)}</span><p class="gkick">Chapter ${m.n} of 18 · ${m.verses} shlokas</p><h2>${esc(m.en)}</h2><p class="dv gdv">${esc(m.dv)}</p><p>${esc(m.sum)}</p></div>
  <div class="wallbox"><b>Sign in free to continue the Gita Path</b><p class="note">Chapter 1 is open to everyone. Sign in free to study all 18 chapters, practise every key shloka and earn your Gita certificate. Your progress is saved on every device.</p>
