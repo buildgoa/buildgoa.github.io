@@ -1054,8 +1054,8 @@ function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout((
  const pct=nx?Math.round((P.total-r[0])/(nx[0]-r[0])*100):100;
  const ds=drState(),di=drToday(),dq=DR[di],da=ds.days[t];
  const et=epToday();
- el.innerHTML=`<div class="rankc" style="--kc:${k?k.c:'#1d4a35'}"><span class="rsig">${k?sigil(prog.kula,48):'<span class="dv" style="font-size:30px">वि</span>'}</span><div style="flex:1;min-width:0"><p class="rk">${k?esc(k.n):'Join a kula to earn points for it'}</p><h3><span class="dv">${r[2]}</span> · ${r[1]}</h3>
-  <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:#f6e7c1"></i></div><p class="rk">${P.total} points${nx?` · ${nx[0]-P.total} more to become ${nx[1]}`:' · the highest rank'}${k?` · ${wn} for your kula this week`:''}</p></div></div>
+ el.innerHTML=`<${k?'div':'a href="#pariksha" aria-label="Join a kula: take the path finder or enroll"'} class="rankc${k?'':' rjoin'}" style="--kc:${k?k.c:'#1d4a35'}"><span class="rsig">${k?sigil(prog.kula,48):'<span class="dv" style="font-size:30px">वि</span>'}</span><div style="flex:1;min-width:0"><p class="rk">${k?esc(k.n):'<b class="rjb">Join a kula →</b> and earn points for it'}</p><h3><span class="dv">${r[2]}</span> · ${r[1]}</h3>
+  <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:#f6e7c1"></i></div><p class="rk">${P.total} points${nx?` · ${nx[0]-P.total} more to become ${nx[1]}`:' · the highest rank'}${k?` · ${wn} for your kula this week`:''}</p></div>${k?'</div>':'</a>'}
  ${k?`<p class="motto"><span class="dv">${MOTTO[prog.kula][0]}</span> · ${MOTTO[prog.kula][1]}</p>`:''}
  <div class="aajc pj" id="pjCard">${pjHTML()}</div>
  <div class="aajc"><div class="aajh"><b>🧩 Riddle of the day</b><span class="note">${ds.streak?`🔥 ${ds.streak}-day streak`:''}</span></div>
