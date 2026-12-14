@@ -972,7 +972,7 @@ async function gOpen(n){n=Number(n)||1;if(n<1||n>18)return gHome();gOpenOverlay(
  document.getElementById('gtT').textContent='Gita · Chapter '+n;try{if(location.hash!=='#gita-'+n)history.replaceState(null,'','#gita-'+n)}catch(e){}
  if(n>1&&guestWall()){gWall(m);return}
  gtBody.innerHTML='<p class="note" style="padding:20px">Loading the chapter…</p>';
- let d=gtCache[n];if(!d){try{d=gtCache[n]=await loadJ('content/gita/ch'+String(n).padStart(2,'0')+'.json?v=3')}catch(e){gtBody.innerHTML='<p class="note" style="padding:20px">This chapter could not load. Check your connection and try again.</p>';return}}
+ let d=gtCache[n];if(!d){try{d=gtCache[n]=await loadJ('content/gita/ch'+String(n).padStart(2,'0')+'.json?v=4')}catch(e){gtBody.innerHTML='<p class="note" style="padding:20px">This chapter could not load. Check your connection and try again.</p>';return}}
  if(gtCh===n)gRender(d)}
 function gWall(m){gtBody.innerHTML=`<div class="ghero gch"><span class="gnum big">${gNum(m.n)}</span><p class="gkick">Chapter ${m.n} of 18 · ${m.verses} shlokas</p><h2>${esc(m.en)}</h2><p class="dv gdv">${esc(m.dv)}</p><p>${esc(m.sum)}</p></div>
  <div class="wallbox"><b>Sign in free to continue the Gita Path</b><p class="note">Chapter 1 is open to everyone. Sign in free to study all 18 chapters, practise every key shloka and earn your Gita certificate. Your progress is saved on every device.</p>
@@ -1305,7 +1305,7 @@ function drawQuiz(d){
  const ag=document.getElementById('rqAgain');if(ag)ag.onclick=()=>{rdQ={};drawQuiz(d)};
 }
 
-{const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.textContent=' · '+C.contactEmail}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
+{const C=window.VV_CONFIG||{};if(C.orgName)document.getElementById('fOrg').textContent=C.orgName;if(C.contactEmail){const m=document.getElementById('fMail');m.innerHTML='<i class="d"> · </i>'+esc(C.contactEmail)}{const L=[];if(C.legalName)L.push('Operated by '+C.legalName+(C.address?', '+C.address:''));const g=C.grievance||{};if(g.name)L.push('Grievance officer: '+g.name+(g.email?' ('+g.email+')':''));if(L.length){const f=document.getElementById('fLegal');f.textContent=L.join(' · ');f.hidden=false}}if(window.VV_CLOUD_READY)document.getElementById('sampleBtn').hidden=true}
 function orderHome(){const sh=document.getElementById('shishya'),su=document.getElementById('subjects'),ku=document.getElementById('kulas');if(!sh||!su||!ku)return;if(scrollY>300&&orderHome.done)return;orderHome.done=1;if(prog.kula){if(su.previousElementSibling!==sh&&sh.nextElementSibling!==su)su.before(sh)}else if(sh.nextElementSibling!==ku)ku.before(sh);let i=0;document.querySelectorAll('section.band').forEach(b=>{if(['subjects','kulas','shishya','acharya'].includes(b.id)){b.style.background=i%2?'var(--saf2)':'';i++}})}
 orderHome();drawGitaCard();draw();drawSubs();render();show('aaj');route();connect();ciDrawAll();
 

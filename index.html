@@ -64,6 +64,10 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .ci input[type=text],.ci input:not([type]){width:100%;max-width:420px;margin-top:6px}
 .ci label[for]{display:block;margin-top:14px;font-weight:600}
 .cidone h3{color:var(--vana,#1d4a35)}
+
+.nw{white-space:nowrap}
+.flinks i{font-style:normal}
+@media (max-width:700px){footer .wrap{text-align:center}.flinks .fn,.flinks .fm{display:block}.flinks .fn{margin-bottom:2px}.flinks .d{display:none}.flinks a{margin:0 4px}}
 </style>
 </head>
 <body>
@@ -352,7 +356,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .gbtn{background:#d6ae5c;color:#1b1408;border:0}
 .gbadges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
 .gbadge{border-radius:16px;padding:12px 10px;text-align:center;border:1.5px dashed var(--line);color:var(--mut);background:var(--card)}
-.gbadge .dv{display:block;font-size:17px}.gbadge b{display:block;font:400 15px Marcellus,serif;color:var(--ink)}.gbadge em{font-style:normal;font-size:12.5px}
+.gbadge .dv{display:block;font-size:17px}.gbadge b{display:block;font:400 15px Marcellus,serif;color:var(--ink)}.gbadge em{font-style:normal;font-size:12.5px;white-space:nowrap}
 .gbadge.got{border:2px solid var(--kc);background:color-mix(in srgb,var(--kc) 10%,var(--card));color:var(--kc)}
 .gh3{margin:22px 0 10px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
@@ -512,7 +516,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
-<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="about.html" style="color:var(--gold)">About us</a> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a> · <a href="terms.html" style="color:var(--gold)">Terms of use</a> · <a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px" class="flinks"><span id="fOrg" class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="about.html" style="color:var(--gold)">About us</a><i class="d"> · </i><a href="privacy.html" style="color:var(--gold)">Privacy notice</a><i class="d"> · </i><a href="terms.html" style="color:var(--gold)">Terms of use</a><i class="d"> · </i><a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail" class="fm"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
@@ -649,7 +653,7 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 })();
 </script>
 <script src="anim.js?v=9" defer></script>
-<script src="gita-data.js?v=3" defer></script>
-<script src="app.js?v=39" defer></script>
+<script src="gita-data.js?v=4" defer></script>
+<script src="app.js?v=40" defer></script>
 </body>
 </html>
