@@ -1,0 +1,41 @@
+/* Light traditional Indian decoration shared by the content pages.
+   Everything here is low-contrast ornament: kolam dots, a toran border,
+   lotus dividers and card corners. No layout changes. */
+
+/* faint kolam (rangoli) dot-and-loop pattern on the page */
+body{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b0802a' stroke-opacity='.09' stroke-width='1'%3E%3Cpath d='M28 6 C38 16 38 16 50 28 C38 40 38 40 28 50 C18 40 18 40 6 28 C18 16 18 16 28 6Z'/%3E%3C/g%3E%3Cg fill='%23b0802a' fill-opacity='.14'%3E%3Ccircle cx='0' cy='0' r='1.4'/%3E%3Ccircle cx='56' cy='0' r='1.4'/%3E%3Ccircle cx='0' cy='56' r='1.4'/%3E%3Ccircle cx='56' cy='56' r='1.4'/%3E%3Ccircle cx='28' cy='28' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+ background-attachment:fixed;
+}
+
+/* toran: a string of golden mango leaves under the top bar */
+header.top,body>header{position:relative}
+header.top::after,body>header::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;z-index:4;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='14' viewBox='0 0 34 14'%3E%3Cpath d='M0 1.2H34' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M17 1.5 C21.5 4.5 21.5 9 17 12.8 C12.5 9 12.5 4.5 17 1.5Z' fill='%23d6ae5c' fill-opacity='.9'/%3E%3Cpath d='M17 3v8' stroke='%230f2a22' stroke-opacity='.35' stroke-width='.7'/%3E%3Ccircle cx='0' cy='4' r='1.6' fill='%23b8341f' fill-opacity='.75'/%3E%3Ccircle cx='34' cy='4' r='1.6' fill='%23b8341f' fill-opacity='.75'/%3E%3C/svg%3E") repeat-x left top}
+
+/* lotus divider under section headings */
+main h2::after,section h2::after,.wrap>h2::after{content:"";display:block;width:132px;height:16px;margin:8px 0 0;opacity:.85;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='16' viewBox='0 0 132 16'%3E%3Cpath d='M2 9H50M82 9H130' stroke='%23d6ae5c' stroke-width='1.3'/%3E%3Ccircle cx='2' cy='9' r='1.6' fill='%23d6ae5c'/%3E%3Ccircle cx='130' cy='9' r='1.6' fill='%23d6ae5c'/%3E%3Cg fill='%23d6ae5c'%3E%3Cpath d='M66 1 C70 5 70 10 66 14 C62 10 62 5 66 1Z'/%3E%3Cpath d='M66 14 C62 13 56 10 54 5 C59 5 63 8 66 14Z' fill-opacity='.75'/%3E%3Cpath d='M66 14 C70 13 76 10 78 5 C73 5 69 8 66 14Z' fill-opacity='.75'/%3E%3C/g%3E%3C/svg%3E") no-repeat left center}
+.fh::after,[style*="text-align:center"] h2::after,.hero h2::after{margin-left:auto;margin-right:auto;background-position:center}
+.cta h2::after,.fund h2::after{display:none}
+
+/* small golden corner ornaments on cards */
+.ideas>div,.shloka,.tiles a,.vm>div,.vals>div,.cta,.panel{
+ background-image:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M1 15V6a5 5 0 0 1 5-5h9' fill='none' stroke='%23d6ae5c' stroke-width='1.3'/%3E%3Cpath d='M5 11V9a4 4 0 0 1 4-4h2' fill='none' stroke='%23d6ae5c' stroke-opacity='.7'/%3E%3Ccircle cx='15' cy='1.5' r='1.3' fill='%23d6ae5c'/%3E%3Ccircle cx='1.5' cy='15' r='1.3' fill='%23d6ae5c'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M21 7v9a5 5 0 0 1-5 5H7' fill='none' stroke='%23d6ae5c' stroke-width='1.3'/%3E%3Cpath d='M17 11v2a4 4 0 0 1-4 4h-2' fill='none' stroke='%23d6ae5c' stroke-opacity='.7'/%3E%3Ccircle cx='7' cy='20.5' r='1.3' fill='%23d6ae5c'/%3E%3Ccircle cx='20.5' cy='7' r='1.3' fill='%23d6ae5c'/%3E%3C/svg%3E");
+ background-repeat:no-repeat,no-repeat;background-position:6px 6px,calc(100% - 6px) calc(100% - 6px)}
+
+/* footer: the same toran along its top edge */
+footer{position:relative}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='14' viewBox='0 0 34 14'%3E%3Cpath d='M0 1.2H34' stroke='%23d6ae5c' stroke-width='1.4'/%3E%3Cpath d='M17 1.5 C21.5 4.5 21.5 9 17 12.8 C12.5 9 12.5 4.5 17 1.5Z' fill='%23d6ae5c' fill-opacity='.9'/%3E%3Ccircle cx='0' cy='4' r='1.6' fill='%23b8341f' fill-opacity='.75'/%3E%3Ccircle cx='34' cy='4' r='1.6' fill='%23b8341f' fill-opacity='.75'/%3E%3C/svg%3E") repeat-x left top}
+
+/* page title: a faint mandala behind the main heading */
+main h1,.hero h1{position:relative}
+main>h1::before,main .eyebrow+h1::before{content:"";position:absolute;left:-46px;top:-30px;width:150px;height:150px;z-index:-1;opacity:.11;pointer-events:none;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23b0802a' stroke-width='1.2'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3Ccircle cx='50' cy='50' r='12'/%3E%3Cg id='p'%3E%3Cpath d='M50 4 C58 16 58 26 50 38 C42 26 42 16 50 4Z'/%3E%3C/g%3E%3Cuse href='%23p' transform='rotate(45 50 50)'/%3E%3Cuse href='%23p' transform='rotate(90 50 50)'/%3E%3Cuse href='%23p' transform='rotate(135 50 50)'/%3E%3Cuse href='%23p' transform='rotate(180 50 50)'/%3E%3Cuse href='%23p' transform='rotate(225 50 50)'/%3E%3Cuse href='%23p' transform='rotate(270 50 50)'/%3E%3Cuse href='%23p' transform='rotate(315 50 50)'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+main{position:relative;z-index:0}
+
+@media (prefers-reduced-motion:reduce){body{background-attachment:scroll}}
+@media print{body{background:none}header.top::after,body>header::after,footer::before,main>h1::before{display:none}}
