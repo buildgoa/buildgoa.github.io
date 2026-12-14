@@ -63,7 +63,6 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="{up}library/lib.css?v=1">
-<link rel="stylesheet" href="{up}css/heritage.css?v=1">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
