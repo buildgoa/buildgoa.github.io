@@ -51,6 +51,19 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
  nav .mxw a:hover{background:rgba(255,255,255,.06)}
 }
 @media(max-width:599px){.mxw{display:contents}nav .links>a[href="about.html"],nav .links>a[href="institutions.html"]{order:2}}
+
+/* live class interest */
+.ci{background:var(--card,#fff);border:1px solid var(--line,#e6dcc6);border-radius:18px;padding:20px 22px;max-width:860px}
+.ci h3{margin:0 0 8px}
+.ci fieldset{border:0;padding:0;margin:14px 0 0}
+.ci legend{font-weight:600;margin-bottom:8px}
+.cich{display:flex;flex-wrap:wrap;gap:8px}
+.cich label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#e6dcc6);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:40px;background:rgba(255,255,255,.5)}
+.cich input{width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0!important;flex:none;accent-color:#1c8a3e;box-shadow:none!important}
+.cich label:has(input:checked){border-color:var(--gold,#d6ae5c);background:rgba(214,174,92,.16);font-weight:600}
+.ci input[type=text],.ci input:not([type]){width:100%;max-width:420px;margin-top:6px}
+.ci label[for]{display:block;margin-top:14px;font-weight:600}
+.cidone h3{color:var(--vana,#1d4a35)}
 </style>
 </head>
 <body>
@@ -109,12 +122,12 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My guru</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a></div></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a></div></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
   <h1>The gurukul, reimagined for the modern shishya</h1>
-  <p class="intro">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so the Acharya can place every shishya in the kula, batch and guru that suit them.</p>
+  <p class="intro">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Find my path</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
   <p class="note" style="margin:10px 0 0">Free · about 12 minutes · discover your kula</p>
   <div class="facts"><div><b>15</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>45</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
@@ -186,15 +199,15 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 </style>
 <section class="band" id="shishya"><div class="wrap">
  <h2>Shishya space</h2>
- <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and hear from their guru.</p>
- <p id="guestNote" class="gnote" hidden>Sign in free (Google, an email link or a +91 mobile OTP) to unlock every part of every subject, save progress on every device, join a batch and hear from your guru. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
+ <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and track their progress.</p>
+ <p id="guestNote" class="gnote" hidden>Sign in free (Google, an email link or a +91 mobile OTP) to unlock every part of every subject, save progress on every device and earn certificates. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
  <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
  <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
  <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
  <div data-panel="recite" id="recite" hidden><p class="lead">Recite aloud and the page listens, or write the shloka from memory. Words you missed are marked so you know what to practise.</p><div class="panel" id="rec"></div></div>
- <div data-panel="guru" id="guru" hidden><p class="lead">Your batch, your guru, your class link and the guru's latest feedback on your progress.</p><div class="panel" id="gur"></div></div>
+ <div data-panel="guru" id="guru" hidden><p class="lead">Your kula and batch, your progress, your certificates, and live classes when they begin.</p><div class="panel" id="gur"></div></div>
 </div></section>
 <section class="band" id="kulas"><div class="wrap">
  <h2>Six kulas, three batches</h2>
@@ -202,8 +215,8 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
  <div class="kulas" id="kulaGrid"></div>
  <div class="lv">
   <div><b>Prarambha batch</b><br><span style="color:var(--mut)">Beginners, under 40% correct. Foundation lessons and stories.</span></div>
-  <div><b>Madhyama batch</b><br><span style="color:var(--mut)">40–74% correct. Regular study with weekly guru reviews.</span></div>
-  <div><b>Uttama batch</b><br><span style="color:var(--mut)">75% or more. Deep texts, debate and personal mentorship.</span></div>
+  <div><b>Madhyama batch</b><br><span style="color:var(--mut)">40–74% correct. Regular study of every part, with quizzes.</span></div>
+  <div><b>Uttama batch</b><br><span style="color:var(--mut)">75% or more. Deep texts, the Gita and recitation practice.</span></div>
  </div>
 </div></section>
 
@@ -296,6 +309,10 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .empty{color:var(--mut);font-size:14px;padding:10px 16px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 </style>
+<section class="band" id="classes"><div class="wrap">
+ <h2>Live classes, if you want them</h2>
+ <div class="ci" id="ciH"></div>
+</div></section>
 <section class="band" id="acharya"><div class="wrap">
  <h2 id="acHead">Acharya view: students grouped by kula</h2>
  <p class="lead" id="acNote">Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and write feedback; set a guru and class link for each batch. Only you, the owner, and editors you invite can see the whole class.</p>
@@ -495,7 +512,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
-<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="about.html" style="color:var(--gold)">About us</a> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a> · <a href="terms.html" style="color:var(--gold)">Terms of use</a> · <a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are reviewed by our teachers. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px"><span id="fOrg">Vidyavana Online Gurukul</span> · <a href="about.html" style="color:var(--gold)">About us</a> · <a href="privacy.html" style="color:var(--gold)">Privacy notice</a> · <a href="terms.html" style="color:var(--gold)">Terms of use</a> · <a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
@@ -619,8 +636,8 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
  if(m)m.onclick=function(){set(!n.classList.contains('open'))};
  n.addEventListener('click',function(e){if(e.target===n)set(false)});
  document.getElementById('tabbar').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;set(false);if(a.dataset.tb==='home'){e.preventDefault();if(location.hash&&location.hash!=='#top')location.hash='top';window.scrollTo({top:0,behavior:'instant'})}});
- document.addEventListener('focusin',function(e){if(e.target.matches('input,textarea,select'))document.body.classList.add('typing')});
- document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
+ var tyT=0;document.addEventListener('focusin',function(e){if(e.target.matches('input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]):not([type=range]),textarea,select')){clearTimeout(tyT);document.body.classList.add('typing')}});
+ document.addEventListener('focusout',function(){clearTimeout(tyT);tyT=setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('input:not([type=radio]):not([type=checkbox]),textarea,select')))document.body.classList.remove('typing')},250)});
  n.querySelector('.links').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
  var xb=document.getElementById('mxBtn');
  if(xb){var mset=function(o){n.classList.toggle('mopen',o);xb.setAttribute('aria-expanded',String(o))};
@@ -633,6 +650,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 </script>
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=3" defer></script>
-<script src="app.js?v=38" defer></script>
+<script src="app.js?v=39" defer></script>
 </body>
 </html>
