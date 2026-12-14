@@ -1,0 +1,8 @@
+/* Light Vedic watermark for the content pages: faint mantra lines and a Sri Yantra */
+html{background-color:var(--bg,#fbf9f4)}
+html::before{content:"";position:fixed;left:50%;top:50%;width:min(94vw,760px);height:min(94vw,760px);transform:translate(-50%,-50%);
+ background:url(../img/wm-yantra.svg) no-repeat center/contain;opacity:.08;pointer-events:none;z-index:0}
+body{background-color:transparent!important;position:relative;z-index:1;
+ background-image:url(../img/wm-mantras.png);background-size:1100px auto;background-repeat:repeat;background-attachment:fixed}
+@media (max-width:640px){body{background-size:820px auto}}
+@media print{html::before{display:none}body{background-image:none}}
