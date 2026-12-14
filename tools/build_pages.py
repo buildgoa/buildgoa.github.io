@@ -1,0 +1,257 @@
+#!/usr/bin/env python3
+"""Builds the public library pages (Gita, subjects, stories) from content/*.json
+so search engines can read every lesson and story. Run from the repo root:
+    python3 tools/build_pages.py
+It rewrites /library, /gita, /subjects, /stories and sitemap.xml."""
+import json, re, os, html, shutil, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+B = 'https://vidyavanagurukul.in/'
+TODAY = datetime.date.today().isoformat()
+E = lambda s: html.escape(str(s or ''), quote=True)
+
+# ---- subjects, read from app.js so names stay in one place ----
+app = open('app.js', encoding='utf-8').read()
+S = {}
+for m in re.finditer(r"^ (\w+):\{n:'([^']*)',d:'([^']*)',k:'(\w+)',p:'([^']*)'\}", app, re.M):
+    S[m.group(1)] = dict(n=m.group(2).replace("\\'", "'"), d=m.group(3), k=m.group(4), p=m.group(5).replace("\\'", "'"))
+assert len(S) == 15, len(S)
+KN = {'veda': 'Veda Kula', 'kala': 'Kala Kula', 'ganita': 'Ganita Kula', 'darshana': 'Darshana Kula', 'ayu': 'Ayu Kula', 'kshatra': 'Kshatra Kula'}
+vm = re.search(r'LESSON_VIDS=(\{.*?\});', app, re.S)
+VIDS = json.loads(vm.group(1)) if vm else {}
+
+def clip(t, n=155):
+    t = re.sub(r'<[^>]+>', ' ', t).replace('&nbsp;', ' ')
+    t = re.sub(r'\s+', ' ', t).strip()
+    return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+
+def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jpg?v=3', extra_ld=None):
+    """Write one page. path like 'gita/chapter-2/' (directory, gets index.html)."""
+    url = B + path
+    depth = path.count('/')
+    up = '../' * depth
+    bl = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": B + p} for i, (n, p) in enumerate(crumbs)]}
+    main = {"@type": kind, "headline": title[:110], "name": title, "description": desc, "url": url, "inLanguage": "en",
+            "image": B + image.split('?')[0], "dateModified": TODAY,
+            "author": {"@type": "Organization", "name": "Vidyavana Online Gurukul", "url": B},
+            "publisher": {"@type": "Organization", "name": "Vidyavana Online Gurukul", "url": B,
+                          "logo": {"@type": "ImageObject", "url": B + "img/logo-512.png"}}}
+    if kind == 'LearningResource':
+        main["learningResourceType"] = "Lesson"; main["isAccessibleForFree"] = True
+        main["audience"] = {"@type": "EducationalAudience", "educationalRole": "student"}
+    graph = [bl, main] + (extra_ld or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(',', ':'))
+    cr = ' <span aria-hidden="true">›</span> '.join(
+        (f'<a href="{up}{p}">{E(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{E(n)}</span>')
+        for i, (n, p) in enumerate(crumbs))
+    doc = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Vidyavana Online Gurukul">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{B}{image}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f2a22">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="{up}library/lib.css?v=1">
+<script type="application/ld+json">{ld}</script>
+</head>
+<body>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<main class="w">
+<nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
+{body}
+</main>
+<footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">Home</a><i class="d"> · </i><a href="{up}library/">Library</a><i class="d"> · </i><a href="{up}about.html">About us</a><i class="d"> · </i><a href="{up}institutions.html">For schools</a><i class="d"> · </i><a href="{up}privacy.html">Privacy notice</a><i class="d"> · </i><a href="{up}terms.html">Terms of use</a></p><p class="small">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
+</body>
+</html>
+'''
+    os.makedirs(path, exist_ok=True)
+    open(os.path.join(path, 'index.html'), 'w', encoding='utf-8').write(doc)
+    URLS.append((path, '0.7' if depth > 1 else '0.8'))
+
+def cta(href, text, sub=''):
+    return f'<div class="cta"><a class="btn" href="{href}">{E(text)}</a>{f"<p>{E(sub)}</p>" if sub else ""}</div>'
+
+def ideas_html(ideas):
+    return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
+
+URLS = []
+for d in ['library', 'gita', 'subjects', 'stories']:
+    if os.path.isdir(d):
+        for x in os.listdir(d):
+            p = os.path.join(d, x)
+            if os.path.isdir(p): shutil.rmtree(p)
+            elif x == 'index.html': os.remove(p)
+
+# ================= Bhagavad Gita =================
+CH = [json.load(open(f'content/gita/ch{n:02d}.json', encoding='utf-8')) for n in range(1, 19)]
+SHATKA = lambda n: 'Karma Shatka (chapters 1–6)' if n <= 6 else ('Bhakti Shatka (chapters 7–12)' if n <= 12 else 'Jnana Shatka (chapters 13–18)')
+tiles = ''.join(f'<li><a href="chapter-{c["n"]}/"><b>Chapter {c["n"]}</b> · {E(c["en"])}<br><span class="dv" lang="sa">{E(c["yoga"])}</span> · {c["verses"]} shlokas</a></li>' for c in CH)
+page('gita/', 'Bhagavad Gita for children and families: all 18 chapters explained | Vidyavana',
+     'Learn the Shrimad Bhagavad Gita chapter by chapter: simple summaries, 79 key shlokas in Sanskrit with meaning, stories for children and deeper ideas for teens and adults.',
+     [('Home', ''), ('Bhagavad Gita', 'gita/')],
+     f'''<h1>Shrimad Bhagavad Gita <span class="dv" lang="sa">श्रीमद्भगवद्गीता</span></h1>
+<p class="lead">The Bhagavad Gita is the song of the Divine: Shri Krishna’s teaching to Arjuna on the battlefield of Kurukshetra, told in 18 chapters and 700 shlokas. On Vidyavana every chapter has a short story, its key shlokas in Sanskrit with meanings, simple practices and a quiz, with one level for children and a deeper level for teens and adults.</p>
+<p>The 18 chapters are traditionally grouped into three sets of six: the Karma Shatka on action (1–6), the Bhakti Shatka on devotion (7–12) and the Jnana Shatka on knowledge (13–18).</p>
+{cta("../#gita", "Start the Gita Path in the app", "Free. Quizzes, badges, recitation practice and a certificate when you finish all 18 chapters.")}
+<h2>All 18 chapters</h2><ol class="tiles">{tiles}</ol>''', kind='WebPage')
+
+for c in CH:
+    n = c['n']
+    keys = ''.join(f'''<article class="shloka" id="v{k['v']}"><p class="ref">Gita {n}.{k['v']} · {E(k['sp'])}</p>
+<p class="dv sl" lang="sa">{k['dv']}</p><p class="ia" lang="sa-Latn">{E(k['ia'])}</p>
+<p><b>Meaning:</b> {E(k['m'])}</p>{f'<p class="kid"><b>For children:</b> {E(k["kid"])}</p>' if k.get('kid') else ''}</article>''' for k in c['keys'])
+    bond = ''
+    if c.get('bond'):
+        bd = c['bond']
+        bond = '<h2>Krishna and Arjuna: a sacred bond</h2><p class="tags">' + ' · '.join(E(t) for t in bd['tags']) + '</p>' + ''.join(f'<p>{E(p)}</p>' for p in bd['deep'])
+    nav = '<nav class="pn">' + (f'<a href="../chapter-{n-1}/">← Chapter {n-1}</a>' if n > 1 else '<span></span>') + (f'<a href="../chapter-{n+1}/">Chapter {n+1} →</a>' if n < 18 else '<a href="../">All chapters →</a>') + '</nav>'
+    t = c.get('try') or {}
+    body = f'''<p class="eyebrow">Bhagavad Gita · Chapter {n} of 18 · {c['verses']} shlokas · {SHATKA(n)}</p>
+<h1>Bhagavad Gita Chapter {n}: {E(c['en'])} <span class="dv" lang="sa">({E(c['yoga'])})</span></h1>
+<p class="lead">{E(c['sum'])}</p>
+{cta(f"../../#gita-{n}", f"Study chapter {n} in the app", "Quiz, badge and recitation practice. Free.")}
+<h2>The story of chapter {n}</h2>{''.join(f'<p>{E(p)}</p>' for p in c['deep'])}
+{bond}
+<h2>Chapter {n} for children</h2>{''.join(f'<p>{E(p)}</p>' for p in c['kid'])}
+<h2>Key shlokas of chapter {n} with meaning</h2>{keys}
+<h2>Main ideas</h2>{ideas_html(c['ideas'])}
+{f'<h2>Try it: {E(t.get("t"))}</h2><p>{E(t.get("b"))}</p>' if t else ''}
+{cta(f"../../#gita-{n}", f"Take the chapter {n} quiz")}
+{nav}'''
+    page(f'gita/chapter-{n}/', f'Bhagavad Gita Chapter {n}: {c["en"]} ({c["yoga"]}) – summary, shlokas and meaning',
+         clip(f'Bhagavad Gita chapter {n}, {c["en"]}: {c["sum"]} Key shlokas in Sanskrit with meaning, a story for children and simple practices.'),
+         [('Home', ''), ('Bhagavad Gita', 'gita/'), (f'Chapter {n}', f'gita/chapter-{n}/')], body, kind='LearningResource')
+
+# ================= 15 subjects, 8 parts each =================
+def part(sid, p):
+    f = f'content/{sid}.json' if p == 1 else f'content/{sid}-{p}.json'
+    return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
+
+rows = ''
+for sid, s in S.items():
+    rows += f'<li><a href="{sid}/"><b>{E(s["n"])}</b> <span class="dv" lang="sa">{E(s["d"])}</span><br>{E(s["p"])}</a></li>'
+page('subjects/', 'Fifteen subjects of Indian knowledge for children: free lessons | Vidyavana',
+     'Free illustrated lessons in 15 traditional Indian subjects: Vedas, Sanskrit, Dharma, Sangeeta, Natya, Kavya, Vastu, Vedic maths, Jyotisha, Darshana, Itihasa, Ayurveda, Yoga, Dhanurveda and Arthashastra.',
+     [('Home', ''), ('Subjects', 'subjects/')],
+     f'''<h1>Fifteen subjects of the ashram</h1>
+<p class="lead">Vidyavana teaches fifteen traditional Indian subjects, each in eight parts with a free video lesson, key ideas, a worked example and a short quiz. They are grouped into six kulas, the houses of the gurukul.</p>
+{cta("../#subjects", "Open the subjects in the app")}<ul class="tiles">{rows}</ul>''', kind='WebPage')
+
+for sid, s in S.items():
+    parts = [(p, part(sid, p)) for p in range(1, 9)]
+    parts = [(p, d) for p, d in parts if d]
+    plist = ''.join(f'<li><a href="{"./" if p == 1 else f"part-{p}/"}"><b>Part {p}</b> · {E(d["title"] if p > 1 else "Introduction to " + s["n"])}</a></li>' for p, d in parts)
+    for p, d in parts:
+        here = f'subjects/{sid}/' if p == 1 else f'subjects/{sid}/part-{p}/'
+        up_s = '' if p == 1 else '../'
+        title_txt = f'{s["n"]}: an introduction' if p == 1 else d['title']
+        ex = d.get('example') or {}
+        exh = ''
+        if ex:
+            exh = f'<h2>Worked example: {E(ex.get("t"))}</h2>' + (f'<p class="dv sl" lang="sa">{E(ex["dv"])}</p>' if ex.get('dv') else '') + (f'<p class="ia">{E(ex["ro"])}</p>' if ex.get('ro') else '') + f'<p>{E(ex.get("b"))}</p>'
+        t = d.get('try') or {}
+        deeper = ''
+        if d.get('deeper'):
+            deeper = '<h2>Going deeper</h2>' + ideas_html(d['deeper'])
+        vid = (VIDS.get(sid) or [None] * 8)[p - 1] if VIDS.get(sid) and len(VIDS[sid]) >= p else None
+        vh = f'<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{vid}" title="{E(s["n"])} part {p} video lesson" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' if vid else ''
+        app_link = f'{up_s}../../#learn-{sid}' + ('' if p == 1 else f'-{p}')
+        nav = '<nav class="pn">'
+        if p > 1:
+            prev = '../' if p - 1 == 1 else f'../part-{p-1}/'
+            nav += f'<a href="{prev}">← Part {p-1}</a>'
+        else:
+            nav += '<span></span>'
+        if p < len(parts):
+            nxt = f'part-{p+1}/' if p == 1 else f'../part-{p+1}/'
+            nav += f'<a href="{nxt}">Part {p+1} →</a>'
+        nav += '</nav>'
+        intro = d.get('intro') or []
+        body = f'''<p class="eyebrow">{E(s["n"])} · Part {p} of 8 · {E(KN.get(s["k"], ""))}</p>
+<h1>{E(title_txt)} <span class="dv" lang="sa">{E(s["d"])}</span></h1>
+{''.join(f'<p{" class=lead" if i == 0 else ""}>{E(x)}</p>' for i, x in enumerate(intro))}
+{vh}
+{cta(app_link, f"Study part {p} in the app", "Animated explainer, quiz, progress and certificate. Free.")}
+<h2>Key ideas</h2>{ideas_html(d.get("ideas") or [])}
+{exh}
+{f'<h2>Try it: {E(t.get("t"))}</h2><p>{E(t.get("b"))}</p>' if t else ''}
+{deeper}
+{cta(app_link, f"Take the part {p} quiz")}
+{nav}
+<h2>All parts of {E(s["n"])}</h2><ol class="plist">{plist.replace('href="./"', f'href="{"./" if p == 1 else "../"}"').replace('href="part-', f'href="{"" if p == 1 else "../"}part-')}</ol>'''
+        crumbs = [('Home', ''), ('Subjects', 'subjects/'), (s['n'], f'subjects/{sid}/')] + ([] if p == 1 else [(f'Part {p}', here)])
+        desc = clip(f'{s["n"]} for children and beginners, part {p}: ' + ' '.join(intro))
+        page(here, f'{title_txt} – {s["n"]} lesson for children | Vidyavana' if p > 1 else f'{s["n"]} ({s["d"]}) for children: free lessons | Vidyavana',
+             desc, crumbs, body, kind='LearningResource')
+
+# ================= Stories =================
+SER = [json.load(open(f'content/{x}.json', encoding='utf-8')) for x in ('ramayana', 'mahabharata', 'panchatantra')]
+SERDESC = {'ramayana': 'The story of Rama, Sita, Lakshmana and Hanuman, retold for children in 12 short episodes.',
+           'mahabharata': 'The great epic of the Pandavas and Kauravas, retold for children in 24 short episodes.',
+           'panchatantra': 'The ancient animal fables of wisdom and good sense, retold for children in 18 short stories.'}
+srows = ''.join(f'<li><a href="{x["id"]}/"><b>{E(x["n"])}</b> <span class="dv" lang="sa">{E(x["dv"])}</span><br>{E(SERDESC[x["id"]])}</a></li>' for x in SER)
+page('stories/', 'Ramayana, Mahabharata and Panchatantra stories for kids with videos | Vidyavana',
+     'Read, watch and listen: the Ramayana in 12 episodes, the Mahabharata in 24 and 18 Panchatantra stories, retold simply for children, each with a short video and a question.',
+     [('Home', ''), ('Stories', 'stories/')],
+     f'''<h1>Stories of India for children</h1><p class="lead">Short illustrated episodes from the Ramayana, the Mahabharata and the Panchatantra. Each one takes about two minutes to read, has a short video and audio narration, and ends with a question.</p>
+{cta("../#katha", "Watch the stories in the app")}<ul class="tiles">{srows}</ul>''', kind='WebPage')
+for x in SER:
+    sid = x['id']; eps = x['eps']; nm = x['n'].replace('The ', '')
+    lst = ''.join(f'<li><a href="episode-{i+1}/">Episode {i+1}: {E(e["t"])}</a></li>' for i, e in enumerate(eps))
+    page(f'stories/{sid}/', f'{x["n"]} for kids: {len(eps)} short story episodes with video | Vidyavana',
+         clip(SERDESC[sid] + ' Read each episode free, watch the video and answer a question.'),
+         [('Home', ''), ('Stories', 'stories/'), (x['n'], f'stories/{sid}/')],
+         f'''<h1>{E(x["n"])} for children <span class="dv" lang="sa">{E(x["dv"])}</span></h1><p class="lead">{E(SERDESC[sid])}</p>
+{cta(f"../../#katha-{sid}-01", "Watch from episode 1 in the app")}<ol class="plist">{lst}</ol>''', kind='WebPage')
+    for i, e in enumerate(eps):
+        n = i + 1; key = f'{sid}-{n:02d}'
+        img = f'video/stories/{key}.jpg'
+        has_img = os.path.exists(img)
+        nav = '<nav class="pn">' + (f'<a href="../episode-{n-1}/">← Episode {n-1}</a>' if n > 1 else '<span></span>') + (f'<a href="../episode-{n+1}/">Episode {n+1} →</a>' if n < len(eps) else f'<a href="../">All episodes →</a>') + '</nav>'
+        q = ''
+        if e.get('q'):
+            q = f'<h2>Think about it</h2><p><b>{E(e["q"])}</b></p><details><summary>Show the answer</summary><p>{E(e["o"][e["a"]])}</p></details>'
+        body = f'''<p class="eyebrow">{E(x["n"])} · Episode {n} of {len(eps)}</p>
+<h1>{E(e["t"])} <span class="sub">– {E(nm)} story for kids, episode {n}</span></h1>
+{f'<a class="poster" href="../../../#katha-{key}"><img src="../../../{img}" alt="{E(e["t"])}, an illustration from the {E(nm)}" width="1280" height="720" loading="lazy"><span>▶ Watch the video</span></a>' if has_img else ''}
+{''.join(f'<p>{E(p)}</p>' for p in e['b'])}
+{f'<p class="next"><i>Next time: {E(e["cl"])}</i></p>' if e.get('cl') else ''}
+{q}
+{cta(f"../../../#katha-{key}", "Watch or listen to this episode", "Free video and audio narration in the app.")}
+{nav}'''
+        page(f'stories/{sid}/episode-{n}/', f'{e["t"]} – {nm} story for kids, episode {n} | Vidyavana',
+             clip(f'{nm} for children, episode {n}: ' + ' '.join(e['b'])), [('Home', ''), ('Stories', 'stories/'), (x['n'], f'stories/{sid}/'), (f'Episode {n}', f'stories/{sid}/episode-{n}/')],
+             body, image=(img if has_img else 'img/og-image.jpg?v=3'))
+
+# ================= Library hub =================
+page('library/', 'Free library of Indian knowledge for children: Gita, subjects and stories | Vidyavana',
+     'Everything on Vidyavana in one place: the Bhagavad Gita in 18 chapters, 15 traditional subjects in 120 lessons, and Ramayana, Mahabharata and Panchatantra stories for children.',
+     [('Home', ''), ('Library', 'library/')],
+     f'''<h1>The Vidyavana library</h1><p class="lead">Vidyavana Online Gurukul shares India’s sacred, ancient knowledge with children and families everywhere. Browse every lesson and story here, then open the app to take quizzes, earn badges and track your progress.</p>
+<ul class="tiles big">
+<li><a href="../gita/"><b>Bhagavad Gita</b> <span class="dv" lang="sa">श्रीमद्भगवद्गीता</span><br>18 chapters, 79 key shlokas with meaning, for children and adults.</a></li>
+<li><a href="../subjects/"><b>Fifteen subjects</b> <span class="dv" lang="sa">विद्या</span><br>Vedas, Sanskrit, Yoga, Ayurveda, Vedic maths, Jyotisha and more: 120 lessons.</a></li>
+<li><a href="../stories/"><b>Stories</b> <span class="dv" lang="sa">कथा</span><br>Ramayana, Mahabharata and Panchatantra in 54 short episodes with video.</a></li>
+</ul>
+<h2>All subjects</h2><ul class="links">{''.join(f'<li><a href="../subjects/{sid}/">{E(s["n"])}</a></li>' for sid, s in S.items())}</ul>
+<h2>Gita chapters</h2><ul class="links">{''.join(f'<li><a href="../gita/chapter-{c["n"]}/">Chapter {c["n"]}: {E(c["en"])}</a></li>' for c in CH)}</ul>
+{cta("../", "Open the Vidyavana app")}''', kind='WebPage')
+
+# ================= sitemap =================
+core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('privacy.html', '0.3'), ('terms.html', '0.3')]
+items = core + sorted(set(URLS), key=lambda u: u[0])
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
+    f'  <url><loc>{B}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u, p in items) + '</urlset>\n'
+open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+print('pages:', len(URLS), 'sitemap urls:', len(items))
