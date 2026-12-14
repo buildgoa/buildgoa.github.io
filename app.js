@@ -18,7 +18,7 @@ function vvStat(k){if(!VV_KEYS.includes(k))return;const g=vvGrp();[k].concat(g?[
 setInterval(()=>{if(document.visibilityState!=='visible')return;let m=0;try{m=(+sessionStorage.getItem('vv2-m')||0)+1;sessionStorage.setItem('vv2-m',m)}catch(e){return}
  vvStat('mins');if([1,3,10,30].includes(m))vvStat('stay-'+m)},60000);
 function vvFlush(){clearTimeout(vvT);vvT=null;const ks=Object.keys(vvQ);if(!ks.length)return;const q=vvQ;vvQ={};
- try{if(typeof staff==='function'&&staff())return}catch(e){}
+ try{if(typeof staff==='function'&&staff()){localStorage.setItem('vv2-staff','1');return}if(localStorage.getItem('vv2-staff'))return}catch(e){}
  if(!/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)&&!window.VV_STATS_TEST)return;
  const F=(window.VV_CONFIG||{}).firebase||{};if(!F.apiKey||!F.projectId)return;
  const x=new Date(Date.now()+5.5*3600e3),day=x.toISOString().slice(0,10),base=`projects/${F.projectId}/databases/(default)/documents/stats/`;
