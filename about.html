@@ -98,6 +98,18 @@ footer a{color:var(--gold);display:inline-block;padding:8px 6px}
 .vals div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;line-height:1.55}
 .vals b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:19px;margin-bottom:4px}
 .heroimg{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:block}
+@media (max-width:700px){
+ .fh{text-align:center}
+ .fname,.frole{text-align:center}
+ .fname{font-size:28px}
+ .tl{margin-left:6px}
+ .fund{flex-direction:column;text-align:center;gap:10px;padding:24px 22px}
+ .fund .big{font-size:40px;line-height:1}
+ .fund p{text-align:left}
+ footer .wrap{text-align:center}
+}
+.flinks i{font-style:normal}
+@media (max-width:700px){.flinks .fn{display:block;margin-bottom:6px}.flinks .d{display:none}.flinks a{display:inline-block;margin:4px 9px}}
 </style>
 </head>
 <body>
@@ -120,7 +132,7 @@ footer a{color:var(--gold);display:inline-block;padding:8px 6px}
 </div></section>
 
 <section class="alt"><div class="wrap">
-<h2>Our founder</h2>
+<h2 class="fh">Our founder</h2>
 <div class="founder">
 <div class="fmed"><img src="img/founder-chetan-salelkar.jpg" alt="Shri Chetan Salelkar" width="180" height="180"></div>
 <div>
@@ -155,7 +167,7 @@ footer a{color:var(--gold);display:inline-block;padding:8px 6px}
 </div>
 </div></section>
 
-<section id="contact" style="padding-top:8px"><div class="wrap">
+<section id="contact"><div class="wrap">
 <div class="cta">
 <h2>Join the mission</h2>
 <p>Teachers, scholars, artists, parents and volunteers who want to help share India’s knowledge are welcome. Write to us and tell us how you would like to help.</p>
@@ -165,7 +177,7 @@ footer a{color:var(--gold);display:inline-block;padding:8px 6px}
 </div>
 </div></section>
 
-<footer><div class="wrap"><p class="dv" style="font-size:22px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0">Vidyavana Online Gurukul · <a href="./">Home</a> · <a href="institutions.html">For schools</a> · <a href="privacy.html">Privacy notice</a> · <a href="terms.html">Terms of use</a></p></div></footer>
+<footer><div class="wrap"><p class="dv" style="font-size:22px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0" class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="./">Home</a><i class="d"> · </i><a href="institutions.html">For schools</a><i class="d"> · </i><a href="privacy.html">Privacy notice</a><i class="d"> · </i><a href="terms.html">Terms of use</a></p></div></footer>
 <script>
 document.getElementById('mailBtn').href='mailto:contact@vidyavanagurukul.in?subject='+encodeURIComponent('I would like to help Vidyavana')+'&body='+encodeURIComponent('Name:\nCity and country:\nHow I would like to help:\n');
 document.getElementById('donBtn').href='mailto:contact@vidyavanagurukul.in?subject='+encodeURIComponent('I would like to support Vidyavana as a donor')+'&body='+encodeURIComponent('Name:\nCity and country:\nPhone:\nHow I would like to support:\n');
