@@ -10,7 +10,7 @@ window.VV_CONFIG = {
   paywall: false,                         // false = everything free during launch. true = parts 2-4, live classes and batch videos need enrollment
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
-  ai: { name: 'Vidya', url: '' },  // Vidya, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
+  ai: { name: 'Vidya', url: 'https://vidya.sid-sid161.workers.dev/' },  // Vidya, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
   firebase: {                             // paste the firebaseConfig values from the Firebase console
     apiKey: 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',
     authDomain: 'vidyavana-26f8e.firebaseapp.com',
