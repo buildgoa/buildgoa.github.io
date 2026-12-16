@@ -69,7 +69,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}#vidya">✨ Ask Vidya</a><a class="app" href="{up}">Open the app</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}

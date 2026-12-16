@@ -133,7 +133,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a><a href="#app" data-getapp>📲 Get the app</a></div></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a><a href="#app" data-getapp>📲 Get the app</a></div></div><button type="button" class="navvidya" data-vidya-open data-vidya-only hidden aria-label="Ask Vidya, the Vidyavana AI">✨ <span class="nvl">Ask </span>Vidya</button><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -141,6 +141,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
   <p class="intro">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Find my path</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
   <p class="note" style="margin:10px 0 0">Free · about 12 minutes · discover your kula</p>
+  <form class="heroask" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQ" style="position:absolute;left:-9999px">Ask Vidya</label><input id="heroQ" type="text" maxlength="500" placeholder="Ask Vidya anything: homework, a letter, the Gita…" autocomplete="off"><button type="submit">Ask Vidya</button></form>
   <div class="facts"><div><b>15</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>45</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
  </div>
  <div class="archwin" id="archWin" aria-roledescription="carousel" aria-label="Today at Vidyavana">
@@ -179,6 +180,16 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
  <div class="acap"><p class="akick2">✨ Today at Vidyavana</p><div class="actl"><div class="adots" id="archDots"></div><button type="button" class="apause" id="archPause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button></div><p class="anext" id="archNext" aria-live="off"></p></div>
  </div>
 </div></header>
+<section class="vidyaband" id="vidya-ai" data-vidya-only hidden aria-labelledby="vbT"><div class="wrap">
+ <div class="vbhead"><span class="vbic" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#d6ae5c"/><path d="M20 9c3 4 4.6 7 4.6 9.6A4.6 4.6 0 0 1 20 23.2a4.6 4.6 0 0 1-4.6-4.6C15.4 16 17 13 20 9z" fill="#0f2a22"/><path d="M9.5 24.5h21c-.8 4-5.2 6.8-10.5 6.8s-9.7-2.8-10.5-6.8z" fill="#0f2a22"/><circle cx="20" cy="18.6" r="1.7" fill="#f6e7c1"/></svg></span>
+ <div><p class="eyebrow">New · free for signed-in families</p><h2 id="vbT">Meet Vidya, the Vidyavana AI</h2><p class="vbsub">Your study friend, teaching helper and everyday assistant, made for Indian families and classrooms. Type, speak or snap a photo.</p></div></div>
+ <div class="vbcards">
+  <div class="vbc"><b>📚 Learn</b><p>Homework in every subject, explained step by step, from a photo too. Then a practice question.</p><div class="vbq"><button type="button" data-vq="Explain fractions simply" data-vm="learn">Explain fractions simply</button><button type="button" data-vq="📷" data-vm="learn">📷 Homework photo</button></div></div>
+  <div class="vbc"><b>🧑‍🏫 Teach</b><p>Worksheets, question papers with answer keys, lesson plans and report remarks, ready to print as PDF.</p><div class="vbq"><button type="button" data-vq="Class 6 science worksheet on plants, 20 marks" data-vm="teach">Make a worksheet</button><button type="button" data-vq="Lesson plan for Class 5 on the water cycle" data-vm="teach">Lesson plan</button></div></div>
+  <div class="vbc"><b>💬 Ask</b><p>Letters, applications, explanations, plans and pictures to colour, for every age and every profession.</p><div class="vbq"><button type="button" data-vq="Write a leave application for 2 days" data-vm="ask">Leave application</button><button type="button" data-vq="Draw an elephant for colouring" data-vm="ask">Colouring picture</button></div></div>
+ </div>
+ <p class="vbcta"><button type="button" class="btn" data-vidya-open>✨ Ask Vidya now</button><span class="note">Vidya is an AI and can make mistakes. It never needs your personal details.</span></p>
+</div></section>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));background:var(--card);border:1px solid var(--line);margin-right:0;border-radius:20px;overflow:hidden}
@@ -661,6 +672,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 </script>
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=4" defer></script>
-<script src="app.js?v=57" defer></script>
+<script src="app.js?v=58" defer></script>
 </body>
 </html>
