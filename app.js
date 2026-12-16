@@ -1395,12 +1395,12 @@ if(AI.url){
 @media(max-width:599px){.vmfab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:9px}.vmfab span{display:none}body.typing .vmfab{display:none}}
 body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 #vm .sheetIn{display:flex;flex-direction:column;max-width:600px;height:min(90vh,760px);padding:0;overflow:hidden}
-@media(max-width:599px){#vm{align-items:stretch}#vm .sheetIn{height:100%;max-height:none;border-radius:0}}
-.vmh{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:var(--vana);color:#f6e7c1}
-.vmh svg{width:34px;height:34px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}
-.vmh .x,.vmh .nw{background:none;border:0;color:inherit;cursor:pointer;min-width:44px;min-height:44px}.vmh .x{margin-left:auto;font-size:26px;line-height:1}.vmh .nw{font-size:13px;border:1px solid rgba(246,231,193,.35);border-radius:99px;min-height:34px;padding:0 12px;margin-left:auto}.vmh .nw+.x{margin-left:4px}
-.vmai{margin:0;padding:7px 16px;font-size:12.5px;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
-.vml{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+@media(max-width:599px){#vm{align-items:stretch}#vm .sheetIn{height:100%;max-height:none;border-radius:0}.vmh small,.vmh .nw span{display:none}.vmm{max-width:94%}}
+.vmh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:var(--vana);color:#f6e7c1}.vmt1{min-width:0}
+.vmh svg{width:30px;height:30px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}
+.vmh .x,.vmh .nw{background:none;border:0;color:inherit;cursor:pointer;min-width:44px;min-height:44px}.vmh .x{margin-left:auto;font-size:26px;line-height:1}.vmh .nw{font-size:13px;border:1px solid rgba(246,231,193,.35);border-radius:99px;min-height:34px;min-width:40px;padding:0 10px;margin-left:auto}.vmh .vmmode+.nw{margin-left:0}.vmh .nw+.x{margin-left:4px}
+.vmai{margin:0;padding:4px 12px;font-size:11.5px;line-height:1.35;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
+.vml{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .vmm{max-width:90%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
 .vmm.u{align-self:flex-end;background:var(--vana);color:#f6efe0;border-bottom-right-radius:5px;white-space:pre-wrap}
 .vmm.u img{display:block;max-width:180px;max-height:180px;border-radius:10px;margin-bottom:6px}
@@ -1412,16 +1412,16 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
-.vmc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vmc{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 12px 6px;scrollbar-width:none}.vmc::-webkit-scrollbar{display:none}.vmc:empty{display:none}.vmc button{flex:none;white-space:nowrap}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .vmp{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.vmp img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.vmp button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
-.vmf{display:flex;align-items:flex-end;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
-.vmf textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-height:120px;min-height:46px}
-.vmf .ic{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.vmf .ic svg{width:22px;height:22px}
+.vmf{display:flex;align-items:flex-end;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.vmf textarea{flex:1;min-width:0;resize:none;font:inherit;font-size:16px;line-height:1.4;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:64px}
+.vmf .ic{flex:none;width:40px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.vmf .ic svg{width:22px;height:22px}
 .vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
-.vmf .go{min-width:56px;height:46px;border-radius:14px}
-.vmn{margin:0;padding:0 14px 6px;font-size:12px;color:var(--mut);text-align:right}
-.vmmode{display:flex;gap:6px;padding:8px 14px 0}.vmmode button{flex:1;min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}.vmmode button.on{background:var(--vana);color:#f6e7c1;border-color:transparent}
-.vmsc{margin:4px 14px 0;text-align:right}.vmsc button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
+.vmf .go{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}.vmf .go svg{width:22px;height:22px}.vmf .btns{display:flex;flex-direction:column;gap:6px}
+.vmn{margin:0;padding:0 12px 4px;font-size:12px;color:var(--mut);text-align:right}
+.vmmode{display:flex;margin-left:auto;border:1px solid rgba(246,231,193,.35);border-radius:99px;padding:2px}.vmmode button{min-height:30px;padding:0 10px;border-radius:99px;border:0;background:none;color:#f6e7c1;font-size:13px;cursor:pointer}.vmmode button.on{background:#d6ae5c;color:#0f2a22;font-weight:600}
+.vmsc{margin:6px 0 0}.vmsc button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
 .vmw{padding:26px 22px;text-align:center}.vmw p{color:var(--mut)}`;document.head.appendChild(st);
  const ICON=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d6ae5c"/><path d="M20 9c3 4 4.6 7 4.6 9.6A4.6 4.6 0 0 1 20 23.2a4.6 4.6 0 0 1-4.6-4.6C15.4 16 17 13 20 9z" fill="#0f2a22"/><path d="M9.5 24.5h21c-.8 4-5.2 6.8-10.5 6.8s-9.7-2.8-10.5-6.8z" fill="#0f2a22"/><circle cx="20" cy="18.6" r="1.7" fill="#f6e7c1"/></svg>`;
  const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
@@ -1451,7 +1451,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
  const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
- function head(chat){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?'<button class="nw" type="button" id="vmNew">New chat</button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat&&grpNow()==='a'?`<div class="vmmode" role="group" aria-label="Who is asking"><button type="button" data-md="learn" class="${teachOn()?'':'on'}" aria-pressed="${!teachOn()}">Learn</button><button type="button" data-md="teach" class="${teachOn()?'on':''}" aria-pressed="${teachOn()}">Teach</button></div>`:''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
  function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
@@ -1462,22 +1462,20 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const NEXT=['Explain it more simply','Give me a practice question','Show another way'];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
-  inn.innerHTML=head(1)+`<p class="vmai"><b>${esc(NM)} is an AI, not a person.</b> It can make mistakes, so check important things with a parent or teacher. Never share your full name, address, phone or school.</p>
-  ${grpNow()==='a'?`<div class="vmmode" role="group" aria-label="Who is asking"><button type="button" data-md="learn" class="${teachOn()?'':'on'}" aria-pressed="${!teachOn()}">I'm learning</button><button type="button" data-md="teach" class="${teachOn()?'on':''}" aria-pressed="${teachOn()}">I'm a teacher</button></div>${teachOn()?`<p class="vmsc"><button type="button" id="vmSc">${(()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}return v?'School on printouts: '+esc(v)+' (change)':'Add your school name for printouts'})()}</button></p>`:''}`:''}<div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
+  inn.innerHTML=head(1)+`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p><div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
   <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
-  <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send">Ask</button></form>`;
+  <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="2" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
   inn.querySelector('#vmX').onclick=close;
   inn.querySelector('#vmNew').onclick=()=>{if(busy)return;hist=[];photo=null;save();chat()};
-  const scb=inn.querySelector('#vmSc');if(scb)scb.onclick=()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}const n=prompt('School name to print on question papers (leave empty to remove):',v);if(n===null)return;try{n.trim()?localStorage.setItem('vv2-school',n.trim().slice(0,80)):localStorage.removeItem('vv2-school')}catch(e){}chat()};
   inn.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(busy||mode===b.dataset.md)return;mode=b.dataset.md;try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}hist=[];save();chat()});
-  const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(120,q.scrollHeight)+'px'});
+  const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(Math.round(innerHeight*.35),q.scrollHeight)+'px'});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
   inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};
   const f=inn.querySelector('#vmFile');inn.querySelector('#vmCam').onclick=()=>f.click();f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)addPhoto(x)};
   const mic=inn.querySelector('#vmMic');if(mic)mic.onclick=()=>rec?micStop():micStart();
   draw();drawPhoto();if(!matchMedia('(pointer:coarse)').matches)q.focus()}
  function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}, the Vidyavana AI. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
-  if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p></div>`;
+  if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p><p class="vmsc"><button type="button" id="vmSc">${(()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}return v?'School on printouts: '+esc(v)+' (change)':'Add your school name for printouts'})()}</button></p></div>`;
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
    else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt"><button type="button" data-cp="${i}">Copy</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
@@ -1517,12 +1515,13 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,a=hist[i],u=hist[i-1];
    const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
    location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
+  const scb=L.querySelector('#vmSc');if(scb)scb.onclick=()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}const n=prompt('School name to print on question papers (leave empty to remove):',v);if(n===null)return;try{n.trim()?localStorage.setItem('vv2-school',n.trim().slice(0,80)):localStorage.removeItem('vv2-school')}catch(e){}chat()};
   L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
-  const N=inn.querySelector('#vmN');if(N)N.textContent=left==null?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';
+  const N=inn.querySelector('#vmN');if(N)N.textContent=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';N.hidden=!N.textContent;
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
  // stream: update only the answer being written, so the page does not flicker
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
@@ -1566,6 +1565,9 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  async function open(){back=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';
   if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
   if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}chat()}
+ // phones: keep the chat exactly the visible height, so the keyboard never hides the typing box
+ if(window.visualViewport){const fit=()=>{if(sh.hidden||innerWidth>599){inn.style.height='';return}const v=visualViewport;inn.style.height=Math.round(v.height)+'px';sh.style.top=Math.round(v.offsetTop)+'px';sh.style.bottom='auto';sh.style.height=Math.round(v.height)+'px';const L=inn.querySelector('#vmL');if(L&&document.activeElement&&document.activeElement.id==='vmQ')L.scrollTop=L.scrollHeight};
+  visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);new MutationObserver(fit).observe(sh,{attributes:true,attributeFilter:['hidden']})}
  fab.onclick=open;
  // keep the button clear of the phone toolbar except inside the full-screen readers
  const sync=()=>document.body.classList.toggle('rdopen',OV.some(([id])=>{const e=document.getElementById(id);return e&&!e.hidden}));
