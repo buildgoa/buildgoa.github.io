@@ -42,3 +42,6 @@
       { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: writes }) }).catch(function () {});
   } catch (e) {}
 })();
+
+/* register the offline worker so the site can be installed as the Vidyavana app from any page */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });

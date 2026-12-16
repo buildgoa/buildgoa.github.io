@@ -1537,4 +1537,23 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});sync();
 }}
 
+/* ---- Vidyavana app: install to the home screen (Android, iPhone, computer) and work offline ---- */
+{if('serviceWorker' in navigator&&/^https:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+ addEventListener('appinstalled',()=>{deferred=null;try{toast('Vidyavana app installed. Find it on your home screen.')}catch(e){}});
+ const links=document.querySelectorAll('[data-getapp]');if(standalone())links.forEach(a=>a.hidden=true);
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function help(){let s=document.getElementById('appSh');if(!s){s=document.createElement('div');s.id='appSh';s.className='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Get the Vidyavana app');document.body.appendChild(s);
+   s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-x]')){s.hidden=true;document.body.style.overflow=''}});s.addEventListener('keydown',e=>{if(e.key==='Escape'){s.hidden=true;document.body.style.overflow=''}})}
+  const steps=ios?['Open this page in <b>Safari</b>.','Tap the <b>Share</b> button (the square with an arrow).','Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.']
+   :/android/i.test(navigator.userAgent)?['Open this page in <b>Chrome</b>.','Tap the <b>⋮</b> menu at the top right.','Tap <b>Install app</b> or <b>Add to Home screen</b>, then <b>Install</b>.']
+   :['Open this page in <b>Chrome</b> or <b>Edge</b>.','Click the <b>install</b> icon at the right end of the address bar, or open the <b>⋮</b> menu and choose <b>Install Vidyavana</b>.'];
+  s.innerHTML=`<div class="sheetIn" style="text-align:center"><img src="img/logo-192.png" alt="" width="84" height="84" style="border-radius:50%"><h3 style="margin:10px 0 4px">Get the Vidyavana app</h3><p class="note" style="margin:0 0 14px">Free. Opens full screen from your home screen, starts fast and keeps the lessons you have opened for when you are offline. No app store download needed.</p><ol style="text-align:left;line-height:1.6;margin:0 0 16px;padding-left:22px">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" data-x>Got it</button></div>`;
+  s.hidden=false;document.body.style.overflow='hidden';s.querySelector('[data-x]').focus()}
+ async function get(e){e&&e.preventDefault();if(standalone()){toast('You are already using the Vidyavana app.');return}
+  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(x){}deferred=null;return}help()}
+ links.forEach(a=>a.addEventListener('click',get));
+}
+
 }

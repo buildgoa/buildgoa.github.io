@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="img/logo-192.png?v=3"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3"><meta property="og:image" content="https://vidyavanagurukul.in/img/og-image.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="img/logo-192.png?v=3"><link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vidyavana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta property="og:image" content="https://vidyavanagurukul.in/img/og-image.jpg?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidyavana Online Gurukul (Vidyavan) · Learn India’s ancient knowledge</title>
@@ -128,7 +133,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a></div></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
+<nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya">Acharya</a><a href="#app" data-getapp>📲 Get the app</a></div></div><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
@@ -518,7 +523,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
-<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px" class="flinks"><span id="fOrg" class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="about.html" style="color:var(--gold)">About us</a><i class="d"> · </i><a href="privacy.html" style="color:var(--gold)">Privacy notice</a><i class="d"> · </i><a href="terms.html" style="color:var(--gold)">Terms of use</a><i class="d"> · </i><a href="library/" style="color:var(--gold)">Free library</a><i class="d"> · </i><a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail" class="fm"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px" class="flinks"><span id="fOrg" class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="about.html" style="color:var(--gold)">About us</a><i class="d"> · </i><a href="#app" data-getapp style="color:var(--gold)">Get the app</a><i class="d"> · </i><a href="privacy.html" style="color:var(--gold)">Privacy notice</a><i class="d"> · </i><a href="terms.html" style="color:var(--gold)">Terms of use</a><i class="d"> · </i><a href="library/" style="color:var(--gold)">Free library</a><i class="d"> · </i><a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail" class="fm"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 
 <style>
 .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.5vw,36px);box-shadow:0 1px 2px rgba(15,42,34,.04),0 20px 50px -24px rgba(15,42,34,.18)}
@@ -656,6 +661,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 </script>
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=4" defer></script>
-<script src="app.js?v=44" defer></script>
+<script src="app.js?v=45" defer></script>
 </body>
 </html>

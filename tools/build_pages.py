@@ -64,7 +64,8 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="{up}library/lib.css?v=1">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
-<script src="{up}js/vc.js?v=1" defer></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<script src="{up}js/vc.js?v=2" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
