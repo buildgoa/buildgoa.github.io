@@ -1498,6 +1498,10 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 #vvPrint .pd>p:first-child>b:first-child{display:block;text-align:center;font-size:15pt;margin-bottom:4px}#vvPrint .sd{margin:6px 0 14px;padding:8px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;font:11pt system-ui,sans-serif}#vvPrint .sd .r{display:flex;gap:14px;margin:12px 0}#vvPrint .sd .f{display:flex;gap:6px;align-items:flex-end;min-width:0}#vvPrint .sd .f b{white-space:nowrap;font-weight:600}#vvPrint .sd .f i{flex:1;font-style:normal;min-height:1.2em;white-space:pre;padding-left:4px}#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
   // question papers and worksheets get the usual student details block under the title
   const head=text.split('\n').slice(0,3).join(' '),paper=/worksheet|test|question paper|exam|assessment|quiz|practice|paper|activity sheet|homework/i.test(head)||(teachOn()&&/\d+\s*marks/i.test(text));
+  if(paper){// drop the AI's own name / roll no / class lines near the top: the details block below replaces them
+   const L=text.split('\n'),fld=/(student'?s?\s*name|\bname\b|roll\s*no|\bstd\b|standard|\bdiv(ision)?\b|\bdate\b|\bschool\b|\bsection\b|\bclass\b)\s*\.?\s*[:\-–]?\s*(_{2,}|\.{3,}|\[[^\]]*\]|\(\s*[^)]*\)\s*$|$)/i;
+   const ph=/^\s*\**\s*[\(\[]\s*(student'?s?\s*)?(name|roll|class|date)[^\)\]]*[\)\]]\s*\**\s*$/i;
+   text=L.filter((l,i)=>!(i>0&&i<10&&l.length<160&&!/^\s*\d+[.)]/.test(l)&&(ph.test(l)||fld.test(l)&&/(_{2,}|\.{3,}|\[|\(|:\s*$|:\s*\**\s*$)/.test(l)))).join('\n')}
   let body=md(text);
   if(paper){const mk=(head.match(/(\d+)\s*marks/i)||[])[1]||'',tm=(head.match(/(\d+\s*(?:minutes|mins?|hours?|hrs?))/i)||[])[1]||'';
    let sc='';try{sc=localStorage.getItem('vv2-school')||''}catch(e){}
