@@ -9,9 +9,10 @@
 */
 const PROJECT = 'vidyavana-26f8e';
 const ORIGINS = ['https://vidyavanagurukul.in', 'https://www.vidyavanagurukul.in'];
-const MODEL = 'claude-haiku-5-5';
+const MODEL = 'claude-haiku-5-5';        // quick, low-cost model for everyday questions
+const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, teacher mode and each account's first questions of the day
+const STRONG_FIRST = 3;                 // how many of each account's first questions per day use the stronger model
 const DAILY = 50;          // questions per account per day
-const SITE_DAILY = 900;    // questions for the whole site per day (cost and safety cap)
 const MAX_Q = 500;         // characters in one question
 const MAX_TURNS = 12;      // earlier messages sent along for context
 
@@ -139,11 +140,9 @@ export default {
     if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ error: 'Please type a question.' }, 400, h);
     for (let i = 1; i < msgs.length; i++) if (msgs[i].role === msgs[i - 1].role) return json({ error: 'That question could not be read.' }, 400, h);
 
-    const day = today(), uk = `d:${day}:${user.sub}`, gk = `g:${day}`;
-    const [u, g] = await Promise.all([env.VM.get(uk), env.VM.get(gk)]);
-    const used = Number(u) || 0, site = Number(g) || 0;
+    const day = today(), uk = `d:${day}:${user.sub}`;
+    const used = Number(await env.VM.get(uk)) || 0;
     if (used >= DAILY) return json({ error: `You have asked ${DAILY} questions today. Vidya Mitra will be back tomorrow!`, code: 'limit', left: 0 }, 429, h);
-    if (site >= SITE_DAILY) return json({ error: 'Vidya Mitra is resting for today. Please come back tomorrow!', code: 'busy' }, 503, h);
 
     const img = body.image;
     if (img) {
@@ -162,15 +161,12 @@ export default {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: teach ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+        body: JSON.stringify({ model: img || teach || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: teach ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
       });
     } catch (e) { return json({ error: 'Vidya Mitra could not be reached. Please try again.' }, 502, h); }
     if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya Mitra is busy. Please try again in a minute.' : 'Vidya Mitra could not answer just now. Please try again.' }, 502, h);
 
-    ctx.waitUntil(Promise.all([
-      env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }),
-      env.VM.put(gk, String(site + 1), { expirationTtl: 172800 })
-    ]));
+    ctx.waitUntil(env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }));
 
     // pass the answer on word by word as plain text, so it appears while it is being written
     const enc = new TextEncoder(), dec = new TextDecoder();
