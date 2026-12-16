@@ -1,4 +1,4 @@
-/* Vidya Mitra: the AI study friend of Vidyavana Online Gurukul.
+/* VAI (Vidyavana AI): the AI helper of Vidyavana Online Gurukul.
    A Cloudflare Worker that sits between the website and the Claude API, so the API key never
    reaches a browser. It answers only signed-in Vidyavana families (checked with their Firebase
    sign-in token), keeps a daily limit per account, and stores no questions or answers.
@@ -22,7 +22,7 @@ const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an a
 
 function system(grp, where, text, teach) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
-  return `You are Vidya Mitra, the AI study friend of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website, run as a social cause, that teaches children and families India's ancient knowledge.
+  return `You are VAI (short for Vidyavana AI), the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website, run as a social cause, that teaches children and families India's ancient knowledge.
 
 You are an AI, not a human guru, teacher or person. If anyone asks, say so plainly. Never pretend to have a body, feelings, a family or a life outside this chat.
 
@@ -125,12 +125,12 @@ export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '', h = cors(origin);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (req.method !== 'POST') return json({ error: 'Vidya Mitra only answers questions sent from vidyavanagurukul.in.' }, 405, h);
+    if (req.method !== 'POST') return json({ error: 'VAI only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
 
     let user;
     try { user = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); }
-    catch (e) { return json({ error: 'Please sign in again to ask Vidya Mitra.', code: 'auth' }, 401, h); }
+    catch (e) { return json({ error: 'Please sign in again to ask VAI.', code: 'auth' }, 401, h); }
 
     let body;
     try { const t = await req.text(); if (t.length > 2000000) throw 0; body = JSON.parse(t); }
@@ -145,7 +145,7 @@ export default {
 
     const day = today(), uk = `d:${day}:${user.sub}`;
     const used = Number(await env.VM.get(uk)) || 0;
-    if (used >= DAILY) return json({ error: `You have asked ${DAILY} questions today. Vidya Mitra will be back tomorrow!`, code: 'limit', left: 0 }, 429, h);
+    if (used >= DAILY) return json({ error: `You have asked ${DAILY} questions today. VAI will be back tomorrow!`, code: 'limit', left: 0 }, 429, h);
 
     const img = body.image;
     if (img) {
@@ -166,8 +166,8 @@ export default {
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({ model: img || teach || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: teach ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
       });
-    } catch (e) { return json({ error: 'Vidya Mitra could not be reached. Please try again.' }, 502, h); }
-    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya Mitra is busy. Please try again in a minute.' : 'Vidya Mitra could not answer just now. Please try again.' }, 502, h);
+    } catch (e) { return json({ error: 'VAI could not be reached. Please try again.' }, 502, h); }
+    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'VAI is busy. Please try again in a minute.' : 'VAI could not answer just now. Please try again.' }, 502, h);
 
     ctx.waitUntil(env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }));
 
@@ -183,7 +183,7 @@ export default {
           if (!line.startsWith('data:')) continue;
           let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
           if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) { sent = true; ctl.enqueue(enc.encode(ev.delta.text)); }
-          else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vidya Mitra was interrupted. Please ask again.)'));
+          else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(VAI was interrupted. Please ask again.)'));
         }
       },
       flush(ctl) { if (!sent) ctl.enqueue(enc.encode('I am not able to answer that one. Shall we try another question?')); }

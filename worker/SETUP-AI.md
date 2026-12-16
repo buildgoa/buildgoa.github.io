@@ -1,6 +1,6 @@
-# Vidya Mitra: switching on the AI study friend
+# VAI (Vidyavana AI): switching it on
 
-Vidya Mitra's code is already on the website, but it stays hidden until these three things are set up.
+VAI's code is already on the website, but it stays hidden until these three things are set up.
 The AI's secret key is kept on Cloudflare, never in the website code.
 
 ## 1. Anthropic API account (the AI engine)
@@ -20,8 +20,8 @@ The AI's secret key is kept on Cloudflare, never in the website code.
 7. Copy the worker address, which looks like `https://vidya-mitra.<your-name>.workers.dev`.
 
 ## 3. Switch it on
-Put the worker address in `config.js`: `ai: { name: 'Vidya Mitra', url: 'https://vidya-mitra.<your-name>.workers.dev' }`,
-then publish. The "Ask Vidya Mitra" button appears on every page of the app.
+Put the worker address in `config.js`: `ai: { name: 'VAI', url: 'https://vidya-mitra.<your-name>.workers.dev' }`,
+then publish. The "Ask VAI" button appears on every page of the app.
 
 ## Limits built in
 - Only signed-in families (after parent consent) can ask.

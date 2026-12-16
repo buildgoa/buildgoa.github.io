@@ -1386,8 +1386,8 @@ addEventListener('hashchange',tbSync);tbSync();
 }}
 
 
-/* ---- Vidya Mitra: AI study friend (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
-{const AI=(CFG.ai)||{},NM=AI.name||'Vidya Mitra';
+/* ---- VAI (Vidyavana AI) helper (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
+{const AI=(CFG.ai)||{},NM=AI.name||'VAI';
 if(AI.url){
  const st=document.createElement('style');st.textContent=`
 .vmfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid rgba(214,174,92,.55);background:var(--vana);color:#f6e7c1;border-radius:99px;padding:9px 16px 9px 10px;font:600 15px/1 inherit;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
@@ -1448,10 +1448,10 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
  const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
- function head(chat){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>AI study friend</small></div>${chat?'<button class="nw" type="button" id="vmNew">New chat</button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function head(chat){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?'<button class="nw" type="button" id="vmNew">New chat</button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
- function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI study friend that explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
+ function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
  const inLesson=()=>context().where!=='Vidyavana home page';
  const START=()=>teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
@@ -1472,7 +1472,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   const f=inn.querySelector('#vmFile');inn.querySelector('#vmCam').onclick=()=>f.click();f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)addPhoto(x)};
   const mic=inn.querySelector('#vmMic');if(mic)mic.onclick=()=>rec?micStop():micStart();
   draw();drawPhoto();if(!matchMedia('(pointer:coarse)').matches)q.focus()}
- function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
+ function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}, the Vidyavana AI. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
   if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p></div>`;
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
