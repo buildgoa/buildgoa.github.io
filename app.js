@@ -1395,10 +1395,10 @@ if(AI.url){
 @media(max-width:599px){.vmfab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:9px}.vmfab span{display:none}body.typing .vmfab{display:none}}
 body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 #vm .sheetIn{display:flex;flex-direction:column;max-width:600px;height:min(90vh,760px);padding:0;overflow:hidden}
-@media(max-width:599px){#vm{align-items:stretch}#vm .sheetIn{height:100%;max-height:none;border-radius:0}.vmh small,.vmh .nw span{display:none}.vmm{max-width:94%}}
+@media(max-width:599px){#vm{align-items:stretch}#vm .sheetIn{height:100%;max-height:none;border-radius:0}.vmh small,.vmh .nw span{display:none}.vmh:has(.vmmode) .vmt1{display:none}.vmh{gap:6px;padding:8px 6px 8px 10px}.vmh .x{min-width:34px;width:34px;padding:0}.vmh .nw{min-width:36px;width:36px;padding:0}.vmm{max-width:94%}}
 .vmh{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:var(--vana);color:#f6e7c1}.vmt1{min-width:0}
 .vmh svg{width:30px;height:30px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}
-.vmh .x,.vmh .nw{background:none;border:0;color:inherit;cursor:pointer;min-width:44px;min-height:44px}.vmh .x{margin-left:auto;font-size:26px;line-height:1}.vmh .nw{font-size:13px;border:1px solid rgba(246,231,193,.35);border-radius:99px;min-height:34px;min-width:40px;padding:0 10px;margin-left:auto}.vmh .vmmode+.nw{margin-left:0}.vmh .nw+.x{margin-left:4px}
+.vmh .x,.vmh .nw{background:none;border:0;color:inherit;cursor:pointer;min-width:44px;min-height:44px}.vmh .x{margin-left:auto;font-size:26px;line-height:1}.vmh .nw{font-size:13px;border:1px solid rgba(246,231,193,.35);border-radius:99px;min-height:34px;min-width:40px;padding:0 10px;margin-left:auto}.vmh .vmmode+.nw{margin-left:0}.vmh .nw,.vmh .x{flex:none}.vmh .nw+.x{margin-left:4px}
 .vmai{margin:0;padding:4px 12px;font-size:11.5px;line-height:1.35;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
 .vml{flex:1;overflow-y:auto;padding:10px 10px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .vmm{max-width:90%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
@@ -1420,7 +1420,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
 .vmf .go{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}.vmf .go svg{width:22px;height:22px}.vmf .btns{display:flex;flex-direction:column;gap:6px}
 .vmn{margin:0;padding:0 12px 4px;font-size:12px;color:var(--mut);text-align:right}
-.vmmode{display:flex;margin-left:auto;border:1px solid rgba(246,231,193,.35);border-radius:99px;padding:2px}.vmmode button{min-height:30px;padding:0 10px;border-radius:99px;border:0;background:none;color:#f6e7c1;font-size:13px;cursor:pointer}.vmmode button.on{background:#d6ae5c;color:#0f2a22;font-weight:600}
+.vmmode{display:flex;flex:1;max-width:330px;margin:0 auto;border:1px solid rgba(246,231,193,.4);border-radius:99px;padding:3px}.vmmode button{flex:1 1 0;min-width:0;width:auto;min-height:40px;padding:0 4px;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:99px;border:0;background:none;color:#f6e7c1;font-size:15px;font-weight:500;cursor:pointer}.vmmode button.on{background:#d6ae5c;color:#0f2a22;font-weight:600}
 .vmsc{margin:6px 0 0}.vmsc button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
 .vmw{padding:26px 22px;text-align:center}.vmw p{color:var(--mut)}`;document.head.appendChild(st);
  const ICON=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d6ae5c"/><path d="M20 9c3 4 4.6 7 4.6 9.6A4.6 4.6 0 0 1 20 23.2a4.6 4.6 0 0 1-4.6-4.6C15.4 16 17 13 20 9z" fill="#0f2a22"/><path d="M9.5 24.5h21c-.8 4-5.2 6.8-10.5 6.8s-9.7-2.8-10.5-6.8z" fill="#0f2a22"/><circle cx="20" cy="18.6" r="1.7" fill="#f6e7c1"/></svg>`;
