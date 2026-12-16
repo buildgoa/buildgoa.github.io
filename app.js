@@ -1407,6 +1407,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmm.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
 .vmm.a ul,.vmm.a ol{margin:6px 0;padding-left:22px}.vmm.a li{margin:3px 0}.vmm.a p{margin:0 0 7px}.vmm.a p:last-child{margin:0}
 .vmm.a .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.vmm.a .vmdoc{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--saf);border-radius:10px;background:var(--bg)}
 .vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
 .vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
@@ -1440,7 +1441,8 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  function md(t){const keep=[];t=String(t).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
   const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ls='';
   const endL=()=>{if(ls){h+='</'+ls+'>';ls=''}};
-  L.forEach(l=>{let m=l.match(/^\s*[-•*]\s+(.*)/),n=l.match(/^\s*(\d+)[.)]\s+(.*)/);
+  L.forEach(l=>{const tl=l.trim();if(tl==='&lt;&lt;&lt;DOC'){endL();h+='<div class="vmdoc">';return}if(tl==='DOC&gt;&gt;&gt;'){endL();h+='</div>';return}
+   let m=l.match(/^\s*[-•*]\s+(.*)/),n=l.match(/^\s*(\d+)[.)]\s+(.*)/);
    if(m||n){const tag=m?'ul':'ol';if(ls!==tag){endL();h+='<'+tag+(n&&n[1]!=='1'?' start="'+(+n[1])+'"':'')+'>';ls=tag}h+='<li>'+(m?m[1]:n[2])+'</li>'}
    else{endL();if(l.trim())h+='<p>'+l+'</p>'}});endL();
   return h.replace(/\u0000(\d+)\u0000/g,(_,i)=>esc(keep[+i]))}
@@ -1481,12 +1483,17 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   return L.join('')}
  // print or save as PDF: a clean A4 page (question papers, worksheets, notes) with maths drawn properly
  // print or save as PDF: prints a clean A4 page of this answer (question papers, worksheets, notes) right from this page
- async function printOut(text){let P=document.getElementById('vvPrint');if(!P){P=document.createElement('div');P.id='vvPrint';document.body.appendChild(P);
+ const docOnly=t=>{const m=String(t).match(/(?:^|\n)[ \t]*<<<DOC[ \t]*\n([\s\S]*?)(?:\n[ \t]*DOC>>>|$)/);if(m)return m[1].trim();
+  // older answers without markers: drop a short chatty line before the title and friendly offers at the end
+  let L=String(t).replace(/^[ \t]*(<<<DOC|DOC>>>)[ \t]*$/gm,'').trim().split('\n');const ti=L.findIndex(l=>/^\s*\*\*/.test(l));if(ti>0&&ti<=3)L=L.slice(ti);
+  const chat=/^\s*(tell me|let me know|would you like|shall i|do you want|if you (want|would|need|like)|i (have|’ve|'ve) assumed|i can also|happy to)/i;while(L.length>1&&(chat.test(L[L.length-1])||!L[L.length-1].trim()))L.pop();
+  return L.join('\n').trim()};
+ async function printOut(text){text=docOnly(text);let P=document.getElementById('vvPrint');if(!P){P=document.createElement('div');P.id='vvPrint';document.body.appendChild(P);
    const cs=document.createElement('style');cs.textContent=`#vvPrint{display:none}
 @media print{@page{size:A4;margin:16mm 16mm 18mm}body.vvprinting{background:#fff!important;padding:0!important}body.vvprinting>*:not(#vvPrint){display:none!important}body.vvprinting #pv{display:none!important}body.vvprinting::before,html:has(body.vvprinting)::before{display:none!important}
 body.vvprinting>#vvPrint{display:block!important;position:static!important;font:12pt/1.55 Georgia,'Times New Roman',serif;color:#111;background:#fff}
 #vvPrint p{margin:0 0 8px}#vvPrint ul,#vvPrint ol{margin:4px 0 10px;padding-left:26px}#vvPrint li{margin:4px 0;break-inside:avoid}#vvPrint .katex{font-size:1.12em}
-#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
+#vvPrint .pd>p:first-child>b:first-child{display:block;text-align:center;font-size:15pt;margin-bottom:4px}#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
   P.innerHTML=`<div class="pd">${md(text)}</div><p class="ft">Prepared with Vidya, the Vidyavana AI · vidyavanagurukul.in · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>`;
   if(/\\\(|\\\[/.test(text)){try{await katexLoad();window.renderMathInElement(P,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
   document.body.classList.add('vvprinting');const done=()=>{document.body.classList.remove('vvprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
@@ -1497,8 +1504,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
    location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
   L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
-  L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=hist[+b.dataset.pq].content,k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
-  L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=hist[+b.dataset.cp].content;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
+  L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
+  L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N)N.textContent=left==null?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';
