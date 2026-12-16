@@ -1429,9 +1429,11 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const fab=document.createElement('button');fab.type='button';fab.className='vmfab';fab.id='vmBtn';fab.setAttribute('aria-label','Ask '+NM+', the AI study friend');fab.innerHTML=ICON+`<span>Ask ${esc(NM)}</span>`;document.body.appendChild(fab);
  const sh=document.createElement('div');sh.id='vm';sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',NM+', AI study friend');sh.innerHTML='<div class="sheetIn" id="vmIn"></div>';document.body.appendChild(sh);
  const inn=sh.querySelector('#vmIn'),SK='vv2-vm';
- let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='learn';
- try{mode=localStorage.getItem('vv2-vm-mode')==='teach'?'teach':'learn'}catch(e){}
- const teachOn=()=>mode==='teach'&&grpNow()==='a';
+ let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='';
+ try{mode=localStorage.getItem('vv2-vm-mode')||''}catch(e){}
+ // three ways to use Vidya: Learn (tutor), Teach (teachers, adults only), Ask (general questions and tasks for anyone)
+ const curMode=()=>{const g=grpNow();if(mode==='teach'&&g!=='a')return 'learn';return ['learn','teach','ask'].includes(mode)?mode:(g==='a'?'ask':'learn')};
+ const teachOn=()=>curMode()==='teach',askOn=()=>curMode()==='ask';
  try{hist=JSON.parse(sessionStorage.getItem(SK))||[]}catch(e){hist=[]}
  const save=()=>{try{sessionStorage.setItem(SK,JSON.stringify(hist.filter(m=>!m.err).slice(-30).map(m=>({role:m.role,content:m.content,ph:m.ph?1:0}))))}catch(e){}};
  const OV=[['reader','rdTitle'],['gt','gtT'],['kp','kpT']];
@@ -1451,23 +1453,24 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
  const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
- function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat&&grpNow()==='a'?`<div class="vmmode" role="group" aria-label="Who is asking"><button type="button" data-md="learn" class="${teachOn()?'':'on'}" aria-pressed="${!teachOn()}">Learn</button><button type="button" data-md="teach" class="${teachOn()?'on':''}" aria-pressed="${teachOn()}">Teach</button></div>`:''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?`<div class="vmmode" role="group" aria-label="How to use Vidya">${(grpNow()==='a'?[['learn','Learn'],['teach','Teach'],['ask','Ask']]:[['learn','Learn'],['ask','Ask']]).map(([k,t])=>`<button type="button" data-md="${k}" class="${curMode()===k?'on':''}" aria-pressed="${curMode()===k}">${t}</button>`).join('')}</div>`:''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
  function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
  const inLesson=()=>context().where!=='Vidyavana home page';
- const START=()=>teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
+ const START=()=>askOn()?(grpNow()==='a'?['Write a leave application','Explain GST simply','Plan a 2-day trip']:['Why is the sky blue?','Write a birthday wish','Fun facts about space']):teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
  const NEXT_T=['Add an answer key','Make it easier','Make it harder','Turn it into MCQs'];
+ const NEXT_A=['Make it shorter','Add more detail','Translate to Hindi'];
  const NEXT=['Explain it more simply','Give me a practice question','Show another way'];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
   inn.innerHTML=head(1)+`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p><div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
   <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
-  <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="2" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
+  <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="2" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':askOn()?'Ask anything, or give me a task…':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
   inn.querySelector('#vmX').onclick=close;
   inn.querySelector('#vmNew').onclick=()=>{if(busy)return;hist=[];photo=null;save();chat()};
-  inn.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(busy||mode===b.dataset.md)return;mode=b.dataset.md;try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}hist=[];save();chat()});
+  inn.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(busy||curMode()===b.dataset.md)return;mode=b.dataset.md;try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}hist=[];save();chat()});
   const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(Math.round(innerHeight*.35),q.scrollHeight)+'px'});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
   inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};
@@ -1475,6 +1478,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   const mic=inn.querySelector('#vmMic');if(mic)mic.onclick=()=>rec?micStop():micStart();
   draw();drawPhoto();if(!matchMedia('(pointer:coarse)').matches)q.focus()}
  function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}, the Vidyavana AI. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
+  if(!hist.length&&askOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Ask me anything, or give me a task: write a letter or email, explain something, plan a trip or a budget, compare options, summarise a long text, or solve a problem from your work. Add a photo if it helps.</p></div>`;
   if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p><p class="vmsc"><button type="button" id="vmSc">${(()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}return v?'School on printouts: '+esc(v)+' (change)':'Add your school name for printouts'})()}</button></p></div>`;
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
@@ -1519,7 +1523,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
-  const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:NEXT):[]);
+  const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:askOn()?NEXT_A:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N)N.textContent=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';N.hidden=!N.textContent;
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
@@ -1549,7 +1553,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   let am=null;
   try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
    const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
-    body:JSON.stringify({messages:msgs,ctx:teachOn()?{}:context(),grp:grpNow(),mode:teachOn()?'teach':'learn',image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
+    body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
    if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
    const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;
    am={role:'assistant',content:'',live:1};hist.push(am);draw();

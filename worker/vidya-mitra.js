@@ -20,7 +20,7 @@ const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ga
 
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
-function system(grp, where, text, teach) {
+function system(grp, where, text, teach, mode) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
   return `You are Vidya, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website, run as a social cause, that teaches children and families India's ancient knowledge.
 
@@ -45,7 +45,13 @@ HOMEWORK
 - Where it fits naturally, mention India's own contribution (for example zero and the decimal system, Aryabhata, Sushruta, Panini). Do not force it.
 - Answer in the language the learner uses (English, Hindi, Marathi, Konkani and others).
 
-${teach ? `TEACHER MODE
+${mode === 'ask' ? `ASK MODE
+The person wants a direct answer or a finished piece of work, not a lesson. Give clear, complete, practical answers and do the task they ask: emails, letters and applications, summaries, explanations, plans and schedules, budgets and calculations, comparisons, ideas, translations, recipes, travel plans, and everyday or work tasks for any profession (shopkeepers, farmers, office workers, business owners, doctors, engineers, parents and others). Ask one short question only when something essential is missing. Use headings and lists when they help. Length rules about 150 words do not apply when the task needs more. For a child or teenager, the HOMEWORK rules above still apply to school work, and every SAFETY rule below still applies to everyone.
+
+` : mode === 'learn' ? `LEARN MODE
+The person wants to learn and understand. Be a patient tutor: explain step by step in simple words, check understanding with a small question, and offer a practice question.
+
+` : ''}${teach ? `TEACHER MODE
 You are helping a school teacher with their work. The rules above about short answers and not writing whole assignments do not apply in teacher mode: produce complete, well-organised material they can use straight away. Help with:
 - Lesson plans: learning objectives, materials, step-by-step teaching with timings, activities, questions to ask, and how to check learning.
 - Worksheets, class tests and question papers for any class and board (CBSE, ICSE, state boards), with marks for each question, a mix of easy and harder questions, and an answer key at the end.
@@ -158,14 +164,15 @@ export default {
 
     const ctxIn = body.ctx || {};
     const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a';
-    const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach);
+    const mode = teach ? 'teach' : body.mode === 'ask' ? 'ask' : 'learn';
+    const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach, mode);
 
     let r;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: img || teach || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: teach ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+        body: JSON.stringify({ model: img || teach || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
       });
     } catch (e) { return json({ error: 'Vidya could not be reached. Please try again.' }, 502, h); }
     if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya is busy. Please try again in a minute.' : 'Vidya could not answer just now. Please try again.' }, 502, h);
