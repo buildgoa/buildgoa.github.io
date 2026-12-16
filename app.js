@@ -1386,8 +1386,8 @@ addEventListener('hashchange',tbSync);tbSync();
 }}
 
 
-/* ---- VAI (Vidyavana AI) helper (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
-{const AI=(CFG.ai)||{},NM=AI.name||'VAI';
+/* ---- Vidya, the Vidyavana AI helper (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
+{const AI=(CFG.ai)||{},NM=AI.name||'Vidya';
 if(AI.url){
  const st=document.createElement('style');st.textContent=`
 .vmfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid rgba(214,174,92,.55);background:var(--vana);color:#f6e7c1;border-radius:99px;padding:9px 16px 9px 10px;font:600 15px/1 inherit;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
