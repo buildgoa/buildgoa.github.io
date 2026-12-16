@@ -1408,6 +1408,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmm.a ul,.vmm.a ol{margin:6px 0;padding-left:22px}.vmm.a li{margin:3px 0}.vmm.a p{margin:0 0 7px}.vmm.a p:last-child{margin:0}
 .vmm.a .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .vmm.a .vmdoc{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--saf);border-radius:10px;background:var(--bg)}
+.vmsvg{margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.vmsvg svg{display:block;width:100%;height:auto;max-height:60vh}.vmdraw{color:var(--mut)}
 .vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
 .vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
@@ -1441,14 +1442,23 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
    let tx=(e.innerText||'').replace(/\n{3,}/g,'\n\n').trim();tx=tx.replace(/^←\s*Back\s*/,'');if(where)tx=tx.replace(where,'').trim();return {where:where||id,text:tx.slice(0,3000)}}}
   return {where:'Vidyavana home page',text:''}}
  // answers: **bold**, "- " lists, "1. " steps and LaTeX maths (\( \) and \[ \]) drawn with KaTeX
- function md(t){const keep=[];t=String(t).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
+ // drawings arrive as SVG between <<<SVG and SVG>>>: only safe shape elements are kept (no scripts, links or images)
+ const SVG_OK=new Set(['svg','g','path','circle','ellipse','rect','line','polyline','polygon','text','tspan','title','desc','defs','lineargradient','radialgradient','stop']);
+ function cleanSvg(src){try{const d=new DOMParser().parseFromString(src,'image/svg+xml'),r=d.documentElement;if(!r||r.nodeName.toLowerCase()!=='svg'||d.querySelector('parsererror'))return '';
+   const walk=n=>{[...n.children].forEach(c=>{if(!SVG_OK.has(c.nodeName.toLowerCase())){c.remove();return}
+     [...c.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value;if(k.startsWith('on')||k==='style'&&/url\(|expression|@import/i.test(v)||/href$/.test(k)&&!/^#/.test(v)||/^(javascript|data):/i.test(v.trim()))c.removeAttribute(a.name)});walk(c)})};
+   [...r.attributes].forEach(a=>{if(/^on/i.test(a.name))r.removeAttribute(a.name)});walk(r);
+   if(!r.getAttribute('viewBox')){const W=parseFloat(r.getAttribute('width'))||800,H=parseFloat(r.getAttribute('height'))||600;r.setAttribute('viewBox',`0 0 ${W} ${H}`)}
+   r.removeAttribute('width');r.removeAttribute('height');r.setAttribute('role','img');return new XMLSerializer().serializeToString(r)}catch(e){return ''}}
+ function svgParts(t){const out=[];String(t).replace(/(?:^|\n)[ \t]*<<<SVG[ \t]*\n([\s\S]*?)(?:\n[ \t]*SVG>>>|$)/g,(_,x)=>{const m=x.match(/<svg[\s\S]*<\/svg>/i);out.push(m?cleanSvg(m[0]):'');return ''});return out}
+ function md(t){const keep=[],pics=[];t=String(t).replace(/(?:^|\n)[ \t]*<<<SVG[ \t]*\n([\s\S]*?)(?:\n[ \t]*SVG>>>|$)/g,(_,x)=>{const m=x.match(/<svg[\s\S]*<\/svg>/i),c=m?cleanSvg(m[0]):'';pics.push(c);return '\n\u0001'+(pics.length-1)+'\u0001\n'}).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
   const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ls='';
   const endL=()=>{if(ls){h+='</'+ls+'>';ls=''}};
   L.forEach(l=>{const tl=l.trim();if(tl==='&lt;&lt;&lt;DOC'){endL();h+='<div class="vmdoc">';return}if(tl==='DOC&gt;&gt;&gt;'){endL();h+='</div>';return}
    let m=l.match(/^\s*[-•*]\s+(.*)/),n=l.match(/^\s*(\d+)[.)]\s+(.*)/);
    if(m||n){const tag=m?'ul':'ol';if(ls!==tag){endL();h+='<'+tag+(n&&n[1]!=='1'?' start="'+(+n[1])+'"':'')+'>';ls=tag}h+='<li>'+(m?m[1]:n[2])+'</li>'}
    else{endL();if(l.trim())h+='<p>'+l+'</p>'}});endL();
-  return h.replace(/\u0000(\d+)\u0000/g,(_,i)=>esc(keep[+i]))}
+  return h.replace(/<p>\u0001(\d+)\u0001<\/p>/g,(_,i)=>pics[+i]?`<div class="vmsvg">${pics[+i]}</div>`:'<p class="vmdraw">🎨 Drawing…</p>').replace(/\u0000(\d+)\u0000/g,(_,i)=>esc(keep[+i]))}
  let kx=null;function katexLoad(){if(kx)return kx;const css=document.createElement('link');css.rel='stylesheet';css.href='vendor/katex/katex.min.css';document.head.appendChild(css);
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
@@ -1482,7 +1492,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p><p class="vmsc"><button type="button" id="vmSc">${(()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}return v?'School on printouts: '+esc(v)+' (change)':'Add your school name for printouts'})()}</button></p></div>`;
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
-   else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt"><button type="button" data-cp="${i}">Copy</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
+   else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt">${/<<<SVG/.test(m.content)?'':`<button type="button" data-cp="${i}">Copy</button>`}<button type="button" data-pr="${i}">Print / Save PDF</button>${/<<<SVG/.test(m.content)?`<button type="button" data-dl="${i}">Download picture</button>`:''}${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
   if(busy&&!(hist.length&&hist[hist.length-1].live))L.push(`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`);
   return L.join('')}
  // print or save as PDF: a clean A4 page (question papers, worksheets, notes) with maths drawn properly
@@ -1492,12 +1502,12 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   let L=String(t).replace(/^[ \t]*(<<<DOC|DOC>>>)[ \t]*$/gm,'').trim().split('\n');const ti=L.findIndex(l=>/^\s*\*\*/.test(l));if(ti>0&&ti<=3)L=L.slice(ti);
   const chat=/^\s*(tell me|let me know|would you like|shall i|do you want|if you (want|would|need|like)|i (have|’ve|'ve) assumed|i can also|happy to)/i;while(L.length>1&&(chat.test(L[L.length-1])||!L[L.length-1].trim()))L.pop();
   return L.join('\n').trim()};
- async function printOut(text){text=docOnly(text);let P=document.getElementById('vvPrint');if(!P){P=document.createElement('div');P.id='vvPrint';document.body.appendChild(P);
+ async function printOut(text){const pics=svgParts(text).filter(Boolean);text=pics.length?pics.map((_,i)=>'<<<SVG\n'+pics[i]+'\nSVG>>>').join('\n'):docOnly(text);let P=document.getElementById('vvPrint');if(!P){P=document.createElement('div');P.id='vvPrint';document.body.appendChild(P);
    const cs=document.createElement('style');cs.textContent=`#vvPrint{display:none}
 @media print{@page{size:A4;margin:16mm 16mm 18mm}body.vvprinting{background:#fff!important;padding:0!important}body.vvprinting>*:not(#vvPrint){display:none!important}body.vvprinting #pv{display:none!important}body.vvprinting::before,html:has(body.vvprinting)::before{display:none!important}
 body.vvprinting>#vvPrint{display:block!important;position:static!important;font:12pt/1.55 Georgia,'Times New Roman',serif;color:#111;background:#fff}
 #vvPrint p{margin:0 0 8px}#vvPrint ul,#vvPrint ol{margin:4px 0 10px;padding-left:26px}#vvPrint li{margin:4px 0;break-inside:avoid}#vvPrint .katex{font-size:1.12em}
-#vvPrint .pd>p:first-child>b:first-child{display:block;text-align:center;font-size:15pt;margin-bottom:4px}#vvPrint .sd{margin:6px 0 14px;padding:8px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;font:11pt system-ui,sans-serif}#vvPrint .sd .r{display:flex;gap:14px;margin:12px 0}#vvPrint .sd .f{display:flex;gap:6px;align-items:flex-end;min-width:0}#vvPrint .sd .f b{white-space:nowrap;font-weight:600}#vvPrint .sd .f i{flex:1;font-style:normal;min-height:1.2em;white-space:pre;padding-left:4px}#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
+#vvPrint .pd>p:first-child>b:first-child{display:block;text-align:center;font-size:15pt;margin-bottom:4px}#vvPrint .sd{margin:6px 0 14px;padding:8px 0;border-top:1.5px solid #111;border-bottom:1.5px solid #111;font:11pt system-ui,sans-serif}#vvPrint .sd .r{display:flex;gap:14px;margin:12px 0}#vvPrint .sd .f{display:flex;gap:6px;align-items:flex-end;min-width:0}#vvPrint .sd .f b{white-space:nowrap;font-weight:600}#vvPrint .sd .f i{flex:1;font-style:normal;min-height:1.2em;white-space:pre;padding-left:4px}#vvPrint .vmsvg{border:0;padding:0;margin:0 auto;break-inside:avoid}#vvPrint .vmsvg svg{width:100%;height:auto;max-height:245mm}#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
   // question papers and worksheets get the usual student details block under the title
   const head=text.split('\n').slice(0,3).join(' '),paper=/worksheet|test|question paper|exam|assessment|quiz|practice|paper|activity sheet|homework/i.test(head)||(teachOn()&&/\d+\s*marks/i.test(text));
   if(paper){// drop the AI's own name / roll no / class lines near the top: the details block below replaces them
@@ -1520,6 +1530,10 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
    location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
   const scb=L.querySelector('#vmSc');if(scb)scb.onclick=()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}const n=prompt('School name to print on question papers (leave empty to remove):',v);if(n===null)return;try{n.trim()?localStorage.setItem('vv2-school',n.trim().slice(0,80)):localStorage.removeItem('vv2-school')}catch(e){}chat()};
+  L.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const p=svgParts(hist[+b.dataset.dl].content).filter(Boolean)[0];if(!p)return;
+   const im=new Image();im.onload=()=>{const W=1600,vb=(p.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 800 600',[, ,vw,vh]=vb.split(/[\s,]+/).map(Number),H=Math.round(W*(vh||600)/(vw||800)),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
+    cv.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Vidya picture.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
+   im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p)});
   L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});

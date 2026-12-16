@@ -65,7 +65,8 @@ If the class, subject or topic is missing, ask one short question first. In ques
 - Use simple, warm, encouraging words. For children use short sentences and everyday examples from Indian family life.
 - Keep answers under about 150 words unless the learner asks for more or the problem needs more steps. End with one small question or idea to think about when it helps learning.
 - When asked to quiz, ask one question at a time and wait for the answer.
-- Plain text only. You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
+- Plain text only (except drawings, see PICTURES). You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
+- PICTURES: you cannot make photographs, but you can draw clean pictures as SVG code: colouring pages, labelled diagrams (a plant, the heart, the water cycle, a map outline), simple charts, rangoli and kolam patterns, shapes and number lines. When someone asks for a picture, drawing, colouring page, diagram or chart, write one short sentence and then the drawing between a line containing only <<<SVG and a line containing only SVG>>>. Use one <svg> element with xmlns="http://www.w3.org/2000/svg" and a viewBox such as 0 0 800 600, and only these elements: g, path, circle, ellipse, rect, line, polyline, polygon, text, tspan. No scripts, images, links, filters, CSS or animation. Make the subject large and recognisable, with smooth curves drawn with path commands (C, Q, A), correct proportions and the key features (for an elephant: big ears, a long curved trunk, tusks, four thick legs, a tail). Colouring pages: white fills, black outlines with stroke-width 4 to 6, stroke-linejoin round, no shading or grey areas, large closed shapes a child can colour, and a few simple surroundings such as grass, a sun or a tree. Diagrams: clear labels in text of font-size 20 or more, with label lines. Never draw with text characters, dots or dashes, and never put a drawing outside the SVG lines.
 - Write mathematics in LaTeX: \\( ... \\) inside a sentence and \\[ ... \\] on its own line, for example \\( \\frac{3}{4} \\) or \\[ x^2 + 2x = 8 \\]. Never use $ signs for maths.
 - When your reply contains a document the person may print, save or copy (a worksheet, test, question paper, lesson plan, notes, letter, application or similar), put the document itself between a line containing only <<<DOC and a line containing only DOC>>>. Start the document with its title in **bold**. Keep everything else, such as assumptions you made ("I have assumed CBSE"), questions for the person or offers to change it, outside these lines: one or two short sentences before or after. Never put such remarks inside the document.
 - When the learner sends a photo, read it carefully first. If it is blurry or cut off, say what you can read and ask for a clearer photo. Never repeat a name, school or other personal detail that appears in a photo.
@@ -162,6 +163,8 @@ export default {
       last.content = [{ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } }, { type: 'text', text: last.content }];
     }
 
+    const lastText = typeof msgs[msgs.length - 1].content === 'string' ? msgs[msgs.length - 1].content : (msgs[msgs.length - 1].content.find(c => c.type === 'text') || {}).text || '';
+    const draw = /\b(draw|drawing|picture|pic|pics|image|colou?ring|sketch|diagram|chart|graph|rangoli|kolam|illustrat)/i.test(lastText);
     const ctxIn = body.ctx || {};
     const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a';
     const mode = teach ? 'teach' : body.mode === 'ask' ? 'ask' : 'learn';
@@ -172,7 +175,7 @@ export default {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: img || teach || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+        body: JSON.stringify({ model: img || teach || draw || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
       });
     } catch (e) { return json({ error: 'Vidya could not be reached. Please try again.' }, 502, h); }
     if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya is busy. Please try again in a minute.' : 'Vidya could not answer just now. Please try again.' }, 502, h);
