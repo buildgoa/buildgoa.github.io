@@ -1408,7 +1408,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmm.a ul,.vmm.a ol{margin:6px 0;padding-left:22px}.vmm.a li{margin:3px 0}.vmm.a p{margin:0 0 7px}.vmm.a p:last-child{margin:0}
 .vmm.a .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
-.vmt{display:flex;gap:14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
+.vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .vmc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -1476,14 +1476,28 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p></div>`;
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
-   else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt"><button type="button" data-cp="${i}">Copy</button><button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
+   else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt"><button type="button" data-cp="${i}">Copy</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
   if(busy&&!(hist.length&&hist[hist.length-1].live))L.push(`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`);
   return L.join('')}
+ // print or save as PDF: a clean A4 page (question papers, worksheets, notes) with maths drawn properly
+ // print or save as PDF: prints a clean A4 page of this answer (question papers, worksheets, notes) right from this page
+ async function printOut(text){let P=document.getElementById('vvPrint');if(!P){P=document.createElement('div');P.id='vvPrint';document.body.appendChild(P);
+   const cs=document.createElement('style');cs.textContent=`#vvPrint{display:none}
+@media print{@page{size:A4;margin:16mm 16mm 18mm}body.vvprinting{background:#fff!important;padding:0!important}body.vvprinting>*:not(#vvPrint){display:none!important}body.vvprinting #pv{display:none!important}body.vvprinting::before,html:has(body.vvprinting)::before{display:none!important}
+body.vvprinting>#vvPrint{display:block!important;position:static!important;font:12pt/1.55 Georgia,'Times New Roman',serif;color:#111;background:#fff}
+#vvPrint p{margin:0 0 8px}#vvPrint ul,#vvPrint ol{margin:4px 0 10px;padding-left:26px}#vvPrint li{margin:4px 0;break-inside:avoid}#vvPrint .katex{font-size:1.12em}
+#vvPrint .pt{text-align:center;font:9pt system-ui,sans-serif;color:#666;margin:0 0 10px}#vvPrint .ft{margin-top:22px;padding-top:6px;border-top:1px solid #bbb;font:9pt system-ui,sans-serif;color:#666;text-align:center}}`;document.head.appendChild(cs)}
+  P.innerHTML=`<div class="pd">${md(text)}</div><p class="ft">Prepared with Vidya, the Vidyavana AI · vidyavanagurukul.in · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>`;
+  if(/\\\(|\\\[/.test(text)){try{await katexLoad();window.renderMathInElement(P,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
+  document.body.classList.add('vvprinting');const done=()=>{document.body.classList.remove('vvprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
+  setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},150)}
  function draw(){const L=inn.querySelector('#vmL');if(!L)return;L.innerHTML=bubbles();L.scrollTop=L.scrollHeight;
   L.querySelectorAll('.vmm.a[data-i]').forEach(maths);
   L.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,a=hist[i],u=hist[i-1];
    const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
    location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
+  L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
+  L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=hist[+b.dataset.pq].content,k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=hist[+b.dataset.cp].content;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
