@@ -1385,4 +1385,90 @@ addEventListener('hashchange',tbSync);tbSync();
  addEventListener('hashchange',()=>{if(built)build()}); // progress may have changed (episode finished, riddle solved)
 }}
 
+
+/* ---- Vidya Mitra: AI study friend (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
+{const AI=(CFG.ai)||{},NM=AI.name||'Vidya Mitra';
+if(AI.url){
+ const st=document.createElement('style');st.textContent=`
+.vmfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid rgba(214,174,92,.55);background:var(--vana);color:#f6e7c1;border-radius:99px;padding:9px 16px 9px 10px;font:600 15px/1 inherit;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
+.vmfab svg{width:28px;height:28px;flex:none}.vmfab:hover{filter:brightness(1.12)}
+@media(max-width:599px){.vmfab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:9px}.vmfab span{display:none}body.typing .vmfab{display:none}}
+.reader:not([hidden])~.vmfab,body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
+#vm .sheetIn{display:flex;flex-direction:column;max-width:560px;height:min(88vh,720px);padding:0;overflow:hidden}
+.vmh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--vana);color:#f6e7c1}
+.vmh svg{width:34px;height:34px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}.vmh .x{margin-left:auto;background:none;border:0;color:inherit;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.vmai{margin:0;padding:8px 16px;font-size:12.5px;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
+.vml{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.vmm{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.vmm.u{align-self:flex-end;background:var(--vana);color:#f6efe0;border-bottom-right-radius:5px}
+.vmm.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
+.vmm.a ul{margin:6px 0;padding-left:20px}.vmm.a p{margin:0 0 6px}.vmm.a p:last-child{margin:0}
+.vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
+.vmr{display:block;margin-top:6px;background:none;border:0;padding:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer}
+.vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
+@keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.vmc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vmf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.vmf textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-height:120px;min-height:46px}
+.vmf button{min-width:56px;border-radius:14px}
+.vmn{margin:0;padding:0 14px 6px;font-size:12px;color:var(--mut);text-align:right}
+.vmw{padding:26px 22px;text-align:center}.vmw p{color:var(--mut)}`;document.head.appendChild(st);
+ const ICON=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d6ae5c"/><path d="M20 9c3 4 4.6 7 4.6 9.6A4.6 4.6 0 0 1 20 23.2a4.6 4.6 0 0 1-4.6-4.6C15.4 16 17 13 20 9z" fill="#0f2a22"/><path d="M9.5 24.5h21c-.8 4-5.2 6.8-10.5 6.8s-9.7-2.8-10.5-6.8z" fill="#0f2a22"/><circle cx="20" cy="18.6" r="1.7" fill="#f6e7c1"/></svg>`;
+ const fab=document.createElement('button');fab.type='button';fab.className='vmfab';fab.id='vmBtn';fab.setAttribute('aria-label','Ask '+NM+', the AI study friend');fab.innerHTML=ICON+`<span>Ask ${esc(NM)}</span>`;document.body.appendChild(fab);
+ const sh=document.createElement('div');sh.id='vm';sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',NM+', AI study friend');sh.innerHTML='<div class="sheetIn" id="vmIn"></div>';document.body.appendChild(sh);
+ const inn=sh.querySelector('#vmIn');let hist=[],busy=false,left=null,back=null;
+ const OV=[['reader','rdTitle'],['gt','gtT'],['kp','kpT']];
+ function context(){for(const [id,t] of OV){const e=document.getElementById(id);if(e&&!e.hidden){const ti=document.getElementById(t),where=(ti?ti.textContent:'').trim().slice(0,120);
+   let tx=(e.innerText||'').replace(/\n{3,}/g,'\n\n').trim();tx=tx.replace(/^←\s*Back\s*/,'');if(where)tx=tx.replace(where,'').trim();return {where:where||id,text:tx.slice(0,3000)}}}
+  return {where:'Vidyavana home page',text:''}}
+ const md=t=>{const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;
+  L.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l+'</p>'}});return h+(ul?'</ul>':'')};
+ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
+ function head(){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>AI study friend · Vidyavana</small></div><button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function close(){sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
+ sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
+ function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI that explains your lessons, the Gita, shlokas and the epics in simple words. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
+  inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
+ function chips(){const c=context(),inLesson=c.where!=='Vidyavana home page';
+  return (inLesson?['Explain this page simply','Give me an example','Quiz me on this']:['What can I learn on Vidyavana?','Tell me a Panchatantra story','What is the Bhagavad Gita?'])}
+ function chat(){const c=context();
+  inn.innerHTML=head()+`<p class="vmai"><b>${esc(NM)} is an AI, not a person.</b> It can make mistakes, so check important things with a parent or teacher. Never share your full name, address, phone or school.</p>
+  <div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><p class="vmn" id="vmN"></p>
+  <form class="vmf" id="vmF"><label for="vmQ" class="sr-only" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="Ask about ${esc(c.where==='Vidyavana home page'?'the Gita, shlokas, stories…':'this page…')}"></textarea><button id="vmS" aria-label="Send">Ask</button></form>`;
+  inn.querySelector('#vmX').onclick=close;draw();
+  const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(120,q.scrollHeight)+'px'});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
+  inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};q.focus()}
+ function draw(){const L=inn.querySelector('#vmL');if(!L)return;
+  L.innerHTML=(hist.length?'':`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me anything about your lessons, the Gita, shlokas, or the Ramayana, Mahabharata and Panchatantra.</p></div>`)+
+   hist.map((m,i)=>m.role==='user'?`<div class="vmm u">${esc(m.content)}</div>`:m.err?`<div class="vmm e">${esc(m.content)}</div>`:`<div class="vmm a">${md(m.content)}<button class="vmr" type="button" data-r="${i}">Report this answer</button></div>`).join('')+
+   (busy?`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`:'');
+  L.scrollTop=L.scrollHeight;
+  L.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,a=hist[i],u=hist[i-1];
+   const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
+   location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
+  const C=inn.querySelector('#vmC');if(C){C.innerHTML=hist.length||busy?'':chips().map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+  const N=inn.querySelector('#vmN');if(N)N.textContent=left==null?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';
+  const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
+ async function token(){let A=window.VV_ACCOUNT;if(!A||!A.token){window.VV_LOAD_CLOUD&&VV_LOAD_CLOUD();await new Promise(r=>{const t=setTimeout(r,15000);addEventListener('vv-account-ready',()=>{clearTimeout(t);r()},{once:true})});A=window.VV_ACCOUNT}
+  return A&&A.token?A.token():null}
+ async function ask(text){text=String(text||'').trim().slice(0,500);if(!text||busy)return;const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto'}
+  hist=hist.filter(m=>!m.err);hist.push({role:'user',content:text});busy=true;draw();
+  let out;try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
+   const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
+    body:JSON.stringify({messages:hist.slice(-12).map(m=>({role:m.role,content:m.content})),ctx:context(),grp:grpNow()})});
+   const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;
+   if(!r.ok||!j.reply)throw {msg:j.error||NM+' could not answer just now. Please try again.'};out={role:'assistant',content:j.reply}}
+  catch(e){out={role:'assistant',err:1,content:(e&&e.msg)||'Could not reach '+NM+'. Check your internet and try again.'};hist.pop();hist.push(out);busy=false;draw();
+   const qq=inn.querySelector('#vmQ');if(qq&&!qq.value)qq.value=text;return}
+  hist.push(out);busy=false;draw()}
+ async function open(){back=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';
+  if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
+  if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}chat()}
+ fab.onclick=open;
+ // keep the button clear of the phone toolbar except inside the full-screen readers
+ const sync=()=>document.body.classList.toggle('rdopen',OV.some(([id])=>{const e=document.getElementById(id);return e&&!e.hidden}));
+ new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});sync();
+}}
+
 }

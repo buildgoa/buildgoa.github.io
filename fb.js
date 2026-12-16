@@ -241,6 +241,7 @@ async function boot() {
     btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
   window.VV_ACCOUNT = { open: async () => { await authReady; btn && btn.click(); },
+    token: async () => { await authReady; return user ? user.getIdToken() : null; },
     google: async () => { await authReady; if (user) { btn && btn.click(); return; } const p = new A.GoogleAuthProvider();
       try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); return; } catch (e2) {} } signInView(); msg(nice(e), 1); } } };
   window.dispatchEvent(new Event('vv-account-ready'));
