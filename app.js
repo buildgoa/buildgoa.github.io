@@ -1393,75 +1393,141 @@ if(AI.url){
 .vmfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid rgba(214,174,92,.55);background:var(--vana);color:#f6e7c1;border-radius:99px;padding:9px 16px 9px 10px;font:600 15px/1 inherit;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
 .vmfab svg{width:28px;height:28px;flex:none}.vmfab:hover{filter:brightness(1.12)}
 @media(max-width:599px){.vmfab{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:9px}.vmfab span{display:none}body.typing .vmfab{display:none}}
-.reader:not([hidden])~.vmfab,body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
-#vm .sheetIn{display:flex;flex-direction:column;max-width:560px;height:min(88vh,720px);padding:0;overflow:hidden}
-.vmh{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--vana);color:#f6e7c1}
-.vmh svg{width:34px;height:34px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}.vmh .x{margin-left:auto;background:none;border:0;color:inherit;font-size:26px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
-.vmai{margin:0;padding:8px 16px;font-size:12.5px;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
+body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
+#vm .sheetIn{display:flex;flex-direction:column;max-width:600px;height:min(90vh,760px);padding:0;overflow:hidden}
+@media(max-width:599px){#vm{align-items:stretch}#vm .sheetIn{height:100%;max-height:none;border-radius:0}}
+.vmh{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;background:var(--vana);color:#f6e7c1}
+.vmh svg{width:34px;height:34px;flex:none}.vmh b{font-size:17px;display:block}.vmh small{opacity:.8;font-size:12.5px}
+.vmh .x,.vmh .nw{background:none;border:0;color:inherit;cursor:pointer;min-width:44px;min-height:44px}.vmh .x{margin-left:auto;font-size:26px;line-height:1}.vmh .nw{font-size:13px;border:1px solid rgba(246,231,193,.35);border-radius:99px;min-height:34px;padding:0 12px;margin-left:auto}.vmh .nw+.x{margin-left:4px}
+.vmai{margin:0;padding:7px 16px;font-size:12.5px;color:var(--mut);background:var(--saf2);border-bottom:1px solid var(--line)}
 .vml{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
-.vmm{max-width:88%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
-.vmm.u{align-self:flex-end;background:var(--vana);color:#f6efe0;border-bottom-right-radius:5px}
+.vmm{max-width:90%;padding:10px 13px;border-radius:16px;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.vmm.u{align-self:flex-end;background:var(--vana);color:#f6efe0;border-bottom-right-radius:5px;white-space:pre-wrap}
+.vmm.u img{display:block;max-width:180px;max-height:180px;border-radius:10px;margin-bottom:6px}
 .vmm.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
-.vmm.a ul{margin:6px 0;padding-left:20px}.vmm.a p{margin:0 0 6px}.vmm.a p:last-child{margin:0}
+.vmm.a ul,.vmm.a ol{margin:6px 0;padding-left:22px}.vmm.a li{margin:3px 0}.vmm.a p{margin:0 0 7px}.vmm.a p:last-child{margin:0}
+.vmm.a .katex-display{margin:8px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
-.vmr{display:block;margin-top:6px;background:none;border:0;padding:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer}
+.vmt{display:flex;gap:14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .vmc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 8px}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.vmf{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.vmp{display:flex;align-items:center;gap:8px;padding:6px 14px 0}.vmp img{width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.vmp button{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:13px}
+.vmf{display:flex;align-items:flex-end;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .vmf textarea{flex:1;resize:none;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);max-height:120px;min-height:46px}
-.vmf button{min-width:56px;border-radius:14px}
+.vmf .ic{flex:none;width:44px;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}.vmf .ic svg{width:22px;height:22px}
+.vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
+.vmf .go{min-width:56px;height:46px;border-radius:14px}
 .vmn{margin:0;padding:0 14px 6px;font-size:12px;color:var(--mut);text-align:right}
+.vmmode{display:flex;gap:6px;padding:8px 14px 0}.vmmode button{flex:1;min-height:38px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}.vmmode button.on{background:var(--vana);color:#f6e7c1;border-color:transparent}
 .vmw{padding:26px 22px;text-align:center}.vmw p{color:var(--mut)}`;document.head.appendChild(st);
  const ICON=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d6ae5c"/><path d="M20 9c3 4 4.6 7 4.6 9.6A4.6 4.6 0 0 1 20 23.2a4.6 4.6 0 0 1-4.6-4.6C15.4 16 17 13 20 9z" fill="#0f2a22"/><path d="M9.5 24.5h21c-.8 4-5.2 6.8-10.5 6.8s-9.7-2.8-10.5-6.8z" fill="#0f2a22"/><circle cx="20" cy="18.6" r="1.7" fill="#f6e7c1"/></svg>`;
+ const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>';
+ const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
  const fab=document.createElement('button');fab.type='button';fab.className='vmfab';fab.id='vmBtn';fab.setAttribute('aria-label','Ask '+NM+', the AI study friend');fab.innerHTML=ICON+`<span>Ask ${esc(NM)}</span>`;document.body.appendChild(fab);
  const sh=document.createElement('div');sh.id='vm';sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',NM+', AI study friend');sh.innerHTML='<div class="sheetIn" id="vmIn"></div>';document.body.appendChild(sh);
- const inn=sh.querySelector('#vmIn');let hist=[],busy=false,left=null,back=null;
+ const inn=sh.querySelector('#vmIn'),SK='vv2-vm';
+ let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='learn';
+ try{mode=localStorage.getItem('vv2-vm-mode')==='teach'?'teach':'learn'}catch(e){}
+ const teachOn=()=>mode==='teach'&&grpNow()==='a';
+ try{hist=JSON.parse(sessionStorage.getItem(SK))||[]}catch(e){hist=[]}
+ const save=()=>{try{sessionStorage.setItem(SK,JSON.stringify(hist.filter(m=>!m.err).slice(-30).map(m=>({role:m.role,content:m.content,ph:m.ph?1:0}))))}catch(e){}};
  const OV=[['reader','rdTitle'],['gt','gtT'],['kp','kpT']];
  function context(){for(const [id,t] of OV){const e=document.getElementById(id);if(e&&!e.hidden){const ti=document.getElementById(t),where=(ti?ti.textContent:'').trim().slice(0,120);
    let tx=(e.innerText||'').replace(/\n{3,}/g,'\n\n').trim();tx=tx.replace(/^←\s*Back\s*/,'');if(where)tx=tx.replace(where,'').trim();return {where:where||id,text:tx.slice(0,3000)}}}
   return {where:'Vidyavana home page',text:''}}
- const md=t=>{const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;
-  L.forEach(l=>{const m=l.match(/^\s*[-•*]\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l+'</p>'}});return h+(ul?'</ul>':'')};
+ // answers: **bold**, "- " lists, "1. " steps and LaTeX maths (\( \) and \[ \]) drawn with KaTeX
+ function md(t){const keep=[];t=String(t).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
+  const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ls='';
+  const endL=()=>{if(ls){h+='</'+ls+'>';ls=''}};
+  L.forEach(l=>{let m=l.match(/^\s*[-•*]\s+(.*)/),n=l.match(/^\s*(\d+)[.)]\s+(.*)/);
+   if(m||n){const tag=m?'ul':'ol';if(ls!==tag){endL();h+='<'+tag+(n&&n[1]!=='1'?' start="'+(+n[1])+'"':'')+'>';ls=tag}h+='<li>'+(m?m[1]:n[2])+'</li>'}
+   else{endL();if(l.trim())h+='<p>'+l+'</p>'}});endL();
+  return h.replace(/\u0000(\d+)\u0000/g,(_,i)=>esc(keep[+i]))}
+ let kx=null;function katexLoad(){if(kx)return kx;const css=document.createElement('link');css.rel='stylesheet';css.href='vendor/katex/katex.min.css';document.head.appendChild(css);
+  kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
+ function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
  const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
- function head(){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>AI study friend · Vidyavana</small></div><button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
- function close(){sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
+ function head(chat){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>AI study friend</small></div>${chat?'<button class="nw" type="button" id="vmNew">New chat</button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function close(){micStop();sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
- function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI study friend that explains things in simple words. It helps with school homework in every subject, and explains the Gita, shlokas and the epics. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
+ function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI study friend that explains things in simple words. It helps with school homework in every subject, even from a photo, and explains the Gita, shlokas and the epics. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
- function chips(){const c=context(),inLesson=c.where!=='Vidyavana home page';
-  return (inLesson?['Explain this page simply','Give me an example','Quiz me on this']:['Help me with my homework','Explain fractions simply','Tell me a Panchatantra story'])}
+ const inLesson=()=>context().where!=='Vidyavana home page';
+ const START=()=>teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
+ const NEXT_T=['Add an answer key','Make it easier','Make it harder','Turn it into MCQs'];
+ const NEXT=['Explain it more simply','Give me a practice question','Show another way'];
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
-  inn.innerHTML=head()+`<p class="vmai"><b>${esc(NM)} is an AI, not a person.</b> It can make mistakes, so check important things with a parent or teacher. Never share your full name, address, phone or school.</p>
-  <div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><p class="vmn" id="vmN"></p>
-  <form class="vmf" id="vmF"><label for="vmQ" class="sr-only" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="${esc(c.where==='Vidyavana home page'?'Ask about homework, the Gita, stories…':'Ask about this page or your homework…')}"></textarea><button id="vmS" aria-label="Send">Ask</button></form>`;
-  inn.querySelector('#vmX').onclick=close;draw();
+  inn.innerHTML=head(1)+`<p class="vmai"><b>${esc(NM)} is an AI, not a person.</b> It can make mistakes, so check important things with a parent or teacher. Never share your full name, address, phone or school.</p>
+  ${grpNow()==='a'?`<div class="vmmode" role="group" aria-label="Who is asking"><button type="button" data-md="learn" class="${teachOn()?'':'on'}" aria-pressed="${!teachOn()}">I'm learning</button><button type="button" data-md="teach" class="${teachOn()?'on':''}" aria-pressed="${teachOn()}">I'm a teacher</button></div>`:''}<div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
+  <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
+  <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send">Ask</button></form>`;
+  inn.querySelector('#vmX').onclick=close;
+  inn.querySelector('#vmNew').onclick=()=>{if(busy)return;hist=[];photo=null;save();chat()};
+  inn.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{if(busy||mode===b.dataset.md)return;mode=b.dataset.md;try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}hist=[];save();chat()});
   const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(120,q.scrollHeight)+'px'});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
-  inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};q.focus()}
- function draw(){const L=inn.querySelector('#vmL');if(!L)return;
-  L.innerHTML=(hist.length?'':`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me about your school homework in any subject, or about the Gita, shlokas and the great stories of India.</p></div>`)+
-   hist.map((m,i)=>m.role==='user'?`<div class="vmm u">${esc(m.content)}</div>`:m.err?`<div class="vmm e">${esc(m.content)}</div>`:`<div class="vmm a">${md(m.content)}<button class="vmr" type="button" data-r="${i}">Report this answer</button></div>`).join('')+
-   (busy?`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`:'');
-  L.scrollTop=L.scrollHeight;
+  inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};
+  const f=inn.querySelector('#vmFile');inn.querySelector('#vmCam').onclick=()=>f.click();f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)addPhoto(x)};
+  const mic=inn.querySelector('#vmMic');if(mic)mic.onclick=()=>rec?micStop():micStart();
+  draw();drawPhoto();if(!matchMedia('(pointer:coarse)').matches)q.focus()}
+ function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me about your school homework in any subject — you can even send a photo of the question — or about the Gita, shlokas and the great stories of India.</p></div>`);
+  if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p></div>`;
+  hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
+   else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
+   else L.push(`<div class="vmm a" data-i="${i}">${md(m.content)}${m.live?'':`<div class="vmt"><button type="button" data-cp="${i}">Copy</button><button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
+  if(busy&&!(hist.length&&hist[hist.length-1].live))L.push(`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`);
+  return L.join('')}
+ function draw(){const L=inn.querySelector('#vmL');if(!L)return;L.innerHTML=bubbles();L.scrollTop=L.scrollHeight;
+  L.querySelectorAll('.vmm.a[data-i]').forEach(maths);
   L.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,a=hist[i],u=hist[i-1];
    const body=`Please tell us what was wrong with this answer:\n\n\n---\nQuestion: ${u?u.content:''}\n\n${NM}'s answer: ${a.content}`.slice(0,1800);
    location.href='mailto:'+(CFG.contactEmail||'contact@vidyavanagurukul.in')+'?subject='+encodeURIComponent(NM+' answer report')+'&body='+encodeURIComponent(body)});
-  const C=inn.querySelector('#vmC');if(C){C.innerHTML=hist.length||busy?'':chips().map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+  L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=hist[+b.dataset.cp].content;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
+  const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:NEXT):[]);
+   C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N)N.textContent=left==null?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
+ // stream: update only the answer being written, so the page does not flicker
+ function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
+  el.innerHTML=md(hist[i].content);const near=L.scrollHeight-L.scrollTop-L.clientHeight<120;if(near)L.scrollTop=L.scrollHeight}
+ function drawPhoto(){const P=inn.querySelector('#vmP');if(!P)return;P.hidden=!photo;P.innerHTML=photo?`<img src="${photo.thumb}" alt="Photo to send"><span class="note">Photo added. Type what you need help with, or just tap Ask.</span><button type="button" id="vmPx">Remove</button>`:'';
+  if(photo)P.querySelector('#vmPx').onclick=()=>{photo=null;drawPhoto()}}
+ // shrink a photo on the phone before sending: faster, cheaper, and nothing is saved
+ async function addPhoto(file){if(!/^image\//.test(file.type)){return}
+  try{const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const sc=Math.min(1,1600/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);const full=cv.toDataURL('image/jpeg',.82);
+   const ts=Math.min(1,320/Math.max(w,h)),tc=document.createElement('canvas');tc.width=Math.round(w*ts);tc.height=Math.round(h*ts);tc.getContext('2d').drawImage(cv,0,0,tc.width,tc.height);
+   photo={data:full.split(',')[1],thumb:tc.toDataURL('image/jpeg',.7)};drawPhoto();const q=inn.querySelector('#vmQ');if(q&&!matchMedia('(pointer:coarse)').matches)q.focus()}
+  catch(e){toast&&toast('That photo could not be opened. Please try another.')}}
+ function micStart(){if(!SR||rec)return;const q=inn.querySelector('#vmQ'),b=inn.querySelector('#vmMic');const r=new SR();rec=r;r.lang=/^(hi|mr|kok)/.test(navigator.language||'')?navigator.language:'en-IN';r.interimResults=true;r.continuous=false;
+  const base=q.value?q.value.trim()+' ':'';r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;q.value=(base+t).slice(0,500);q.dispatchEvent(new Event('input'))};
+  r.onend=()=>{rec=null;b&&b.classList.remove('on')};r.onerror=()=>{rec=null;b&&b.classList.remove('on')};
+  try{r.start();b.classList.add('on')}catch(e){rec=null}}
+ function micStop(){if(rec){try{rec.stop()}catch(e){}rec=null}}
  async function token(){let A=window.VV_ACCOUNT;if(!A||!A.token){window.VV_LOAD_CLOUD&&VV_LOAD_CLOUD();await new Promise(r=>{const t=setTimeout(r,15000);addEventListener('vv-account-ready',()=>{clearTimeout(t);r()},{once:true})});A=window.VV_ACCOUNT}
   return A&&A.token?A.token():null}
- async function ask(text){text=String(text||'').trim().slice(0,500);if(!text||busy)return;const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto'}
-  hist=hist.filter(m=>!m.err);hist.push({role:'user',content:text});busy=true;draw();
-  let out;try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
+ async function ask(text){text=String(text||'').trim().slice(0,500);const pic=photo;if((!text&&!pic)||busy)return;if(!text)text='Please help me with the question in this photo.';
+  micStop();const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto'}photo=null;drawPhoto();
+  hist=hist.filter(m=>!m.err);const um={role:'user',content:text};if(pic){um.ph=1;um.img=pic.thumb}hist.push(um);busy=true;draw();
+  const msgs=hist.slice(-12).map(m=>({role:m.role,content:m.role==='user'&&m.ph&&m!==um?'(I sent a photo) '+m.content:m.content}));
+  let am=null;
+  try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
    const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
-    body:JSON.stringify({messages:hist.slice(-12).map(m=>({role:m.role,content:m.content})),ctx:context(),grp:grpNow()})});
-   const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;
-   if(!r.ok||!j.reply)throw {msg:j.error||NM+' could not answer just now. Please try again.'};out={role:'assistant',content:j.reply}}
-  catch(e){out={role:'assistant',err:1,content:(e&&e.msg)||'Could not reach '+NM+'. Check your internet and try again.'};hist.pop();hist.push(out);busy=false;draw();
-   const qq=inn.querySelector('#vmQ');if(qq&&!qq.value)qq.value=text;return}
-  hist.push(out);busy=false;draw()}
+    body:JSON.stringify({messages:msgs,ctx:teachOn()?{}:context(),grp:grpNow(),mode:teachOn()?'teach':'learn',image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
+   if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
+   const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;
+   am={role:'assistant',content:'',live:1};hist.push(am);draw();
+   if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});const now=Date.now();if(now-t>60){t=now;drawLive()}}}
+   else am.content=await r.text();
+   if(!am.content.trim())throw {msg:NM+' could not answer just now. Please try again.'};
+   delete am.live}
+  catch(e){if(am)hist.pop();const msg=(e&&e.msg)||'Could not reach '+NM+'. Check your internet and try again.';
+   if(!am||!am.content){hist.pop();if(pic)photo=pic}hist.push({role:'assistant',err:1,content:msg});busy=false;draw();drawPhoto();
+   const qq=inn.querySelector('#vmQ');if(qq&&!qq.value&&!/^Please help me with the question/.test(text))qq.value=text;return}
+  busy=false;save();draw()}
  async function open(){back=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';
   if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
   if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}chat()}

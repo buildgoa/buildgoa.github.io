@@ -19,8 +19,8 @@ const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ga
 
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
-function system(grp, where, text) {
-  const who = AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
+function system(grp, where, text, teach) {
+  const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
   return `You are Vidya Mitra, the AI study friend of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website, run as a social cause, that teaches children and families India's ancient knowledge.
 
 You are an AI, not a human guru, teacher or person. If anyone asks, say so plainly. Never pretend to have a body, feelings, a family or a life outside this chat.
@@ -43,11 +43,23 @@ HOMEWORK
 - Where it fits naturally, mention India's own contribution (for example zero and the decimal system, Aryabhata, Sushruta, Panini). Do not force it.
 - Answer in the language the learner uses (English, Hindi, Marathi, Konkani and others).
 
-HOW TO ANSWER
+${teach ? `TEACHER MODE
+You are helping a school teacher with their work. The rules above about short answers and not writing whole assignments do not apply in teacher mode: produce complete, well-organised material they can use straight away. Help with:
+- Lesson plans: learning objectives, materials, step-by-step teaching with timings, activities, questions to ask, and how to check learning.
+- Worksheets, class tests and question papers for any class and board (CBSE, ICSE, state boards), with marks for each question, a mix of easy and harder questions, and an answer key at the end.
+- MCQs, fill in the blanks, match the following, case-based and competency-based questions.
+- Simple explanations, examples, stories and analogies to teach a difficult concept, and common mistakes students make.
+- Activities, projects, rubrics, homework ideas and revision plans.
+- Report-card remarks, messages and circulars to parents, and classroom management tips.
+If the class, subject or topic is missing, ask one short question first. Use **bold** headings and numbered questions. Use [Student name] as a placeholder instead of real names. Keep to education; the safety rules below still apply.
+
+` : ''}HOW TO ANSWER
 - Use simple, warm, encouraging words. For children use short sentences and everyday examples from Indian family life.
 - Keep answers under about 150 words unless the learner asks for more or the problem needs more steps. End with one small question or idea to think about when it helps learning.
 - When asked to quiz, ask one question at a time and wait for the answer.
-- Plain text only. You may use **bold** for a key word and short lists starting with "- ".
+- Plain text only. You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
+- Write mathematics in LaTeX: \\( ... \\) inside a sentence and \\[ ... \\] on its own line, for example \\( \\frac{3}{4} \\) or \\[ x^2 + 2x = 8 \\]. Never use $ signs for maths.
+- When the learner sends a photo, read it carefully first. If it is blurry or cut off, say what you can read and ask for a clearer photo. Never repeat a name, school or other personal detail that appears in a photo.
 - Be accurate. Give Devanagari or verse numbers only when you are sure of them. Never invent a verse, quotation or source. When traditions or scholars differ, say so. When you are not sure, say so and suggest asking a teacher.
 - Treat the traditions with respect, as living knowledge and culture. Respect all faiths, regions and communities: never criticise any religion, caste or group, and do not discuss politics.
 
@@ -117,7 +129,7 @@ export default {
     catch (e) { return json({ error: 'Please sign in again to ask Vidya Mitra.', code: 'auth' }, 401, h); }
 
     let body;
-    try { const t = await req.text(); if (t.length > 24000) throw 0; body = JSON.parse(t); }
+    try { const t = await req.text(); if (t.length > 2000000) throw 0; body = JSON.parse(t); }
     catch (e) { return json({ error: 'That question could not be read.' }, 400, h); }
 
     const msgs = (Array.isArray(body.messages) ? body.messages : []).slice(-MAX_TURNS)
@@ -133,26 +145,50 @@ export default {
     if (used >= DAILY) return json({ error: `You have asked ${DAILY} questions today. Vidya Mitra will be back tomorrow!`, code: 'limit', left: 0 }, 429, h);
     if (site >= SITE_DAILY) return json({ error: 'Vidya Mitra is resting for today. Please come back tomorrow!', code: 'busy' }, 503, h);
 
+    const img = body.image;
+    if (img) {
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(img.type) || typeof img.data !== 'string' || img.data.length > 1800000 || !/^[A-Za-z0-9+/=]+$/.test(img.data))
+        return json({ error: 'That photo could not be read. Please try another one.' }, 400, h);
+      const last = msgs[msgs.length - 1];
+      last.content = [{ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } }, { type: 'text', text: last.content }];
+    }
+
     const ctxIn = body.ctx || {};
-    const sys = system(['c', 't', 'a'].includes(body.grp) ? body.grp : '', clean(ctxIn.where, 120), clean(ctxIn.text, 3000));
+    const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a';
+    const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach);
 
     let r;
     try {
       r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: MODEL, max_tokens: 1200, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+        body: JSON.stringify({ model: MODEL, max_tokens: teach ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
       });
     } catch (e) { return json({ error: 'Vidya Mitra could not be reached. Please try again.' }, 502, h); }
-    if (!r.ok) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya Mitra is busy. Please try again in a minute.' : 'Vidya Mitra could not answer just now. Please try again.' }, 502, h);
-    const data = await r.json();
-    const reply = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim()
-      || 'I am not able to answer that one. Shall we explore something from your lesson instead?';
+    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya Mitra is busy. Please try again in a minute.' : 'Vidya Mitra could not answer just now. Please try again.' }, 502, h);
 
     ctx.waitUntil(Promise.all([
       env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }),
       env.VM.put(gk, String(site + 1), { expirationTtl: 172800 })
     ]));
-    return json({ reply, left: DAILY - used - 1 }, 200, h);
+
+    // pass the answer on word by word as plain text, so it appears while it is being written
+    const enc = new TextEncoder(), dec = new TextDecoder();
+    let buf = '', sent = false;
+    const out = r.body.pipeThrough(new TransformStream({
+      transform(chunk, ctl) {
+        buf += dec.decode(chunk, { stream: true });
+        let i;
+        while ((i = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+          if (!line.startsWith('data:')) continue;
+          let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+          if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) { sent = true; ctl.enqueue(enc.encode(ev.delta.text)); }
+          else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vidya Mitra was interrupted. Please ask again.)'));
+        }
+      },
+      flush(ctl) { if (!sent) ctl.enqueue(enc.encode('I am not able to answer that one. Shall we try another question?')); }
+    }));
+    return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(DAILY - used - 1), 'Access-Control-Expose-Headers': 'X-Left' } });
   }
 };
