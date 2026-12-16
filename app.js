@@ -1427,20 +1427,20 @@ if(AI.url){
  function head(){return `<div class="vmh">${ICON}<div><b>${esc(NM)}</b><small>AI study friend · Vidyavana</small></div><button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){sh.hidden=true;document.body.style.overflow='';(back||fab).focus&&(back||fab).focus()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
- function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI that explains your lessons, the Gita, shlokas and the epics in simple words. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
+ function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is an AI study friend that explains things in simple words. It helps with school homework in every subject, and explains the Gita, shlokas and the epics. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
  function chips(){const c=context(),inLesson=c.where!=='Vidyavana home page';
-  return (inLesson?['Explain this page simply','Give me an example','Quiz me on this']:['What can I learn on Vidyavana?','Tell me a Panchatantra story','What is the Bhagavad Gita?'])}
+  return (inLesson?['Explain this page simply','Give me an example','Quiz me on this']:['Help me with my homework','Explain fractions simply','Tell me a Panchatantra story'])}
  function chat(){const c=context();
   inn.innerHTML=head()+`<p class="vmai"><b>${esc(NM)} is an AI, not a person.</b> It can make mistakes, so check important things with a parent or teacher. Never share your full name, address, phone or school.</p>
   <div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><p class="vmn" id="vmN"></p>
-  <form class="vmf" id="vmF"><label for="vmQ" class="sr-only" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="Ask about ${esc(c.where==='Vidyavana home page'?'the Gita, shlokas, stories…':'this page…')}"></textarea><button id="vmS" aria-label="Send">Ask</button></form>`;
+  <form class="vmf" id="vmF"><label for="vmQ" class="sr-only" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="1" maxlength="500" placeholder="${esc(c.where==='Vidyavana home page'?'Ask about homework, the Gita, stories…':'Ask about this page or your homework…')}"></textarea><button id="vmS" aria-label="Send">Ask</button></form>`;
   inn.querySelector('#vmX').onclick=close;draw();
   const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(120,q.scrollHeight)+'px'});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
   inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};q.focus()}
  function draw(){const L=inn.querySelector('#vmL');if(!L)return;
-  L.innerHTML=(hist.length?'':`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me anything about your lessons, the Gita, shlokas, or the Ramayana, Mahabharata and Panchatantra.</p></div>`)+
+  L.innerHTML=(hist.length?'':`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}. Ask me about your school homework in any subject, or about the Gita, shlokas and the great stories of India.</p></div>`)+
    hist.map((m,i)=>m.role==='user'?`<div class="vmm u">${esc(m.content)}</div>`:m.err?`<div class="vmm e">${esc(m.content)}</div>`:`<div class="vmm a">${md(m.content)}<button class="vmr" type="button" data-r="${i}">Report this answer</button></div>`).join('')+
    (busy?`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`:'');
   L.scrollTop=L.scrollHeight;
