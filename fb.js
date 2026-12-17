@@ -167,11 +167,12 @@ async function boot() {
   }
   async function out() { clearLocal(); LS.del('vv-active'); LS.del('vv-auth'); try { await A.signOut(auth); } catch (e) {} location.reload(); }
   function delView() {
-    open(head('Delete account and data?', 'This permanently erases your account, every learner’s progress, results and guru feedback. It cannot be undone.') + `
+    open(head('Delete account and data?', 'This permanently erases your account, every learner’s progress, results, guru feedback and saved Vidya chats. It cannot be undone.') + `
       <button class="abtn2 dangerbg" id="aDy">Yes, delete everything</button> <button class="ghost" id="aDn">Cancel</button><p id="aMsg" class="amsg" role="status"></p>`);
     wireX(); $('aDn').onclick = () => learnersView();
     $('aDy').onclick = async () => { msg('Deleting…');
       try { for (const c of kids()) { const k = user.uid + '_' + c.id; for (const col of ['shishyas', 'progress', 'notes']) { try { await F.deleteDoc(F.doc(fs, col, k)); } catch (e) {} } }
+        try { const s = await F.getDocs(F.query(F.collection(fs, 'vmChats'), F.where('parent', '==', user.uid))); for (const d of s.docs) { try { await F.deleteDoc(d.ref); } catch (e) {} } } catch (e) {}
         await F.deleteDoc(F.doc(fs, 'parents', user.uid));
         try { await A.deleteUser(user); } catch (e) { if (/requires-recent-login/.test(e.code || '')) { msg('Your data is deleted. To remove the login itself, sign in again and repeat this step.', 1); await out(); return; } throw e; }
         clearLocal(); LS.del('vv-active'); location.reload(); }

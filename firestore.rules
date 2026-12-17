@@ -60,6 +60,16 @@ service cloud.firestore {
       allow delete: if isAdmin() || ownsKey(k);
     }
 
+    // Saved Vidya chats: private to the parent account (doc id "<parentUid>_<learnerId>_<chatId>"); nobody else, not even the Acharya, can read them
+    match /vmChats/{c} {
+      allow read, delete: if signedIn() && resource.data.parent == request.auth.uid;
+      allow create, update: if ownsKey(c)
+        && request.resource.data.parent == request.auth.uid
+        && request.resource.data.who is string && request.resource.data.who.split('_')[0] == request.auth.uid
+        && request.resource.data.msgs is list && request.resource.data.msgs.size() <= 60
+        && request.resource.data.title is string && request.resource.data.title.size() <= 100;
+    }
+
     // Batch guru, class time and class link
     match /batches/{b} {
       allow read: if true;

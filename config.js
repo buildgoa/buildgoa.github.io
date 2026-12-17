@@ -31,7 +31,7 @@ window.VV_CONFIG = {
   window.VV_CLOUD_READY = new Promise(function (r) { resolve = r; window.__vvCloudResolve = r; });
   function load() {
     if (loading) return; loading = true;
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=11';
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=12';
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
     setTimeout(function () { resolve(null); }, 20000); // never leave the page waiting if Firebase can't load
