@@ -98,6 +98,17 @@ for d in ['library', 'gita', 'subjects', 'stories']:
 
 # ================= Bhagavad Gita =================
 CH = [json.load(open(f'content/gita/ch{n:02d}.json', encoding='utf-8')) for n in range(1, 19)]
+
+# keep the Gita video ids in gita-data.js (used by the home slideshow) in step with content/gita/chNN.json
+def _sync_gita_vids():
+    gd = open('gita-data.js', encoding='utf-8').read()
+    for c in CH:
+        v = c.get('video') if re.fullmatch(r'[A-Za-z0-9_-]{11}', c.get('video') or '') else ''
+        pat = re.compile(r'(\{"n":%d,"dv":[^{}]*?)(,"vid":"[^"]*")?\}' % c['n'])
+        gd, k = pat.subn(lambda m: m.group(1) + (f',"vid":"{v}"' if v else '') + '}', gd, count=1)
+        assert k == 1, c['n']
+    open('gita-data.js', 'w', encoding='utf-8').write(gd)
+_sync_gita_vids()
 SHATKA = lambda n: 'Karma Shatka (chapters 1–6)' if n <= 6 else ('Bhakti Shatka (chapters 7–12)' if n <= 12 else 'Jnana Shatka (chapters 13–18)')
 tiles = ''.join(f'<li><a href="chapter-{c["n"]}/"><b>Chapter {c["n"]}</b> · {E(c["en"])}<br><span class="dv" lang="sa">{E(c["yoga"])}</span> · {c["verses"]} shlokas</a></li>' for c in CH)
 page('gita/', 'Bhagavad Gita for children and families: all 18 chapters explained | Vidyavana',
