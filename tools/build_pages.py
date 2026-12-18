@@ -120,10 +120,12 @@ for c in CH:
         bond = '<h2>Krishna and Arjuna: a sacred bond</h2><p class="tags">' + ' · '.join(E(t) for t in bd['tags']) + '</p>' + ''.join(f'<p>{E(p)}</p>' for p in bd['deep'])
     nav = '<nav class="pn">' + (f'<a href="../chapter-{n-1}/">← Chapter {n-1}</a>' if n > 1 else '<span></span>') + (f'<a href="../chapter-{n+1}/">Chapter {n+1} →</a>' if n < 18 else '<a href="../">All chapters →</a>') + '</nav>'
     t = c.get('try') or {}
+    gvid = c.get('video') if re.fullmatch(r'[A-Za-z0-9_-]{11}', c.get('video') or '') else ''
+    gv = f'<h2>Watch chapter {n}</h2><div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{gvid}" title="Bhagavad Gita chapter {n} video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' if gvid else ''
     body = f'''<p class="eyebrow">Bhagavad Gita · Chapter {n} of 18 · {c['verses']} shlokas · {SHATKA(n)}</p>
 <h1>Bhagavad Gita Chapter {n}: {E(c['en'])} <span class="dv" lang="sa">({E(c['yoga'])})</span></h1>
 <p class="lead">{E(c['sum'])}</p>
-{cta(f"../../#gita-{n}", f"Study chapter {n} in the app", "Quiz, badge and recitation practice. Free.")}
+{gv + chr(10) if gv else ''}{cta(f"../../#gita-{n}", f"Study chapter {n} in the app", "Quiz, badge and recitation practice. Free.")}
 <h2>The story of chapter {n}</h2>{''.join(f'<p>{E(p)}</p>' for p in c['deep'])}
 {bond}
 <h2>Chapter {n} for children</h2>{''.join(f'<p>{E(p)}</p>' for p in c['kid'])}
