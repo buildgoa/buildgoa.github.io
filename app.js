@@ -1437,6 +1437,8 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .heroask{position:relative;display:flex;align-items:center;gap:8px;margin:0;max-width:560px;width:100%;background:#fffdf7;border:1.5px solid #d6ae5c;border-radius:99px;padding:5px 5px 5px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .heroask .ha-ic{font-size:18px}.heroask input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit;font-size:16px;color:#13221c;padding:10px 4px!important;outline:none;min-height:0;margin:0;width:auto}
 .heroask button{flex:none;border-radius:99px;min-height:46px;padding:0 18px;background:#0f2a22;color:#f3c96b;border:0;font-weight:700;font-size:15.5px;letter-spacing:.2px}
+.heroask button.ha-cam{width:44px;min-height:44px;height:44px;padding:0;display:grid;place-items:center;background:#fbf1d8;color:#0f2a22;border:1.5px solid #d6ae5c;margin-right:-2px}.heroask button.ha-cam svg{width:22px;height:22px}.heroask button.ha-cam:active{background:#f3e2b4}
+@media(max-width:400px){.heroask{padding-left:12px;gap:6px}.heroask .ha-ic{display:none}.heroask button{padding:0 14px}}
 .navvidya{border:1px solid #d6ae5c;background:rgba(214,174,92,.14);color:#f6e7c1;border-radius:99px;min-height:38px;padding:0 14px;font-weight:600;font-size:14px;margin-right:8px;cursor:pointer;white-space:nowrap}.navvidya:hover{background:rgba(214,174,92,.3)}
 @media(max-width:339px){.navvidya{display:none!important}}
 @media(max-width:400px){.navvidya .nvl{display:none}.navvidya{padding:0 10px!important}}
@@ -1659,6 +1661,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  document.querySelectorAll('[data-vidya-open]').forEach(b=>b.addEventListener('click',()=>openWith()));
  document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>openWith({text:b.dataset.vq,mode:b.dataset.vm,send:b.dataset.vq!=='📷'})));
  document.querySelectorAll('[data-vidya-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const q=f.querySelector('input'),t=q.value.trim();q.value='';openWith({text:t,send:!!t})}));
+ document.querySelectorAll('[data-vidya-cam]').forEach(b=>b.addEventListener('click',()=>openWith({text:'📷'})));
  const hashOpen=()=>{if(location.hash==='#vidya'){history.replaceState(null,'',location.pathname+location.search);openWith()}};addEventListener('hashchange',hashOpen);setTimeout(hashOpen,600);
  // phones: keep the chat exactly the visible height, so the keyboard never hides the typing box
  if(window.visualViewport){const fit=()=>{if(sh.hidden||innerWidth>599){inn.style.height='';return}const v=visualViewport;inn.style.height=Math.round(v.height)+'px';sh.style.top=Math.round(v.offsetTop)+'px';sh.style.bottom='auto';sh.style.height=Math.round(v.height)+'px';const L=inn.querySelector('#vmL');if(L&&document.activeElement&&document.activeElement.id==='vmQ')L.scrollTop=L.scrollHeight};
