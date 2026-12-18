@@ -1326,7 +1326,7 @@ addEventListener('hashchange',tbSync);tbSync();
   if(s.done>=L)return {n:L,e:E.eps[L-1],tag:'Series complete ✓'};
   if(s.done&&s.at===dk(new Date()))return {n:s.done+1,e:E.eps[s.done],tag:'Unlocks tomorrow'};
   return {n:s.done+1,e:E.eps[s.done],tag:s.done?'Today’s episode':'Start here'}}
- function slides(){const out=[`<div class="as as0" role="group" aria-roledescription="slide" aria-label="Guru and shishyas at dawn"></div>`];
+ function slides(){const out=[];
   const story=id=>{const E=EPS[id],x=storyInfo(id);if(!x)return '';const k=id+'-'+two(x.n),src='video/stories/'+k+'.jpg',t=String(x.e.b[0]||'');
    return `<a class="as ast" href="#aaj" data-go="story" data-ser="${id}" role="group" aria-roledescription="slide" aria-label="${esc(E.n)}, episode ${x.n}: ${esc(x.e.t)}"><img class="abg" alt="" data-src="${src}"><span class="ain"><span class="akick">📜 ${esc(x.tag)} · <span class="dv">${esc(E.dv)}</span></span><span class="apost"><img alt="" data-src="${src}"><span class="aplay" aria-hidden="true">▶</span></span><span class="atitle">${esc(E.n.replace(/^The /,''))} · Episode ${x.n}<b>${esc(x.e.t)}</b></span><span class="atease">${esc(t.length>110?t.slice(0,t.lastIndexOf(' ',105))+'…':t)}</span><span class="acta">Watch · Listen · Read →</span></span></a>`};
   const riddle=()=>{if(!DR)return '';const q=DR[drToday()],sb=S[q.s]||{},kc=(K[sb.k]||{}).c||'#3f2f5c',done=drState().days[dk(new Date())]!==undefined;
@@ -1335,7 +1335,7 @@ addEventListener('hashchange',tbSync);tbSync();
    return `<a class="as asl" href="#recite" data-go="recite" data-sl="${x.id}" role="group" aria-roledescription="slide" aria-label="Shloka of the day: ${esc(x.n)}"><span class="ain"><span class="akick">🕉 Shloka of the day · ${esc(x.n)}</span><span class="asv dv">${x.dv.replace(/ ([।॥])/g,'&nbsp;$1')}</span><span class="atease">${esc(x.m.length>120?x.m.slice(0,x.m.lastIndexOf(' ',115))+'…':x.m)}</span><span class="acta">Learn to recite it →</span></span></a>`};
   const gvideo=()=>{const V=GCH.filter(c=>/^[A-Za-z0-9_-]{11}$/.test(c.vid||''));if(!V.length)return '';let c=V.find(x=>!gDone()[x.n]);const all=!c;if(all)c=V[dayNo()%V.length];const src='https://i.ytimg.com/vi/'+c.vid+'/hqdefault.jpg';
    return `<a class="as ast agv" href="#gita-${c.n}" data-go="gita" data-gch="${c.n}" role="group" aria-roledescription="slide" aria-label="Bhagavad Gita chapter ${c.n} video: ${esc(c.en)}"><img class="abg" alt="" data-src="${src}"><span class="ain"><span class="akick">🎬 ${all?'Watch again':c.n===1||!gDone()[c.n-1]?'Gita video':'Your next Gita chapter'} · <span class="dv">श्रीमद्भगवद्गीता</span></span><span class="apost"><img alt="" data-src="${src}"><span class="aplay" aria-hidden="true">▶</span></span><span class="atitle">Bhagavad Gita · Chapter ${c.n}<b>${esc(c.en)}</b></span><span class="atease">${esc(c.sum.length>110?c.sum.slice(0,c.sum.lastIndexOf(' ',105))+'…':c.sum)}</span><span class="acta">Watch the chapter video →</span></span></a>`};
-  out.push(panch(),gvideo(),story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
+  out.push(gvideo(),panch(),story('ramayana'),riddle(),story('mahabharata'),shloka(),story('panchatantra'));return out.filter(Boolean).join('')}
  function moonSVG(e){const r=26,cx=32,cy=32,c=Math.cos(e*Math.PI/180),rx=Math.max(.01,Math.abs(c)*r),wax=e<180,o=wax?1:0,t=wax?(c>0?0:1):(c>0?1:0);
   return `<svg class="apjmoon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="#24412f" stroke="rgba(243,223,174,.35)"/><path d="M${cx} ${cy-r}A${r} ${r} 0 0 ${o} ${cx} ${cy+r}A${rx.toFixed(2)} ${r} 0 0 ${t} ${cx} ${cy-r}Z" fill="#f3dfae"/></svg>`}
  function panch(){if(!pjA)return '';const {o,L}=pjA,tz=L.tz;
@@ -1346,8 +1346,8 @@ addEventListener('hashchange',tbSync);tbSync();
  const all=()=>[...box.querySelectorAll('.as')];
  function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
  function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
-  a.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));s.tabIndex=on&&k?0:-1;if(on)s.removeAttribute('inert');else s.setAttribute('inert','')});
-  [...dots.children].forEach((d,k)=>{d.setAttribute('aria-current',String(k===i))});warm(i);warm((i+1)%n);if(focus&&i&&a[i])a[i].focus({preventScroll:true})}
+  a.forEach((s,k)=>{const on=k===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',String(!on));s.tabIndex=on&&!s.classList.contains('as0')?0:-1;if(on)s.removeAttribute('inert');else s.setAttribute('inert','')});
+  [...dots.children].forEach((d,k)=>{d.setAttribute('aria-current',String(k===i))});warm(i);warm((i+1)%n);if(focus&&a[i]&&!a[i].classList.contains('as0'))a[i].focus({preventScroll:true})}
  function build(){if(!DR||SERIES.some(x=>!EPS[x]))return;box.innerHTML=slides();built=true;const a=all();
   dots.innerHTML=a.map((s,k)=>`<button type="button" aria-label="Show ${esc(s.getAttribute('aria-label'))}"><i></i></button>`).join('');
   [...dots.children].forEach((d,k)=>d.onclick=()=>{showI(k);tick()});
@@ -1368,7 +1368,7 @@ addEventListener('hashchange',tbSync);tbSync();
    if(!had&&i>=1)i++;build()}).catch(()=>{pjKey=''})}
  function stop(){clearTimeout(timer);timer=null}
  function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
-  if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},i===0?2500:6500)}
+  if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},6500)}
  pb.onclick=()=>{userPaused=!userPaused;tick()};
  W.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop()}});W.addEventListener('pointerleave',()=>{hover=false;tick()});
  W.addEventListener('focusin',()=>{hover=true;stop()});W.addEventListener('focusout',()=>{hover=false;tick()});
