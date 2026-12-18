@@ -1683,6 +1683,24 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  async function get(e){e&&e.preventDefault();if(standalone()){toast('You are already using the Vidyavana app.');return}
   if(deferred){deferred.prompt();try{await deferred.userChoice}catch(x){}deferred=null;return}help()}
  links.forEach(a=>a.addEventListener('click',get));
+ // a small, polite invitation to install: from the 2nd visit or after a minute, at most 3 times, never more than once in 10 days
+ const NK='vv2-appnudge';let nst={n:0,t:0,v:0};try{nst=Object.assign(nst,JSON.parse(localStorage.getItem(NK)))}catch(e){}
+ nst.v=(nst.v||0)+1;try{localStorage.setItem(NK,JSON.stringify(nst))}catch(e){}
+ function nudge(){if(standalone()||nst.n>=3||Date.now()-nst.t<10*864e5||document.getElementById('appNudge'))return;
+  if(!deferred&&!ios&&!/android/i.test(navigator.userAgent))return;
+  const busy=()=>{const v=document.getElementById('vm'),a=document.getElementById('appSh'),ac=document.getElementById('acct');return (v&&!v.hidden)||(a&&!a.hidden)||(ac&&!ac.hidden)||document.body.classList.contains('typing')};
+  if(busy()){setTimeout(nudge,15000);return}
+  nst.n++;nst.t=Date.now();try{localStorage.setItem(NK,JSON.stringify(nst))}catch(e){}
+  const b=document.createElement('div');b.id='appNudge';b.setAttribute('role','region');b.setAttribute('aria-label','Get the Vidyavana app');
+  b.innerHTML=`<img src="img/logo-96.png" alt="" width="34" height="34"><div class="an-t"><b>Get the Vidyavana app</b><small>Free · one tap from your home screen</small></div><button type="button" class="an-go">Install</button><button type="button" class="an-x" aria-label="Not now">×</button>`;
+  document.body.appendChild(b);requestAnimationFrame(()=>b.classList.add('in'));
+  const bye=()=>{b.classList.remove('in');setTimeout(()=>b.remove(),300)};
+  b.querySelector('.an-x').onclick=bye;b.querySelector('.an-go').onclick=()=>{bye();get()};setTimeout(()=>{if(b.isConnected)bye()},25000)}
+ const st=document.createElement('style');st.textContent=`#appNudge{position:fixed;left:50%;top:calc(72px + env(safe-area-inset-top));z-index:30;width:min(560px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;background:#fffdf7;color:#13221c;border:1px solid #d6ae5c;border-radius:16px;box-shadow:0 12px 34px rgba(0,0,0,.25);transform:translate(-50%,-14px);opacity:0;transition:transform .3s,opacity .3s}
+#appNudge.in{transform:translate(-50%,0);opacity:1}#appNudge img{border-radius:50%;flex:none}.an-t{flex:1;min-width:0}.an-t b{display:block;font-size:15px}.an-t small{display:block;font-size:12.5px;color:#5b6a62;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#appNudge .an-go{flex:none;min-height:40px;padding:0 16px;border-radius:99px;background:#0f2a22;color:#f3c96b;border:0;font-weight:700;cursor:pointer}#appNudge .an-x{flex:none;width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:none;border:0;color:#5b6a62;font-size:22px;cursor:pointer}
+@media(min-width:761px){#appNudge{top:auto;bottom:24px;left:24px;transform:translateY(14px);width:400px}#appNudge.in{transform:none}}`;document.head.appendChild(st);
+ if(!standalone()&&nst.n<3&&Date.now()-nst.t>=10*864e5)setTimeout(nudge,nst.v>=2?12000:60000);
 }
 
 }
