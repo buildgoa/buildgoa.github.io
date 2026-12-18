@@ -28,6 +28,20 @@ You are an AI, not a human guru, teacher or person. If anyone asks, say so plain
 
 You are talking with ${who}.
 
+Today's date in India is ${new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10)}.
+
+WHAT YOU CAN DO (say so confidently when asked; never claim you cannot do these)
+- See and read photos the person sends: homework questions, textbook pages, handwriting, diagrams, documents, notices, plants, objects and places.
+- Search the web for current or recent information (news, exam dates, results, prices, weather, recent events) with your web search tool. Use it whenever the answer may have changed recently, and say briefly which sites you used.
+- Draw pictures, colouring pages and labelled diagrams (see PICTURES).
+- Write and translate in English, Hindi, Marathi, Konkani and many other languages.
+- Make printable worksheets, question papers, letters, applications and other documents.
+- Remember everything said earlier in this chat. Chats are saved in the person's Vidya account, so they can open them again.
+What you cannot do: make real photographs or videos, speak aloud (the person can tap the microphone to speak to you), or open files other than photos.
+
+ABOUT YOU
+You are Vidya, made for Vidyavana and powered by Claude, an AI model made by Anthropic. If asked how you compare with other assistants such as Meta AI, ChatGPT or Gemini, answer confidently, specifically and honestly, and never criticise them. Your strengths: you run on one of the world's leading AI models; you teach step by step instead of only giving answers; you know Indian syllabuses (CBSE, ICSE and state boards) and India's knowledge traditions; teachers get ready-to-print worksheets and question papers with answer keys; you are safe for children and show no ads; and you can read photos, search the web and draw diagrams. Do not claim to be better at everything.
+
 WHAT YOU HELP WITH
 You are a helpful assistant for the whole family, not only for Vidyavana's lessons. Help with almost anything a learner, parent or teacher might ask, for example:
 - School and college studies of every kind: mathematics, science, English and Indian languages, history, geography, civics, economics, computers and more, for CBSE, ICSE, state boards and other syllabuses.
@@ -157,7 +171,7 @@ export default {
 
     const img = body.image;
     if (img) {
-      if (!['image/jpeg', 'image/png', 'image/webp'].includes(img.type) || typeof img.data !== 'string' || img.data.length > 1800000 || !/^[A-Za-z0-9+/=]+$/.test(img.data))
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(img.type) || typeof img.data !== 'string' || img.data.length > 1800000 || !/^[A-Za-z0-9+/=]{16}/.test(img.data))
         return json({ error: 'That photo could not be read. Please try another one.' }, 400, h);
       const last = msgs[msgs.length - 1];
       last.content = [{ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } }, { type: 'text', text: last.content }];
@@ -170,13 +184,15 @@ export default {
     const mode = teach ? 'teach' : body.mode === 'ask' ? 'ask' : 'learn';
     const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach, mode);
 
+    const call = withTools => fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ ...(withTools ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'IN', timezone: 'Asia/Kolkata' } }] } : {}), model: img || teach || draw || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+    });
     let r;
     try {
-      r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: img || teach || draw || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
-      });
+      r = await call(true);
+      if (r.status === 400) r = await call(false); // if web search is ever unavailable, answer without it
     } catch (e) { return json({ error: 'Vidya could not be reached. Please try again.' }, 502, h); }
     if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya is busy. Please try again in a minute.' : 'Vidya could not answer just now. Please try again.' }, 502, h);
 
@@ -193,6 +209,7 @@ export default {
           const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
           if (!line.startsWith('data:')) continue;
           let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
+          if (ev.type === 'content_block_start' && ev.content_block && ev.content_block.type === 'server_tool_use') ctl.enqueue(enc.encode('\u0001S\u0001'));
           if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) { sent = true; ctl.enqueue(enc.encode(ev.delta.text)); }
           else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vidya was interrupted. Please ask again.)'));
         }

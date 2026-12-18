@@ -1591,13 +1591,13 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
  // stream: update only the answer being written, so the page does not flicker
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
-  el.innerHTML=md(hist[i].content);const near=L.scrollHeight-L.scrollTop-L.clientHeight<120;if(near)L.scrollTop=L.scrollHeight}
+  el.innerHTML=hist[i].content.trim()?md(hist[i].content):hist[i].srch?'<p class="vmdraw">🔎 Searching the web…</p>':'<span class="vmdots"><i></i><i></i><i></i></span>';const near=L.scrollHeight-L.scrollTop-L.clientHeight<120;if(near)L.scrollTop=L.scrollHeight}
  function drawPhoto(){const P=inn.querySelector('#vmP');if(!P)return;P.hidden=!photo;P.innerHTML=photo?`<img src="${photo.thumb}" alt="Photo to send"><span class="note">Photo added. Type what you need help with, or just tap Ask.</span><button type="button" id="vmPx">Remove</button>`:'';
   if(photo)P.querySelector('#vmPx').onclick=()=>{photo=null;drawPhoto()}}
  // shrink a photo on the phone before sending: faster, cheaper, and nothing is saved
  async function addPhoto(file){if(!/^image\//.test(file.type)){return}
-  try{const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const sc=Math.min(1,1600/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc);
-   const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);const full=cv.toDataURL('image/jpeg',.82);
+  try{const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const sc=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);const full=cv.toDataURL('image/jpeg',.8);
    const ts=Math.min(1,320/Math.max(w,h)),tc=document.createElement('canvas');tc.width=Math.round(w*ts);tc.height=Math.round(h*ts);tc.getContext('2d').drawImage(cv,0,0,tc.width,tc.height);
    photo={data:full.split(',')[1],thumb:tc.toDataURL('image/jpeg',.7)};drawPhoto();const q=inn.querySelector('#vmQ');if(q&&!matchMedia('(pointer:coarse)').matches)q.focus()}
   catch(e){toast&&toast('That photo could not be opened. Please try another.')}}
@@ -1620,8 +1620,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;
    am={role:'assistant',content:'',live:1,md:curMode()};hist.push(am);draw();
    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
-    for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});const now=Date.now();if(now-t>60){t=now;drawLive()}}}
-   else am.content=await r.text();
+    for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});if(am.content.includes('\u0001S\u0001')){am.content=am.content.split('\u0001S\u0001').join('');am.srch=1}const now=Date.now();if(now-t>60){t=now;drawLive()}}}
+   else am.content=(await r.text()).split('\u0001S\u0001').join('');
    if(!am.content.trim())throw {msg:NM+' could not answer just now. Please try again.'};
    delete am.live}
   catch(e){if(am)hist.pop();const msg=(e&&e.msg)||'Could not reach '+NM+'. Check your internet and try again.';
