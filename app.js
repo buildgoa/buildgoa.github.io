@@ -1432,8 +1432,8 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmhl{list-style:none;margin:10px 0 0;padding:0}.vmhl li{display:flex;align-items:stretch;gap:6px;border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card)}
 .vmho{flex:1;min-width:0;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--ink)}.vmho b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmho small{color:var(--mut);font-size:12.5px}
 .vmhd{flex:none;background:none;border:0;min-width:44px;cursor:pointer;font-size:17px}
-.heroask.ha-m{display:none!important}.heroask.ha-d{margin-top:18px}
-@media(max-width:760px){.hero{padding-top:14px!important}.hero .wrap{row-gap:12px!important}.hero .archwin .archpic{width:230px;max-width:100%;margin-inline:auto}#archNext{display:none!important}.hero .archwin .acap{margin-top:6px!important}.heroask.ha-d{display:none!important}.heroask.ha-m[hidden]{display:none!important}.heroask.ha-m:not([hidden]){display:flex!important}.hero .wrap>.heroask{order:-1;margin:2px auto 6px}}
+.heroask.ha-m{display:none!important}body.askinview .vmfab{opacity:0;pointer-events:none;transform:translateY(12px)}.vmfab{transition:opacity .2s,transform .2s}.heroask.ha-d{margin-top:18px}
+@media(max-width:760px){.hero{padding-top:14px!important}.hero .wrap{row-gap:12px!important}.hero .archwin .heroask.ha-m{width:calc(100vw - 32px);max-width:560px;position:relative;left:50%;transform:translateX(-50%);margin:12px 0 4px}#archNext{display:none!important}.hero .archwin .acap{margin-top:6px!important}.heroask.ha-d{display:none!important}.heroask.ha-m[hidden]{display:none!important}.heroask.ha-m:not([hidden]){display:flex!important}.hero .wrap>.heroask{order:-1;margin:2px auto 6px}}
 .heroask{position:relative;display:flex;align-items:center;gap:8px;margin:0;max-width:560px;width:100%;background:#fffdf7;border:1.5px solid #d6ae5c;border-radius:99px;padding:5px 5px 5px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .heroask .ha-ic{font-size:18px}.heroask input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit;font-size:16px;color:#13221c;padding:10px 4px!important;outline:none;min-height:0;margin:0;width:auto}
 .heroask button{flex:none;border-radius:99px;min-height:46px;padding:0 18px;background:#0f2a22;color:#f3c96b;border:0;font-weight:700;font-size:15.5px;letter-spacing:.2px}
@@ -1650,6 +1650,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  function openWith(o){o=o||{};if(o.mode&&!busy){try{localStorage.setItem('vv2-vm-picked','1')}catch(e){}const was=curMode();mode=o.mode;if(curMode()!==was){hist=[];newId();save()}try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}}
   if(o.text){try{sessionStorage.setItem('vv2-vm-pend',JSON.stringify({text:o.text,send:!!o.send}))}catch(e){}}open()}
  window.VV_VIDYA={open:openWith};
+ // the floating button is not needed while the home-page Ask box is on screen
+ if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('askinview',seen.size>0)});document.querySelectorAll('.heroask').forEach(f=>io.observe(f))}
  document.querySelectorAll('[data-vidya-only]').forEach(e=>e.hidden=false);
  document.querySelectorAll('[data-vidya-open]').forEach(b=>b.addEventListener('click',()=>openWith()));
  document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>openWith({text:b.dataset.vq,mode:b.dataset.vm,send:b.dataset.vq!=='📷'})));
