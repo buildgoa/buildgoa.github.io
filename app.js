@@ -1428,9 +1428,11 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmhl{list-style:none;margin:10px 0 0;padding:0}.vmhl li{display:flex;align-items:stretch;gap:6px;border:1px solid var(--line);border-radius:14px;margin:0 0 8px;background:var(--card)}
 .vmho{flex:1;min-width:0;text-align:left;background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--ink)}.vmho b{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmho small{color:var(--mut);font-size:12.5px}
 .vmhd{flex:none;background:none;border:0;min-width:44px;cursor:pointer;font-size:17px}
-.heroask{position:relative;display:flex;align-items:center;gap:8px;margin:16px 0 0;max-width:560px;background:#fffdf7;border:1.5px solid #d6ae5c;border-radius:99px;padding:5px 5px 5px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.heroask.ha-m{display:none!important}.heroask.ha-d{margin-top:18px}
+@media(max-width:760px){.heroask.ha-d{display:none!important}.heroask.ha-m[hidden]{display:none!important}.heroask.ha-m:not([hidden]){display:flex!important}.hero .wrap>.heroask{order:-1;margin:2px auto 6px}}
+.heroask{position:relative;display:flex;align-items:center;gap:8px;margin:0;max-width:560px;width:100%;background:#fffdf7;border:1.5px solid #d6ae5c;border-radius:99px;padding:5px 5px 5px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .heroask .ha-ic{font-size:18px}.heroask input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:inherit;font-size:16px;color:#13221c;padding:10px 4px!important;outline:none;min-height:0;margin:0;width:auto}
-.heroask button{flex:none;border-radius:99px;min-height:44px;padding:0 18px;background:#0f2a22;color:#f6e7c1;border:0;font-weight:600}
+.heroask button{flex:none;border-radius:99px;min-height:46px;padding:0 18px;background:#0f2a22;color:#f3c96b;border:0;font-weight:700;font-size:15.5px;letter-spacing:.2px}
 .navvidya{border:1px solid #d6ae5c;background:rgba(214,174,92,.14);color:#f6e7c1;border-radius:99px;min-height:38px;padding:0 14px;font-weight:600;font-size:14px;margin-right:8px;cursor:pointer;white-space:nowrap}.navvidya:hover{background:rgba(214,174,92,.3)}
 @media(max-width:339px){.navvidya{display:none!important}}
 @media(max-width:400px){.navvidya .nvl{display:none}.navvidya{padding:0 10px!important}}
