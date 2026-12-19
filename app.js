@@ -1535,7 +1535,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const START=()=>askOn()?(grpNow()==='a'?['Write a leave application','Explain GST simply','Plan a 2-day trip']:['Why is the sky blue?','Write a birthday wish','Fun facts about space']):teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
  const NEXT_T=['Add an answer key','Make it easier','Make it harder','Turn it into MCQs'];
  const NEXT_A=['Make it shorter','Add more detail','Translate to Hindi'];
- const NEXT=['Explain it more simply','Give me a practice question','Show another way'];
+ const NEXT=['Explain it more simply','📐 Show it with a diagram','Give me a practice question'];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
   inn.innerHTML=head(1)+`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p><div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
