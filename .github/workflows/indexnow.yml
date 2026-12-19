@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['**.html']
+  workflow_dispatch:   # run by hand to send every page in the sitemap
 jobs:
   ping:
     runs-on: ubuntu-latest
@@ -17,7 +18,8 @@ jobs:
         run: |
           set -e
           if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE $GITHUB_SHA"; else RANGE="$GITHUB_SHA~1 $GITHUB_SHA"; fi
-          URLS=$(git diff --name-only --diff-filter=AM $RANGE -- '*.html' | grep -v -E '^(google[0-9a-f]+\.html|__)' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://vidyavanagurukul.in/#' | head -9000)
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then URLS=$(grep -o "<loc>[^<]*" sitemap.xml | sed "s#<loc>##"); else
+          URLS=$(git diff --name-only --diff-filter=AM $RANGE -- '*.html' | grep -v -E '^(google[0-9a-f]+\.html|__)' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://vidyavanagurukul.in/#' | head -9000); fi
           [ -z "$URLS" ] && { echo "No pages changed"; exit 0; }
           # wait until GitHub Pages has published this push (the key file must be live)
           for i in $(seq 1 30); do curl -fsS https://vidyavanagurukul.in/e43ede8cf3fc16d67bd9c372961bc331.txt | grep -q e43ede8cf3fc16d67bd9c372961bc331 && break; sleep 20; done
