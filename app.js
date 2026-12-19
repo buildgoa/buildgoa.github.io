@@ -1425,6 +1425,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
 .vmf .go{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}.vmf .go svg{width:22px;height:22px}.vmf .btns{display:flex;flex-direction:column;gap:6px}
 .vmn{margin:0;padding:0 12px 4px;font-size:12px;color:var(--mut);text-align:right}
+.vmf{position:relative}.vmpick{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:5;display:grid;background:var(--card,#fff);border:1px solid var(--line,#e5dccb);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);overflow:hidden;min-width:220px}.vmpick[hidden]{display:none}.vmpick button{border:0!important;border-radius:0!important;box-shadow:none;background:none;text-align:left;padding:14px 18px;font:inherit;font-size:16px;color:inherit;cursor:pointer;min-height:48px}.vmpick button+button{border-top:1px solid var(--line,#e5dccb)!important}.vmpick button:active{background:#f3ead6}
 .vmup{border:0;background:none;color:var(--safT);font:inherit;font-weight:700;padding:0;cursor:pointer;min-height:0}
 .vmplus{padding:6px 18px 22px;overflow:auto}.vmplus h3{font-family:Marcellus,serif;font-weight:400;font-size:24px;margin:2px 0 10px;line-height:1.2}.vpk{color:var(--safT);font-weight:700;margin:6px 0 0}
 .vmplus ul{padding-left:20px;margin:0 0 14px;line-height:1.55}.vmplus li{margin:6px 0}.vpn{margin:0 0 12px}
@@ -1539,7 +1540,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
   inn.innerHTML=head(1)+`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p><div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
-  <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
+  <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><input type="file" id="vmCap" accept="image/*" capture="environment" hidden><div class="vmpick" id="vmPick" hidden role="menu"><button type="button" role="menuitem" data-pk="cap">📷 Take a photo</button><button type="button" role="menuitem" data-pk="gal">🖼️ Choose from gallery</button></div><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
   <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="2" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':askOn()?'Ask anything, or give me a task…':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
   inn.querySelector('#vmX').onclick=close;
   inn.querySelector('#vmNew').onclick=()=>{if(busy)return;hist=[];newId();photo=null;save();chat()};const hi=inn.querySelector('#vmHi');if(hi)hi.onclick=past;
@@ -1547,7 +1548,11 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   const q=inn.querySelector('#vmQ');q.addEventListener('input',()=>{q.style.height='auto';q.style.height=Math.min(Math.round(innerHeight*.35),q.scrollHeight)+'px'});
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
   inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};
-  const f=inn.querySelector('#vmFile');inn.querySelector('#vmCam').onclick=()=>f.click();f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)addPhoto(x)};
+  const f=inn.querySelector('#vmFile'),fc=inn.querySelector('#vmCap'),pk=inn.querySelector('#vmPick'),cb=inn.querySelector('#vmCam');
+  // phones: let the learner choose camera or gallery (some phones show only the gallery for a plain file picker)
+  cb.onclick=e=>{if(!matchMedia('(pointer:coarse)').matches){f.click();return}pk.hidden=!pk.hidden;if(!pk.hidden){cb.setAttribute('aria-expanded','true');const off=ev=>{if(!pk.contains(ev.target)&&ev.target!==cb&&!cb.contains(ev.target)){pk.hidden=true;cb.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',off,true)}};setTimeout(()=>document.addEventListener('pointerdown',off,true),0)}};
+  pk.onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;pk.hidden=true;cb.setAttribute('aria-expanded','false');(b.dataset.pk==='cap'?fc:f).click()};
+  [f,fc].forEach(i=>i.onchange=()=>{const x=i.files&&i.files[0];i.value='';if(x)addPhoto(x)});
   const mic=inn.querySelector('#vmMic');if(mic)mic.onclick=()=>rec?micStop():micStart();
   draw();drawPhoto();if(!matchMedia('(pointer:coarse)').matches)q.focus()}
  function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}, the Vidyavana AI. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
