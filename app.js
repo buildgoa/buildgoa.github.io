@@ -1424,6 +1424,12 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
 .vmf .go{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}.vmf .go svg{width:22px;height:22px}.vmf .btns{display:flex;flex-direction:column;gap:6px}
 .vmn{margin:0;padding:0 12px 4px;font-size:12px;color:var(--mut);text-align:right}
+.vmup{border:0;background:none;color:var(--safT);font:inherit;font-weight:700;padding:0;cursor:pointer;min-height:0}
+.vmplus{padding:6px 18px 22px;overflow:auto}.vmplus h3{font-family:Marcellus,serif;font-weight:400;font-size:24px;margin:2px 0 10px;line-height:1.2}.vpk{color:var(--safT);font-weight:700;margin:6px 0 0}
+.vmplus ul{padding-left:20px;margin:0 0 14px;line-height:1.55}.vmplus li{margin:6px 0}.vpn{margin:0 0 12px}
+.vpb{display:grid;gap:10px;margin:4px 0 10px}.vpb button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border:1.5px solid #d6ae5c;background:#fbf1d8;color:#0f2a22;border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer}.vpb button b{font-size:20px}.vpb button span{font-size:14px}.vpb button:disabled{opacity:.6}
+.vpf{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 10px}.vpe{color:#b3261e;font-size:14px;margin:0 0 10px}
+.vpback{border:0;background:none;color:var(--safT);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}.vpgo{border:0;background:#0f2a22;color:#f3c96b;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
 .vmmode{display:flex;flex:1;max-width:330px;margin:0 auto;border:1px solid rgba(246,231,193,.4);border-radius:99px;padding:3px}.vmmode button{flex:1 1 0;min-width:0;width:auto;min-height:40px;padding:0 4px;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:99px;border:0;background:none;color:#f6e7c1;font-size:15px;font-weight:500;cursor:pointer}.vmmode button.on{background:#d6ae5c;color:#0f2a22;font-weight:600}
 .vmsc{margin:6px 0 0}.vmsc button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
 .vmw{padding:26px 22px;text-align:center}
@@ -1595,7 +1601,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:askOn()?NEXT_A:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
-  const N=inn.querySelector('#vmN');if(N)N.textContent=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today';N.hidden=!N.textContent;
+  const N=inn.querySelector('#vmN');if(N){const t=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today',up=PL&&PL.pay&&!PL.plus&&left!=null&&left<=10;
+   N.innerHTML=esc(t)+(up?' · <button type="button" class="vmup" data-plus>⭐ Get Vidya Plus</button>':'');N.hidden=!t;const u=N.querySelector('[data-plus]');if(u)u.onclick=plusView}
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
  // stream: update only the answer being written, so the page does not flicker
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
@@ -1625,7 +1632,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
     body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
    if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
-   const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;
+   const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
    am={role:'assistant',content:'',live:1,md:curMode()};hist.push(am);draw();
    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
     for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});if(am.content.includes('\u0001S\u0001')){am.content=am.content.split('\u0001S\u0001').join('');am.srch=1}const now=Date.now();if(now-t>60){t=now;drawLive()}}}
@@ -1641,7 +1648,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}
   let picked=false;try{picked=!!localStorage.getItem('vv2-vm-picked')}catch(e){}
   if(!picked){picker(()=>{chat();pendGo()});return}
-  chat();pendGo()}
+  chat();pendGo();plusLoad()}
  function pendGo(){let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
   if(pend&&pend.text){if(pend.text==='📷'){inn.querySelector('#vmCam').click()}else if(pend.send&&!busy)ask(pend.text);else{const q=inn.querySelector('#vmQ');q.value=pend.text;q.dispatchEvent(new Event('input'))}}}
  const MTAG={learn:'📚 Student mode',teach:'🧑‍🏫 Teacher mode',ask:'💬 General mode'};
@@ -1657,6 +1664,32 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  // open Vidya from anywhere on the site: hero box, Meet Vidya cards, menu button, or a link to #vidya
  function openWith(o){o=o||{};if(o.mode&&!busy){try{localStorage.setItem('vv2-vm-picked','1')}catch(e){}const was=curMode();mode=o.mode;if(curMode()!==was){hist=[];newId();save()}try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}}
   if(o.text){try{sessionStorage.setItem('vv2-vm-pend',JSON.stringify({text:o.text,send:!!o.send}))}catch(e){}}open()}
+ // ---------- Vidya Plus: paid upgrade through Razorpay. Hidden until CFG.plus is true AND the Worker has its Razorpay keys and prices ----------
+ let PL=null,plAt=0;const API=p=>AI.url.replace(/\/+$/,'')+p;
+ async function plusCall(p,b){const tk=await token();if(!tk)throw {msg:'Please sign in again.'};const r=await fetch(API(p),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:j.error||'Something went wrong. Please try again.'};return j}
+ async function plusLoad(force){if(!CFG.plus||!cloudMode)return;if(!force&&PL&&Date.now()-plAt<3e5)return;try{PL=await plusCall('/me');plAt=Date.now();if(typeof PL.left==='number')left=PL.left;if(!sh.hidden&&inn.querySelector('#vmL'))draw()}catch(e){}}
+ let rzLoad=null;const rzJs=()=>rzLoad||(rzLoad=new Promise((res,rej)=>{const a=document.createElement('script');a.src='https://checkout.razorpay.com/v1/checkout.js';a.onload=res;a.onerror=()=>{rzLoad=null;rej({msg:'The payment page could not load. Check your internet and try again.'})};document.head.appendChild(a)}));
+ const inr=n=>'₹'+Number(n).toLocaleString('en-IN');const dmy=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+ function plusView(){if(busy)return;const P=(PL&&PL.plans)||{},m=P.m,y=P.y;
+  inn.innerHTML=head()+`<div class="vmplus"><p class="vpk">⭐ Vidya Plus</p><h3>${PL&&PL.plus?'You are on Vidya Plus':'More of '+esc(NM)+', for the whole family'}</h3>
+  ${PL&&PL.plus?`<p class="vpn">Active until <b>${esc(dmy(PL.until))}</b>. Thank you for supporting Vidyavana! 🙏</p>`:''}
+  <ul><li><b>The smarter model for every answer</b>, for deeper explanations and better question papers</li><li><b>${PL&&PL.daily>50?PL.daily:150} questions a day</b>, instead of 50</li><li><b>Longer answers</b> for notes, letters and projects</li><li>Learning on Vidyavana stays free for every child. Plus helps keep it running.</li></ul>
+  ${PL&&PL.pay?`<div class="vpb">${m?`<button type="button" data-pp="m"><b>${inr(m.rupees)}</b><span>for 1 month</span></button>`:''}${y?`<button type="button" data-pp="y"><b>${inr(y.rupees)}</b><span>for 1 year${m?` · save ${Math.max(0,Math.round(100-y.rupees/(m.rupees*12)*100))}%`:''}</span></button>`:''}</div>
+  <p class="vpf">Prices include GST. One-time payment, no auto-renewal${PL&&PL.plus?': paying again adds to your current end date':''}. Paid securely through Razorpay to Brahmi Global Services, which runs Vidyavana. See our <a href="refund.html" target="_blank" rel="noopener">refund policy</a>.</p>`:'<p class="vpf">Vidya Plus is opening soon.</p>'}
+  <p class="vpe" id="vpE" role="alert" hidden></p><button type="button" class="vpback" id="vpBack">← Back to ${esc(NM)}</button></div>`;
+  inn.querySelector('#vmX').onclick=close;inn.querySelector('#vpBack').onclick=()=>{chat();};
+  inn.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>plusBuy(b.dataset.pp,b))}
+ async function plusBuy(plan,btn){const E=inn.querySelector('#vpE');const all=inn.querySelectorAll('[data-pp]');all.forEach(b=>b.disabled=true);E.hidden=true;
+  const fail=e=>{all.forEach(b=>b.disabled=false);E.textContent=(e&&e.msg)||'Payment could not be completed. Please try again.';E.hidden=false};
+  try{const [o]=await Promise.all([plusCall('/pay/order',{plan}),rzJs()]);
+   const rz=new window.Razorpay({key:o.key,amount:o.amount,currency:'INR',order_id:o.order,name:'Vidyavana',description:o.name,image:location.origin+'/img/logo-192.png',theme:{color:'#0f2a22'},
+    modal:{ondismiss:()=>all.forEach(b=>b.disabled=false)},
+    handler:async x=>{try{E.textContent='Confirming your payment…';E.hidden=false;const v=await plusCall('/pay/verify',{order_id:x.razorpay_order_id,payment_id:x.razorpay_payment_id,signature:x.razorpay_signature});await plusLoad(true);if(PL){PL.plus=v.plus;PL.until=v.until}
+     inn.innerHTML=head()+`<div class="vmplus"><p style="font-size:44px;margin:0">🎉</p><h3>Welcome to Vidya Plus!</h3><p class="vpn">Active until <b>${esc(dmy(v.until))}</b>. A receipt is sent to you by Razorpay.</p><button type="button" class="vpgo" id="vpGo">Start asking ${esc(NM)}</button></div>`;
+     inn.querySelector('#vmX').onclick=close;inn.querySelector('#vpGo').onclick=()=>chat()}catch(e){fail({msg:(e&&e.msg)||'We could not confirm the payment. If money was taken, it will be added within a few minutes, or write to contact@vidyavanagurukul.in.'})}}});
+   rz.on('payment.failed',r=>fail({msg:'Payment failed'+(r&&r.error&&r.error.description?': '+r.error.description:'')+'. No money was taken, or it will be returned by your bank.'}));rz.open()}
+  catch(e){fail(e)}}
+ window.VV_PLUS=async()=>{await openWith();if(!cloudMode)return;await plusLoad(true);plusView()};
  window.VV_VIDYA={open:openWith};
  // the floating button is not needed while the home-page Ask box is on screen
  if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('askinview',seen.size>0)});document.querySelectorAll('.heroask').forEach(f=>io.observe(f))}

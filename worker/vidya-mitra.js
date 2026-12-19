@@ -5,7 +5,12 @@
 
    Cloudflare settings this Worker needs:
    - Secret  ANTHROPIC_API_KEY  : the key from platform.claude.com (paste it yourself)
-   - KV namespace bound as  VM  : holds only today's question counts, deleted after 2 days
+   - KV namespace bound as  VM  : holds today's question counts (deleted after 2 days) and,
+                                   once Vidya Plus is switched on, each Plus member's end date
+   Vidya Plus (paid upgrade, off until these are set; see worker/SETUP-PLUS.md):
+   - Secret  RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET  : API keys from the Razorpay dashboard (paste them yourself)
+   - Secret  RAZORPAY_WEBHOOK_SECRET               : the secret you choose for the Razorpay webhook
+   - Variable PLUS_MONTH_PAISE / PLUS_YEAR_PAISE    : prices in paise, GST included (19900 = Rs 199)
 */
 const PROJECT = 'vidyavana-26f8e';
 const ORIGINS = ['https://vidyavanagurukul.in', 'https://www.vidyavanagurukul.in'];
@@ -13,6 +18,7 @@ const MODEL = 'claude-haiku-5-5';        // quick, low-cost model for everyday q
 const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, teacher mode and each account's first questions of the day
 const STRONG_FIRST = 3;                 // how many of each account's first questions per day use the stronger model
 const DAILY = 50;          // questions per account per day
+const DAILY_PLUS = 150;    // questions per day for Vidya Plus members (stronger model for every answer)
 const MAX_Q = 500;         // characters in one question
 const MAX_TURNS = 12;      // earlier messages sent along for context
 
@@ -141,11 +147,77 @@ function cors(origin) {
   } : {};
 }
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h } });
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function hmac(secret, msg) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)));
+}
+const same = (a, b) => { a = String(a || ''); b = String(b || ''); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+
+/* ---------- Vidya Plus (Razorpay) ---------- */
+function plans(env) {
+  const P = {};
+  if (+env.PLUS_MONTH_PAISE > 0) P.m = { days: 30, paise: +env.PLUS_MONTH_PAISE, name: 'Vidya Plus, 1 month' };
+  if (+env.PLUS_YEAR_PAISE > 0) P.y = { days: 365, paise: +env.PLUS_YEAR_PAISE, name: 'Vidya Plus, 1 year' };
+  return P;
+}
+const payOn = env => !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && Object.keys(plans(env)).length);
+const rzp = (env, path, init) => fetch('https://api.razorpay.com/v1/' + path, { ...init, headers: { 'Authorization': 'Basic ' + btoa(env.RAZORPAY_KEY_ID + ':' + env.RAZORPAY_KEY_SECRET), 'Content-Type': 'application/json' } });
+async function plusUntil(env, uid) { try { return (JSON.parse(await env.VM.get('p:' + uid)) || {}).until || 0; } catch (e) { return 0; } }
+// add the plan's days to a member, once per payment (safe if both the browser and the webhook report it)
+async function grant(env, uid, plan, payId) {
+  const P = plans(env)[plan]; if (!P || !uid || !payId) return 0;
+  if (await env.VM.get('pay:' + payId)) return plusUntil(env, uid);
+  const now = Date.now(), cur = await plusUntil(env, uid);
+  const until = Math.max(now, cur) + P.days * 864e5;
+  await env.VM.put('p:' + uid, JSON.stringify({ until }), { expirationTtl: Math.ceil((until - now) / 1000) + 90 * 86400 });
+  await env.VM.put('pay:' + payId, uid, { expirationTtl: 400 * 86400 });
+  return until;
+}
+async function payRoutes(path, req, env, h, user) {
+  if (path === '/me') {
+    const used = Number(await env.VM.get(`d:${today()}:${user.sub}`)) || 0, until = await plusUntil(env, user.sub), plus = payOn(env) && until > Date.now();
+    const P = plans(env);
+    return json({ plus, until, left: (plus ? DAILY_PLUS : DAILY) - used, daily: plus ? DAILY_PLUS : DAILY, pay: payOn(env), plans: Object.fromEntries(Object.entries(P).map(([k, v]) => [k, { rupees: v.paise / 100, days: v.days }])) }, 200, h);
+  }
+  if (!payOn(env)) return json({ error: 'Vidya Plus is not open yet.' }, 503, h);
+  let b = {}; try { b = await req.json(); } catch (e) {}
+  if (path === '/pay/order') {
+    const P = plans(env)[b.plan]; if (!P) return json({ error: 'Please choose a plan.' }, 400, h);
+    const r = await rzp(env, 'orders', { method: 'POST', body: JSON.stringify({ amount: P.paise, currency: 'INR', receipt: 'vp-' + Date.now().toString(36), notes: { uid: user.sub, plan: b.plan } }) });
+    const o = await r.json().catch(() => ({}));
+    if (!r.ok || !o.id) return json({ error: 'Payment could not be started. Please try again.' }, 502, h);
+    return json({ order: o.id, key: env.RAZORPAY_KEY_ID, amount: P.paise, name: P.name }, 200, h);
+  }
+  if (path === '/pay/verify') {
+    const oid = String(b.order_id || ''), pid = String(b.payment_id || '');
+    if (!/^order_\w+$/.test(oid) || !/^pay_\w+$/.test(pid) || !same(await hmac(env.RAZORPAY_KEY_SECRET, oid + '|' + pid), b.signature)) return json({ error: 'That payment could not be confirmed. If money was taken, write to contact@vidyavanagurukul.in.' }, 400, h);
+    const r = await rzp(env, 'orders/' + oid, { method: 'GET' }); const o = await r.json().catch(() => ({}));
+    if (!r.ok || !o.notes || o.notes.uid !== user.sub) return json({ error: 'That payment belongs to another account.' }, 403, h);
+    const until = await grant(env, user.sub, o.notes.plan, pid);
+    return json({ plus: until > Date.now(), until }, 200, h);
+  }
+  return json({ error: 'Not found.' }, 404, h);
+}
+// Razorpay calls this directly (no sign-in token); it proves itself with the webhook signature
+async function payHook(req, env) {
+  if (!env.RAZORPAY_WEBHOOK_SECRET) return new Response('off', { status: 503 });
+  const raw = await req.text();
+  if (!same(await hmac(env.RAZORPAY_WEBHOOK_SECRET, raw), req.headers.get('X-Razorpay-Signature'))) return new Response('bad signature', { status: 400 });
+  let ev; try { ev = JSON.parse(raw); } catch (e) { return new Response('bad', { status: 400 }); }
+  const pay = ev.payload && ev.payload.payment && ev.payload.payment.entity, ord = ev.payload && ev.payload.order && ev.payload.order.entity;
+  const notes = (ord && ord.notes) || (pay && pay.notes) || {};
+  if ((ev.event === 'order.paid' || ev.event === 'payment.captured') && pay && pay.id && notes.uid) await grant(env, notes.uid, notes.plan, pay.id);
+  return new Response('ok');
+}
+
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
 
 export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '', h = cors(origin);
+    const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
+    if (path === '/pay/hook' && req.method === 'POST') return payHook(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     if (req.method !== 'POST') return json({ error: 'Vidya only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
@@ -153,6 +225,7 @@ export default {
     let user;
     try { user = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); }
     catch (e) { return json({ error: 'Please sign in again to ask Vidya.', code: 'auth' }, 401, h); }
+    if (path !== '/') return payRoutes(path, req, env, h, user);
 
     let body;
     try { const t = await req.text(); if (t.length > 2000000) throw 0; body = JSON.parse(t); }
@@ -167,7 +240,8 @@ export default {
 
     const day = today(), uk = `d:${day}:${user.sub}`;
     const used = Number(await env.VM.get(uk)) || 0;
-    if (used >= DAILY) return json({ error: `You have asked ${DAILY} questions today. Vidya will be back tomorrow!`, code: 'limit', left: 0 }, 429, h);
+    const plus = payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = plus ? DAILY_PLUS : DAILY;
+    if (used >= LIM) return json({ error: `You have asked ${LIM} questions today. Vidya will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
 
     const img = body.image;
     if (img) {
@@ -187,7 +261,7 @@ export default {
     const call = withTools => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ ...(withTools ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'IN', timezone: 'Asia/Kolkata' } }] } : {}), model: img || teach || draw || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : teach ? 4000 : mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+      body: JSON.stringify({ ...(withTools ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'IN', timezone: 'Asia/Kolkata' } }] } : {}), model: plus || img || teach || draw || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : teach ? 4000 : plus || mode === 'ask' ? 2500 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
     });
     let r;
     try {
@@ -216,6 +290,6 @@ export default {
       },
       flush(ctl) { if (!sent) ctl.enqueue(enc.encode('I am not able to answer that one. Shall we try another question?')); }
     }));
-    return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(DAILY - used - 1), 'Access-Control-Expose-Headers': 'X-Left' } });
+    return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus' } });
   }
 };

@@ -10,6 +10,7 @@ window.VV_CONFIG = {
   paywall: false,                         // false = everything free during launch. true = parts 2-4, live classes and batch videos need enrollment
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
+  plus: false,                            // Vidya Plus upgrade screen. Turn on (true) only after Razorpay KYC is approved and the Worker has its keys and prices (see worker/SETUP-PLUS.md)
   ai: { name: 'Vidya', url: 'https://vidya.vidyavana.workers.dev/' },  // Vidya, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
   firebase: {                             // paste the firebaseConfig values from the Firebase console
     apiKey: 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',
