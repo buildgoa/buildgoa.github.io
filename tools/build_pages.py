@@ -74,7 +74,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
 </main>
-<footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">Home</a><i class="d"> · </i><a href="{up}library/">Library</a><i class="d"> · </i><a href="{up}about.html">About us</a><i class="d"> · </i><a href="{up}institutions.html">For schools</a><i class="d"> · </i><a href="{up}privacy.html">Privacy notice</a><i class="d"> · </i><a href="{up}terms.html">Terms of use</a></p><p class="small">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">Home</a><i class="d"> · </i><a href="{up}library/">Library</a><i class="d"> · </i><a href="{up}about.html">About us</a><i class="d"> · </i><a href="{up}institutions.html">For schools</a><i class="d"> · </i><a href="{up}privacy.html">Privacy notice</a><i class="d"> · </i><a href="{up}terms.html">Terms of use</a><i class="d"> · </i><a href="{up}refund.html">Refunds</a><i class="d"> · </i><a href="{up}contact.html">Contact us</a></p><p class="small">Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 </body>
 </html>
 '''
@@ -265,7 +265,7 @@ page('library/', 'Free library of Indian knowledge for children: Gita, subjects 
 {cta("../", "Open the Vidyavana app")}''', kind='WebPage')
 
 # ================= sitemap =================
-core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('privacy.html', '0.3'), ('terms.html', '0.3')]
+core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
 items = core + sorted(set(URLS), key=lambda u: u[0])
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
     f'  <url><loc>{B}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u, p in items) + '</urlset>\n'
