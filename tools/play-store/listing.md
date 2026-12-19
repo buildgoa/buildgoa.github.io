@@ -4,12 +4,12 @@ Ready-made text and pictures for the Google Play Console. Pictures are in this f
 
 ## Main store listing
 - **App name** (max 30): Vidyavana Online Gurukul
-- **Short description** (max 80, 77 used):
-  India's ancient wisdom for kids: Gita, epics, 15 subjects and Vidya AI tutor.
+- **Short description** (max 80, 75 used):
+  India's ancient wisdom for all ages: Gita, epics, 15 subjects and Vidya AI.
 - **Full description** (1332 of 4000 characters):
 
 ```
-Vidyavana Online Gurukul brings the wisdom of India's rishis to every child, in a way that is joyful, simple and true to the tradition.
+Vidyavana Online Gurukul brings the wisdom of India's rishis to everyone who seeks it, from a small child to a grandparent, in a way that is joyful, simple and true to the tradition.
 
 LEARN 15 SUBJECTS OF THE ANCIENT GURUKUL
 Veda, Sanskrit, Jyotisha, Ganita (Vedic maths), Ayurveda, Yoga, Dhanurveda, Artha, Dharma, Itihasa, Darshana, Kavya, Sangeeta, Natya and Vastu, in short lessons with riddles, quizzes and animations.
@@ -29,7 +29,7 @@ Today's panchang, a shloka of the day, a riddle of the day and the next story ep
 SAFE FOR FAMILIES
 No advertising. We never sell anyone's data. Parents create the account and add each child as a learner.
 
-Learning on Vidyavana is free for every child. Vidyavana Online Gurukul is run by Brahmi Global Services, Margao, Goa.
+Learning on Vidyavana is free for everyone. Vidyavana Online Gurukul is run by Brahmi Global Services, Margao, Goa.
 ```
 
 ## Graphics

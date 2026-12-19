@@ -111,7 +111,7 @@ def _sync_gita_vids():
 _sync_gita_vids()
 SHATKA = lambda n: 'Karma Shatka (chapters 1–6)' if n <= 6 else ('Bhakti Shatka (chapters 7–12)' if n <= 12 else 'Jnana Shatka (chapters 13–18)')
 tiles = ''.join(f'<li><a href="chapter-{c["n"]}/"><b>Chapter {c["n"]}</b> · {E(c["en"])}<br><span class="dv" lang="sa">{E(c["yoga"])}</span> · {c["verses"]} shlokas</a></li>' for c in CH)
-page('gita/', 'Bhagavad Gita for children and families: all 18 chapters explained | Vidyavana',
+page('gita/', 'Bhagavad Gita for all ages: all 18 chapters explained | Vidyavana',
      'Learn the Shrimad Bhagavad Gita chapter by chapter: simple summaries, 79 key shlokas in Sanskrit with meaning, stories for children and deeper ideas for teens and adults.',
      [('Home', ''), ('Bhagavad Gita', 'gita/')],
      f'''<h1>Shrimad Bhagavad Gita <span class="dv" lang="sa">श्रीमद्भगवद्गीता</span></h1>
@@ -254,7 +254,7 @@ for x in SER:
 page('library/', 'Free library of Indian knowledge for children: Gita, subjects and stories | Vidyavana',
      'Everything on Vidyavana in one place: the Bhagavad Gita in 18 chapters, 15 traditional subjects in 120 lessons, and Ramayana, Mahabharata and Panchatantra stories for children.',
      [('Home', ''), ('Library', 'library/')],
-     f'''<h1>The Vidyavana library</h1><p class="lead">Vidyavana Online Gurukul shares India’s sacred, ancient knowledge with children and families everywhere. Browse every lesson and story here, then open the app to take quizzes, earn badges and track your progress.</p>
+     f'''<h1>The Vidyavana library</h1><p class="lead">Vidyavana Online Gurukul shares India’s sacred, ancient knowledge with learners of every age, everywhere. Browse every lesson and story here, then open the app to take quizzes, earn badges and track your progress.</p>
 <ul class="tiles big">
 <li><a href="../gita/"><b>Bhagavad Gita</b> <span class="dv" lang="sa">श्रीमद्भगवद्गीता</span><br>18 chapters, 79 key shlokas with meaning, for children and adults.</a></li>
 <li><a href="../subjects/"><b>Fifteen subjects</b> <span class="dv" lang="sa">विद्या</span><br>Vedas, Sanskrit, Yoga, Ayurveda, Vedic maths, Jyotisha and more: 120 lessons.</a></li>
