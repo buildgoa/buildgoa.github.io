@@ -4,6 +4,7 @@ so search engines can read every lesson and story. Run from the repo root:
     python3 tools/build_pages.py
 It rewrites /library, /gita, /subjects, /stories and sitemap.xml."""
 import json, re, os, html, shutil, datetime
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -62,7 +63,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="{up}library/lib.css?v=1">
+<link rel="stylesheet" href="{up}library/lib.css?v=2">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=2" defer></script>
@@ -73,6 +74,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
+<p class="share"><a class="wa" href="https://wa.me/?text={quote(title.split(' | ')[0] + chr(10) + url + '?utm_source=share')}" target="_blank" rel="noopener">Share on WhatsApp</a></p>
 </main>
 <footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">Home</a><i class="d"> · </i><a href="{up}library/">Library</a><i class="d"> · </i><a href="{up}about.html">About us</a><i class="d"> · </i><a href="{up}institutions.html">For schools</a><i class="d"> · </i><a href="{up}privacy.html">Privacy notice</a><i class="d"> · </i><a href="{up}terms.html">Terms of use</a><i class="d"> · </i><a href="{up}refund.html">Refunds</a><i class="d"> · </i><a href="{up}contact.html">Contact us</a></p><p class="small">Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 </body>

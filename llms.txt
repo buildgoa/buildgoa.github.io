@@ -1,0 +1,20 @@
+# Vidyavana Online Gurukul
+
+> Vidyavana (pronounced Vidyavan, "the forest of learning") is a free online gurukul at https://vidyavanagurukul.in that shares India's ancient knowledge with learners of every age: 15 traditional subjects, the Bhagavad Gita, the Ramayana, the Mahabharata and the Panchatantra, a daily panchang, Sanskrit shloka recitation, and Vidya, the Vidyavana AI tutor. Co-founded by Shri Chetan Salelkar and Sidhesh R. Kholkar; run by Brahmi Global Services, Margao, Goa, India.
+
+## Bhagavad Gita
+- [Gita Path, all 18 chapters](https://vidyavanagurukul.in/gita/): story, key shlokas in Sanskrit with meaning, practices and quiz for each chapter, with a children's level and a deeper level
+
+## Stories
+- [Stories of India](https://vidyavanagurukul.in/stories/): Ramayana (12 episodes), Mahabharata (24) and Panchatantra (18), each with a short video and the story text
+
+## Subjects
+- [Fifteen subjects of the ashram](https://vidyavanagurukul.in/subjects/): Veda, Sanskrit, Jyotisha, Ganita, Ayurveda, Yoga, Dhanurveda, Artha, Dharma, Itihasa, Darshana, Kavya, Sangeeta, Natya, Vastu
+
+## Library
+- [The Vidyavana library](https://vidyavanagurukul.in/library/): every lesson, chapter and story in one place
+
+## About
+- [About us](https://vidyavanagurukul.in/about.html)
+- [For schools and colleges](https://vidyavanagurukul.in/institutions.html)
+- [Contact](https://vidyavanagurukul.in/contact.html)

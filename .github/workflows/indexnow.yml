@@ -1,0 +1,34 @@
+name: IndexNow
+# Tells Bing (which also feeds ChatGPT search, Copilot and DuckDuckGo), Yandex and others
+# about pages that changed in each push, so they appear in search within days, not weeks.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Send changed pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -e
+          if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then RANGE="$BEFORE $GITHUB_SHA"; else RANGE="$GITHUB_SHA~1 $GITHUB_SHA"; fi
+          URLS=$(git diff --name-only --diff-filter=AM $RANGE -- '*.html' | grep -v -E '^(google[0-9a-f]+\.html|__)' | sed -E 's#(^|/)index\.html$#\1#; s#^#https://vidyavanagurukul.in/#' | head -9000)
+          [ -z "$URLS" ] && { echo "No pages changed"; exit 0; }
+          echo "$URLS"
+          python3 - <<'PY' "$URLS"
+          import json, sys, urllib.request
+          urls = sys.argv[1].split()
+          body = json.dumps({"host": "vidyavanagurukul.in", "key": "e43ede8cf3fc16d67bd9c372961bc331",
+                             "keyLocation": "https://vidyavanagurukul.in/e43ede8cf3fc16d67bd9c372961bc331.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow:", urllib.request.urlopen(req, timeout=30).status, len(urls), "urls")
+          except urllib.error.HTTPError as e:
+              print("IndexNow answered", e.code, e.read()[:300]); sys.exit(0 if e.code in (202, 422) else 1)
+          PY
