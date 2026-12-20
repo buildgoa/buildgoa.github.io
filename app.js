@@ -574,7 +574,7 @@ async function connect(){
   else if(!cl.admin){document.getElementById('acHead').textContent='Guru desk: your batches';if(acL)acL.textContent='Guru desk';document.getElementById('acNote').textContent='Students in the batches you teach appear here. Tap a student to see their progress and send feedback. Below, schedule live classes and add video lessons.'}
   else{document.getElementById('acNote').textContent='Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and send feedback; set a guru and class link for each batch; schedule live classes, add video lessons and manage gurus below. Only Acharya accounts can see this page.';document.getElementById('sampleBtn').hidden=false}
   if(!cl){acS.textContent=local0;return}
-  if(cl.learner){prof={name:cl.learner.name,grp:cl.learner.grp};store.set('vv2-prof',prof);if(!st.name)render()}
+  if(cl.learner){prof={name:cl.learner.name,grp:cl.learner.grp,std:cl.learner.std||'',board:cl.learner.board||''};store.set('vv2-prof',prof);if(!st.name)render()}
   return useStore(cl.db,cl.user);
  }
  const timer=setTimeout(()=>{if(!db)acS.textContent=local0},10000);
@@ -1425,6 +1425,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmf .ic.on{background:var(--kum);color:#fff;border-color:transparent;animation:vmpulse 1.2s infinite}@keyframes vmpulse{50%{opacity:.6}}
 .vmf .go{flex:none;width:48px;height:48px;padding:0;border-radius:50%;display:grid;place-items:center}.vmf .go svg{width:22px;height:22px}.vmf .btns{display:flex;flex-direction:column;gap:6px}
 .vmn{margin:0;padding:0 12px 4px;font-size:12px;color:var(--mut);text-align:right}
+.vmcls{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:#fbf1d8;color:#0f2a22;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;cursor:pointer}
 .vmf{position:relative}.vmpick{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:5;display:grid;background:var(--card,#fff);border:1px solid var(--line,#e5dccb);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.18);overflow:hidden;min-width:220px}.vmpick[hidden]{display:none}.vmpick button{border:0!important;border-radius:0!important;box-shadow:none;background:none;text-align:left;padding:14px 18px;font:inherit;font-size:16px;color:inherit;cursor:pointer;min-height:48px}.vmpick button+button{border-top:1px solid var(--line,#e5dccb)!important}.vmpick button:active{background:#f3ead6}
 .vmup{border:0;background:none;color:var(--safT);font:inherit;font-weight:700;padding:0;cursor:pointer;min-height:0}
 .vmplus{padding:6px 18px 22px;overflow:auto}.vmplus h3{font-family:Marcellus,serif;font-weight:400;font-size:24px;margin:2px 0 10px;line-height:1.2}.vpk{color:var(--safT);font-weight:700;margin:6px 0 0}
@@ -1515,7 +1516,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
    if(!r.getAttribute('viewBox')){const W=parseFloat(r.getAttribute('width'))||800,H=parseFloat(r.getAttribute('height'))||600;r.setAttribute('viewBox',`0 0 ${W} ${H}`)}
    r.removeAttribute('width');r.removeAttribute('height');r.setAttribute('role','img');return new XMLSerializer().serializeToString(r)}catch(e){return ''}}
  function svgParts(t){const out=[];String(t).replace(/(?:^|\n)[ \t]*<<<SVG[ \t]*\n([\s\S]*?)(?:\n[ \t]*SVG>>>|$)/g,(_,x)=>{const m=x.match(/<svg[\s\S]*<\/svg>/i);out.push(m?cleanSvg(m[0]):'');return ''});return out}
- function md(t){const keep=[],pics=[];t=String(t).replace(/(?:^|\n)[ \t]*<<<SVG[ \t]*\n([\s\S]*?)(?:\n[ \t]*SVG>>>|$)/g,(_,x)=>{const m=x.match(/<svg[\s\S]*<\/svg>/i),c=m?cleanSvg(m[0]):'';pics.push(c);return '\n\u0001'+(pics.length-1)+'\u0001\n'}).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
+ function md(t){const keep=[],pics=[];t=String(t).replace(/<<<CLASS[^\n]*?(>>>|$)/g,'').replace(/(?:^|\n)[ \t]*<<<SVG[ \t]*\n([\s\S]*?)(?:\n[ \t]*SVG>>>|$)/g,(_,x)=>{const m=x.match(/<svg[\s\S]*<\/svg>/i),c=m?cleanSvg(m[0]):'';pics.push(c);return '\n\u0001'+(pics.length-1)+'\u0001\n'}).replace(/\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
   const L=esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').split('\n');let h='',ls='';
   const endL=()=>{if(ls){h+='</'+ls+'>';ls=''}};
   L.forEach(l=>{const tl=l.trim();if(tl==='&lt;&lt;&lt;DOC'){endL();h+='<div class="vmdoc">';return}if(tl==='DOC&gt;&gt;&gt;'){endL();h+='</div>';return}
@@ -1526,7 +1527,14 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  let kx=null;function katexLoad(){if(kx)return kx;const css=document.createElement('link');css.rel='stylesheet';css.href='vendor/katex/katex.min.css';document.head.appendChild(css);
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
- const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
+ const clsNow=()=>{try{const p=JSON.parse(localStorage.getItem('vv2-prof'))||{};return {std:String(p.std||'').slice(0,30),board:String(p.board||'').slice(0,40)}}catch(e){return {}}};
+// Vidya notices the learner's class or board from the chat ("I'm in 7th, CBSE") and saves it, so nobody has to fill a form
+const autoClass=raw=>{try{const g=k=>{const m=String(raw).match(new RegExp(k+'\\s*=\\s*([^;>]+)','i'));return m?m[1].trim():''};let st=g('std'),bd=g('board');
+  const n=st.match(/\d{1,2}/);st=/nursery|kg|lkg|ukg/i.test(st)?'Nursery / KG':/college|degree|university/i.test(st)?'College':n&&+n[0]>=1&&+n[0]<=12?'Std '+(+n[0]):'';
+  bd=/cbse|ncert/i.test(bd)?'CBSE':/icse|isc/i.test(bd)?'ICSE / ISC':/goa|gbshse/i.test(bd)?'Goa Board':/maharashtra|msbshse/i.test(bd)?'Maharashtra State Board':/karnataka/i.test(bd)?'Karnataka State Board':/\bib\b|igcse|cambridge/i.test(bd)?'IB / IGCSE':/state/i.test(bd)?'Other state board':'';
+  if(!st&&!bd)return;const p=JSON.parse(localStorage.getItem('vv2-prof'))||{};const nx={std:st||p.std||'',board:bd||p.board||''};if(nx.std===(p.std||'')&&nx.board===(p.board||''))return;
+  localStorage.setItem('vv2-prof',JSON.stringify(Object.assign(p,nx)));if(window.VV_ACCOUNT&&VV_ACCOUNT.setClass)VV_ACCOUNT.setClass(nx).catch(()=>{})}catch(e){}};
+const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
  function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?`<div class="vmmode" role="group" aria-label="How to use Vidya">${(grpNow()==='a'?[['learn','Student'],['teach','Teacher'],['ask','General']]:[['learn','Student'],['ask','General']]).map(([k,t])=>`<button type="button" data-md="${k}" class="${curMode()===k?'on':''}" aria-pressed="${curMode()===k}">${t}</button>`).join('')}</div>`:''}${chat&&canKeep()?'<button class="nw" type="button" id="vmHi" aria-label="Saved chats">🕘<span> Saved</span></button>':''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';const t=back&&!/^(INPUT|TEXTAREA)$/.test(back.tagName)&&back.isConnected?back:null;if(t&&t.focus)t.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
@@ -1636,13 +1644,14 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   let am=null;
   try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
    const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
-    body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
+    body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),cls:clsNow(),mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
    if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
    const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
    am={role:'assistant',content:'',live:1,md:curMode()};hist.push(am);draw();
    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
     for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});if(am.content.includes('\u0001S\u0001')){am.content=am.content.split('\u0001S\u0001').join('');am.srch=1}const now=Date.now();if(now-t>60){t=now;drawLive()}}}
    else am.content=(await r.text()).split('\u0001S\u0001').join('');
+   {const cm=am.content.match(/<<<CLASS([^\n]*?)>>>/);am.content=am.content.replace(/\n?<<<CLASS[^\n]*?(>>>|$)/g,'').trimEnd();if(cm)autoClass(cm[1])}
    if(!am.content.trim())throw {msg:NM+' could not answer just now. Please try again.'};
    delete am.live}
   catch(e){if(am)hist.pop();const msg=(e&&e.msg)||'Could not reach '+NM+'. Check your internet and try again.';

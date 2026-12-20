@@ -11,6 +11,13 @@ const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch 
 const LOCAL_KEYS = ['vv2-prog', 'vv2-state', 'vv2-local', 'vv2-prof'];
 const clearLocal = () => LOCAL_KEYS.forEach(LS.del);
 const GRPS = ['Children (8–12)', 'Teens (13–17)', 'Adults (18+)'];
+const STDS = ['', 'Nursery / KG', 'Std 1', 'Std 2', 'Std 3', 'Std 4', 'Std 5', 'Std 6', 'Std 7', 'Std 8', 'Std 9', 'Std 10', 'Std 11', 'Std 12', 'College', 'Not in school'];
+const BOARDS = ['', 'CBSE', 'ICSE / ISC', 'Goa Board', 'Maharashtra State Board', 'Karnataka State Board', 'Other state board', 'IB / IGCSE', 'Other'];
+const clsFields = (c, p) => `<div class="acls"><div><label for="${p}s">Class <span class="note">(optional)</span></label><select id="${p}s">${STDS.map(x => `<option value="${esc(x)}"${x === (c.std || '') ? ' selected' : ''}>${x ? esc(x) : 'Choose…'}</option>`).join('')}</select></div>
+      <div><label for="${p}b">Board <span class="note">(optional)</span></label><select id="${p}b">${BOARDS.map(x => `<option value="${esc(x)}"${x === (c.board || '') ? ' selected' : ''}>${x ? esc(x) : 'Choose…'}</option>`).join('')}</select></div></div>
+      <p class="note" style="margin:6px 0 0">Vidya uses this to match answers and question papers to the syllabus.</p>`;
+const clsVal = p => ({ std: STDS.includes($(p + 's').value) ? $(p + 's').value : '', board: BOARDS.includes($(p + 'b').value) ? $(p + 'b').value : '' });
+const clsLabel = c => [c.std, c.board].filter(x => x && x !== 'Not in school').join(' · ');
 const CONSENT_VERSION = '1';
 
 if (!configured) done(null);
@@ -98,14 +105,15 @@ async function boot() {
   function learnersView(first) {
     const list = kids(), cur = active();
     open(head(list.length ? 'Who is learning today?' : 'Add your first learner', list.length ? '' : 'Add each child who will use Vidyavana. Adults learning for themselves can add their own name.') + `
-      ${list.length ? `<div class="kids">${list.map(c => `<div class="kidrow"><button class="kid${cur && cur.id === c.id ? ' on' : ''}" data-k="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(c.grp)}</span></button><button class="ghost kedit" data-e="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>` : ''}
+      ${list.length ? `<div class="kids">${list.map(c => `<div class="kidrow"><button class="kid${cur && cur.id === c.id ? ' on' : ''}" data-k="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(clsLabel(c) || c.grp)}</span></button><button class="ghost kedit" data-e="${esc(c.id)}" aria-label="Edit ${esc(c.name)}">Edit</button></div>`).join('')}</div>` : ''}
       <details ${list.length ? '' : 'open'} class="addk"><summary>＋ Add a learner</summary>
       <form id="aAf"><label for="aKn">First name</label><input id="aKn" required maxlength="30">
       <label for="aKg">Age group</label><select id="aKg">${GRPS.map(g => `<option>${g}</option>`).join('')}</select>
       <button class="abtn2" style="margin-top:12px">Add learner</button></form></details>
+      ${list.length ? `<button class="abtn2 aact" id="aAct">📊 What we asked Vidya</button>` : ''}
       <p id="aMsg" class="amsg" role="status"></p>
       <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : guru ? ' · Guru' : ''}</span><span><button class="linkbtn" id="aData">Your data and rights</button> · <button class="linkbtn" id="aOut">Sign out</button></span></div>`);
-    wireX(); $('aOut').onclick = () => out(); $('aData').onclick = rightsView;
+    wireX(); $('aOut').onclick = () => out(); $('aData').onclick = rightsView; if ($('aAct')) $('aAct').onclick = () => activityView();
     body.querySelectorAll('[data-e]').forEach(b => b.onclick = () => editKid(b.dataset.e));
     body.querySelectorAll('[data-k]').forEach(b => b.onclick = () => pick(b.dataset.k));
     $('aAf').onsubmit = async e => { e.preventDefault(); const n = $('aKn').value.trim(); if (!n) return;
@@ -113,16 +121,43 @@ async function boot() {
       const next = Object.assign({}, parent, { children: kids().concat([c]) }); msg('Saving…');
       try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; const a0 = LS.get('vv-active'); pick(c.id, !(a0 && a0.uid === user.uid)); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
   }
+  // Parent view: what each learner in the family asked Vidya (from their saved chats, which belong to this account only)
+  let actCache = null;
+  async function activityView(who) {
+    open(head('What we asked Vidya', 'Each learner’s chats with Vidya, newest first. Use it to see what your child is learning and where they need help.') + '<div id="aActB"><p class="note">Loading…</p></div><div class="afoot"><button class="linkbtn" id="aBack">← Back</button></div>');
+    wireX(); $('aBack').onclick = () => who ? activityView() : learnersView();
+    const box = $('aActB');
+    try { if (!actCache) { const q = await F.getDocs(F.query(F.collection(fs, 'vmChats'), F.where('parent', '==', user.uid))); actCache = q.docs.map(d => Object.assign({ key: d.id }, d.data())).filter(d => Array.isArray(d.msgs)).sort((a, b) => (b.at || 0) - (a.at || 0)); } }
+    catch (e) { box.innerHTML = '<p class="note">Could not load the chats. Check your internet and try again.</p>'; return; }
+    const MN = { learn: 'Student', teach: 'Teacher', ask: 'General' }, wk = Date.now() - 7 * 864e5;
+    const when = t => new Date(t || 0).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    const qs = d => d.msgs.filter(m => m.role === 'user').length;
+    if (who) {
+      const d = actCache.find(x => x.key === who); if (!d) return activityView();
+      const plain = t => esc(String(t || '').replace(/<<<SVG[\s\S]*?SVG>>>/g, '[a diagram]').replace(/<<<DOC\s*|\s*DOC>>>/g, '').replace(/\\[()\[\]]/g, '').replace(/\*\*/g, '')).replace(/\n/g, '<br>');
+      box.innerHTML = `<p class="note">${esc(MN[d.mode] || '')} mode · ${esc(when(d.at))}</p><div class="actlog">${d.msgs.map(m => `<div class="actm ${m.role === 'user' ? 'u' : 'a'}"><b>${m.role === 'user' ? 'Asked' : 'Vidya'}</b><p>${m.ph ? '📷 (a photo) ' : ''}${plain(m.content)}</p></div>`).join('')}</div>`;
+      return;
+    }
+    if (!actCache.length) { box.innerHTML = '<p class="note">No chats with Vidya yet. When anyone in the family asks Vidya something, it appears here.</p>'; return; }
+    box.innerHTML = kids().map(c => {
+      const mine = actCache.filter(d => d.who === user.uid + '_' + c.id), week = mine.filter(d => (d.at || 0) > wk);
+      return `<section class="actk"><h3>${esc(c.name)} <span class="note">${esc(clsLabel(c))}</span></h3>
+        <p class="actn">${week.length ? `<b>${week.reduce((n, d) => n + qs(d), 0)}</b> questions in <b>${week.length}</b> chat${week.length === 1 ? '' : 's'} this week` : 'No chats this week'}</p>
+        ${mine.length ? `<ul class="actl">${mine.slice(0, 8).map(d => `<li><button class="linkbtn" data-c="${esc(d.key)}">${esc(d.title || 'Chat')}</button><small>${esc(MN[d.mode] || '')} · ${esc(when(d.at))}</small></li>`).join('')}</ul>` : ''}</section>`;
+    }).join('') + '<p class="note">Only this family account can see these chats. Not even the Vidyavana team can read them. Children using this account can see this page too.</p>';
+    box.querySelectorAll('[data-c]').forEach(b => b.onclick = () => activityView(b.dataset.c));
+  }
   function editKid(id) {
     const c = kids().find(k => k.id === id); if (!c) return learnersView();
     open(head('Edit learner') + `<form id="aKe"><label for="aKen">First name</label><input id="aKen" required maxlength="30" value="${esc(c.name)}">
       <label for="aKeg">Age group</label><select id="aKeg">${GRPS.map(g => `<option${g === c.grp ? ' selected' : ''}>${g}</option>`).join('')}</select>
+      ${clsFields(c, 'aKec')}
       <button class="abtn2" style="margin-top:12px">Save changes</button></form>
       <p id="aMsg" class="amsg" role="status"></p>
       <div class="afoot"><button class="linkbtn" id="aBack">← Back</button><button class="linkbtn danger" id="aRm">Remove ${esc(c.name)} and all their data</button></div>`);
     wireX(); $('aBack').onclick = () => learnersView();
     $('aKe').onsubmit = async e => { e.preventDefault(); const n = $('aKen').value.trim(); if (!n) return; msg('Saving…');
-      const next = Object.assign({}, parent, { children: kids().map(k => k.id === id ? Object.assign({}, k, { name: n, grp: $('aKeg').value }) : k) });
+      const next = Object.assign({}, parent, { children: kids().map(k => k.id === id ? Object.assign({}, k, { name: n, grp: $('aKeg').value }, clsVal('aKec')) : k) });
       try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; const a = LS.get('vv-active');
         if (a && a.uid === user.uid && a.id === id) { clearLocal(); LS.set('vv-active', a); location.reload(); return; }
         learnersView(); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
@@ -242,6 +277,10 @@ async function boot() {
     btn.onclick = () => { if (!user) signInView(); else if (!(parent && parent.consent) && !isAdmin() && !guru) consentView(); else learnersView(); };
   }
   window.VV_ACCOUNT = { open: async () => { await authReady; btn && btn.click(); },
+    setClass: async (v) => { await authReady; const a = user && active(); if (!a || !v) return; const std = STDS.includes(v.std) ? v.std : a.std || '', board = BOARDS.includes(v.board) ? v.board : a.board || '';
+      if (std === (a.std || '') && board === (a.board || '')) return; const next = Object.assign({}, parent, { children: kids().map(k => k.id === a.id ? Object.assign({}, k, { std, board }) : k) });
+      await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; },
+    editLearner: async () => { await authReady; const a = user && active(); if (a) editKid(a.id); else btn && btn.click(); },
     token: async () => { await authReady; return user ? user.getIdToken() : null; },
     google: async () => { await authReady; if (user) { btn && btn.click(); return; } const p = new A.GoogleAuthProvider();
       try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); return; } catch (e2) {} } signInView(); msg(nice(e), 1); } } };
