@@ -5,7 +5,7 @@ Ready-made text and pictures for the Google Play Console. Pictures are in this f
 ## Main store listing
 - **App name** (max 30): Vidyavana Online Gurukul
 - **Short description** (max 80, 75 used):
-  India's ancient wisdom for all ages: Gita, epics, 15 subjects and Vidya AI.
+  India's ancient wisdom for all ages: Gita, epics, 15 subjects and Vina AI.
 - **Full description** (1332 of 4000 characters):
 
 ```
@@ -49,7 +49,7 @@ Learning on Vidyavana is free for everyone. Vidyavana Online Gurukul is run by B
 - **Target age groups.** Including children under 13 puts the app under Google's Families policy (no ads, which we already meet; extra review). Option: list "13+ and parents" because parents create the accounts.
 - **Content rating questionnaire:** no violence beyond epic storytelling, no gambling, no user-to-user chat; AI answers are filtered for children.
 - **Data safety:**
-  - Collected: name and email (account), app activity (lesson progress), messages (Vidya questions, and saved chats only when the user turns that on), photos (sent to Vidya to answer, not stored).
+  - Collected: name and email (account), app activity (lesson progress), messages (Vina questions, and saved chats only when the user turns that on), photos (sent to Vina to answer, not stored).
   - Not sold, not used for ads. Encrypted in transit. Users can delete their account and data in the app.
 - **Ads:** No ads.
-- **Payments:** Vidya Plus via Razorpay on the website (check Google's current rules for digital purchases inside Play apps before switching Plus on in the app).
+- **Payments:** Vina Plus via Razorpay on the website (check Google's current rules for digital purchases inside Play apps before switching Plus on in the app).

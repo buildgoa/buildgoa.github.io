@@ -1393,8 +1393,8 @@ addEventListener('hashchange',tbSync);tbSync();
 }}
 
 
-/* ---- Vidya, the Vidyavana AI helper (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
-{const AI=(CFG.ai)||{},NM=AI.name||'Vidya';
+/* ---- Vina, the Vidyavana AI helper (signed-in families; answers come from the Cloudflare Worker in worker/) ---- */
+{const AI=(CFG.ai)||{},NM=AI.name||'Vina';
 if(AI.url){
  const st=document.createElement('style');st.textContent=`
 .vmfab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;gap:8px;border:1px solid rgba(214,174,92,.55);background:var(--vana);color:#f6e7c1;border-radius:99px;padding:9px 16px 9px 10px;font:600 15px/1 inherit;box-shadow:0 10px 28px rgba(0,0,0,.28);cursor:pointer;min-height:48px}
@@ -1438,6 +1438,8 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vpf{font-size:12.5px;color:var(--mut);line-height:1.5;margin:0 0 10px}.vpe{color:#b3261e;font-size:14px;margin:0 0 10px}
 .vpback{border:0;background:none;color:var(--safT);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}.vpgo{border:0;background:#0f2a22;color:#f3c96b;border-radius:99px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
 .vmmode{display:flex;flex:1;max-width:330px;margin:0 auto;border:1px solid rgba(246,231,193,.4);border-radius:99px;padding:3px}.vmmode button{flex:1 1 0;min-width:0;width:auto;min-height:40px;padding:0 4px;text-align:center;display:flex;align-items:center;justify-content:center;border-radius:99px;border:0;background:none;color:#f6e7c1;font-size:15px;font-weight:500;cursor:pointer}.vmmode button.on{background:#d6ae5c;color:#0f2a22;font-weight:600}
+.vmmode button{white-space:nowrap;overflow:hidden;letter-spacing:0;font-size:clamp(12.5px,3.9vw,15px)}
+@media(max-width:440px){.vmh:has(.vmmode) > :first-child:not(.vmmode){display:none}.vmh:has(.vmmode){gap:6px;padding-left:10px}.vmmode{max-width:none}}
 .vmsc{margin:6px 0 0}.vmsc button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer}
 .vmw{padding:26px 22px;text-align:center}
 .vmpk{padding:18px 16px;overflow-y:auto}.vmpk h3{margin:0 0 4px}.vmpk .note{margin:0 0 14px}
@@ -1476,7 +1478,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const inn=sh.querySelector('#vmIn'),SK='vv2-vm';
  let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='';
  try{mode=localStorage.getItem('vv2-vm-mode')||''}catch(e){}
- // three ways to use Vidya: Learn (tutor), Teach (teachers, adults only), Ask (general questions and tasks for anyone)
+ // three ways to use Vina: Learn (tutor), Teach (teachers, adults only), Ask (general questions and tasks for anyone)
  const curMode=()=>{const g=grpNow();if(mode==='teach'&&g!=='a')return 'learn';return ['learn','teach','ask'].includes(mode)?mode:(g==='a'?'ask':'learn')};
  const teachOn=()=>curMode()==='teach',askOn=()=>curMode()==='ask';
  try{hist=JSON.parse(sessionStorage.getItem(SK))||[]}catch(e){hist=[]}
@@ -1532,14 +1534,14 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
   kx=new Promise((res,rej)=>{const a=document.createElement('script');a.src='vendor/katex/katex.min.js';a.onload=()=>{const b=document.createElement('script');b.src='vendor/katex/auto-render.min.js';b.onload=res;b.onerror=rej;document.head.appendChild(b)};a.onerror=rej;document.head.appendChild(a)});return kx}
  function maths(el){if(!el||!/\\\(|\\\[/.test(el.textContent))return;katexLoad().then(()=>{try{window.renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}).catch(()=>{})}
  const clsNow=()=>{try{const p=JSON.parse(localStorage.getItem('vv2-prof'))||{};return {std:String(p.std||'').slice(0,30),board:String(p.board||'').slice(0,40)}}catch(e){return {}}};
-// Vidya notices the learner's class or board from the chat ("I'm in 7th, CBSE") and saves it, so nobody has to fill a form
+// Vina notices the learner's class or board from the chat ("I'm in 7th, CBSE") and saves it, so nobody has to fill a form
 const autoClass=raw=>{try{const g=k=>{const m=String(raw).match(new RegExp(k+'\\s*=\\s*([^;>]+)','i'));return m?m[1].trim():''};let st=g('std'),bd=g('board');
   const n=st.match(/\d{1,2}/);st=/nursery|kg|lkg|ukg/i.test(st)?'Nursery / KG':/college|degree|university/i.test(st)?'College':n&&+n[0]>=1&&+n[0]<=12?'Std '+(+n[0]):'';
   bd=/cbse|ncert/i.test(bd)?'CBSE':/icse|isc/i.test(bd)?'ICSE / ISC':/goa|gbshse/i.test(bd)?'Goa Board':/maharashtra|msbshse/i.test(bd)?'Maharashtra State Board':/karnataka/i.test(bd)?'Karnataka State Board':/\bib\b|igcse|cambridge/i.test(bd)?'IB / IGCSE':/state/i.test(bd)?'Other state board':'';
   if(!st&&!bd)return;const p=JSON.parse(localStorage.getItem('vv2-prof'))||{};const nx={std:st||p.std||'',board:bd||p.board||''};if(nx.std===(p.std||'')&&nx.board===(p.board||''))return;
   localStorage.setItem('vv2-prof',JSON.stringify(Object.assign(p,nx)));if(window.VV_ACCOUNT&&VV_ACCOUNT.setClass)VV_ACCOUNT.setClass(nx).catch(()=>{})}catch(e){}};
 const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
- function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?`<div class="vmmode" role="group" aria-label="How to use Vidya">${(grpNow()==='a'?[['learn','Student'],['teach','Teacher'],['ask','General']]:[['learn','Student'],['ask','General']]).map(([k,t])=>`<button type="button" data-md="${k}" class="${curMode()===k?'on':''}" aria-pressed="${curMode()===k}">${t}</button>`).join('')}</div>`:''}${chat&&canKeep()?'<button class="nw" type="button" id="vmHi" aria-label="Saved chats">🕘<span> Saved</span></button>':''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
+ function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?`<div class="vmmode" role="group" aria-label="How to use Vina">${(grpNow()==='a'?[['learn','Student'],['teach','Teacher'],['ask','General']]:[['learn','Student'],['ask','General']]).map(([k,t])=>`<button type="button" data-md="${k}" class="${curMode()===k?'on':''}" aria-pressed="${curMode()===k}">${t}</button>`).join('')}</div>`:''}${chat&&canKeep()?'<button class="nw" type="button" id="vmHi" aria-label="Saved chats">🕘<span> Saved</span></button>':''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';const t=back&&!/^(INPUT|TEXTAREA)$/.test(back.tagName)&&back.isConnected?back:null;if(t&&t.focus)t.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
  function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
@@ -1601,7 +1603,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const f=(l,v,w)=>`<span class="f" style="flex:${w}"><b>${l}:</b> <i>${v?esc(v):''}</i></span>`;
    const det=`<div class="sd"><div class="r">${f('School',sc,1)}</div><div class="r">${f('Name','',3)}${f('Roll No.','',1.2)}</div><div class="r">${f('Std.','',1)}${f('Div.','',1)}${f('Date','',1.4)}</div><div class="r">${f('Subject','',2)}${f('Time',tm,1.3)}${f('Marks',mk?'      / '+mk:'',1.3)}</div></div>`;
    body=body.replace(/<\/p>/,'</p>'+det)}
-  P.innerHTML=`<div class="pd">${body}</div><p class="ft">Prepared with Vidya, the Vidyavana AI · vidyavanagurukul.in · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>`;
+  P.innerHTML=`<div class="pd">${body}</div><p class="ft">Prepared with Vina, the Vidyavana AI · vidyavanagurukul.in · ${new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})}</p>`;
   if(/\\\(|\\\[/.test(text)){try{await katexLoad();window.renderMathInElement(P,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
   document.body.classList.add('vvprinting');const done=()=>{document.body.classList.remove('vvprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},150)}
@@ -1614,7 +1616,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   const scb=L.querySelector('#vmSc');if(scb)scb.onclick=()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}const n=prompt('School name to print on question papers (leave empty to remove):',v);if(n===null)return;try{n.trim()?localStorage.setItem('vv2-school',n.trim().slice(0,80)):localStorage.removeItem('vv2-school')}catch(e){}chat()};
   L.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{const p=svgParts(hist[+b.dataset.dl].content).filter(Boolean)[0];if(!p)return;
    const im=new Image();im.onload=()=>{const W=1600,vb=(p.match(/viewBox="([^"]+)"/)||[])[1]||'0 0 800 600',[, ,vw,vh]=vb.split(/[\s,]+/).map(Number),H=Math.round(W*(vh||600)/(vw||800)),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
-    cv.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Vidya picture.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
+    cv.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='Vina picture.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(p)});
   L.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>printOut(hist[+b.dataset.pr].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
@@ -1622,7 +1624,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:askOn()?NEXT_A:NEXT):[]);
    C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N){const t=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today',up=PL&&PL.pay&&!PL.plus&&left!=null&&left<=10;
-   N.innerHTML=esc(t)+(up?' · <button type="button" class="vmup" data-plus>⭐ Get Vidya Plus</button>':'');N.hidden=!t;const u=N.querySelector('[data-plus]');if(u)u.onclick=plusView}
+   N.innerHTML=esc(t)+(up?' · <button type="button" class="vmup" data-plus>⭐ Get Vina Plus</button>':'');N.hidden=!t;const u=N.querySelector('[data-plus]');if(u)u.onclick=plusView}
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
  // stream: update only the answer being written, so the page does not flicker
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
@@ -1673,7 +1675,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  function pendGo(){let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
   if(pend&&pend.text){if(pend.text==='📷'){inn.querySelector('#vmCam').click()}else if(pend.send&&!busy)ask(pend.text);else{const q=inn.querySelector('#vmQ');q.value=pend.text;q.dispatchEvent(new Event('input'))}}}
  const MTAG={learn:'📚 Student mode',teach:'🧑‍🏫 Teacher mode',ask:'💬 General mode'};
- // first time: let each person choose how they want to use Vidya (changeable any time from the switch at the top)
+ // first time: let each person choose how they want to use Vina (changeable any time from the switch at the top)
  function picker(done){const g=grpNow(),def=g==='a'?'ask':'learn';
   const C=[['learn','📚','Student','I am a student. Explain things to me step by step, with examples and practice questions.'],
    ...(g==='a'?[['teach','🧑‍🏫','Teacher','I am a teacher. Make worksheets, question papers with answer keys and lesson plans, ready to print.']]:[]),
@@ -1682,21 +1684,21 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   inn.querySelector('#vmX').onclick=close;
   inn.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const was=curMode();mode=b.dataset.pk;try{localStorage.setItem('vv2-vm-mode',mode);localStorage.setItem('vv2-vm-picked','1')}catch(e){}if(curMode()!==was){hist=[];newId();save()}done()});
   const f=inn.querySelector(`[data-pk="${def}"]`);f&&f.focus()}
- // open Vidya from anywhere on the site: hero box, Meet Vidya cards, menu button, or a link to #vidya
+ // open Vina from anywhere on the site: hero box, Meet Vina cards, menu button, or a link to #vidya
  function openWith(o){o=o||{};if(o.mode&&!busy){try{localStorage.setItem('vv2-vm-picked','1')}catch(e){}const was=curMode();mode=o.mode;if(curMode()!==was){hist=[];newId();save()}try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}}
   if(o.text){try{sessionStorage.setItem('vv2-vm-pend',JSON.stringify({text:o.text,send:!!o.send}))}catch(e){}}open()}
- // ---------- Vidya Plus: paid upgrade through Razorpay. Hidden until CFG.plus is true AND the Worker has its Razorpay keys and prices ----------
+ // ---------- Vina Plus: paid upgrade through Razorpay. Hidden until CFG.plus is true AND the Worker has its Razorpay keys and prices ----------
  let PL=null,plAt=0;const API=p=>AI.url.replace(/\/+$/,'')+p;
  async function plusCall(p,b){const tk=await token();if(!tk)throw {msg:'Please sign in again.'};const r=await fetch(API(p),{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify(b||{})});const j=await r.json().catch(()=>({}));if(!r.ok)throw {msg:j.error||'Something went wrong. Please try again.'};return j}
  async function plusLoad(force){if(!CFG.plus||!cloudMode)return;if(!force&&PL&&Date.now()-plAt<3e5)return;try{PL=await plusCall('/me');plAt=Date.now();if(typeof PL.left==='number')left=PL.left;if(!sh.hidden&&inn.querySelector('#vmL'))draw()}catch(e){}}
  let rzLoad=null;const rzJs=()=>rzLoad||(rzLoad=new Promise((res,rej)=>{const a=document.createElement('script');a.src='https://checkout.razorpay.com/v1/checkout.js';a.onload=res;a.onerror=()=>{rzLoad=null;rej({msg:'The payment page could not load. Check your internet and try again.'})};document.head.appendChild(a)}));
  const inr=n=>'₹'+Number(n).toLocaleString('en-IN');const dmy=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
  function plusView(){if(busy)return;const P=(PL&&PL.plans)||{},m=P.m,y=P.y;
-  inn.innerHTML=head()+`<div class="vmplus"><p class="vpk">⭐ Vidya Plus</p><h3>${PL&&PL.plus?'You are on Vidya Plus':'More of '+esc(NM)+', for the whole family'}</h3>
+  inn.innerHTML=head()+`<div class="vmplus"><p class="vpk">⭐ Vina Plus</p><h3>${PL&&PL.plus?'You are on Vina Plus':'More of '+esc(NM)+', for the whole family'}</h3>
   ${PL&&PL.plus?`<p class="vpn">Active until <b>${esc(dmy(PL.until))}</b>. Thank you for supporting Vidyavana! 🙏</p>`:''}
   <ul><li><b>The smarter model for every answer</b>, for deeper explanations and better question papers</li><li><b>${PL&&PL.daily>50?PL.daily:150} questions a day</b>, instead of 50</li><li><b>Longer answers</b> for notes, letters and projects</li><li>Learning on Vidyavana stays free for everyone. Plus helps keep it running.</li></ul>
   ${PL&&PL.pay?`<div class="vpb">${m?`<button type="button" data-pp="m"><b>${inr(m.rupees)}</b><span>for 1 month</span></button>`:''}${y?`<button type="button" data-pp="y"><b>${inr(y.rupees)}</b><span>for 1 year${m?` · save ${Math.max(0,Math.round(100-y.rupees/(m.rupees*12)*100))}%`:''}</span></button>`:''}</div>
-  <p class="vpf">Prices include GST. One-time payment, no auto-renewal${PL&&PL.plus?': paying again adds to your current end date':''}. Paid securely through Razorpay to Brahmi Global Services, which runs Vidyavana. See our <a href="refund.html" target="_blank" rel="noopener">refund policy</a>.</p>`:'<p class="vpf">Vidya Plus is opening soon.</p>'}
+  <p class="vpf">Prices include GST. One-time payment, no auto-renewal${PL&&PL.plus?': paying again adds to your current end date':''}. Paid securely through Razorpay to Brahmi Global Services, which runs Vidyavana. See our <a href="refund.html" target="_blank" rel="noopener">refund policy</a>.</p>`:'<p class="vpf">Vina Plus is opening soon.</p>'}
   <p class="vpe" id="vpE" role="alert" hidden></p><button type="button" class="vpback" id="vpBack">← Back to ${esc(NM)}</button></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vpBack').onclick=()=>{chat();};
   inn.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>plusBuy(b.dataset.pp,b))}
@@ -1706,7 +1708,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const rz=new window.Razorpay({key:o.key,amount:o.amount,currency:'INR',order_id:o.order,name:'Vidyavana',description:o.name,image:location.origin+'/img/logo-192.png',theme:{color:'#0f2a22'},
     modal:{ondismiss:()=>all.forEach(b=>b.disabled=false)},
     handler:async x=>{try{E.textContent='Confirming your payment…';E.hidden=false;const v=await plusCall('/pay/verify',{order_id:x.razorpay_order_id,payment_id:x.razorpay_payment_id,signature:x.razorpay_signature});await plusLoad(true);if(PL){PL.plus=v.plus;PL.until=v.until}
-     inn.innerHTML=head()+`<div class="vmplus"><p style="font-size:44px;margin:0">🎉</p><h3>Welcome to Vidya Plus!</h3><p class="vpn">Active until <b>${esc(dmy(v.until))}</b>. A receipt is sent to you by Razorpay.</p><button type="button" class="vpgo" id="vpGo">Start asking ${esc(NM)}</button></div>`;
+     inn.innerHTML=head()+`<div class="vmplus"><p style="font-size:44px;margin:0">🎉</p><h3>Welcome to Vina Plus!</h3><p class="vpn">Active until <b>${esc(dmy(v.until))}</b>. A receipt is sent to you by Razorpay.</p><button type="button" class="vpgo" id="vpGo">Start asking ${esc(NM)}</button></div>`;
      inn.querySelector('#vmX').onclick=close;inn.querySelector('#vpGo').onclick=()=>chat()}catch(e){fail({msg:(e&&e.msg)||'We could not confirm the payment. If money was taken, it will be added within a few minutes, or write to contact@vidyavanagurukul.in.'})}}});
    rz.on('payment.failed',r=>fail({msg:'Payment failed'+(r&&r.error&&r.error.description?': '+r.error.description:'')+'. No money was taken, or it will be returned by your bank.'}));rz.open()}
   catch(e){fail(e)}}
@@ -1719,7 +1721,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>openWith({text:b.dataset.vq,mode:b.dataset.vm,send:b.dataset.vq!=='📷'})));
  document.querySelectorAll('[data-vidya-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const q=f.querySelector('input'),t=q.value.trim();q.value='';openWith({text:t,send:!!t})}));
  document.querySelectorAll('[data-vidya-cam]').forEach(b=>b.addEventListener('click',()=>openWith({text:'📷'})));
- const hashOpen=()=>{if(location.hash==='#vidya'){history.replaceState(null,'',location.pathname+location.search);openWith()}};addEventListener('hashchange',hashOpen);setTimeout(hashOpen,600);
+ const hashOpen=()=>{if(location.hash==='#vidya'||location.hash==='#vina'){history.replaceState(null,'',location.pathname+location.search);openWith()}};addEventListener('hashchange',hashOpen);setTimeout(hashOpen,600);
  // phones: keep the chat exactly the visible height, so the keyboard never hides the typing box
  if(window.visualViewport){const fit=()=>{if(sh.hidden||innerWidth>599){inn.style.height='';return}const v=visualViewport;inn.style.height=Math.round(v.height)+'px';sh.style.top=Math.round(v.offsetTop)+'px';sh.style.bottom='auto';sh.style.height=Math.round(v.height)+'px';const L=inn.querySelector('#vmL');if(L&&document.activeElement&&document.activeElement.id==='vmQ')L.scrollTop=L.scrollHeight};
   visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);new MutationObserver(fit).observe(sh,{attributes:true,attributeFilter:['hidden']})}

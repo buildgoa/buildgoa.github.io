@@ -1,7 +1,7 @@
-# Switching on Vidya Plus (paid upgrade)
+# Switching on Vina Plus (paid upgrade)
 
 Everything is built and tested; it stays hidden until these steps are done.
-Vidya keeps working exactly as before until then.
+Vina keeps working exactly as before until then.
 
 ## 1. Razorpay (Sidhesh)
 1. Finish KYC for Brahmi Global Services in the Razorpay dashboard. Website: https://vidyavanagurukul.in

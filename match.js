@@ -1,5 +1,5 @@
 /* Vidyavana matchstick puzzles: a safe, built-in player.
-   Vidya (the AI) only describes a puzzle as text, e.g. <<<MATCH 6+4=4 | 1>>>;
+   Vina (the AI) only describes a puzzle as text, e.g. <<<MATCH 6+4=4 | 1>>>;
    this file draws it, lets the learner move sticks, and checks the answer itself.
    No AI-written code ever runs. Also makes the "Matchstick puzzle of the day". */
 (function () {
@@ -120,7 +120,7 @@
     const P = parse(eq);
     if (!P) { el.innerHTML = '<p class="note">This matchstick puzzle could not be shown.</p>'; return; }
     const sols = solve(P.cells, P.lit, n);
-    if (correct(read(P.cells, P.lit)) || !sols.length) { el.innerHTML = `<p class="note">Vidya made a matchstick puzzle that has no answer (${eq.replace(/</g, '')}). Ask for another one!</p>`; return; }
+    if (correct(read(P.cells, P.lit)) || !sols.length) { el.innerHTML = `<p class="note">Vina made a matchstick puzzle that has no answer (${eq.replace(/</g, '')}). Ask for another one!</p>`; return; }
     const X = geo(P.cells), VW = X[X.length - 1] + 0;
     let lit = new Set(P.lit), hand = null, moved = 0, done = false, hint = null;
     el.classList.add('mpz');

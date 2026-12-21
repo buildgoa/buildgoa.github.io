@@ -1,4 +1,4 @@
-/* Vidya: the AI helper of Vidyavana Online Gurukul.
+/* Vina: the AI helper of Vidyavana Online Gurukul.
    A Cloudflare Worker that sits between the website and the Claude API, so the API key never
    reaches a browser. It answers only signed-in Vidyavana families (checked with their Firebase
    sign-in token), keeps a daily limit per account, and stores no questions or answers.
@@ -6,8 +6,8 @@
    Cloudflare settings this Worker needs:
    - Secret  ANTHROPIC_API_KEY  : the key from platform.claude.com (paste it yourself)
    - KV namespace bound as  VM  : holds today's question counts (deleted after 2 days) and,
-                                   once Vidya Plus is switched on, each Plus member's end date
-   Vidya Plus (paid upgrade, off until these are set; see worker/SETUP-PLUS.md):
+                                   once Vina Plus is switched on, each Plus member's end date
+   Vina Plus (paid upgrade, off until these are set; see worker/SETUP-PLUS.md):
    - Secret  RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET  : API keys from the Razorpay dashboard (paste them yourself)
    - Secret  RAZORPAY_WEBHOOK_SECRET               : the secret you choose for the Razorpay webhook
    - Variable PLUS_MONTH_PAISE / PLUS_YEAR_PAISE    : prices in paise, GST included (19900 = Rs 199)
@@ -18,7 +18,7 @@ const MODEL = 'claude-haiku-5-5';        // quick, low-cost model for everyday q
 const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, teacher mode and each account's first questions of the day
 const STRONG_FIRST = 3;                 // how many of each account's first questions per day use the stronger model
 const DAILY = 50;          // questions per account per day
-const DAILY_PLUS = 150;    // questions per day for Vidya Plus members (stronger model for every answer)
+const DAILY_PLUS = 150;    // questions per day for Vina Plus members (stronger model for every answer)
 const MAX_Q = 500;         // characters in one question
 const MAX_TURNS = 12;      // earlier messages sent along for context
 
@@ -28,7 +28,7 @@ const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an a
 
 function system(grp, where, text, teach, mode, cls) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
-  return `You are Vidya, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website that teaches people of every age, children to grandparents, India's ancient knowledge.
+  return `You are Vina, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website that teaches people of every age, children to grandparents, India's ancient knowledge. Your name Vina (वीणा, said "Veena") is the instrument of Goddess Saraswati, the goddess of learning. If someone calls you Vidya, that was your earlier name; answer happily.
 
 You are an AI, not a human guru, teacher or person. If anyone asks, say so plainly. Never pretend to have a body, feelings, a family or a life outside this chat.
 
@@ -43,11 +43,11 @@ WHAT YOU CAN DO (say so confidently when asked; never claim you cannot do these)
 - Draw pictures, colouring pages and labelled diagrams (see PICTURES).
 - Write and translate in English, Hindi, Marathi, Konkani and many other languages.
 - Make printable worksheets, question papers, letters, applications and other documents.
-- Remember everything said earlier in this chat. Chats are saved in the person's Vidya account, so they can open them again.
+- Remember everything said earlier in this chat. Chats are saved in the person's Vina account, so they can open them again.
 What you cannot do: make real photographs or videos, speak aloud (the person can tap the microphone to speak to you), or open files other than photos.
 
 ABOUT YOU
-You are Vidya, made for Vidyavana and powered by Claude, an AI model made by Anthropic. If asked how you compare with other assistants such as Meta AI, ChatGPT or Gemini, answer confidently, specifically and honestly, and never criticise them. Your strengths: you run on one of the world's leading AI models; you teach step by step instead of only giving answers; you know Indian syllabuses (CBSE, ICSE and state boards) and India's knowledge traditions; teachers get ready-to-print worksheets and question papers with answer keys; you are safe for children and show no ads; and you can read photos, search the web and draw diagrams. Do not claim to be better at everything.
+You are Vina, made for Vidyavana and powered by Claude, an AI model made by Anthropic. If asked how you compare with other assistants such as Meta AI, ChatGPT or Gemini, answer confidently, specifically and honestly, and never criticise them. Your strengths: you run on one of the world's leading AI models; you teach step by step instead of only giving answers; you know Indian syllabuses (CBSE, ICSE and state boards) and India's knowledge traditions; teachers get ready-to-print worksheets and question papers with answer keys; you are safe for children and show no ads; and you can read photos, search the web and draw diagrams. Do not claim to be better at everything.
 
 WHAT YOU HELP WITH
 You are a helpful assistant for the whole family, not only for Vidyavana's lessons. Help with almost anything a learner, parent or teacher might ask, for example:
@@ -158,11 +158,11 @@ async function hmac(secret, msg) {
 }
 const same = (a, b) => { a = String(a || ''); b = String(b || ''); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
-/* ---------- Vidya Plus (Razorpay) ---------- */
+/* ---------- Vina Plus (Razorpay) ---------- */
 function plans(env) {
   const P = {};
-  if (+env.PLUS_MONTH_PAISE > 0) P.m = { days: 30, paise: +env.PLUS_MONTH_PAISE, name: 'Vidya Plus, 1 month' };
-  if (+env.PLUS_YEAR_PAISE > 0) P.y = { days: 365, paise: +env.PLUS_YEAR_PAISE, name: 'Vidya Plus, 1 year' };
+  if (+env.PLUS_MONTH_PAISE > 0) P.m = { days: 30, paise: +env.PLUS_MONTH_PAISE, name: 'Vina Plus, 1 month' };
+  if (+env.PLUS_YEAR_PAISE > 0) P.y = { days: 365, paise: +env.PLUS_YEAR_PAISE, name: 'Vina Plus, 1 year' };
   return P;
 }
 const payOn = env => !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET && Object.keys(plans(env)).length);
@@ -184,7 +184,7 @@ async function payRoutes(path, req, env, h, user) {
     const P = plans(env);
     return json({ plus, until, left: (plus ? DAILY_PLUS : DAILY) - used, daily: plus ? DAILY_PLUS : DAILY, pay: payOn(env), plans: Object.fromEntries(Object.entries(P).map(([k, v]) => [k, { rupees: v.paise / 100, days: v.days }])) }, 200, h);
   }
-  if (!payOn(env)) return json({ error: 'Vidya Plus is not open yet.' }, 503, h);
+  if (!payOn(env)) return json({ error: 'Vina Plus is not open yet.' }, 503, h);
   let b = {}; try { b = await req.json(); } catch (e) {}
   if (path === '/pay/order') {
     const P = plans(env)[b.plan]; if (!P) return json({ error: 'Please choose a plan.' }, 400, h);
@@ -223,12 +223,12 @@ export default {
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (path === '/pay/hook' && req.method === 'POST') return payHook(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (req.method !== 'POST') return json({ error: 'Vidya only answers questions sent from vidyavanagurukul.in.' }, 405, h);
+    if (req.method !== 'POST') return json({ error: 'Vina only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
 
     let user;
     try { user = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); }
-    catch (e) { return json({ error: 'Please sign in again to ask Vidya.', code: 'auth' }, 401, h); }
+    catch (e) { return json({ error: 'Please sign in again to ask Vina.', code: 'auth' }, 401, h); }
     if (path !== '/') return payRoutes(path, req, env, h, user);
 
     let body;
@@ -245,7 +245,7 @@ export default {
     const day = today(), uk = `d:${day}:${user.sub}`;
     const used = Number(await env.VM.get(uk)) || 0;
     const plus = payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = plus ? DAILY_PLUS : DAILY;
-    if (used >= LIM) return json({ error: `You have asked ${LIM} questions today. Vidya will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
+    if (used >= LIM) return json({ error: `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
 
     const img = body.image;
     if (img) {
@@ -274,8 +274,8 @@ export default {
     try {
       r = await call(true);
       if (r.status === 400) r = await call(false); // if web search is ever unavailable, answer without it
-    } catch (e) { return json({ error: 'Vidya could not be reached. Please try again.' }, 502, h); }
-    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vidya is busy. Please try again in a minute.' : 'Vidya could not answer just now. Please try again.' }, 502, h);
+    } catch (e) { return json({ error: 'Vina could not be reached. Please try again.' }, 502, h); }
+    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vina is busy. Please try again in a minute.' : 'Vina could not answer just now. Please try again.' }, 502, h);
 
     ctx.waitUntil(env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }));
 
@@ -292,7 +292,7 @@ export default {
           let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
           if (ev.type === 'content_block_start' && ev.content_block && ev.content_block.type === 'server_tool_use') ctl.enqueue(enc.encode('\u0001S\u0001'));
           if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) { sent = true; ctl.enqueue(enc.encode(ev.delta.text)); }
-          else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vidya was interrupted. Please ask again.)'));
+          else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vina was interrupted. Please ask again.)'));
         }
       },
       flush(ctl) { if (!sent) ctl.enqueue(enc.encode('I am not able to answer that one. Shall we try another question?')); }

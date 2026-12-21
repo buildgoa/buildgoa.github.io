@@ -15,7 +15,7 @@ const STDS = ['', 'Nursery / KG', 'Std 1', 'Std 2', 'Std 3', 'Std 4', 'Std 5', '
 const BOARDS = ['', 'CBSE', 'ICSE / ISC', 'Goa Board', 'Maharashtra State Board', 'Karnataka State Board', 'Other state board', 'IB / IGCSE', 'Other'];
 const clsFields = (c, p) => `<div class="acls"><div><label for="${p}s">Class <span class="note">(optional)</span></label><select id="${p}s">${STDS.map(x => `<option value="${esc(x)}"${x === (c.std || '') ? ' selected' : ''}>${x ? esc(x) : 'Choose…'}</option>`).join('')}</select></div>
       <div><label for="${p}b">Board <span class="note">(optional)</span></label><select id="${p}b">${BOARDS.map(x => `<option value="${esc(x)}"${x === (c.board || '') ? ' selected' : ''}>${x ? esc(x) : 'Choose…'}</option>`).join('')}</select></div></div>
-      <p class="note" style="margin:6px 0 0">Vidya uses this to match answers and question papers to the syllabus.</p>`;
+      <p class="note" style="margin:6px 0 0">Vina uses this to match answers and question papers to the syllabus.</p>`;
 const clsVal = p => ({ std: STDS.includes($(p + 's').value) ? $(p + 's').value : '', board: BOARDS.includes($(p + 'b').value) ? $(p + 'b').value : '' });
 const clsLabel = c => [c.std, c.board].filter(x => x && x !== 'Not in school').join(' · ');
 const CONSENT_VERSION = '1';
@@ -113,7 +113,7 @@ async function boot() {
       <form id="aAf"><label for="aKn">First name</label><input id="aKn" required maxlength="30">
       <label for="aKg">Age group</label><select id="aKg">${GRPS.map(g => `<option>${g}</option>`).join('')}</select>
       <button class="abtn2" style="margin-top:12px">Add learner</button></form></details>
-      ${list.length ? `<button class="abtn2 aact" id="aAct">📊 What we asked Vidya</button>` : ''}
+      ${list.length ? `<button class="abtn2 aact" id="aAct">📊 What we asked Vina</button>` : ''}
       <p id="aMsg" class="amsg" role="status"></p>
       <div class="afoot"><span class="note">${esc(user.email || user.phoneNumber || '')}${isAdmin() ? ' · Acharya' : guru ? ' · Guru' : ''}</span><span><button class="linkbtn" id="aData">Your data and rights</button> · <button class="linkbtn" id="aOut">Sign out</button></span></div>`);
     wireX(); $('aOut').onclick = () => out(); $('aData').onclick = rightsView; if ($('aAct')) $('aAct').onclick = () => activityView();
@@ -124,10 +124,10 @@ async function boot() {
       const next = Object.assign({}, parent, { children: kids().concat([c]) }); msg('Saving…');
       try { await F.setDoc(F.doc(fs, 'parents', user.uid), next); parent = next; const a0 = LS.get('vv-active'); pick(c.id, !(a0 && a0.uid === user.uid)); } catch (er) { msg('Could not save. Please check your connection.', 1); } };
   }
-  // Parent view: what each learner in the family asked Vidya (from their saved chats, which belong to this account only)
+  // Parent view: what each learner in the family asked Vina (from their saved chats, which belong to this account only)
   let actCache = null;
   async function activityView(who) {
-    open(head('What we asked Vidya', 'Each learner’s chats with Vidya, newest first. Use it to see what your child is learning and where they need help.') + '<div id="aActB"><p class="note">Loading…</p></div><div class="afoot"><button class="linkbtn" id="aBack">← Back</button></div>');
+    open(head('What we asked Vina', 'Each learner’s chats with Vina, newest first. Use it to see what your child is learning and where they need help.') + '<div id="aActB"><p class="note">Loading…</p></div><div class="afoot"><button class="linkbtn" id="aBack">← Back</button></div>');
     wireX(); $('aBack').onclick = () => who ? activityView() : learnersView();
     const box = $('aActB');
     try { if (!actCache) { const q = await F.getDocs(F.query(F.collection(fs, 'vmChats'), F.where('parent', '==', user.uid))); actCache = q.docs.map(d => Object.assign({ key: d.id }, d.data())).filter(d => Array.isArray(d.msgs)).sort((a, b) => (b.at || 0) - (a.at || 0)); } }
@@ -138,10 +138,10 @@ async function boot() {
     if (who) {
       const d = actCache.find(x => x.key === who); if (!d) return activityView();
       const plain = t => esc(String(t || '').replace(/<<<SVG[\s\S]*?SVG>>>/g, '[a diagram]').replace(/<<<DOC\s*|\s*DOC>>>/g, '').replace(/\\[()\[\]]/g, '').replace(/\*\*/g, '')).replace(/\n/g, '<br>');
-      box.innerHTML = `<p class="note">${esc(MN[d.mode] || '')} mode · ${esc(when(d.at))}</p><div class="actlog">${d.msgs.map(m => `<div class="actm ${m.role === 'user' ? 'u' : 'a'}"><b>${m.role === 'user' ? 'Asked' : 'Vidya'}</b><p>${m.ph ? '📷 (a photo) ' : ''}${plain(m.content)}</p></div>`).join('')}</div>`;
+      box.innerHTML = `<p class="note">${esc(MN[d.mode] || '')} mode · ${esc(when(d.at))}</p><div class="actlog">${d.msgs.map(m => `<div class="actm ${m.role === 'user' ? 'u' : 'a'}"><b>${m.role === 'user' ? 'Asked' : 'Vina'}</b><p>${m.ph ? '📷 (a photo) ' : ''}${plain(m.content)}</p></div>`).join('')}</div>`;
       return;
     }
-    if (!actCache.length) { box.innerHTML = '<p class="note">No chats with Vidya yet. When anyone in the family asks Vidya something, it appears here.</p>'; return; }
+    if (!actCache.length) { box.innerHTML = '<p class="note">No chats with Vina yet. When anyone in the family asks Vina something, it appears here.</p>'; return; }
     box.innerHTML = kids().map(c => {
       const mine = actCache.filter(d => d.who === user.uid + '_' + c.id), week = mine.filter(d => (d.at || 0) > wk);
       return `<section class="actk"><h3>${esc(c.name)} <span class="note">${esc(clsLabel(c))}</span></h3>
@@ -205,7 +205,7 @@ async function boot() {
   }
   async function out() { clearLocal(); LS.del('vv-active'); LS.del('vv-auth'); try { await A.signOut(auth); } catch (e) {} location.reload(); }
   function delView() {
-    open(head('Delete account and data?', 'This permanently erases your account, every learner’s progress, results, guru feedback and saved Vidya chats. It cannot be undone.') + `
+    open(head('Delete account and data?', 'This permanently erases your account, every learner’s progress, results, guru feedback and saved Vina chats. It cannot be undone.') + `
       <button class="abtn2 dangerbg" id="aDy">Yes, delete everything</button> <button class="ghost" id="aDn">Cancel</button><p id="aMsg" class="amsg" role="status"></p>`);
     wireX(); $('aDn').onclick = () => learnersView();
     $('aDy').onclick = async () => { msg('Deleting…');
