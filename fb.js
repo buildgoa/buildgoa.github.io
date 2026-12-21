@@ -24,8 +24,11 @@ if (!configured) done(null);
 else boot().catch(err => { console.error('Vidyavana cloud failed to start', err); done(null); });
 
 async function boot() {
-  const [{ initializeApp }, A, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js')]);
-  const app = initializeApp(CFG.firebase), auth = A.getAuth(app), fs = F.getFirestore(app);
+  const [{ initializeApp }, A, F, AC] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js'), CFG.appCheckKey ? import(B + 'firebase-app-check.js').catch(() => null) : null]);
+  const app = initializeApp(CFG.firebase);
+  // App Check: proves requests come from the real Vidyavana website (invisible to users; no puzzles)
+  if (AC && CFG.appCheckKey) { try { AC.initializeAppCheck(app, { provider: new AC.ReCaptchaEnterpriseProvider(CFG.appCheckKey), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn('App Check not started', e); } }
+  const auth = A.getAuth(app), fs = F.getFirestore(app);
   try { auth.languageCode = 'en'; } catch (e) {}
   const admins = (CFG.admins || []).map(e => String(e).toLowerCase());
   let user = null, parent = null, guru = null, resolved = false;

@@ -10,6 +10,7 @@ window.VV_CONFIG = {
   paywall: false,                         // false = everything free during launch. true = parts 2-4, live classes and batch videos need enrollment
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
+  appCheckKey: '6LfDEk0uAAAAAHhbCCRa-e5gGbICTxqOfiBeWZsQ',   // public reCAPTCHA (Fraud Defense) site key for Firebase App Check; safe to publish
   plus: false,                            // Vidya Plus upgrade screen. Turn on (true) only after Razorpay KYC is approved and the Worker has its keys and prices (see worker/SETUP-PLUS.md)
   ai: { name: 'Vidya', url: 'https://vidya.vidyavana.workers.dev/' },  // Vidya, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
   firebase: {                             // paste the firebaseConfig values from the Firebase console
@@ -32,7 +33,7 @@ window.VV_CONFIG = {
   window.VV_CLOUD_READY = new Promise(function (r) { resolve = r; window.__vvCloudResolve = r; });
   function load() {
     if (loading) return; loading = true;
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=13';
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=14';
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
     setTimeout(function () { resolve(null); }, 20000); // never leave the page waiting if Firebase can't load
