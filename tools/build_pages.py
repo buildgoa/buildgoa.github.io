@@ -18,6 +18,26 @@ S = {}
 for m in re.finditer(r"^ (\w+):\{n:'([^']*)',d:'([^']*)',k:'(\w+)',p:'([^']*)'\}", app, re.M):
     S[m.group(1)] = dict(n=m.group(2).replace("\\'", "'"), d=m.group(3), k=m.group(4), p=m.group(5).replace("\\'", "'"))
 assert len(S) == 15, len(S)
+
+# hand-written titles and descriptions for each subject's main page (search results show these)
+SEO = {
+ 'veda': ('Veda Path: Chanting & Memory | Vidyavana', 'Explore Vedic chanting, memory techniques and traditional ritual with 8 free video lessons, worked examples and a quiz in Veda Kula.'),
+ 'sanskrit': ('Sanskrit & Vyakarana Online | Vidyavana', 'Learn Sanskrit language, grammar and the sound of words with 8 free video lessons, key ideas and quizzes at Vidyavana Online Gurukul.'),
+ 'dharma': ('Dharma Shastra: Ethics & Duty | Vidyavana', 'Study duty, ethics, law and the stages of life in Dharma Shastra with 8 free video lessons and interactive quizzes in Veda Kula.'),
+ 'sangeeta': ('Sangeeta: Swara, Raga & Tala | Vidyavana', 'Discover classical Indian music rooted in the Samaveda (swara, raga and tala) through 8 free video lessons and quizzes in Kala Kula.'),
+ 'natya': ('Natya: Dance, Drama & Rasa | Vidyavana', 'Learn classical Indian dance, drama and the theory of rasa with 8 free video lessons, key concepts and quizzes at Vidyavana.'),
+ 'kavya': ('Kavya: Sanskrit & Indian Poetry | Vidyavana', 'Explore Indian poetry and literature from Valmiki to Kalidasa with 8 free video lessons, worked examples and quizzes in Kala Kula.'),
+ 'vastu': ('Vastu & Shilpa: Architecture & Craft | Vidyavana', 'Study traditional Indian architecture, sculpture, metalwork and crafts with 8 free video lessons and quizzes at Vidyavana Gurukul.'),
+ 'ganita': ('Vedic Ganita: Fast Mental Maths | Vidyavana', 'Master fast mental maths and number puzzles with 8 free Vedic Ganita video lessons, worked examples and quizzes in Ganita Kula.'),
+ 'jyotisha': ('Jyotisha: Ancient Indian Astronomy | Vidyavana', 'Explore the Sun, Moon and nakshatras in Jyotisha (ancient Indian astronomy) with 8 free video lessons and quizzes in Ganita Kula.'),
+ 'darshana': ('Darshana & Tarka: Philosophy & Logic | Vidyavana', 'Learn Indian philosophy, logic and the art of debate with 8 free video lessons, key ideas and quizzes in Darshana Kula.'),
+ 'itihasa': ('Itihasa: Indian Epics & Lessons | Vidyavana', "Discover India's great epics, their heroes and timeless lessons with 8 free video lessons and quizzes in Darshana Kula at Vidyavana."),
+ 'ayurveda': ('Ayurveda: Herbs, Doshas & Living | Vidyavana', 'Learn the traditional ideas of herbs, doshas and healthy living with 8 free Ayurveda video lessons and quizzes in Ayu Kula.'),
+ 'yoga': ('Yoga & Dhyana: Asana & Breath | Vidyavana', 'Explore asana, breathwork and stilling the mind with 8 free Yoga & Dhyana video lessons and quizzes in Ayu Kula at Vidyavana.'),
+ 'dhanurveda': ('Dhanurveda: Archery & Martial Arts | Vidyavana', 'Study traditional archery, martial arts and physical training with 8 free Dhanurveda video lessons and quizzes in Kshatra Kula.'),
+ 'artha': ('Arthashastra & Niti: Strategy & Ethics | Vidyavana', 'Learn classical Indian economics, statecraft and leadership with 8 free video lessons and quizzes in Kshatra Kula at Vidyavana.'),
+}
+assert set(SEO) == set(S), set(S) ^ set(SEO)
 KN = {'veda': 'Veda Kula', 'kala': 'Kala Kula', 'ganita': 'Ganita Kula', 'darshana': 'Darshana Kula', 'ayu': 'Ayu Kula', 'kshatra': 'Kshatra Kula'}
 vm = re.search(r'LESSON_VIDS=(\{.*?\});', app, re.S)
 VIDS = json.loads(vm.group(1)) if vm else {}
@@ -60,7 +80,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <meta property="og:url" content="{url}"><meta property="og:image" content="{B}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f2a22">
-<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
 <link rel="stylesheet" href="{up}library/lib.css?v=2">
@@ -159,7 +179,7 @@ def part(sid, p):
 rows = ''
 for sid, s in S.items():
     rows += f'<li><a href="{sid}/"><b>{E(s["n"])}</b> <span class="dv" lang="sa">{E(s["d"])}</span><br>{E(s["p"])}</a></li>'
-page('subjects/', 'Fifteen subjects of Indian knowledge for children: free lessons | Vidyavana',
+page('subjects/', 'Fifteen subjects of Indian knowledge: free lessons for all ages | Vidyavana',
      'Free illustrated lessons in 15 traditional Indian subjects: Vedas, Sanskrit, Dharma, Sangeeta, Natya, Kavya, Vastu, Vedic maths, Jyotisha, Darshana, Itihasa, Ayurveda, Yoga, Dhanurveda and Arthashastra.',
      [('Home', ''), ('Subjects', 'subjects/')],
      f'''<h1>Fifteen subjects of the ashram</h1>
@@ -210,7 +230,8 @@ for sid, s in S.items():
 <h2>All parts of {E(s["n"])}</h2><ol class="plist">{plist.replace('href="./"', f'href="{"./" if p == 1 else "../"}"').replace('href="part-', f'href="{"" if p == 1 else "../"}part-')}</ol>'''
         crumbs = [('Home', ''), ('Subjects', 'subjects/'), (s['n'], f'subjects/{sid}/')] + ([] if p == 1 else [(f'Part {p}', here)])
         desc = clip(f'{s["n"]} for children and beginners, part {p}: ' + ' '.join(intro))
-        page(here, f'{title_txt} – {s["n"]} lesson for children | Vidyavana' if p > 1 else f'{s["n"]} ({s["d"]}) for children: free lessons | Vidyavana',
+        if p == 1: desc = SEO[sid][1]
+        page(here, f'{title_txt} – {s["n"]} lesson for children | Vidyavana' if p > 1 else SEO[sid][0],
              desc, crumbs, body, kind='LearningResource')
 
 # ================= Stories =================
