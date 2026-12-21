@@ -283,7 +283,8 @@ export default {
 
     // pass the answer on word by word as plain text, so it appears while it is being written
     const enc = new TextEncoder(), dec = new TextDecoder();
-    let buf = '', sent = false;
+    let buf = '', sent = false, stop = '';
+    const textOf = sse => sse.split('\n').map(l => { try { const e = JSON.parse(l.trim().slice(5)); return e.type === 'content_block_delta' && e.delta && e.delta.type === 'text_delta' ? e.delta.text : ''; } catch (x) { return ''; } }).join('');
     const out = r.body.pipeThrough(new TransformStream({
       transform(chunk, ctl) {
         buf += dec.decode(chunk, { stream: true });
@@ -294,10 +295,16 @@ export default {
           let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
           if (ev.type === 'content_block_start' && ev.content_block && ev.content_block.type === 'server_tool_use') ctl.enqueue(enc.encode('\u0001S\u0001'));
           if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta' && ev.delta.text) { sent = true; ctl.enqueue(enc.encode(ev.delta.text)); }
+          else if (ev.type === 'message_delta' && ev.delta && ev.delta.stop_reason) stop = ev.delta.stop_reason;
           else if (ev.type === 'error') ctl.enqueue(enc.encode((sent ? '\n\n' : '') + '(Vina was interrupted. Please ask again.)'));
         }
       },
-      flush(ctl) { if (!sent) ctl.enqueue(enc.encode('I am not able to answer that one. Shall we try another question?')); }
+      // safety net: if the first try produced no words (for example it paused after a web search), ask once more without web search
+      async flush(ctl) {
+        if (sent) return;
+        try { const r2 = await call(false); const t = r2.ok ? textOf(await r2.text()) : ''; if (t.trim()) { ctl.enqueue(enc.encode(t)); return; } } catch (e) {}
+        ctl.enqueue(enc.encode('Sorry, I could not answer that just now. Please tap "Ask again".' + (stop ? ` (${stop})` : '')));
+      }
     }));
     return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus' } });
   }
