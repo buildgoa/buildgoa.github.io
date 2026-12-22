@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /PROJECT-NOTES.md
 Allow: /
 
 Sitemap: https://vidyavanagurukul.in/sitemap.xml
