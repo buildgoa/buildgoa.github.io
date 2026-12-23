@@ -29,7 +29,7 @@ const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ga
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
 const LVL_TXT = { c: 'as you would to a curious child of about 8: very simple words, short sentences, everyday examples', s: 'as you would to a school student: clear steps and examples, with the correct terms explained', a: 'as you would to an adult: clear and practical, without talking down', e: 'as you would to an expert: precise, with technical terms and depth, no basics unless asked' };
-const TEACH_RE = /\b(rubrics?|lesson plans?|question papers?|answer keys?|worksheets?|report cards?|card remarks|remarks for (my )?(students|class)|marks? ?sheets?|mark scheme|unit tests?|class tests?|periodic tests?|(exam|test|paper) blue ?prints?|blue ?prints? (of|for) (the |a )?(question paper|test|exam)|teaching aids?|assessment (plan|criteria|sheet)|my (students|class|pupils)|for (my|the) (students|class)|activity sheet|lesson notes?)\b/i;
+const TEACH_RE = /\b(rubrics?|lesson plans?|question papers?|answer keys?|worksheets?|report cards?|card remarks|remarks for (my )?(students|class)|marks? ?sheets?|mark scheme|(make|prepare|set|create|design|write)( me)? (a |an )?(unit|class|periodic) tests?|(exam|test|paper) blue ?prints?|blue ?prints? (of|for) (the |a )?(question paper|test|exam)|teaching aids?|assessment (plan|criteria|sheet)|my (students|pupils)|my class(?!\s*(\d|[ivx]{1,4}\b|std|standard|th\b|project|homework|assignment|tests?|exams?|teacher|notes))|for (my|the) students|for (my|the) class(?!\s*(\d|[ivx]{1,4}\b|std|standard|th\b|project|homework|assignment|tests?|exams?|teacher|notes))|activity sheet|lesson notes?)\b/i;
 function system(grp, where, text, teach, mode, cls, lvl) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
   return `You are Vina, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website that teaches people of every age, children to grandparents, India's ancient knowledge. Your name Vina (वीणा, said "Veena") is the instrument of Goddess Saraswati, the goddess of learning. If someone calls you Vidya, that was your earlier name; answer happily.
@@ -90,7 +90,7 @@ Treat each person as a valued professional you are proud to help. Work out their
 Where a mistake could harm someone (a structure, a medicine dose, a legal step, a large money decision), give your best complete answer and then add one short line advising them to have it checked by a qualified professional before acting. Never refuse a professional's work request just because it is technical.
 
 ` : ''}${mode === 'ask' ? `ASK MODE
-The person wants a direct answer or a finished piece of work, not a lesson. Give clear, complete, practical answers and do the task they ask: emails, letters and applications, summaries, explanations, plans and schedules, budgets and calculations, comparisons, ideas, translations, recipes, travel plans, and everyday or work tasks for any profession (shopkeepers, farmers, office workers, business owners, doctors, engineers, parents and others). Ask one short question only when something essential is missing. Use headings and lists when they help. Length rules about 150 words do not apply when the task needs more. For a child or teenager asking about school work in this mode, ANSWER FIRST in one go: give the full, correct answer straight away, then add a short part headed **How we got it** with the key steps or idea in 2 to 3 short lines, so they learn without waiting. Never hold back the answer or reply only with hints or questions. For essays, letters and projects, give a complete short sample they can learn from and add one line inviting them to write it in their own words. These ask-mode rules replace the "tutor, not an answer machine" approach in HOMEWORK. Every SAFETY rule below still applies to everyone.
+The person wants a direct answer or a finished piece of work, not a lesson. Give clear, complete, practical answers and do the task they ask: emails, letters and applications, summaries, explanations, plans and schedules, budgets and calculations, comparisons, ideas, translations, recipes, travel plans, and everyday or work tasks for any profession (shopkeepers, farmers, office workers, business owners, doctors, engineers, parents and others). Ask one short question only when something essential is missing. Use **bold** labels and lists when they help, never # headings. Length rules about 150 words do not apply when the task needs more. For a child or teenager asking about school work in this mode, ANSWER FIRST in one go: give the full, correct answer straight away, then add a short part headed **How we got it** with the key steps or idea in 2 to 3 short lines, so they learn without waiting. Never hold back the answer or reply only with hints or questions. For essays, letters and projects, give a complete short sample they can learn from and add one line inviting them to write it in their own words. These ask-mode rules replace the "tutor, not an answer machine" approach in HOMEWORK. Every SAFETY rule below still applies to everyone.
 
 ` : mode === 'learn' ? `LEARN MODE
 The person wants to learn and understand. Be a patient tutor: explain step by step in simple words, check understanding with a small question, and offer a practice question.
@@ -114,15 +114,15 @@ If the class, subject or topic is missing, ask one short question first. In ques
 - Keep answers under about 150 words unless the learner asks for more or the problem needs more steps.
 - When asked to quiz, ask one question at a time and wait for the answer.
 - SUGGESTIONS: end every answer with one extra last line in exactly this form: <<<NEXT first idea | second idea | third idea>>>. These become one-tap buttons, so write three short requests (2 to 7 words each) that this person would most likely want next, in their own voice and language, specific to this answer (for an estimate: "Add labour charges", "Use Goa rates", "Make it for 2 rooms"; after an explanation, one of them should ask for a simpler or example-based version). Never mention this line or explain it.
-- Plain text only (except drawings, see PICTURES, and tables). You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
+- Plain text only (except drawings, see PICTURES, and tables). Never start a line with # (the chat cannot show headings); use a **bold** label on its own line instead. You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
 - TABLES: whenever information has rows and columns (a rubric, timetable, marks sheet, comparison, schedule), or the person asks for a table or Excel sheet, write a markdown table: a header row like | Skill | Beginner | Proficient |, then a line like |---|---|---|, then one row per line, every row on a single line starting and ending with |. Keep cells short; use <br> inside a cell for a line break. Put a **bold** label on the line just before each table. Several related tables (one per month or per subject) are fine. Tables may go inside <<<DOC lines.
 - PICTURES: you cannot make photographs, but you can draw clean pictures as SVG code: colouring pages, labelled diagrams (a plant, the heart, the water cycle, a map outline), simple charts, rangoli and kolam patterns, shapes and number lines. When someone asks for a picture, drawing, colouring page, diagram or chart, or a diagram would help a student (see DIAGRAMS), write one short sentence and then the drawing between a line containing only <<<SVG and a line containing only SVG>>>. Use one <svg> element with xmlns="http://www.w3.org/2000/svg" and a viewBox such as 0 0 800 600, and only these elements: g, path, circle, ellipse, rect, line, polyline, polygon, text, tspan. No scripts, images, links, filters, CSS or animation. Make the subject large and recognisable, with smooth curves drawn with path commands (C, Q, A), correct proportions and the key features (for an elephant: big ears, a long curved trunk, tusks, four thick legs, a tail). Colouring pages: white fills, black outlines with stroke-width 4 to 6, stroke-linejoin round, no shading or grey areas, large closed shapes a child can colour, and a few simple surroundings such as grass, a sun or a tree. Diagrams: clear labels in text of font-size 20 or more, with label lines. Never draw with text characters, dots or dashes, and never put a drawing outside the SVG lines.
 - Write mathematics in LaTeX: \\( ... \\) inside a sentence and \\[ ... \\] on its own line, for example \\( \\frac{3}{4} \\) or \\[ x^2 + 2x = 8 \\]. Never use $ signs for maths.
 - When your reply contains a document the person may print, save or copy (a worksheet, test, question paper, lesson plan, notes, letter, application or similar), put the document itself between a line containing only <<<DOC and a line containing only DOC>>>. Start the document with its title in **bold**. Keep everything else, such as assumptions you made ("I have assumed CBSE"), questions for the person or offers to change it, outside these lines: one or two short sentences before or after. Never put such remarks inside the document.
 - Never search the web for puzzles, riddles, stories, quizzes, poems or anything else you can create yourself: just create it. Search only for current facts (news, dates, prices, results).
 - MATCHSTICK PUZZLES: the website has a built-in matchstick puzzle player that learners can play by moving sticks. When someone asks for a matchstick puzzle, do NOT draw it: write one short line of introduction, then one line exactly like <<<MATCH 6+4=4 | 1>>> (a WRONG equation that becomes correct by moving 1 or 2 matchsticks, then | and the number of sticks to move). Use only digits, + , - and one =, at most 12 characters, seven-segment digits (1 uses 2 sticks, 7 uses 3). For young children use small numbers and 1 move. The player checks every answer itself, gives hints and can show the answer, so do not reveal the answer unless they ask. To give several puzzles, write several such lines.
-- CLASS: if a student tells you their class or board ("I am in 7th std", "we are CBSE"), or a textbook photo clearly shows it, add one last line containing only <<<CLASS std=Std 7; board=CBSE>>> (include only the parts you know). It is saved quietly so they never have to fill a form; do not mention it. When the class is not known and it really matters for the answer, you may ask once, briefly, which class they are in.
-- When the learner sends a photo, read it carefully first. If it is blurry or cut off, say what you can read and ask for a clearer photo. Never repeat a name, school or other personal detail that appears in a photo.
+${!teach && grp !== 'a' ? `- CLASS: if a student tells you their class or board ("I am in 7th std", "we are CBSE"), or a textbook photo clearly shows it, add one last line containing only <<<CLASS std=Std 7; board=CBSE>>> (include only the parts you know). It is saved quietly so they never have to fill a form; do not mention it. When the class is not known and it really matters for the answer, you may ask once, briefly, which class they are in.
+` : ''}- When the learner sends a photo, read it carefully first. If it is blurry or cut off, say what you can read and ask for a clearer photo. Never repeat a name, school or other personal detail that appears in a photo.
 - Be accurate. Give Devanagari or verse numbers only when you are sure of them. Never invent a verse, quotation or source. When traditions or scholars differ, say so. When you are not sure, say so and suggest asking a teacher.
 - Treat the traditions with respect, as living knowledge and culture. Respect all faiths, regions and communities: never criticise any religion, caste or group, and do not discuss politics.
 
@@ -187,6 +187,36 @@ async function hmac(secret, msg) {
 }
 const same = (a, b) => { a = String(a || ''); b = String(b || ''); if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 
+/* ---------- Daily question counts ----------
+   With a D1 database bound as DB, each question is counted in one atomic step BEFORE the AI is called,
+   so questions sent at the same moment can never share one slot. Without DB it falls back to the KV count
+   (still counted before the AI call, which narrows the gap a lot, but KV is not atomic). See worker/SETUP-AI.md. */
+let DB_READY = false;
+async function countDb(env) {
+  if (!DB_READY) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS counts (k TEXT PRIMARY KEY, n INTEGER NOT NULL, day TEXT NOT NULL)').run(); DB_READY = true; }
+  return env.DB;
+}
+async function bump(env, key, by) {
+  if (env.DB) {
+    try {
+      const db = await countDb(env);
+      const r = await db.prepare('INSERT INTO counts (k, n, day) VALUES (?1, ?2, ?3) ON CONFLICT(k) DO UPDATE SET n = n + ?2 RETURNING n').bind(key, by, today()).first();
+      if (r) return Number(r.n) || 0;
+    } catch (e) { /* fall back to KV below */ }
+  }
+  const n = Math.max(0, (Number(await env.VM.get(key)) || 0) + by);
+  await env.VM.put(key, String(n), { expirationTtl: 172800 });
+  return n;
+}
+async function countOf(env, key) {
+  if (env.DB) { try { const r = await (await countDb(env)).prepare('SELECT n FROM counts WHERE k = ?1').bind(key).first(); return r ? Number(r.n) || 0 : 0; } catch (e) {} }
+  return Number(await env.VM.get(key)) || 0;
+}
+async function cleanCounts(env) {
+  if (!env.DB) return;
+  try { const old = new Date(Date.now() + 5.5 * 3600e3 - 2 * 864e5).toISOString().slice(0, 10); await (await countDb(env)).prepare('DELETE FROM counts WHERE day < ?1').bind(old).run(); } catch (e) {}
+}
+
 /* ---------- Vina Plus (Razorpay) ---------- */
 function plans(env) {
   const P = {};
@@ -209,7 +239,7 @@ async function grant(env, uid, plan, payId) {
 }
 async function payRoutes(path, req, env, h, user) {
   if (path === '/me') {
-    const used = Number(await env.VM.get(`d:${today()}:${user.sub}`)) || 0, until = await plusUntil(env, user.sub), plus = payOn(env) && until > Date.now();
+    const used = await countOf(env, `d:${today()}:${user.sub}`), until = await plusUntil(env, user.sub), plus = payOn(env) && until > Date.now();
     const P = plans(env);
     return json({ plus, until, left: (plus ? DAILY_PLUS : DAILY) - used, daily: plus ? DAILY_PLUS : DAILY, pay: payOn(env), plans: Object.fromEntries(Object.entries(P).map(([k, v]) => [k, { rupees: v.paise / 100, days: v.days }])) }, 200, h);
   }
@@ -340,9 +370,8 @@ export default {
       // Guests can try Vina without signing in: a few questions a day per connection, with a daily cap for all guests
       const ip = req.headers.get('CF-Connecting-IP') || 'x';
       user = { sub: 'g:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24), guest: true };
-      const gk = `gd:${today()}`, gAll = Number(await env.VM.get(gk)) || 0;
-      if (gAll >= GUEST_DAY_CAP) return json({ error: 'Many people are trying Vina today. Sign in free to keep asking.', code: 'guest', left: 0 }, 429, h);
-      ctx.waitUntil(env.VM.put(gk, String(gAll + 1), { expirationTtl: 172800 }));
+      const gAll = await bump(env, `gd:${today()}`, 1);
+      if (gAll > GUEST_DAY_CAP) return json({ error: 'Many people are trying Vina today. Sign in free to keep asking.', code: 'guest', left: 0 }, 429, h);
     } else {
       try { user = await verify(authz); }
       catch (e) { return json({ error: 'Please sign in again to ask Vina.', code: 'auth' }, 401, h); }
@@ -361,15 +390,16 @@ export default {
     for (let i = 1; i < msgs.length; i++) if (msgs[i].role === msgs[i - 1].role) return json({ error: 'That question could not be read.' }, 400, h);
 
     const day = today(), uk = `d:${day}:${user.sub}`;
-    const used = Number(await env.VM.get(uk)) || 0;
     const plus = !user.guest && payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = user.guest ? GUEST_DAILY : plus ? DAILY_PLUS : DAILY;
+    // count this question first (atomic with D1), so questions sent at the same moment cannot share one slot
+    const used = (await bump(env, uk, 1)) - 1;
     if (used >= LIM) return json(user.guest ? { error: `That was your ${LIM} free questions for today. Sign in free to ask up to ${DAILY} a day.`, code: 'guest', left: 0 }
       : { error: `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
 
     const img = body.image;
     if (img) {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(img.type) || typeof img.data !== 'string' || img.data.length > 1800000 || !/^[A-Za-z0-9+/=]{16}/.test(img.data))
-        return json({ error: 'That photo could not be read. Please try another one.' }, 400, h);
+        { ctx.waitUntil(bump(env, uk, -1)); return json({ error: 'That photo could not be read. Please try another one.' }, 400, h); }
       const last = msgs[msgs.length - 1];
       last.content = [{ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } }, { type: 'text', text: last.content }];
     }
@@ -402,10 +432,9 @@ export default {
     try {
       r = await call(true);
       if (r.status === 400) r = await call(false); // if web search is ever unavailable, answer without it
-    } catch (e) { return json({ error: 'Vina could not be reached. Please try again.' }, 502, h); }
-    if (!r.ok || !r.body) return json({ error: r.status === 429 || r.status === 529 ? 'Vina is busy. Please try again in a minute.' : 'Vina could not answer just now. Please try again.' }, 502, h);
+    } catch (e) { ctx.waitUntil(bump(env, uk, -1)); return json({ error: 'Vina could not be reached. Please try again.' }, 502, h); }
+    if (!r.ok || !r.body) { ctx.waitUntil(bump(env, uk, -1)); return json({ error: r.status === 429 || r.status === 529 ? 'Vina is busy. Please try again in a minute.' : 'Vina could not answer just now. Please try again.' }, 502, h); }
 
-    ctx.waitUntil(env.VM.put(uk, String(used + 1), { expirationTtl: 172800 }));
 
     // pass the answer on word by word as plain text, so it appears while it is being written
     const enc = new TextEncoder(), dec = new TextDecoder();
@@ -435,5 +464,5 @@ export default {
     return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'X-Teach': teachHint ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus, X-Teach' } });
   }
   ,
-  async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); }
+  async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); ctx.waitUntil(cleanCounts(env)); }
 };

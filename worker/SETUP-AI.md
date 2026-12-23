@@ -19,13 +19,22 @@ The AI's secret key is kept on Cloudflare, never in the website code.
 6. Settings > Variables and Secrets > Add > Type: Secret. Name `ANTHROPIC_API_KEY`, value: paste the key from step 1. Deploy.
 7. Copy the worker address, which looks like `https://vidya-mitra.<your-name>.workers.dev`.
 
+## 2b. Safe daily counts (D1 database, free)
+Without this step Vina still works, but questions sent at the very same moment can slip past the daily limit.
+1. Cloudflare dashboard > Storage & Databases > D1 SQL Database > Create. Name it `vidya-mitra-counts`.
+2. Open the worker > Settings > Bindings > Add > D1 database. Variable name `DB`, database `vidya-mitra-counts`. Deploy.
+3. Nothing else to do: the worker makes its own table the first time it runs and clears counts older than two days.
+
 ## 3. Switch it on
 Put the worker address in `config.js`: `ai: { name: 'Vina', url: 'https://vidya-mitra.<your-name>.workers.dev' }`,
 then publish. The "Ask Vina" button appears on every page of the app.
 
 ## Limits built in
 - Only signed-in families (after parent consent) can ask.
-- 50 questions per account per day (change DAILY at the top of the worker). The monthly spend limit in the Anthropic console is the overall cost cap.
+- 50 questions per family account per day (change DAILY at the top of the worker). Each question is counted before Vina answers, and given back if Vina could not answer. The monthly spend limit in the Anthropic console is the overall cost cap.
 - Models, mixed: claude-sonnet-5-5 for homework photos, teacher mode and each account's first 3 questions of the day (about 1 rupee each); claude-haiku-5-5 for everything else (about 0.04 rupees each).
 - Cloudflare's free plan allows about 1,000 questions a day across the site (one storage write per question). Beyond that, the Workers Paid plan (5 US dollars a month) lifts it.
 - No chats are stored. Only today's question count per account is kept, and it is deleted after two days.
+
+## Updating Vina's code later
+When `worker/vidya-mitra.js` changes, open the worker in Cloudflare > Edit code, replace everything with the new file, and Deploy. The website files update by themselves.
