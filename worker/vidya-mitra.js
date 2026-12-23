@@ -13,6 +13,8 @@
    - Variable PLUS_MONTH_PAISE / PLUS_YEAR_PAISE    : prices in paise, GST included (19900 = Rs 199)
 */
 const PROJECT = 'vidyavana-26f8e';
+const GUEST_DAILY = 5;           // questions a day for someone who has not signed in
+const GUEST_DAY_CAP = 600;        // all guests together, per day (keeps the bill safe)
 const ORIGINS = ['https://vidyavanagurukul.in', 'https://www.vidyavanagurukul.in'];
 const MODEL = 'claude-haiku-5-5';        // quick, low-cost model for everyday questions
 const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, teacher mode and each account's first questions of the day
@@ -310,8 +312,18 @@ export default {
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
 
     let user;
-    try { user = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); }
-    catch (e) { return json({ error: 'Please sign in again to ask Vina.', code: 'auth' }, 401, h); }
+    const authz = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+    if (!authz && path === '/') {
+      // Guests can try Vina without signing in: a few questions a day per connection, with a daily cap for all guests
+      const ip = req.headers.get('CF-Connecting-IP') || 'x';
+      user = { sub: 'g:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24), guest: true };
+      const gk = `gd:${today()}`, gAll = Number(await env.VM.get(gk)) || 0;
+      if (gAll >= GUEST_DAY_CAP) return json({ error: 'Many people are trying Vina today. Sign in free to keep asking.', code: 'guest', left: 0 }, 429, h);
+      ctx.waitUntil(env.VM.put(gk, String(gAll + 1), { expirationTtl: 172800 }));
+    } else {
+      try { user = await verify(authz); }
+      catch (e) { return json({ error: 'Please sign in again to ask Vina.', code: 'auth' }, 401, h); }
+    }
     if (path !== '/') return payRoutes(path, req, env, h, user);
 
     let body;
@@ -327,8 +339,9 @@ export default {
 
     const day = today(), uk = `d:${day}:${user.sub}`;
     const used = Number(await env.VM.get(uk)) || 0;
-    const plus = payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = plus ? DAILY_PLUS : DAILY;
-    if (used >= LIM) return json({ error: `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
+    const plus = !user.guest && payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = user.guest ? GUEST_DAILY : plus ? DAILY_PLUS : DAILY;
+    if (used >= LIM) return json(user.guest ? { error: `That was your ${LIM} free questions for today. Sign in free to ask up to ${DAILY} a day.`, code: 'guest', left: 0 }
+      : { error: `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
 
     const img = body.image;
     if (img) {
@@ -341,7 +354,7 @@ export default {
     const lastText = typeof msgs[msgs.length - 1].content === 'string' ? msgs[msgs.length - 1].content : (msgs[msgs.length - 1].content.find(c => c.type === 'text') || {}).text || '';
     const draw = /\b(draw|drawing|picture|pic|pics|image|colou?ring|sketch|diagram|chart|graph|rangoli|kolam|illustrat)/i.test(lastText);
     const ctxIn = body.ctx || {};
-    const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a';
+    const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a' && !user.guest;
     const mode = teach ? 'teach' : body.mode === 'ask' ? 'ask' : 'learn';
     // Student mode: topics that are easier to understand with a diagram get the stronger model and room to draw
     const visual = mode === 'learn' && /\b(parts? of|structure|layers?|cycle|process|stages?|system|circuit|photosynthes|digest|respirat|heart|lungs?|kidney|brain|eye|ear|cells?|plants?|flowers?|leaf|leaves|roots?|seeds?|germinat|solar|planets?|moon|eclipse|season|magnet|atoms?|molecule|states of matter|evaporat|condens|food (chain|web)|ecosystem|maps?|rivers?|mountains?|volcano|earthquake|landform|continent|angles?|triangles?|circles?|rectangles?|squares?|polygon|area|perimeter|volume|fractions?|number line|place value|symmetry|timeline|graph|pyramid|skeleton|bones?|teeth|blood|lever|pulley|force|motion|light|shadow|reflection|lens|sound|electric)/i.test(lastText);
