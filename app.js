@@ -291,6 +291,7 @@ function route(){const h=location.hash.slice(1);
  if(!gt.hidden)gClose(true);
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
  if(h==='learn-panchang'){openPj();return}
+ if(h==='panchang-calendar'){openPjM();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
  if(!rd.hidden){rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs()}
  if(TABS.some(([id])=>id===h))show(h,true)}
@@ -1017,7 +1018,7 @@ const pjLoad=()=>window.VV_PANCHANG?Promise.resolve():(pjP=pjP||pjScript('vendor
 const pjLoc=()=>{const l=store.get('vv2-loc');return l&&isFinite(l.lat)&&isFinite(l.lon)?l:PJ_HOME};
 const pjToday=L=>{const x=new Date(Date.now()+L.tz*3600e3);return [x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()]};
 function pjHTML(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');return pjC.key===key?pjC.html:`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">Calculating today’s panchang…</p>`}
-function pjRender(o,L,y,m,d){
+function pjRender(o,L,y,m,d,ttl){
  const tz=L.tz,day=Date.UTC(y,m-1,d);
  const ft=dt=>{if(!dt)return '';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;
   const dd=Date.UTC(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate());return `${h}:${mi} ${ap}${dd!==day?` <span class="pjn">(${x.getUTCDate()} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()]})</span>`:''}`};
@@ -1027,7 +1028,7 @@ function pjRender(o,L,y,m,d){
   const till=!a.end||a.end.getTime()>=nr?`all day, till ${ft(a.end)}`:`till ${ft(a.end)}${b?`, then ${esc(nm(b.name))}`:''}`;
   return `<tr><th scope="row">${lab}</th><td><b>${esc(nm(a.name))}</b> <span class="dv">${a.name.dv}</span><small>${till}</small></td></tr>`};
  const ma=o.masa;
- return `<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div>
+ return `<div class="aajh"><b>${ttl||'📅 Today’s panchang'}</b><span class="note">${esc(L.name)}</span></div>
  <p class="pjdate">${pjDate(y,m,d)}</p><p class="pjday"><span class="dv">${o.vara.dv}</span> · ${o.vara.en} · ${ma.adhika?'Adhika ':''}${ma.en} <span class="dv">${ma.adhika?'अधिक ':''}${ma.dv}</span>, ${o.paksha} paksha</p>
  <table class="pjt"><tbody>${row('Tithi',o.tithi,tn)}${row('Nakshatra',o.nakshatra,n=>n.en)}${row('Yoga',o.yoga,n=>n.en)}${row('Karana',o.karana,n=>n.en)}</tbody></table>
  <div class="pjsun"><span>🌅 Sunrise<b>${ft(o.rise)}</b></span><span>🌇 Sunset<b>${ft(o.set)}</b></span><span>🌙 Moonrise<b>${o.moonrise?ft(o.moonrise):'None today'}</b></span><span>🌘 Moonset<b>${o.moonset?ft(o.moonset):'None today'}</b></span></div>
@@ -1045,9 +1046,9 @@ function pjRender(o,L,y,m,d){
   <li><b>Vara</b>: the weekday, named after the planet said to rule its first hour.</li>
   <li><b>Brahma muhurta</b>: about 48 minutes, ending some 48 minutes before sunrise. Traditionally the best time for study, chanting and meditation.</li>
   <li><b>Rahu Kalam, Yamaganda, Gulika</b>: parts of the day that tradition avoids for starting new work.</li></ul></details>
- <p class="pjlearn"><a class="btn" href="#learn-panchang">📖 Learn to read the panchang</a></p>
- <p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
- <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}
+ ${ttl?'':'<p class="pjlearn"><a class="btn" href="#panchang-calendar">📆 Month calendar: Purnima, Amavasya, Ekadashi</a> <a class="btn ghost" href="#learn-panchang">📖 Learn to read the panchang</a></p>'}
+ ${ttl?'':`<p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
+ <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}`}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
  const wire=()=>{const me=box.querySelector('#pjMe'),hm=box.querySelector('#pjHome');
   if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -1063,6 +1064,82 @@ function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L
   pjC={key,html:o?pjRender(o,L,y,m,d):`<div class="aajh"><b>📅 Today’s panchang</b><span class="note">${esc(L.name)}</span></div><p class="note">The Sun does not rise or set here today, so a panchang cannot be calculated.</p><p class="pjloc"><button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button></p>`};
   pjBusy=false;if(!window.__vvPj){window.__vvPj=1;vvStat('pj-card')}const b=document.querySelector('#aajP #pjCard');if(b){b.innerHTML=pjC.html;pjFill(document.getElementById('aajP'))}})
  .catch(()=>{pjBusy=false;box.innerHTML=`<div class="aajh"><b>📅 Today’s panchang</b></div><p class="note">The panchang could not load. Check your connection and open Today again.</p>`})}
+
+/* ---- Panchang month calendar: every day calculated on this device, with the Moon's shape ---- */
+let pjM={y:0,m:0,sel:0,days:null,key:''};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+// the Moon as seen from India: e = how far the Moon is ahead of the Sun (0 new, 180 full)
+function moonSvg(e,sz){const r=10,c=Math.cos(e*Math.PI/180),rx=(Math.abs(c)*r).toFixed(2),wax=e<180;
+ const lit=wax?`M0,-${r}A${r},${r} 0 0,1 0,${r}A${rx},${r} 0 0,${c>0?0:1} 0,-${r}Z`:`M0,-${r}A${r},${r} 0 0,0 0,${r}A${rx},${r} 0 0,${c>0?1:0} 0,-${r}Z`;
+ return `<svg class="mn" viewBox="-11 -11 22 22" width="${sz||22}" height="${sz||22}" aria-hidden="true"><circle r="${r}" fill="#2b3440"/>${e<3||e>357?'':`<path d="${lit}" fill="#f4e7b8"/>`}<circle r="${r}" fill="none" stroke="#c9b67a" stroke-width=".6"/></svg>`}
+const pjKind=(o,P)=>{const i=o.tithi[0].i,k=[];if(i===14)k.push(['pur','🌕 Purnima']);if(i===29)k.push(['ama','🌑 Amavasya']);if(i===10||i===25)k.push(['eka',(i===10?'Shukla':'Krishna')+' Ekadashi']);
+ const mr=o.moonrise?Math.floor(P.at(o.moonrise).elong/12):-1;if(mr===18)k.push(['san','Sankashti Chaturthi']);if(mr===14&&i!==14)k.push(['puv','Purnima vrat (fast)']);
+ const a=Math.floor(P.at(o.rise).sidSun/30),b=Math.floor(P.at(o.nextRise).sidSun/30);if(a!==b)k.push(['snk',P.names.rashi[b][0]+' Sankranti']);return k};
+function pjMonth(y,m,L){const P=VV_PANCHANG,n=new Date(Date.UTC(y,m,0)).getUTCDate(),out=[];
+ for(let d=0;d<=n+1;d++){const dt=new Date(Date.UTC(y,m-1,d)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),o=P.compute(Y,M,D,L.lat,L.lon,L.tz);
+  out.push({y:Y,m:M,d:D,o,e:o?P.at(new Date(Date.UTC(Y,M-1,D,12)-L.tz*3600e3)).elong:0,k:o&&d>=1&&d<=n?pjKind(o,P):[]})}
+ return out}
+// when a tithi starts and ends, from the day-by-day lists
+function pjSpan(days,idx){const seq=[];days.forEach(x=>x.o&&x.o.tithi.forEach(t=>{if(t.end&&!seq.some(q=>q.end.getTime()===t.end.getTime()))seq.push({i:t.i,end:t.end})}));
+ seq.sort((a,b)=>a.end-b.end);const j=seq.findIndex(q=>q.i===idx&&q.end>days[1].o.rise);return j>0?[seq[j-1].end,seq[j].end]:null}
+async function openPjM(dir){rdId='pjm';
+ if(rd.hidden){lastFocus=document.activeElement;rd.hidden=false;document.body.style.overflow='hidden'}
+ window.VV_HUSH&&window.VV_HUSH();
+ document.getElementById('rdClose').textContent='← Back';document.getElementById('rdTitle').textContent='Panchang calendar';
+ rd.style.setProperty('--kc','#1d4a35');
+ const L=pjLoc(),[ty,tm,td]=pjToday(L);
+ if(!pjM.y||dir===0){pjM.y=ty;pjM.m=tm;pjM.sel=td}
+ if(dir){pjM.m+=dir;if(pjM.m>12){pjM.m=1;pjM.y++}if(pjM.m<1){pjM.m=12;pjM.y--}pjM.sel=pjM.y===ty&&pjM.m===tm?td:0}
+ const key=[pjM.y,pjM.m,L.lat,L.lon].join('|');
+ if(pjM.key!==key){rdBody.innerHTML=`<div class="pjm"><p class="note">Calculating ${MON[pjM.m-1]} ${pjM.y}…</p></div>`;rd.scrollTop=0;
+  try{await pjLoad();await new Promise(r=>setTimeout(r,30))}catch(e){rdBody.innerHTML='<p class="note">The calendar could not load. Check your connection and try again.</p>';return}
+  if(rdId!=='pjm')return;pjM.days=pjMonth(pjM.y,pjM.m,L);pjM.key=key;if(!window.__vvPjm){window.__vvPjm=1;vvStat('pj-month')}}
+ pjMDraw(L,ty,tm,td)}
+function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),tz=L.tz;
+ const fd=dt=>{const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${mi} ${ap}, ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]} ${x.getUTCDate()} ${MON[x.getUTCMonth()].slice(0,3)}`};
+ const tShort=i=>VV_PANCHANG.names.tithi[i===29?15:i===14?14:i%15][0];
+ let cells='';for(let k=0;k<first;k++)cells+='<span class="pjc0"></span>';
+ for(let d=1;d<=n;d++){const x=days[d],o=x.o,k=x.k.map(z=>z[0]),cls=['pjc',...k.map(z=>'k-'+z),y===ty&&m===tm&&d===td?'today':'',d===pjM.sel?'sel':''].join(' ');
+  cells+=`<button type="button" class="${cls}" data-pd="${d}" aria-label="${d} ${MON[m-1]}${o?', '+(o.tithi[0].i<15?'Shukla ':'Krishna ')+tShort(o.tithi[0].i):''}${x.k.length?', '+x.k.map(z=>z[1].replace(/^\S+ /,'')).join(', '):''}"><b>${d}</b>${moonSvg(x.e)}<small${x.k.some(z=>z[0]==='eka')?' class="pjdot"':''}>${o?tShort(o.tithi[0].i):''}</small></button>`}
+ const masas=[...new Set(days.slice(1,n+1).filter(x=>x.o).map(x=>(x.o.masa.adhika?'Adhika ':'')+x.o.masa.en))].join(' → ');
+ // key days of the month, with when the tithi starts and ends
+ const ks=[];for(let d=1;d<=n;d++)days[d].k.forEach(([c,t])=>{let sp=null;if(c==='pur'||c==='ama'||c==='eka'){const sub=days.slice(Math.max(0,d-1),d+2);sp=pjSpan(sub,days[d].o.tithi[0].i)}ks.push({d,c,t,sp})});
+ const wd=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(Date.UTC(y,m-1,d)).getUTCDay()];
+ const shareTxt=`📅 ${MON[m-1]} ${y}: key days (${L.name})\n`+ks.filter(z=>/pur|ama|eka/.test(z.c)).map(z=>`${z.t.replace('Shukla ','').replace('Krishna ','')}: ${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}`).join('\n')+'\n\nFull month panchang calendar, free on Vidyavana:';
+ const sel=pjM.sel&&days[pjM.sel].o?pjRender(days[pjM.sel].o,L,y,m,pjM.sel,'📅 Panchang for this day'):'<p class="note">Tap any date to see its full panchang.</p>';
+ rdBody.innerHTML=`<div class="pjm">
+  <div class="pjmh"><button type="button" class="ghost" id="pjPrev" aria-label="Previous month">◀</button><div><h2>${MON[m-1]} ${y}</h2><p class="note">${esc(masas)} · ${esc(L.name)}</p></div><button type="button" class="ghost" id="pjNext" aria-label="Next month">▶</button></div>
+  <div class="pjg" role="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<span class="pjw">${w}</span>`).join('')}${cells}</div>
+  <p class="pjlg"><span><i class="lg pur"></i>Purnima</span><span><i class="lg ama"></i>Amavasya</span><span><i class="lg eka"></i>Ekadashi</span>${y!==ty||m!==tm?'<button type="button" class="ghost" id="pjNow">Today</button>':''}</p>
+  <div class="pjsel" id="pjSel">${sel}</div>
+  <h3>Key days in ${MON[m-1]}</h3>
+  <ul class="pjks">${ks.map(z=>`<li class="k-${z.c}"><button type="button" data-pd="${z.d}"><b>${esc(z.t)}</b><span>${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}</span>${z.sp?`<small>Tithi from ${fd(z.sp[0])} to ${fd(z.sp[1])}</small>`:''}</button></li>`).join('')||'<li class="note">No key days this month.</li>'}</ul>
+  <div class="pjact"><button type="button" class="btn" id="pjIcs">📲 Add Purnima, Amavasya and Ekadashi to my phone calendar</button>
+   <button type="button" class="btn ghost" data-share data-su="/#panchang-calendar" data-st="${esc(shareTxt)}">Share on WhatsApp</button></div>
+  <p class="pjloc">${L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe2">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome2">Show Panaji, Goa</button>'}</p>
+  <p class="note pjsrc">Key days follow the usual rules: the tithi at sunrise (Purnima, Amavasya, Ekadashi) and at moonrise (Sankashti and the Purnima fast). Vrat days can differ by tradition and place, so for a vrat or ceremony please confirm with your family priest.</p></div>`;
+ rdBody.querySelector('#pjPrev').onclick=()=>openPjM(-1);rdBody.querySelector('#pjNext').onclick=()=>openPjM(1);
+ const now=rdBody.querySelector('#pjNow');if(now)now.onclick=()=>openPjM(0);
+ rdBody.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{pjM.sel=+b.dataset.pd;pjMDraw(L,ty,tm,td);const el=rdBody.querySelector('#pjSel');el&&el.scrollIntoView({behavior:'smooth',block:'start'})});
+ rdBody.querySelector('#pjIcs').onclick=e=>pjIcs(e.currentTarget,L);
+ const me=rdBody.querySelector('#pjMe2'),hm=rdBody.querySelector('#pjHome2');
+ if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
+  navigator.geolocation.getCurrentPosition(p=>{store.set('vv2-loc',{lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'Your location',tz:-new Date().getTimezoneOffset()/60});pjM.key='';openPjM()},
+   ()=>{me.disabled=false;me.textContent='📍 Use my location';toast('Could not get your location, so the calendar stays on Panaji, Goa.')},{timeout:15000,maximumAge:36e5})};
+ if(hm)hm.onclick=()=>{try{localStorage.removeItem('vv2-loc')}catch(e){}pjM.key='';openPjM()}}
+// a calendar file for the next 12 months: phones add every Purnima, Amavasya and Ekadashi with a reminder the evening before
+async function pjIcs(btn,L){const was=btn.textContent;btn.disabled=true;btn.textContent='Preparing 12 months…';await new Promise(r=>setTimeout(r,40));
+ try{const P=VV_PANCHANG,[y0,m0,d0]=pjToday(L),ev=[],pad=v=>String(v).padStart(2,'0'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  for(let k=0;k<366;k++){const dt=new Date(Date.UTC(y0,m0-1,d0+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),o=P.compute(Y,M,D,L.lat,L.lon,L.tz);if(!o)continue;const i=o.tithi[0].i;
+   const nm=i===14?'🌕 Purnima':i===29?'🌑 Amavasya':i===10?'Shukla Ekadashi':i===25?'Krishna Ekadashi':'';if(!nm)continue;
+   const d1=`${Y}${pad(M)}${pad(D)}`,n2=new Date(Date.UTC(Y,M-1,D+1)),d2=`${n2.getUTCFullYear()}${pad(n2.getUTCMonth()+1)}${pad(n2.getUTCDate())}`;
+   ev.push(`BEGIN:VEVENT\r\nUID:vv-${d1}-${i}@vidyavanagurukul.in\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d1}\r\nDTEND;VALUE=DATE:${d2}\r\nSUMMARY:${nm}\r\nDESCRIPTION:${(o.masa.adhika?'Adhika ':'')+o.masa.en} masa. Panchang for ${L.name.replace(/[,;]/g,' ')}. Full timings: https://vidyavanagurukul.in/#panchang-calendar\r\nTRANSP:TRANSPARENT\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${nm} tomorrow\r\nTRIGGER:-PT6H\r\nEND:VALARM\r\nEND:VEVENT`);
+   if(k%30===29)await new Promise(r=>setTimeout(r,0))}
+  const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Vidyavana//Panchang//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Vidyavana Panchang\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
+  const f=new File([ics],'Vidyavana-Panchang.ics',{type:'text/calendar'});
+  const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'Vidyavana Panchang'}).catch(dl);else dl();
+  vvStat('pj-ics');btn.textContent='✓ Calendar file ready: open it to add the dates'}catch(e){btn.textContent=was;toast('Could not make the calendar file. Please try again.')}btn.disabled=false}
 
 /* ---- Bonus lesson: Learn to read the panchang (uses today's real sky) ---- */
 let pjQ={},pjOff=0;
