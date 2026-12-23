@@ -1833,13 +1833,14 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  function micStop(){if(rec){try{rec.stop()}catch(e){}rec=null}}
  async function token(){let A=window.VV_ACCOUNT;if(!A||!A.token){window.VV_LOAD_CLOUD&&VV_LOAD_CLOUD();await new Promise(r=>{const t=setTimeout(r,15000);addEventListener('vv-account-ready',()=>{clearTimeout(t);r()},{once:true})});A=window.VV_ACCOUNT}
   return A&&A.token?A.token():null}
+ const guestId=()=>{let g='';try{g=localStorage.getItem('vv2-gid')||'';if(!g){g=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem('vv2-gid',g)}}catch(e){g=''}return g};
  async function ask(text){text=String(text||'').trim().slice(0,500);const pic=photo;if((!text&&!pic)||busy)return;if(!text)text=pic&&pic.pdf?'Please read this PDF and tell me what it is about.':'Please help me with the question in this photo.';
   micStop();const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto'}photo=null;drawPhoto();
   hist=hist.filter(m=>!m.err);const um={role:'user',content:text};if(pic){um.ph=1;if(pic.pdf)um.pdf=pic.pdf;else um.img=pic.thumb}hist.push(um);busy=true;draw();
   const msgs=hist.slice(-12).map(m=>({role:m.role,content:m.role==='user'&&m.ph&&m!==um?(m.pdf?'(I sent a PDF) ':'(I sent a photo) ')+m.content:m.content}));
   let am=null;
   try{const tk=cloudMode?await token():null;if(cloudMode&&!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
-   const r=await fetch(AI.url,{method:'POST',headers:tk?{'Content-Type':'application/json','Authorization':'Bearer '+tk}:{'Content-Type':'application/json'},
+   const r=await fetch(AI.url,{method:'POST',headers:tk?{'Content-Type':'application/json','Authorization':'Bearer '+tk}:{'Content-Type':'application/json','X-Guest':guestId()},
     body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),cls:clsNow(),lvl:store.get('vv2-lvl')||'',mode:curMode(),image:pic&&!pic.pdf?{type:'image/jpeg',data:pic.data}:undefined,doc:pic&&pic.pdf?{type:'application/pdf',data:pic.data,name:pic.pdf}:undefined})});
    if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;if(j.code==='guest'&&!cloudMode){store.set('vv2-gx',new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10));setTimeout(()=>{if(!cloudMode&&!sh.hidden)wall('guest')},1800)}throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
    const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;const th=r.headers.get('X-Teach')==='1';if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
