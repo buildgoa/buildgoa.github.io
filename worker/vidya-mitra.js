@@ -15,6 +15,7 @@
 const PROJECT = 'vidyavana-26f8e';
 const GUEST_DAILY = 5;           // questions a day for someone who has not signed in
 const GUEST_DAY_CAP = 600;
+const GUEST_PER_IP = 60;          // guest questions per internet connection per day (shared Wi-Fi and mobile networks)
 const NEW_DAILY = 20;            // an account seen for the first time today (slows down fake sign-ups)
 const SIGNED_DAY_CAP = 2000;     // all signed-in questions together, per day (second safety net after the spend limit)        // all guests together, per day (keeps the bill safe)
 const ORIGINS = ['https://vidyavanagurukul.in', 'https://www.vidyavanagurukul.in'];
@@ -181,7 +182,7 @@ const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 1
 function cors(origin) {
   return ORIGINS.includes(origin) ? {
     'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin'
+    'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-Guest', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin'
   } : {};
 }
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...h } });
@@ -373,8 +374,13 @@ export default {
     const authz = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
     if (!authz && path === '/') {
       // Guests can try Vina without signing in: a few questions a day per connection, with a daily cap for all guests
-      const ip = req.headers.get('CF-Connecting-IP') || 'x';
-      user = { sub: 'g:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24), guest: true };
+      // each phone or browser gets its own 5 (a random id the page keeps), and one connection is capped at GUEST_PER_IP,
+      // because Indian mobile networks and home Wi-Fi put many people behind one address
+      const ip = req.headers.get('CF-Connecting-IP') || 'x', gid = String(req.headers.get('X-Guest') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+      const ipKey = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24);
+      user = { sub: 'g:' + (gid.length >= 16 ? hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(gid + '|vv'))).slice(0, 24) : ipKey), guest: true };
+      const perIp = await bump(env, `gi:${today()}:${ipKey}`, 1);
+      if (perIp > GUEST_PER_IP) return json({ error: 'Many people on your network are trying Vina today. Sign in free to keep asking.', code: 'guest', left: 0 }, 429, h);
       const gAll = await bump(env, `gd:${today()}`, 1);
       if (gAll > GUEST_DAY_CAP) return json({ error: 'Many people are trying Vina today. Sign in free to keep asking.', code: 'guest', left: 0 }, 429, h);
     } else {
