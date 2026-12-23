@@ -1481,7 +1481,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='';
  try{mode=localStorage.getItem('vv2-vm-mode')||''}catch(e){}
  // three ways to use Vina: Learn (tutor), Teach (teachers, adults only), Ask (general questions and tasks for anyone)
- const curMode=()=>{const g=grpNow();if(mode==='teach'&&g!=='a')return 'learn';return ['learn','teach','ask'].includes(mode)?mode:(g==='a'?'ask':'learn')};
+ const curMode=()=>{const g=grpNow();if(mode==='teach'&&g!=='a')return 'learn';return ['learn','teach','ask'].includes(mode)?mode:'ask'};
  const teachOn=()=>curMode()==='teach',askOn=()=>curMode()==='ask';
  try{hist=JSON.parse(sessionStorage.getItem(SK))||[]}catch(e){hist=[]}
  const save=()=>{try{sessionStorage.setItem(SK,JSON.stringify(hist.filter(m=>!m.err).slice(-30).map(m=>({role:m.role,content:m.content,ph:m.ph?1:0,md:m.md||''}))))}catch(e){}};
@@ -1726,8 +1726,6 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  async function open(){back=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';
   if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
   if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}
-  let picked=false;try{picked=!!localStorage.getItem('vv2-vm-picked')}catch(e){}
-  if(!picked){picker(()=>{chat();pendGo()});return}
   chat();pendGo();plusLoad()}
  function pendGo(){let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
   if(pend&&pend.text){if(pend.text==='📷'){inn.querySelector('#vmCam').click()}else if(pend.send&&!busy)ask(pend.text);else{const q=inn.querySelector('#vmQ');q.value=pend.text;q.dispatchEvent(new Event('input'))}}}
