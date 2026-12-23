@@ -1782,10 +1782,14 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
   const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],ok=last&&last.role==='assistant'&&!last.err,l=busy?[]:!hist.length?START():(ok?(teachOn()?NEXT_T:askOn()?(/<<<DOC/.test(last.content)?NEXT_A:NEXT_Q):NEXT):[]);
    // once, after the first answer: one tap tells Vina how to pitch its answers (no age or personal details asked)
-   const lv=!busy&&ok&&!teachOn()&&!store.get('vv2-lvl')&&hist.filter(m=>m.role==='assistant'&&!m.err).length===1;
-   C.innerHTML=(lv?`<div class="vmlv"><span>Explain things to me like I am:</span>${LVL.map(([k,t])=>`<button type="button" data-lv="${k}">${t}</button>`).join('')}</div>`:'')+l.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+   const lv=!busy&&ok&&!teachOn()&&!last.th&&!store.get('vv2-lvl')&&hist.filter(m=>m.role==='assistant'&&!m.err).length===1;
+   const thb=!busy&&ok&&last.th&&!teachOn()?`<button type="button" data-th="1" class="vmth">🧑‍🏫 I am a teacher: use Teacher mode</button>`:'';
+   C.innerHTML=thb+(lv?`<div class="vmlv"><span>Explain things to me like I am:</span>${LVL.map(([k,t])=>`<button type="button" data-lv="${k}">${t}</button>`).join('')}</div>`:'')+l.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+   C.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{if(!cloudMode){toast('Sign in free to use Teacher mode: papers with your school name, answer keys and more.');close();window.VV_ACCOUNT&&VV_ACCOUNT.open();return}
+    if(grpNow()!=='a'){toast('Teacher mode is for adults. Tap Change at the top and ask as yourself.');window.VV_ACCOUNT&&VV_ACCOUNT.open();return}
+    mode='teach';try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}hist.forEach(m=>delete m.th);save();toast('Teacher mode is on.');chat()});
    C.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{store.set('vv2-lvl',b.dataset.lv);toast('Got it! '+NM+' will explain things that way from now on.');draw()});
-   C.querySelectorAll('button:not([data-lv])').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
+   C.querySelectorAll('button:not([data-lv]):not([data-th])').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N){const t=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today',up=PL&&PL.pay&&!PL.plus&&left!=null&&left<=10;
    N.innerHTML=esc(t)+(up?' · <button type="button" class="vmup" data-plus>⭐ Get Vina Plus</button>':'');N.hidden=!t;const u=N.querySelector('[data-plus]');if(u)u.onclick=plusView}
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
@@ -1817,8 +1821,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
    const r=await fetch(AI.url,{method:'POST',headers:tk?{'Content-Type':'application/json','Authorization':'Bearer '+tk}:{'Content-Type':'application/json'},
     body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),cls:clsNow(),lvl:store.get('vv2-lvl')||'',mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
    if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;if(j.code==='guest'&&!cloudMode){store.set('vv2-gx',new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10));setTimeout(()=>{if(!cloudMode&&!sh.hidden)wall('guest')},1800)}throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
-   const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
-   am={role:'assistant',content:'',live:1,md:curMode()};hist.push(am);draw();
+   const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;const th=r.headers.get('X-Teach')==='1';if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
+   am={role:'assistant',content:'',live:1,md:curMode()};if(th&&!store.get('vv2-thno'))am.th=1;hist.push(am);draw();
    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
     for(;;){const {done,value}=await rd.read();if(done)break;am.content+=dec.decode(value,{stream:true});if(am.content.includes('\u0001S\u0001')){am.content=am.content.split('\u0001S\u0001').join('');am.srch=1}const now=Date.now();if(now-t>60){t=now;drawLive()}}}
    else am.content=(await r.text()).split('\u0001S\u0001').join('');

@@ -29,6 +29,7 @@ const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ga
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
 const LVL_TXT = { c: 'as you would to a curious child of about 8: very simple words, short sentences, everyday examples', s: 'as you would to a school student: clear steps and examples, with the correct terms explained', a: 'as you would to an adult: clear and practical, without talking down', e: 'as you would to an expert: precise, with technical terms and depth, no basics unless asked' };
+const TEACH_RE = /\b(rubrics?|lesson plans?|question papers?|answer keys?|worksheets?|report cards?|card remarks|remarks for (my )?(students|class)|marks? ?sheets?|mark scheme|unit tests?|class tests?|periodic tests?|(exam|test|paper) blue ?prints?|blue ?prints? (of|for) (the |a )?(question paper|test|exam)|teaching aids?|assessment (plan|criteria|sheet)|my (students|class|pupils)|for (my|the) (students|class)|activity sheet|lesson notes?)\b/i;
 function system(grp, where, text, teach, mode, cls, lvl) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
   return `You are Vina, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website that teaches people of every age, children to grandparents, India's ancient knowledge. Your name Vina (वीणा, said "Veena") is the instrument of Goddess Saraswati, the goddess of learning. If someone calls you Vidya, that was your earlier name; answer happily.
@@ -68,6 +69,7 @@ HOMEWORK
 - For maths and science problems, show the method and the working, then the answer. Check your arithmetic carefully.
 - For essays, letters and projects, help the learner plan, give ideas, an outline or an example paragraph, and improve what they wrote. Do not write a whole assignment for a child to hand in as their own.
 - After explaining, you may offer a similar practice question.
+- If a learner asks for a worksheet, quiz or question paper to practise, make it happily, with the answers at the end so they can check their work.
 - Where it fits naturally, mention India's own contribution (for example zero and the decimal system, Aryabhata, Sushruta, Panini). Do not force it.
 - Answer in the language the learner uses (English, Hindi, Marathi, Konkani and others).
 
@@ -358,7 +360,13 @@ export default {
     const lastText = typeof msgs[msgs.length - 1].content === 'string' ? msgs[msgs.length - 1].content : (msgs[msgs.length - 1].content.find(c => c.type === 'text') || {}).text || '';
     const draw = /\b(draw|drawing|picture|pic|pics|image|colou?ring|sketch|diagram|chart|graph|rangoli|kolam|illustrat)/i.test(lastText);
     const ctxIn = body.ctx || {};
-    const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '', teach = body.mode === 'teach' && grp === 'a' && !user.guest;
+    const grp = ['c', 't', 'a'].includes(body.grp) ? body.grp : '';
+    // Understand the need, not the button: teacher work asked in Student or General mode is done as Teacher mode would,
+    // unless the profile is a child or teen (they get practice material instead), and the page suggests Teacher mode
+    const recent = msgs.filter(m => m.role === 'user').slice(-3).map(m => typeof m.content === 'string' ? m.content : (m.content.find(c => c.type === 'text') || {}).text || '').join(' ');
+    const teachAsk = TEACH_RE.test(recent) && (grp === 'a' || grp === '');
+    const teach = (body.mode === 'teach' && grp === 'a' && !user.guest) || (body.mode !== 'teach' && teachAsk);
+    const teachHint = teach && body.mode !== 'teach';
     const mode = teach ? 'teach' : body.mode === 'ask' ? 'ask' : 'learn';
     // Student mode: topics that are easier to understand with a diagram get the stronger model and room to draw
     const visual = mode === 'learn' && /\b(parts? of|structure|layers?|cycle|process|stages?|system|circuit|photosynthes|digest|respirat|heart|lungs?|kidney|brain|eye|ear|cells?|plants?|flowers?|leaf|leaves|roots?|seeds?|germinat|solar|planets?|moon|eclipse|season|magnet|atoms?|molecule|states of matter|evaporat|condens|food (chain|web)|ecosystem|maps?|rivers?|mountains?|volcano|earthquake|landform|continent|angles?|triangles?|circles?|rectangles?|squares?|polygon|area|perimeter|volume|fractions?|number line|place value|symmetry|timeline|graph|pyramid|skeleton|bones?|teeth|blood|lever|pulley|force|motion|light|shadow|reflection|lens|sound|electric)/i.test(lastText);
@@ -404,7 +412,7 @@ export default {
         ctl.enqueue(enc.encode('Sorry, I could not answer that just now. Please tap "Ask again".' + (stop ? ` (${stop})` : '')));
       }
     }));
-    return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus' } });
+    return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'X-Teach': teachHint ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus, X-Teach' } });
   }
   ,
   async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); }
