@@ -391,10 +391,12 @@ export default {
     const cls = body.cls && typeof body.cls === 'object' ? { std: clean(body.cls.std, 30), board: clean(body.cls.board, 40) } : null;
     const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach, mode, cls, ['c', 's', 'a', 'e'].includes(body.lvl) ? body.lvl : '');
 
+    // the stronger model may think before it writes, so it gets plenty of room; only the words actually written are billed
+    const strong = !!(plus || img || teach || draw || calc || visual || used < STRONG_FIRST);
     const call = withTools => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ ...(withTools ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'IN', timezone: 'Asia/Kolkata' } }] } : {}), model: plus || img || teach || draw || calc || visual || used < STRONG_FIRST ? STRONG : MODEL, max_tokens: draw ? 8000 : visual ? 6000 : teach ? 4000 : plus || mode === 'ask' ? 2500 : mode === 'learn' ? 4000 : 1500, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
+      body: JSON.stringify({ ...(withTools ? { tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 2, user_location: { type: 'approximate', country: 'IN', timezone: 'Asia/Kolkata' } }] } : {}), model: strong ? STRONG : MODEL, max_tokens: strong ? 16000 : mode === 'ask' ? 4000 : mode === 'learn' ? 4000 : 2000, stream: true, system: sys, messages: msgs, metadata: { user_id: 'vv-' + user.sub.slice(0, 12) } })
     });
     let r;
     try {
