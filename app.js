@@ -292,6 +292,7 @@ function route(){const h=location.hash.slice(1);
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
  if(h==='learn-panchang'){openPj();return}
  if(h==='panchang-calendar'){openPjM();return}
+ if(h==='panchang-reminders'){pjM.toRem=1;openPjM();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
  if(!rd.hidden){rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs()}
  if(TABS.some(([id])=>id===h))show(h,true)}
@@ -1046,7 +1047,7 @@ function pjRender(o,L,y,m,d,ttl){
   <li><b>Vara</b>: the weekday, named after the planet said to rule its first hour.</li>
   <li><b>Brahma muhurta</b>: about 48 minutes, ending some 48 minutes before sunrise. Traditionally the best time for study, chanting and meditation.</li>
   <li><b>Rahu Kalam, Yamaganda, Gulika</b>: parts of the day that tradition avoids for starting new work.</li></ul></details>
- ${ttl?'':'<p class="pjlearn"><a class="btn" href="#panchang-calendar">📆 Month calendar: Purnima, Amavasya, Ekadashi</a> <a class="btn ghost" href="#learn-panchang">📖 Learn to read the panchang</a></p>'}
+ ${ttl?'':'<p class="pjlearn"><a class="btn" href="#panchang-calendar">📆 Month calendar: Purnima, Amavasya, Ekadashi</a> '+(CFG.push?'<a class="btn ghost" href="#panchang-reminders">🔔 Reminders</a> ':'')+'<a class="btn ghost" href="#learn-panchang">📖 Learn to read the panchang</a></p>'}
  ${ttl?'':`<p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
  <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}`}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
@@ -1116,17 +1117,38 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
   <ul class="pjks">${ks.map(z=>`<li class="k-${z.c}"><button type="button" data-pd="${z.d}"><b>${esc(z.t)}</b><span>${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}</span>${z.sp?`<small>Tithi from ${fd(z.sp[0])} to ${fd(z.sp[1])}</small>`:''}</button></li>`).join('')||'<li class="note">No key days this month.</li>'}</ul>
   <div class="pjact"><button type="button" class="btn" id="pjIcs">📲 Add Purnima, Amavasya and Ekadashi to my phone calendar</button>
    <button type="button" class="btn ghost" data-share data-su="/#panchang-calendar" data-st="${esc(shareTxt)}">Share on WhatsApp</button></div>
+  <div class="pjrem" id="pjRem"></div>
   <p class="pjloc">${L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe2">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome2">Show Panaji, Goa</button>'}</p>
   <p class="note pjsrc">Key days follow the usual rules: the tithi at sunrise (Purnima, Amavasya, Ekadashi) and at moonrise (Sankashti and the Purnima fast). Vrat days can differ by tradition and place, so for a vrat or ceremony please confirm with your family priest.</p></div>`;
  rdBody.querySelector('#pjPrev').onclick=()=>openPjM(-1);rdBody.querySelector('#pjNext').onclick=()=>openPjM(1);
  const now=rdBody.querySelector('#pjNow');if(now)now.onclick=()=>openPjM(0);
  rdBody.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{pjM.sel=+b.dataset.pd;pjMDraw(L,ty,tm,td);const el=rdBody.querySelector('#pjSel');el&&el.scrollIntoView({behavior:'smooth',block:'start'})});
  rdBody.querySelector('#pjIcs').onclick=e=>pjIcs(e.currentTarget,L);
+ remindPanel(rdBody.querySelector('#pjRem'));if(pjM.toRem){pjM.toRem=0;setTimeout(()=>{const r=rdBody.querySelector('#pjRem');r&&r.scrollIntoView({behavior:'smooth',block:'center'})},200)}
  const me=rdBody.querySelector('#pjMe2'),hm=rdBody.querySelector('#pjHome2');
  if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
   navigator.geolocation.getCurrentPosition(p=>{store.set('vv2-loc',{lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'Your location',tz:-new Date().getTimezoneOffset()/60});pjM.key='';openPjM()},
    ()=>{me.disabled=false;me.textContent='📍 Use my location';toast('Could not get your location, so the calendar stays on Panaji, Goa.')},{timeout:15000,maximumAge:36e5})};
  if(hm)hm.onclick=()=>{try{localStorage.removeItem('vv2-loc')}catch(e){}pjM.key='';openPjM()}}
+// Phone reminders (Web Push): no app needed; the evening before key days and the riddle each morning
+const VV_PUSH='https://vidya.vidyavana.workers.dev/push/';
+const b64k=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function remindPanel(box){if(!box)return;if(!CFG.push){box.remove();return}const st=store.get('vv2-push')||{},ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ box.innerHTML=`<h3>🔔 Reminders on this phone</h3>
+  <label class="pjsw"><input type="checkbox" data-rm="vrat" ${st.vrat?'checked':''} ${ok?'':'disabled'}><span><b>Key days</b><small>The evening before Ekadashi, Purnima, Amavasya and Sankashti, about 6 PM (dates as in Goa)</small></span></label>
+  <label class="pjsw"><input type="checkbox" data-rm="riddle" ${st.riddle?'checked':''} ${ok?'':'disabled'}><span><b>Riddle of the day</b><small>Each morning, about 8 AM</small></span></label>
+  <p class="note" id="rmNote">${!ok?(ios&&!standalone?'On iPhone, first add Vidyavana to your Home Screen (tap Share, then “Add to Home Screen”), open it from there, and turn reminders on here.':'This browser cannot show reminders. Please open Vidyavana in Chrome.'):Notification.permission==='denied'?'Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.':'Free. You can turn them off here any time.'}</p>`;
+ box.querySelectorAll('[data-rm]').forEach(cb=>cb.onchange=async()=>{const note=box.querySelector('#rmNote'),want={vrat:box.querySelector('[data-rm=vrat]').checked,riddle:box.querySelector('[data-rm=riddle]').checked};
+  box.querySelectorAll('[data-rm]').forEach(x=>x.disabled=true);note.textContent='Saving…';
+  try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+   if(want.vrat||want.riddle){if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw new Error('perm');
+    if(!sub){const k=(await (await fetch(VV_PUSH+'key')).json()).key;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64k(k)})}}
+   if(sub){const r=await fetch(VV_PUSH+'sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint,...want})});if(!r.ok)throw new Error('save');
+    if(!want.vrat&&!want.riddle)await sub.unsubscribe().catch(()=>{})}
+   store.set('vv2-push',want);note.textContent=want.vrat||want.riddle?'✓ Reminders are on for this phone.':'Reminders are off.'}
+  catch(e){const p=e&&e.message==='perm';cb.checked=!cb.checked;note.textContent=p?'Please allow notifications when your browser asks, so reminders can reach you.':'Could not save the reminder. Check your connection and try again.'}
+  box.querySelectorAll('[data-rm]').forEach(x=>x.disabled=false)})}
 // a calendar file for the next 12 months: phones add every Purnima, Amavasya and Ekadashi with a reminder the evening before
 async function pjIcs(btn,L){const was=btn.textContent;btn.disabled=true;btn.textContent='Preparing 12 months…';await new Promise(r=>setTimeout(r,40));
  try{const P=VV_PANCHANG,[y0,m0,d0]=pjToday(L),ev=[],pad=v=>String(v).padStart(2,'0'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';

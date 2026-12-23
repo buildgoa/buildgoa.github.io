@@ -221,12 +221,91 @@ async function payHook(req, env) {
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
 
+
+/* ---------- Phone reminders (Web Push) ----------
+   No message content travels through the push services: the phone wakes up, then asks /push/msg what to show.
+   The signing keys are made by this worker the first time and kept in KV, so no person ever handles them. */
+const SITE = 'https://vidyavanagurukul.in';
+const b64e = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const PUSH_HOSTS = /^https:\/\/([a-z0-9-]+\.)*(fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com|push\.apple\.com|web\.push\.apple\.com)\//;
+async function vapid(env) {
+  let k = await env.VM.get('vapid', 'json');
+  if (!k) {
+    const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    k = { priv: await crypto.subtle.exportKey('jwk', kp.privateKey), pub: b64e(await crypto.subtle.exportKey('raw', kp.publicKey)) };
+    const again = await env.VM.get('vapid', 'json'); if (again) return again; // another request made them first
+    await env.VM.put('vapid', JSON.stringify(k));
+  }
+  return k;
+}
+async function vapidAuth(env, endpoint) {
+  const k = await vapid(env), aud = new URL(endpoint).origin, enc = o => b64e(new TextEncoder().encode(JSON.stringify(o)));
+  const head = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'mailto:contact@vidyavanagurukul.in' });
+  const key = await crypto.subtle.importKey('jwk', k.priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(head));
+  return `vapid t=${head}.${b64e(sig)}, k=${k.pub}`;
+}
+async function pushRoutes(path, req, env, h) {
+  const g = { ...h, 'Access-Control-Allow-Origin': '*' };
+  if (path === '/push/key') return json({ key: (await vapid(env)).pub }, 200, g);
+  if (path === '/push/msg') { // what the phone shows when woken
+    const m = await env.VM.get('push:msg', 'json');
+    return json(m && Date.now() - m.at < 18 * 3600e3 ? m : { title: 'Vidyavana', body: 'Something new is waiting for you on Vidyavana.', url: '/' }, 200, g);
+  }
+  if (req.method !== 'POST' || !h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
+  let b; try { b = JSON.parse(await req.text()); } catch (e) { return json({ error: 'Bad request.' }, 400, h); }
+  const ep = String(b.endpoint || ''); if (ep.length > 800 || !PUSH_HOSTS.test(ep)) return json({ error: 'That reminder address is not supported.' }, 400, h);
+  const id = 's:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ep))).slice(0, 32);
+  if (path === '/push/unsub') { await env.VM.delete(id); return json({ ok: true }, 200, h); }
+  if (path === '/push/sub') {
+    const p = (b.vrat ? 'v' : '') + (b.riddle ? 'r' : '');
+    if (!p) { await env.VM.delete(id); return json({ ok: true, off: true }, 200, h); }
+    await env.VM.put(id, '1', { metadata: { e: ep, p } });
+    return json({ ok: true }, 200, h);
+  }
+  return json({ error: 'Not found.' }, 404, h);
+}
+// The cron runs every 5 minutes in two windows. Each run sends to up to 40 phones and remembers where it stopped,
+// so the free plan's limit on outgoing requests is never crossed.
+async function pushCron(env) {
+  const nowIST = new Date(Date.now() + 5.5 * 3600e3), hr = nowIST.getUTCHours(), dIST = nowIST.toISOString().slice(0, 10);
+  const slot = hr >= 7 && hr < 9 ? 'r' : hr >= 17 && hr < 20 ? 'v' : '';
+  if (!slot) return;
+  const jk = `job:${slot}:${dIST}`; let job = await env.VM.get(jk, 'json');
+  if (job && job.done) return;
+  if (!job) {
+    let msg = null;
+    if (slot === 'r') msg = { title: '🧩 Today’s riddle is ready', body: 'Can you solve it? Tap to try today’s riddle and the matchstick puzzle.', url: '/#aaj', tag: 'riddle' };
+    else {
+      const tm = new Date(Date.parse(dIST) + 86400e3).toISOString().slice(0, 10);
+      let kd = {}; try { kd = await (await fetch(SITE + '/data/keydays.json', { cf: { cacheTtl: 3600 } })).json(); } catch (e) {}
+      const ks = kd[tm];
+      if (ks && ks.length) msg = { title: '🌙 Tomorrow: ' + ks.join(' and '), body: 'Tap to see the tithi timings for your place in the panchang calendar.', url: '/#panchang-calendar', tag: 'vrat' };
+    }
+    if (!msg) { await env.VM.put(jk, JSON.stringify({ done: true }), { expirationTtl: 3 * 86400 }); return; }
+    job = { msg, cursor: null, sent: 0 };
+  }
+  await env.VM.put('push:msg', JSON.stringify({ ...job.msg, at: Date.now() }));
+  const list = await env.VM.list({ prefix: 's:', cursor: job.cursor || undefined, limit: 40 });
+  const dead = [];
+  await Promise.all(list.keys.filter(k => k.metadata && String(k.metadata.p).includes(slot)).map(async k => {
+    try {
+      const r = await fetch(k.metadata.e, { method: 'POST', headers: { Authorization: await vapidAuth(env, k.metadata.e), TTL: '36000', Urgency: 'normal', 'Content-Length': '0' } });
+      if (r.status === 404 || r.status === 410) dead.push(k.name); else if (r.ok) job.sent++;
+    } catch (e) {}
+  }));
+  await Promise.all(dead.map(n => env.VM.delete(n)));
+  job.cursor = list.list_complete ? null : list.cursor; job.done = list.list_complete;
+  await env.VM.put(jk, JSON.stringify(job), { expirationTtl: 3 * 86400 });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const origin = req.headers.get('Origin') || '', h = cors(origin);
     const path = new URL(req.url).pathname.replace(/\/+$/, '') || '/';
     if (path === '/pay/hook' && req.method === 'POST') return payHook(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    if (path.startsWith('/push/')) return pushRoutes(path, req, env, h);
     if (req.method !== 'POST') return json({ error: 'Vina only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
 
@@ -310,4 +389,6 @@ export default {
     }));
     return new Response(out, { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Left': String(LIM - used - 1), 'X-Plus': plus ? '1' : '0', 'Access-Control-Expose-Headers': 'X-Left, X-Plus' } });
   }
+  ,
+  async scheduled(ev, env, ctx) { ctx.waitUntil(pushCron(env)); }
 };

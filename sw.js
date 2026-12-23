@@ -1,6 +1,6 @@
 /* Vidyavana app: keeps the pages and pictures you have opened, so the app starts fast and works offline.
    Pages, code and lesson files always try the internet first, so updates show at once. */
-const C = 'vv-app-1';
+const C = 'vv-app-2';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/manifest.webmanifest', '/img/logo-192.png'])).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -15,4 +15,20 @@ self.addEventListener('fetch', e => {
   // pages, code and lessons: internet first, the kept copy when offline
   e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); } return res; })
     .catch(() => caches.match(r).then(hit => hit || (r.mode === 'navigate' ? caches.match('/', { ignoreSearch: true }) : Response.error()))));
+});
+
+// Phone reminders: the push carries no content; the phone asks Vidyavana what to show, then shows it.
+const VV_PUSH = 'https://vidya.vidyavana.workers.dev/push/msg';
+self.addEventListener('push', e => {
+  e.waitUntil(fetch(VV_PUSH, { cache: 'no-store' }).then(r => r.json()).catch(() => ({ title: 'Vidyavana', body: 'Something new is waiting for you on Vidyavana.', url: '/' }))
+    .then(m => self.registration.showNotification(m.title || 'Vidyavana', { body: m.body || '', icon: '/img/icon-any-192.png?v=2', badge: '/img/badge-96.png', tag: m.tag || 'vv', data: { url: m.url || '/' } })));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || '/', location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    const w = ws.find(c => new URL(c.url).origin === location.origin);
+    if (w) return w.focus().then(c => c.navigate ? c.navigate(url) : c);
+    return self.clients.openWindow(url);
+  }));
 });
