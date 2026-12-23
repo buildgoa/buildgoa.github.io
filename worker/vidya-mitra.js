@@ -14,7 +14,9 @@
 */
 const PROJECT = 'vidyavana-26f8e';
 const GUEST_DAILY = 5;           // questions a day for someone who has not signed in
-const GUEST_DAY_CAP = 600;        // all guests together, per day (keeps the bill safe)
+const GUEST_DAY_CAP = 600;
+const NEW_DAILY = 20;            // an account seen for the first time today (slows down fake sign-ups)
+const SIGNED_DAY_CAP = 2000;     // all signed-in questions together, per day (second safety net after the spend limit)        // all guests together, per day (keeps the bill safe)
 const ORIGINS = ['https://vidyavanagurukul.in', 'https://www.vidyavanagurukul.in'];
 const MODEL = 'claude-haiku-5-5';        // quick, low-cost model for everyday questions
 const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, teacher mode and each account's first questions of the day
@@ -393,22 +395,32 @@ export default {
     for (let i = 1; i < msgs.length; i++) if (msgs[i].role === msgs[i - 1].role) return json({ error: 'That question could not be read.' }, 400, h);
 
     const day = today(), uk = `d:${day}:${user.sub}`;
-    const plus = !user.guest && payOn(env) && (await plusUntil(env, user.sub)) > Date.now(), LIM = user.guest ? GUEST_DAILY : plus ? DAILY_PLUS : DAILY;
+    const plus = !user.guest && payOn(env) && (await plusUntil(env, user.sub)) > Date.now();
+    let fresh = false;
+    if (!user.guest && !plus) {
+      const seen = await env.VM.get('fs:' + user.sub);
+      if (!seen) ctx.waitUntil(env.VM.put('fs:' + user.sub, day));
+      fresh = !seen || seen === day;
+      const all = await bump(env, `sd:${day}`, 1);
+      if (all > SIGNED_DAY_CAP) { ctx.waitUntil(bump(env, `sd:${day}`, -1)); return json({ error: 'Vina has had a very busy day and is resting now. Please come back tomorrow morning!', code: 'limit', left: 0 }, 429, h); }
+    }
+    const LIM = user.guest ? GUEST_DAILY : plus ? DAILY_PLUS : fresh ? NEW_DAILY : DAILY;
     // count this question first (atomic with D1), so questions sent at the same moment cannot share one slot
     const used = (await bump(env, uk, 1)) - 1;
+    if (used >= LIM && !user.guest) ctx.waitUntil(bump(env, `sd:${day}`, -1));
     if (used >= LIM) return json(user.guest ? { error: `That was your ${LIM} free questions for today. Sign in free to ask up to ${DAILY} a day.`, code: 'guest', left: 0 }
-      : { error: `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
+      : { error: fresh && LIM === NEW_DAILY ? `You have asked ${LIM} questions today. New accounts get ${NEW_DAILY} a day on their first day, and ${DAILY} a day from tomorrow. See you tomorrow!` : `You have asked ${LIM} questions today. Vina will be back tomorrow!`, code: 'limit', left: 0, plus }, 429, h);
 
     const pdf = body.doc && body.doc.type === 'application/pdf' && typeof body.doc.data === 'string' ? body.doc : null;
     if (pdf) {
-      if (pdf.data.length > 4200000 || !/^JVBER/.test(pdf.data)) { ctx.waitUntil(bump(env, uk, -1)); return json({ error: 'That PDF could not be read. Please send a PDF under 3 MB.' }, 400, h); }
+      if (pdf.data.length > 4200000 || !/^JVBER/.test(pdf.data)) { ctx.waitUntil(bump(env, uk, -1)); if (!user.guest) ctx.waitUntil(bump(env, `sd:${day}`, -1)); return json({ error: 'That PDF could not be read. Please send a PDF under 3 MB.' }, 400, h); }
       const last = msgs[msgs.length - 1];
       last.content = [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf.data } }, { type: 'text', text: last.content }];
     }
     const img = pdf ? null : body.image;
     if (img) {
       if (!['image/jpeg', 'image/png', 'image/webp'].includes(img.type) || typeof img.data !== 'string' || img.data.length > 1800000 || !/^[A-Za-z0-9+/=]{16}/.test(img.data))
-        { ctx.waitUntil(bump(env, uk, -1)); return json({ error: 'That photo could not be read. Please try another one.' }, 400, h); }
+        { ctx.waitUntil(bump(env, uk, -1)); if (!user.guest) ctx.waitUntil(bump(env, `sd:${day}`, -1)); return json({ error: 'That photo could not be read. Please try another one.' }, 400, h); }
       const last = msgs[msgs.length - 1];
       last.content = [{ type: 'image', source: { type: 'base64', media_type: img.type, data: img.data } }, { type: 'text', text: last.content }];
     }
@@ -441,8 +453,8 @@ export default {
     try {
       r = await call(true);
       if (r.status === 400) r = await call(false); // if web search is ever unavailable, answer without it
-    } catch (e) { ctx.waitUntil(bump(env, uk, -1)); return json({ error: 'Vina could not be reached. Please try again.' }, 502, h); }
-    if (!r.ok || !r.body) { ctx.waitUntil(bump(env, uk, -1)); return json({ error: r.status === 429 || r.status === 529 ? 'Vina is busy. Please try again in a minute.' : 'Vina could not answer just now. Please try again.' }, 502, h); }
+    } catch (e) { ctx.waitUntil(bump(env, uk, -1)); if (!user.guest) ctx.waitUntil(bump(env, `sd:${day}`, -1)); return json({ error: 'Vina could not be reached. Please try again.' }, 502, h); }
+    if (!r.ok || !r.body) { ctx.waitUntil(bump(env, uk, -1)); if (!user.guest) ctx.waitUntil(bump(env, `sd:${day}`, -1)); return json({ error: r.status === 429 || r.status === 529 ? 'Vina is busy. Please try again in a minute.' : 'Vina could not answer just now. Please try again.' }, 502, h); }
 
 
     // pass the answer on word by word as plain text, so it appears while it is being written
