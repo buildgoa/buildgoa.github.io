@@ -11,7 +11,7 @@ window.VV_CONFIG = {
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
   appCheckKey: '6LfDEk0uAAAAAHhbCCRa-e5gGbICTxqOfiBeWZsQ',   // public reCAPTCHA (Fraud Defense) site key for Firebase App Check; safe to publish
-  push: false,                            // phone reminders (key days, riddle). Turn on (true) once the Worker with the /push routes and its cron triggers is deployed
+  push: true,                             // phone reminders (key days, riddle). Turn on (true) once the Worker with the /push routes and its cron triggers is deployed
   plus: false,                            // Vina Plus upgrade screen. Turn on (true) only after Razorpay KYC is approved and the Worker has its keys and prices (see worker/SETUP-PLUS.md)
   ai: { name: 'Vina', url: 'https://vidya.vidyavana.workers.dev/' },  // Vina, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
   firebase: {                             // paste the firebaseConfig values from the Firebase console
