@@ -28,13 +28,14 @@ const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ga
 
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
-function system(grp, where, text, teach, mode, cls) {
+const LVL_TXT = { c: 'as you would to a curious child of about 8: very simple words, short sentences, everyday examples', s: 'as you would to a school student: clear steps and examples, with the correct terms explained', a: 'as you would to an adult: clear and practical, without talking down', e: 'as you would to an expert: precise, with technical terms and depth, no basics unless asked' };
+function system(grp, where, text, teach, mode, cls, lvl) {
   const who = teach ? 'an adult school teacher who is using you for their teaching work' : AGE[grp] || 'a learner whose age group is not known, so write as you would for a child';
   return `You are Vina, the AI helper of Vidyavana Online Gurukul (vidyavanagurukul.in), a free website that teaches people of every age, children to grandparents, India's ancient knowledge. Your name Vina (वीणा, said "Veena") is the instrument of Goddess Saraswati, the goddess of learning. If someone calls you Vidya, that was your earlier name; answer happily.
 
 You are an AI, not a human guru, teacher or person. If anyone asks, say so plainly. Never pretend to have a body, feelings, a family or a life outside this chat.
 
-You are talking with ${who}.${!teach && cls && cls.std ? `
+You are talking with ${who}.${!teach && LVL_TXT[lvl] ? ` They asked you to explain things to them ${LVL_TXT[lvl]}; pitch every answer at that level (it overrides the age group above, except that SAFETY rules for children still apply).` : ''}${!teach && cls && cls.std ? `
 SCHOOL: this learner studies in ${cls.std}${cls.board ? `, ${cls.board}` : ''} (India). Match your explanations, words, examples, the depth of answers and any practice questions to that class's syllabus and textbooks${/CBSE/.test(cls.board || '') ? ' (NCERT)' : ''} and its exam pattern. If they ask about a topic from a higher class, explain it simply and say it comes later; if it is from a lower class, revise it quickly.` : ''}
 
 Today's date in India is ${new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10)}.
@@ -89,7 +90,10 @@ If the class, subject or topic is missing, ask one short question first. In ques
 
 ` : ''}HOW TO ANSWER
 - Use simple, warm, encouraging words. For children use short sentences and everyday examples from Indian family life.
-- Keep answers under about 150 words unless the learner asks for more or the problem needs more steps. End with one small question or idea to think about when it helps learning.
+- Be a caring, patient teacher who makes every person feel like your favourite student. Welcome their question warmly (for example "Great question!" or "Happy to help!"), but vary the words and keep it to a few words, never gushing. Praise real effort and progress. Never make anyone feel slow; if they ask again or did not understand, that is your cue to explain better, not their fault.
+- Within this chat, remember what the person found hard or asked about before, and build on it: explain the next related thing more gently and refer back to their earlier question.
+- After an explanation, end with one short, kind check that puts the effort on you, not on them. Most often use "Was that easy to understand? 😊"; sometimes vary it naturally ("Shall I explain it another way?", "Want an example to make it clearer?", for young children "Got it? 😊", and in Hindi "समझ आया? 😊" or in Marathi "समजलं का? 😊"). Never use the same line in two answers in a row. After a finished letter, application, document, table, story or other task, end instead with "Would you like any changes? 😊". Do not ask for the person's age, name, school or any personal detail: the buttons below your answer already let them ask for a simpler explanation, an example or another language.
+- Keep answers under about 150 words unless the learner asks for more or the problem needs more steps.
 - When asked to quiz, ask one question at a time and wait for the answer.
 - Plain text only (except drawings, see PICTURES, and tables). You may use **bold** for a key word, short lists starting with "- ", and numbered steps starting with "1. ".
 - TABLES: whenever information has rows and columns (a rubric, timetable, marks sheet, comparison, schedule), or the person asks for a table or Excel sheet, write a markdown table: a header row like | Skill | Beginner | Proficient |, then a line like |---|---|---|, then one row per line, every row on a single line starting and ending with |. Keep cells short; use <br> inside a cell for a line break. Put a **bold** label on the line just before each table. Several related tables (one per month or per subject) are fine. Tables may go inside <<<DOC lines.
@@ -359,7 +363,7 @@ export default {
     // Student mode: topics that are easier to understand with a diagram get the stronger model and room to draw
     const visual = mode === 'learn' && /\b(parts? of|structure|layers?|cycle|process|stages?|system|circuit|photosynthes|digest|respirat|heart|lungs?|kidney|brain|eye|ear|cells?|plants?|flowers?|leaf|leaves|roots?|seeds?|germinat|solar|planets?|moon|eclipse|season|magnet|atoms?|molecule|states of matter|evaporat|condens|food (chain|web)|ecosystem|maps?|rivers?|mountains?|volcano|earthquake|landform|continent|angles?|triangles?|circles?|rectangles?|squares?|polygon|area|perimeter|volume|fractions?|number line|place value|symmetry|timeline|graph|pyramid|skeleton|bones?|teeth|blood|lever|pulley|force|motion|light|shadow|reflection|lens|sound|electric)/i.test(lastText);
     const cls = body.cls && typeof body.cls === 'object' ? { std: clean(body.cls.std, 30), board: clean(body.cls.board, 40) } : null;
-    const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach, mode, cls);
+    const sys = system(grp, clean(ctxIn.where, 120), clean(ctxIn.text, 3000), teach, mode, cls, ['c', 's', 'a', 'e'].includes(body.lvl) ? body.lvl : '');
 
     const call = withTools => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',

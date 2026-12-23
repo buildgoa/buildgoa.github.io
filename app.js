@@ -1649,16 +1649,18 @@ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{})
  function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?`<div class="vmmode" role="group" aria-label="How to use Vina">${(grpNow()==='a'?[['learn','Student'],['teach','Teacher'],['ask','General']]:[['learn','Student'],['ask','General']]).map(([k,t])=>`<button type="button" data-md="${k}" class="${curMode()===k?'on':''}" aria-pressed="${curMode()===k}">${t}</button>`).join('')}</div>`:''}${chat&&canKeep()?'<button class="nw" type="button" id="vmHi" aria-label="Saved chats">🕘<span> Saved</span></button>':''}${chat?'<button class="nw" type="button" id="vmNew" aria-label="New chat">＋<span> New</span></button>':''}<button class="x" type="button" id="vmX" aria-label="Close">×</button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';const t=back&&!/^(INPUT|TEXTAREA)$/.test(back.tagName)&&back.isConnected?back:null;if(t&&t.focus)t.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
- function wall(){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p><h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`;
+ function wall(why){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p>${why==='guest'?`<h3>Enjoying ${esc(NM)}?</h3><p>You have used today’s free guest questions. Sign in free (it takes a few seconds with Google) to ask up to 50 questions a day and keep your chats.</p><button type="button" id="vmIn2">Sign in free</button></div>`:`<h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`}`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()}}
  const inLesson=()=>context().where!=='Vidyavana home page';
  const START=()=>askOn()?(grpNow()==='a'?['Write a leave application','Explain GST simply','Plan a 2-day trip']:['Why is the sky blue?','Write a birthday wish','Fun facts about space']):teachOn()?['Make a worksheet','Lesson plan for a topic','Question paper with answer key','Report card remarks']:inLesson()?['Explain this page simply','Give me an example','Quiz me on this']:['📷 Help with a homework photo','Explain fractions simply','Tell me a Panchatantra story'];
  const NEXT_T=['Add an answer key','Make it easier','Make it harder','Turn it into MCQs'];
  const NEXT_A=['Make it shorter','Add more detail','Translate to Hindi'];
+ const NEXT_Q=['Explain more simply','Give an example','Say it in Hindi'];
+ const LVL=[['c','🧒 a child'],['s','🎒 a student'],['a','🧑 an adult'],['e','🎓 an expert']];
  const NEXT=['Explain it more simply','📐 Show it with a diagram','Give me a practice question'];
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  function chat(){const c=context();
-  inn.innerHTML=head(1)+`${(()=>{let n='';try{n=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).name||''}catch(e){}return cloudMode&&n?`<p class="vmai vmwho">Asking as <b>${esc(n)}</b> <button type="button" id="vmWho">Change</button> · ${esc(NM)} is an AI. Never share personal details.</p>`:`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p>`})()}<div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
+  inn.innerHTML=head(1)+`${(()=>{let n='';try{n=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).name||''}catch(e){}return cloudMode&&n?`<p class="vmai vmwho">Asking as <b>${esc(n)}</b> <button type="button" id="vmWho">Change</button> · ${esc(NM)} is an AI. Never share personal details.</p>`:!cloudMode?`<p class="vmai vmwho">Trying ${esc(NM)} as a guest${typeof left==='number'?`: <b>${left}</b> free question${left===1?'':'s'} left today`:''}. <button type="button" id="vmSI">Sign in free</button> for 50 a day. ${esc(NM)} is an AI, and can make mistakes.</p>`:`<p class="vmai">${esc(NM)} is an AI, not a person, and can make mistakes. Never share personal details.</p>`})()}<div class="vml" id="vmL" aria-live="polite"></div><div class="vmc" id="vmC"></div><div class="vmp" id="vmP" hidden></div><p class="vmn" id="vmN"></p>
   <form class="vmf" id="vmF"><input type="file" id="vmFile" accept="image/*" hidden><input type="file" id="vmCap" accept="image/*" capture="environment" hidden><div class="vmpick" id="vmPick" hidden role="menu"><button type="button" role="menuitem" data-pk="cap">📷 Take a photo</button><button type="button" role="menuitem" data-pk="gal">🖼️ Choose from gallery</button></div><button type="button" class="ic" id="vmCam" aria-label="Add a photo of your homework">${CAM}</button>${SR?`<button type="button" class="ic" id="vmMic" aria-label="Speak your question">${MIC}</button>`:''}
   <label for="vmQ" style="position:absolute;left:-9999px">Your question</label><textarea id="vmQ" rows="2" maxlength="500" placeholder="${esc(teachOn()?'e.g. Class 6 worksheet on plants':askOn()?'Ask anything, or give me a task…':'Ask a question…')}"></textarea><button class="go" id="vmS" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>`;
   inn.querySelector('#vmX').onclick=close;
@@ -1668,6 +1670,7 @@ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{})
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();inn.querySelector('#vmF').requestSubmit()}});
   inn.querySelector('#vmF').onsubmit=e=>{e.preventDefault();ask(q.value)};
   const wh=inn.querySelector('#vmWho');if(wh)wh.onclick=()=>{close();window.VV_ACCOUNT&&VV_ACCOUNT.open()};
+  const si=inn.querySelector('#vmSI');if(si)si.onclick=()=>{close();try{vvStat('signin-open')}catch(e){}window.VV_ACCOUNT&&VV_ACCOUNT.open()};
   const f=inn.querySelector('#vmFile'),fc=inn.querySelector('#vmCap'),pk=inn.querySelector('#vmPick'),cb=inn.querySelector('#vmCam');
   // phones: let the learner choose camera or gallery (some phones show only the gallery for a plain file picker)
   cb.onclick=e=>{if(!matchMedia('(pointer:coarse)').matches){f.click();return}pk.hidden=!pk.hidden;if(!pk.hidden){cb.setAttribute('aria-expanded','true');const off=ev=>{if(!pk.contains(ev.target)&&ev.target!==cb&&!cb.contains(ev.target)){pk.hidden=true;cb.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',off,true)}};setTimeout(()=>document.addEventListener('pointerdown',off,true),0)}};
@@ -1777,8 +1780,12 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>saveWord(hist[+b.dataset.wd].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.cp].content);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1500)},()=>{})});
-  const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],l=busy?[]:!hist.length?START():(last&&last.role==='assistant'&&!last.err?(teachOn()?NEXT_T:askOn()?NEXT_A:NEXT):[]);
-   C.innerHTML=l.map(t=>`<button type="button">${esc(t)}</button>`).join('');C.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
+  const C=inn.querySelector('#vmC');if(C){const last=hist[hist.length-1],ok=last&&last.role==='assistant'&&!last.err,l=busy?[]:!hist.length?START():(ok?(teachOn()?NEXT_T:askOn()?(/<<<DOC/.test(last.content)?NEXT_A:NEXT_Q):NEXT):[]);
+   // once, after the first answer: one tap tells Vina how to pitch its answers (no age or personal details asked)
+   const lv=!busy&&ok&&!teachOn()&&!store.get('vv2-lvl')&&hist.filter(m=>m.role==='assistant'&&!m.err).length===1;
+   C.innerHTML=(lv?`<div class="vmlv"><span>Explain things to me like I am:</span>${LVL.map(([k,t])=>`<button type="button" data-lv="${k}">${t}</button>`).join('')}</div>`:'')+l.map(t=>`<button type="button">${esc(t)}</button>`).join('');
+   C.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{store.set('vv2-lvl',b.dataset.lv);toast('Got it! '+NM+' will explain things that way from now on.');draw()});
+   C.querySelectorAll('button:not([data-lv])').forEach(b=>b.onclick=()=>{if(/^📷/.test(b.textContent)){inn.querySelector('#vmCam').click();return}ask(b.textContent)})}
   const N=inn.querySelector('#vmN');if(N){const t=left==null||left>10?'':left>0?`${left} question${left===1?'':'s'} left today`:'No questions left today',up=PL&&PL.pay&&!PL.plus&&left!=null&&left<=10;
    N.innerHTML=esc(t)+(up?' · <button type="button" class="vmup" data-plus>⭐ Get Vina Plus</button>':'');N.hidden=!t;const u=N.querySelector('[data-plus]');if(u)u.onclick=plusView}
   const S=inn.querySelector('#vmS');if(S)S.disabled=busy||left===0}
@@ -1806,10 +1813,10 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   hist=hist.filter(m=>!m.err);const um={role:'user',content:text};if(pic){um.ph=1;um.img=pic.thumb}hist.push(um);busy=true;draw();
   const msgs=hist.slice(-12).map(m=>({role:m.role,content:m.role==='user'&&m.ph&&m!==um?'(I sent a photo) '+m.content:m.content}));
   let am=null;
-  try{const tk=await token();if(!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
-   const r=await fetch(AI.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},
-    body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),cls:clsNow(),mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
-   if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
+  try{const tk=cloudMode?await token():null;if(cloudMode&&!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
+   const r=await fetch(AI.url,{method:'POST',headers:tk?{'Content-Type':'application/json','Authorization':'Bearer '+tk}:{'Content-Type':'application/json'},
+    body:JSON.stringify({messages:msgs,ctx:curMode()==='learn'?context():{},grp:grpNow(),cls:clsNow(),lvl:store.get('vv2-lvl')||'',mode:curMode(),image:pic?{type:'image/jpeg',data:pic.data}:undefined})});
+   if(!r.ok){const j=await r.json().catch(()=>({}));if(typeof j.left==='number')left=j.left;if(j.code==='guest'&&!cloudMode){store.set('vv2-gx',new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10));setTimeout(()=>{if(!cloudMode&&!sh.hidden)wall('guest')},1800)}throw {msg:j.error||NM+' could not answer just now. Please try again.'}}
    const lh=r.headers.get('X-Left');if(lh!=null&&lh!=='')left=+lh;if(PL&&r.headers.get('X-Plus')==='1')PL.plus=true;
    am={role:'assistant',content:'',live:1,md:curMode()};hist.push(am);draw();
    if(r.body&&r.body.getReader){const rd=r.body.getReader(),dec=new TextDecoder();let t=0;
@@ -1824,7 +1831,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   busy=false;save();draw();keep()}
  async function open(){back=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';
   if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
-  if(sh.hidden)return;if(!cloudMode){wall();inn.querySelector('#vmIn2').focus();return}
+  if(sh.hidden)return;if(!cloudMode&&store.get('vv2-gx')===new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)){wall('guest');inn.querySelector('#vmIn2').focus();return}
   chat();pendGo();plusLoad()}
  function pendGo(){let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
   if(pend&&pend.text){if(pend.text==='📷'){inn.querySelector('#vmCam').click()}else if(pend.send&&!busy)ask(pend.text);else{const q=inn.querySelector('#vmQ');q.value=pend.text;q.dispatchEvent(new Event('input'))}}}
