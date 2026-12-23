@@ -31,7 +31,7 @@ then publish. The "Ask Vina" button appears on every page of the app.
 
 ## Limits built in
 - Only signed-in families (after parent consent) can ask.
-- 50 questions per family account per day (change DAILY at the top of the worker). Each question is counted before Vina answers, and given back if Vina could not answer. The monthly spend limit in the Anthropic console is the overall cost cap.
+- 80 questions per family account per day (change DAILY at the top of the worker). Each question is counted before Vina answers, and given back if Vina could not answer. The monthly spend limit in the Anthropic console is the overall cost cap.
 - Models, mixed: claude-sonnet-5-5 for homework photos, teacher mode and each account's first 3 questions of the day (about 1 rupee each); claude-haiku-5-5 for everything else (about 0.04 rupees each).
 - Cloudflare's free plan allows about 1,000 questions a day across the site (one storage write per question). Beyond that, the Workers Paid plan (5 US dollars a month) lifts it.
 - No chats are stored. Only today's question count per account is kept, and it is deleted after two days.
