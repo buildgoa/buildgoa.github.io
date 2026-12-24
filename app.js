@@ -1519,7 +1519,7 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
 .vmm.a .vmdoc{margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--saf);border-radius:10px;background:var(--bg)}
 .vmsvg{margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px}.vmsvg svg{display:block;width:100%;height:auto;max-height:60vh}.vmdraw{color:var(--mut)}
 .vmm.e{align-self:center;background:none;color:var(--bad);font-size:14px;text-align:center}
-.vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
+.vmt{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}.vmt button.on{color:var(--grn,#1d4a35);font-weight:700;text-decoration:none}.vmt button{background:none;border:0;padding:0;color:var(--mut);font-size:12.5px;text-decoration:underline;cursor:pointer;min-height:28px}
 .vmdots i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--saf);animation:vmd 1s infinite}.vmdots i:nth-child(2){animation-delay:.15s}.vmdots i:nth-child(3){animation-delay:.3s}
 @keyframes vmd{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .vmc{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 12px 6px;scrollbar-width:none}.vmc::-webkit-scrollbar{display:none}.vmc:empty{display:none}.vmc button{flex:none;white-space:nowrap}.vmc button{font-size:13.5px;padding:7px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -1703,7 +1703,7 @@ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{})
   hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.pdf?`<span class="vmpdf">📄 ${esc(m.pdf)}</span><br>`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
    else if(m.err&&m.gx)L.push(gxCard());
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}</div>`);
-   else L.push(`<div class="vmm a" data-i="${i}">${MTAG[m.md]?`<span class="vmtag">${MTAG[m.md]}</span>`:''}${m.live&&!m.content.trim()?'<span class="vmdots"><i></i><i></i><i></i></span>':md(m.content)}${m.src&&m.src.length?`<p class="vmsrc"><b>Sources:</b> ${m.src.map(z=>`<a href="${esc(z.u)}" target="_blank" rel="noopener nofollow">${esc(z.t||new URL(z.u).hostname)}</a>`).join(' · ')}</p>`:''}${m.live?'':`<div class="vmt">${/<<<SVG/.test(m.content)?'':`<button type="button" data-cp="${i}">Copy</button>`}<button type="button" data-sh="${i}">Share</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/^\s*\|.*\|\s*$/m.test(m.content)?`<button type="button" data-xl="${i}">Download Excel</button>`:''}${/<<<DOC/.test(m.content)?`<button type="button" data-wd="${i}">Download Word</button>`:''}${/<<<SVG/.test(m.content)?`<button type="button" data-dl="${i}">Download picture</button>`:''}${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
+   else L.push(`<div class="vmm a" data-i="${i}">${MTAG[m.md]?`<span class="vmtag">${MTAG[m.md]}</span>`:''}${m.live&&!m.content.trim()?'<span class="vmdots"><i></i><i></i><i></i></span>':md(m.content)}${m.src&&m.src.length?`<p class="vmsrc"><b>Sources:</b> ${m.src.map(z=>`<a href="${esc(z.u)}" target="_blank" rel="noopener nofollow">${esc(z.t||new URL(z.u).hostname)}</a>`).join(' · ')}</p>`:''}${m.live?'':`<div class="vmt">${/<<<SVG/.test(m.content)?'':`<button type="button" data-cp="${i}">Copy</button>`}${ttsOff?'':`<button type="button" data-ls="${i}" class="${lsI===i?'on':''}">${lsI===i?(lsLoad?'⏳ Getting voice…':'■ Stop'):'🔊 Listen'}</button>`}<button type="button" data-sh="${i}">Share</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/^\s*\|.*\|\s*$/m.test(m.content)?`<button type="button" data-xl="${i}">Download Excel</button>`:''}${/<<<DOC/.test(m.content)?`<button type="button" data-wd="${i}">Download Word</button>`:''}${/<<<SVG/.test(m.content)?`<button type="button" data-dl="${i}">Download picture</button>`:''}${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
   if(busy&&!(hist.length&&hist[hist.length-1].live))L.push(`<div class="vmm a vmdots" aria-label="${esc(NM)} is thinking"><i></i><i></i><i></i></div>`);
   if(!busy&&gxToday()&&!hist.some(m=>m.gx))L.push(gxCard());
   return L.join('')}
@@ -1817,6 +1817,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>saveWord(hist[+b.dataset.wd].content));
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('.vmgcb').forEach(b=>b.onclick=()=>signIn());
+  L.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>listen(+b.dataset.ls));
   L.querySelectorAll('[data-sh]').forEach(b=>b.onclick=async()=>{const raw=String(docOnly(hist[+b.dataset.sh].content)||hist[+b.dataset.sh].content);
    let t=raw.replace(/(?:^|\n)[ \t]*<<<SVG[\s\S]*?(SVG>>>|$)/g,'\n[picture]\n').replace(/<<<(DOC|MATCH[^>]*)>>>|<<<DOC|DOC>>>/g,'').replace(/\*\*([^*]+)\*\*/g,'*$1*').replace(/^\s*\|?[-:| ]+\|?\s*$/gm,'').replace(/\\[()\[\]]/g,'').replace(/<br\s*\/?>/gi,' ').replace(/\n{3,}/g,'\n\n').trim();
    if(t.length>1800)t=t.slice(0,1800).replace(/\s+\S*$/,'')+'…';
@@ -1845,6 +1846,21 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.scrollTop=Math.max(0,L.scrollTop+el.getBoundingClientRect().top-L.getBoundingClientRect().top-10)}
  const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>';
  function sendBtn(){const b=inn.querySelector('#vmS');if(!b)return;const st=busy?'stop':'go';if(b.dataset.st===st)return;b.dataset.st=st;b.innerHTML=busy?STOP:GO;b.setAttribute('aria-label',busy?'Stop answering':'Send')}
+ let ttsOff=false,lsI=-1,lsLoad=false,lsA=null;const lsC=new Map();
+ function lsStop(){if(lsA){try{lsA.pause()}catch(e){}lsA=null}lsI=-1;lsLoad=false}
+ async function listen(i){
+  if(lsI===i){lsStop();draw();return}
+  lsStop();const m=hist[i];if(!m)return;
+  const t=String(m.content).replace(/(?:^|\n)[ \t]*<<<SVG[\s\S]*?(SVG>>>|$)/g,'\n').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\\[()\[\]]/g,'').replace(/<br\s*\/?>/gi,' ');
+  lsI=i;lsLoad=true;draw();
+  try{let u=lsC.get(t);
+   if(!u){const r=await fetch(AI.url.replace(/\/+$/,'')+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+    if(!r.ok){let e={};try{e=await r.json()}catch(x){}if(e.code==='off')ttsOff=true;throw new Error(e.error||'Could not play the voice just now.')}
+    u=URL.createObjectURL(await r.blob());lsC.set(t,u)}
+   if(lsI!==i)return;
+   const a=new Audio(u);lsA=a;lsLoad=false;a.onended=()=>{if(lsA===a){lsStop();draw()}};await a.play();draw();try{vvStat('listen')}catch(e){}
+  }catch(e){if(lsI===i){lsStop();draw()}if(ttsOff)draw();toast(e.message||'Could not play the voice just now.')}
+ }
  const gxToday=()=>!cloudMode&&store.get('vv2-gx')===new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
  function gxCard(){return `<div class="vmgc"><b>Enjoying ${esc(NM)}? 🪔</b><p>You have used today’s 5 free questions. Sign in free (a few seconds with Google) to ask up to 80 a day (20 on your first day) and keep your chats. Your answers above stay here to read and copy.</p><button type="button" class="vmgcb">Sign in free</button></div>`}
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
