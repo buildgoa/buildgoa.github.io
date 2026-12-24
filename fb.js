@@ -46,9 +46,12 @@ async function boot() {
   const wireX = () => { const x = $('aX'); if (x) x.onclick = close; };
 
   /* ---------- sign in ---------- */
+  // WhatsApp, Instagram and Facebook open links in their own built-in browser, where Google blocks sign-in
+  function inApp() { const u = navigator.userAgent || ''; return /WhatsApp/i.test(u) ? 'WhatsApp' : /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /; wv\)/.test(u) ? 'an app' : ''; }
   function signInView() {
     const forVina = window.VV_SIGNIN_FOR === 'vina';
     open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google, an email link or a mobile OTP: up to 80 questions a day (20 on your first day), saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
+      ${inApp() ? `<div class="ainapp" style="background:#fbf1cf;border:1px solid #d6ae5c;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5"><b>Opened inside ${inApp()}?</b> Google sign-in does not work in this built-in browser. ${/Android/i.test(navigator.userAgent) ? '<button type="button" class="abtn2" id="aCh">Open in Chrome</button>' : 'Tap the ••• or share button and choose <b>Open in Safari</b> (or Chrome).'} Or sign in below with your <b>mobile number</b>, which works here too.</div>` : ''}
       <button class="abtn" id="aG"><span class="gmark">G</span> Continue with Google</button>
       <div class="aor"><span>or</span></div>
       <form id="aEf"><label for="aE">Email</label><input id="aE" type="email" autocomplete="email" required placeholder="you@example.com"><button class="ghost abtn2">Email me a sign-in link</button></form>
@@ -58,6 +61,7 @@ async function boot() {
       <div id="recap"></div><p id="aMsg" class="amsg" role="status"></p>
       <p class="note">By continuing you agree to our <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>`);
     wireX();
+    if ($('aCh')) $('aCh').onclick = () => { location.href = 'intent://' + location.host + location.pathname + location.search + location.hash + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'; };
     $('aG').onclick = async () => { msg('Opening Google…'); const p = new A.GoogleAuthProvider();
       try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); } catch (e2) { msg(nice(e2), 1); } } else msg(nice(e), 1); } };
     $('aEf').onsubmit = async e => { e.preventDefault(); const em = $('aE').value.trim(); msg('Sending link…');
