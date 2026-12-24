@@ -20,10 +20,9 @@ setInterval(()=>{if(document.visibilityState!=='visible')return;let m=0;try{m=(+
 function vvFlush(){clearTimeout(vvT);vvT=null;const ks=Object.keys(vvQ);if(!ks.length)return;const q=vvQ;vvQ={};
  try{if(typeof staff==='function'&&staff()){localStorage.setItem('vv2-staff','1');return}if(localStorage.getItem('vv2-staff'))return}catch(e){}
  if(!/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)&&!window.VV_STATS_TEST)return;
- const F=(window.VV_CONFIG||{}).firebase||{};if(!F.apiKey||!F.projectId)return;
- const x=new Date(Date.now()+5.5*3600e3),day=x.toISOString().slice(0,10),base=`projects/${F.projectId}/databases/(default)/documents/stats/`;
- const writes=ks.map(k=>({update:{name:base+day+'_'+k,fields:{d:{stringValue:day},k:{stringValue:k}}},updateMask:{fieldPaths:['d','k']},updateTransforms:[{fieldPath:'n',increment:{integerValue:String(q[k])}}]}));
- try{fetch(`https://firestore.googleapis.com/v1/projects/${F.projectId}/databases/(default)/documents:commit?key=${F.apiKey}`,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({writes})}).catch(()=>{})}catch(e){}}
+ // sent to Vina's server (Cloudflare), not straight to Firestore, so the database can require App Check
+ const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;const url=U.replace(/\/+$/,'')+'/stat',body=JSON.stringify({c:q});
+ try{if(!(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}))))fetch(url,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')vvFlush()});addEventListener('pagehide',vvFlush);
 (()=>{let s=null;try{s=sessionStorage.getItem('vv2-v')}catch(e){}if(s)return;try{sessionStorage.setItem('vv2-v','1')}catch(e){}
  vvStat('visit');vvStat(matchMedia('(max-width:760px)').matches?'visit-m':'visit-d');
@@ -624,7 +623,12 @@ function bOpts(list,sel){return list.map(b=>`<option value="${b}"${b===sel?' sel
 let intDays=7,intDocs=null,intUnsub=null,intErr='';
 const INT_SUB=['veda','sanskrit','jyotisha','ganita','ayurveda','yoga','dhanurveda','artha','dharma','itihasa','darshana','kavya','sangeeta','natya','vastu'];
 function intListen(){if(intUnsub||!db)return;const x=new Date(Date.now()+5.5*3600e3-31*864e5),from=x.toISOString().slice(0,10);
- try{intUnsub=db.collection('stats').where('d','>=',from).onSnapshot(rows=>{intDocs=rows.map(r=>r.data());intErr='';if(deskOpen==='int')drawDesk(1)},e=>{intErr='The counts could not be read. Check that the latest database rules are published.';if(deskOpen==='int')drawDesk(1)})}catch(e){intErr='The counts could not be read.'}}
+ // older counts are in Firestore stats/, newer ones on Vina's server: both are added together
+ let fsRows=[],wkRows=[];const join=()=>{intDocs=fsRows.concat(wkRows);intErr='';if(deskOpen==='int')drawDesk(1)};
+ (async()=>{const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;try{const A=window.VV_ACCOUNT,tk=A&&A.token?await A.token():null;if(!tk)return;
+  const r=await fetch(U.replace(/\/+$/,'')+'/stats',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({from})});
+  if(r.ok){wkRows=((await r.json()).rows||[]);join()}}catch(e){}})();
+ try{intUnsub=db.collection('stats').where('d','>=',from).onSnapshot(rows=>{fsRows=rows.map(r=>r.data());join()},e=>{if(wkRows.length){join();return}intErr='The counts could not be read. Check that the latest database rules are published.';if(deskOpen==='int')drawDesk(1)})}catch(e){intErr='The counts could not be read.'}}
 function deskInt(){intListen();
  if(intErr)return `<p class="note">${esc(intErr)}</p>`;if(!intDocs)return '<p class="note">Loading the counts…</p>';
  const cut=new Date(Date.now()+5.5*3600e3-(intDays-1)*864e5).toISOString().slice(0,10),T={},D={};
