@@ -24,7 +24,7 @@ const STRONG = 'claude-sonnet-5-5';      // stronger model for homework photos, 
 const STRONG_FIRST = 3;                 // how many of each account's first questions per day use the stronger model
 const DAILY = 80;          // questions per family account per day
 const DAILY_PLUS = 150;    // questions per day for Vina Plus members (stronger model for every answer)
-const MAX_Q = 500;         // characters in one question
+const MAX_Q = 4000;        // characters in one question (longer text can be sent as a PDF)
 const MAX_TURNS = 12;      // earlier messages sent along for context
 
 const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ganita (mathematics), Ayurveda, Yoga, Dhanurveda, Artha (economics and statecraft), Dharma, Itihasa (history and the epics), Darshana (philosophy), Kavya (poetry), Sangeeta (music), Natya (drama and dance) and Vastu (architecture)';
