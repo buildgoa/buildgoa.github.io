@@ -1,5 +1,5 @@
 /* Vidyavana visit counter for the library and info pages.
-   Adds anonymous day totals to the same counters the app uses (stats/ in Firestore):
+   Adds anonymous day totals to the same counters the app uses (kept on Vina's server):
    no names, no device IDs, no cookies. One visit per browser tab session, shared with the app,
    so moving from these pages into the app is not counted twice. Visits by the Acharya and gurus are skipped. */
 (function () {
@@ -28,18 +28,13 @@
       q['src-' + src] = 1;
     }
   } catch (e) {}
-  var P = 'vidyavana-26f8e', K = 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',
-      day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10),
-      base = 'projects/' + P + '/databases/(default)/documents/stats/', writes = [];
-  Object.keys(q).forEach(function (k) {
-    [k].concat(g ? [k + '@' + g] : []).forEach(function (x) {
-      writes.push({ update: { name: base + day + '_' + x, fields: { d: { stringValue: day }, k: { stringValue: x } } },
-        updateMask: { fieldPaths: ['d', 'k'] }, updateTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }] });
-    });
-  });
+  // sent to Vina's server (Cloudflare), not straight to Firestore, so the database can require App Check
+  var c = {};
+  Object.keys(q).forEach(function (k) { [k].concat(g ? [k + '@' + g] : []).forEach(function (x) { c[x] = 1; }); });
+  var url = 'https://vidya.vidyavana.workers.dev/stat', body = JSON.stringify({ c: c });
   try {
-    fetch('https://firestore.googleapis.com/v1/projects/' + P + '/databases/(default)/documents:commit?key=' + K,
-      { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ writes: writes }) }).catch(function () {});
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))))
+      fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: body }).catch(function () {});
   } catch (e) {}
 })();
 

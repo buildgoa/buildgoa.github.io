@@ -86,7 +86,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="stylesheet" href="{up}library/lib.css?v=2">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
-<script src="{up}js/vc.js?v=2" defer></script>
+<script src="{up}js/vc.js?v=3" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
