@@ -223,6 +223,51 @@ async function cleanCounts(env) {
   try { const old = new Date(Date.now() + 5.5 * 3600e3 - 2 * 864e5).toISOString().slice(0, 10); await (await countDb(env)).prepare('DELETE FROM counts WHERE day < ?1').bind(old).run(); } catch (e) {}
 }
 
+/* ---------- Listen: answers read aloud with Azure neural voices ----------
+   Needs the secret AZURE_TTS_KEY (the Speech resource "vidyavana-voice", Central India, free F0 tier).
+   The free tier is shared with the video voiceovers, so Vina takes at most TTS_MONTH characters a month.
+   Every recording is kept in KV, so the same answer is never paid for twice. Konkani has no voice yet. */
+const TTS_MONTH = 250000, TTS_PER_DAY_IP = 40, TTS_MAX = 3000;
+const VOICES = { en: 'en-IN-NeerjaNeural', hi: 'hi-IN-SwaraNeural', mr: 'mr-IN-AarohiNeural' }; // Vina is female
+function ttsText(t) {
+  return String(t || '').replace(/<<<SVG[\s\S]*?(SVG>>>|$)/g, ' ').replace(/<<<[A-Z]+[^>]*>>>|<<<[A-Z]+|[A-Z]+>>>/g, ' ')
+    .replace(/```[\s\S]*?(```|$)/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/^\s*\|?[-:| ]+\|?\s*$/gm, ' ')
+    .replace(/[|*_#>`~\\]/g, ' ').replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, ' ').replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
+}
+function ttsLang(t) {
+  const dev = (t.match(/[\u0900-\u097F]/g) || []).length, lat = (t.match(/[A-Za-z]/g) || []).length;
+  if (dev < 20 || dev < lat * 0.5) return 'en';
+  if (/(^|\s)(आसा|आसात|ना\s|हांव|तुमी|जाल्यार|कित्याक|म्हजें|आमी|करात)/.test(t)) return 'kok';
+  if (/(^|\s)(आहे|आहेत|आणि|नाही|आपण|करा|म्हणजे|होते)/.test(t)) return 'mr';
+  return 'hi';
+}
+async function ttsRoute(req, env, h) {
+  if (!env.AZURE_TTS_KEY) return json({ error: 'Listening is not switched on yet.', code: 'off' }, 503, h);
+  let body; try { const t = await req.text(); if (t.length > 40000) throw 0; body = JSON.parse(t); } catch (e) { return json({ error: 'Could not read that.' }, 400, h); }
+  let text = ttsText(body.text);
+  if (text.length < 2) return json({ error: 'Nothing to read aloud.' }, 400, h);
+  if (text.length > TTS_MAX) text = text.slice(0, TTS_MAX).replace(/[^.!?।\n]*$/, '') || text.slice(0, TTS_MAX);
+  const lang = ttsLang(text);
+  if (lang === 'kok') return json({ error: 'Vina cannot read Konkani aloud yet. A Konkani voice is coming.', code: 'kok' }, 422, h);
+  const voice = VOICES[lang], key = 'tts:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(voice + '|' + text))).slice(0, 40);
+  const aud = { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=86400', 'X-Voice': voice, ...h, 'Access-Control-Expose-Headers': 'X-Voice' };
+  const kept = await env.VM.get(key, 'arrayBuffer');
+  if (kept) return new Response(kept, { headers: aud });
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', ipKey = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24);
+  if ((await bump(env, `ti:${today()}:${ipKey}`, 1)) > TTS_PER_DAY_IP) return json({ error: 'You have listened to many answers today. Listening comes back tomorrow!', code: 'limit' }, 429, h);
+  const mk = 'ttsm:' + today().slice(0, 7), month = Number(await env.VM.get(mk)) || 0;
+  if (month + text.length > TTS_MONTH) return json({ error: 'Listening is resting for the rest of this month. You can still read every answer.', code: 'limit' }, 429, h);
+  const x = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const ssml = `<speak version="1.0" xml:lang="${voice.slice(0, 5)}"><voice name="${voice}"><prosody rate="-4%">${x(text).replace(/\n+/g, '<break time="350ms"/>')}</prosody></voice></speak>`;
+  const r = await fetch('https://centralindia.tts.speech.microsoft.com/cognitiveservices/v1', { method: 'POST', body: ssml,
+    headers: { 'Ocp-Apim-Subscription-Key': env.AZURE_TTS_KEY, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3', 'User-Agent': 'vidyavana' } });
+  if (!r.ok) return json({ error: r.status === 429 ? 'Listening is busy, please try again in a minute.' : 'Could not make the voice just now. Please try again later.', code: 'tts' + r.status }, r.status === 429 ? 429 : 502, h);
+  const buf = await r.arrayBuffer();
+  await env.VM.put(mk, String(month + text.length), { expirationTtl: 40 * 86400 });
+  if (buf.byteLength < 20e6) await env.VM.put(key, buf, { expirationTtl: 120 * 86400 });
+  return new Response(buf, { headers: aud });
+}
+
 /* ---------- Vina Plus (Razorpay) ---------- */
 function plans(env) {
   const P = {};
@@ -369,6 +414,7 @@ export default {
     if (path.startsWith('/push/')) return pushRoutes(path, req, env, h);
     if (req.method !== 'POST') return json({ error: 'Vina only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
+    if (path === '/tts') return ttsRoute(req, env, h);
 
     let user;
     const authz = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
