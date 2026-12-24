@@ -268,6 +268,38 @@ async function ttsRoute(req, env, h) {
   return new Response(buf, { headers: aud });
 }
 
+/* ---------- Anonymous visitor counts (day totals only, no person or device ids) ----------
+   The page sends {c:{key:n}} with navigator.sendBeacon; kept in D1 table stats(d,k,n).
+   Moving these writes here lets Firebase App Check be enforced on Firestore. The Acharya desk reads them via /stats. */
+const STAT_ADMINS = ['vidyavana.gurukul@gmail.com'], STAT_IP_DAY = 3000;
+let STATS_READY = false;
+async function statsDb(env) {
+  if (!STATS_READY) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS stats (d TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (d, k))').run(); STATS_READY = true; }
+  return env.DB;
+}
+async function statIn(req, env, h, ctx) {
+  if (!env.DB) return new Response(null, { status: 204, headers: h });
+  let body; try { const t = await req.text(); if (t.length > 8000) throw 0; body = JSON.parse(t); } catch (e) { return json({ error: 'bad' }, 400, h); }
+  const c = body && typeof body.c === 'object' ? body.c : {}, rows = [];
+  for (const [k, v] of Object.entries(c).slice(0, 120)) { const n = Math.floor(Number(v)); if (/^[a-z0-9-]{1,32}(@[cta])?$/.test(k) && n >= 1 && n <= 20) rows.push([k, n]); }
+  if (!rows.length) return new Response(null, { status: 204, headers: h });
+  const ip = req.headers.get('CF-Connecting-IP') || 'x', ipKey = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|vv'))).slice(0, 24);
+  const day = today(), sum = rows.reduce((a, r) => a + r[1], 0);
+  if ((await bump(env, `si:${day}:${ipKey}`, sum)) > STAT_IP_DAY) return new Response(null, { status: 204, headers: h });
+  const db = await statsDb(env), st = db.prepare('INSERT INTO stats (d, k, n) VALUES (?1, ?2, ?3) ON CONFLICT(d, k) DO UPDATE SET n = n + ?3');
+  ctx.waitUntil(db.batch(rows.map(([k, n]) => st.bind(day, k, n))).catch(() => {}));
+  return new Response(null, { status: 204, headers: h });
+}
+async function statOut(req, env, h) {
+  let P; try { P = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); } catch (e) { return json({ error: 'Please sign in again.' }, 401, h); }
+  if (!P.email_verified || !STAT_ADMINS.includes(String(P.email || '').toLowerCase())) return json({ error: 'Only the Acharya can see the counts.' }, 403, h);
+  if (!env.DB) return json({ rows: [] }, 200, h);
+  let from = ''; try { from = String((await req.json()).from || ''); } catch (e) {}
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) from = '2000-01-01';
+  const r = await (await statsDb(env)).prepare('SELECT d, k, n FROM stats WHERE d >= ?1 LIMIT 20000').bind(from).all();
+  return json({ rows: r.results || [] }, 200, h);
+}
+
 /* ---------- Vina Plus (Razorpay) ---------- */
 function plans(env) {
   const P = {};
@@ -415,6 +447,8 @@ export default {
     if (req.method !== 'POST') return json({ error: 'Vina only answers questions sent from vidyavanagurukul.in.' }, 405, h);
     if (!h['Access-Control-Allow-Origin']) return json({ error: 'Not allowed.' }, 403, h);
     if (path === '/tts') return ttsRoute(req, env, h);
+    if (path === '/stat') return statIn(req, env, h, ctx);
+    if (path === '/stats') return statOut(req, env, h);
 
     let user;
     const authz = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
