@@ -34,7 +34,7 @@ window.VV_CONFIG = {
   window.VV_CLOUD_READY = new Promise(function (r) { resolve = r; window.__vvCloudResolve = r; });
   function load() {
     if (loading) return; loading = true;
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=15';
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=16';
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
     setTimeout(function () { resolve(null); }, 20000); // never leave the page waiting if Firebase can't load
@@ -58,6 +58,6 @@ window.VV_CONFIG = {
   else if (known) later();
   else if (window.indexedDB && indexedDB.databases) {
     // someone who signed in before has Firebase's own saved sign-in on this device
-    indexedDB.databases().then(function (l) { if (l.some(function (d) { return d.name === 'firebaseLocalStorageDb'; })) { if (btn) btn.textContent = 'Account'; later(); } else guest(); }, guest);
+    indexedDB.databases().then(function (l) { if (l.some(function (d) { return d.name === 'firebaseLocalStorageDb'; })) { if (btn) { btn.style.visibility = 'hidden'; setTimeout(function () { btn.style.visibility = ''; }, 5000); } later(); } else guest(); }, guest);
   } else guest();
 })();

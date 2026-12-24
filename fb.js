@@ -47,7 +47,8 @@ async function boot() {
 
   /* ---------- sign in ---------- */
   function signInView() {
-    open(head('Sign in to Vidyavana', 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
+    const forVina = window.VV_SIGNIN_FOR === 'vina';
+    open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google, an email link or a mobile OTP: up to 80 questions a day (20 on your first day), saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
       <button class="abtn" id="aG"><span class="gmark">G</span> Continue with Google</button>
       <div class="aor"><span>or</span></div>
       <form id="aEf"><label for="aE">Email</label><input id="aE" type="email" autocomplete="email" required placeholder="you@example.com"><button class="ghost abtn2">Email me a sign-in link</button></form>
@@ -272,6 +273,7 @@ async function boot() {
     if (!btn) return;
     const cur = user && active();
     btn.textContent = !user ? 'Sign in' : cur ? cur.name : isAdmin() ? 'Acharya' : guru ? 'Guru' : 'Account';
+    btn.style.visibility = '';
     // on phones the signed-in button becomes a round badge with initials (full name stays in the label)
     if (user) { const label = btn.textContent, w = String(cur ? cur.name : '').trim().split(/\s+/).filter(Boolean);
       btn.dataset.ini = w.length ? w.slice(0, 2).map(x => Array.from(x)[0]).join('').toUpperCase() : isAdmin() ? 'A' : guru ? 'G' : '';
