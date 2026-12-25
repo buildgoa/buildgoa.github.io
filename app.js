@@ -1083,9 +1083,16 @@ function pjRender(o,L,y,m,d,ttl){
   <li><b>Vara</b>: the weekday, named after the planet said to rule its first hour.</li>
   <li><b>Brahma muhurta</b>: about 48 minutes, ending some 48 minutes before sunrise. Traditionally the best time for study, chanting and meditation.</li>
   <li><b>Rahu Kalam, Yamaganda, Gulika</b>: parts of the day that tradition avoids for starting new work.</li></ul></details>
- ${ttl?'':'<p class="pjlearn"><a class="btn" href="#panchang-calendar">📆 Month calendar: Purnima, Amavasya, Ekadashi</a> '+(CFG.push?'<a class="btn ghost" href="#panchang-reminders">🔔 Reminders</a> ':'')+'<a class="btn ghost" href="#learn-panchang">📖 Learn to read the panchang</a></p>'}
+ ${ttl?'':'<p class="pjlearn"><a class="btn" href="#panchang-calendar">📆 Month calendar: festivals, Purnima, Ekadashi</a> '+(CFG.push?'<a class="btn ghost" href="#panchang-reminders">🔔 Reminders</a> ':'')+'<a class="btn ghost" href="#learn-panchang">📖 Learn to read the panchang</a></p>'}
  ${ttl?'':`<p class="note pjsrc">Calculated on this device using modern astronomy (Drik Ganita), the Lahiri ayanamsha and amanta months, as in Goa. For a ceremony’s muhurat, please confirm with your family priest.</p>
  <p class="pjloc">${L===PJ_HOME||L.name===PJ_HOME.name?'<button type="button" class="ghost" id="pjMe">📍 Use my location</button>':'<button type="button" class="ghost" id="pjHome">Show Panaji, Goa</button>'}</p>`}`}
+// one line under today's panchang: the next festival, with its page and a greeting to share
+let nxList=null;async function nxFill(el){const b=el.querySelector('#pjNx');if(!b)return;
+ try{if(!nxList)nxList=await fetch('data/upcoming.json',{cache:'no-cache'}).then(r=>r.json());const L=pjLoc(),[y,m,d]=pjToday(L),t=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  const f=nxList.find(x=>x.d>=t);if(!f)return;const days=Math.round((Date.parse(f.d)-Date.parse(t))/864e5),dt=new Date(f.d+'T00:00:00Z');
+  const when=days===0?'today':days===1?'tomorrow':`in ${days} days`,ds=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  b.innerHTML=`<a href="/festivals/${f.s}/"><b>${esc(f.i)} ${days===0?'Today':'Next festival'}: ${esc(f.n)}</b> <span class="note">${ds} · ${when}</span></a><button type="button" class="ghost sm" id="pjNxG">🖼️ Greeting</button>`;b.hidden=false;
+  b.querySelector('#pjNxG').onclick=async e=>{const bt=e.currentTarget;try{if(!window.VVGreet)await pjScript('js/greet.js?v=1');VVGreet.share({slug:f.s,name:f.n,icon:f.i,date:dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},bt)}catch(x){toast('Could not make the greeting just now.')}}}catch(e){}}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
  const wire=()=>{const me=box.querySelector('#pjMe'),hm=box.querySelector('#pjHome');
   if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -1111,7 +1118,7 @@ function moonSvg(e,sz){const r=10,c=Math.cos(e*Math.PI/180),rx=(Math.abs(c)*r).t
  return `<svg class="mn" viewBox="-11 -11 22 22" width="${sz||22}" height="${sz||22}" aria-hidden="true"><circle r="${r}" fill="#2b3440"/>${e<3||e>357?'':`<path d="${lit}" fill="#f4e7b8"/>`}<circle r="${r}" fill="none" stroke="#c9b67a" stroke-width=".6"/></svg>`}
 const pjKind=(o,P)=>{const i=o.tithi[0].i,k=[];if(i===14)k.push(['pur','🌕 Purnima']);if(i===29)k.push(['ama','🌑 Amavasya']);if(i===10||i===25)k.push(['eka',(i===10?'Shukla':'Krishna')+' Ekadashi']);
  const mr=o.moonrise?Math.floor(P.at(o.moonrise).elong/12):-1;if(mr===18)k.push(['san','Sankashti Chaturthi']);if(mr===14&&i!==14)k.push(['puv','Purnima vrat (fast)']);
- const a=Math.floor(P.at(o.rise).sidSun/30),b=Math.floor(P.at(o.nextRise).sidSun/30);if(a!==b)k.push(['snk',P.names.rashi[b][0]+' Sankranti']);return k};
+ const a=Math.floor(P.at(o.rise).sidSun/30),b=Math.floor(P.at(o.nextRise).sidSun/30);if(a!==b)k.push(['snk','☀️ Sun enters '+P.names.rashi[b][0]+' (Sankranti)']);return k};
 function pjMonth(y,m,L){const P=VV_PANCHANG,n=new Date(Date.UTC(y,m,0)).getUTCDate(),out=[];
  for(let d=0;d<=n+1;d++){const dt=new Date(Date.UTC(y,m-1,d)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),o=P.compute(Y,M,D,L.lat,L.lon,L.tz);
   out.push({y:Y,m:M,d:D,o,e:o?P.at(new Date(Date.UTC(Y,M-1,D,12)-L.tz*3600e3)).elong:0,k:o&&d>=1&&d<=n?pjKind(o,P):[]})}
@@ -1342,6 +1349,7 @@ function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout((
   <div class="bar" style="background:rgba(255,255,255,.25)"><i style="width:${pct}%;background:#f6e7c1"></i></div><p class="rk">${P.total} points${nx?` · ${nx[0]-P.total} more to become ${nx[1]}`:' · the highest rank'}${k?` · ${wn} for your kula this week`:''}</p></div>${k?'</div>':'</a>'}
  ${k?`<p class="motto"><span class="dv">${MOTTO[prog.kula][0]}</span> · ${MOTTO[prog.kula][1]}</p>`:''}
  <div class="aajc pj" id="pjCard">${pjHTML()}</div>
+ <div class="pjnx" id="pjNx" hidden></div>
  <div class="aajc"><div class="aajh"><b>🧩 Riddle of the day</b><span class="note">${ds.streak?`🔥 ${ds.streak}-day streak`:''}</span></div>
   <span class="tag" style="background:${K[S[dq.s].k].c};margin:6px 0 0">${S[dq.s].n}</span><p class="q" style="font-size:18px">${esc(dq.q)}</p>
   <div class="opts">${dq.o.map((o,j)=>`<button class="opt${da?(j===dq.a?' ok':j===da[1]?' no':''):''}" data-dr="${j}"${da?' disabled':''}>${esc(o)}</button>`).join('')}</div>
@@ -1360,7 +1368,7 @@ ${(()=>{const x=gToday();if(!x)return '';const c=GCH[x.ch-1]||{};return `<div cl
   :`<p><b>Episode ${et.n}: ${esc(et.e.t)}</b></p><p class="note">About 2 minutes to read, then one question. Or watch or listen first.</p>${epMediaHTML(EP.id,et.n,'<button id="epGo">Read today’s episode</button>')}`}</div>
  <div class="aajc"><div class="aajh"><b>🏆 Kula leaderboard · this week</b></div><div id="lb"><p class="note">Loading…</p></div></div>
  <details class="aajc"><summary><b>How to earn points</b></summary><ul class="earn"><li>Finish a subject part: 10, plus 5 for each correct quiz answer</li><li>Riddle of the day: 10 (3 for trying)</li><li>Each day’s episode of a series: 8</li><li>A full sadhana day: 10</li><li>An Upanayana lesson: 5</li><li>Recitation of 90% or more: 15</li></ul><p class="note">Ranks: ${RANKS.map(x=>`${x[1]} (${x[0]})`).join(' → ')}</p></details>`;
- wireEpMedia(el,keepBox);pjFill(el);
+ wireEpMedia(el,keepBox);pjFill(el);nxFill(el);
  {const box=el.querySelector('#mzDay');if(box&&window.VVMatch){if(mzKeep)box.replaceWith(mzKeep);else{box.dataset.on='1';const d=VVMatch.daily(t);
   VVMatch.mount(box,d.eq,d.n,{share:`<button type="button" class="shbtn" data-share data-st="${esc('🔥 Can you fix this matchstick puzzle?\n\n'+d.eq.replace(/-/g,' − ').replace(/\+/g,' + ').replace(/=/g,' = ')+'\n\nMove just 1 matchstick to make it correct! Try it on Vidyavana:')}" data-su="/#aaj">Challenge a friend</button>`,onDone:ok=>{if(ok)award('mz:'+t,10,'for the matchstick puzzle')}})}}}
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);

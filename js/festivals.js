@@ -5,6 +5,7 @@
 (function () {
   // [name, emoji, lunar month, tithi index (0 = Shukla Pratipada ... 14 = Purnima, 15 = Krishna Pratipada ... 29 = Amavasya), moment]
   var F = [
+    ['Makar Sankranti', '🪁', '', 'sun', 9], // the Sun enters Makara; if that happens after sunset, the festival is the next day
     ['Gudi Padwa (Hindu New Year)', '🚩', 'Chaitra', 0, 'rise'],
     ['Ram Navami', '🏹', 'Chaitra', 8, 'noon'],
     ['Hanuman Jayanti', '🙏', 'Chaitra', 14, 'rise'],
@@ -45,9 +46,11 @@
   // a festival goes on the first day whose window touches its tithi; if the tithi slips between two windows (kshaya), on the day it began
   function on(prev, o, pp, nx) {
     var P = window.VV_PANCHANG, out = [], ok = function (x) { return x && x.rise && x.set && x.masa; };
-    if (!ok(o) || !ok(prev) || o.masa.adhika) return out;
+    if (!ok(o) || !ok(prev)) return out;
     F.forEach(function (f) {
+      if (f[3] === 'sun') { var rs = function (t) { return Math.floor(P.at(t).sidSun / 30); }; if (rs(prev.set) !== f[4] && rs(o.set) === f[4]) out.push({ name: f[0], icon: f[1] }); return; }
       if (f[3] === 'after') { if (ok(pp) && on(pp, prev, null, o).some(function (x) { return x.name === f[4]; })) out.push({ name: f[0], icon: f[1] }); return; }
+      if (o.masa.adhika) return; // no lunar festival in an extra (adhika) month
       var t = f[3], w = f[4], here = overlaps(P, o, w, t), before = overlaps(P, prev, w, t), skip = false;
       if (!here && !before && ok(nx) && !overlaps(P, nx, w, t)) { var e = win(o, w)[1], e2 = win(nx, w)[0]; skip = ti(P, e) === (t + 29) % 30 && ti(P, e2) === (t + 1) % 30; }
       if (!(here && !before) && !skip) return;

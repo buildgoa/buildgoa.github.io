@@ -307,24 +307,25 @@ def frow(x):
     sp = x.get('span')
     diff = '; '.join(f'{c}: {dfmt(d, False)}' for c, d in x['differs'])
     return (f'<tr><td><b>{dfmt(x["date"], False)}</b></td><td>{E(x["tithi"])}, {E(x["masa"])}</td>'
-            f'<td>{E(tfmt(sp["start"]) + " to " + tfmt(sp["end"])) if sp else ""}</td><td>{E(diff) if diff else "Same across India"}</td></tr>')
+            f'<td>{E(tfmt(sp["start"]) + " to " + tfmt(sp["end"])) if sp else (E("Sun enters Makara: " + tfmt(x["sankranti"])) if x.get("sankranti") else "")}</td><td>{E(diff) if diff else "Same across India"}</td></tr>')
 upcoming = sorted(((k, v) for k, v in FD.items() if v['dates']), key=lambda kv: kv[1]['dates'][0]['date'])
 for i, (k, v) in enumerate(upcoming):
     t, nx = FT[k], v['dates'][0]
     yr = nx['date'][:4]
     sp = nx.get('span')
-    title = f'{t["t"]} {yr}: Date and Tithi Timings | Vidyavana'
-    desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else '') + ' Meaning, how it is celebrated and dates up to 2029.')
+    title = f'{t["t"]} {yr}: Date and ' + ('Sankranti Time' if v['moment'] == 'sun' else 'Tithi Timings') + ' | Vidyavana'
+    desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else (f' The Sun enters Makara at {tfmt(nx["sankranti"])} (IST).' if nx.get('sankranti') else '')) + ' Meaning, how it is celebrated and dates up to 2029.')
     rule = (f'{t["t"]} is kept on the day after Holika Dahan.' if v['after'] else
+            f'{t["t"]} follows the Sun: it is kept on the day the Sun enters Makara (sidereal Capricorn). When that happens after sunset, as it often does, the festival moves to the next day.' if v['moment'] == 'sun' else
             f'{t["t"]} falls on {v["tithi"]} of {v["masa"]} (the lunar month named the amanta way, as in Goa, Maharashtra, Gujarat and the south). It is kept on {RULE[v["moment"]]}.')
     any_diff = any(x['differs'] for x in v['dates'])
     prevk, nextk = upcoming[i - 1][0], upcoming[(i + 1) % len(upcoming)][0]
     body = f"""<article class="lesson">
-<p class="eyebrow">Festival · {E(v['masa'])}</p>
+<p class="eyebrow">{'Solar festival · ' + E(nx['masa']) if v['moment'] == 'sun' else 'Festival · ' + E(v['masa'])}</p>
 <h1>{E(v['icon'])} {E(t['t'])} {yr}</h1>
 <p class="dv">{E(t['dv'])}</p>
 <div class="callout"><p><b>{E(t['t'])} {yr}: {dfmt(nx['date'])}</b></p>
-{f"<p>{E(nx['tithi'])} runs from <b>{E(tfmt(sp['start']))}</b> to <b>{E(tfmt(sp['end']))}</b> (Indian time, the same moment everywhere in India).</p>" if sp else ""}
+{f"<p>{E(nx['tithi'])} runs from <b>{E(tfmt(sp['start']))}</b> to <b>{E(tfmt(sp['end']))}</b> (Indian time, the same moment everywhere in India).</p>" if sp else ""}{f"<p>The Sun enters Makara at <b>{E(tfmt(nx['sankranti']))}</b> (Indian time).</p>" if nx.get('sankranti') else ""}
 <p><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ Make a greeting for WhatsApp</button></p>
 {"<p>" + E('Date by city: ' + '; '.join(f'{c}: {dfmt(d, False)}' for c, d in nx['differs'])) + ". Other cities follow Panaji's date.</p>" if nx['differs'] else "<p>The date is the same in Delhi, Mumbai, Kolkata, Chennai, Bengaluru and Panaji.</p>"}</div>
 <h2>What is {E(t['t'])}?</h2><p>{E(t['what'])}</p>
