@@ -870,25 +870,45 @@ function epMediaHTML(id,n,lead=''){const k=epKey(id,n),on=epMedia===k;
  return `<div class="epmedia" data-key="${k}"><p class="note epvl">🎬 Watch the story</p><div class="epvid"></div><div class="epbtns">${lead}<button class="ghost${on?' on':''}" data-epm="listen" aria-pressed="${on}">🎧 Listen to the story</button></div><div class="epplay"></div></div>`}
 const KYT={"ramayana-01":"H8WsrI1UdCA","mahabharata-01":"YMI3bxg7pqg","panchatantra-01":"1IV-QAMjjBA"};
 const kPoster=k=>KYT[k]?'https://i.ytimg.com/vi/'+KYT[k]+'/maxresdefault.jpg':'video/stories/'+k+'.jpg';
+const KA_B64={"ramayana-01":1,"mahabharata-01":1,"panchatantra-01":1};
+const kaBlob={},kaWait={};
+function kaBlobUrl(k){ // fetch the base64 copy once, decode it to an MP3 blob URL, and keep it for repeat opens
+ if(kaBlob[k])return Promise.resolve(kaBlob[k]);
+ if(!kaWait[k])kaWait[k]=fetch('audio/stories/'+k+'.mp3.b64').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{
+  const bin=atob(t.replace(/\s+/g,'')),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  kaBlob[k]=URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));return kaBlob[k]}).catch(e=>{delete kaWait[k];throw e});
+ return kaWait[k]}
+function kaAttach(m,k,fail){
+ if(kaBlob[k]){m.src=kaBlob[k];return}
+ m.dataset.ka='wait';
+ const np=m.play.bind(m); // a play() asked for before the audio is decoded starts as soon as it is ready
+ m.play=()=>{if(m.dataset.ka!=='wait')return np();m.dataset.kaWant='1';
+  try{m.muted=true;m.loop=true;m.src=KA_SILENT;const q=np();if(q&&q.then)q.then(()=>{if(m.dataset.ka==='wait'){m.pause();m.currentTime=0}},()=>{})}catch(e){} // unlock playback inside the tap, so phones allow the start after loading
+  return Promise.resolve()};
+ kaBlobUrl(k).then(u=>{const want=m.dataset.kaWant==='1';m.dataset.ka='ready';m.play=np;m.pause();m.loop=false;m.muted=false;m.src=u;
+  if(want&&m.isConnected){const p=np();if(p&&p.catch)p.catch(()=>{})}}).catch(()=>{m.dataset.ka='fail';m.play=np;m.muted=false;fail()})}
+const KA_SILENT='data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAASW5mbwAAAA8AAAAPAAAGYAAtLS0tLS08PDw8PDw8S0tLS0tLWlpaWlpaWmlpaWlpaWl4eHh4eHiHh4eHh4eHlpaWlpaWlqWlpaWlpbS0tLS0tLTDw8PDw8PD0tLS0tLS4eHh4eHh4fDw8PDw8PD///////8AAAAATGF2YzYxLjE5AAAAAAAAAAAAAAAAJANgAAAAAAAABmBrl8H5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/80TEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TEUwAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TEpgAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy7/80TErAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80TErAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
 function epPlayer(k,mode){
  const box=document.createElement('div');box.className='epbox';box.dataset.key=k;box.dataset.mode=mode;
  if(mode==='watch'&&KYT[k]){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+KYT[k]+'?rel=0&modestbranding=1';f.title='Story video, '+k.replace(/-(\d+)$/,' episode $1');f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;display:block;border-radius:12px';box.prepend(f);return box}
  const m=document.createElement(mode==='watch'?'video':'audio');m.controls=true;m.preload='none';
+ const fail=()=>{m.remove();if(!box.querySelector('.epna'))box.insertAdjacentHTML('beforeend','<p class="note epna">Not available right now.</p>')};
  if(mode==='watch'){m.setAttribute('playsinline','');m.poster=kPoster(k);m.src='video/stories/'+k+'-mobile.mp4'}
+ else if(KA_B64[k])kaAttach(m,k,fail);
  else{m.src='audio/stories/'+k+'.mp3'}
  m.setAttribute('aria-label',(mode==='watch'?'Story video, ':'Story narration, ')+k.replace(/-(\d+)$/,' episode $1'));
- const fail=()=>{m.remove();if(!box.querySelector('.epna'))box.insertAdjacentHTML('beforeend','<p class="note epna">Not available right now.</p>')};
- m.addEventListener('error',fail);
+ m.addEventListener('error',()=>{if(m.dataset.ka==='wait')return;fail()});
  m.addEventListener('play',()=>{if(!m.dataset.vv){m.dataset.vv='1';vvStat('ep-'+mode+'-'+k.split('-')[0])}window.__vvKeep=m;try{window.VV_HUSH&&VV_HUSH()}finally{window.__vvKeep=null}});
  if(mode==='listen'){let last=0;const pos=()=>{try{return JSON.parse(localStorage.getItem(posKey))||{}}catch(e){return {}}},save=v=>{try{const p=pos();if(v==null)delete p[k];else p[k]=v;localStorage.setItem(posKey,JSON.stringify(p))}catch(e){}};
-  m.addEventListener('loadedmetadata',()=>{const t=Number(pos()[k])||0;if(t>2&&(!m.duration||t<m.duration-3))m.currentTime=t});
-  m.addEventListener('timeupdate',()=>{if(Math.abs(m.currentTime-last)>=3){last=m.currentTime;save(Math.floor(m.currentTime))}});
-  m.addEventListener('pause',()=>{if(m.currentTime>2&&!m.ended)save(Math.floor(m.currentTime))});
-  m.addEventListener('ended',()=>save(null));
+  m.addEventListener('loadedmetadata',()=>{if(m.dataset.ka==='wait')return;const t=Number(pos()[k])||0;if(t>2&&(!m.duration||t<m.duration-3))m.currentTime=t});
+  m.addEventListener('timeupdate',()=>{if(m.dataset.ka==='wait')return;if(Math.abs(m.currentTime-last)>=3){last=m.currentTime;save(Math.floor(m.currentTime))}});
+  m.addEventListener('pause',()=>{if(m.dataset.ka==='wait')return;if(m.currentTime>2&&!m.ended)save(Math.floor(m.currentTime))});
+  m.addEventListener('ended',()=>{if(m.dataset.ka==='wait')return;save(null)});
   const t0=Number(pos()[k])||0;if(t0>2)box.insertAdjacentHTML('beforeend',`<p class="note eprs">Continuing from ${Math.floor(t0/60)}:${String(t0%60).padStart(2,'0')}.</p>`)}
  box.prepend(m);return box}
 function wireEpMedia(el,kept=[]){const take=(k,mode)=>{const i=kept.findIndex(b=>b.dataset.key===k&&b.dataset.mode===mode);return i<0?null:kept.splice(i,1)[0]};
  el.querySelectorAll('.epmedia').forEach(w=>{const k=w.dataset.key,slot=w.querySelector('.epplay');
+ if(KA_B64[k])kaBlobUrl(k).catch(()=>{});
  w.querySelector('.epvid').appendChild(take(k,'watch')||epPlayer(k,'watch')); // video screen always visible; nothing downloads until play
  {const vb=w.querySelector('.epvid'),m=/^([a-z]+)-(\d+)$/.exec(k),E=m&&EPS[m[1]];if(E){const n=+m[2],v=vb.querySelector('video');if(n>1)vb.insertAdjacentHTML('beforeend',`<a class="kvb kvprev" href="#katha-${epKey(m[1],n-1)}" aria-label="Previous episode in Stories"><i>⏮</i> Ep ${n-1}</a>`);if(n<E.eps.length)vb.insertAdjacentHTML('beforeend',`<a class="kvb kvnext" href="#katha-${epKey(m[1],n+1)}" aria-label="Next episode in Stories: ${esc(E.eps[n].t)}">Next <i>⏭</i></a>`);if(v){let hT=0;vb.classList.add('kshow');const poke=()=>{vb.classList.add('kshow');clearTimeout(hT);hT=setTimeout(()=>{if(!v.paused)vb.classList.remove('kshow')},2600)};vb.addEventListener('pointermove',poke);vb.addEventListener('pointerdown',poke);v.addEventListener('play',poke);v.addEventListener('pause',()=>{clearTimeout(hT);vb.classList.add('kshow')})}vb.querySelectorAll('.kvb').forEach(x=>x.addEventListener('click',()=>{try{v&&v.pause()}catch(e){}}))}}
  if(epMedia===k){const a=take(k,'listen');if(a)slot.appendChild(a);else epMedia=null}
@@ -908,7 +928,7 @@ const kpEp=k=>{const m=/^([a-z]+)-(\d+)$/.exec(k||'');if(!m||!EPS[m[1]])return n
 const kpNext=k=>{const x=kpEp(k);if(!x)return '';if(x.n<EPS[x.ser].eps.length)return epKey(x.ser,x.n+1);const i=SERIES.indexOf(x.ser);return i<SERIES.length-1?epKey(SERIES[i+1],1):''};
 function kpTile(k,wide){const x=kpEp(k);if(!x)return '';const w=kpGet('vv2-watched')[k],p=Number(kpGet('vv2-vidpos')[k])||0,d=KDUR[k]||0,pc=w?100:d?Math.min(96,Math.round(p/d*100)):0;
  return `<button class="ktile${k===kpCur?' now':''}${wide?' wide':''}" data-kp="${k}" aria-label="${esc(EPS[x.ser].n.replace('The ',''))}, episode ${x.n}: ${esc(x.e.t)}${w?', watched':''}"><span class="kth"><img loading="lazy" decoding="async" src="${kPoster(k)}" alt=""><i class="kdur">${d?kpFmt(d):''}</i>${w?'<i class="kw">✓ Watched</i>':''}${k===kpCur?'<i class="know">▶ Now playing</i>':'<i class="kpl" aria-hidden="true"></i>'}${pc?`<i class="kbar"><b style="width:${pc}%"></b></i>`:''}</span><span class="ktx"><em>Episode ${x.n}</em><b>${esc(x.e.t)}</b></span></button>`}
-function kpRender(){const x=kpEp(kpCur);if(!x)return;const kpGuest=guestWall();const S0=EPS[x.ser],nx=kpNext(kpCur),pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');
+function kpRender(){const x=kpEp(kpCur);if(!x)return;if(KA_B64[kpCur])kaBlobUrl(kpCur).catch(()=>{});const kpGuest=guestWall();const S0=EPS[x.ser],nx=kpNext(kpCur),pos=kpGet('vv2-vidpos'),wat=kpGet('vv2-watched');
  const cont=Object.keys(pos).filter(k=>kpEp(k)&&!wat[k]&&k!==kpCur&&Number(pos[k])>3).slice(0,8);
  const upn=[];let u=kpCur;for(let i=0;i<5;i++){u=kpNext(u);if(!u)break;upn.push(u)}
  kpBody.innerHTML=`<div class="kstage"><div class="kmain">
