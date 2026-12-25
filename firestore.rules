@@ -147,7 +147,7 @@ service cloud.firestore {
         || (resource.data.batch == '' && isGuru() && resource.data.subject in guruDoc().subjects);
     }
 
-    // Anonymous interest counters: day totals only (no user or device ids). Anyone may add 1 to 20 to a known counter; only the Acharya reads them.
+    // Anonymous interest counters (older days): day totals only, no user or device ids. Only the Acharya reads them.
     match /stats/{id} {
       function statKeys() { return [
         'visit', 'visit-new', 'visit-m', 'visit-d', 'visit-signed', 'src-google', 'src-whatsapp', 'src-facebook',
@@ -166,13 +166,8 @@ service cloud.firestore {
         'not-artha', 'not-dharma', 'not-itihasa', 'not-darshana', 'not-kavya', 'not-sangeeta', 'not-natya', 'not-vastu']; }
       function okKey(k) { return k in statKeys() || (k.matches('[a-z0-9-]+@[cta]') && k.split('@')[0] in statKeys()); }
       allow read: if isAdmin();
-      allow create: if id.matches('20[0-9]{2}-[01][0-9]-[0-3][0-9]_[a-z0-9@-]{2,40}')
-        && request.resource.data.keys().hasOnly(['d', 'k', 'n'])
-        && request.resource.data.d == id.split('_')[0] && request.resource.data.k == id.split('_')[1]
-        && okKey(request.resource.data.k)
-        && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 20;
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
-        && request.resource.data.n is int && request.resource.data.n - resource.data.n >= 1 && request.resource.data.n - resource.data.n <= 20;
+      // Since 24 Dec 2026 the site sends counts to Vina's server instead, so nobody writes here any more.
+      allow create, update: if false;
       allow delete: if isAdmin();
     }
   }
