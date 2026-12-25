@@ -1039,6 +1039,12 @@ function gClose(silent){if(gt.hidden)return;gt.hidden=true;document.body.style.o
 document.getElementById('gtClose').onclick=()=>gClose();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gt.hidden)gClose()});
 const gToday=()=>GSL.length?GSL[dayNo()%GSL.length]:null;
+// the Gita shloka of the day: its meaning read aloud by Vina's voice (the recording is kept on the server, so it is free after the first time)
+let gdA=null;async function gdListen(b){if(gdA){gdA.pause();gdA=null;b.textContent='🔊 Listen to the meaning';return}const x=gToday(),U=((window.VV_CONFIG||{}).ai||{}).url;if(!x||!U)return;
+ const a=new Audio();a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';try{const pp=a.play();if(pp&&pp.catch)pp.catch(()=>{})}catch(e){}gdA=a;b.textContent='⏳ Getting voice…';
+ try{const r=await fetch(U.replace(/\/+$/,'')+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:x.n+'. '+x.m})});if(!r.ok)throw 0;if(gdA!==a)return;
+  a.src=URL.createObjectURL(await r.blob());a.onended=()=>{if(gdA===a){gdA=null;b.textContent='🔊 Listen to the meaning'}};await a.play();b.textContent='■ Stop';vvStat('listen')}
+ catch(e){if(gdA===a){gdA=null;b.textContent='🔊 Listen to the meaning'}toast('Could not play the voice just now.')}}
 
 /* ---- Today's panchang (calculated on the device by panchang.js; loaded only when the Today tab opens) ---- */
 const PJ_HOME={lat:15.4909,lon:73.8278,name:'Panaji, Goa',tz:5.5};
@@ -1111,7 +1117,7 @@ function pjMonth(y,m,L){const P=VV_PANCHANG,n=new Date(Date.UTC(y,m,0)).getUTCDa
   out.push({y:Y,m:M,d:D,o,e:o?P.at(new Date(Date.UTC(Y,M-1,D,12)-L.tz*3600e3)).elong:0,k:o&&d>=1&&d<=n?pjKind(o,P):[]})}
  // festivals (Ganesh Chaturthi, Diwali, Holi…) come first in each day's list
  if(window.VV_FESTIVALS){const b=new Date(Date.UTC(y,m-1,-1)),pp0=P.compute(b.getUTCFullYear(),b.getUTCMonth()+1,b.getUTCDate(),L.lat,L.lon,L.tz);
-  for(let d=1;d<=n;d++){const fs=VV_FESTIVALS.on(out[d-1].o,out[d].o,d>1?out[d-2].o:pp0);if(fs.length)out[d].k=fs.map(f=>['fes',f.icon+' '+f.name]).concat(out[d].k)}}
+  for(let d=1;d<=n;d++){const fs=VV_FESTIVALS.on(out[d-1].o,out[d].o,d>1?out[d-2].o:pp0,out[d+1].o);if(fs.length)out[d].k=fs.map(f=>['fes',f.icon+' '+f.name]).concat(out[d].k)}}
  return out}
 // when a tithi starts and ends, from the day-by-day lists
 function pjSpan(days,idx){const seq=[];days.forEach(x=>x.o&&x.o.tithi.forEach(t=>{if(t.end&&!seq.some(q=>q.end.getTime()===t.end.getTime()))seq.push({i:t.i,end:t.end})}));
@@ -1129,6 +1135,8 @@ async function openPjM(dir){rdId='pjm';
   try{await pjLoad();await new Promise(r=>setTimeout(r,30))}catch(e){rdBody.innerHTML='<p class="note">The calendar could not load. Check your connection and try again.</p>';return}
   if(rdId!=='pjm')return;pjM.days=pjMonth(pjM.y,pjM.m,L);pjM.key=key;if(!window.__vvPjm){window.__vvPjm=1;vvStat('pj-month')}}
  pjMDraw(L,ty,tm,td)}
+// the festival page address, as built by tools/festdates.js
+const pjSlug=t=>t.replace(/^\S+ /,'').replace(/\(.*?\)/g,'').replace(/\//g,' ').trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),tz=L.tz;
  const fd=dt=>{const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return `${h}:${mi} ${ap}, ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getUTCDay()]} ${x.getUTCDate()} ${MON[x.getUTCMonth()].slice(0,3)}`};
  const tShort=i=>VV_PANCHANG.names.tithi[i===29?15:i===14?14:i%15][0];
@@ -1147,7 +1155,7 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
   <p class="pjlg"><span><i class="lg pur"></i>Purnima</span><span><i class="lg ama"></i>Amavasya</span><span><i class="lg eka"></i>Ekadashi</span><span><i class="lg fes"></i>Festival</span>${y!==ty||m!==tm?'<button type="button" class="ghost" id="pjNow">Today</button>':''}</p>
   <div class="pjsel" id="pjSel">${sel}</div>
   <h3>Key days in ${MON[m-1]}</h3>
-  <ul class="pjks">${ks.map(z=>`<li class="k-${z.c}"><button type="button" data-pd="${z.d}"><b>${esc(z.t)}</b><span>${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}</span>${z.sp?`<small>Tithi from ${fd(z.sp[0])} to ${fd(z.sp[1])}</small>`:''}</button></li>`).join('')||'<li class="note">No key days this month.</li>'}</ul>
+  <ul class="pjks">${ks.map(z=>`<li class="k-${z.c}"><button type="button" data-pd="${z.d}"><b>${esc(z.t)}</b><span>${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}</span>${z.sp?`<small>Tithi from ${fd(z.sp[0])} to ${fd(z.sp[1])}</small>`:''}</button>${z.c==='fes'?`<p class="pjfx"><button type="button" class="ghost sm" data-gr="${esc(z.t)}" data-gd="${z.d}">🖼️ Greeting</button><a class="ghost sm" href="/festivals/${pjSlug(z.t)}/">About</a></p>`:''}</li>`).join('')||'<li class="note">No key days this month.</li>'}</ul>
   <div class="pjact"><button type="button" class="btn" id="pjIcs">📲 Add festivals and key days to my phone calendar</button>
    <button type="button" class="btn ghost" id="pjPr">🖨️ Print this month</button>
    <button type="button" class="btn ghost" data-share data-su="/#panchang-calendar" data-st="${esc(shareTxt)}">Share on WhatsApp</button></div>
@@ -1159,6 +1167,8 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
  rdBody.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{pjM.sel=+b.dataset.pd;pjMDraw(L,ty,tm,td);const el=rdBody.querySelector('#pjSel');el&&el.scrollIntoView({behavior:'smooth',block:'start'})});
  rdBody.querySelector('#pjIcs').onclick=e=>pjIcs(e.currentTarget,L);
  rdBody.querySelector('#pjPr').onclick=()=>pjPrint(L,ks,fd);
+ rdBody.querySelectorAll('[data-gr]').forEach(b=>b.onclick=async()=>{const t=b.dataset.gr,ic=t.split(' ')[0],nm=t.slice(ic.length+1),d=+b.dataset.gd;
+  try{if(!window.VVGreet)await pjScript('js/greet.js?v=1');VVGreet.share({slug:pjSlug(t),name:nm,icon:ic,date:new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},b)}catch(e){toast('Could not make the greeting just now.')}});
  remindPanel(rdBody.querySelector('#pjRem'));if(pjM.toRem){pjM.toRem=0;setTimeout(()=>{const r=rdBody.querySelector('#pjRem');r&&r.scrollIntoView({behavior:'smooth',block:'center'})},200)}
  const me=rdBody.querySelector('#pjMe2'),hm=rdBody.querySelector('#pjHome2');
  if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -1215,11 +1225,12 @@ body.pjprinting>#pjPrint{display:block!important;position:static!important;font:
  try{vvStat('pj-print')}catch(e){}setTimeout(()=>window.print(),60)}
 async function pjIcs(btn,L){const was=btn.textContent;btn.disabled=true;btn.textContent='Preparing 12 months…';await new Promise(r=>setTimeout(r,40));
  try{const P=VV_PANCHANG,[y0,m0,d0]=pjToday(L),ev=[],pad=v=>String(v).padStart(2,'0'),stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  let pp=null,pv=null;for(let k=-2;k<366;k++){const dt=new Date(Date.UTC(y0,m0-1,d0+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),o=P.compute(Y,M,D,L.lat,L.lon,L.tz);const p2=pp;pp=pv;pv=o;if(!o||k<0)continue;const i=o.tithi[0].i;
-   const fs=window.VV_FESTIVALS?VV_FESTIVALS.on(pp,o,p2).map(f=>f.icon+' '+f.name):[],nm=fs.concat([i===14?'🌕 Purnima':i===29?'🌑 Amavasya':i===10?'Shukla Ekadashi':i===25?'Krishna Ekadashi':'']).filter(Boolean).join(' · ');if(!nm)continue;
+  const W=[];for(let k=-2;k<367;k++){const dt=new Date(Date.UTC(y0,m0-1,d0+k));W.push(P.compute(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),L.lat,L.lon,L.tz));if(k%30===29)await new Promise(r=>setTimeout(r,0))}
+  for(let k=0;k<366;k++){const dt=new Date(Date.UTC(y0,m0-1,d0+k)),Y=dt.getUTCFullYear(),M=dt.getUTCMonth()+1,D=dt.getUTCDate(),o=W[k+2];if(!o)continue;const i=o.tithi[0].i;
+   const fs=window.VV_FESTIVALS?VV_FESTIVALS.on(W[k+1],o,W[k],W[k+3]).map(f=>f.icon+' '+f.name):[],nm=fs.concat([i===14?'🌕 Purnima':i===29?'🌑 Amavasya':i===10?'Shukla Ekadashi':i===25?'Krishna Ekadashi':'']).filter(Boolean).join(' · ');if(!nm)continue;
    const d1=`${Y}${pad(M)}${pad(D)}`,n2=new Date(Date.UTC(Y,M-1,D+1)),d2=`${n2.getUTCFullYear()}${pad(n2.getUTCMonth()+1)}${pad(n2.getUTCDate())}`;
    ev.push(`BEGIN:VEVENT\r\nUID:vv-${d1}-${i}@vidyavanagurukul.in\r\nDTSTAMP:${stamp}\r\nDTSTART;VALUE=DATE:${d1}\r\nDTEND;VALUE=DATE:${d2}\r\nSUMMARY:${nm}\r\nDESCRIPTION:${(o.masa.adhika?'Adhika ':'')+o.masa.en} masa. Panchang for ${L.name.replace(/[,;]/g,' ')}. Full timings: https://vidyavanagurukul.in/#panchang-calendar\r\nTRANSP:TRANSPARENT\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${nm} tomorrow\r\nTRIGGER:-PT6H\r\nEND:VALARM\r\nEND:VEVENT`);
-   if(k%30===29)await new Promise(r=>setTimeout(r,0))}
+   }
   const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Vidyavana//Panchang//EN\r\nCALSCALE:GREGORIAN\r\nX-WR-CALNAME:Vidyavana Panchang\r\n${ev.join('\r\n')}\r\nEND:VCALENDAR\r\n`;
   const f=new File([ics],'Vidyavana-Panchang.ics',{type:'text/calendar'});
   const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
@@ -1337,7 +1348,7 @@ function rAaj(){const el=document.getElementById('aajP');backfill();setTimeout((
   ${da?`<p class="note" style="margin:10px 0 0"><b style="color:var(${da[1]===dq.a?'--ok':'--bad'})">${da[1]===dq.a?'Correct!':'Not quite.'}</b> ${esc(dq.e)} A new riddle comes tomorrow.</p>`:''}
   <p class="shrow"><button type="button" class="shbtn" data-share data-st="${esc('🧩 Can you solve today’s riddle?\n\n'+dq.q+'\n\n'+dq.o.map((o,j)=>'ABCD'[j]+') '+o).join('\n')+'\n\nAnswer it on Vidyavana:')}" data-su="/#aaj"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Challenge a friend</button></p></div>
 <div class="aajc" id="mzDayC"><div class="aajh"><b>🔥 Matchstick puzzle of the day</b></div><div id="mzDay"></div></div>
-${(()=>{const x=gToday();if(!x)return '';const c=GCH[x.ch-1]||{};return `<div class="aajc gday"><div class="aajh"><b>🕉 Gita shloka of the day</b><span class="note">${x.n}</span></div><p class="dv gsdv">${x.dv}</p><p class="gia">${esc(x.ia)}</p><p>${esc(x.m)}</p><p class="gdbtn"><button class="ghost sm" id="gdRec">🎙 Practise reciting</button><a class="btn sm" href="#gita-${x.ch}">📖 Chapter ${x.ch}: ${esc(c.en||'')} →</a></p><p class="shrow"><button type="button" class="shbtn" data-share data-st="${esc('🕉 Gita shloka of the day ('+x.n+')\n\n'+x.dv+'\n\n'+x.m+'\n\nRead the chapter on Vidyavana:')}" data-su="/gita/chapter-${x.ch}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Share this shloka</button></p></div>`})()}
+${(()=>{const x=gToday();if(!x)return '';const c=GCH[x.ch-1]||{};return `<div class="aajc gday"><div class="aajh"><b>🕉 Gita shloka of the day</b><span class="note">${x.n}</span></div><p class="dv gsdv">${x.dv}</p><p class="gia">${esc(x.ia)}</p><p>${esc(x.m)}</p><p class="gdbtn"><button class="ghost sm" id="gdLs">🔊 Listen to the meaning</button><button class="ghost sm" id="gdRec">🎙 Practise reciting</button><a class="btn sm" href="#gita-${x.ch}">📖 Chapter ${x.ch}: ${esc(c.en||'')} →</a></p><p class="shrow"><button type="button" class="shbtn" data-share data-st="${esc('🕉 Gita shloka of the day ('+x.n+')\n\n'+x.dv+'\n\n'+x.m+'\n\nRead the chapter on Vidyavana:')}" data-su="/gita/chapter-${x.ch}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg> Share this shloka</button></p></div>`})()}
  <div class="aajc epic"><div class="chips" style="margin:0 0 10px">${SERIES.map(x=>{const st=epState(x),e=EPS[x],t2=dk(new Date()),fresh=st.done<e.eps.length&&st.at!==t2;return `<button class="ghost sm${x===epSer?' on':''}" data-ser="${x}">${e.n.replace('The ','')}${fresh?' •':''}</button>`}).join('')}</div>
   <div class="aajh"><b>📜 ${EP.n} · <span class="dv">${EP.dv}</span></b><span class="note">${Math.min(epState().done,EP.eps.length)} of ${EP.eps.length} episodes</span></div><p class="note" style="margin:0 0 10px"><a href="#katha">🎬 Watch every episode in Stories →</a></p>
   ${et.end?`<p>You have finished the whole ${EP.n.replace('The ','')}. 🎉 ${SERIES.some(x=>epState(x).done<EPS[x].eps.length)?'Try the other series above.':'You have completed all three story series: the Ramayana, the Mahabharata and the Panchatantra. Well done, true shishya!'}</p>`
@@ -1355,6 +1366,7 @@ ${(()=>{const x=gToday();if(!x)return '';const c=GCH[x.ch-1]||{};return `<div cl
  el.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const j=+b.dataset.dr,s=drState(),y=dk(new Date(Date.now()-864e5));s.days[t]=[di,j];s.streak=s.last===y?s.streak+1:1;s.last=t;s.best=Math.max(s.best,s.streak);
   const ok=j===dq.a;award('dr:'+t,ok?10:3,ok?'for the riddle':'for trying');if(!ok)saveProg();rAaj()});
  el.querySelectorAll('[data-ser]').forEach(b=>b.onclick=()=>{el.querySelectorAll('.epbox video,.epbox audio').forEach(m=>{try{m.pause()}catch(e){}});el.querySelectorAll('.epbox').forEach(x=>x.remove());epMedia=null;epSer=b.dataset.ser;store.set('vv2-ser',epSer);epOpen=false;epPick=-1;rAaj()});
+ {const gl=document.getElementById('gdLs');if(gl)gl.onclick=()=>gdListen(gl)}
  {const gr=document.getElementById('gdRec');if(gr)gr.onclick=()=>{const x=gToday();if(x){rSel=x.id;rRes=null;if(location.hash==='#recite')show('recite',true);else location.hash='#recite'}}}
  const go=document.getElementById('epGo');if(go)go.onclick=()=>{vvStat('ep-read-'+EP.id);epOpen=true;epPick=-1;rAaj()};
  el.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{epPick=+b.dataset.ep;rAaj()});

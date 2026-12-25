@@ -11,6 +11,10 @@
 ## Subjects
 - [Fifteen subjects of the ashram](https://vidyavanagurukul.in/subjects/): Veda, Sanskrit, Jyotisha, Ganita, Ayurveda, Yoga, Dhanurveda, Artha, Dharma, Itihasa, Darshana, Kavya, Sangeeta, Natya, Vastu
 
+## Festivals
+- [Festival dates](https://vidyavanagurukul.in/festivals/): dates and tithi timings for 26 Hindu festivals (Gudi Padwa, Ganesh Chaturthi, Navaratri, Diwali, Holi and more), worked out from the panchang for India and checked for six cities, with meanings and how each is celebrated, up to 2029.
+- [Panchang calendar](https://vidyavanagurukul.in/#panchang-calendar): month calendar with every festival, Purnima, Amavasya and Ekadashi for any place in India; printable.
+
 ## Library
 - [The Vidyavana library](https://vidyavanagurukul.in/library/): every lesson, chapter and story in one place
 

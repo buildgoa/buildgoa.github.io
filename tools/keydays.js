@@ -6,11 +6,11 @@ require('../panchang.js');
 require('../js/festivals.js');
 const P = window.VV_PANCHANG, L = { lat: 15.4909, lon: 73.8278, tz: 5.5 }, out = {};
 const now = new Date(), y0 = now.getUTCFullYear(), m0 = now.getUTCMonth();
-let pp = null, pv = null;
-for (let k = -2; k < 760; k++) {
-  const dt = new Date(Date.UTC(y0, m0, 1 + k)), Y = dt.getUTCFullYear(), M = dt.getUTCMonth() + 1, D = dt.getUTCDate();
-  const o = P.compute(Y, M, D, L.lat, L.lon, L.tz); const p2 = pp; pp = pv; pv = o; if (!o || k < 0) continue;
-  const i = o.tithi[0].i, mr = o.moonrise ? Math.floor(P.at(o.moonrise).elong / 12) : -1, ks = window.VV_FESTIVALS.on(pp, o, p2).map(f => f.name);
+const day = k => { const dt = new Date(Date.UTC(y0, m0, 1 + k)); return P.compute(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate(), L.lat, L.lon, L.tz); };
+const W = []; for (let k = -2; k < 761; k++) W.push(day(k));
+for (let k = 0; k < 760; k++) {
+  const dt = new Date(Date.UTC(y0, m0, 1 + k)), o = W[k + 2]; if (!o) continue;
+  const i = o.tithi[0].i, mr = o.moonrise ? Math.floor(P.at(o.moonrise).elong / 12) : -1, ks = window.VV_FESTIVALS.on(W[k + 1], o, W[k], W[k + 3]).map(f => f.name);
   if (i === 14) ks.push('Purnima'); if (i === 29) ks.push('Amavasya');
   if (i === 10) ks.push('Shukla Ekadashi'); if (i === 25) ks.push('Krishna Ekadashi');
   if (mr === 18) ks.push('Sankashti Chaturthi'); if (mr === 14 && i !== 14) ks.push('Purnima vrat (fast)');

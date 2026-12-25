@@ -1,0 +1,1230 @@
+{
+ "gudi-padwa": {
+  "name": "Gudi Padwa (Hindu New Year)",
+  "icon": "🚩",
+  "masa": "Chaitra",
+  "tithi": "Shukla Pratipada",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-04-07",
+    "masa": "Chaitra",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2027-04-07T00:56:05.985Z",
+    "sunset": "2027-04-07T13:17:59.829Z",
+    "span": {
+     "start": "2027-04-06T23:51:05.480Z",
+     "end": "2027-04-07T22:58:59.151Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-03-27",
+    "masa": "Chaitra",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2028-03-27T01:03:31.882Z",
+    "sunset": "2028-03-27T13:16:34.980Z",
+    "span": {
+     "start": "2028-03-26T04:31:13.741Z",
+     "end": "2028-03-27T06:13:36.445Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-04-14",
+    "masa": "Chaitra",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2029-04-14T00:50:55.995Z",
+    "sunset": "2029-04-14T13:19:09.598Z",
+    "span": {
+     "start": "2029-04-13T21:40:04.445Z",
+     "end": "2029-04-15T00:03:08.218Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "ram-navami": {
+  "name": "Ram Navami",
+  "icon": "🏹",
+  "masa": "Chaitra",
+  "tithi": "Shukla Navami",
+  "moment": "noon",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-04-15",
+    "masa": "Chaitra",
+    "tithi": "Shukla Navami",
+    "sunrise": "2027-04-15T00:50:37.716Z",
+    "sunset": "2027-04-15T13:19:15.619Z",
+    "span": {
+     "start": "2027-04-14T09:54:12.722Z",
+     "end": "2027-04-15T07:51:18.846Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-04-03",
+    "masa": "Chaitra",
+    "tithi": "Shukla Navami",
+    "sunrise": "2028-04-03T00:58:25.132Z",
+    "sunset": "2028-04-03T13:17:32.189Z",
+    "span": {
+     "start": "2028-04-03T06:30:31.260Z",
+     "end": "2028-04-04T04:37:44.288Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-04-22",
+    "masa": "Chaitra",
+    "tithi": "Shukla Navami",
+    "sunrise": "2029-04-22T00:45:55.355Z",
+    "sunset": "2029-04-22T13:20:38.952Z",
+    "span": {
+     "start": "2029-04-22T07:24:39.593Z",
+     "end": "2029-04-23T06:00:18.356Z"
+    },
+    "differs": [
+     [
+      "Kolkata",
+      "2029-04-23"
+     ]
+    ]
+   }
+  ]
+ },
+ "hanuman-jayanti": {
+  "name": "Hanuman Jayanti",
+  "icon": "🙏",
+  "masa": "Chaitra",
+  "tithi": "Shukla Purnima",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-04-20",
+    "masa": "Chaitra",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-04-20T00:47:26.522Z",
+    "sunset": "2027-04-20T13:20:09.555Z",
+    "span": {
+     "start": "2027-04-19T23:21:45.829Z",
+     "end": "2027-04-20T22:27:05.401Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-04-09",
+    "masa": "Chaitra",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-04-09T00:54:09.780Z",
+    "sunset": "2028-04-09T13:18:24.111Z",
+    "span": {
+     "start": "2028-04-08T13:41:31.879Z",
+     "end": "2028-04-09T10:26:29.877Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-04-28",
+    "masa": "Chaitra",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-04-28T00:42:34.561Z",
+    "sunset": "2029-04-28T13:21:56.931Z",
+    "span": {
+     "start": "2029-04-27T14:25:43.671Z",
+     "end": "2029-04-28T10:36:44.142Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "akshaya-tritiya": {
+  "name": "Akshaya Tritiya",
+  "icon": "✨",
+  "masa": "Vaishakha",
+  "tithi": "Shukla Tritiya",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-05-09",
+    "masa": "Vaishakha",
+    "tithi": "Shukla Tritiya",
+    "sunrise": "2027-05-09T00:37:49.199Z",
+    "sunset": "2027-05-09T13:24:41.528Z",
+    "span": {
+     "start": "2027-05-08T06:13:13.170Z",
+     "end": "2027-05-09T03:33:39.565Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-04-27",
+    "masa": "Vaishakha",
+    "tithi": "Shukla Tritiya",
+    "sunrise": "2028-04-27T00:42:59.030Z",
+    "sunset": "2028-04-27T13:21:47.188Z",
+    "span": {
+     "start": "2028-04-26T20:17:46.497Z",
+     "end": "2028-04-27T19:58:06.059Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-05-16",
+    "masa": "Vaishakha",
+    "tithi": "Shukla Tritiya",
+    "sunrise": "2029-05-16T00:35:20.644Z",
+    "sunset": "2029-05-16T13:26:56.363Z",
+    "span": {
+     "start": "2029-05-15T16:50:08.224Z",
+     "end": "2029-05-16T17:50:42.379Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "ashadhi-ekadashi": {
+  "name": "Ashadhi Ekadashi",
+  "icon": "🚩",
+  "masa": "Ashadha",
+  "tithi": "Shukla Ekadashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-07-14",
+    "masa": "Ashadha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2027-07-14T00:41:25.953Z",
+    "sunset": "2027-07-14T13:39:34.375Z",
+    "span": {
+     "start": "2027-07-13T06:39:12.018Z",
+     "end": "2027-07-14T07:40:32.978Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-07-02",
+    "masa": "Ashadha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2028-07-02T00:37:59.704Z",
+    "sunset": "2028-07-02T13:39:37.209Z",
+    "span": {
+     "start": "2028-07-01T19:44:47.160Z",
+     "end": "2028-07-02T18:34:13.202Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-07-21",
+    "masa": "Ashadha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2029-07-21T00:43:43.057Z",
+    "sunset": "2029-07-21T13:38:24.876Z",
+    "span": {
+     "start": "2029-07-20T20:43:08.068Z",
+     "end": "2029-07-21T18:44:56.161Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "guru-purnima": {
+  "name": "Guru Purnima",
+  "icon": "🙏",
+  "masa": "Ashadha",
+  "tithi": "Shukla Purnima",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-07-18",
+    "masa": "Ashadha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-07-18T00:42:39.793Z",
+    "sunset": "2027-07-18T13:39:04.437Z",
+    "span": {
+     "start": "2027-07-17T13:18:34.206Z",
+     "end": "2027-07-18T15:44:52.220Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-07-06",
+    "masa": "Ashadha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-07-06T00:39:10.782Z",
+    "sunset": "2028-07-06T13:39:48.583Z",
+    "span": {
+     "start": "2028-07-05T17:34:18.144Z",
+     "end": "2028-07-06T18:10:43.087Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-07-25",
+    "masa": "Ashadha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-07-25T00:44:52.865Z",
+    "sunset": "2029-07-25T13:37:25.921Z",
+    "span": {
+     "start": "2029-07-24T14:20:52.841Z",
+     "end": "2029-07-25T13:35:41.339Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "nag-panchami": {
+  "name": "Nag Panchami",
+  "icon": "🐍",
+  "masa": "Shravana",
+  "tithi": "Shukla Panchami",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-08-06",
+    "masa": "Shravana",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2027-08-06T00:47:52.764Z",
+    "sunset": "2027-08-06T13:33:15.201Z",
+    "span": {
+     "start": "2027-08-05T20:57:50.923Z",
+     "end": "2027-08-06T18:53:17.656Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-07-26",
+    "masa": "Shravana",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2028-07-26T00:45:14.425Z",
+    "sunset": "2028-07-26T13:37:05.194Z",
+    "span": {
+     "start": "2028-07-25T14:12:19.986Z",
+     "end": "2028-07-26T11:16:10.309Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-08-14",
+    "masa": "Shravana",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2029-08-14T00:49:37.317Z",
+    "sunset": "2029-08-14T13:28:53.665Z",
+    "span": {
+     "start": "2029-08-13T15:35:44.471Z",
+     "end": "2029-08-14T12:51:22.177Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "raksha-bandhan": {
+  "name": "Raksha Bandhan",
+  "icon": "🧵",
+  "masa": "Shravana",
+  "tithi": "Shukla Purnima",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-08-17",
+    "masa": "Shravana",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-08-17T00:50:04.017Z",
+    "sunset": "2027-08-17T13:27:27.883Z",
+    "span": {
+     "start": "2027-08-16T04:59:07.929Z",
+     "end": "2027-08-17T07:28:35.982Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-08-05",
+    "masa": "Shravana",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-08-05T00:47:48.448Z",
+    "sunset": "2028-08-05T13:33:20.751Z",
+    "span": {
+     "start": "2028-08-04T06:21:50.612Z",
+     "end": "2028-08-05T08:09:42.364Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-08-24",
+    "masa": "Shravana",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-08-24T00:51:10.106Z",
+    "sunset": "2029-08-24T13:22:40.597Z",
+    "span": {
+     "start": "2029-08-24T01:51:10.892Z",
+     "end": "2029-08-24T01:51:11.565Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "krishna-janmashtami": {
+  "name": "Krishna Janmashtami",
+  "icon": "🦚",
+  "masa": "Shravana",
+  "tithi": "Krishna Ashtami",
+  "moment": "night",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-08-24",
+    "masa": "Shravana",
+    "tithi": "Krishna Ashtami",
+    "sunrise": "2027-08-24T00:51:06.417Z",
+    "sunset": "2027-08-24T13:23:01.819Z",
+    "span": {
+     "start": "2027-08-24T14:55:06.224Z",
+     "end": "2027-08-25T13:50:20.122Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-08-13",
+    "masa": "Shravana",
+    "tithi": "Krishna Ashtami",
+    "sunrise": "2028-08-13T00:49:28.364Z",
+    "sunset": "2028-08-13T13:29:18.764Z",
+    "span": {
+     "start": "2028-08-12T23:13:10.466Z",
+     "end": "2028-08-14T00:07:05.530Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-08-31",
+    "masa": "Shravana",
+    "tithi": "Krishna Ashtami",
+    "sunrise": "2029-08-31T00:51:57.583Z",
+    "sunset": "2029-08-31T13:17:45.559Z",
+    "span": {
+     "start": "2029-08-31T15:31:12.314Z",
+     "end": "2029-09-01T17:27:08.291Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "ganesh-chaturthi": {
+  "name": "Ganesh Chaturthi",
+  "icon": "🌺",
+  "masa": "Bhadrapada",
+  "tithi": "Shukla Chaturthi",
+  "moment": "noon",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-09-04",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturthi",
+    "sunrise": "2027-09-04T00:52:18.816Z",
+    "sunset": "2027-09-04T13:15:12.438Z",
+    "span": {
+     "start": "2027-09-03T08:49:26.324Z",
+     "end": "2027-09-04T06:56:17.267Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-08-23",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturthi",
+    "sunrise": "2028-08-23T00:51:04.622Z",
+    "sunset": "2028-08-23T13:23:11.560Z",
+    "span": {
+     "start": "2028-08-22T23:40:08.413Z",
+     "end": "2028-08-23T20:25:32.158Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-09-11",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturthi",
+    "sunrise": "2029-09-11T00:52:54.319Z",
+    "sunset": "2029-09-11T13:09:26.417Z",
+    "span": {
+     "start": "2029-09-11T00:39:14.857Z",
+     "end": "2029-09-11T21:27:35.915Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "anant-chaturdashi": {
+  "name": "Anant Chaturdashi",
+  "icon": "🌺",
+  "masa": "Bhadrapada",
+  "tithi": "Shukla Chaturdashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-09-14",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturdashi",
+    "sunrise": "2027-09-14T00:53:05.809Z",
+    "sunset": "2027-09-14T13:07:30.407Z",
+    "span": {
+     "start": "2027-09-13T19:10:02.361Z",
+     "end": "2027-09-14T21:18:29.923Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-09-02",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturdashi",
+    "sunrise": "2028-09-02T00:52:11.541Z",
+    "sunset": "2028-09-02T13:16:07.478Z",
+    "span": {
+     "start": "2028-09-01T19:04:59.422Z",
+     "end": "2028-09-02T21:22:29.164Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-09-21",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Chaturdashi",
+    "sunrise": "2029-09-21T00:53:38.155Z",
+    "sunset": "2029-09-21T13:01:35.413Z",
+    "span": {
+     "start": "2029-09-20T13:27:49.624Z",
+     "end": "2029-09-21T14:48:18.450Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "navaratri-begins": {
+  "name": "Navaratri begins",
+  "icon": "🪔",
+  "masa": "Ashwin",
+  "tithi": "Shukla Pratipada",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-09-30",
+    "masa": "Bhadrapada",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2027-09-30T00:54:22.527Z",
+    "sunset": "2027-09-30T12:55:02.038Z",
+    "span": {
+     "start": "2027-09-30T02:35:58.305Z",
+     "end": "2027-10-01T00:05:33.730Z"
+    },
+    "differs": [
+     [
+      "Kolkata",
+      "2027-10-01"
+     ]
+    ]
+   },
+   {
+    "date": "2028-09-19",
+    "masa": "Ashwin",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2028-09-19T00:53:30.447Z",
+    "sunset": "2028-09-19T13:02:58.518Z",
+    "span": {
+     "start": "2028-09-18T18:23:38.507Z",
+     "end": "2028-09-19T14:30:25.725Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-10-08",
+    "masa": "Ashwin",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2029-10-08T00:55:23.535Z",
+    "sunset": "2029-10-08T12:48:47.866Z",
+    "span": {
+     "start": "2029-10-07T19:14:28.910Z",
+     "end": "2029-10-08T15:25:24.260Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "dussehra": {
+  "name": "Dussehra (Vijayadashami)",
+  "icon": "🏹",
+  "masa": "Ashwin",
+  "tithi": "Shukla Dashami",
+  "moment": "aft",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-10-09",
+    "masa": "Ashwin",
+    "tithi": "Shukla Dashami",
+    "sunrise": "2027-10-09T00:55:28.502Z",
+    "sunset": "2027-10-09T12:48:28.077Z",
+    "span": {
+     "start": "2027-10-09T03:32:20.086Z",
+     "end": "2027-10-10T06:11:01.158Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-09-27",
+    "masa": "Ashwin",
+    "tithi": "Shukla Dashami",
+    "sunrise": "2028-09-27T00:54:10.092Z",
+    "sunset": "2028-09-27T12:56:44.946Z",
+    "span": {
+     "start": "2028-09-27T02:39:18.478Z",
+     "end": "2028-09-28T04:25:48.981Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-10-16",
+    "masa": "Ashwin",
+    "tithi": "Shukla Dashami",
+    "sunrise": "2029-10-16T00:56:45.855Z",
+    "sunset": "2029-10-16T12:43:29.689Z",
+    "span": {
+     "start": "2029-10-15T23:08:25.517Z",
+     "end": "2029-10-16T23:53:31.317Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "narak-chaturdashi": {
+  "name": "Narak Chaturdashi (Diwali)",
+  "icon": "🪔",
+  "masa": "Ashwin",
+  "tithi": "Krishna Chaturdashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-10-28",
+    "masa": "Ashwin",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2027-10-28T00:59:37.309Z",
+    "sunset": "2027-10-28T12:37:11.773Z",
+    "span": {
+     "start": "2027-10-27T17:20:12.540Z",
+     "end": "2027-10-28T15:18:26.968Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-17",
+    "masa": "Ashwin",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2028-10-17T00:57:01.100Z",
+    "sunset": "2028-10-17T12:42:43.854Z",
+    "span": {
+     "start": "2028-10-16T10:15:44.367Z",
+     "end": "2028-10-17T06:35:23.230Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-05",
+    "masa": "Ashwin",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2029-11-05T01:02:32.913Z",
+    "sunset": "2029-11-05T12:33:49.753Z",
+    "span": {
+     "start": "2029-11-04T12:00:03.395Z",
+     "end": "2029-11-05T08:15:03.358Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "lakshmi-puja": {
+  "name": "Lakshmi Puja (Diwali)",
+  "icon": "🪔",
+  "masa": "Ashwin",
+  "tithi": "Krishna Amavasya",
+  "moment": "eve",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-10-29",
+    "masa": "Ashwin",
+    "tithi": "Krishna Amavasya",
+    "sunrise": "2027-10-29T00:59:55.810Z",
+    "sunset": "2027-10-29T12:36:44.363Z",
+    "span": {
+     "start": "2027-10-28T15:18:26.968Z",
+     "end": "2027-10-29T13:36:25.603Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-17",
+    "masa": "Ashwin",
+    "tithi": "Krishna Amavasya",
+    "sunrise": "2028-10-17T00:57:01.100Z",
+    "sunset": "2028-10-17T12:42:43.854Z",
+    "span": {
+     "start": "2028-10-17T06:35:23.230Z",
+     "end": "2028-10-18T02:56:41.170Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-05",
+    "masa": "Ashwin",
+    "tithi": "Krishna Amavasya",
+    "sunrise": "2029-11-05T01:02:32.913Z",
+    "sunset": "2029-11-05T12:33:49.753Z",
+    "span": {
+     "start": "2029-11-05T08:15:03.358Z",
+     "end": "2029-11-06T04:24:01.349Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "bali-pratipada": {
+  "name": "Bali Pratipada (Diwali Padwa)",
+  "icon": "🪔",
+  "masa": "Kartika",
+  "tithi": "Shukla Pratipada",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-10-30",
+    "masa": "Kartika",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2027-10-30T01:00:14.896Z",
+    "sunset": "2027-10-30T12:36:17.911Z",
+    "span": {
+     "start": "2027-10-29T13:36:25.603Z",
+     "end": "2027-10-30T12:22:14.326Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-18",
+    "masa": "Ashwin",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2028-10-18T00:57:14.059Z",
+    "sunset": "2028-10-18T12:42:07.864Z",
+    "span": {
+     "start": "2028-10-18T02:56:41.170Z",
+     "end": "2028-10-18T23:30:55.925Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-06",
+    "masa": "Ashwin",
+    "tithi": "Shukla Pratipada",
+    "sunrise": "2029-11-06T01:02:56.416Z",
+    "sunset": "2029-11-06T12:33:31.055Z",
+    "span": {
+     "start": "2029-11-06T04:24:01.349Z",
+     "end": "2029-11-07T00:38:01.018Z"
+    },
+    "differs": [
+     [
+      "Kolkata",
+      "2029-11-07"
+     ],
+     [
+      "Chennai",
+      "2029-11-07"
+     ]
+    ]
+   }
+  ]
+ },
+ "bhau-beej": {
+  "name": "Bhau Beej",
+  "icon": "🪔",
+  "masa": "Kartika",
+  "tithi": "Shukla Dwitiya",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-10-31",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwitiya",
+    "sunrise": "2027-10-31T01:00:34.566Z",
+    "sunset": "2027-10-31T12:35:52.431Z",
+    "span": {
+     "start": "2027-10-30T12:22:14.326Z",
+     "end": "2027-10-31T11:43:24.797Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-19",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwitiya",
+    "sunrise": "2028-10-19T00:57:27.524Z",
+    "sunset": "2028-10-19T12:41:32.614Z",
+    "span": {
+     "start": "2028-10-18T23:30:55.925Z",
+     "end": "2028-10-19T20:29:19.082Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-07",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwitiya",
+    "sunrise": "2029-11-07T01:03:20.500Z",
+    "sunset": "2029-11-07T12:33:13.455Z",
+    "span": {
+     "start": "2029-11-07T00:38:01.018Z",
+     "end": "2029-11-07T21:07:46.869Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "kartiki-ekadashi": {
+  "name": "Kartiki Ekadashi",
+  "icon": "🚩",
+  "masa": "Kartika",
+  "tithi": "Shukla Ekadashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-11-10",
+    "masa": "Kartika",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2027-11-10T01:04:22.711Z",
+    "sunset": "2027-11-10T12:32:34.241Z",
+    "span": {
+     "start": "2027-11-09T02:04:55.443Z",
+     "end": "2027-11-10T03:41:35.973Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-28",
+    "masa": "Kartika",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2028-10-28T00:59:52.348Z",
+    "sunset": "2028-10-28T12:36:51.788Z",
+    "span": {
+     "start": "2028-10-27T22:17:09.461Z",
+     "end": "2028-10-29T00:51:18.553Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-16",
+    "masa": "Kartika",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2029-11-16T01:07:21.715Z",
+    "sunset": "2029-11-16T12:31:25.869Z",
+    "span": {
+     "start": "2029-11-15T15:49:46.225Z",
+     "end": "2029-11-16T17:58:44.984Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "tulsi-vivah": {
+  "name": "Tulsi Vivah",
+  "icon": "🌿",
+  "masa": "Kartika",
+  "tithi": "Shukla Dwadashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-11-11",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwadashi",
+    "sunrise": "2027-11-11T01:04:48.585Z",
+    "sunset": "2027-11-11T12:32:20.397Z",
+    "span": {
+     "start": "2027-11-11T04:37:33.647Z",
+     "end": "2027-11-11T04:37:34.253Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-10-29",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwadashi",
+    "sunrise": "2028-10-29T01:00:11.162Z",
+    "sunset": "2028-10-29T12:36:24.991Z",
+    "span": {
+     "start": "2028-10-29T00:51:19.001Z",
+     "end": "2028-10-30T03:21:23.553Z"
+    },
+    "differs": [
+     [
+      "Kolkata",
+      "2028-10-30"
+     ],
+     [
+      "Chennai",
+      "2028-10-30"
+     ],
+     [
+      "Bengaluru",
+      "2028-10-30"
+     ]
+    ]
+   },
+   {
+    "date": "2029-11-17",
+    "masa": "Kartika",
+    "tithi": "Shukla Dwadashi",
+    "sunrise": "2029-11-17T01:07:51.017Z",
+    "sunset": "2029-11-17T12:31:19.711Z",
+    "span": {
+     "start": "2029-11-16T17:58:44.984Z",
+     "end": "2029-11-17T20:24:03.441Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "tripurari-purnima": {
+  "name": "Tripurari Purnima (Dev Deepavali)",
+  "icon": "🪔",
+  "masa": "Kartika",
+  "tithi": "Shukla Purnima",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-11-14",
+    "masa": "Kartika",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-11-14T01:06:09.424Z",
+    "sunset": "2027-11-14T12:31:45.771Z",
+    "span": {
+     "start": "2027-11-13T04:25:36.987Z",
+     "end": "2027-11-14T03:25:46.004Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-11-02",
+    "masa": "Kartika",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-11-02T01:01:32.129Z",
+    "sunset": "2028-11-02T12:34:47.575Z",
+    "span": {
+     "start": "2028-11-01T07:38:22.665Z",
+     "end": "2028-11-02T09:17:12.761Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-11-21",
+    "masa": "Kartika",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-11-21T01:09:52.633Z",
+    "sunset": "2029-11-21T12:31:07.008Z",
+    "span": {
+     "start": "2029-11-20T01:32:33.865Z",
+     "end": "2029-11-21T04:02:52.890Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "gita-jayanti": {
+  "name": "Gita Jayanti",
+  "icon": "📖",
+  "masa": "Margashirsha",
+  "tithi": "Shukla Ekadashi",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-12-09",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2027-12-09T01:19:39.182Z",
+    "sunset": "2027-12-09T12:33:54.291Z",
+    "span": {
+     "start": "2027-12-08T21:29:17.608Z",
+     "end": "2027-12-09T21:50:15.745Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-11-27",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2028-11-27T01:13:16.154Z",
+    "sunset": "2028-11-27T12:31:26.994Z",
+    "span": {
+     "start": "2028-11-26T18:29:41.111Z",
+     "end": "2028-11-27T20:48:00.879Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-12-16",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Ekadashi",
+    "sunrise": "2029-12-16T01:23:51.577Z",
+    "sunset": "2029-12-16T12:36:46.495Z",
+    "span": {
+     "start": "2029-12-15T11:10:13.279Z",
+     "end": "2029-12-16T13:48:00.512Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "datta-jayanti": {
+  "name": "Datta Jayanti",
+  "icon": "🙏",
+  "masa": "Margashirsha",
+  "tithi": "Shukla Purnima",
+  "moment": "eve",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-12-13",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-12-13T01:21:54.684Z",
+    "sunset": "2027-12-13T12:35:18.833Z",
+    "span": {
+     "start": "2027-12-12T18:25:26.483Z",
+     "end": "2027-12-13T16:08:40.589Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-12-01",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-12-01T01:15:31.042Z",
+    "sunset": "2028-12-01T12:32:03.239Z",
+    "span": {
+     "start": "2028-12-01T01:10:57.313Z",
+     "end": "2028-12-02T01:40:02.398Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-12-20",
+    "masa": "Margashirsha",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-12-20T01:25:57.677Z",
+    "sunset": "2029-12-20T12:38:36.869Z",
+    "span": {
+     "start": "2029-12-19T21:00:24.693Z",
+     "end": "2029-12-20T22:46:22.032Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "vasant-panchami": {
+  "name": "Vasant Panchami",
+  "icon": "🎶",
+  "masa": "Magha",
+  "tithi": "Shukla Panchami",
+  "moment": "rise",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-02-11",
+    "masa": "Magha",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2027-02-11T01:31:19.773Z",
+    "sunset": "2027-02-11T13:06:37.481Z",
+    "span": {
+     "start": "2027-02-10T21:34:56.050Z",
+     "end": "2027-02-11T21:48:41.174Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-02-01",
+    "masa": "Magha",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2028-02-01T01:34:15.134Z",
+    "sunset": "2028-02-01T13:02:12.366Z",
+    "span": {
+     "start": "2028-01-31T01:45:00.025Z",
+     "end": "2028-02-01T03:58:04.067Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-01-19",
+    "masa": "Magha",
+    "tithi": "Shukla Panchami",
+    "sunrise": "2029-01-19T01:35:11.367Z",
+    "sunset": "2029-01-19T12:55:48.043Z",
+    "span": {
+     "start": "2029-01-18T22:47:17.630Z",
+     "end": "2029-01-20T01:10:02.562Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "maha-shivaratri": {
+  "name": "Maha Shivaratri",
+  "icon": "🔱",
+  "masa": "Magha",
+  "tithi": "Krishna Chaturdashi",
+  "moment": "night",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-03-06",
+    "masa": "Magha",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2027-03-06T01:19:04.307Z",
+    "sunset": "2027-03-06T13:13:10.730Z",
+    "span": {
+     "start": "2027-03-06T06:33:56.186Z",
+     "end": "2027-03-07T08:16:45.024Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-02-23",
+    "masa": "Magha",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2028-02-23T01:25:52.549Z",
+    "sunset": "2028-02-23T13:10:30.166Z",
+    "span": {
+     "start": "2028-02-23T05:14:49.786Z",
+     "end": "2028-02-24T07:56:53.985Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-02-11",
+    "masa": "Magha",
+    "tithi": "Krishna Chaturdashi",
+    "sunrise": "2029-02-11T01:31:07.512Z",
+    "sunset": "2029-02-11T13:06:48.869Z",
+    "span": {
+     "start": "2029-02-11T08:00:19.432Z",
+     "end": "2029-02-12T09:04:42.000Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "holika-dahan": {
+  "name": "Holika Dahan",
+  "icon": "🔥",
+  "masa": "Phalguna",
+  "tithi": "Shukla Purnima",
+  "moment": "eve",
+  "after": "",
+  "dates": [
+   {
+    "date": "2027-03-21",
+    "masa": "Phalguna",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2027-03-21T01:08:30.932Z",
+    "sunset": "2027-03-21T13:15:39.880Z",
+    "span": {
+     "start": "2027-03-21T12:51:54.922Z",
+     "end": "2027-03-22T10:43:41.503Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-03-10",
+    "masa": "Phalguna",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2028-03-10T01:15:51.098Z",
+    "sunset": "2028-03-10T13:14:04.039Z",
+    "span": {
+     "start": "2028-03-10T04:51:17.012Z",
+     "end": "2028-03-11T01:05:55.759Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-02-28",
+    "masa": "Phalguna",
+    "tithi": "Shukla Purnima",
+    "sunrise": "2029-02-28T01:22:33.189Z",
+    "sunset": "2029-02-28T13:11:59.212Z",
+    "span": {
+     "start": "2029-02-27T20:35:01.524Z",
+     "end": "2029-02-28T17:10:06.011Z"
+    },
+    "differs": []
+   }
+  ]
+ },
+ "holi-shigmo": {
+  "name": "Holi / Shigmo (colours)",
+  "icon": "🎨",
+  "masa": "Phalguna",
+  "tithi": "",
+  "moment": "Holika Dahan",
+  "after": "Holika Dahan",
+  "dates": [
+   {
+    "date": "2027-03-22",
+    "masa": "Phalguna",
+    "tithi": "Krishna Pratipada",
+    "sunrise": "2027-03-22T01:07:46.792Z",
+    "sunset": "2027-03-22T13:15:48.184Z",
+    "span": {
+     "start": "2027-03-22T10:43:41.503Z",
+     "end": "2027-03-23T08:58:43.444Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2028-03-11",
+    "masa": "Phalguna",
+    "tithi": "Krishna Pratipada",
+    "sunrise": "2028-03-11T01:15:09.284Z",
+    "sunset": "2028-03-11T13:14:14.294Z",
+    "span": {
+     "start": "2028-03-11T01:05:55.759Z",
+     "end": "2028-03-11T21:26:35.604Z"
+    },
+    "differs": []
+   },
+   {
+    "date": "2029-03-01",
+    "masa": "Phalguna",
+    "tithi": "Krishna Pratipada",
+    "sunrise": "2029-03-01T01:21:56.256Z",
+    "sunset": "2029-03-01T13:12:13.026Z",
+    "span": {
+     "start": "2029-02-28T17:10:06.011Z",
+     "end": "2029-03-01T13:30:58.602Z"
+    },
+    "differs": []
+   }
+  ]
+ }
+}

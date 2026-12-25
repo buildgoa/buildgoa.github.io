@@ -2,7 +2,8 @@
 """Builds the public library pages (Gita, subjects, stories) from content/*.json
 so search engines can read every lesson and story. Run from the repo root:
     python3 tools/build_pages.py
-It rewrites /library, /gita, /subjects, /stories and sitemap.xml."""
+It rewrites /library, /gita, /subjects, /stories, /festivals and sitemap.xml.
+(Festival dates come from data/festivals.json: run node tools/festdates.js first, once a year.)"""
 import json, re, os, html, shutil, datetime
 from urllib.parse import quote
 
@@ -83,14 +84,14 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="{up}library/lib.css?v=2">
+<link rel="stylesheet" href="{up}library/lib.css?v=3">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=3" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
@@ -111,7 +112,7 @@ def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
 URLS = []
-for d in ['library', 'gita', 'subjects', 'stories']:
+for d in ['library', 'gita', 'subjects', 'stories', 'festivals']:
     if os.path.isdir(d):
         for x in os.listdir(d):
             p = os.path.join(d, x)
@@ -286,6 +287,66 @@ page('library/', 'Free library of Indian knowledge for children: Gita, subjects 
 <h2>All subjects</h2><ul class="links">{''.join(f'<li><a href="../subjects/{sid}/">{E(s["n"])}</a></li>' for sid, s in S.items())}</ul>
 <h2>Gita chapters</h2><ul class="links">{''.join(f'<li><a href="../gita/chapter-{c["n"]}/">Chapter {c["n"]}: {E(c["en"])}</a></li>' for c in CH)}</ul>
 {cta("../", "Open the Vidyavana app")}''', kind='WebPage')
+
+# ================= Festivals (dates from data/festivals.json, text from content/festivals.json) =================
+FD = json.load(open('data/festivals.json', encoding='utf-8'))
+FT = json.load(open('content/festivals.json', encoding='utf-8'))
+assert set(FD) == set(FT), set(FD) ^ set(FT)
+IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+def ist(iso): return datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(IST)
+def tfmt(iso):
+    x = ist(iso); return x.strftime('%I:%M %p').lstrip('0') + x.strftime(', %a %d %b').replace(' 0', ' ')
+def dfmt(d, long=True):
+    x = datetime.date.fromisoformat(d); return x.strftime('%A, %d %B %Y' if long else '%a %d %b %Y').replace(' 0', ' ')
+RULE = {'rise': 'the day its tithi is running at sunrise',
+        'noon': 'the day its tithi runs during madhyahna, the middle part of the day, when the puja is done',
+        'aft': 'the day its tithi runs during aparahna, the afternoon',
+        'eve': 'the day its tithi runs during pradosh, the time just after sunset',
+        'night': 'the day its tithi runs at nishita, the time around midnight'}
+def frow(x):
+    sp = x.get('span')
+    diff = '; '.join(f'{c}: {dfmt(d, False)}' for c, d in x['differs'])
+    return (f'<tr><td><b>{dfmt(x["date"], False)}</b></td><td>{E(x["tithi"])}, {E(x["masa"])}</td>'
+            f'<td>{E(tfmt(sp["start"]) + " to " + tfmt(sp["end"])) if sp else ""}</td><td>{E(diff) if diff else "Same across India"}</td></tr>')
+upcoming = sorted(((k, v) for k, v in FD.items() if v['dates']), key=lambda kv: kv[1]['dates'][0]['date'])
+for i, (k, v) in enumerate(upcoming):
+    t, nx = FT[k], v['dates'][0]
+    yr = nx['date'][:4]
+    sp = nx.get('span')
+    title = f'{t["t"]} {yr}: Date and Tithi Timings | Vidyavana'
+    desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else '') + ' Meaning, how it is celebrated and dates up to 2029.')
+    rule = (f'{t["t"]} is kept on the day after Holika Dahan.' if v['after'] else
+            f'{t["t"]} falls on {v["tithi"]} of {v["masa"]} (the lunar month named the amanta way, as in Goa, Maharashtra, Gujarat and the south). It is kept on {RULE[v["moment"]]}.')
+    any_diff = any(x['differs'] for x in v['dates'])
+    prevk, nextk = upcoming[i - 1][0], upcoming[(i + 1) % len(upcoming)][0]
+    body = f"""<article class="lesson">
+<p class="eyebrow">Festival · {E(v['masa'])}</p>
+<h1>{E(v['icon'])} {E(t['t'])} {yr}</h1>
+<p class="dv">{E(t['dv'])}</p>
+<div class="callout"><p><b>{E(t['t'])} {yr}: {dfmt(nx['date'])}</b></p>
+{f"<p>{E(nx['tithi'])} runs from <b>{E(tfmt(sp['start']))}</b> to <b>{E(tfmt(sp['end']))}</b> (Indian time, the same moment everywhere in India).</p>" if sp else ""}
+<p><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ Make a greeting for WhatsApp</button></p>
+{"<p>" + E('Date by city: ' + '; '.join(f'{c}: {dfmt(d, False)}' for c, d in nx['differs'])) + ". Other cities follow Panaji's date.</p>" if nx['differs'] else "<p>The date is the same in Delhi, Mumbai, Kolkata, Chennai, Bengaluru and Panaji.</p>"}</div>
+<h2>What is {E(t['t'])}?</h2><p>{E(t['what'])}</p>
+<h2>How it is celebrated</h2><p>{E(t['how'])}</p>
+{f"<h2>In Goa</h2><p>{E(t['goa'])}</p>" if t['goa'] else ""}
+<h2>{E(t['t'])} dates up to 2029</h2>
+<div class="tw"><table><thead><tr><th>Date</th><th>Tithi and month</th><th>Tithi runs (IST)</th><th>Other cities</th></tr></thead><tbody>{''.join(frow(x) for x in v['dates'])}</tbody></table></div>
+<h2>How the date is worked out</h2><p>{E(rule)} Dates are worked out from the positions of the Sun and Moon for Panaji, Goa, and checked for Delhi, Mumbai, Kolkata, Chennai and Bengaluru{" (where a city differs, it is shown above)" if any_diff else ""}. Traditions and temples can differ, so for a vrat or ceremony please confirm with your family priest.</p>
+{cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
+<p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
+<script src="../../js/greet.js?v=1" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
+<p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
+</article>"""
+    page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)
+# the festivals list, in the order they come next
+rows = ''.join(f'<li><a href="{k}/"><b>{E(v["icon"])} {E(FT[k]["t"])}</b></a> <span class="note">{dfmt(v["dates"][0]["date"])}</span></li>' for k, v in upcoming)
+page('festivals/', 'Hindu Festival Dates and Tithi Timings | Vidyavana',
+     'Dates and tithi timings for Gudi Padwa, Ganesh Chaturthi, Navaratri, Diwali, Holi and more, worked out from the panchang for India, with meanings and how each is celebrated.',
+     [('Home', ''), ('Festivals', 'festivals/')],
+     f"""<article class="lesson"><h1>Festival dates</h1><p>The next date of each festival, worked out from the Sun and Moon the traditional way and checked for six big Indian cities. Tap a festival for its tithi timings, its meaning and how it is celebrated.</p>
+<ul class="links">{rows}</ul>
+{cta("../#panchang-calendar", "📅 Open the panchang calendar", "Month view with every festival, Purnima, Amavasya and Ekadashi. Print it for your wall.")}</article>""", kind='CollectionPage')
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

@@ -68,3 +68,8 @@ footer a{color:var(--gold);display:inline-block;padding:6px 4px}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1813;--ink:#eee8db;--mut:#9fb1a6;--safT:#d8ab52;--card:#10211a;--line:#22362d;--saf2:#11221b}.kid{background:#14291f}}
 
 .share{margin:28px 0 8px}.share .wa{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #25a35a;background:#eafaf0;color:#11683a;border-radius:99px;padding:8px 18px;font-weight:600;text-decoration:none}.share .wa::before{content:'';width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2311683a' d='M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* festival pages */
+.callout{background:var(--saf2);border:1px solid var(--gold);border-radius:14px;padding:14px 16px;margin:14px 0 18px}.callout p{margin:6px 0}
+.tw{overflow-x:auto;margin:10px 0 18px}.tw table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+.tw th,.tw td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tw th{background:var(--saf2)}
+.note{color:var(--mut);font-size:.92em}

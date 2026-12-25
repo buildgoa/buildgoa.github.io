@@ -14,8 +14,8 @@
     ['Nag Panchami', '🐍', 'Shravana', 4, 'rise'],
     ['Raksha Bandhan', '🧵', 'Shravana', 14, 'rise'],
     ['Krishna Janmashtami', '🦚', 'Shravana', 22, 'night'],
-    ['Ganesh Chaturthi', '🐘', 'Bhadrapada', 3, 'noon'],
-    ['Anant Chaturdashi', '🐘', 'Bhadrapada', 13, 'rise'],
+    ['Ganesh Chaturthi', '🌺', 'Bhadrapada', 3, 'noon'],
+    ['Anant Chaturdashi', '🌺', 'Bhadrapada', 13, 'rise'],
     ['Navaratri begins', '🪔', 'Ashwin', 0, 'rise'],
     ['Dussehra (Vijayadashami)', '🏹', 'Ashwin', 9, 'aft'],
     ['Narak Chaturdashi (Diwali)', '🪔', 'Ashwin', 28, 'rise'],
@@ -32,21 +32,26 @@
     ['Holika Dahan', '🔥', 'Phalguna', 14, 'eve'],
     ['Holi / Shigmo (colours)', '🎨', 'Phalguna', 'after', 'Holika Dahan'] // always the day after Holika Dahan
   ];
-  function moment(o, w) {
-    var r = o.rise.getTime(), s = o.set.getTime(), n = (o.nextRise || o.rise).getTime() + (o.nextRise ? 0 : 864e5);
-    return new Date(w === 'noon' ? (r + s) / 2 : w === 'aft' ? r + (s - r) * 0.65 : w === 'eve' ? s + 40 * 60e3 : w === 'night' ? (s + n) / 2 : r);
+  // the part of the day each tradition looks at: sunrise; madhyahna (3rd fifth of daytime); aparahna (4th fifth);
+  // pradosh (about 2 h 24 min after sunset); nishita (the muhurta around midnight)
+  function win(o, w) {
+    var r = o.rise.getTime(), s = o.set.getTime(), n = o.nextRise ? o.nextRise.getTime() : r + 864e5, d = s - r, mid = (s + n) / 2;
+    return w === 'noon' ? [r + d * 0.4, r + d * 0.6] : w === 'aft' ? [r + d * 0.6, r + d * 0.8] : w === 'eve' ? [s, s + 144 * 60e3] : w === 'night' ? [mid - 24 * 60e3, mid + 24 * 60e3] : [r, r];
   }
-  function tithiAt(P, o, w) { return Math.floor(((P.at(moment(o, w)).elong % 360) + 360) % 360 / 12); }
-  // festivals on day `o`, given the day before `prev` and the one before that `pp` (all from VV_PANCHANG.compute)
-  function on(prev, o, pp) {
-    var P = window.VV_PANCHANG, out = [];
-    if (!o || !prev || !o.rise || !o.set || !prev.rise || !prev.set || !o.masa || o.masa.adhika) return out;
+  function ti(P, t) { return Math.floor(((P.at(new Date(t)).elong % 360) + 360) % 360 / 12); }
+  // does tithi t run at any time inside this day's window?
+  function overlaps(P, o, w, t) { var x = win(o, w), a = ti(P, x[0]), b = ti(P, x[1]); return a === t || b === t || (a === (t + 29) % 30 && b === (t + 1) % 30); }
+  // festivals on day `o`, given the day before `prev`, the one before that `pp` and the day after `nx` (all from VV_PANCHANG.compute)
+  // a festival goes on the first day whose window touches its tithi; if the tithi slips between two windows (kshaya), on the day it began
+  function on(prev, o, pp, nx) {
+    var P = window.VV_PANCHANG, out = [], ok = function (x) { return x && x.rise && x.set && x.masa; };
+    if (!ok(o) || !ok(prev) || o.masa.adhika) return out;
     F.forEach(function (f) {
-      if (f[3] === 'after') { if (pp && on(pp, prev).some(function (x) { return x.name === f[4]; })) out.push({ name: f[0], icon: f[1] }); return; }
-      var a = tithiAt(P, prev, f[4]), b = tithiAt(P, o, f[4]), t = f[3];
-      var hit = a !== t && (b === t || (a === (t + 29) % 30 && b === (t + 1) % 30)); // running at the moment, or skipped (kshaya) between the two moments
-      if (!hit) return;
-      if (o.masa.en === f[2]) out.push({ name: f[0], icon: f[1] });
+      if (f[3] === 'after') { if (ok(pp) && on(pp, prev, null, o).some(function (x) { return x.name === f[4]; })) out.push({ name: f[0], icon: f[1] }); return; }
+      var t = f[3], w = f[4], here = overlaps(P, o, w, t), before = overlaps(P, prev, w, t), skip = false;
+      if (!here && !before && ok(nx) && !overlaps(P, nx, w, t)) { var e = win(o, w)[1], e2 = win(nx, w)[0]; skip = ti(P, e) === (t + 29) % 30 && ti(P, e2) === (t + 1) % 30; }
+      if (!(here && !before) && !skip) return;
+      if ((skip ? nx.masa.en : o.masa.en) === f[2]) out.push({ name: f[0], icon: f[1] }); // a skipped Pratipada belongs to the month that starts the next day
     });
     return out;
   }
