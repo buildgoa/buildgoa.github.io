@@ -1199,7 +1199,7 @@ body.pjprinting>#pjPrint{display:block!important;position:static!important;font:
 #pjPrint td .k{font-size:8pt;font-weight:600;margin-top:2px;line-height:1.2}#pjPrint td .f{color:#b4520f}
 #pjPrint td.pur{background:#fbf1cf}#pjPrint td.ama{background:#e4e7ea}#pjPrint td.fes{box-shadow:inset 0 0 0 2px #e07b2e}
 #pjPrint h2{font:700 12pt Georgia,serif;margin:8px 0 4px}#pjPrint ul{columns:2;column-gap:8mm;margin:0;padding-left:16px;font-size:8.5pt}#pjPrint li{break-inside:avoid;margin:0 0 3px}#pjPrint li small{color:#555}
-#pjPrint .ft{margin-top:6px;padding-top:4px;border-top:1px solid #bbb;font-size:8pt;color:#555;text-align:center}}`;document.head.appendChild(cs)}
+#pjPrint .ft{margin-top:6px;padding-top:4px;border-top:1px solid #bbb;font-size:8.5pt;color:#444;text-align:center}#pjPrint .ft b{color:#1d4a35}}`;document.head.appendChild(cs)}
  let cells='',col=0,rows='';for(let k=0;k<first;k++){cells+='<td class="e"></td>';col++}
  for(let d=1;d<=n;d++){const x=days[d],o=x.o,c=x.k.map(z=>z[0]),cl=[c.includes('pur')?'pur':'',c.includes('ama')?'ama':'',c.includes('fes')?'fes':''].join(' ');
   cells+=`<td class="${cl}"><div class="d"><b>${d}</b>${moonSvg(x.e,18)}</div><div class="t">${o?esc(tn(o.tithi[0].i)):''}</div>${x.k.map(z=>`<div class="k${z[0]==='fes'?' f':''}">${esc(z[1])}</div>`).join('')}</td>`;
@@ -1210,7 +1210,7 @@ body.pjprinting>#pjPrint{display:block!important;position:static!important;font:
  P.innerHTML=`<h1>${MON[m-1]} ${y}</h1><p class="s">Panchang calendar · ${esc(masas)} masa · ${esc(L.name)} · S = Shukla, K = Krishna (tithi at sunrise)</p>
  <table><tr>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<th>${w}</th>`).join('')}</tr>${rows}</table>
  <h2>Festivals and key days</h2><ul>${ks.map(z=>`<li><b>${esc(z.t)}</b>: ${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}${z.sp?` <small>(tithi ${esc(fd(z.sp[0]))} to ${esc(fd(z.sp[1]))})</small>`:''}</li>`).join('')||'<li>No key days this month.</li>'}</ul>
- <p class="ft">Free panchang calendar for your own place: vidyavanagurukul.in · Vrat days can differ by tradition, so please confirm with your family priest.</p>`;
+ <p class="ft"><b>Vidyavana Online Gurukul</b> · free panchang calendar for your own place at <b>vidyavanagurukul.in</b> · Vrat days can differ by tradition, so please confirm with your family priest.</p>`;
  document.body.classList.add('pjprinting');const done=()=>{document.body.classList.remove('pjprinting');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
  try{vvStat('pj-print')}catch(e){}setTimeout(()=>window.print(),60)}
 async function pjIcs(btn,L){const was=btn.textContent;btn.disabled=true;btn.textContent='Preparing 12 months…';await new Promise(r=>setTimeout(r,40));
