@@ -87,11 +87,12 @@ html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:hidden;overflow-x
  #subGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
  #subGrid .sub{padding:12px 10px 10px!important;min-height:0!important}
  #subGrid .sub>p,#subGrid .sub .vh,#subGrid .sub .pbar,#subGrid .sub .kt,#subGrid .sfoot.new{display:none!important}
- #subGrid .sub b{font-size:15px!important;line-height:1.25;margin-top:4px}
+ #subGrid .sub b{font-size:15px!important;line-height:1.25;margin:4px 0 10px}
  #subGrid .sfoot{margin-top:4px!important;font-size:12px}
  #subGrid .sub{display:flex!important;flex-direction:column;align-items:center;text-align:center}
  #subGrid .stop{display:contents}#subGrid .slock{order:1;display:flex;flex-direction:column;align-items:center}#subGrid .sub b{order:2}#subGrid .svid{order:3}#subGrid .sfoot{order:4;justify-content:center}
- #subGrid .svid{width:100%!important;max-width:170px;margin-top:10px!important}
+ #subGrid .sub{height:100%}#subGrid .sub b{min-height:2.5em;display:flex;align-items:center;justify-content:center}
+ #subGrid .svid{width:100%!important;max-width:170px;margin-top:auto!important}#subGrid .slock{margin-bottom:2px}#subGrid .sfoot{margin-top:6px!important}
  #subGrid .svid em{font-size:11px!important}
  #kulaGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}#kulaGrid .kula{padding:14px 12px!important}#kulaGrid .kula .kw{display:none}#kulaGrid .kula h3{font-size:17px}#kulaGrid .kmotto{font-size:13px}
  .lvd{display:none}
@@ -715,6 +716,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
-<script src="app.js?v=107" defer></script>
+<script src="app.js?v=108" defer></script>
 </body>
 </html>
