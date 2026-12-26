@@ -273,6 +273,7 @@ for x in SER:
 {''.join(f'<p>{E(p)}</p>' for p in e['b'])}
 {f'<p class="next"><i>Next time: {E(e["cl"])}</i></p>' if e.get('cl') else ''}
 {q}
+{('<h2>About this episode</h2>' + ''.join(f'<h3>{E(k["t"])}</h3><p>{E(k["b"])}</p>' for k in e['km'])) if e.get('km') else ''}
 {cta(f"../../../#katha-{key}", "Watch or listen to this episode", "Free video and audio narration in the app.")}
 {nav}'''
         page(f'stories/{sid}/episode-{n}/', f'{e["t"]} – {nm} story for kids, episode {n} | Vidyavana',

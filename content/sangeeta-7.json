@@ -107,5 +107,31 @@
  ],
  "id": "sangeeta-7",
  "subject": "sangeeta",
- "part": 7
+ "part": 7,
+ "deeper": [
+  {
+   "t": "The drone and the rhythm",
+   "b": "Behind almost every classical performance plays the tanpura, a long-necked instrument that hums the home note (Sa) without stopping. Rhythm comes from the tala: Teentaal in Hindustani music has 16 beats, and Adi tala in Carnatic music has 8."
+  },
+  {
+   "t": "The shape of a Carnatic concert",
+   "b": "A Carnatic concert often begins with a varnam, a composition that warms up the voice. Kritis follow, and the main piece may be a ragam-tanam-pallavi, a grand improvisation. Lighter songs such as a tillana or a bhajan bring it to a happy close."
+  },
+  {
+   "t": "Gharanas: families of style",
+   "b": "Hindustani music is passed down in gharanas, schools of style named after a place, such as Gwalior, Agra, Kirana and Jaipur-Atrauli. Each gharana has its own way of building a raga, and students learn from a guru for many years."
+  },
+  {
+   "t": "The Carnatic trinity",
+   "b": "Three great composers lived in Thiruvarur and nearby in the 18th and 19th centuries: Tyagaraja, Muthuswami Dikshitar and Syama Sastri. Their kritis are sung in almost every Carnatic concert, and Tyagaraja’s memory is honoured every year at the Tyagaraja Aradhana festival in Thiruvaiyaru."
+  },
+  {
+   "t": "Goa’s gift to music",
+   "b": "Goa has given India great singers. Kesarbai Kerkar, from Keri in Goa, sang in the Jaipur-Atrauli style; her recording of “Jaat Kahan Ho” was chosen for the Voyager Golden Record, sent into space in 1977. Mogubai Kurdikar, from Kurdi in Goa, and her daughter Kishori Amonkar were also legends of the same gharana."
+  },
+  {
+   "t": "How to listen well",
+   "b": "Sit quietly, listen for the tanpura, and try to sing the home note in your mind. Notice when the tabla or mridangam enters, when the tempo rises, and when the musician repeats the opening line. Clapping the tala along with the music is a great way to start."
+  }
+ ]
 }

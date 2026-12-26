@@ -1,1 +1,137 @@
-{"title": "The Ramayana in seven kandas", "intro": ["Valmiki’s Ramayana tells the story of Rama, prince of Ayodhya, in seven books called kandas. It is a story of duty, loyalty and devotion, and its characters, from Sita and Lakshmana to Hanuman and Ravana, are known in every Indian home.", "The story has travelled across Asia, with versions in Thailand (Ramakien), Indonesia and Cambodia, and countless retellings in Indian languages, dances and the Ramlila plays performed every autumn."], "ideas": [{"t": "Rama the ideal", "b": "Rama is called maryada purushottama, the ideal man who keeps every limit of dharma, even when it costs him dearly."}, {"t": "Sita’s strength", "b": "Sita chooses to follow Rama into exile, endures captivity with courage and is a model of steadfastness."}, {"t": "Hanuman’s devotion", "b": "Hanuman’s leap to Lanka in the Sundara Kanda makes him the symbol of strength joined with devotion and humility."}, {"t": "The Uttara Kanda", "b": "The last book tells of Rama’s rule, Sita’s exile and the birth of Lava and Kusha. Many scholars think it was added later."}], "anim": {"type": "flow", "title": "The seven kandas", "items": [{"t": "Bala", "s": "childhood", "c": "Bala Kanda: Rama’s childhood, training with Vishwamitra and marriage to Sita.", "d": ""}, {"t": "Ayodhya", "s": "exile", "c": "Ayodhya Kanda: Kaikeyi’s wish sends Rama into fourteen years of exile.", "d": ""}, {"t": "Aranya", "s": "the forest", "c": "Aranya Kanda: life in the forest, and Ravana carries Sita away.", "d": ""}, {"t": "Kishkindha", "s": "allies", "c": "Kishkindha Kanda: Rama allies with Sugriva and meets Hanuman.", "d": ""}, {"t": "Sundara", "s": "Hanuman’s leap", "c": "Sundara Kanda: Hanuman leaps to Lanka and finds Sita.", "d": ""}, {"t": "Yuddha", "s": "the war", "c": "Yuddha Kanda: the war, Ravana’s defeat and the return to Ayodhya.", "d": ""}], "end": "Six kandas tell the main story; the seventh, Uttara Kanda, tells what happened after."}, "example": {"t": "Why “Sundara”?", "b": "The fifth book is called Sundara Kanda, “the beautiful book”. One explanation is that it tells of Hanuman, called Sundara, and of his devotion; another is that its story of hope and courage is the most beautiful. Many families recite it in times of difficulty."}, "quiz": [{"q": "In which kanda does Hanuman leap to Lanka?", "o": ["Kishkindha", "Sundara", "Yuddha"], "a": 1, "e": "Sundara Kanda."}, {"q": "How long was Rama’s exile?", "o": ["12 years", "14 years", "7 years"], "a": 1, "e": "Fourteen years."}, {"q": "Rama is called maryada purushottama, meaning…?", "o": ["The strongest warrior", "The ideal man who keeps dharma’s limits", "The eldest prince"], "a": 1, "e": "Maryada means limit or propriety."}], "id": "itihasa-2", "subject": "itihasa", "part": 2, "try": {"t": "Seven-kanda summary", "b": "Without looking, write one sentence for each of the seven kandas. Then check them against this chapter. Which kanda do you find most moving, and why?"}}
+{
+ "title": "The Ramayana in seven kandas",
+ "intro": [
+  "Valmiki’s Ramayana tells the story of Rama, prince of Ayodhya, in seven books called kandas. It is a story of duty, loyalty and devotion, and its characters, from Sita and Lakshmana to Hanuman and Ravana, are known in every Indian home.",
+  "The story has travelled across Asia, with versions in Thailand (Ramakien), Indonesia and Cambodia, and countless retellings in Indian languages, dances and the Ramlila plays performed every autumn."
+ ],
+ "ideas": [
+  {
+   "t": "Rama the ideal",
+   "b": "Rama is called maryada purushottama, the ideal man who keeps every limit of dharma, even when it costs him dearly."
+  },
+  {
+   "t": "Sita’s strength",
+   "b": "Sita chooses to follow Rama into exile, endures captivity with courage and is a model of steadfastness."
+  },
+  {
+   "t": "Hanuman’s devotion",
+   "b": "Hanuman’s leap to Lanka in the Sundara Kanda makes him the symbol of strength joined with devotion and humility."
+  },
+  {
+   "t": "The Uttara Kanda",
+   "b": "The last book tells of Rama’s rule, Sita’s exile and the birth of Lava and Kusha. Many scholars think it was added later."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "The seven kandas",
+  "items": [
+   {
+    "t": "Bala",
+    "s": "childhood",
+    "c": "Bala Kanda: Rama’s childhood, training with Vishwamitra and marriage to Sita.",
+    "d": ""
+   },
+   {
+    "t": "Ayodhya",
+    "s": "exile",
+    "c": "Ayodhya Kanda: Kaikeyi’s wish sends Rama into fourteen years of exile.",
+    "d": ""
+   },
+   {
+    "t": "Aranya",
+    "s": "the forest",
+    "c": "Aranya Kanda: life in the forest, and Ravana carries Sita away.",
+    "d": ""
+   },
+   {
+    "t": "Kishkindha",
+    "s": "allies",
+    "c": "Kishkindha Kanda: Rama allies with Sugriva and meets Hanuman.",
+    "d": ""
+   },
+   {
+    "t": "Sundara",
+    "s": "Hanuman’s leap",
+    "c": "Sundara Kanda: Hanuman leaps to Lanka and finds Sita.",
+    "d": ""
+   },
+   {
+    "t": "Yuddha",
+    "s": "the war",
+    "c": "Yuddha Kanda: the war, Ravana’s defeat and the return to Ayodhya.",
+    "d": ""
+   }
+  ],
+  "end": "Six kandas tell the main story; the seventh, Uttara Kanda, tells what happened after."
+ },
+ "example": {
+  "t": "Why “Sundara”?",
+  "b": "The fifth book is called Sundara Kanda, “the beautiful book”. One explanation is that it tells of Hanuman, called Sundara, and of his devotion; another is that its story of hope and courage is the most beautiful. Many families recite it in times of difficulty."
+ },
+ "quiz": [
+  {
+   "q": "In which kanda does Hanuman leap to Lanka?",
+   "o": [
+    "Kishkindha",
+    "Sundara",
+    "Yuddha"
+   ],
+   "a": 1,
+   "e": "Sundara Kanda."
+  },
+  {
+   "q": "How long was Rama’s exile?",
+   "o": [
+    "12 years",
+    "14 years",
+    "7 years"
+   ],
+   "a": 1,
+   "e": "Fourteen years."
+  },
+  {
+   "q": "Rama is called maryada purushottama, meaning…?",
+   "o": [
+    "The strongest warrior",
+    "The ideal man who keeps dharma’s limits",
+    "The eldest prince"
+   ],
+   "a": 1,
+   "e": "Maryada means limit or propriety."
+  }
+ ],
+ "id": "itihasa-2",
+ "subject": "itihasa",
+ "part": 2,
+ "try": {
+  "t": "Seven-kanda summary",
+  "b": "Without looking, write one sentence for each of the seven kandas. Then check them against this chapter. Which kanda do you find most moving, and why?"
+ },
+ "deeper": [
+  {
+   "t": "The seven kandas, one by one",
+   "b": "Bala Kanda: Rama’s birth and childhood, and his marriage to Sita. Ayodhya Kanda: Kaikeyi’s boons and the exile. Aranya Kanda: life in the forest and Sita’s capture by Ravana. Kishkindha Kanda: friendship with Hanuman and Sugriva. Sundara Kanda: Hanuman’s journey to Lanka. Yuddha Kanda: the war and Rama’s return. Uttara Kanda: Rama’s reign and the later story."
+  },
+  {
+   "t": "The first poem",
+   "b": "The Ramayana is called the adi kavya, the first poem, and Valmiki the adi kavi, the first poet. The story says that Valmiki saw a hunter kill one of a pair of krauncha birds; his grief poured out as a verse in a new metre, the shloka, and in that metre he sang the whole Ramayana, about 24,000 verses."
+  },
+  {
+   "t": "Retold in many languages",
+   "b": "Kamban wrote the Tamil Ramavataram (often called the Kamba Ramayanam) around the 12th century, Krittivas wrote a Bengali Ramayana, and Tulsidas wrote the much-loved Ramcharitmanas in Awadhi in the 16th century. Each poet tells the same story in the voice and feeling of his own people."
+  },
+  {
+   "t": "The Ramayana on stage",
+   "b": "Every autumn, towns and villages perform the Ramlila, acting out the story over many nights before Dussehra. UNESCO lists the Ramlila as part of the Intangible Cultural Heritage of Humanity."
+  },
+  {
+   "t": "Festivals from the story",
+   "b": "Dussehra (Vijayadashami) celebrates the victory of good over evil, and many people link Diwali’s lamps to the joy of Ayodhya welcoming Rama home. Ram Navami, in spring, celebrates Rama’s birth."
+  },
+  {
+   "t": "What the story teaches",
+   "b": "The Ramayana asks big questions in simple stories: How should we keep a promise? What do we owe our family? How do we stay brave when things go wrong? That is why people of every age come back to it again and again."
+  }
+ ]
+}

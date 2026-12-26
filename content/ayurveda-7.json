@@ -93,5 +93,35 @@
  ],
  "id": "ayurveda-7",
  "subject": "ayurveda",
- "part": 7
+ "part": 7,
+ "deeper": [
+  {
+   "t": "Who were Charaka and Sushruta?",
+   "b": "The Charaka Samhita grew from the teachings of the sage Atreya, written down by his student Agnivesha and later revised by Charaka; a scholar named Dridhabala completed missing chapters. The Sushruta Samhita is linked to Kashi (Varanasi), where Sushruta is said to have learnt surgery from Divodasa, honoured as Dhanvantari."
+  },
+  {
+   "t": "The eight branches of Ayurveda",
+   "b": "Together these texts describe Ashtanga Ayurveda, eight branches: internal medicine (kayachikitsa), care of children (kaumarabhritya), care of the mind (bhutavidya), diseases of the eyes, ears, nose and throat (shalakya), surgery (shalya), poisons and bites (agada tantra), healthy ageing (rasayana) and healthy families (vajikarana)."
+  },
+  {
+   "t": "Ten ways to examine a patient",
+   "b": "Charaka teaches a careful ten-part examination, including the patient’s natural constitution (prakriti), strength, body build, what suits them (satmya), state of mind (sattva), digestive power, capacity for exercise and age. The idea is simple and modern: treat the person, not only the disease."
+  },
+  {
+   "t": "Instruments of the surgeon",
+   "b": "Sushruta lists more than a hundred instruments: blunt tools (yantra) such as forceps and probes, and twenty sharp tools (shastra) for cutting and piercing. Many were shaped like the beaks of animals and birds, which helped students remember them."
+  },
+  {
+   "t": "Learning by practice",
+   "b": "Students practised incisions on gourds, stitches on cloth and leather, and bandaging on dummies made of cloth. Only after this training, called yogya, could they treat patients. Simulation labs in medical colleges follow the same idea."
+  },
+  {
+   "t": "Honoured around the world",
+   "b": "A statue of Sushruta stands at the Royal Australasian College of Surgeons in Melbourne, Australia. Indian students of medicine still read about Charaka’s oath and Sushruta’s operations as part of the history of medicine."
+  },
+  {
+   "t": "A safe way to use this knowledge",
+   "b": "Ayurveda’s advice on daily routine, food and sleep is a good guide for healthy living. For any illness, always see a qualified doctor, and never try a remedy or operation from a book on your own."
+  }
+ ]
 }
