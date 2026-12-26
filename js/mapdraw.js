@@ -88,7 +88,7 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
     const X = lon => (lon - P.lon) * k * M / mPerPx + W / 2, Y = lat => TOP + MH / 2 - (lat - P.lat) * 110540 / mPerPx;
     const pts = g => g.map(p => X(p.lon).toFixed(1) + ',' + Y(p.lat).toFixed(1)).join(' ');
     const els = J.elements || [];
-    const L = { land: [], water: [], ways: [], rails: [], casings: [], roads: [], tracks: [], pois: [], places: [], roadNames: [] };
+    const L = { waterNames: [], land: [], water: [], ways: [], rails: [], casings: [], roads: [], tracks: [], pois: [], places: [], roadNames: [] };
     const used = new Map(); const boxes = [];
     const free = (x, y, w, h) => { if (x < 6 || x + w > W - 6 || y < TOP + 6 || y + h > TOP + MH - 6) return false; for (const b of boxes) if (x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]) return false; boxes.push([x, y, w, h]); return true; };
     const centre = e => { if (e.lat != null) return [e.lat, e.lon]; if (e.center) return [e.center.lat, e.center.lon]; if (e.bounds) return [(e.bounds.minlat + e.bounds.maxlat) / 2, (e.bounds.minlon + e.bounds.maxlon) / 2];
@@ -100,7 +100,7 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
       const t = e.tags || {};
       if (e.type === 'way' && e.geometry) {
         const g = e.geometry, closed = g.length > 3 && g[0].lat === g[g.length - 1].lat && g[0].lon === g[g.length - 1].lon;
-        if (t.natural === 'water' || t.landuse === 'aquaculture') { if (closed) { L.water.push(`<polygon points="${pts(g)}" fill="#a9d3ee"/>`); legendSeen.add('water') } continue }
+        if (t.natural === 'water' || t.landuse === 'aquaculture') { if (closed) { L.water.push(`<polygon points="${pts(g)}" fill="#a9d3ee"/>`); legendSeen.add('water'); if (t.name && g.length > 20) L.waterNames.push({ g, name: t.name }) } continue }
         const f = fills[t.landuse] || fills[t.natural] || fills[t.leisure];
         if (f && closed) { L.land.push(`<polygon points="${pts(g)}" fill="${f}"/>`); if (/forest|wood|plantation/.test(t.landuse || t.natural)) legendSeen.add('green'); if (t.landuse === 'farmland' || t.landuse === 'orchard') legendSeen.add('farm') }
         if (t.waterway) { const w = t.waterway === 'river' ? 7 : t.waterway === 'canal' ? 4 : 2.4; L.ways.push(`<polyline points="${pts(g)}" fill="none" stroke="#6fb2df" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`); legendSeen.add(t.waterway === 'river' ? 'river' : 'stream');
@@ -115,7 +115,7 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
           if (t.name && RANK[t.highway] >= 4) L.roadNames.push({ g, name: t.name, rank: RANK[t.highway] });
         }
       }
-      if (e.type === 'relation' && t.natural === 'water') (e.members || []).filter(m => m.role === 'outer' && m.geometry).forEach(m => L.water.push(`<polygon points="${pts(m.geometry)}" fill="#a9d3ee"/>`));
+      if (e.type === 'relation' && t.natural === 'water') { legendSeen.add('water'); (e.members || []).filter(m => m.role === 'outer' && m.geometry).forEach(m => { L.water.push(`<polygon points="${pts(m.geometry)}" fill="#a9d3ee"/>`); if (t.name) L.waterNames.push({ g: m.geometry, name: t.name }) }) }
       if (t.place && e.type === 'node') { L.places.push({ lat: e.lat, lon: e.lon, name: t['name:en'] || t.name, big: /village|town|suburb/.test(t.place) }); continue }
       const ic = iconOf(t);
       if (ic) { const c = centre(e); if (!c) continue; const nm = t['name:en'] || t.name || ''; const key = ic[0] + nm + Math.round(c[0] * 2000) + Math.round(c[1] * 2000); if (used.has(key)) continue; used.set(key, 1);
@@ -126,9 +126,10 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
     const txt = (x, y, s, size, o = {}) => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" ${o.anchor ? `text-anchor="${o.anchor}"` : ''} ${o.rot ? `transform="rotate(${o.rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"` : ''} font-family="${o.serif ? 'Georgia, serif' : 'Mukta, Arial, sans-serif'}" font-weight="${o.w || 600}" fill="${o.fill || '#2b2b2b'}" ${o.ls ? `letter-spacing="${o.ls}"` : ''} stroke="#fff" stroke-width="${o.halo || 3.5}" paint-order="stroke" stroke-linejoin="round">${esc(s)}</text>`;
     const labels = [];
     const cx = W / 2, cy = TOP + MH / 2;
+    boxes.push([cx - 14, cy - 40, 28, 42]); // keep the pin clear
     // main place title on map
     L.places.sort((a, b) => (b.big - a.big));
-    for (const p of L.places) { if (!p.name) continue; const x = X(p.lon), y = Y(p.lat); const size = p.big ? 30 : 17, wd = p.name.length * size * (p.big ? .78 : .6);
+    for (const p of L.places) { if (!p.name) continue; const x = X(p.lon); let y = Y(p.lat); if (Math.abs(x - cx) < 60 && Math.abs(y - cy) < 40) y = cy + 34; const size = p.big ? 30 : 17, wd = p.name.length * size * (p.big ? .78 : .6);
       const nm = p.big ? p.name.toUpperCase() : p.name;
       if (free(x - wd / 2, y - size, wd, size + 6)) labels.push(txt(x, y, nm, size, { anchor: 'middle', serif: 1, w: p.big ? 700 : 600, fill: p.big ? '#3a2a12' : '#4b4030', ls: p.big ? 4 : 1, halo: 5 })) }
     // landmarks
@@ -154,10 +155,14 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
       const mx = (best.x1 + best.x2) / 2, my = (best.y1 + best.y2) / 2;
       if (!free(mx - 20, my - 10, 40, 20)) continue; done.add(r.name);
       labels.push(txt(mx, my + 4, r.name, s, { anchor: 'middle', rot: ang, w: r.water ? 600 : 500, fill: r.water ? '#2f6f9e' : '#5a4a2c', serif: r.water, halo: 3 })) }
+    const wdone = new Set();
+    for (const r of L.waterNames) { if (wdone.has(r.name)) continue; const vis = r.g.map(p => [X(p.lon), Y(p.lat)]).filter(([x, y]) => x > 40 && x < W - 40 && y > TOP + 40 && y < TOP + MH - 40); if (vis.length < 4) continue;
+      let ax = 0, ay = 0; vis.forEach(([x, y]) => { ax += x; ay += y }); ax /= vis.length; ay /= vis.length; const s2 = 17, wd = r.name.length * s2 * .6;
+      if (free(ax - wd / 2, ay - s2, wd, s2 + 6)) { wdone.add(r.name); labels.push(txt(ax, ay, r.name, s2, { anchor: 'middle', serif: 1, w: 600, fill: '#2f6f9e', ls: 1.5, halo: 3 })) } }
     // pin at the centre if nothing named is near it
     const pin = `<g transform="translate(${cx},${cy})"><path d="M0 0c-7-10-13-16-13-24a13 13 0 0 1 26 0c0 8-6 14-13 24z" fill="#c0392b" stroke="#fff" stroke-width="2"/><circle cy="-24" r="4.6" fill="#fff"/></g>`;
     // north arrow and scale bar
-    const north = `<g transform="translate(${W - 56},${TOP + 62})"><circle r="30" fill="#fffdf7" stroke="#8a6d2b" stroke-width="1.5" opacity=".95"/><path d="M0-22L8 6 0 1-8 6z" fill="#7a2e1b"/><path d="M0 22L8 6 0 1-8 6z" fill="#d8c9a6"/><text y="-8" font-size="11" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="#fff" dy="-0">N</text></g>`;
+    const north = `<g transform="translate(${W - 56},${TOP + 62})"><circle r="30" fill="#fffdf7" stroke="#8a6d2b" stroke-width="1.5" opacity=".95"/><path d="M0-10L7 14 0 9-7 14z" fill="#7a2e1b"/><text y="-12" font-size="15" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="#3a2a12">N</text></g>`;
     const sm = niceScale(mPerPx), spx = sm / mPerPx, sx = 28, sy = TOP + MH - 34;
     const scale = `<g><rect x="${sx - 10}" y="${sy - 26}" width="${spx + 20 + 60}" height="44" rx="8" fill="#fffdf7" opacity=".92"/><rect x="${sx}" y="${sy}" width="${spx / 2}" height="7" fill="#3a2a12"/><rect x="${sx + spx / 2}" y="${sy}" width="${spx / 2}" height="7" fill="#fff" stroke="#3a2a12"/><rect x="${sx}" y="${sy}" width="${spx}" height="7" fill="none" stroke="#3a2a12"/>`
       + `<text x="${sx}" y="${sy - 7}" font-size="12" font-family="Mukta,Arial,sans-serif" fill="#3a2a12">0</text><text x="${sx + spx}" y="${sy - 7}" font-size="12" text-anchor="middle" font-family="Mukta,Arial,sans-serif" fill="#3a2a12">${sm >= 1000 ? sm / 1000 + ' km' : sm + ' m'}</text></g>`;
