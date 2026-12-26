@@ -2133,6 +2133,24 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 }}
 
 /* ---- Vidyavana app: install to the home screen (Android, iPhone, computer) and work offline ---- */
+
+/* ---- updates reach the installed app by themselves ----
+   When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
+   If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
+{const curV=(()=>{const s=[...document.scripts].find(x=>/\/app\.js\?v=\d+/.test(x.src));return s?+s.src.match(/v=(\d+)/)[1]:0})();
+ let hidAt=0,lastChk=0,bar=null,newV=0;
+ const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
+ const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
+ function showBar(){if(bar)return;bar=document.createElement('div');bar.className='updbar';bar.setAttribute('role','status');
+  bar.innerHTML='<span>✨ New version ready</span><button type="button">Update</button><button type="button" class="updx" aria-label="Later">✕</button>';
+  bar.children[1].onclick=reload;bar.children[2].onclick=()=>{bar.remove();bar=null};document.body.appendChild(bar)}
+ async function check(away){if(!curV||Date.now()-lastChk<60000)return;lastChk=Date.now();
+  try{const r=await fetch('/?upd='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/app\.js\?v=(\d+)/);if(!m)return;const v=+m[1];if(v<=curV)return;newV=v;
+   let tried='';try{tried=sessionStorage.getItem('vv2-upd')||''}catch(e){}
+   if(away&&!busyNow()&&tried!==String(v))reload();else showBar()}catch(e){}}
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hidAt=Date.now();else check(hidAt&&Date.now()-hidAt>20000)});
+ setInterval(()=>{if(document.visibilityState==='visible')check(false)},30*60000);
+ setTimeout(()=>check(false),15000)}
 {if('serviceWorker' in navigator&&/^https:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
  const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
  let deferred=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
