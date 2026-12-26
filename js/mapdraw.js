@@ -55,7 +55,7 @@
     let tal = a.county || a.subdistrict || '';
     if (india && tal && !/\b(taluka|taluk|tehsil|tahsil|mandal|block|subdivision)\b/i.test(tal)) tal += ' ' + word; // Indian districts are left out: OpenStreetMap sometimes has them wrong
     if (!india) tal = a.city && a.city !== name ? a.city : (a.county || a.state_district || '');
-    return { lat: +p.lat, lon: +p.lon, bb, name, cc: a.country_code || '',
+    return { lat: +p.lat, lon: +p.lon, bb, name, cc: a.country_code || '', word: india ? word : '',
       sub: [tal && tal.replace(/ (taluka|taluk|tehsil|mandal)$/, '') !== name ? tal : '', st, india ? '' : a.country].filter((v, i, z) => v && z.indexOf(v) === i).join(', '),
       kind: p.addresstype || p.type || '' };
   }
@@ -298,6 +298,7 @@ node["place"~"^(city|town|village|suburb)$"](${bbox});node["railway"="station"][
     }
     roads.sort((a, c) => a.big - c.big);
     // the marked place first, so nothing covers it
+    const aname = A.name + (P.cc === 'in' && !/\b(taluka|taluk|tehsil|tahsil|mandal|district|block)\b/i.test(A.name) ? (A.lvl === 5 ? ' district' : A.lvl >= 6 && P.word ? ' ' + P.word : '') : '');
     const mx = X(P.lon), my = Y(P.lat), mname = P.name, ms = 20, mw = mname.length * ms * .62 + 24;
     const mbx = Math.min(W - mw - 10, Math.max(10, mx - mw / 2)), mby = my - 64;
     boxes.push([mx - 14, my - 34, 28, 36], [mbx, mby, mw, 32]);
@@ -316,7 +317,7 @@ node["place"~"^(city|town|village|suburb)$"](${bbox});node["railway"="station"][
     const leg = []; let lx = 30, ly = TOP + MH2 + 44; const colW = 236;
     const add = (sym, label) => { leg.push(`<g transform="translate(${lx},${ly})">${sym}<text x="34" y="5" font-size="15" font-family="Mukta,Arial,sans-serif" fill="#2b2b2b">${esc(label)}</text></g>`); lx += colW; if (lx > W - colW + 10) { lx = 30; ly += 32 } };
     add(`<path d="M13 8c-4-5-7-8-7-12a7 7 0 0 1 14 0c0 4-3 7-7 12z" fill="#c0392b"/>`, mname);
-    add(`<rect x="0" y="-8" width="26" height="16" rx="2" fill="#fbf4e2" stroke="#7a2e1b" stroke-width="2" stroke-dasharray="5 3"/>`, A.name + ' boundary');
+    add(`<rect x="0" y="-8" width="26" height="16" rx="2" fill="#fbf4e2" stroke="#7a2e1b" stroke-width="2" stroke-dasharray="5 3"/>`, aname + ' boundary');
     add(`<circle cx="8" cy="0" r="5" fill="#3a2a12" stroke="#fff"/><circle cx="20" cy="0" r="3" fill="#6b5a3a"/>`, 'Town, village');
     if (seen.has('main')) add(`<line x1="0" y1="0" x2="26" y2="0" stroke="#e9a34f" stroke-width="3.4"/>`, 'Main road');
     if (seen.has('road')) add(`<line x1="0" y1="0" x2="26" y2="0" stroke="#f3c977" stroke-width="2.2"/>`, 'Other road');
@@ -324,10 +325,10 @@ node["place"~"^(city|town|village|suburb)$"](${bbox});node["railway"="station"][
     if (seen.has('river') || seen.has('water')) add(`<line x1="0" y1="0" x2="26" y2="0" stroke="#6fb2df" stroke-width="4"/>`, 'River or water');
     const legH = Math.max(150, 70 + Math.ceil(leg.length / 4) * 32 + 40), HH = TOP + MH2 + legH;
     const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" width="${W}" height="${HH}" role="img" aria-label="${esc(mname)} in ${esc(A.name)}">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" width="${W}" height="${HH}" role="img" aria-label="${esc(mname)} in ${esc(aname)}">
 <defs><clipPath id="lclip"><rect x="0" y="${TOP}" width="${W}" height="${MH2}"/></clipPath></defs>
 <rect width="${W}" height="${HH}" fill="#fffdf7"/><rect x="0" y="0" width="${W}" height="${TOP}" fill="#0f2a22"/>
-<text x="30" y="52" font-size="34" font-family="Georgia,serif" font-weight="700" fill="#f6e7c1">${esc(mname)} <tspan fill="#d6ae5c" font-size="24">in ${esc(A.name)}</tspan></text>
+<text x="30" y="52" font-size="34" font-family="Georgia,serif" font-weight="700" fill="#f6e7c1">${esc(mname)} <tspan fill="#d6ae5c" font-size="24">in ${esc(aname)}</tspan></text>
 <text x="30" y="84" font-size="16" font-family="Mukta,Arial,sans-serif" fill="#cfe0d4">${esc(P.sub || '')}${P.sub ? ' · ' : ''}Location map drawn from OpenStreetMap data · ${esc(today)}</text>
 <text x="${W - 30}" y="52" font-size="15" text-anchor="end" font-family="Georgia,serif" fill="#d6ae5c">Vidyavana Online Gurukul</text><text x="${W - 30}" y="76" font-size="13" text-anchor="end" font-family="Mukta,Arial,sans-serif" fill="#cfe0d4">vidyavanagurukul.in</text>
 <g clip-path="url(#lclip)"><rect x="0" y="${TOP}" width="${W}" height="${MH2}" fill="#ecebe6"/><path d="${ringPath}" fill="#fbf4e2" fill-rule="evenodd"/>
@@ -342,7 +343,7 @@ ${labels.join('')}${mark}</g>
   async function open(place, opt) {
     opt = opt || {}; place = String(place || '').trim(); if (!place) return;
     let mode = opt.within || opt.mode === 'loc' ? 'loc' : 'close';
-    const v = sheet('Map of ' + place.split(',')[0]), body = v.querySelector('.mdbody'), st = m => { const p = body.querySelector('.mdst'); if (p) p.textContent = m };
+    const v = sheet('Map of ' + place.split(',')[0].trim().replace(/\b\p{L}/gu, c => c.toUpperCase())), body = v.querySelector('.mdbody'), st = m => { const p = body.querySelector('.mdst'); if (p) p.textContent = m };
     let P = null, J = null, half = 0, A = null, AJ = null;
     const finish = (svg, nm) => {
       const gm = `https://www.google.com/maps/search/?api=1&query=${P.lat},${P.lon}`, edit = `https://www.openstreetmap.org/#map=16/${P.lat}/${P.lon}`;
