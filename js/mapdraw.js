@@ -53,7 +53,7 @@
     const tal = a.county || a.subdistrict || ''; // districts are left out: OpenStreetMap sometimes has them wrong
     return { lat: +p.lat, lon: +p.lon, bb, name,
       sub: [tal && tal !== name ? tal + ' taluka' : '', a.state].filter(Boolean).join(', '),
-      kind: p.type || p.addresstype || '' };
+      kind: p.addresstype || p.type || '' };
   }
 
   async function data(b) {
@@ -240,6 +240,8 @@ ${leg.join('')}
         if (!P) { body.innerHTML = `<p class="mdst">I could not find “${esc(place)}” on the map. Try adding the taluka or district, for example “Borim, Ponda, Goa”.</p>`; return }
         const [s, n, w, e] = P.bb, kk = Math.cos(P.lat * Math.PI / 180);
         const span = Math.max((n - s) * 110540, (e - w) * kk * 111320);
+        if (span > 40000 || /^(country|state|state_district|county|region)$/.test(P.kind)) {
+          body.innerHTML = `<p class="mdst">This map maker draws villages, towns and parts of a city. “${esc(P.name)}” is too big for a detailed map.</p><div class="mdact"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}" target="_blank" rel="noopener">📍 Open in Google Maps</a></div>`; return }
         half = Math.min(2600, Math.max(750, span * 0.58));
         const dLat = half / 110540, dLon = half / (111320 * kk);
         st('Collecting roads, rivers and landmarks…');
