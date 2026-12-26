@@ -1902,7 +1902,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   if(/\\\(|\\\[/.test(text)){try{await katexLoad();window.renderMathInElement(P,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
   document.body.classList.add('vvprinting');const done=()=>{document.body.classList.remove('vvprinting');removeEventListener('afterprint',done)};addEventListener('afterprint',done);
   setTimeout(()=>{try{window.print()}catch(e){}setTimeout(()=>{if(!matchMedia('print').matches)done()},1500)},150)}
- function draw(){const L=inn.querySelector('#vmL');if(!L)return;const mzk=e=>{const b=e.closest('[data-i]');return (b?b.dataset.i:'')+'|'+e.dataset.eq},mzOld=new Map();L.querySelectorAll('.mpz[data-on]').forEach(e=>mzOld.set(mzk(e),e));
+ function draw(){const L=inn.querySelector('#vmL');if(!L)return;if(!store.get('vv2-sectip')&&hist.some(m=>m.role==='assistant'&&!m.err&&!m.live&&m.content)){store.set('vv2-sectip',1);setTimeout(()=>toast('Tip: tap any part of an answer to ask about it, copy it or hear it.'),900)}const mzk=e=>{const b=e.closest('[data-i]');return (b?b.dataset.i:'')+'|'+e.dataset.eq},mzOld=new Map();L.querySelectorAll('.mpz[data-on]').forEach(e=>mzOld.set(mzk(e),e));
   L.innerHTML=bubbles();L.querySelectorAll('.mpz[data-eq]').forEach(e=>{const o=mzOld.get(mzk(e));if(o)e.replaceWith(o)});if(window.VVMatch)VVMatch.mountAll(L);pin(L);sendBtn();
   L.querySelectorAll('.vmm.a[data-i]').forEach(maths);
   L.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const i=+b.dataset.r,a=hist[i],u=hist[i-1];
@@ -1953,19 +1953,19 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  function sendBtn(){const b=inn.querySelector('#vmS');if(!b)return;const st=busy?'stop':'go';if(b.dataset.st===st)return;b.dataset.st=st;b.innerHTML=busy?STOP:GO;b.setAttribute('aria-label',busy?'Stop answering':'Send')}
  let ttsOff=false,lsI=-1,lsLoad=false,lsA=null;const lsC=new Map();
  function lsStop(){if(lsA){try{lsA.pause()}catch(e){}lsA=null}lsI=-1;lsLoad=false}
- async function listen(i){
-  if(lsI===i){lsStop();draw();return}
+ async function listen(i,part){const id=part?'p'+i+':'+part.length+':'+part.slice(0,24):i;
+  if(lsI===id){lsStop();draw();return}
   lsStop();const m=hist[i];if(!m)return;
   const a=new Audio();a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';try{const pp=a.play();if(pp&&pp.catch)pp.catch(()=>{})}catch(e){}lsA=a;
-  const t=String(m.content).replace(/(?:^|\n)[ \t]*<<<SVG[\s\S]*?(SVG>>>|$)/g,'\n').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\\[()\[\]]/g,'').replace(/<br\s*\/?>/gi,' ');
-  lsI=i;lsLoad=true;draw();
+  const t=part||String(m.content).replace(/(?:^|\n)[ \t]*<<<SVG[\s\S]*?(SVG>>>|$)/g,'\n').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\\[()\[\]]/g,'').replace(/<br\s*\/?>/gi,' ');
+  lsI=id;lsLoad=true;draw();
   try{let u=lsC.get(t);
    if(!u){const r=await fetch(AI.url.replace(/\/+$/,'')+'/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
     if(!r.ok){let e={};try{e=await r.json()}catch(x){}if(e.code==='off')ttsOff=true;throw new Error(e.error||'Could not play the voice just now.')}
     u=URL.createObjectURL(await r.blob());lsC.set(t,u)}
-   if(lsI!==i)return;
+   if(lsI!==id)return;
    lsLoad=false;a.onended=()=>{if(lsA===a){lsStop();draw()}};a.src=u;await a.play();draw();try{vvStat('listen')}catch(e){}
-  }catch(e){if(lsI===i){lsStop();draw()}if(ttsOff)draw();toast(e.message||'Could not play the voice just now.')}
+  }catch(e){if(lsI===id){lsStop();draw()}if(ttsOff)draw();toast(e.message||'Could not play the voice just now.')}
  }
  const gxToday=()=>!cloudMode&&store.get('vv2-gx')===new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10);
  function gxCard(){const any=hist.some(m=>m.role==='assistant'&&!m.err);return `<div class="vmgc"><b>Enjoying ${esc(NM)}? 🪔</b><p>You have used today’s 5 free questions. Sign in free (a few seconds with Google) to ask up to 80 a day (20 on your first day) and keep your chats.${any?' Your answers above stay here to read and copy.':''}</p><button type="button" class="vmgcb">Sign in free</button></div>`}
@@ -1980,9 +1980,34 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  const selText=()=>{const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return '';const n=s.getRangeAt(0).commonAncestorContainer,el=n.nodeType===1?n:n.parentElement;
   if(!el||!el.closest||!el.closest('#vmL .vmm.a')&&!(el.querySelector&&el.closest('#vmL')&&[...inn.querySelectorAll('#vmL .vmm.a')].some(b=>s.containsNode(b,true))))return '';return String(s).replace(/\s+/g,' ').trim()};
  let selT=null;document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(()=>{if(sh.hidden){selBtn.hidden=true;return}const t=selText();selBtn.hidden=!(t.length>=2)||busy},120)});
- const takeSel=e=>{e.preventDefault();const t=selText();if(!t)return;quote=t.length>600?t.slice(0,600)+'…':t;try{getSelection().removeAllRanges()}catch(x){}selBtn.hidden=true;drawQuote();
-  const q=inn.querySelector('#vmQ');if(q){if(!q.dataset.ph)q.dataset.ph=q.placeholder;q.placeholder='What would you like to know about it?';q.focus()}};
+ function setQuote(t){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return;quote=t.length>600?t.slice(0,600)+'…':t;drawQuote();const q=inn.querySelector('#vmQ');if(q){if(!q.dataset.ph)q.dataset.ph=q.placeholder;q.placeholder='What would you like to know about it?';q.focus()}}
+ const takeSel=e=>{e.preventDefault();const t=selText();if(!t)return;try{getSelection().removeAllRanges()}catch(x){}selBtn.hidden=true;setQuote(t)};
  selBtn.addEventListener('pointerdown',takeSel);selBtn.addEventListener('click',takeSel);
+
+ // tap any part of an answer (like a WhatsApp message): ask about it, copy it or hear it; swipe it right to reply
+ const SECQ='p,li,h1,h2,h3,h4,blockquote,table,pre,.mpz';
+ const secOf=t=>{if(!t||!t.closest)return null;if(t.closest('a,button,input,select,textarea,summary,audio,video,.vmt,.vmtag,.vmsrc,.vmsm,.vmcode button'))return null;
+  const ans=t.closest('#vmL .vmm.a[data-i]');if(!ans||ans.querySelector('.vmdots'))return null;let b=t.closest(SECQ);if(!b||!ans.contains(b))return null;
+  const up=b.parentElement&&b.parentElement.closest(SECQ);if(up&&ans.contains(up)&&/^(LI|BLOCKQUOTE)$/.test(up.tagName)&&b.tagName==='P')b=up;return b};
+ const secText=b=>{const c=b.cloneNode(true);c.querySelectorAll('.vmsm,button,.vmcode-h').forEach(x=>x.remove());return (c.innerText||c.textContent||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim()};
+ function secClose(){inn.querySelectorAll('.vmsm').forEach(x=>x.remove());inn.querySelectorAll('.vmsec-on').forEach(x=>x.classList.remove('vmsec-on'))}
+ function secOpen(b){const was=b.classList.contains('vmsec-on');secClose();if(was)return;const i=+b.closest('[data-i]').dataset.i,t=secText(b);if(!t)return;b.classList.add('vmsec-on');
+  const m=document.createElement('div');m.className='vmsm';m.setAttribute('role','group');m.setAttribute('aria-label','This part of the answer');
+  m.innerHTML=`<button type="button" data-a="q" aria-label="Ask about this part">↩ Ask</button><button type="button" data-a="c">📋 Copy</button>${ttsOff?'':'<button type="button" data-a="l">🔊 Listen</button>'}`;
+  if(b.tagName==='LI')b.appendChild(m);else b.insertAdjacentElement('afterend',m);
+  m.onclick=async e=>{const k=(e.target.closest('[data-a]')||{}).dataset;if(!k||!k.a)return;e.stopPropagation();
+   if(k.a==='q'){secClose();setQuote(t)}
+   else if(k.a==='c'){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(x){toast('Could not copy on this phone.')}secClose()}
+   else if(k.a==='l'){secClose();listen(i,t.slice(0,2900))}};
+  setTimeout(()=>{const r=m.getBoundingClientRect(),L=inn.querySelector('#vmL');if(L&&r.bottom>L.getBoundingClientRect().bottom-8)m.scrollIntoView({block:'nearest',behavior:'smooth'})},30)}
+ inn.addEventListener('click',e=>{if(e.target.closest('.vmsm'))return;const s=getSelection();if(s&&!s.isCollapsed&&String(s).trim().length>1)return;
+  if(sw.moved){sw.moved=false;return}const b=secOf(e.target);if(b){secOpen(b)}else if(!e.target.closest('#vmQt'))secClose()});
+ const sw={b:null,x:0,y:0,dx:0,moved:false,on:false};
+ inn.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const b=secOf(e.target);if(!b||/^(TABLE|PRE)$/.test(b.tagName)||b.closest('table,pre'))return;Object.assign(sw,{b,x:e.clientX,y:e.clientY,dx:0,moved:false,on:false})},{passive:true});
+ inn.addEventListener('pointermove',e=>{if(!sw.b)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(!sw.on){if(Math.abs(dy)>14){sw.b=null;return}if(dx>14&&Math.abs(dx)>Math.abs(dy)*1.5){sw.on=true;sw.b.classList.add('vmsw')}else return}
+  sw.dx=Math.max(0,Math.min(90,dx));sw.b.style.transform=`translateX(${sw.dx}px)`;sw.b.classList.toggle('vmsw-go',sw.dx>=64)},{passive:true});
+ const swEnd=()=>{const b=sw.b;sw.b=null;if(!b||!sw.on)return;sw.moved=true;setTimeout(()=>{sw.moved=false},400);b.style.transform='';b.classList.remove('vmsw','vmsw-go');if(sw.dx>=64){secClose();setQuote(secText(b));try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}};
+ inn.addEventListener('pointerup',swEnd);inn.addEventListener('pointercancel',swEnd);
  // tap a photo to see it full size; pinch or double-tap to zoom
  function zoomPhoto(src){if(!src)return;const v=document.createElement('div');v.className='vmzoom';v.setAttribute('role','dialog');v.setAttribute('aria-label','Photo, full size');
   v.innerHTML=`<img src="${src}" alt="Your photo, full size" draggable="false"><button type="button" class="vmzx" aria-label="Close photo">✕</button><p class="vmzh">Pinch or double-tap to zoom</p>`;document.body.appendChild(v);
