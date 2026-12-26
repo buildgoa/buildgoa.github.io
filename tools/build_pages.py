@@ -336,7 +336,7 @@ for i, (k, v) in enumerate(upcoming):
 <h2>How the date is worked out</h2><p>{E(rule)}{f' <a href="../../tithi/{v["tithi"].split()[-1].lower()}/">What is {E(v["tithi"].split()[-1])}?</a>' if v['tithi'] else ''} Dates are worked out from the positions of the Sun and Moon for Panaji, Goa, and checked for Delhi, Mumbai, Kolkata, Chennai and Bengaluru{" (where a city differs, it is shown above)" if any_diff else ""}. Traditions and temples can differ, so for a vrat or ceremony please confirm with your family priest.</p>
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=2" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
+<script src="../../js/greet.js?v=3" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
 <p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)

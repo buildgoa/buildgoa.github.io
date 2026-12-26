@@ -71,7 +71,9 @@
     try {
       var b = await draw(o), fname = (o.slug || 'festival') + (o.lang ? '-' + o.lang : '') + '-greeting-vidyavana.png', f = new File([b], fname, { type: 'image/png' });
       var TT = (await text())[o.slug] || {}, msg = (o.lang && TT.lang && TT.lang[o.lang] ? TT.lang[o.lang].w + '\n' : '') + (TT.wish || ''), url = 'https://vidyavanagurukul.in/festivals/' + (o.slug || '') + '/';
-      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: msg + '\n' + url });
+      var LM = { mr: 'अधिक माहिती', kok: 'चड म्हायती', hi: 'अधिक जानकारी' }, nm = TT.t || o.name || 'this festival';
+      var more = (o.lang && LM[o.lang] ? LM[o.lang] + ' · ' : '') + 'Learn more about ' + nm + ': ' + url;
+      if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: msg + '\n\n' + more });
       else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
       try { window.vvStat && window.vvStat('greet'); } catch (e) {}
     } catch (e) { if (!e || e.name !== 'AbortError') { if (btn) { btn.textContent = 'Could not make it, tap to try again'; btn.disabled = false; return; } } }
