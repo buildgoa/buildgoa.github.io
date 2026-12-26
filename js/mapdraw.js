@@ -41,7 +41,7 @@
   };
   const RANK = { motorway: 9, trunk: 9, primary: 8, secondary: 7, tertiary: 6, unclassified: 5, residential: 4, living_street: 4, service: 2, track: 1, path: 0, footway: 0 };
 
-  async function getJSON(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error('map ' + r.status); return r.json(); }
+  async function getJSON(url, opt, ms) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms || 25000); try { const r = await fetch(url, Object.assign({ signal: c.signal }, opt)); if (!r.ok) throw new Error('map ' + r.status); return await r.json() } finally { clearTimeout(t) } }
   const NM = new Map(); let nmLast = 0, nmQ = Promise.resolve();
   function nomi(url) { // OpenStreetMap's place finder allows about one request a second: queue, remember, retry once
     if (NM.has(url)) return NM.get(url);
@@ -214,6 +214,7 @@ ${leg.join('')}
   }
 
   function sheet(title) {
+    title = String(title).replace(/(^|\s)(\p{Ll})/gu, (m, a, c) => a + c.toUpperCase()).replace(/ (In|Near|Of) /g, (m, w) => ' ' + w.toLowerCase() + ' ');
     const v = document.createElement('div'); v.className = 'mdsh'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', title);
     v.innerHTML = `<div class="mdbar"><b>🗺️ ${esc(title)}</b><button type="button" class="mdx" aria-label="Close map">✕</button></div><div class="mdbody"><p class="mdst">Finding the place on the map…</p></div>`;
     document.body.appendChild(v);
@@ -242,7 +243,7 @@ ${leg.join('')}
   /* ---------- locator map: the whole taluka / district / city, with one place marked ---------- */
   async function overpass(q) {
     const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter']; let err;
-    for (let i = 0; i < hosts.length; i++) { if (i === 2) await new Promise(r => setTimeout(r, 2500)); try { return await getJSON(hosts[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }) } catch (e) { err = e } }
+    for (let i = 0; i < hosts.length; i++) { if (i === 2) await new Promise(r => setTimeout(r, 2500)); try { return await getJSON(hosts[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }, i === 2 ? 45000 : 20000) } catch (e) { err = e } }
     throw err;
   }
   function rings(members) { // stitch the outer ways of a boundary into closed rings
@@ -278,6 +279,8 @@ way["waterway"="river"](${bbox});way["natural"="water"]["water"~"^(river|lake|re
 node["place"~"${A.span > 60000 ? '^(city|town)$' : '^(city|town|village|suburb)$'}"](${bbox});node["railway"="station"]["name"](${bbox});
 );out geom qt;`);
   }
+  const areaName = (P, A) => A.name + (P.cc === 'in' && !A.around && !/\b(taluka|taluk|tehsil|tahsil|mandal|district|block)\b/i.test(A.name) ? (A.lvl === 5 ? ' district' : A.lvl >= 6 && P.word ? ' ' + P.word : '') : '');
+  const inWord = n => /^near /i.test(n) ? n : 'in ' + n;
   function inRing(x, y, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c } return c }
 
   function drawLoc(P, A, J, o = {}) {
@@ -304,7 +307,8 @@ node["place"~"${A.span > 60000 ? '^(city|town)$' : '^(city|town|village|suburb)$
     }
     roads.sort((a, c) => a.big - c.big);
     // the marked place first, so nothing covers it
-    const aname = A.name + (P.cc === 'in' && !/\b(taluka|taluk|tehsil|tahsil|mandal|district|block)\b/i.test(A.name) ? (A.lvl === 5 ? ' district' : A.lvl >= 6 && P.word ? ' ' + P.word : '') : '');
+    const aname = areaName(P, A);
+    const _unused = A.name + (P.cc === 'in' && !/\b(taluka|taluk|tehsil|tahsil|mandal|district|block)\b/i.test(A.name) ? (A.lvl === 5 ? ' district' : A.lvl >= 6 && P.word ? ' ' + P.word : '') : '');
     const mx = X(P.lon), my = Y(P.lat), mname = P.name, ms = 20, mw = mname.length * ms * .62 + 24;
     const mbx = Math.min(W - mw - 10, Math.max(10, mx - mw / 2)), mby = my - 64;
     if (!o.items) boxes.push([mx - 14, my - 34, 28, 36], [mbx, mby, mw, 32]);
@@ -345,7 +349,7 @@ node["place"~"${A.span > 60000 ? '^(city|town)$' : '^(city|town|village|suburb)$
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${HH}" width="${W}" height="${HH}" role="img" aria-label="${esc(mname)} in ${esc(aname)}">
 <defs><clipPath id="lclip"><rect x="0" y="${TOP}" width="${W}" height="${MH2}"/></clipPath></defs>
 <rect width="${W}" height="${HH}" fill="#fffdf7"/><rect x="0" y="0" width="${W}" height="${TOP}" fill="#0f2a22"/>
-<text x="30" y="52" font-size="${o.title && o.title.length > 26 ? 26 : 34}" font-family="Georgia,serif" font-weight="700" fill="#f6e7c1">${esc(o.title || mname)} <tspan fill="#d6ae5c" font-size="24">in ${esc(aname)}</tspan></text>
+<text x="30" y="52" font-size="${o.title && o.title.length > 26 ? 26 : 34}" font-family="Georgia,serif" font-weight="700" fill="#f6e7c1">${esc(o.title || mname)} <tspan fill="#d6ae5c" font-size="24">${esc(inWord(aname))}</tspan></text>
 <text x="30" y="84" font-size="16" font-family="Mukta,Arial,sans-serif" fill="#cfe0d4">${esc(o.sub != null ? o.sub : P.sub || '')}${(o.sub != null ? o.sub : P.sub) ? ' · ' : ''}${o.items ? o.items.length + ' found · ' : ''}Drawn from OpenStreetMap data · ${esc(today)}</text>
 <text x="${W - 30}" y="52" font-size="15" text-anchor="end" font-family="Georgia,serif" fill="#d6ae5c">Vidyavana Online Gurukul</text><text x="${W - 30}" y="76" font-size="13" text-anchor="end" font-family="Mukta,Arial,sans-serif" fill="#cfe0d4">vidyavanagurukul.in</text>
 <g clip-path="url(#lclip)"><rect x="0" y="${TOP}" width="${W}" height="${MH2}" fill="#ecebe6"/><path d="${ringPath}" fill="#fbf4e2" fill-rule="evenodd"/>
@@ -541,13 +545,13 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
       items.push({ lat: c[0], lon: c[1], name: nm, t }) }
     items.sort((a, b) => (b.lat - a.lat) || (a.lon - b.lon));
     const gq = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q.label + ' in ' + (q.near ? 'near me' : q.within))}`;
-    if (!items.length) { body.innerHTML = `<p class="mdst">OpenStreetMap has no ${esc(q.label.toLowerCase())} recorded in ${esc(A.name)} yet. Google Maps may know more.</p><div class="mdact"><a href="${gq}" target="_blank" rel="noopener">📍 Search Google Maps</a></div>`; return }
+    if (!items.length) { body.innerHTML = `<p class="mdst">OpenStreetMap has no ${esc(q.label.toLowerCase())} recorded ${esc(inWord(areaName(P, A)))} yet. Google Maps may know more.</p><div class="mdact"><a href="${gq}" target="_blank" rel="noopener">📍 Search Google Maps</a></div>`; return }
     st('Collecting roads, rivers and towns…'); const AJ = await areaData(A);
     st('Drawing your map…');
-    const svg = drawLoc(P, A, AJ, { items, label: q.label, title: q.label, sub: '' }), nm = q.label + ' in ' + A.name;
+    const svg = drawLoc(P, A, AJ, { items, label: q.label, title: q.label, sub: '' }), nm = q.label + ' ' + inWord(areaName(P, A));
     const rows = items.map((it, n) => `<li><a href="https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lon}" target="_blank" rel="noopener"><b>${n + 1}</b> ${esc(it.name || '(name not recorded)')}</a></li>`).join('');
     const thin = items.length < 8 && A.span > 8000;
-    body.innerHTML = `<p class="mdsum"><b>${items.length}</b> ${esc(q.label.toLowerCase())} found in ${esc(A.name)}</p>${thin ? `<p class="mdwarn">⚠️ Only ${items.length} ${items.length === 1 ? 'is' : 'are'} recorded on OpenStreetMap for this area, so this list is probably incomplete. Please do not treat it as a full official list.</p>` : ''}<div class="mdmap">${svg}</div>
+    body.innerHTML = `<p class="mdsum"><b>${items.length}</b> ${esc(q.label.toLowerCase())} found ${esc(inWord(areaName(P, A)))}</p>${thin ? `<p class="mdwarn">⚠️ Only ${items.length} ${items.length === 1 ? 'is' : 'are'} recorded on OpenStreetMap for this area, so this list is probably incomplete. Please do not treat it as a full official list.</p>` : ''}<div class="mdmap">${svg}</div>
       <div class="mdact"><button type="button" data-a="png">⬇️ Download picture</button><button type="button" data-a="pr">🖨️ Print / Save PDF</button><button type="button" data-a="csv">📊 Download list (Excel)</button><a href="${gq}" target="_blank" rel="noopener">📍 Google Maps</a></div>
       <ol class="mdlist">${rows}</ol>
       <p class="mdnote">Drawn only from real OpenStreetMap data, nothing guessed. Only places that someone has added to OpenStreetMap appear, so some may be missing. Anyone can add them free at <a href="https://www.openstreetmap.org/#map=13/${P.lat}/${P.lon}" target="_blank" rel="noopener">openstreetmap.org</a>.</p>`;
