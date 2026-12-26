@@ -149,8 +149,13 @@ node["place"~"^(village|hamlet|town|suburb|neighbourhood|locality|isolated_dwell
     const done = new Set();
     L.roadNames.sort((a, b) => b.rank - a.rank);
     for (const r of L.roadNames) { if (done.has(r.name)) continue; let best = null;
-      for (let i = 0; i < r.g.length - 1; i++) { const x1 = X(r.g[i].lon), y1 = Y(r.g[i].lat), x2 = X(r.g[i + 1].lon), y2 = Y(r.g[i + 1].lat), d = Math.hypot(x2 - x1, y2 - y1); if (!best || d > best.d) best = { x1, y1, x2, y2, d } }
-      const s = r.water ? 15 : 12.5, wd = r.name.length * s * .55; if (!best || best.d < wd * .8) continue;
+      const s = r.water ? 16 : 12.5, wd = r.name.length * s * .55, P2 = r.g.map(p => [X(p.lon), Y(p.lat)]), inV = ([x, y]) => x > 30 && x < W - 30 && y > TOP + 30 && y < TOP + MH - 30;
+      for (let i = 0; i < P2.length - 1; i++) { if (!inV(P2[i])) continue; let d = 0, j = i;
+        while (j < P2.length - 1 && d < wd * 1.15) { d += Math.hypot(P2[j + 1][0] - P2[j][0], P2[j + 1][1] - P2[j][1]); j++ }
+        if (d < wd * 1.15 || !inV(P2[j])) continue; const str = Math.hypot(P2[j][0] - P2[i][0], P2[j][1] - P2[i][1]) / d; if (str < .85) continue;
+        const cand = { x1: P2[i][0], y1: P2[i][1], x2: P2[j][0], y2: P2[j][1], d: str }; const mid = Math.abs((cand.x1 + cand.x2) / 2 - W / 2) + Math.abs((cand.y1 + cand.y2) / 2 - cy);
+        if (!best || cand.d - mid / 3000 > best.d - best.mid / 3000) best = Object.assign(cand, { mid }) }
+      if (!best) continue;
       let ang = Math.atan2(best.y2 - best.y1, best.x2 - best.x1) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
       const mx = (best.x1 + best.x2) / 2, my = (best.y1 + best.y2) / 2;
       if (!free(mx - 20, my - 10, 40, 20)) continue; done.add(r.name);
