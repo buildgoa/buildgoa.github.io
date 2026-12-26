@@ -6,7 +6,7 @@ window.VV_CONFIG = {
   contactEmail: 'contact@vidyavanagurukul.in',
   legalName: 'Brahmi Global Services',                          // registered business name, e.g. the Pvt Ltd company that runs Vidyavana
   address: 'T-2, Prajakta Apartments, Sirvodem, Margao, Goa 403601',                            // registered office address
-  grievance: { name: 'Sidhesh R. Kholkar', email: 'contact@vidyavanagurukul.in', phone: '+91 97301 12959' },  // grievance officer for privacy complaints                       // shown in the footer and privacy notice
+  grievance: { name: 'Shri Sidhesh R. Kholkar', email: 'contact@vidyavanagurukul.in', phone: '+91 97301 12959' },  // grievance officer for privacy complaints                       // shown in the footer and privacy notice
   paywall: false,                         // false = everything free during launch. true = parts 2-4, live classes and batch videos need enrollment
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
