@@ -49,8 +49,10 @@
     if (!j.length) return null;
     const p = j[0], bb = p.boundingbox.map(Number); // s, n, w, e
     const a = p.address || {};
-    return { lat: +p.lat, lon: +p.lon, bb, name: a.village || a.hamlet || a.town || a.city || a.suburb || p.name || place.split(',')[0],
-      sub: [a.county || a.state_district && a.subdistrict || a.subdistrict, a.state_district, a.state].filter((v, i, s) => v && s.indexOf(v) === i).join(', '),
+    const name = p.name || a.village || a.hamlet || a.suburb || a.town || a.city || place.split(',')[0];
+    const tal = a.county || a.subdistrict || ''; // districts are left out: OpenStreetMap sometimes has them wrong
+    return { lat: +p.lat, lon: +p.lon, bb, name,
+      sub: [tal && tal !== name ? tal + ' taluka' : '', a.state].filter(Boolean).join(', '),
       kind: p.type || p.addresstype || '' };
   }
 
