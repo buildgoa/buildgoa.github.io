@@ -76,6 +76,24 @@ html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:hidden;overflow-x
 .flinks i{font-style:normal}
 @media (max-width:700px){footer .wrap{text-align:center}.flinks .fn,.flinks .fm{display:block}.flinks .fn{margin-bottom:2px}.flinks .d{display:none}.flinks a{margin:0 4px}}
 </style>
+<style>
+/* phones: shorter home page (Vina as three buttons, subjects as a 2-column grid) */
+.vbmob,.lmob{display:none}
+@media (max-width:600px){
+ #vidya-ai .vbcards{display:none}#vidya-ai .vbhead{margin-bottom:12px}#vidya-ai .vbsub{font-size:15px}
+ .vbmob{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .vbmob button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:600 14px/1.2 inherit;font-family:inherit;color:inherit;cursor:pointer;padding:6px 4px}
+ .lmob{display:block}.ldesk{display:none}
+ #subGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ #subGrid .sub{padding:12px 10px 10px!important;min-height:0!important}
+ #subGrid .sub>p,#subGrid .sub .vh,#subGrid .sub .pbar,#subGrid .sub .kt,#subGrid .sfoot.new{display:none!important}
+ #subGrid .sub b{font-size:15px!important;line-height:1.25;margin-top:4px}
+ #subGrid .sfoot{margin-top:4px!important;font-size:12px}
+ #subGrid .svid{width:58px!important;height:36px!important}#subGrid .svid em{display:none}
+ #kulaGrid{grid-template-columns:1fr 1fr!important;gap:10px!important}#kulaGrid .kula{padding:14px 12px!important}#kulaGrid .kula .kw{display:none}#kulaGrid .kula h3{font-size:17px}#kulaGrid .kmotto{font-size:13px}
+ .lvd{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -138,7 +156,8 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
  <div>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
   <h1>The gurukul, reimagined for the modern shishya</h1>
-  <p class="intro">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
+  <p class="intro lmob">A 12-minute riddle test finds your kula and study path.</p>
+  <p class="intro ldesk">Each student begins with a path-finding test of riddles across fifteen traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Find my path</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
   <p class="note" style="margin:10px 0 0">Free · about 12 minutes · discover your kula</p>
   <form class="heroask ha-d" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQd" style="position:absolute;left:-9999px">Ask Vina AI</label><input id="heroQd" type="text" maxlength="4000" placeholder="Ask anything: homework, a letter…" autocomplete="off"><button type="button" class="ha-cam" data-vidya-cam aria-label="Ask with a photo of your homework" title="Ask with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button type="submit">Ask Vina AI</button></form>
@@ -184,7 +203,8 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 </div></header>
 <section class="vidyaband" id="vidya-ai" data-vidya-only hidden aria-labelledby="vbT"><div class="wrap">
  <div class="vbhead">
- <div><p class="eyebrow">New · free · just start asking</p><h2 id="vbT">Meet Vina, the Vidyavana AI</h2><p class="vbsub">Named after Saraswati’s <span lang="sa">वीणा</span> (veena). Your study friend, teaching helper and everyday assistant, made for Indian families and classrooms. Type, speak or snap a photo.</p></div></div>
+ <div><p class="eyebrow">New · free · just start asking</p><h2 id="vbT">Meet Vina, the Vidyavana AI</h2><p class="vbsub ldesk">Named after Saraswati’s <span lang="sa">वीणा</span> (veena). Your study friend, teaching helper and everyday assistant, made for Indian families and classrooms. Type, speak or snap a photo.</p><p class="vbsub lmob">Your free study friend and everyday helper. Type, speak or snap a photo.</p></div></div>
+ <div class="vbmob"><button type="button" data-vo="ask">💬 General</button><button type="button" data-vo="learn">📚 Student</button><button type="button" data-vo="teach">🧑‍🏫 Teacher</button></div>
  <div class="vbcards">
   <div class="vbc"><b>💬 General</b><p>Letters, applications, explanations, plans and pictures to colour, for every age and every profession.</p><div class="vbq"><button type="button" data-vq="Write a leave application for 2 days" data-vm="ask">Leave application</button><button type="button" data-vq="Draw an elephant for colouring" data-vm="ask">Colouring picture</button></div></div>
   <div class="vbc"><b>📚 Student</b><p>Homework in every subject, explained step by step, from a photo too. Then a practice question.</p><div class="vbq"><button type="button" data-vq="Explain fractions simply" data-vm="learn">Explain fractions simply</button><button type="button" data-vq="📷" data-vm="learn">📷 Homework photo</button></div></div>
@@ -208,7 +228,8 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 <section class="band" id="subjects"><div class="wrap">
  <div id="gitaCard"></div>
  <h2>Fifteen subjects of the ashram</h2>
- <p class="lead">Every subject has 8 free video lessons: tap the small screen on a card to watch. Tap the card to read a short introduction: six key ideas, a worked example, something to try and a three-question quiz. In the path finder, every subject has an opening riddle, and each student's three strongest get harder riddles in round two.</p>
+ <p class="lead lmob">8 free video lessons and a short lesson in each. Tap a subject to begin.</p>
+ <p class="lead ldesk">Every subject has 8 free video lessons: tap the small screen on a card to watch. Tap the card to read a short introduction: six key ideas, a worked example, something to try and a three-question quiz. In the path finder, every subject has an opening riddle, and each student's three strongest get harder riddles in round two.</p>
  <div class="grid" id="subGrid"></div>
 </div></section>
 
@@ -223,10 +244,10 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 </style>
 <section class="band" id="shishya"><div class="wrap">
  <h2>Shishya space</h2>
- <p class="lead">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and track their progress.</p>
- <p id="guestNote" class="gnote" hidden>Sign in free (Google, an email link or a +91 mobile OTP) to unlock every part of every subject, save progress on every device and earn certificates. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
+ <p class="lead ldesk">Everything a student does: find their path, finish the foundation course, keep daily sadhana, practise recitation and track their progress.</p>
+ <p id="guestNote" class="gnote" hidden>Sign in free to unlock every lesson, save your progress and earn certificates. <button class="ghost" onclick="window.VV_ACCOUNT&&VV_ACCOUNT.open()">Sign in</button></p>
  <div class="tabs" role="tablist" id="tabs"></div>
- <div data-panel="aaj" id="aaj" hidden><p class="lead">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
+ <div data-panel="aaj" id="aaj" hidden><p class="lead ldesk">Your daily round: a riddle, an episode of the epic, and points for your kula. Come back tomorrow for more.</p><div class="panel" id="aajP"></div></div>
  <div data-panel="pariksha" id="pariksha"><p class="lead">Two ways to join. The path finder (recommended) asks one riddle in each of the 15 subjects, then goes deeper into your three strongest; speed, hints and curiosity all count, just as a guru would watch them. Or, if you already know your subject, enroll directly after a short 5-riddle check that places you in the right batch.</p><div class="panel" id="test" aria-live="polite"></div></div>
  <div data-panel="foundation" id="foundation" hidden><p class="lead">Like upanayana, every student begins here: seven short lessons with a check question each. Finishing them opens your kula's study path.</p><div class="panel" id="fnd"></div></div>
  <div data-panel="sadhana" id="sadhana" hidden><p class="lead">Tick off each day's practice. A day counts towards your streak when at least four of the six are done.</p><div class="panel" id="sad"></div></div>
@@ -235,12 +256,13 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 </div></section>
 <section class="band" id="kulas"><div class="wrap">
  <h2>Six kulas, three batches</h2>
- <p class="lead">After the test, each student joins the kula of the subject where their ability and interest are strongest together. Inside each kula, students are placed in a batch by their overall score.</p>
+ <p class="lead lmob">Your strongest subject decides your kula.</p>
+ <p class="lead ldesk">After the test, each student joins the kula of the subject where their ability and interest are strongest together. Inside each kula, students are placed in a batch by their overall score.</p>
  <div class="kulas" id="kulaGrid"></div>
  <div class="lv">
-  <div><b>Prarambha batch</b><br><span style="color:var(--mut)">Beginners, under 40% correct. Foundation lessons and stories.</span></div>
-  <div><b>Madhyama batch</b><br><span style="color:var(--mut)">40–74% correct. Regular study of every part, with quizzes.</span></div>
-  <div><b>Uttama batch</b><br><span style="color:var(--mut)">75% or more. Deep texts, the Gita and recitation practice.</span></div>
+  <div><b>Prarambha batch</b><br><span class="lvd" style="color:var(--mut)">Beginners, under 40% correct. Foundation lessons and stories.</span></div>
+  <div><b>Madhyama batch</b><br><span class="lvd" style="color:var(--mut)">40–74% correct. Regular study of every part, with quizzes.</span></div>
+  <div><b>Uttama batch</b><br><span class="lvd" style="color:var(--mut)">75% or more. Deep texts, the Gita and recitation practice.</span></div>
  </div>
 </div></section>
 
@@ -690,6 +712,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
-<script src="app.js?v=104" defer></script>
+<script src="app.js?v=105" defer></script>
 </body>
 </html>
