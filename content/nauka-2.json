@@ -1,0 +1,105 @@
+{
+ "title": "Lothal, the ancient port",
+ "intro": [
+  "Lothal, in Gujarat, was a Harappan town more than 4,000 years ago. Its most famous feature is a huge rectangular basin of burnt bricks, joined to an old river channel.",
+  "Many archaeologists believe it was a dock where boats came in at high tide. Lothal was also a busy craft town, making beads that travelled far."
+ ],
+ "ideas": [
+  {
+   "t": "The basin",
+   "b": "About 200 metres long, lined with brick, with an inlet for boats and a spillway to control the water."
+  },
+  {
+   "t": "A warehouse",
+   "b": "A large raised building nearby is thought to have stored goods."
+  },
+  {
+   "t": "Bead makers",
+   "b": "Lothal’s workshops made fine beads from carnelian and other stones."
+  },
+  {
+   "t": "Long-distance trade",
+   "b": "Harappan seals and beads have been found as far away as Mesopotamia, in today’s Iraq."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "A day at Lothal’s dock",
+  "items": [
+   {
+    "t": "High tide",
+    "s": "water fills the channel",
+    "c": "At high tide, water fills the river channel.",
+    "d": ""
+   },
+   {
+    "t": "Boats enter",
+    "s": "into the basin",
+    "c": "Boats sail into the brick basin.",
+    "d": ""
+   },
+   {
+    "t": "Unloading",
+    "s": "goods to the warehouse",
+    "c": "Goods are carried to the warehouse.",
+    "d": ""
+   },
+   {
+    "t": "Workshops",
+    "s": "beads and crafts",
+    "c": "Beads and crafts are made in the workshops.",
+    "d": ""
+   },
+   {
+    "t": "Ships leave",
+    "s": "trade across the sea",
+    "c": "Ships leave with goods for distant lands.",
+    "d": ""
+   }
+  ],
+  "end": "A busy port, more than 4,000 years ago."
+ },
+ "example": {
+  "t": "Why build a dock",
+  "b": "A tidal coast can leave boats stranded in mud when the tide goes out. A walled basin that holds water lets boats float and load safely at any time. That is planning by people who understood tides."
+ },
+ "try": {
+  "t": "Model a tide",
+  "b": "Put sand in a tray sloping to one end and pour water at the low end. Add and remove water slowly with a cup: that is high and low tide. Build a little walled pool with clay. What happens to it at low tide?"
+ },
+ "quiz": [
+  {
+   "q": "Lothal is in which state?",
+   "o": [
+    "Gujarat",
+    "Goa",
+    "Odisha"
+   ],
+   "a": 0,
+   "e": "Gujarat."
+  },
+  {
+   "q": "What is Lothal’s most famous feature?",
+   "o": [
+    "A large brick basin, likely a dock",
+    "A tall tower",
+    "A gold temple"
+   ],
+   "a": 0,
+   "e": "Possibly one of the world’s oldest docks."
+  },
+  {
+   "q": "Where have Harappan seals been found far away?",
+   "o": [
+    "Mesopotamia",
+    "Australia",
+    "America"
+   ],
+   "a": 0,
+   "e": "In today’s Iraq."
+  }
+ ],
+ "id": "nauka-2",
+ "subject": "nauka",
+ "part": 2
+}

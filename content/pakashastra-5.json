@@ -1,0 +1,105 @@
+{
+ "title": "Kitchen science",
+ "intro": [
+  "Every Indian kitchen is a science lab. When batter rises, milk turns to curd or seeds sprout, living microbes and chemical changes are at work.",
+  "Old cooks learned these tricks by practice. Today we can explain why they work."
+ ],
+ "ideas": [
+  {
+   "t": "Fermentation",
+   "b": "Idli and dosa batter left overnight rises and turns a little sour because tiny microbes feed on it and release gas and acids."
+  },
+  {
+   "t": "Curd",
+   "b": "A spoon of old curd added to warm milk brings friendly bacteria that turn milk into curd in a few hours."
+  },
+  {
+   "t": "Tadka",
+   "b": "Many flavours dissolve in fat, not water. Frying mustard seeds, cumin and curry leaves in hot oil releases their aroma into the whole dish."
+  },
+  {
+   "t": "Sprouting",
+   "b": "Soaking and sprouting moong or chana makes them easier to digest and changes their nutrients."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "How idli batter rises",
+  "items": [
+   {
+    "t": "Soak",
+    "s": "rice and urad dal",
+    "c": "Soak rice and urad dal.",
+    "d": ""
+   },
+   {
+    "t": "Grind",
+    "s": "a smooth batter",
+    "c": "Grind them into a smooth batter.",
+    "d": ""
+   },
+   {
+    "t": "Rest overnight",
+    "s": "in a warm place",
+    "c": "Leave it overnight in a warm place.",
+    "d": ""
+   },
+   {
+    "t": "Microbes work",
+    "s": "gas and acids",
+    "c": "Microbes make gas and a little acid.",
+    "d": ""
+   },
+   {
+    "t": "Steam",
+    "s": "soft, fluffy idli",
+    "c": "Steam it into soft, fluffy idli.",
+    "d": ""
+   }
+  ],
+  "end": "Patience and tiny helpers make the softest breakfast."
+ },
+ "example": {
+  "t": "Why curd sets slowly in winter",
+  "b": "Curd bacteria work best when it is warm. In cold weather they slow down, so curd takes longer to set. That is why people keep the curd pot in a warm corner in winter."
+ },
+ "try": {
+  "t": "Sprout race",
+  "b": "Soak moong overnight, drain it, and keep it in a damp cloth. Measure the sprouts each morning for three days. Taste a few raw and a few lightly cooked."
+ },
+ "quiz": [
+  {
+   "q": "What makes idli batter rise?",
+   "o": [
+    "Microbes fermenting it",
+    "Baking soda only",
+    "The moon"
+   ],
+   "a": 0,
+   "e": "Fermentation."
+  },
+  {
+   "q": "Why do we fry spices in oil for tadka?",
+   "o": [
+    "Many flavours dissolve in fat",
+    "To make them sweet",
+    "To remove colour"
+   ],
+   "a": 0,
+   "e": "Fat carries aroma."
+  },
+  {
+   "q": "Curd sets faster when it is…",
+   "o": [
+    "Warm",
+    "Freezing cold",
+    "Stirred all night"
+   ],
+   "a": 0,
+   "e": "Bacteria like warmth."
+  }
+ ],
+ "id": "pakashastra-5",
+ "subject": "pakashastra",
+ "part": 5
+}

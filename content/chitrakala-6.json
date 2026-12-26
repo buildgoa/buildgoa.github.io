@@ -1,0 +1,99 @@
+{
+ "title": "Folk art II: Pattachitra, Kalamkari and Tanjore",
+ "intro": [
+  "Other traditions paint stories on cloth, palm leaf and wood, often for temples.",
+  "Each has its own tools, colours and families of artists who pass the skill down."
+ ],
+ "ideas": [
+  {
+   "t": "Pattachitra",
+   "b": "From Odisha, painted on treated cloth (patta). Many paintings show Lord Jagannath and stories of Krishna. The village of Raghurajpur is full of these artists."
+  },
+  {
+   "t": "Kalamkari",
+   "b": "From Andhra Pradesh. In Srikalahasti it is drawn by hand with a bamboo pen (kalam); in Machilipatnam, carved wooden blocks are used."
+  },
+  {
+   "t": "Tanjore painting",
+   "b": "From Thanjavur in Tamil Nadu. Rich colours, raised gesso work and real gold foil make the gods shine."
+  },
+  {
+   "t": "Goa’s kavi art",
+   "b": "Goan temples and old houses have kavi art: red-brown laterite designs scratched into lime plaster."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Painting on many surfaces",
+  "items": [
+   {
+    "t": "Pattachitra",
+    "s": "cloth, Odisha",
+    "c": "Pattachitra: cloth, Odisha.",
+    "d": ""
+   },
+   {
+    "t": "Kalamkari",
+    "s": "pen on cloth, Andhra",
+    "c": "Kalamkari: pen on cloth, Andhra.",
+    "d": ""
+   },
+   {
+    "t": "Tanjore",
+    "s": "gold foil on wood, Tamil Nadu",
+    "c": "Tanjore: gold foil on wood, Tamil Nadu.",
+    "d": ""
+   },
+   {
+    "t": "Kavi",
+    "s": "lime walls, Goa",
+    "c": "Kavi: lime walls, Goa.",
+    "d": ""
+   }
+  ],
+  "end": "Each place found its own surface, colours and stories."
+ },
+ "example": {
+  "t": "A painting that folds",
+  "b": "Some Pattachitra artists paint long scrolls that are unrolled while a storyteller sings. It is like a movie before cinema."
+ },
+ "try": {
+  "t": "Make a story scroll",
+  "b": "Tape four sheets of paper end to end. Paint one story, like the Panchatantra monkey and crocodile, in four scenes from left to right. Roll it up and tell the story to your family."
+ },
+ "quiz": [
+  {
+   "q": "Pattachitra comes from which state?",
+   "o": [
+    "Odisha",
+    "Goa",
+    "Punjab"
+   ],
+   "a": 0,
+   "e": "Odisha."
+  },
+  {
+   "q": "Which painting uses real gold foil?",
+   "o": [
+    "Tanjore",
+    "Warli",
+    "Gond"
+   ],
+   "a": 0,
+   "e": "Tanjore painting."
+  },
+  {
+   "q": "What is Goa’s kavi art made on?",
+   "o": [
+    "Lime plaster walls",
+    "Silk",
+    "Paper"
+   ],
+   "a": 0,
+   "e": "Scratched into lime plaster."
+  }
+ ],
+ "id": "chitrakala-6",
+ "subject": "chitrakala",
+ "part": 6
+}

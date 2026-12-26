@@ -1,0 +1,95 @@
+{
+ "title": "Grains of India: rice and millets",
+ "intro": [
+  "Rice has been grown in India for thousands of years, and the country still has thousands of local rice varieties. In dry regions, millets were the everyday grain.",
+  "In 2023, the world celebrated the International Year of Millets, proposed by India, to bring these hardy grains back to every plate."
+ ],
+ "ideas": [
+  {
+   "t": "Rice",
+   "b": "From Goa’s red rice to Kerala’s matta and Assam’s sticky rice, each region grows varieties suited to its soil and rain."
+  },
+  {
+   "t": "Millets",
+   "b": "Ragi (finger millet), jowar (sorghum), bajra (pearl millet) and smaller millets grow with little water and are rich in fibre and minerals."
+  },
+  {
+   "t": "Shri Anna",
+   "b": "India now calls millets Shri Anna, the respected grain."
+  },
+  {
+   "t": "Many forms",
+   "b": "Grains become rice, roti, bhakri, dosa, poha, puffed murmura and sweets: the same grain cooked many ways."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Grain",
+  "b": "Grows best",
+  "items": [
+   {
+    "a": "Rice",
+    "b": "With lots of water",
+    "c": "Rice grows best with plenty of water."
+   },
+   {
+    "a": "Ragi",
+    "b": "On dry hills",
+    "c": "Ragi grows well on dry hills."
+   },
+   {
+    "a": "Jowar",
+    "b": "In hot, dry plains",
+    "c": "Jowar suits hot, dry plains."
+   },
+   {
+    "a": "Bajra",
+    "b": "In deserts",
+    "c": "Bajra survives even desert heat."
+   }
+  ]
+ },
+ "example": {
+  "t": "Why a farmer chooses millet",
+  "b": "In a year with weak rains, a rice field may fail, but a millet field can still give a harvest. That is why millets protected many families from hunger in dry regions."
+ },
+ "try": {
+  "t": "Grain tasting",
+  "b": "With an adult, cook a small amount of ragi as porridge (with jaggery or salt) and compare it with rice porridge. Note the colour, smell, taste and how full you feel."
+ },
+ "quiz": [
+  {
+   "q": "Which year was the International Year of Millets?",
+   "o": [
+    "2023",
+    "2016",
+    "2010"
+   ],
+   "a": 0,
+   "e": "Proposed by India."
+  },
+  {
+   "q": "Ragi is also called…",
+   "o": [
+    "Finger millet",
+    "Pearl millet",
+    "Basmati"
+   ],
+   "a": 0,
+   "e": "Finger millet."
+  },
+  {
+   "q": "Why are millets good for dry regions?",
+   "o": [
+    "They need little water",
+    "They need snow",
+    "They grow only in water"
+   ],
+   "a": 0,
+   "e": "Hardy crops."
+  }
+ ],
+ "id": "pakashastra-3",
+ "subject": "pakashastra",
+ "part": 3
+}

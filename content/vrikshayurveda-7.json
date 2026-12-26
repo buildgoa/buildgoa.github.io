@@ -1,0 +1,99 @@
+{
+ "title": "Groves, gardens and sacred trees",
+ "intro": [
+  "In India, trees were not only for fruit and wood. Villages protected sacred groves, kings planted gardens and roadside shade trees, and families planted trees as a holy act.",
+  "A famous verse from the Puranas says that one tree is equal to ten sons, because it gives shade, fruit and air to everyone for generations."
+ ],
+ "ideas": [
+  {
+   "t": "Sacred groves",
+   "b": "Patches of forest left untouched in honour of a local deity. In Goa and Maharashtra they are called devrai or devachi rai. They protect rare plants, springs and animals."
+  },
+  {
+   "t": "Panchavati",
+   "b": "A group of five sacred trees, often banyan, peepal, ashoka, bel and amla, planted together near temples and homes."
+  },
+  {
+   "t": "Upavana",
+   "b": "Texts on gardens describe pleasure gardens with fruit trees, flowers, ponds and shade, planned with care."
+  },
+  {
+   "t": "Trees on the road",
+   "b": "Emperor Ashoka’s edicts say he planted banyan trees and mango groves along roads for travellers and animals."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Trees that protect us",
+  "items": [
+   {
+    "t": "Sacred grove",
+    "s": "forest kept for a deity",
+    "c": "Sacred grove: forest kept for a deity.",
+    "d": ""
+   },
+   {
+    "t": "Panchavati",
+    "s": "five sacred trees",
+    "c": "Panchavati: five sacred trees.",
+    "d": ""
+   },
+   {
+    "t": "Upavana",
+    "s": "the planned garden",
+    "c": "Upavana: the planned garden.",
+    "d": ""
+   },
+   {
+    "t": "Roadside trees",
+    "s": "shade for travellers",
+    "c": "Roadside trees: shade for travellers.",
+    "d": ""
+   }
+  ],
+  "end": "Protecting trees was a duty, a gift and an act of devotion."
+ },
+ "example": {
+  "t": "A grove that saves water",
+  "b": "Many sacred groves sit at the source of a stream. Because no one cuts the trees, the soil holds rain like a sponge and the spring keeps flowing even in summer."
+ },
+ "try": {
+  "t": "Plant a tree and name it",
+  "b": "With your family, plant a sapling of a native tree like jamun, neem or amla. Give it a name, measure it each month and keep a growth diary."
+ },
+ "quiz": [
+  {
+   "q": "What is a sacred grove?",
+   "o": [
+    "Forest left untouched in honour of a deity",
+    "A temple garden of roses",
+    "A rice field"
+   ],
+   "a": 0,
+   "e": "Devrai in Goa and Maharashtra."
+  },
+  {
+   "q": "How many trees are in a Panchavati?",
+   "o": [
+    "Five",
+    "Three",
+    "Nine"
+   ],
+   "a": 0,
+   "e": "Pancha means five."
+  },
+  {
+   "q": "Which emperor planted trees along roads for travellers?",
+   "o": [
+    "Ashoka",
+    "Akbar",
+    "Shivaji"
+   ],
+   "a": 0,
+   "e": "Ashoka’s edicts mention it."
+  }
+ ],
+ "id": "vrikshayurveda-7",
+ "subject": "vrikshayurveda",
+ "part": 7
+}

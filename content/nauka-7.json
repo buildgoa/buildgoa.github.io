@@ -1,0 +1,105 @@
+{
+ "title": "Water wisdom on land",
+ "intro": [
+  "India gets most of its rain in a few monsoon months. Our ancestors became experts at catching and storing that rain for the whole year.",
+  "Their tanks, dams and reservoirs are some of the world’s finest examples of water engineering."
+ ],
+ "ideas": [
+  {
+   "t": "Dholavira",
+   "b": "This Harappan city in the dry Kutch region built huge stone reservoirs and channels to store every drop of rain."
+  },
+  {
+   "t": "Kallanai",
+   "b": "The Kallanai (Grand Anicut) on the Kaveri river, built by the Chola king Karikala nearly 2,000 years ago, is still in use."
+  },
+  {
+   "t": "Eri tanks",
+   "b": "Tamil Nadu has thousands of linked village tanks (eris). Water flows from one to the next, like a chain."
+  },
+  {
+   "t": "Rainwater harvesting",
+   "b": "Rooftop collection, kunds in Rajasthan and village ponds keep the same idea alive today."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "A chain of tanks",
+  "items": [
+   {
+    "t": "Rain",
+    "s": "on hills",
+    "c": "Rain falls on the hills.",
+    "d": ""
+   },
+   {
+    "t": "First tank",
+    "s": "fills up",
+    "c": "It fills the first tank.",
+    "d": ""
+   },
+   {
+    "t": "Overflow",
+    "s": "to the next tank",
+    "c": "Extra water flows to the next tank.",
+    "d": ""
+   },
+   {
+    "t": "Fields",
+    "s": "watered in the dry season",
+    "c": "Farmers water fields in the dry season.",
+    "d": ""
+   },
+   {
+    "t": "Groundwater",
+    "s": "recharged",
+    "c": "Water soaks down and refills wells.",
+    "d": ""
+   }
+  ],
+  "end": "Catch the rain where it falls, and share it down the line."
+ },
+ "example": {
+  "t": "Why old tanks matter",
+  "b": "When tanks are filled in with buildings, rainwater has nowhere to go. Cities then flood in the monsoon and run dry in summer. Reviving old tanks fixes both problems."
+ },
+ "try": {
+  "t": "Rain gauge",
+  "b": "Place a straight-sided jar in an open spot during rain. Measure the water depth in centimetres each day for a week. How much rain fell on one square metre of your roof?"
+ },
+ "quiz": [
+  {
+   "q": "Which Harappan city built great reservoirs in Kutch?",
+   "o": [
+    "Dholavira",
+    "Lothal",
+    "Harappa"
+   ],
+   "a": 0,
+   "e": "Dholavira."
+  },
+  {
+   "q": "Who built the Kallanai dam?",
+   "o": [
+    "Karikala Chola",
+    "Ashoka",
+    "Shivaji Maharaj"
+   ],
+   "a": 0,
+   "e": "On the Kaveri river."
+  },
+  {
+   "q": "What are eris?",
+   "o": [
+    "Linked village tanks in Tamil Nadu",
+    "Boats",
+    "Sea forts"
+   ],
+   "a": 0,
+   "e": "Chains of tanks."
+  }
+ ],
+ "id": "nauka-7",
+ "subject": "nauka",
+ "part": 7
+}

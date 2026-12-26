@@ -1,0 +1,99 @@
+{
+ "title": "Modern Indian chemists",
+ "intro": [
+  "The spirit of Rasashastra lived on in modern Indian chemists who joined old knowledge with new science.",
+  "Two great names stand out: Acharya Prafulla Chandra Ray, the father of Indian chemistry, and Asima Chatterjee, who studied medicines from Indian plants."
+ ],
+ "ideas": [
+  {
+   "t": "Prafulla Chandra Ray",
+   "b": "In 1896 he discovered a new compound, mercurous nitrite. He wrote A History of Hindu Chemistry and founded Bengal Chemicals, one of India’s first modern chemical companies."
+  },
+  {
+   "t": "A teacher of teachers",
+   "b": "Ray trained many great scientists and believed Indians should make their own medicines and chemicals."
+  },
+  {
+   "t": "Asima Chatterjee",
+   "b": "In 1944 she became the first woman to earn a Doctor of Science from an Indian university, and she spent her life studying chemicals in medicinal plants."
+  },
+  {
+   "t": "From plants to medicine",
+   "b": "Her work helped develop medicines for epilepsy and malaria from Indian herbs."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "From furnace to lab",
+  "items": [
+   {
+    "y": "2,000+ years ago",
+    "t": "Kanada",
+    "c": "Kanada describes the paramanu."
+   },
+   {
+    "y": "Medieval period",
+    "t": "Rasashastra texts",
+    "c": "Texts like the Rasaratna Samuccaya describe laboratory apparatus."
+   },
+   {
+    "y": "1896",
+    "t": "P. C. Ray",
+    "c": "Prafulla Chandra Ray discovers mercurous nitrite."
+   },
+   {
+    "y": "1944",
+    "t": "Asima Chatterjee",
+    "c": "Asima Chatterjee earns her Doctor of Science."
+   },
+   {
+    "y": "Today",
+    "t": "Green chemistry",
+    "c": "Scientists look for safe, natural, low-waste chemistry."
+   }
+  ]
+ },
+ "example": {
+  "t": "Make it in India",
+  "b": "When Ray founded Bengal Chemicals, India bought almost all its medicines from abroad. He showed that Indian scientists could make them at home, an idea that still inspires Indian industry."
+ },
+ "try": {
+  "t": "Interview a scientist",
+  "b": "Ask a science teacher, pharmacist or doctor: what chemical change do they see in their work every day? Write three things you learnt."
+ },
+ "quiz": [
+  {
+   "q": "Who is called the father of Indian chemistry?",
+   "o": [
+    "Prafulla Chandra Ray",
+    "C. V. Raman",
+    "Homi Bhabha"
+   ],
+   "a": 0,
+   "e": "Acharya P. C. Ray."
+  },
+  {
+   "q": "What did Ray discover in 1896?",
+   "o": [
+    "Mercurous nitrite",
+    "Penicillin",
+    "Zinc"
+   ],
+   "a": 0,
+   "e": "A new compound."
+  },
+  {
+   "q": "Asima Chatterjee studied chemicals from…",
+   "o": [
+    "Medicinal plants",
+    "Moon rocks",
+    "Seawater only"
+   ],
+   "a": 0,
+   "e": "Indian medicinal plants."
+  }
+ ],
+ "id": "rasashastra-8",
+ "subject": "rasashastra",
+ "part": 8
+}

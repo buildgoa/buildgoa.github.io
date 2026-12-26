@@ -1,0 +1,95 @@
+{
+ "title": "Alloys: metals that work together",
+ "intro": [
+  "An alloy is a mixture of metals, made to be stronger, shinier or better sounding than the metals alone. Indian smiths were experts at alloys.",
+  "From temple bells to mirrors, the right recipe of metals made all the difference."
+ ],
+ "ideas": [
+  {
+   "t": "Kansa (bell metal)",
+   "b": "Copper with a lot of tin gives kansa, used for bells, plates and bowls. It rings with a long, clear note."
+  },
+  {
+   "t": "Panchaloha",
+   "b": "A five-metal alloy, often of gold, silver, copper, zinc and iron in traditional lists, used for sacred images in South India."
+  },
+  {
+   "t": "Aranmula kannadi",
+   "b": "A metal mirror from Aranmula in Kerala, made from a secret high-tin bronze and polished until it reflects like glass. It has a GI tag."
+  },
+  {
+   "t": "Brass and bidri",
+   "b": "Brass is copper with zinc. Bidri ware from Bidar uses a dark zinc alloy inlaid with silver."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Alloy",
+  "b": "Made of",
+  "items": [
+   {
+    "a": "Brass",
+    "b": "Copper + zinc",
+    "c": "Brass is copper with zinc."
+   },
+   {
+    "a": "Bronze / kansa",
+    "b": "Copper + tin",
+    "c": "Bronze and kansa are copper with tin."
+   },
+   {
+    "a": "Aranmula mirror",
+    "b": "High-tin bronze",
+    "c": "The Aranmula mirror is a polished high-tin bronze."
+   },
+   {
+    "a": "Steel",
+    "b": "Iron + carbon",
+    "c": "Steel is iron with a little carbon."
+   }
+  ]
+ },
+ "example": {
+  "t": "A mirror with no glass",
+  "b": "A glass mirror shows two faint images: one from the glass front and one from the silver behind it. The Aranmula metal mirror reflects from its front surface, so it shows one sharp image."
+ },
+ "try": {
+  "t": "Listen to metals",
+  "b": "Gently tap a steel spoon, a brass or copper vessel and a glass tumbler with a pencil. Which rings longest? Which sound is highest?"
+ },
+ "quiz": [
+  {
+   "q": "Brass is made of copper and…",
+   "o": [
+    "Zinc",
+    "Tin",
+    "Gold"
+   ],
+   "a": 0,
+   "e": "Copper + zinc."
+  },
+  {
+   "q": "Where is the famous metal mirror made?",
+   "o": [
+    "Aranmula, Kerala",
+    "Kannauj",
+    "Bidar"
+   ],
+   "a": 0,
+   "e": "Aranmula kannadi."
+  },
+  {
+   "q": "Why is kansa used for bells?",
+   "o": [
+    "It rings with a clear, long note",
+    "It is the lightest metal",
+    "It never gets hot"
+   ],
+   "a": 0,
+   "e": "High-tin bronze rings well."
+  }
+ ],
+ "id": "rasashastra-6",
+ "subject": "rasashastra",
+ "part": 6
+}

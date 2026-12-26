@@ -1,0 +1,95 @@
+{
+ "title": "Making colours and brushes",
+ "intro": [
+  "Before paint came in tubes, Indian painters made every colour themselves, by grinding minerals, plants and even insects, and binding them with gum.",
+  "Their brushes were handmade too, often from squirrel or goat hair set in a bird’s quill."
+ ],
+ "ideas": [
+  {
+   "t": "Earth colours",
+   "b": "Red and yellow ochre (geru), white from lime or kaolin clay, black from lamp soot."
+  },
+  {
+   "t": "Precious colours",
+   "b": "Blue from lapis lazuli, brought from far away, and real gold and silver leaf in royal paintings."
+  },
+  {
+   "t": "Plant colours",
+   "b": "Indigo for blue, turmeric for yellow, and greens from mixing colours or from minerals."
+  },
+  {
+   "t": "Burnishing",
+   "b": "Miniature painters rubbed the finished painting with a smooth agate stone to make it glow."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Source",
+  "b": "Colour",
+  "items": [
+   {
+    "a": "Lamp soot",
+    "b": "Black",
+    "c": "Lamp soot gives black."
+   },
+   {
+    "a": "Lime or kaolin",
+    "b": "White",
+    "c": "Lime or kaolin clay gives white."
+   },
+   {
+    "a": "Geru (ochre)",
+    "b": "Red and yellow",
+    "c": "Geru ochre gives red and yellow."
+   },
+   {
+    "a": "Lapis lazuli",
+    "b": "Bright blue",
+    "c": "Lapis lazuli gives a precious bright blue."
+   }
+  ]
+ },
+ "example": {
+  "t": "Kajal-black ink",
+  "b": "Hold a steel plate over an oil lamp and soot collects underneath. Mixed with gum, this soot makes a deep black ink, the same way old painters and scribes made it."
+ },
+ "try": {
+  "t": "A homemade brush",
+  "b": "Tie a small bunch of soft paintbrush bristles or clean jute threads to a twig with thread. Paint with it. How is it different from a shop brush?"
+ },
+ "quiz": [
+  {
+   "q": "Which colour comes from lamp soot?",
+   "o": [
+    "Black",
+    "Blue",
+    "Red"
+   ],
+   "a": 0,
+   "e": "Soot is carbon black."
+  },
+  {
+   "q": "What gave the precious blue in old paintings?",
+   "o": [
+    "Lapis lazuli",
+    "Turmeric",
+    "Geru"
+   ],
+   "a": 0,
+   "e": "A blue stone from far away."
+  },
+  {
+   "q": "What is burnishing?",
+   "o": [
+    "Rubbing a painting with smooth stone to make it glow",
+    "Burning paper",
+    "Washing colours off"
+   ],
+   "a": 0,
+   "e": "Agate stones were used."
+  }
+ ],
+ "id": "chitrakala-4",
+ "subject": "chitrakala",
+ "part": 4
+}

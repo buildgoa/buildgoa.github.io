@@ -1,0 +1,127 @@
+{
+ "title": "Chitrakala",
+ "dv": "चित्रकला",
+ "mins": 6,
+ "intro": [
+  "Chitrakala, the art of painting, is one of the 64 kalas, the arts every cultured person was expected to know. Indian painting is among the oldest in the world: the rock shelters of Bhimbetka in Madhya Pradesh hold paintings thousands of years old.",
+  "An early guide to painting is the Chitrasutra, a section of the Vishnudharmottara Purana. It teaches proportion, expression, colour and even how to show feelings through posture."
+ ],
+ "ideas": [
+  {
+   "t": "Rock art",
+   "b": "Bhimbetka, a UNESCO World Heritage Site, has paintings of hunting, dancing and animals, made with red and white mineral colours."
+  },
+  {
+   "t": "Murals",
+   "b": "Wall paintings in caves and temples, most famously at Ajanta, tell long stories in colour."
+  },
+  {
+   "t": "Miniatures",
+   "b": "Small, detailed paintings on paper, made in royal workshops of the Mughals, Rajputs and the hills."
+  },
+  {
+   "t": "Folk art",
+   "b": "Warli, Madhubani, Gond, Pattachitra and many more: art made by communities, on walls, floors and cloth."
+  },
+  {
+   "t": "Daily art",
+   "b": "Rangoli and kolam, drawn at doorways every morning, keep painting alive in every home."
+  },
+  {
+   "t": "Bhava",
+   "b": "Indian painting aims to show feeling (bhava), not just what things look like."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Many kinds of painting",
+  "items": [
+   {
+    "t": "Rock art",
+    "s": "Bhimbetka",
+    "c": "Rock art: Bhimbetka.",
+    "d": ""
+   },
+   {
+    "t": "Murals",
+    "s": "Ajanta",
+    "c": "Murals: Ajanta.",
+    "d": ""
+   },
+   {
+    "t": "Miniatures",
+    "s": "royal workshops",
+    "c": "Miniatures: royal workshops.",
+    "d": ""
+   },
+   {
+    "t": "Folk art",
+    "s": "Warli, Madhubani, Gond",
+    "c": "Folk art: Warli, Madhubani, Gond.",
+    "d": ""
+   },
+   {
+    "t": "Daily art",
+    "s": "rangoli and kolam",
+    "c": "Daily art: rangoli and kolam.",
+    "d": ""
+   }
+  ],
+  "end": "From cave walls to your doorstep, India has always painted."
+ },
+ "example": {
+  "t": "A rangoli is a lesson",
+  "b": "A rangoli made of dots and curving lines teaches symmetry, patience and planning. Drawing it each morning is a small daily practice of Chitrakala."
+ },
+ "try": {
+  "t": "Your first rangoli",
+  "b": "Make a grid of 5 × 5 dots with chalk. Join them with curving lines so that the pattern looks the same if you turn it around. Colour it with flower petals or chalk."
+ },
+ "quiz": [
+  {
+   "q": "Where are India’s famous rock paintings?",
+   "o": [
+    "Bhimbetka",
+    "Hampi",
+    "Sanchi"
+   ],
+   "a": 0,
+   "e": "Bhimbetka, Madhya Pradesh."
+  },
+  {
+   "q": "Which text contains the Chitrasutra?",
+   "o": [
+    "Vishnudharmottara Purana",
+    "Rigveda",
+    "Panchatantra"
+   ],
+   "a": 0,
+   "e": "The Chitrasutra is part of it."
+  },
+  {
+   "q": "How many kalas are there in the traditional list?",
+   "o": [
+    "64",
+    "18",
+    "8"
+   ],
+   "a": 0,
+   "e": "The 64 kalas."
+  }
+ ],
+ "deeper": [
+  {
+   "t": "Visit online",
+   "b": "The Archaeological Survey of India and Google Arts & Culture show Ajanta and many museums online."
+  },
+  {
+   "t": "Chitrasutra",
+   "b": "Read a simple translation and try one of its rules on proportion."
+  },
+  {
+   "t": "Local art",
+   "b": "Find a folk art from Goa, such as kavi wall art, and learn who still makes it."
+  }
+ ],
+ "id": "chitrakala"
+}

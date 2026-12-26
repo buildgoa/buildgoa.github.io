@@ -1,0 +1,95 @@
+{
+ "title": "Colours from nature: dyes",
+ "intro": [
+  "India was once famous across the world for its dyed cotton cloth, bright and long-lasting. Making a colour stay in cloth is real chemistry.",
+  "Dyers used plants, insects and minerals, and they discovered mordants: substances that lock a dye to the fibre."
+ ],
+ "ideas": [
+  {
+   "t": "Indigo",
+   "b": "A deep blue from the indigo plant. Its English name comes from a Greek word meaning “from India”."
+  },
+  {
+   "t": "Madder and lac",
+   "b": "Manjishtha (madder root) gives reds; lac, from tiny insects, gives crimson."
+  },
+  {
+   "t": "Mordants",
+   "b": "Alum (phitkari) and iron salts fix the dye. The same dye can give different colours with different mordants."
+  },
+  {
+   "t": "Kalamkari",
+   "b": "In Andhra Pradesh, artists draw on cloth with a bamboo pen dipped in natural dyes and mordants, then wash and boil the cloth to fix the colours."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Dye",
+  "b": "Colour",
+  "items": [
+   {
+    "a": "Indigo plant",
+    "b": "Blue",
+    "c": "The indigo plant gives blue."
+   },
+   {
+    "a": "Manjishtha root",
+    "b": "Red",
+    "c": "Manjishtha root gives red."
+   },
+   {
+    "a": "Turmeric",
+    "b": "Yellow",
+    "c": "Turmeric gives yellow, but it fades quickly."
+   },
+   {
+    "a": "Pomegranate rind",
+    "b": "Yellow to black",
+    "c": "Pomegranate rind gives yellow, or black with iron."
+   }
+  ]
+ },
+ "example": {
+  "t": "Why indigo needs air",
+  "b": "Indigo does not dissolve in plain water. Dyers ferment it in a vat until it turns greenish and dissolves. When the cloth comes out, air turns it blue before your eyes: a chemical change you can watch."
+ },
+ "try": {
+  "t": "Dye a handkerchief",
+  "b": "With an adult, boil onion skins in water for 20 minutes. Dip one white cotton cloth soaked in alum water, and another without. Which cloth holds the colour better after washing?"
+ },
+ "quiz": [
+  {
+   "q": "Where does the name indigo come from?",
+   "o": [
+    "A Greek word meaning “from India”",
+    "A Persian king",
+    "A river in Goa"
+   ],
+   "a": 0,
+   "e": "Indikon: from India."
+  },
+  {
+   "q": "What does a mordant do?",
+   "o": [
+    "Fixes the dye to the fibre",
+    "Removes colour",
+    "Makes cloth softer"
+   ],
+   "a": 0,
+   "e": "Alum is a common mordant."
+  },
+  {
+   "q": "Kalamkari is drawn with…",
+   "o": [
+    "A bamboo pen",
+    "A brush made of feathers",
+    "A metal stamp only"
+   ],
+   "a": 0,
+   "e": "Kalam means pen."
+  }
+ ],
+ "id": "rasashastra-4",
+ "subject": "rasashastra",
+ "part": 4
+}

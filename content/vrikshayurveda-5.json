@@ -1,0 +1,105 @@
+{
+ "title": "Feeding the soil",
+ "intro": [
+  "Long before factory fertiliser, Indian farmers fed their fields with what was around them: cow dung, leaves, ash, pond mud and fermented liquids.",
+  "The most famous of these, described by Surapala, is kunapajala, a liquid plant food made by fermenting natural materials in water for some days."
+ ],
+ "ideas": [
+  {
+   "t": "Kunapajala",
+   "b": "A fermented liquid manure. The old recipe used animal matter; today many farmers make a plant-based version with leaves, oil-cake and jaggery."
+  },
+  {
+   "t": "Compost",
+   "b": "Leaves, crop waste and dung, left to rot in a pit, become dark, crumbly compost that feeds the soil slowly."
+  },
+  {
+   "t": "Green manure",
+   "b": "Some crops, like sunn hemp and pulses, are grown and then ploughed back in, adding nitrogen to the soil."
+  },
+  {
+   "t": "Living soil",
+   "b": "Healthy soil is full of earthworms and tiny microbes. Natural feeding keeps them alive, and they keep the plants strong."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "From waste to plant food",
+  "items": [
+   {
+    "t": "Leaves and waste",
+    "s": "collected",
+    "c": "Leaves, peels and crop waste are collected.",
+    "d": ""
+   },
+   {
+    "t": "Compost pit",
+    "s": "left to rot",
+    "c": "They rot in a compost pit for some weeks.",
+    "d": ""
+   },
+   {
+    "t": "Microbes and worms",
+    "s": "break it down",
+    "c": "Microbes and earthworms break it down.",
+    "d": ""
+   },
+   {
+    "t": "Rich soil",
+    "s": "dark and crumbly",
+    "c": "It becomes dark, crumbly, rich soil.",
+    "d": ""
+   },
+   {
+    "t": "Strong plants",
+    "s": "healthy growth",
+    "c": "Plants grow strong and healthy.",
+    "d": ""
+   }
+  ],
+  "end": "Nothing is wasted: yesterday’s leaves feed tomorrow’s fruit."
+ },
+ "example": {
+  "t": "Pulses help the next crop",
+  "b": "Farmers often grow a pulse like chana after rice. Tiny bacteria in the roots of pulses take nitrogen from the air and leave it in the soil, so the next crop needs less feeding."
+ },
+ "try": {
+  "t": "A kitchen compost pot",
+  "b": "With an adult, layer vegetable peels, dry leaves and a little soil in an old pot with holes. Keep it damp and stir it each week. In about two months it turns into compost for your plants."
+ },
+ "quiz": [
+  {
+   "q": "What is kunapajala?",
+   "o": [
+    "A fermented liquid plant food",
+    "A kind of rice",
+    "A garden tool"
+   ],
+   "a": 0,
+   "e": "Surapala describes it."
+  },
+  {
+   "q": "Why grow pulses before another crop?",
+   "o": [
+    "Their roots add nitrogen to the soil",
+    "They keep birds away",
+    "They make the field wet"
+   ],
+   "a": 0,
+   "e": "Root bacteria fix nitrogen."
+  },
+  {
+   "q": "Which animal is a farmer’s friend in the soil?",
+   "o": [
+    "The earthworm",
+    "The mosquito",
+    "The rat"
+   ],
+   "a": 0,
+   "e": "Earthworms mix and enrich soil."
+  }
+ ],
+ "id": "vrikshayurveda-5",
+ "subject": "vrikshayurveda",
+ "part": 5
+}

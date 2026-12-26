@@ -1,0 +1,105 @@
+{
+ "title": "Kitchens of India",
+ "intro": [
+  "India has hundreds of cuisines, shaped by climate, crops, coastlines, faith and history.",
+  "Here are a few, starting at home in Goa."
+ ],
+ "ideas": [
+  {
+   "t": "Goa",
+   "b": "Fish curry rice with coconut and kokum, sol kadi, sannas, and sweets like bebinca. In August, families make patoleo: sweet rice parcels steamed in turmeric leaves."
+  },
+  {
+   "t": "Kerala",
+   "b": "The Onam sadya is served on a banana leaf with more than twenty dishes, eaten in a set order."
+  },
+  {
+   "t": "Punjab",
+   "b": "Sikh gurdwaras serve free langar to all; the kitchen of the Golden Temple feeds tens of thousands of people every day."
+  },
+  {
+   "t": "Gujarat and Bengal",
+   "b": "A Gujarati thali balances sweet and sour in many small bowls; Bengal loves fish, rice and sweets like rasgulla."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "A journey through Indian kitchens",
+  "items": [
+   {
+    "t": "Goa",
+    "s": "fish curry rice, sol kadi",
+    "c": "Goa: fish curry rice, sol kadi.",
+    "d": ""
+   },
+   {
+    "t": "Kerala",
+    "s": "the Onam sadya",
+    "c": "Kerala: the Onam sadya.",
+    "d": ""
+   },
+   {
+    "t": "Punjab",
+    "s": "langar for all",
+    "c": "Punjab: langar for all.",
+    "d": ""
+   },
+   {
+    "t": "Gujarat",
+    "s": "the balanced thali",
+    "c": "Gujarat: the balanced thali.",
+    "d": ""
+   },
+   {
+    "t": "Bengal",
+    "s": "fish, rice and mishti",
+    "c": "Bengal: fish, rice and mishti.",
+    "d": ""
+   }
+  ],
+  "end": "Different plates, one tradition of care and sharing."
+ },
+ "example": {
+  "t": "Why coastal food uses coconut",
+  "b": "Coconut palms grow everywhere along the coast, so coconut milk, oil and gratings fill Goan and Kerala cooking, while the north cooks more with wheat, milk and ghee."
+ },
+ "try": {
+  "t": "Food map",
+  "b": "Draw a rough map of India and mark one dish from each of six states. Ask your family which dishes they have eaten."
+ },
+ "quiz": [
+  {
+   "q": "What are patoleo steamed in?",
+   "o": [
+    "Turmeric leaves",
+    "Banana stems",
+    "Paper"
+   ],
+   "a": 0,
+   "e": "A Goan festival sweet."
+  },
+  {
+   "q": "On what is the Onam sadya served?",
+   "o": [
+    "A banana leaf",
+    "A steel tray only",
+    "A clay pot"
+   ],
+   "a": 0,
+   "e": "Kerala’s feast."
+  },
+  {
+   "q": "What is langar?",
+   "o": [
+    "A free community meal",
+    "A spice",
+    "A dance"
+   ],
+   "a": 0,
+   "e": "Served in gurdwaras."
+  }
+ ],
+ "id": "pakashastra-7",
+ "subject": "pakashastra",
+ "part": 7
+}

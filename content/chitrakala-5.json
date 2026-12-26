@@ -1,0 +1,90 @@
+{
+ "title": "Folk art I: Warli, Madhubani and Gond",
+ "intro": [
+  "Some of India’s most loved art was never made for kings. It was painted by village communities on mud walls and floors for festivals, weddings and harvests.",
+  "Three famous styles show how different they can be."
+ ],
+ "ideas": [
+  {
+   "t": "Warli",
+   "b": "From the Warli community of Maharashtra. White rice paste on dark mud walls, using just circles, triangles and squares to show people dancing, farming and celebrating."
+  },
+  {
+   "t": "Madhubani (Mithila)",
+   "b": "From the Mithila region of Bihar, traditionally painted by women. Bold outlines and every space filled with fish, birds, flowers and gods."
+  },
+  {
+   "t": "Gond",
+   "b": "From the Gond community of Madhya Pradesh. Animals and trees are filled with dots, dashes and fine lines that seem to move. The artist Jangarh Singh Shyam made it famous."
+  },
+  {
+   "t": "Art with meaning",
+   "b": "Many patterns carry blessings for good harvests, happy marriages and protection of the home."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Style",
+  "b": "Look",
+  "items": [
+   {
+    "a": "Warli",
+    "b": "Circles, triangles, squares",
+    "c": "Warli uses circles, triangles and squares."
+   },
+   {
+    "a": "Madhubani",
+    "b": "Bold lines, no empty space",
+    "c": "Madhubani uses bold lines and leaves no space empty."
+   },
+   {
+    "a": "Gond",
+    "b": "Dots and dashes",
+    "c": "Gond fills shapes with dots and dashes."
+   }
+  ]
+ },
+ "example": {
+  "t": "A Warli dancer",
+  "b": "Two triangles meeting at the tips make the body, a circle is the head, and lines are arms and legs. Join many dancers hand in hand in a spiral and you have the famous tarpa dance."
+ },
+ "try": {
+  "t": "Paint a Warli scene",
+  "b": "On brown paper, use white paint or chalk to draw a village with Warli figures: a tree, a house, people dancing in a circle. Use only circles, triangles, squares and lines."
+ },
+ "quiz": [
+  {
+   "q": "Warli figures are made of which shapes?",
+   "o": [
+    "Circles, triangles and squares",
+    "Stars and moons",
+    "Hearts and leaves"
+   ],
+   "a": 0,
+   "e": "Simple geometric shapes."
+  },
+  {
+   "q": "Madhubani comes from which region?",
+   "o": [
+    "Mithila, Bihar",
+    "Kutch, Gujarat",
+    "Malabar, Kerala"
+   ],
+   "a": 0,
+   "e": "Mithila."
+  },
+  {
+   "q": "Gond art is known for…",
+   "o": [
+    "Dots and dashes",
+    "Gold leaf",
+    "Black and white only"
+   ],
+   "a": 0,
+   "e": "Fine dots and dashes."
+  }
+ ],
+ "id": "chitrakala-5",
+ "subject": "chitrakala",
+ "part": 5
+}

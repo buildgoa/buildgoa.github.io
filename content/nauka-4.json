@@ -1,0 +1,100 @@
+{
+ "title": "Wind, waves and stars",
+ "intro": [
+  "How did sailors cross the ocean with no engines, maps on phones or GPS? They read nature: the winds, the stars, the colour of the water and the flight of birds.",
+  "The most important teacher was the monsoon."
+ ],
+ "ideas": [
+  {
+   "t": "The monsoon engine",
+   "b": "From about June to September the south-west monsoon blows towards India; in the winter months the wind turns and blows from the north-east. Ships sailed one way with each season."
+  },
+  {
+   "t": "Stars",
+   "b": "Sailors measured how high the Pole Star stood above the horizon to know how far north or south they were. A simple tool called the kamal helped."
+  },
+  {
+   "t": "Shore-finding birds",
+   "b": "Old Indian stories tell of sailors releasing birds at sea: if the bird did not return, land was near in its direction."
+  },
+  {
+   "t": "Signs in the sea",
+   "b": "Changes in water colour, floating weed, sea snakes and clouds over islands told experienced sailors where they were."
+  }
+ ],
+ "anim": {
+  "type": "cycle",
+  "title": "A year of sailing",
+  "center": "Monsoon",
+  "items": [
+   {
+    "t": "Summer",
+    "s": "south-west wind towards India",
+    "c": "Summer: south-west wind towards India.",
+    "d": ""
+   },
+   {
+    "t": "Autumn",
+    "s": "winds weaken, harbours open",
+    "c": "Autumn: winds weaken, harbours open.",
+    "d": ""
+   },
+   {
+    "t": "Winter",
+    "s": "north-east wind away from India",
+    "c": "Winter: north-east wind away from India.",
+    "d": ""
+   },
+   {
+    "t": "Spring",
+    "s": "prepare ships for the next season",
+    "c": "Spring: prepare ships for the next season.",
+    "d": ""
+   }
+  ],
+  "end": "Sail with the wind, and the wind carries you home."
+ },
+ "example": {
+  "t": "The kamal",
+  "b": "A kamal is a small wooden board on a knotted string. Holding the string in the teeth, a sailor lines up the bottom of the board with the horizon and the top with the Pole Star. The knot tells him his latitude."
+ },
+ "try": {
+  "t": "Make a kamal",
+  "b": "Cut a 5 cm × 8 cm card and tie a 50 cm string to its centre. Tie knots at different lengths. On a clear night, with an adult, find the Pole Star and see which knot lines it up with the horizon."
+ },
+ "quiz": [
+  {
+   "q": "What powered India’s old trading voyages?",
+   "o": [
+    "The monsoon winds",
+    "Coal engines",
+    "Electric motors"
+   ],
+   "a": 0,
+   "e": "Seasonal winds."
+  },
+  {
+   "q": "Which star did sailors measure to find latitude?",
+   "o": [
+    "The Pole Star",
+    "The Sun at night",
+    "Venus only"
+   ],
+   "a": 0,
+   "e": "The Pole Star."
+  },
+  {
+   "q": "What is a kamal?",
+   "o": [
+    "A tool to measure a star’s height",
+    "A sail",
+    "An anchor"
+   ],
+   "a": 0,
+   "e": "A simple navigation tool."
+  }
+ ],
+ "id": "nauka-4",
+ "subject": "nauka",
+ "part": 4
+}

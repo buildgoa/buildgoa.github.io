@@ -1,0 +1,118 @@
+{
+ "title": "The six limbs of painting",
+ "intro": [
+  "How do you judge a good painting? An old Indian list, the shadanga or six limbs of painting, gives an answer. It comes from Yashodhara’s commentary on the Kamasutra.",
+  "Artists still use these six ideas as a checklist."
+ ],
+ "ideas": [
+  {
+   "t": "Rupabheda",
+   "b": "Knowing forms: seeing how one shape, face or thing differs from another."
+  },
+  {
+   "t": "Pramana",
+   "b": "Proportion: the right size and measure of every part."
+  },
+  {
+   "t": "Bhava",
+   "b": "Feeling: showing emotion through face and posture."
+  },
+  {
+   "t": "Lavanya yojana",
+   "b": "Grace: adding beauty and charm."
+  },
+  {
+   "t": "Sadrishya",
+   "b": "Likeness: making it resemble what it shows."
+  },
+  {
+   "t": "Varnikabhanga",
+   "b": "Colour and brushwork: mixing colours and using the brush well."
+  }
+ ],
+ "anim": {
+  "type": "ladder",
+  "title": "The shadanga",
+  "items": [
+   {
+    "t": "Rupabheda",
+    "s": "knowing forms",
+    "c": "Rupabheda: knowing forms.",
+    "d": ""
+   },
+   {
+    "t": "Pramana",
+    "s": "proportion",
+    "c": "Pramana: proportion.",
+    "d": ""
+   },
+   {
+    "t": "Bhava",
+    "s": "feeling",
+    "c": "Bhava: feeling.",
+    "d": ""
+   },
+   {
+    "t": "Lavanya yojana",
+    "s": "grace",
+    "c": "Lavanya yojana: grace.",
+    "d": ""
+   },
+   {
+    "t": "Sadrishya",
+    "s": "likeness",
+    "c": "Sadrishya: likeness.",
+    "d": ""
+   },
+   {
+    "t": "Varnikabhanga",
+    "s": "colour and brush",
+    "c": "Varnikabhanga: colour and brush.",
+    "d": ""
+   }
+  ]
+ },
+ "example": {
+  "t": "Checking a drawing",
+  "b": "You draw your friend. Is the head the right size for the body (pramana)? Does the face look happy or sad (bhava)? Does it look like your friend (sadrishya)? The six limbs turn a quick sketch into a thoughtful one."
+ },
+ "try": {
+  "t": "Six-limb check",
+  "b": "Draw a person or an animal. Then score your drawing from 1 to 5 on each of the six limbs. Improve the one with the lowest score."
+ },
+ "quiz": [
+  {
+   "q": "What does pramana mean?",
+   "o": [
+    "Proportion",
+    "Colour",
+    "Feeling"
+   ],
+   "a": 0,
+   "e": "Pramana is measure."
+  },
+  {
+   "q": "Which limb is about showing emotion?",
+   "o": [
+    "Bhava",
+    "Rupabheda",
+    "Sadrishya"
+   ],
+   "a": 0,
+   "e": "Bhava is feeling."
+  },
+  {
+   "q": "Which limb is about colour and brushwork?",
+   "o": [
+    "Varnikabhanga",
+    "Lavanya yojana",
+    "Pramana"
+   ],
+   "a": 0,
+   "e": "Varnika means colour."
+  }
+ ],
+ "id": "chitrakala-2",
+ "subject": "chitrakala",
+ "part": 2
+}

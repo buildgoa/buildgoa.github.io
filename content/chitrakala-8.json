@@ -1,0 +1,103 @@
+{
+ "title": "Modern masters, including from Goa",
+ "intro": [
+  "In the last 150 years, Indian artists blended tradition with new ideas and took Indian painting to the world.",
+  "Goa has given India some of its best-known modern artists."
+ ],
+ "ideas": [
+  {
+   "t": "Raja Ravi Varma",
+   "b": "He painted gods and epic heroes in oils, and in 1894 set up a printing press so that ordinary families could have his pictures at home."
+  },
+  {
+   "t": "Abanindranath Tagore",
+   "b": "Leader of the Bengal School, he painted Bharat Mata in 1905 and revived Indian styles."
+  },
+  {
+   "t": "Nandalal Bose",
+   "b": "With his students he decorated the original handwritten Constitution of India with paintings."
+  },
+  {
+   "t": "F. N. Souza",
+   "b": "Born in Saligao, Goa, in 1924, he founded the Progressive Artists’ Group in Bombay in 1947."
+  },
+  {
+   "t": "Mario Miranda",
+   "b": "The much-loved Goan cartoonist whose busy, funny drawings of Goan life are everywhere, from books to café walls."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Modern Indian art",
+  "items": [
+   {
+    "y": "1894",
+    "t": "Ravi Varma’s press",
+    "c": "Raja Ravi Varma prints his paintings for every home."
+   },
+   {
+    "y": "1905",
+    "t": "Bharat Mata",
+    "c": "Abanindranath Tagore paints Bharat Mata."
+   },
+   {
+    "y": "1947",
+    "t": "Progressive Artists",
+    "c": "F. N. Souza from Goa founds the Progressive Artists’ Group."
+   },
+   {
+    "y": "1950",
+    "t": "The Constitution",
+    "c": "The Constitution, illustrated by Nandalal Bose and his students, comes into force."
+   },
+   {
+    "y": "Today",
+    "t": "Your turn",
+    "c": "New artists, maybe you, carry the tradition forward."
+   }
+  ]
+ },
+ "example": {
+  "t": "Art for everyone",
+  "b": "Before Ravi Varma’s press, most people saw fine paintings only in palaces and temples. Cheap, colourful prints brought art into ordinary homes across India, and many puja-room pictures still follow his style."
+ },
+ "try": {
+  "t": "Draw like Mario",
+  "b": "Mario Miranda drew crowded, cheerful street scenes. Draw your own street or market with at least ten people, each doing something different. Add speech bubbles."
+ },
+ "quiz": [
+  {
+   "q": "Why did Ravi Varma start a printing press?",
+   "o": [
+    "So ordinary families could have his pictures",
+    "To print money",
+    "To print newspapers"
+   ],
+   "a": 0,
+   "e": "In 1894."
+  },
+  {
+   "q": "Which Goan artist founded the Progressive Artists’ Group?",
+   "o": [
+    "F. N. Souza",
+    "Mario Miranda",
+    "Ravi Varma"
+   ],
+   "a": 0,
+   "e": "F. N. Souza, born in Saligao."
+  },
+  {
+   "q": "Who led the decoration of the original Constitution?",
+   "o": [
+    "Nandalal Bose",
+    "Amrita Sher-Gil",
+    "Tansen"
+   ],
+   "a": 0,
+   "e": "Nandalal Bose and his students."
+  }
+ ],
+ "id": "chitrakala-8",
+ "subject": "chitrakala",
+ "part": 8
+}

@@ -1,0 +1,90 @@
+{
+ "title": "How ships were built",
+ "intro": [
+  "Many traditional ships of the Indian Ocean were sewn, not nailed. Builders drilled holes along the edges of planks and stitched them together with coconut-fibre rope (coir), sealing the joints with natural resins and oils.",
+  "The Yuktikalpataru divides vessels into two groups: samanya, for rivers, and vishesha, for the sea, and discusses which woods are best."
+ ],
+ "ideas": [
+  {
+   "t": "Stitched planks",
+   "b": "Sewn hulls are flexible. They bend with the waves and can survive hitting coral or sand."
+  },
+  {
+   "t": "Choosing wood",
+   "b": "Teak and other strong, water-resistant woods were preferred for hulls."
+  },
+  {
+   "t": "The uru of Beypore",
+   "b": "In Beypore, Kerala, master builders still make large wooden ships called urus, mostly by hand."
+  },
+  {
+   "t": "INSV Kaundinya",
+   "b": "In 2025 the Indian Navy launched a stitched ship based on a 5th-century ship painted at Ajanta. It sailed from Porbandar to Muscat, arriving in January 2026."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Samanya",
+  "b": "Vishesha",
+  "items": [
+   {
+    "a": "River vessel",
+    "b": "Sea-going ship",
+    "c": "Samanya vessels are for rivers; vishesha ships are for the sea."
+   },
+   {
+    "a": "Calmer water",
+    "b": "Big waves and storms",
+    "c": "Rivers are calmer; the sea brings big waves and storms."
+   },
+   {
+    "a": "Shorter trips",
+    "b": "Long voyages",
+    "c": "River trips are short; sea voyages can last weeks."
+   }
+  ]
+ },
+ "example": {
+  "t": "A ship with no nails",
+  "b": "INSV Kaundinya’s planks were stitched with coir rope and sealed with natural resin. Her crew of sailors crossed the Arabian Sea in about two and a half weeks, proving that the old method really works."
+ },
+ "try": {
+  "t": "Sew a boat",
+  "b": "With an adult, punch holes along the edges of two pieces of thin card, stitch them together with wool into a boat shape, and coat the outside with candle wax. Does it float? Does it leak?"
+ },
+ "quiz": [
+  {
+   "q": "What were many Indian Ocean ships stitched with?",
+   "o": [
+    "Coconut-fibre rope",
+    "Steel wire",
+    "Silk"
+   ],
+   "a": 0,
+   "e": "Coir rope."
+  },
+  {
+   "q": "What are vishesha vessels for?",
+   "o": [
+    "The sea",
+    "Rivers",
+    "Ponds"
+   ],
+   "a": 0,
+   "e": "Sea-going ships."
+  },
+  {
+   "q": "INSV Kaundinya sailed from Porbandar to…",
+   "o": [
+    "Muscat",
+    "London",
+    "Colombo"
+   ],
+   "a": 0,
+   "e": "Muscat, Oman."
+  }
+ ],
+ "id": "nauka-3",
+ "subject": "nauka",
+ "part": 3
+}

@@ -1,0 +1,121 @@
+{
+ "title": "Rasashastra",
+ "dv": "रसशास्त्र",
+ "mins": 6,
+ "intro": [
+  "Rasashastra is the traditional Indian science of minerals and metals, and it grew into India’s own early chemistry. Its experts heated, melted, purified and combined substances in clay pots and furnaces, mostly to make medicines.",
+  "Its best-known texts include the Rasaratnakara, linked to the alchemist Nagarjuna, and the Rasaratna Samuccaya (around the 13th century). Alongside them, Indian craftspeople worked real chemistry every day: dyeing cloth, making glass, distilling perfume and preparing alkalis."
+ ],
+ "ideas": [
+  {
+   "t": "Matter is made of tiny parts",
+   "b": "The Vaisheshika school, founded by the sage Kanada, taught that all matter is built from tiny particles called anu or paramanu."
+  },
+  {
+   "t": "Yantras: laboratory tools",
+   "b": "Rasashastra texts describe many yantras, apparatus for heating, boiling, steaming and distilling, along with crucibles (musha) and furnaces."
+  },
+  {
+   "t": "Puta: measured heating",
+   "b": "Substances were heated in sealed pots buried in burning cow-dung cakes. The number of cakes set the strength of the heat."
+  },
+  {
+   "t": "Purifying (shodhana)",
+   "b": "Before use, minerals were cleaned and treated in many steps to remove impurities."
+  },
+  {
+   "t": "Chemistry in crafts",
+   "b": "Dyers, glass-makers, perfumers and smiths used chemical changes long before the word chemistry existed."
+  },
+  {
+   "t": "Safety first",
+   "b": "Some old recipes used mercury and other poisonous substances. Modern science shows these are dangerous: never try them at home."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Inside an old laboratory",
+  "items": [
+   {
+    "t": "Musha",
+    "s": "the crucible",
+    "c": "Musha: the crucible.",
+    "d": ""
+   },
+   {
+    "t": "Yantra",
+    "s": "apparatus for heating and distilling",
+    "c": "Yantra: apparatus for heating and distilling.",
+    "d": ""
+   },
+   {
+    "t": "Puta",
+    "s": "heat measured by dung cakes",
+    "c": "Puta: heat measured by dung cakes.",
+    "d": ""
+   },
+   {
+    "t": "Shodhana",
+    "s": "purifying step by step",
+    "c": "Shodhana: purifying step by step.",
+    "d": ""
+   }
+  ],
+  "end": "Careful heating, mixing and watching: the first steps of chemistry."
+ },
+ "example": {
+  "t": "Turmeric turns red",
+  "b": "Dip a turmeric-stained cloth in soapy water and it turns reddish-brown. Turmeric changes colour with alkalis. Indian cooks and dyers noticed such changes long ago; today we call turmeric a natural indicator."
+ },
+ "try": {
+  "t": "A kitchen colour test",
+  "b": "With an adult, mix a pinch of turmeric in water and paint it on paper. When dry, touch it with soap water and then with lemon juice. Which one changes the colour?"
+ },
+ "quiz": [
+  {
+   "q": "What did Kanada call the tiniest particles of matter?",
+   "o": [
+    "Anu or paramanu",
+    "Rasa",
+    "Yantra"
+   ],
+   "a": 0,
+   "e": "Kanada founded the Vaisheshika school."
+  },
+  {
+   "q": "What is a musha in Rasashastra?",
+   "o": [
+    "A crucible",
+    "A dye",
+    "A furnace fuel"
+   ],
+   "a": 0,
+   "e": "Musha is the crucible."
+  },
+  {
+   "q": "Why should you never try old mercury recipes?",
+   "o": [
+    "Mercury is poisonous",
+    "They are too slow",
+    "They need gold"
+   ],
+   "a": 0,
+   "e": "Mercury is toxic."
+  }
+ ],
+ "deeper": [
+  {
+   "t": "A History of Hindu Chemistry",
+   "b": "Written by Acharya Prafulla Chandra Ray in the early 1900s, it is still the classic book on this subject."
+  },
+  {
+   "t": "Vaisheshika Sutra",
+   "b": "Kanada’s text on categories of reality and the idea of atoms."
+  },
+  {
+   "t": "Visit a craft",
+   "b": "Watch a dyer, potter or glass-bangle maker at work and note every change of colour, heat and state you see."
+  }
+ ],
+ "id": "rasashastra"
+}

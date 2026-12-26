@@ -1,0 +1,95 @@
+{
+ "title": "Keeping food: pickles, drying and safety",
+ "intro": [
+  "Before fridges, Indian homes kept food for months using salt, oil, sun and smoke. These methods are still used every day.",
+  "Today food science adds new tools, like clean water, labels and food-safety rules, to keep everyone healthy."
+ ],
+ "ideas": [
+  {
+   "t": "Pickles",
+   "b": "Salt, oil, spices and sunshine keep raw mango or lime safe for a long time, because germs cannot grow in salty, oily, dry conditions."
+  },
+  {
+   "t": "Sun-drying",
+   "b": "Papad, vadi, dried fish in Goa and dried fruit all last long because most of their water is removed."
+  },
+  {
+   "t": "Storing grain",
+   "b": "Dry neem leaves were mixed into stored grain to keep insects away."
+  },
+  {
+   "t": "Food safety",
+   "b": "Wash hands and vegetables, cook food well, keep it covered and check expiry dates. India’s food regulator is FSSAI."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Method",
+  "b": "Why it works",
+  "items": [
+   {
+    "a": "Salt",
+    "b": "Pulls water out of germs",
+    "c": "Salt pulls water out, so germs cannot grow."
+   },
+   {
+    "a": "Sun-drying",
+    "b": "Removes water",
+    "c": "Sun-drying removes the water germs need."
+   },
+   {
+    "a": "Oil layer",
+    "b": "Keeps air out",
+    "c": "An oil layer keeps air away from the pickle."
+   },
+   {
+    "a": "Neem leaves",
+    "b": "Keep insects away",
+    "c": "Neem leaves keep insects out of stored grain."
+   }
+  ]
+ },
+ "example": {
+  "t": "Why a wet spoon spoils pickle",
+  "b": "Grandmother always says: never put a wet spoon in the pickle jar. Water lets mould grow in the salty, oily mix. It is a food-safety rule she learned long before microbiology."
+ },
+ "try": {
+  "t": "Drying test",
+  "b": "With an adult, slice a tomato. Leave half in a covered bowl and dry half in the sun on a plate for two days. Which spoils first? Why?"
+ },
+ "quiz": [
+  {
+   "q": "Why do pickles last long?",
+   "o": [
+    "Salt, oil and spices stop germs",
+    "They are kept frozen",
+    "They are made of plastic"
+   ],
+   "a": 0,
+   "e": "Old preserving science."
+  },
+  {
+   "q": "What was mixed into stored grain to keep insects away?",
+   "o": [
+    "Neem leaves",
+    "Sugar",
+    "Water"
+   ],
+   "a": 0,
+   "e": "Neem."
+  },
+  {
+   "q": "Why should you never use a wet spoon in pickle?",
+   "o": [
+    "Water lets mould grow",
+    "It changes the taste to sweet",
+    "It is bad luck"
+   ],
+   "a": 0,
+   "e": "Moisture helps mould."
+  }
+ ],
+ "id": "pakashastra-8",
+ "subject": "pakashastra",
+ "part": 8
+}

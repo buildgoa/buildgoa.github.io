@@ -1,0 +1,105 @@
+{
+ "title": "Ocean trade and travel",
+ "intro": [
+  "Indian ships and traders linked the world. Spices, cotton cloth, beads, ivory and teak went out; gold, horses, wine and new ideas came in.",
+  "Along these routes, stories, languages, temples and festivals travelled too."
+ ],
+ "ideas": [
+  {
+   "t": "Muziris and Rome",
+   "b": "Around 2,000 years ago, Roman ships came to Muziris in Kerala for pepper, paying in gold coins found in India today."
+  },
+  {
+   "t": "Kalinga’s sailors",
+   "b": "Traders from Kalinga (Odisha) sailed to Bali, Java and beyond. Odisha’s Bali Jatra festival at Kartik Purnima remembers these voyages."
+  },
+  {
+   "t": "Southeast Asia",
+   "b": "Sanskrit inscriptions, Ramayana dance dramas and temples like Angkor Wat show deep links across the sea."
+  },
+  {
+   "t": "Goa’s ports",
+   "b": "Goa traded horses, spices and cloth through its harbours for centuries, from Kadamba times to the age of sail."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Where Indian ships sailed",
+  "items": [
+   {
+    "t": "Arabia and the Gulf",
+    "s": "horses, dates, pearls",
+    "c": "Arabia and the Gulf: horses, dates, pearls.",
+    "d": ""
+   },
+   {
+    "t": "East Africa",
+    "s": "gold and ivory",
+    "c": "East Africa: gold and ivory.",
+    "d": ""
+   },
+   {
+    "t": "Rome",
+    "s": "pepper for gold",
+    "c": "Rome: pepper for gold.",
+    "d": ""
+   },
+   {
+    "t": "Southeast Asia",
+    "s": "temples, stories, trade",
+    "c": "Southeast Asia: temples, stories, trade.",
+    "d": ""
+   },
+   {
+    "t": "China",
+    "s": "silk and porcelain",
+    "c": "China: silk and porcelain.",
+    "d": ""
+   }
+  ],
+  "end": "The Indian Ocean was a highway, not a wall."
+ },
+ "example": {
+  "t": "Bali Jatra",
+  "b": "Every year at Kartik Purnima, people in Cuttack and across Odisha float little boats of paper and banana bark, remembering their ancestors who sailed to Bali and other islands."
+ },
+ "try": {
+  "t": "Float a boita",
+  "b": "On Kartik Purnima, or any day, make a small boat from a banana-stem piece or paper, place a tiny lamp or flower on it (with an adult) and float it in a bucket. Tell the story of the sailors of Kalinga."
+ },
+ "quiz": [
+  {
+   "q": "Which ancient Kerala port traded pepper with Rome?",
+   "o": [
+    "Muziris",
+    "Lothal",
+    "Surat"
+   ],
+   "a": 0,
+   "e": "Muziris."
+  },
+  {
+   "q": "Bali Jatra is celebrated in which state?",
+   "o": [
+    "Odisha",
+    "Goa",
+    "Punjab"
+   ],
+   "a": 0,
+   "e": "In Cuttack, Odisha."
+  },
+  {
+   "q": "What did Romans pay for pepper with?",
+   "o": [
+    "Gold coins",
+    "Paper money",
+    "Shells"
+   ],
+   "a": 0,
+   "e": "Roman coins are found in India."
+  }
+ ],
+ "id": "nauka-5",
+ "subject": "nauka",
+ "part": 5
+}

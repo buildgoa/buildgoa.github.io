@@ -1,0 +1,99 @@
+{
+ "title": "Miniature painting",
+ "intro": [
+  "Miniatures are small, finely detailed paintings, often made for books and albums. Some brushes had just a few hairs, so that painters could draw single eyelashes.",
+  "Royal workshops in the Mughal, Rajput, Pahari and Deccan courts produced thousands of them from the 16th to the 19th century."
+ ],
+ "ideas": [
+  {
+   "t": "Mughal",
+   "b": "Under Akbar, Indian and Persian painters worked together on books like the Hamzanama, with lively scenes, animals and portraits."
+  },
+  {
+   "t": "Rajput",
+   "b": "Rajasthan’s courts, such as Mewar and Kishangarh, painted bright stories of Krishna and heroes. Kishangarh’s Bani Thani is famous for her graceful profile."
+  },
+  {
+   "t": "Pahari",
+   "b": "Hill states like Kangra and Basohli painted soft, lyrical scenes of Radha and Krishna in green landscapes."
+  },
+  {
+   "t": "Deccani",
+   "b": "The courts of the Deccan, like Bijapur and Golconda, painted rich colours and dreamy skies."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Schools of miniature painting",
+  "items": [
+   {
+    "t": "Mughal",
+    "s": "Akbar’s workshop",
+    "c": "Mughal: Akbar’s workshop.",
+    "d": ""
+   },
+   {
+    "t": "Rajput",
+    "s": "Mewar, Kishangarh",
+    "c": "Rajput: Mewar, Kishangarh.",
+    "d": ""
+   },
+   {
+    "t": "Pahari",
+    "s": "Kangra, Basohli",
+    "c": "Pahari: Kangra, Basohli.",
+    "d": ""
+   },
+   {
+    "t": "Deccani",
+    "s": "Bijapur, Golconda",
+    "c": "Deccani: Bijapur, Golconda.",
+    "d": ""
+   }
+  ],
+  "end": "Small in size, enormous in detail and feeling."
+ },
+ "example": {
+  "t": "A whole story on a page",
+  "b": "A Pahari miniature might show Krishna in the forest, Radha waiting, the moon rising and a peacock calling, all on a page smaller than this screen. Every detail is a clue to the story’s mood."
+ },
+ "try": {
+  "t": "Tiny details",
+  "b": "Draw a box 8 cm wide. Inside it, paint a garden with a person, a tree, a bird and a pond. Use your thinnest brush or a fine pen. How much detail can you fit?"
+ },
+ "quiz": [
+  {
+   "q": "Which emperor’s workshop made the Hamzanama?",
+   "o": [
+    "Akbar",
+    "Ashoka",
+    "Krishnadevaraya"
+   ],
+   "a": 0,
+   "e": "Akbar."
+  },
+  {
+   "q": "Bani Thani is from which school?",
+   "o": [
+    "Kishangarh (Rajput)",
+    "Mughal",
+    "Deccani"
+   ],
+   "a": 0,
+   "e": "Kishangarh."
+  },
+  {
+   "q": "Kangra painting belongs to which group?",
+   "o": [
+    "Pahari",
+    "Deccani",
+    "Mughal"
+   ],
+   "a": 0,
+   "e": "The hill (Pahari) school."
+  }
+ ],
+ "id": "chitrakala-7",
+ "subject": "chitrakala",
+ "part": 7
+}

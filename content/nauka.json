@@ -1,0 +1,127 @@
+{
+ "title": "Nauka & Jala Vidya",
+ "dv": "नौका",
+ "mins": 6,
+ "intro": [
+  "Nauka means boat, and jala means water. This subject is India’s ancient wisdom of the sea, ships, rivers and water. India has a long coastline, and for thousands of years its sailors traded across the Indian Ocean.",
+  "The Rigveda already speaks of ships, in the story of the Ashvins rescuing Bhujyu from the sea. Much later, the Yuktikalpataru, a text linked to King Bhoja of Dhara (11th century), describes kinds of ships and the woods to build them."
+ ],
+ "ideas": [
+  {
+   "t": "Harbours",
+   "b": "At Lothal in Gujarat, the Harappans built a large brick basin that many archaeologists see as one of the world’s oldest docks."
+  },
+  {
+   "t": "Ship-building",
+   "b": "Indian ships were often made of planks stitched together with coconut-fibre rope, without iron nails."
+  },
+  {
+   "t": "Monsoon sailing",
+   "b": "Sailors used the monsoon winds: sailing out with one season’s wind and returning with the next."
+  },
+  {
+   "t": "Trade and culture",
+   "b": "Ships carried spices, cloth, beads and ideas to Arabia, Africa, Rome and Southeast Asia."
+  },
+  {
+   "t": "Navies",
+   "b": "Kings like the Cholas, and later the Marathas, built strong navies to protect the coasts."
+  },
+  {
+   "t": "Water wisdom",
+   "b": "Reservoirs, tanks, dams and stepwells saved every drop of rain on land."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "India and the water",
+  "items": [
+   {
+    "t": "Lothal",
+    "s": "an ancient dock",
+    "c": "Lothal: an ancient dock.",
+    "d": ""
+   },
+   {
+    "t": "Stitched ships",
+    "s": "planks sewn with coir",
+    "c": "Stitched ships: planks sewn with coir.",
+    "d": ""
+   },
+   {
+    "t": "Monsoon winds",
+    "s": "nature’s engine",
+    "c": "Monsoon winds: nature’s engine.",
+    "d": ""
+   },
+   {
+    "t": "Navies",
+    "s": "guardians of the coast",
+    "c": "Navies: guardians of the coast.",
+    "d": ""
+   },
+   {
+    "t": "Tanks and dams",
+    "s": "saving rain",
+    "c": "Tanks and dams: saving rain.",
+    "d": ""
+   }
+  ],
+  "end": "From harbour to reservoir, India learned to live with water."
+ },
+ "example": {
+  "t": "Goa, a port for centuries",
+  "b": "Long before the Portuguese, Goa’s Kadamba kings ruled from the port of Gopakapattana, near today’s Goa Velha, where ships from Arabia and other lands came to trade."
+ },
+ "try": {
+  "t": "Boat that floats",
+  "b": "Fold a paper boat, or make one from a leaf and a twig. Float it in a tub. Add coins one by one. How many can it carry before it sinks? Try a wider boat."
+ },
+ "quiz": [
+  {
+   "q": "What does nauka mean?",
+   "o": [
+    "Boat",
+    "Tree",
+    "Colour"
+   ],
+   "a": 0,
+   "e": "Nauka is a boat."
+  },
+  {
+   "q": "Where is the ancient Harappan dock?",
+   "o": [
+    "Lothal",
+    "Hampi",
+    "Konark"
+   ],
+   "a": 0,
+   "e": "Lothal, Gujarat."
+  },
+  {
+   "q": "Which text describes kinds of ships, linked to King Bhoja?",
+   "o": [
+    "Yuktikalpataru",
+    "Natyashastra",
+    "Pakadarpana"
+   ],
+   "a": 0,
+   "e": "Yuktikalpataru."
+  }
+ ],
+ "deeper": [
+  {
+   "t": "Maritime museums",
+   "b": "The Naval Aviation Museum in Goa and the planned National Maritime Heritage Complex at Lothal tell this story."
+  },
+  {
+   "t": "Read about INSV Kaundinya",
+   "b": "The Indian Navy rebuilt an ancient stitched ship and sailed it from Porbandar to Muscat in 2025–26."
+  },
+  {
+   "t": "Talk to fishers",
+   "b": "Ask a fisher on a Goan beach how they read the wind, the tide and the sky."
+  }
+ ],
+ "id": "nauka"
+}

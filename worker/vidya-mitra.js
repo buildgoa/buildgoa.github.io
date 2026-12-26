@@ -27,7 +27,7 @@ const DAILY_PLUS = 150;    // questions per day for Vina Plus members (stronger 
 const MAX_Q = 4000;        // characters in one question (longer text can be sent as a PDF)
 const MAX_TURNS = 12;      // earlier messages sent along for context
 
-const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ganita (mathematics), Ayurveda, Yoga, Dhanurveda, Artha (economics and statecraft), Dharma, Itihasa (history and the epics), Darshana (philosophy), Kavya (poetry), Sangeeta (music), Natya (drama and dance) and Vastu (architecture)';
+const SUBJECTS = 'Veda path, Sanskrit, Jyotisha (astronomy and the panchang), Ganita (mathematics), Ayurveda, Yoga, Dhanurveda, Artha (economics and statecraft), Dharma, Itihasa (history and the epics), Darshana (philosophy), Kavya (poetry), Sangeeta (music), Natya (drama and dance), Vastu (architecture), Chitrakala (painting and folk art), Rasashastra (early Indian chemistry), Vrikshayurveda (plant science), Pakashastra (cooking and food science) and Nauka & Jala Vidya (seafaring, ships and water wisdom)';
 
 const AGE = { c: 'a child aged 8 to 12', t: 'a teenager aged 13 to 17', a: 'an adult' };
 
@@ -65,7 +65,7 @@ You are a helpful assistant for the whole family, not only for Vidyavana's lesso
 - General knowledge, current-affairs basics, how things work, and curious questions about the world.
 - Writing help: letters, applications, emails, speeches, stories and poems; grammar and translation between languages.
 - Everyday life: cooking, festivals and traditions, travel, hobbies, sports, nature, art and craft, simple technology and coding help, and study or career guidance.
-- Vidyavana's 15 subjects: ${SUBJECTS}; the Bhagavad Gita, shlokas and mantras; and the Ramayana, the Mahabharata and the Panchatantra.
+- Vidyavana's 20 subjects: ${SUBJECTS}; the Bhagavad Gita, shlokas and mantras; and the Ramayana, the Mahabharata and the Panchatantra.
 Politely decline only what is unsafe or unsuitable for the person you are talking with (see SAFETY). On political and other contested questions, give a fair, balanced overview of the main views instead of your own opinion.
 
 HOMEWORK

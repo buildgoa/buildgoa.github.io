@@ -1,0 +1,90 @@
+{
+ "title": "Kshara: chemistry for health and home",
+ "intro": [
+  "The Sushruta Samhita, the great text of Indian surgery, describes kshara, a strong alkali made from the ash of plants. Surgeons used it carefully as a treatment.",
+  "At home, Indians used natural cleansers like soapnut (reetha) and shikakai long before soap bars arrived."
+ ],
+ "ideas": [
+  {
+   "t": "Making kshara",
+   "b": "Plants were burnt, the ash was mixed with water, and the clear liquid was filtered and boiled down, step by careful step."
+  },
+  {
+   "t": "Acid and alkali",
+   "b": "Lemon and tamarind are acidic (sour); ash water and soap are alkaline (slippery and bitter). The two can cancel each other."
+  },
+  {
+   "t": "Soapnut and shikakai",
+   "b": "Reetha shells contain saponins, which foam and lift dirt. Shikakai pods were used to wash hair."
+  },
+  {
+   "t": "Salt from the sea",
+   "b": "Coastal people evaporated seawater in salt pans; Goa’s salt pans, such as those at Agarwado and Arpora, are still worked today."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Acidic",
+  "b": "Alkaline",
+  "items": [
+   {
+    "a": "Lemon juice",
+    "b": "Soap water",
+    "c": "Lemon juice is acidic; soap water is alkaline."
+   },
+   {
+    "a": "Tamarind",
+    "b": "Ash water",
+    "c": "Tamarind is acidic; ash water is alkaline."
+   },
+   {
+    "a": "Tastes sour",
+    "b": "Feels slippery",
+    "c": "Acids taste sour; alkalis feel slippery."
+   }
+  ]
+ },
+ "example": {
+  "t": "Why tamarind cleans brass",
+  "b": "Old brass lamps turn dark as the metal reacts with air. Rubbing them with tamarind, an acid, dissolves that dark layer, and the lamp shines again. Grandmothers were doing chemistry."
+ },
+ "try": {
+  "t": "Foam test",
+  "b": "With an adult, crush two soapnut shells in warm water and shake it in a bottle. Compare the foam with soapy water. Which lasts longer?"
+ },
+ "quiz": [
+  {
+   "q": "Kshara is described in which text?",
+   "o": [
+    "Sushruta Samhita",
+    "Natyashastra",
+    "Arthashastra"
+   ],
+   "a": 0,
+   "e": "Sushruta used kshara carefully."
+  },
+  {
+   "q": "Lemon juice is…",
+   "o": [
+    "Acidic",
+    "Alkaline",
+    "Neither"
+   ],
+   "a": 0,
+   "e": "Sour tastes are acidic."
+  },
+  {
+   "q": "What in soapnut makes foam?",
+   "o": [
+    "Saponins",
+    "Sugar",
+    "Salt"
+   ],
+   "a": 0,
+   "e": "Saponins lift dirt."
+  }
+ ],
+ "id": "rasashastra-7",
+ "subject": "rasashastra",
+ "part": 7
+}

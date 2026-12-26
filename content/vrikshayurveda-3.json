@@ -1,0 +1,93 @@
+{
+ "title": "Seeds and sowing",
+ "intro": [
+  "A strong plant begins with a strong seed. Vrikshayurveda texts give careful steps for choosing, treating and sowing seeds, called bija upachara.",
+  "They also describe other ways to grow new plants: from cuttings of a stem, from bulbs and roots, and from seeds."
+ ],
+ "ideas": [
+  {
+   "t": "Choosing seeds",
+   "b": "Pick seeds from healthy, fruitful plants. Seeds that are full, heavy and undamaged sprout best."
+  },
+  {
+   "t": "Treating seeds",
+   "b": "Seeds were soaked, then rubbed with things like cow dung, milk, ghee or honey, and dried in shade before sowing."
+  },
+  {
+   "t": "Other ways to grow",
+   "b": "Some plants grow from a cut stem (like sugarcane and roses), some from a bulb or root, some from seed."
+  },
+  {
+   "t": "The right time",
+   "b": "The texts match sowing to the season and the weather, so that young plants get rain but are not washed away."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Ways to start a plant",
+  "items": [
+   {
+    "t": "Seed",
+    "s": "sow a treated seed",
+    "c": "Seed: sow a treated seed.",
+    "d": ""
+   },
+   {
+    "t": "Cutting",
+    "s": "plant a piece of stem",
+    "c": "Cutting: plant a piece of stem.",
+    "d": ""
+   },
+   {
+    "t": "Bulb or root",
+    "s": "grow from below the ground",
+    "c": "Bulb or root: grow from below the ground.",
+    "d": ""
+   }
+  ],
+  "end": "Different plants, different beginnings: a good gardener knows which is which."
+ },
+ "example": {
+  "t": "Why soaking helps",
+  "b": "A dry seed is asleep. Soaking lets water in and wakes it up, so it sprouts faster. Scientists today also “prime” seeds by soaking, an idea very close to the old practice."
+ },
+ "try": {
+  "t": "Grow from a cutting",
+  "b": "Cut a 15 cm piece of a money plant or a rose stem with two or three leaf joints. Stand it in a glass of water by a window. In two or three weeks, look for new roots."
+ },
+ "quiz": [
+  {
+   "q": "What is bija upachara?",
+   "o": [
+    "Treating seeds before sowing",
+    "Painting a wall",
+    "Counting stars"
+   ],
+   "a": 0,
+   "e": "Bija means seed; upachara means treatment."
+  },
+  {
+   "q": "Sugarcane is usually grown from…",
+   "o": [
+    "A cutting of the stem",
+    "A flower",
+    "A leaf"
+   ],
+   "a": 0,
+   "e": "Pieces of cane are planted."
+  },
+  {
+   "q": "Why does soaking help a seed?",
+   "o": [
+    "Water wakes it up to sprout",
+    "It makes it heavier to sell",
+    "It changes its colour"
+   ],
+   "a": 0,
+   "e": "Water starts germination."
+  }
+ ],
+ "id": "vrikshayurveda-3",
+ "subject": "vrikshayurveda",
+ "part": 3
+}

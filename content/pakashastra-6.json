@@ -1,0 +1,106 @@
+{
+ "title": "Eating by season and with care",
+ "intro": [
+  "Ayurveda’s ritucharya says what we eat should change with the season, and the Yoga texts praise mitahara, eating moderately.",
+  "Indian customs also teach care: washing hands, eating fresh food, eating slowly, sharing, and never wasting."
+ ],
+ "ideas": [
+  {
+   "t": "Summer",
+   "b": "Cooling foods like buttermilk, coconut water, cucumber and kokum sherbet."
+  },
+  {
+   "t": "Monsoon",
+   "b": "Light, freshly cooked, warm food; more ginger and pepper; avoid street food that may be unsafe."
+  },
+  {
+   "t": "Winter",
+   "b": "Digestion is stronger, so heavier foods like sesame, jaggery, millets and ghee are eaten."
+  },
+  {
+   "t": "Annadana",
+   "b": "Giving food is called the greatest gift. Langars, temple prasad and community meals feed everyone equally."
+  }
+ ],
+ "anim": {
+  "type": "cycle",
+  "title": "Food through the year",
+  "center": "Ritu",
+  "items": [
+   {
+    "t": "Summer",
+    "s": "cooling buttermilk and fruit",
+    "c": "Summer: cooling buttermilk and fruit.",
+    "d": ""
+   },
+   {
+    "t": "Monsoon",
+    "s": "light, warm, fresh meals",
+    "c": "Monsoon: light, warm, fresh meals.",
+    "d": ""
+   },
+   {
+    "t": "Autumn",
+    "s": "sweet, gentle foods",
+    "c": "Autumn: sweet, gentle foods.",
+    "d": ""
+   },
+   {
+    "t": "Winter",
+    "s": "sesame, jaggery and millets",
+    "c": "Winter: sesame, jaggery and millets.",
+    "d": ""
+   },
+   {
+    "t": "Spring",
+    "s": "light and less oily",
+    "c": "Spring: light and less oily.",
+    "d": ""
+   }
+  ],
+  "end": "Eat with the season, and the body stays in tune."
+ },
+ "example": {
+  "t": "Til and gul at Sankranti",
+  "b": "At Makar Sankranti in mid-January, people share sweets of sesame (til) and jaggery (gul). They are warming winter foods, and sharing them carries a wish: speak sweetly to one another."
+ },
+ "try": {
+  "t": "A no-waste week",
+  "b": "For one week, take only what you will finish. Note any leftovers and how your family used them. Did anything get wasted?"
+ },
+ "quiz": [
+  {
+   "q": "What is ritucharya?",
+   "o": [
+    "Eating and living by the season",
+    "A type of dance",
+    "A cooking pot"
+   ],
+   "a": 0,
+   "e": "Ritu means season."
+  },
+  {
+   "q": "What does mitahara mean?",
+   "o": [
+    "Eating moderately",
+    "Eating only sweets",
+    "Fasting forever"
+   ],
+   "a": 0,
+   "e": "Moderate, mindful eating."
+  },
+  {
+   "q": "Which foods are shared at Makar Sankranti?",
+   "o": [
+    "Sesame and jaggery",
+    "Ice cream",
+    "Chilli pickles"
+   ],
+   "a": 0,
+   "e": "Til and gul."
+  }
+ ],
+ "id": "pakashastra-6",
+ "subject": "pakashastra",
+ "part": 6
+}

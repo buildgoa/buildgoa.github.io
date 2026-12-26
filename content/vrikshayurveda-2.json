@@ -1,0 +1,93 @@
+{
+ "title": "Know your soil",
+ "intro": [
+  "Before planting anything, Surapala tells the gardener to study the land: its colour, its smell, its taste, how it holds water and which plants already grow there.",
+  "This is the same thing a modern soil scientist does with a soil test. The language is different, but the careful looking is the same."
+ ],
+ "ideas": [
+  {
+   "t": "Three kinds of land",
+   "b": "Jangala is dry, open land with little water. Anupa is wet, marshy land. Sadharana is in between, and suits the most plants."
+  },
+  {
+   "t": "Reading the colour",
+   "b": "Dark soils usually hold more water and plant matter. Red and sandy soils drain fast and need more care and feeding."
+  },
+  {
+   "t": "Testing by hand",
+   "b": "Wet a handful of soil and squeeze it. Sticky soil has more clay; soil that falls apart is sandy. A good garden soil is in between."
+  },
+  {
+   "t": "Preparing the land",
+   "b": "The texts advise ploughing, removing stones and weeds, and adding well-rotted cow dung and leaves before planting."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Three kinds of land",
+  "items": [
+   {
+    "t": "Jangala",
+    "s": "dry and open",
+    "c": "Jangala: dry and open.",
+    "d": ""
+   },
+   {
+    "t": "Anupa",
+    "s": "wet and marshy",
+    "c": "Anupa: wet and marshy.",
+    "d": ""
+   },
+   {
+    "t": "Sadharana",
+    "s": "balanced, best for most",
+    "c": "Sadharana: balanced, best for most.",
+    "d": ""
+   }
+  ],
+  "end": "Match the plant to the land, and the land will look after the plant."
+ },
+ "example": {
+  "t": "Goa’s red soil",
+  "b": "Much of Goa has red laterite soil, rich in iron but quick to drain. That is why cashew and mango do well on the slopes, while rice is grown in the low fields that hold water."
+ },
+ "try": {
+  "t": "The jar test",
+  "b": "Put soil in a clear jar, fill it with water, shake it and leave it for a day. Sand settles first, then silt, then clay on top. Which layer is thickest in your soil?"
+ },
+ "quiz": [
+  {
+   "q": "Which kind of land is marshy and wet?",
+   "o": [
+    "Anupa",
+    "Jangala",
+    "Sadharana"
+   ],
+   "a": 0,
+   "e": "Anupa is wet land."
+  },
+  {
+   "q": "Which kind of land suits the most plants?",
+   "o": [
+    "Sadharana",
+    "Jangala",
+    "Anupa"
+   ],
+   "a": 0,
+   "e": "Sadharana is balanced land."
+  },
+  {
+   "q": "In the jar test, which settles first?",
+   "o": [
+    "Sand",
+    "Clay",
+    "Water"
+   ],
+   "a": 0,
+   "e": "Heavy sand sinks first."
+  }
+ ],
+ "id": "vrikshayurveda-2",
+ "subject": "vrikshayurveda",
+ "part": 2
+}

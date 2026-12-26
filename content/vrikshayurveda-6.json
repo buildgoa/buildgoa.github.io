@@ -1,0 +1,95 @@
+{
+ "title": "Healing sick plants",
+ "intro": [
+  "Surapala treats plants almost like patients. He describes signs of illness in trees, such as yellow leaves, falling fruit, poor flowering and wounds in the bark, and then their treatment.",
+  "Using the Ayurvedic idea of three doshas, he groups plant illnesses as vata, pitta or kapha types, each with its own care."
+ ],
+ "ideas": [
+  {
+   "t": "Signs of illness",
+   "b": "Wilting, yellowing, spots, holes in leaves, fruit dropping early and gum oozing from the bark all tell a story."
+  },
+  {
+   "t": "Three doshas in plants",
+   "b": "A “vata” tree may be dry and stunted, a “pitta” tree yellow and scorched, a “kapha” tree swollen and slow. Each gets different care."
+  },
+  {
+   "t": "Natural treatments",
+   "b": "Pastes of turmeric, mud and dung for wounds; neem leaves and oil against insects; smoke (dhupana) to drive pests away."
+  },
+  {
+   "t": "Prevention first",
+   "b": "Good soil, the right water and clean tools prevent most diseases, just as good habits prevent illness in people."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Signs",
+  "b": "Care",
+  "items": [
+   {
+    "a": "Insects on leaves",
+    "b": "Neem spray",
+    "c": "Insects on leaves: neem leaf water or neem oil spray."
+   },
+   {
+    "a": "Wound in the bark",
+    "b": "Healing paste",
+    "c": "A wound in the bark: cover it with a healing paste."
+   },
+   {
+    "a": "Yellow, dry leaves",
+    "b": "Water and feed",
+    "c": "Yellow, dry leaves: check the watering and feed the soil."
+   },
+   {
+    "a": "Fruit falling early",
+    "b": "Check soil and season",
+    "c": "Fruit falling early: check the soil, water and season."
+   }
+  ]
+ },
+ "example": {
+  "t": "Neem, the village pharmacy",
+  "b": "Farmers soak crushed neem leaves or seeds in water and spray it on plants. Scientists have found that a substance in neem, azadirachtin, stops many insects from eating and breeding, while being gentle on people."
+ },
+ "try": {
+  "t": "Be a plant doctor",
+  "b": "Look closely at five plants near your home. Note any spots, holes, yellow leaves or insects. Draw one sick leaf and one healthy leaf side by side."
+ },
+ "quiz": [
+  {
+   "q": "Surapala grouped plant illnesses using which idea?",
+   "o": [
+    "The three doshas",
+    "The seven notes",
+    "The twelve rashis"
+   ],
+   "a": 0,
+   "e": "Vata, pitta and kapha."
+  },
+  {
+   "q": "Which tree is famous for natural insect control?",
+   "o": [
+    "Neem",
+    "Banyan",
+    "Coconut"
+   ],
+   "a": 0,
+   "e": "Neem contains azadirachtin."
+  },
+  {
+   "q": "What is dhupana?",
+   "o": [
+    "Using smoke to drive away pests",
+    "Cutting a tree",
+    "Painting bark"
+   ],
+   "a": 0,
+   "e": "Dhupana means fumigation with smoke."
+  }
+ ],
+ "id": "vrikshayurveda-6",
+ "subject": "vrikshayurveda",
+ "part": 6
+}

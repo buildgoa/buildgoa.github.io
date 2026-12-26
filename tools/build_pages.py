@@ -18,7 +18,7 @@ app = open('app.js', encoding='utf-8').read()
 S = {}
 for m in re.finditer(r"^ (\w+):\{n:'([^']*)',d:'([^']*)',k:'(\w+)',p:'([^']*)'\}", app, re.M):
     S[m.group(1)] = dict(n=m.group(2).replace("\\'", "'"), d=m.group(3), k=m.group(4), p=m.group(5).replace("\\'", "'"))
-assert len(S) == 15, len(S)
+assert len(S) == 20, len(S)
 
 # hand-written titles and descriptions for each subject's main page (search results show these)
 SEO = {
@@ -36,6 +36,11 @@ SEO = {
  'ayurveda': ('Ayurveda: Herbs, Doshas & Living | Vidyavana', 'Learn the traditional ideas of herbs, doshas and healthy living with 8 free Ayurveda video lessons and quizzes in Ayu Kula.'),
  'yoga': ('Yoga & Dhyana: Asana & Breath | Vidyavana', 'Explore asana, breathwork and stilling the mind with 8 free Yoga & Dhyana video lessons and quizzes in Ayu Kula at Vidyavana.'),
  'dhanurveda': ('Dhanurveda: Archery & Martial Arts | Vidyavana', 'Study traditional archery, martial arts and physical training with 8 free Dhanurveda video lessons and quizzes in Kshatra Kula.'),
+ 'chitrakala': ('Chitrakala: Indian Painting & Folk Art | Vidyavana', 'Learn Indian painting from Bhimbetka and Ajanta to Warli, Madhubani, miniatures and modern masters, in 8 free lessons with quizzes in Kala Kula.'),
+ 'rasashastra': ('Rasashastra: Early Indian Chemistry | Vidyavana', 'Explore India’s early chemistry: Kanada’s atom, attar distillation, natural dyes, glass, alloys and modern chemists, in 8 free lessons in Ganita Kula.'),
+ 'vrikshayurveda': ('Vrikshayurveda: Ancient Plant Science | Vidyavana', 'Discover Vrikshayurveda, the Ayurveda of trees: soil, seeds, water, natural plant food and healing plants, in 8 free lessons with quizzes in Ayu Kula.'),
+ 'pakashastra': ('Pakashastra: The Science of Indian Cooking | Vidyavana', 'Learn the science of Indian food: the six tastes, millets, spices, fermentation, eating by season and food safety, in 8 free lessons in Ayu Kula.'),
+ 'nauka': ('Nauka & Jala Vidya: Ships, Seas & Water | Vidyavana', 'Explore India’s seafaring and water wisdom: Lothal, stitched ships, monsoon sailing, ocean trade, navies and tanks, in 8 free lessons in Kshatra Kula.'),
  'artha': ('Arthashastra & Niti: Strategy & Ethics | Vidyavana', 'Learn classical Indian economics, statecraft and leadership with 8 free video lessons and quizzes in Kshatra Kula at Vidyavana.'),
 }
 assert set(SEO) == set(S), set(S) ^ set(SEO)
@@ -172,7 +177,7 @@ for c in CH:
          clip(f'Bhagavad Gita chapter {n}, {c["en"]}: {c["sum"]} Key shlokas in Sanskrit with meaning, a story for children and simple practices.'),
          [('Home', ''), ('Bhagavad Gita', 'gita/'), (f'Chapter {n}', f'gita/chapter-{n}/')], body, kind='LearningResource')
 
-# ================= 15 subjects, 8 parts each =================
+# ================= 20 subjects, 8 parts each =================
 def part(sid, p):
     f = f'content/{sid}.json' if p == 1 else f'content/{sid}-{p}.json'
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
@@ -180,11 +185,11 @@ def part(sid, p):
 rows = ''
 for sid, s in S.items():
     rows += f'<li><a href="{sid}/"><b>{E(s["n"])}</b> <span class="dv" lang="sa">{E(s["d"])}</span><br>{E(s["p"])}</a></li>'
-page('subjects/', 'Fifteen subjects of Indian knowledge: free lessons for all ages | Vidyavana',
-     'Free illustrated lessons in 15 traditional Indian subjects: Vedas, Sanskrit, Dharma, Sangeeta, Natya, Kavya, Vastu, Vedic maths, Jyotisha, Darshana, Itihasa, Ayurveda, Yoga, Dhanurveda and Arthashastra.',
+page('subjects/', 'Twenty subjects of Indian knowledge: free lessons for all ages | Vidyavana',
+     'Free illustrated lessons in 20 traditional Indian subjects, from Vedas, Sanskrit, Yoga and Ayurveda to painting, early chemistry, plant science, cooking and seafaring.',
      [('Home', ''), ('Subjects', 'subjects/')],
-     f'''<h1>Fifteen subjects of the ashram</h1>
-<p class="lead">Vidyavana teaches fifteen traditional Indian subjects, each in eight parts with a free video lesson, key ideas, a worked example and a short quiz. They are grouped into six kulas, the houses of the gurukul.</p>
+     f'''<h1>Twenty subjects of the ashram</h1>
+<p class="lead">Vidyavana teaches twenty traditional Indian subjects, each in eight parts with key ideas, a worked example and a short quiz. They are grouped into six kulas, the houses of the gurukul.</p>
 {cta("../#subjects", "Open the subjects in the app")}<ul class="tiles">{rows}</ul>''', kind='WebPage')
 
 for sid, s in S.items():
@@ -276,12 +281,12 @@ for x in SER:
 
 # ================= Library hub =================
 page('library/', 'Free library of Indian knowledge for children: Gita, subjects and stories | Vidyavana',
-     'Everything on Vidyavana in one place: the Bhagavad Gita in 18 chapters, 15 traditional subjects in 120 lessons, and Ramayana, Mahabharata and Panchatantra stories for children.',
+     'Everything on Vidyavana in one place: the Bhagavad Gita in 18 chapters, 20 traditional subjects in 160 lessons, and Ramayana, Mahabharata and Panchatantra stories for children.',
      [('Home', ''), ('Library', 'library/')],
      f'''<h1>The Vidyavana library</h1><p class="lead">Vidyavana Online Gurukul shares India’s sacred, ancient knowledge with learners of every age, everywhere. Browse every lesson and story here, then open the app to take quizzes, earn badges and track your progress.</p>
 <ul class="tiles big">
 <li><a href="../gita/"><b>Bhagavad Gita</b> <span class="dv" lang="sa">श्रीमद्भगवद्गीता</span><br>18 chapters, 79 key shlokas with meaning, for children and adults.</a></li>
-<li><a href="../subjects/"><b>Fifteen subjects</b> <span class="dv" lang="sa">विद्या</span><br>Vedas, Sanskrit, Yoga, Ayurveda, Vedic maths, Jyotisha and more: 120 lessons.</a></li>
+<li><a href="../subjects/"><b>Twenty subjects</b> <span class="dv" lang="sa">विद्या</span><br>Vedas, Sanskrit, Yoga, Ayurveda, Vedic maths, painting, cooking and more: 160 lessons.</a></li>
 <li><a href="../stories/"><b>Stories</b> <span class="dv" lang="sa">कथा</span><br>Ramayana, Mahabharata and Panchatantra in 54 short episodes with video.</a></li>
 </ul>
 <h2>All subjects</h2><ul class="links">{''.join(f'<li><a href="../subjects/{sid}/">{E(s["n"])}</a></li>' for sid, s in S.items())}</ul>

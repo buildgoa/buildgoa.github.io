@@ -1,0 +1,99 @@
+{
+ "title": "Navies and sea forts",
+ "intro": [
+  "Where there is sea trade, there must be protection. Indian kingdoms built navies and sea forts to guard their coasts and ships.",
+  "Some of their stories are among the proudest in Indian history."
+ ],
+ "ideas": [
+  {
+   "t": "The Cholas",
+   "b": "Around 1025 CE, Rajendra Chola I sent a navy across the Bay of Bengal to attack the powerful kingdom of Srivijaya in Southeast Asia."
+  },
+  {
+   "t": "Shivaji Maharaj",
+   "b": "He built a navy and sea forts like Sindhudurg, on an island off the Konkan coast near Goa, to defend the coast."
+  },
+  {
+   "t": "Kanhoji Angre",
+   "b": "The great Maratha admiral of the early 18th century, who challenged the European navies along the Konkan coast."
+  },
+  {
+   "t": "The Indian Navy",
+   "b": "Navy Day, 4 December, marks a famous naval attack on Karachi harbour in the 1971 war."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "Guardians of the sea",
+  "items": [
+   {
+    "y": "About 1025 CE",
+    "t": "Rajendra Chola",
+    "c": "A Chola fleet sails to Srivijaya."
+   },
+   {
+    "y": "1660s",
+    "t": "Sindhudurg",
+    "c": "Shivaji Maharaj builds the island fort of Sindhudurg."
+   },
+   {
+    "y": "Early 1700s",
+    "t": "Kanhoji Angre",
+    "c": "The Maratha admiral rules the Konkan waters."
+   },
+   {
+    "y": "1971",
+    "t": "Navy Day",
+    "c": "The Indian Navy’s attack on Karachi; Navy Day is 4 December."
+   },
+   {
+    "y": "2026",
+    "t": "Kaundinya",
+    "c": "An ancient-style stitched ship sails to Oman."
+   }
+  ]
+ },
+ "example": {
+  "t": "A fort in the sea",
+  "b": "Sindhudurg was built on a rocky island, so attackers had to come by boat through rocks and shallows. Its strong walls and hidden entrance made it very hard to capture."
+ },
+ "try": {
+  "t": "Design a sea fort",
+  "b": "Draw an island fort: where is the gate, where do boats land, where is fresh water kept, and where do lookouts stand? Explain each choice."
+ },
+ "quiz": [
+  {
+   "q": "Which Chola king sent a navy to Srivijaya?",
+   "o": [
+    "Rajendra I",
+    "Karikala",
+    "Raja Raja II"
+   ],
+   "a": 0,
+   "e": "Around 1025 CE."
+  },
+  {
+   "q": "Who built the sea fort of Sindhudurg?",
+   "o": [
+    "Shivaji Maharaj",
+    "Akbar",
+    "Ashoka"
+   ],
+   "a": 0,
+   "e": "On the Konkan coast."
+  },
+  {
+   "q": "Navy Day in India is on…",
+   "o": [
+    "4 December",
+    "15 August",
+    "26 January"
+   ],
+   "a": 0,
+   "e": "4 December."
+  }
+ ],
+ "id": "nauka-6",
+ "subject": "nauka",
+ "part": 6
+}

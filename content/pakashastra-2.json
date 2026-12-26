@@ -1,0 +1,105 @@
+{
+ "title": "The balanced plate",
+ "intro": [
+  "Ayurveda names six tastes (shadrasa), and says each affects the body differently. A meal with all six leaves you satisfied without overeating.",
+  "Modern nutrition says something similar in other words: eat grains, pulses, vegetables, fruit and a little fat every day."
+ ],
+ "ideas": [
+  {
+   "t": "Sweet, sour, salty",
+   "b": "Grains, fruit and milk are sweet; curd, kokum and lemon are sour; salt adds taste but should be used lightly."
+  },
+  {
+   "t": "Pungent, bitter, astringent",
+   "b": "Ginger, pepper and chilli are pungent; karela and methi are bitter; raw banana and most pulses are astringent."
+  },
+  {
+   "t": "Proteins",
+   "b": "Dal, chana, rajma, curd, paneer, eggs and fish help the body grow and repair."
+  },
+  {
+   "t": "Eat in order",
+   "b": "Many traditions start with something light and appetising and end with curd or buttermilk to help digestion."
+  }
+ ],
+ "anim": {
+  "type": "compare",
+  "a": "Taste",
+  "b": "Example",
+  "items": [
+   {
+    "a": "Sweet",
+    "b": "Rice, banana",
+    "c": "Sweet: rice and banana."
+   },
+   {
+    "a": "Sour",
+    "b": "Curd, kokum",
+    "c": "Sour: curd and kokum."
+   },
+   {
+    "a": "Salty",
+    "b": "Rock salt",
+    "c": "Salty: rock salt."
+   },
+   {
+    "a": "Pungent",
+    "b": "Ginger, pepper",
+    "c": "Pungent: ginger and pepper."
+   },
+   {
+    "a": "Bitter",
+    "b": "Karela, methi",
+    "c": "Bitter: karela and methi."
+   },
+   {
+    "a": "Astringent",
+    "b": "Moong, raw banana",
+    "c": "Astringent: moong dal and raw banana."
+   }
+  ]
+ },
+ "example": {
+  "t": "Why sol kadi after fish curry",
+  "b": "In Goa, a rich fish curry meal often ends with sol kadi, made from kokum and coconut milk. It is sour, cooling and light, and helps balance a spicy meal."
+ },
+ "try": {
+  "t": "Build a plate",
+  "b": "Draw a plate and divide it: half vegetables and fruit, a quarter grains, a quarter dal or other protein, with a small bowl of curd. Plan tomorrow’s lunch this way."
+ },
+ "quiz": [
+  {
+   "q": "How many tastes does Ayurveda name?",
+   "o": [
+    "Six",
+    "Four",
+    "Nine"
+   ],
+   "a": 0,
+   "e": "Shadrasa: six tastes."
+  },
+  {
+   "q": "Karela is mainly which taste?",
+   "o": [
+    "Bitter",
+    "Sweet",
+    "Salty"
+   ],
+   "a": 0,
+   "e": "Karela is bitter gourd."
+  },
+  {
+   "q": "What is sol kadi made from?",
+   "o": [
+    "Kokum and coconut milk",
+    "Tomato and onion",
+    "Milk and sugar"
+   ],
+   "a": 0,
+   "e": "A Goan favourite."
+  }
+ ],
+ "id": "pakashastra-2",
+ "subject": "pakashastra",
+ "part": 2
+}

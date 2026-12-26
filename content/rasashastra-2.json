@@ -1,0 +1,99 @@
+{
+ "title": "Kanada and the atom",
+ "intro": [
+  "More than two thousand years ago, the sage Kanada founded the Vaisheshika school of philosophy. He asked a simple question: if you keep breaking a thing into smaller pieces, where do you stop?",
+  "His answer was the paramanu, a particle so small it cannot be divided, invisible and eternal. Pairs and groups of these, he said, build everything we see."
+ ],
+ "ideas": [
+  {
+   "t": "Paramanu",
+   "b": "The smallest, uncuttable particle. Each of earth, water, fire and air has its own kind."
+  },
+  {
+   "t": "Dvyanuka and tryanuka",
+   "b": "Two paramanus join to form a dvyanuka; three dvyanukas form a tryanuka, the smallest thing you could just about see, like a speck in a sunbeam."
+  },
+  {
+   "t": "Change by heat",
+   "b": "Vaisheshika thinkers said that when a clay pot is baked and turns red, heat changes its particles one by one (pilupaka). The Nyaya school argued the whole pot changes at once (pitharapaka)."
+  },
+  {
+   "t": "An idea, not an experiment",
+   "b": "Kanada’s atom was a philosophical idea reached by reasoning. Modern atoms were found by experiment in the 1800s and 1900s, and they can be split."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "How things are built",
+  "items": [
+   {
+    "t": "Paramanu",
+    "s": "too small to see",
+    "c": "The paramanu: too small to see or divide.",
+    "d": ""
+   },
+   {
+    "t": "Dvyanuka",
+    "s": "a pair",
+    "c": "Two paramanus join to make a dvyanuka.",
+    "d": ""
+   },
+   {
+    "t": "Tryanuka",
+    "s": "a visible speck",
+    "c": "Three dvyanukas make a tryanuka, like a speck in sunlight.",
+    "d": ""
+   },
+   {
+    "t": "Objects",
+    "s": "pots, water, trees",
+    "c": "Groups of these build every object we see.",
+    "d": ""
+   }
+  ],
+  "end": "From the tiniest particle to the whole world, step by step."
+ },
+ "example": {
+  "t": "The speck in the sunbeam",
+  "b": "When sunlight falls through a window into a dark room, you see tiny specks floating. Old texts used such specks to explain how small a tryanuka is."
+ },
+ "try": {
+  "t": "Break it down",
+  "b": "Take a sugar cube and crush it into smaller and smaller grains. Then dissolve some in water. Where did the sugar go? Write how Kanada might explain it."
+ },
+ "quiz": [
+  {
+   "q": "Which school did Kanada found?",
+   "o": [
+    "Vaisheshika",
+    "Yoga",
+    "Mimamsa"
+   ],
+   "a": 0,
+   "e": "Vaisheshika, the school of particulars."
+  },
+  {
+   "q": "Two paramanus together form a…",
+   "o": [
+    "Dvyanuka",
+    "Tryanuka",
+    "Mandala"
+   ],
+   "a": 0,
+   "e": "Dvi means two."
+  },
+  {
+   "q": "How was Kanada’s atom reached?",
+   "o": [
+    "By reasoning",
+    "By microscope",
+    "By machine"
+   ],
+   "a": 0,
+   "e": "It was a philosophical idea."
+  }
+ ],
+ "id": "rasashastra-2",
+ "subject": "rasashastra",
+ "part": 2
+}

@@ -1,0 +1,106 @@
+{
+ "title": "Water and weather",
+ "intro": [
+  "Plants need water, but not too much and not too little. Vrikshayurveda gives rules for how often to water in each season, and warns that over-watering can harm a tree as much as drought.",
+  "Krishi-Parashara goes further and tries to read the coming rains from clouds, winds and the sky, because Indian farming depends on the monsoon."
+ ],
+ "ideas": [
+  {
+   "t": "Water by the season",
+   "b": "Young plants are watered often in hot months, less in the cool season, and only when needed in the rains."
+  },
+  {
+   "t": "Morning and evening",
+   "b": "Watering in the cool of morning or evening means less water is lost to the hot sun."
+  },
+  {
+   "t": "Too much water",
+   "b": "Standing water can rot roots. Good drainage matters as much as watering."
+  },
+  {
+   "t": "Reading the rain",
+   "b": "Krishi-Parashara links rain to the months, winds and signs in nature. Farmers still watch the sky closely before sowing."
+  }
+ ],
+ "anim": {
+  "type": "cycle",
+  "title": "The water cycle of a farm",
+  "center": "Jala",
+  "items": [
+   {
+    "t": "Monsoon rain",
+    "s": "fills tanks and soil",
+    "c": "Monsoon rain fills tanks and soil.",
+    "d": ""
+   },
+   {
+    "t": "Tanks and wells",
+    "s": "store the water",
+    "c": "Tanks and wells store the water.",
+    "d": ""
+   },
+   {
+    "t": "Watering",
+    "s": "in the cool hours",
+    "c": "Plants are watered in the cool hours.",
+    "d": ""
+   },
+   {
+    "t": "Plants",
+    "s": "breathe out moisture",
+    "c": "Plants breathe out moisture into the air.",
+    "d": ""
+   },
+   {
+    "t": "Clouds",
+    "s": "bring rain again",
+    "c": "Clouds form and bring the rain again.",
+    "d": ""
+   }
+  ],
+  "end": "Saving water in the rains keeps plants alive in the dry months."
+ },
+ "example": {
+  "t": "Goa’s khazan fields",
+  "b": "In Goa’s khazans, farmers built mud walls and wooden sluice gates on river banks. At the right tide they let water in or out, growing rice and keeping fish in the same fields. It is clever water management, centuries old."
+ },
+ "try": {
+  "t": "Wet or dry?",
+  "b": "Push your finger 3 cm into the soil of a pot plant. If it is dry, water it. If it is still damp, wait. Check every day for a week and see how often it really needs water."
+ },
+ "quiz": [
+  {
+   "q": "Why water plants in the morning or evening?",
+   "o": [
+    "Less water is lost to the sun",
+    "Plants are asleep at noon",
+    "It is the law"
+   ],
+   "a": 0,
+   "e": "Cooler hours mean less evaporation."
+  },
+  {
+   "q": "What can too much water do?",
+   "o": [
+    "Rot the roots",
+    "Make the tree taller",
+    "Turn leaves blue"
+   ],
+   "a": 0,
+   "e": "Waterlogged roots cannot breathe."
+  },
+  {
+   "q": "What are Goa’s khazans?",
+   "o": [
+    "Tidal fields with sluice gates",
+    "Mountain forests",
+    "Desert farms"
+   ],
+   "a": 0,
+   "e": "Khazans are managed tidal wetlands."
+  }
+ ],
+ "id": "vrikshayurveda-4",
+ "subject": "vrikshayurveda",
+ "part": 4
+}

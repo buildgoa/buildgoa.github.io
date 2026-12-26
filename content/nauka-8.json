@@ -1,0 +1,105 @@
+{
+ "title": "Oceans today, from Goa",
+ "intro": [
+  "The ocean feeds millions, controls our weather and holds secrets we are still discovering. India studies it seriously, and much of that work happens in Goa.",
+  "The National Institute of Oceanography, founded in 1966, has its headquarters at Dona Paula, Goa."
+ ],
+ "ideas": [
+  {
+   "t": "Studying the sea",
+   "b": "NIO scientists study currents, the sea floor, marine life and how the ocean affects the monsoon."
+  },
+  {
+   "t": "The Deep Ocean Mission",
+   "b": "India is building Matsya 6000, a submersible designed to carry three people 6,000 metres down into the ocean."
+  },
+  {
+   "t": "Mangroves",
+   "b": "Mangrove forests, like those at Chorao island in Goa, protect the coast from storms and are nurseries for fish."
+  },
+  {
+   "t": "Keep the sea clean",
+   "b": "Plastic in the sea harms turtles, fish and birds. Olive ridley turtles nest on Goa’s Morjim and Galgibaga beaches."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Caring for the ocean",
+  "items": [
+   {
+    "t": "NIO, Goa",
+    "s": "studying the sea since 1966",
+    "c": "NIO, Goa: studying the sea since 1966.",
+    "d": ""
+   },
+   {
+    "t": "Matsya 6000",
+    "s": "to 6,000 metres deep",
+    "c": "Matsya 6000: to 6,000 metres deep.",
+    "d": ""
+   },
+   {
+    "t": "Mangroves",
+    "s": "coast protectors",
+    "c": "Mangroves: coast protectors.",
+    "d": ""
+   },
+   {
+    "t": "Turtle beaches",
+    "s": "Morjim and Galgibaga",
+    "c": "Turtle beaches: Morjim and Galgibaga.",
+    "d": ""
+   },
+   {
+    "t": "No plastic",
+    "s": "clean seas",
+    "c": "No plastic: clean seas.",
+    "d": ""
+   }
+  ],
+  "end": "The sea has cared for India for thousands of years. Now it is our turn."
+ },
+ "example": {
+  "t": "Why mangroves save lives",
+  "b": "Mangrove roots slow down waves and hold the mud. During cyclones, villages behind thick mangroves often suffer much less damage than those without them."
+ },
+ "try": {
+  "t": "Beach clean-up count",
+  "b": "With your family or school, spend 30 minutes collecting litter on a beach or riverbank. Sort it into plastic, glass, paper and other. What was most common?"
+ },
+ "quiz": [
+  {
+   "q": "Where is the National Institute of Oceanography based?",
+   "o": [
+    "Dona Paula, Goa",
+    "Delhi",
+    "Kolkata"
+   ],
+   "a": 0,
+   "e": "Founded in 1966."
+  },
+  {
+   "q": "How deep is Matsya 6000 designed to go?",
+   "o": [
+    "6,000 metres",
+    "600 metres",
+    "60 metres"
+   ],
+   "a": 0,
+   "e": "Deep Ocean Mission."
+  },
+  {
+   "q": "How do mangroves help the coast?",
+   "o": [
+    "They slow waves and hold the mud",
+    "They make the sea salty",
+    "They attract storms"
+   ],
+   "a": 0,
+   "e": "Natural coast guards."
+  }
+ ],
+ "id": "nauka-8",
+ "subject": "nauka",
+ "part": 8
+}

@@ -1,0 +1,99 @@
+{
+ "title": "Spices and the spice trade",
+ "intro": [
+  "Indian spices were so prized that traders from Rome, Arabia, China and later Europe sailed for months to buy them. Black pepper from Kerala was called “black gold”.",
+  "But some spices we think of as Indian came from far away. Chilli, for example, arrived from the Americas through the Portuguese, and Goa was one of its first homes in India."
+ ],
+ "ideas": [
+  {
+   "t": "Black pepper",
+   "b": "Grown on the Malabar coast and shipped from ports like Muziris to the Roman world around 2,000 years ago."
+  },
+  {
+   "t": "Native spices",
+   "b": "Turmeric, ginger, cardamom and long pepper (pippali) are among the spices native to the Indian region."
+  },
+  {
+   "t": "New arrivals",
+   "b": "Chilli, tomato, potato and cashew came from the Americas after 1500, many through Goa."
+  },
+  {
+   "t": "Spices as medicine",
+   "b": "Many spices are used in home remedies, like ginger for a cold or ajwain for a stomach-ache."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "How spices travelled",
+  "items": [
+   {
+    "y": "About 2,000 years ago",
+    "t": "Pepper to Rome",
+    "c": "Pepper sails from Muziris to the Roman world."
+   },
+   {
+    "y": "Medieval period",
+    "t": "Arab traders",
+    "c": "Arab ships carry Indian spices west."
+   },
+   {
+    "y": "1498",
+    "t": "Vasco da Gama",
+    "c": "Portuguese ships reach Calicut by sea."
+   },
+   {
+    "y": "1500s",
+    "t": "Chilli arrives",
+    "c": "Chilli from the Americas comes through Goa."
+   },
+   {
+    "y": "Today",
+    "t": "India leads",
+    "c": "India is one of the world’s biggest spice producers."
+   }
+  ]
+ },
+ "example": {
+  "t": "Before chilli",
+  "b": "Before chilli arrived, Indian food was made hot with black pepper, long pepper and ginger. Old recipes in texts like the Manasollasa use pepper, not chilli."
+ },
+ "try": {
+  "t": "Spice detective",
+  "b": "Look in your kitchen and list ten spices. Find out which ones are native to India and which came from other lands."
+ },
+ "quiz": [
+  {
+   "q": "Which spice was called “black gold”?",
+   "o": [
+    "Black pepper",
+    "Chilli",
+    "Saffron"
+   ],
+   "a": 0,
+   "e": "From the Malabar coast."
+  },
+  {
+   "q": "Where did chilli originally come from?",
+   "o": [
+    "The Americas",
+    "China",
+    "Egypt"
+   ],
+   "a": 0,
+   "e": "Brought by the Portuguese."
+  },
+  {
+   "q": "Which was a great ancient pepper port in Kerala?",
+   "o": [
+    "Muziris",
+    "Lothal",
+    "Kannauj"
+   ],
+   "a": 0,
+   "e": "Muziris traded with Rome."
+  }
+ ],
+ "id": "pakashastra-4",
+ "subject": "pakashastra",
+ "part": 4
+}

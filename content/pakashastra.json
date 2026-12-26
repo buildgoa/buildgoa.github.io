@@ -1,0 +1,121 @@
+{
+ "title": "Pakashastra",
+ "dv": "पाकशास्त्र",
+ "mins": 6,
+ "intro": [
+  "Pakashastra is the science and art of cooking. Paka means cooking, and cooking is one of the 64 kalas. Indian texts treat food as medicine, culture and devotion all at once.",
+  "The Pakadarpana is a Sanskrit cookery text named after King Nala, the great cook of the Mahabharata. Later works include the food chapters of King Someshvara’s Manasollasa (12th century), the Kshemakutuhala (16th century) and the Bhojana Kutuhala of Raghunatha (17th century)."
+ ],
+ "ideas": [
+  {
+   "t": "Famous cooks of the epics",
+   "b": "King Nala was a master cook, and Bhima worked as the royal cook Ballava while the Pandavas hid in King Virata’s palace."
+  },
+  {
+   "t": "Food as medicine",
+   "b": "Ayurveda teaches that food should suit your body, the season and the time of day."
+  },
+  {
+   "t": "Six tastes",
+   "b": "A balanced meal includes sweet, sour, salty, pungent, bitter and astringent tastes."
+  },
+  {
+   "t": "Kitchen science",
+   "b": "Fermenting, sprouting, tempering and preserving are chemistry and biology you can eat."
+  },
+  {
+   "t": "Many kitchens",
+   "b": "Every region, from Goa to Kashmir, has its own grains, spices and festival foods."
+  },
+  {
+   "t": "Respect for food",
+   "b": "Anna (food) is honoured: share it, do not waste it, and thank those who grew and cooked it."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "Old books on cooking",
+  "items": [
+   {
+    "t": "Pakadarpana",
+    "s": "named after King Nala",
+    "c": "Pakadarpana: named after King Nala.",
+    "d": ""
+   },
+   {
+    "t": "Manasollasa",
+    "s": "King Someshvara, 12th century",
+    "c": "Manasollasa: King Someshvara, 12th century.",
+    "d": ""
+   },
+   {
+    "t": "Kshemakutuhala",
+    "s": "16th century",
+    "c": "Kshemakutuhala: 16th century.",
+    "d": ""
+   },
+   {
+    "t": "Bhojana Kutuhala",
+    "s": "Raghunatha, 17th century",
+    "c": "Bhojana Kutuhala: Raghunatha, 17th century.",
+    "d": ""
+   }
+  ],
+  "end": "For centuries, Indians wrote down how to cook well and eat wisely."
+ },
+ "example": {
+  "t": "A thali is a lesson",
+  "b": "A traditional thali has rice or roti, dal, a vegetable, curd, a pickle, a little sweet and something bitter or astringent. Without any chart, it covers the six tastes and most of what the body needs."
+ },
+ "try": {
+  "t": "Taste map",
+  "b": "At your next meal, list each dish and write which of the six tastes it has. Did your meal have all six? Which taste was missing?"
+ },
+ "quiz": [
+  {
+   "q": "What does paka mean?",
+   "o": [
+    "Cooking",
+    "Painting",
+    "Sailing"
+   ],
+   "a": 0,
+   "e": "Paka means cooking or cooked food."
+  },
+  {
+   "q": "Which text on cooking is named after King Nala?",
+   "o": [
+    "Pakadarpana",
+    "Rasaratnakara",
+    "Chitrasutra"
+   ],
+   "a": 0,
+   "e": "The ‘mirror of cooking’."
+  },
+  {
+   "q": "What name did Bhima use as a cook in Virata’s palace?",
+   "o": [
+    "Ballava",
+    "Brihannala",
+    "Kanka"
+   ],
+   "a": 0,
+   "e": "Ballava, the royal cook."
+  }
+ ],
+ "deeper": [
+  {
+   "t": "Manasollasa",
+   "b": "A 12th-century encyclopaedia by the Chalukya king Someshvara III, with long chapters on food and drink."
+  },
+  {
+   "t": "Lokopakara",
+   "b": "A Kannada work of 1025 CE by Chavundaraya with recipes and practical knowledge."
+  },
+  {
+   "t": "Cook with an elder",
+   "b": "Ask a grandparent for one family recipe and write it down exactly, with the story behind it."
+  }
+ ],
+ "id": "pakashastra"
+}

@@ -1,0 +1,99 @@
+{
+ "title": "Vrikshayurveda today",
+ "intro": [
+  "Today scientists and farmers are taking a fresh look at Vrikshayurveda. Universities test the old recipes, and many farmers use them in natural and organic farming.",
+  "The goal is not to throw away modern science, but to combine it with old wisdom that is cheap, local and kind to the soil."
+ ],
+ "ideas": [
+  {
+   "t": "Testing old recipes",
+   "b": "Agricultural universities have studied plant-based kunapajala and found it can improve the growth of some crops."
+  },
+  {
+   "t": "Organic farming",
+   "b": "In 2016 Sikkim became India’s first state to farm fully organically, without chemical fertilisers or pesticides."
+  },
+  {
+   "t": "Seed keepers",
+   "b": "Farmers and groups across India save native seeds of rice, millets and vegetables that suit local weather."
+  },
+  {
+   "t": "The kitchen garden",
+   "b": "A small garden at home or school can grow herbs and vegetables using compost, neem and careful watering."
+  }
+ ],
+ "anim": {
+  "type": "timeline",
+  "title": "From old texts to new farms",
+  "items": [
+   {
+    "y": "Arthashastra",
+    "t": "The word appears",
+    "c": "Kautilya’s Arthashastra mentions Vrikshayurveda."
+   },
+   {
+    "y": "6th century",
+    "t": "Brihat Samhita",
+    "c": "Varahamihira writes a chapter on the care of trees."
+   },
+   {
+    "y": "About 1000 CE",
+    "t": "Surapala",
+    "c": "Surapala writes the best-known Vrikshayurveda text."
+   },
+   {
+    "y": "2016",
+    "t": "Organic Sikkim",
+    "c": "Sikkim becomes a fully organic farming state."
+   },
+   {
+    "y": "Today",
+    "t": "Science meets tradition",
+    "c": "Scientists test the old recipes on modern farms."
+   }
+  ]
+ },
+ "example": {
+  "t": "A school garden",
+  "b": "A school in Goa starts a garden: students test the soil, compost the canteen waste, soak seeds before sowing and spray neem water on pests. By the monsoon they are eating their own spinach and okra."
+ },
+ "try": {
+  "t": "Plan your garden",
+  "b": "Draw a small garden plan for your home or school: where the sun falls, where water drains, where the compost goes, and which five plants you would grow."
+ },
+ "quiz": [
+  {
+   "q": "Which state became India’s first fully organic farming state?",
+   "o": [
+    "Sikkim",
+    "Punjab",
+    "Goa"
+   ],
+   "a": 0,
+   "e": "Sikkim, in 2016."
+  },
+  {
+   "q": "Why do farmers save native seeds?",
+   "o": [
+    "They suit local weather and soil",
+    "They are prettier",
+    "They never need water"
+   ],
+   "a": 0,
+   "e": "Native seeds are adapted locally."
+  },
+  {
+   "q": "What is the goal of using Vrikshayurveda today?",
+   "o": [
+    "Combine old wisdom with modern science",
+    "Stop all science",
+    "Grow only one crop"
+   ],
+   "a": 0,
+   "e": "Both together."
+  }
+ ],
+ "id": "vrikshayurveda-8",
+ "subject": "vrikshayurveda",
+ "part": 8
+}

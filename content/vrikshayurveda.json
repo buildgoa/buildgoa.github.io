@@ -1,0 +1,127 @@
+{
+ "title": "Vrikshayurveda",
+ "dv": "वृक्षायुर्वेद",
+ "mins": 6,
+ "intro": [
+  "Vrikshayurveda means “the Ayurveda of trees”. It is the traditional Indian science of growing healthy plants: choosing land, treating seeds, watering, feeding and even healing sick trees. Kautilya’s Arthashastra already uses the word, and Varahamihira’s Brihat Samhita (6th century) gives it a whole chapter.",
+  "The best-known text is the Vrikshayurveda of Surapala, written around 1000 CE. Farmers’ wisdom also appears in Krishi-Parashara, a text on farming and rain. Together they show that our ancestors watched plants as closely as a vaidya watches a patient."
+ ],
+ "ideas": [
+  {
+   "t": "Plants are living beings",
+   "b": "Indian thinkers held that plants feel, grow, fall ill and recover. So they are cared for like patients, not just used like things."
+  },
+  {
+   "t": "Bhumi: the right land",
+   "b": "Surapala sorts land into dry (jangala), marshy (anupa) and balanced (sadharana), and says which plants suit each."
+  },
+  {
+   "t": "Bija: treating seeds",
+   "b": "Seeds were soaked, smeared and dried with milk, ghee, honey or cow dung before sowing, to help them sprout strongly."
+  },
+  {
+   "t": "Feeding plants",
+   "b": "Liquid plant foods, such as the fermented kunapajala, fed the soil long before chemical fertiliser existed."
+  },
+  {
+   "t": "Healing plants",
+   "b": "Sick trees were diagnosed with the three doshas (vata, pitta and kapha) and treated with pastes, smoke and special waters."
+  },
+  {
+   "t": "Trees as wealth",
+   "b": "Planting trees, wells and gardens was praised as one of the greatest good deeds a person could do."
+  }
+ ],
+ "anim": {
+  "type": "tiles",
+  "title": "The care of a plant",
+  "items": [
+   {
+    "t": "Bhumi",
+    "s": "choose the land",
+    "c": "Bhumi: choose the land.",
+    "d": ""
+   },
+   {
+    "t": "Bija",
+    "s": "treat the seed",
+    "c": "Bija: treat the seed.",
+    "d": ""
+   },
+   {
+    "t": "Jala",
+    "s": "water wisely",
+    "c": "Jala: water wisely.",
+    "d": ""
+   },
+   {
+    "t": "Poshana",
+    "s": "feed the soil",
+    "c": "Poshana: feed the soil.",
+    "d": ""
+   },
+   {
+    "t": "Chikitsa",
+    "s": "heal the sick tree",
+    "c": "Chikitsa: heal the sick tree.",
+    "d": ""
+   }
+  ],
+  "end": "From soil to fruit, Vrikshayurveda cares for a plant at every stage of life."
+ },
+ "example": {
+  "t": "A mango tree that would not fruit",
+  "b": "A farmer’s mango tree flowers but drops its fruit. A Vrikshayurveda teacher would check the soil, the watering and the season, look for signs of a dosha imbalance, and then feed and treat the tree, just as a vaidya treats a person."
+ },
+ "try": {
+  "t": "Grow two seeds",
+  "b": "Soak five green gram (moong) seeds overnight in water and keep five dry. Sow all ten in two pots. Which pot sprouts first and grows stronger? Write down what you see each day."
+ },
+ "quiz": [
+  {
+   "q": "What does Vrikshayurveda mean?",
+   "o": [
+    "The Ayurveda of trees",
+    "The science of stars",
+    "The art of painting"
+   ],
+   "a": 0,
+   "e": "Vriksha means tree; Ayurveda is the science of life."
+  },
+  {
+   "q": "Who wrote the best-known Vrikshayurveda text?",
+   "o": [
+    "Surapala",
+    "Kalidasa",
+    "Panini"
+   ],
+   "a": 0,
+   "e": "Surapala, around 1000 CE."
+  },
+  {
+   "q": "Which text on farming and rain is linked to the sage Parashara?",
+   "o": [
+    "Krishi-Parashara",
+    "Natyashastra",
+    "Ashtadhyayi"
+   ],
+   "a": 0,
+   "e": "Krishi-Parashara is about farming and weather."
+  }
+ ],
+ "deeper": [
+  {
+   "t": "Brihat Samhita",
+   "b": "Varahamihira’s great encyclopaedia has a chapter on Vrikshayurveda and another on finding underground water."
+  },
+  {
+   "t": "Upavana Vinoda",
+   "b": "A medieval text on making gardens and groves, part of Sharngadhara’s collection."
+  },
+  {
+   "t": "Ask a farmer",
+   "b": "Talk to a farmer or gardener near you. What old methods do they still use for seeds, soil or pests?"
+  }
+ ],
+ "id": "vrikshayurveda"
+}

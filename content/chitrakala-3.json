@@ -1,0 +1,105 @@
+{
+ "title": "The murals of Ajanta",
+ "intro": [
+  "The Ajanta caves in Maharashtra were carved into a horseshoe-shaped cliff from about the 2nd century BCE to the 5th century CE. Their walls are covered with paintings of Buddhist stories, the Jatakas.",
+  "Ajanta is a UNESCO World Heritage Site, and its paintings are among the finest ancient murals anywhere in the world."
+ ],
+ "ideas": [
+  {
+   "t": "How they were painted",
+   "b": "The rock was coated with a mix of mud, plant fibre and lime, then painted when dry with colours mixed with glue. This is called tempera on plaster."
+  },
+  {
+   "t": "Padmapani",
+   "b": "In Cave 1, the bodhisattva Padmapani holds a lotus, his eyes lowered in gentle compassion. It is one of the most famous paintings in India."
+  },
+  {
+   "t": "Stories on walls",
+   "b": "The Jatakas tell of the Buddha’s earlier lives, full of kings, animals, palaces and ships."
+  },
+  {
+   "t": "A ship that sailed again",
+   "b": "A ship painted at Ajanta inspired INSV Kaundinya, a stitched ship that sailed from Porbandar to Muscat in 2025–26."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "Making an Ajanta mural",
+  "items": [
+   {
+    "t": "Rock wall",
+    "s": "the cave surface",
+    "c": "Start with the rough rock wall.",
+    "d": ""
+   },
+   {
+    "t": "Mud and fibre",
+    "s": "a rough layer",
+    "c": "Cover it with mud mixed with plant fibre.",
+    "d": ""
+   },
+   {
+    "t": "Lime coat",
+    "s": "a smooth white skin",
+    "c": "Add a thin coat of lime.",
+    "d": ""
+   },
+   {
+    "t": "Outline",
+    "s": "red ochre lines",
+    "c": "Draw the outline in red ochre.",
+    "d": ""
+   },
+   {
+    "t": "Colour",
+    "s": "pigments in glue",
+    "c": "Fill in the colours mixed with glue.",
+    "d": ""
+   }
+  ],
+  "end": "Layer by layer, a rock wall became a story."
+ },
+ "example": {
+  "t": "Painting in the dark",
+  "b": "Ajanta’s caves are dim. Painters may have used mirrors or polished metal to reflect sunlight inside, and lamps. Imagine painting such fine detail in such low light."
+ },
+ "try": {
+  "t": "Earth colours",
+  "b": "Collect three different coloured soils or rub coloured stones on rough paper. Mix each with a little water and gum or flour paste. Paint a small picture using only earth colours."
+ },
+ "quiz": [
+  {
+   "q": "In which state are the Ajanta caves?",
+   "o": [
+    "Maharashtra",
+    "Goa",
+    "Kerala"
+   ],
+   "a": 0,
+   "e": "Near Aurangabad (Chhatrapati Sambhajinagar)."
+  },
+  {
+   "q": "Ajanta’s paintings mostly tell which stories?",
+   "o": [
+    "The Jatakas",
+    "The Panchatantra",
+    "The Puranas"
+   ],
+   "a": 0,
+   "e": "Stories of the Buddha’s past lives."
+  },
+  {
+   "q": "Which modern ship was inspired by an Ajanta painting?",
+   "o": [
+    "INSV Kaundinya",
+    "INS Vikrant",
+    "Titanic"
+   ],
+   "a": 0,
+   "e": "It sailed to Muscat."
+  }
+ ],
+ "id": "chitrakala-3",
+ "subject": "chitrakala",
+ "part": 3
+}

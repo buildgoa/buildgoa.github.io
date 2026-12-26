@@ -1,0 +1,105 @@
+{
+ "title": "Distilling scents: the attar of Kannauj",
+ "intro": [
+  "Distillation means heating a liquid until it becomes vapour, then cooling the vapour so it turns back into liquid somewhere else. It separates things that boil at different temperatures.",
+  "In Kannauj, Uttar Pradesh, perfumers still make attar by an old method called deg-bhapka, almost unchanged for centuries."
+ ],
+ "ideas": [
+  {
+   "t": "The deg",
+   "b": "A big copper pot filled with flowers, such as rose or jasmine, and water, sealed with clay and heated over a wood fire."
+  },
+  {
+   "t": "The bamboo pipe",
+   "b": "Fragrant steam rises and travels through a bamboo pipe to a second vessel."
+  },
+  {
+   "t": "The bhapka",
+   "b": "The receiving copper flask sits in cool water and holds sandalwood oil. The steam cools, and the oil soaks up the scent."
+  },
+  {
+   "t": "Mitti attar",
+   "b": "One famous attar captures the smell of first rain by distilling baked earth from the region."
+  }
+ ],
+ "anim": {
+  "type": "flow",
+  "title": "The deg-bhapka method",
+  "items": [
+   {
+    "t": "Deg",
+    "s": "flowers and water heated",
+    "c": "Flowers and water are heated in the copper deg.",
+    "d": ""
+   },
+   {
+    "t": "Steam",
+    "s": "carries the scent",
+    "c": "Fragrant steam rises.",
+    "d": ""
+   },
+   {
+    "t": "Bamboo pipe",
+    "s": "the bridge",
+    "c": "It travels through a bamboo pipe.",
+    "d": ""
+   },
+   {
+    "t": "Bhapka",
+    "s": "cooled in water",
+    "c": "In the bhapka, cooled in water, it turns back to liquid.",
+    "d": ""
+   },
+   {
+    "t": "Attar",
+    "s": "scent held in sandalwood oil",
+    "c": "Sandalwood oil holds the scent: attar.",
+    "d": ""
+   }
+  ],
+  "end": "Heat to lift, cool to catch: that is distillation."
+ },
+ "example": {
+  "t": "Zinc and scent, one idea",
+  "b": "At Zawar in Rajasthan, zinc was made by turning it to vapour and cooling it below the furnace. Perfume makers in Kannauj also turn things to vapour and catch them as they cool. Same science, two crafts."
+ },
+ "try": {
+  "t": "Catch the steam",
+  "b": "With an adult, boil water in a pot and hold a cold steel plate above it (use oven gloves). Watch drops form on the plate. That is condensation, half of distillation."
+ },
+ "quiz": [
+  {
+   "q": "What is the deg in attar making?",
+   "o": [
+    "The copper pot that is heated",
+    "The flower",
+    "The final perfume"
+   ],
+   "a": 0,
+   "e": "The deg holds flowers and water."
+  },
+  {
+   "q": "What oil in the bhapka catches the scent?",
+   "o": [
+    "Sandalwood oil",
+    "Coconut oil",
+    "Mustard oil"
+   ],
+   "a": 0,
+   "e": "Sandalwood oil is the traditional base."
+  },
+  {
+   "q": "Which town is famous for attar?",
+   "o": [
+    "Kannauj",
+    "Pune",
+    "Panaji"
+   ],
+   "a": 0,
+   "e": "Kannauj in Uttar Pradesh."
+  }
+ ],
+ "id": "rasashastra-3",
+ "subject": "rasashastra",
+ "part": 3
+}
