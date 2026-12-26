@@ -1092,7 +1092,7 @@ let nxList=null;async function nxFill(el){const b=el.querySelector('#pjNx');if(!
   const f=nxList.find(x=>x.d>=t);if(!f)return;const days=Math.round((Date.parse(f.d)-Date.parse(t))/864e5),dt=new Date(f.d+'T00:00:00Z');
   const when=days===0?'today':days===1?'tomorrow':`in ${days} days`,ds=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   b.innerHTML=`<div><b>${esc(f.i)} ${days===0?'Today':'Next festival'}: ${esc(f.n)}</b> <span class="note">${ds} · ${when}</span>${f.a?`<p class="pjnxa">${esc(f.a)}</p>`:''}<p class="pjnxb"><a class="ghost sm" href="/festivals/${f.s}/">Learn more →</a><button type="button" class="ghost sm" id="pjNxG">🖼️ Greeting</button></p></div>`;b.hidden=false;
-  b.querySelector('#pjNxG').onclick=async e=>{const bt=e.currentTarget;try{if(!window.VVGreet)await pjScript('js/greet.js?v=3');VVGreet.share({slug:f.s,name:f.n,icon:f.i,date:dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},bt)}catch(x){toast('Could not make the greeting just now.')}}}catch(e){}}
+  b.querySelector('#pjNxG').onclick=async e=>{const bt=e.currentTarget;try{if(!window.VVGreet)await pjScript('js/greet.js?v=4');VVGreet.share({slug:f.s,name:f.n,icon:f.i,date:dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},bt)}catch(x){toast('Could not make the greeting just now.')}}}catch(e){}}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
  const wire=()=>{const me=box.querySelector('#pjMe'),hm=box.querySelector('#pjHome');
   if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -1175,7 +1175,7 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
  rdBody.querySelector('#pjIcs').onclick=e=>pjIcs(e.currentTarget,L);
  rdBody.querySelector('#pjPr').onclick=()=>pjPrint(L,ks,fd);
  rdBody.querySelectorAll('[data-gr]').forEach(b=>b.onclick=async()=>{const t=b.dataset.gr,ic=t.split(' ')[0],nm=t.slice(ic.length+1),d=+b.dataset.gd;
-  try{if(!window.VVGreet)await pjScript('js/greet.js?v=3');VVGreet.share({slug:pjSlug(t),name:nm,icon:ic,date:new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},b)}catch(e){toast('Could not make the greeting just now.')}});
+  try{if(!window.VVGreet)await pjScript('js/greet.js?v=4');VVGreet.share({slug:pjSlug(t),name:nm,icon:ic,date:new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},b)}catch(e){toast('Could not make the greeting just now.')}});
  remindPanel(rdBody.querySelector('#pjRem'));if(pjM.toRem){pjM.toRem=0;setTimeout(()=>{const r=rdBody.querySelector('#pjRem');r&&r.scrollIntoView({behavior:'smooth',block:'center'})},200)}
  const me=rdBody.querySelector('#pjMe2'),hm=rdBody.querySelector('#pjHome2');
  if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
