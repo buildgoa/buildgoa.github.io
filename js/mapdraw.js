@@ -42,10 +42,16 @@
   const RANK = { motorway: 9, trunk: 9, primary: 8, secondary: 7, tertiary: 6, unclassified: 5, residential: 4, living_street: 4, service: 2, track: 1, path: 0, footway: 0 };
 
   async function getJSON(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error('map ' + r.status); return r.json(); }
+  const NM = new Map(); let nmLast = 0, nmQ = Promise.resolve();
+  function nomi(url) { // OpenStreetMap's place finder allows about one request a second: queue, remember, retry once
+    if (NM.has(url)) return NM.get(url);
+    const p = nmQ = nmQ.catch(() => { }).then(async () => { for (let k = 0; k < 2; k++) { const wait = 1150 - (Date.now() - nmLast); if (wait > 0) await new Promise(r => setTimeout(r, wait)); nmLast = Date.now();
+      try { return await getJSON(url, { headers: { Accept: 'application/json' } }) } catch (e) { if (k) throw e; await new Promise(r => setTimeout(r, 1800)) } } });
+    NM.set(url, p); p.catch(() => NM.delete(url)); return p }
 
   async function find(place) {
     const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=en&viewbox=68,37,98,6&bounded=0&q=' + encodeURIComponent(place);
-    const j = await getJSON(u, { headers: { Accept: 'application/json' } });
+    const j = await nomi(u);
     if (!j.length) return null;
     const p = j[0], bb = p.boundingbox.map(Number); // s, n, w, e
     const a = p.address || {};
@@ -235,8 +241,8 @@ ${leg.join('')}
 
   /* ---------- locator map: the whole taluka / district / city, with one place marked ---------- */
   async function overpass(q) {
-    const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']; let err;
-    for (const h of hosts) { try { return await getJSON(h, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }) } catch (e) { err = e } }
+    const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter']; let err;
+    for (let i = 0; i < hosts.length; i++) { if (i === 2) await new Promise(r => setTimeout(r, 2500)); try { return await getJSON(hosts[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }) } catch (e) { err = e } }
     throw err;
   }
   function rings(members) { // stitch the outer ways of a boundary into closed rings
@@ -490,21 +496,22 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
       if (GOVT.test(t)) { const base = parseSpec(spec); label = 'Government ' + label.toLowerCase();
         spec = base.map(a => a.map(c => c.join('')).join(';')).flatMap(a => [a + ';operator:type~^(government|public|state)$', a + ';name~(govt|government|g\\.p\\.s|zilla|municipal|sarkari|सरकारी|शासकीय)', a + ';operator~(government|directorate|zilla|municipal|panchayat|department)']).join(' | ') }
       else if (PRIV.test(t)) { const base = parseSpec(spec); label = 'Private ' + label.toLowerCase(); spec = base.map(a => a.map(c => c.join('')).join(';')).flatMap(a => [a + ';operator:type=private', a + ';name~private']).join(' | ') }
-      return { kind: 'find', spec, label, within: near ? '' : within, near, nearX };
+      return { kind: 'find', spec, label, within: near ? '' : within, near, nearX, admin: /\b(taluka|taluk|tehsil|tahsil|mandal|district|county|state|province|borough|municipality|ward)\b|तालुक|जिल्ह|जिले|ज़िले|तालुका/i.test(t) };
     }
     return { kind: 'place', place: t.trim(), within };
   }
 
-  async function resolveArea(within, nearX) {
+  async function resolveArea(within, nearX, admin) {
     const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=en&viewbox=68,37,98,6&bounded=0&q=' + encodeURIComponent(within);
-    const j = await getJSON(u, { headers: { Accept: 'application/json' } }); if (!j.length) return null;
+    const j = await nomi(u); if (!j.length) return null;
     const p = j[0], a = p.address || {}, P = await find(within) || { lat: +p.lat, lon: +p.lon, name: p.name, sub: '', cc: a.country_code || '', word: '' };
     if (!nearX && p.osm_type === 'relation' && /boundary|place/.test(p.category || p.class || '')) {
       const g = await overpass(`[out:json][timeout:40];rel(${p.osm_id});out geom;`), rel = (g.elements || [])[0];
       if (rel && rel.bounds) { const b = rel.bounds, k = Math.cos(+p.lat * Math.PI / 180);
         return { P, A: { id: rel.id, name: (rel.tags && (rel.tags['name:en'] || rel.tags.name)) || p.name, lvl: +(rel.tags && rel.tags.admin_level) || 0, b, span: Math.max((b.maxlat - b.minlat) * 110540, (b.maxlon - b.minlon) * k * 111320), rings: rings(rel.members || []) } } } }
-    if (!nearX) { const A = await area(P, within); if (A && A.rings.length) return { P, A } }
-    return { P, A: circleArea(P.lat, P.lon, nearX ? 3000 : 5000, (nearX ? 'near ' : '') + P.name) };
+    const kind = p.addresstype || p.type || '', R = { neighbourhood: 1200, quarter: 1500, suburb: 1800, hamlet: 1500, village: 2500, locality: 1500, town: 4000, city: 7000, municipality: 6000 }[kind];
+    if (!nearX && (admin || !R)) { const A = await area(P, within); if (A && A.rings.length) return { P, A } }
+    return { P, A: circleArea(P.lat, P.lon, nearX ? 3000 : (R || 4000), (nearX ? 'near ' : '') + P.name + (nearX ? '' : ' area')) };
   }
   function circleArea(lat, lon, r, name) {
     const k = Math.cos(lat * Math.PI / 180), ring = []; for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI; ring.push([lon + Math.cos(a) * r / (111320 * k), lat + Math.sin(a) * r / 110540]) }
@@ -519,7 +526,7 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
       const pos = await new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 }) : no());
       P = { lat: pos.coords.latitude, lon: pos.coords.longitude, name: 'You', sub: '', cc: '', word: '' }; A = circleArea(P.lat, P.lon, 3000, 'near you') }
     else { if (!q.within) { body.innerHTML = '<p class="mdst">Please say where, for example “schools in Ponda taluka” or “ATMs near Panjim”.</p>'; return }
-      st('Finding ' + q.within + ' on the map…'); const r = await resolveArea(q.within, q.nearX);
+      st('Finding ' + q.within + ' on the map…'); const r = await resolveArea(q.within, q.nearX, q.admin);
       if (!r) { body.innerHTML = `<p class="mdst">I could not find “${esc(q.within)}” on the map. Try adding the district, state or country.</p>`; return } ({ P, A } = r) }
     if (A.span > 400000) { body.innerHTML = `<p class="mdst">“${esc(A.name)}” is too big to list every place. Please choose a district, taluka, town or city.</p>`; return }
     const alts = parseSpec(q.spec); if (!alts.length) { body.innerHTML = '<p class="mdst">I could not understand what to look for.</p>'; return }
@@ -539,7 +546,8 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
     st('Drawing your map…');
     const svg = drawLoc(P, A, AJ, { items, label: q.label, title: q.label, sub: '' }), nm = q.label + ' in ' + A.name;
     const rows = items.map((it, n) => `<li><a href="https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lon}" target="_blank" rel="noopener"><b>${n + 1}</b> ${esc(it.name || '(name not recorded)')}</a></li>`).join('');
-    body.innerHTML = `<p class="mdsum"><b>${items.length}</b> ${esc(q.label.toLowerCase())} found in ${esc(A.name)}</p><div class="mdmap">${svg}</div>
+    const thin = items.length < 8 && A.span > 8000;
+    body.innerHTML = `<p class="mdsum"><b>${items.length}</b> ${esc(q.label.toLowerCase())} found in ${esc(A.name)}</p>${thin ? `<p class="mdwarn">⚠️ Only ${items.length} ${items.length === 1 ? 'is' : 'are'} recorded on OpenStreetMap for this area, so this list is probably incomplete. Please do not treat it as a full official list.</p>` : ''}<div class="mdmap">${svg}</div>
       <div class="mdact"><button type="button" data-a="png">⬇️ Download picture</button><button type="button" data-a="pr">🖨️ Print / Save PDF</button><button type="button" data-a="csv">📊 Download list (Excel)</button><a href="${gq}" target="_blank" rel="noopener">📍 Google Maps</a></div>
       <ol class="mdlist">${rows}</ol>
       <p class="mdnote">Drawn only from real OpenStreetMap data, nothing guessed. Only places that someone has added to OpenStreetMap appear, so some may be missing. Anyone can add them free at <a href="https://www.openstreetmap.org/#map=13/${P.lat}/${P.lon}" target="_blank" rel="noopener">openstreetmap.org</a>.</p>`;
@@ -555,7 +563,7 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
     const body = v.querySelector('.mdbody'), st = m => { const p = body.querySelector('.mdst'); if (p) p.textContent = m };
     const full = q.within && !new RegExp(q.within.split(',')[0], 'i').test(q.place) ? q.place + ', ' + q.within : q.place;
     const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&polygon_geojson=1&polygon_threshold=0.00005&accept-language=en&viewbox=68,37,98,6&bounded=0&q=' + encodeURIComponent(full);
-    const j = await getJSON(u, { headers: { Accept: 'application/json' } });
+    const j = await nomi(u);
     const g = j[0] && j[0].geojson, poly = g && g.type === 'Polygon' ? g.coordinates : g && g.type === 'MultiPolygon' ? g.coordinates.flat() : null;
     if (!poly) { v.remove(); return open(full, { within: q.within || '', mode: 'loc', note: `${q.place.replace(/\b\w/g, c => c.toUpperCase())}’s own boundary is not recorded on OpenStreetMap yet, so its location is marked instead. Anyone can add the boundary free at openstreetmap.org.` }) }
     const P = await find(full); st('Finding the bigger area around it…');
@@ -570,7 +578,7 @@ ${polyPath ? `<path d="${polyPath}" fill="#c0392b" fill-opacity=".28" stroke="#c
 
   async function ask(text, spec) { // spec from Vina: {find, label, in} | {outline, in} | {mark, in} | {draw}
     let q;
-    if (spec && spec.find) q = { kind: 'find', spec: spec.find, label: spec.label || 'Places', within: spec.in || '', near: /near me/i.test(spec.in || ''), nearX: /^near /i.test(spec.in || '') };
+    if (spec && spec.find) q = { kind: 'find', spec: spec.find, label: spec.label || 'Places', within: spec.in || '', near: /near me/i.test(spec.in || ''), nearX: /^near /i.test(spec.in || ''), admin: /\b(taluka|taluk|tehsil|mandal|district|county|state|province|borough|municipality|ward)\b/i.test(spec.in || '') };
     else if (spec && spec.outline) q = { kind: 'outline', place: spec.outline, within: spec.in || '' };
     else q = parseAsk(text);
     if (q.nearX) q.within = q.within.replace(/^near\s+/i, '');
