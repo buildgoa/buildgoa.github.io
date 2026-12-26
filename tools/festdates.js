@@ -35,7 +35,8 @@ home.res.forEach(({ f, o, date }) => {
   e.dates.push({ date, masa: (o.masa.adhika ? 'Adhika ' : '') + o.masa.en, tithi: def[3] === 'sun' ? 'Sun enters Makara' : tName(ix), sunrise: o.rise.toISOString(), sunset: o.set.toISOString(), span: def[3] === 'sun' ? null : span(ix, +o.rise + 6 * 36e5), sankranti: def[3] === 'sun' ? sankr(o) : null, differs: diff });
 });
 require('fs').writeFileSync(__dirname + '/../data/festivals.json', JSON.stringify(out, null, 1));
-// a small list for the home page's "next festival" line
-const up = []; Object.entries(out).forEach(([k, v]) => v.dates.forEach(d => up.push({ s: k, n: v.name.replace(/ \(.*\)$/, ''), i: v.icon, d: d.date }))); up.sort((a, b) => a.d < b.d ? -1 : 1);
+// a small list for the home page's "next festival" line, with the first sentence about each festival
+const TX = require('../content/festivals.json');
+const up = []; Object.entries(out).forEach(([k, v]) => v.dates.forEach(d => up.push({ s: k, n: v.name.replace(/ \(.*\)$/, ''), i: v.icon, d: d.date, a: ((TX[k] || {}).what || '').split(/(?<=\.)\s/)[0] }))); up.sort((a, b) => a.d < b.d ? -1 : 1);
 require('fs').writeFileSync(__dirname + '/../data/upcoming.json', JSON.stringify(up));
 console.log(Object.values(out).map(x => x.name + ': ' + x.dates.map(d => d.date).join(', ')).join('\n'));

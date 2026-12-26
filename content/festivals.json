@@ -5,7 +5,21 @@
   "what": "Makar Sankranti is the day the Sun enters Makara (Capricorn) and begins its northward journey, Uttarayana. Unlike most festivals it follows the Sun, not the Moon, so it nearly always falls on 14 or 15 January.",
   "how": "People take an early bath, offer prayers to Surya, give to charity and share sweets made of sesame and jaggery. In Maharashtra friends exchange tilgul saying 'tilgul ghya, god god bola' (take this sweet and speak sweetly); the same season is Pongal in Tamil Nadu, Uttarayan with kites in Gujarat and Lohri and Bihu in the north and east.",
   "goa": "In Goa married women exchange haldi-kumkum and offer 'vaan' (small gifts of grain, sugarcane and sweets in clay pots) to each other and at temples during the Sankranti days.",
-  "wish": "Tilgul ghya, god god bola! Happy Makar Sankranti."
+  "wish": "Tilgul ghya, god god bola! Happy Makar Sankranti.",
+  "lang": {
+   "mr": {
+    "n": "मकर संक्रांत",
+    "w": "तिळगूळ घ्या, गोड गोड बोला! मकर संक्रांतीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "संक्रांत",
+    "w": "संक्रांतीचीं परबीं!"
+   },
+   "hi": {
+    "n": "मकर संक्रांति",
+    "w": "मकर संक्रांति की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "gudi-padwa": {
   "t": "Gudi Padwa",
@@ -13,7 +27,21 @@
   "what": "Gudi Padwa marks the start of the Hindu lunar new year on the first day of Chaitra. In Karnataka, Andhra Pradesh and Telangana the same day is Ugadi, and in Goa it is called Sanvsar Padvo.",
   "how": "Families raise a gudi at the door: a bamboo staff topped with a bright cloth, neem and mango leaves, a flower garland and an upturned copper or silver pot. The day often begins with a little neem and jaggery, a reminder that the year will bring both bitter and sweet.",
   "goa": "In Goan homes the new year almanac (panchang) is read aloud, and many people start new work or buy something new on this day.",
-  "wish": "Wishing you a happy and prosperous new year!"
+  "wish": "Wishing you a happy and prosperous new year!",
+  "lang": {
+   "mr": {
+    "n": "गुढीपाडवा",
+    "w": "गुढीपाडव्याच्या आणि नववर्षाच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "संवसार पाडवो",
+    "w": "संवसार पाडव्याचीं परबीं!"
+   },
+   "hi": {
+    "n": "गुड़ी पड़वा और नव संवत्सर",
+    "w": "गुड़ी पड़वा और नव संवत्सर की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "ram-navami": {
   "t": "Ram Navami",
@@ -21,7 +49,21 @@
   "what": "Ram Navami celebrates the birth of Shri Rama, the hero of the Ramayana, on the ninth day of the bright half of Chaitra.",
   "how": "Temples hold the birth celebration at midday, the time Rama is said to have been born. Families read or listen to the Ramayana, sing bhajans and share panakam (a jaggery drink) and kosambari.",
   "goa": "",
-  "wish": "May Shri Rama bless your home with truth and courage."
+  "wish": "May Shri Rama bless your home with truth and courage.",
+  "lang": {
+   "mr": {
+    "n": "राम नवमी",
+    "w": "जय श्री राम! रामनवमीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "राम नवमी",
+    "w": "जय श्री राम! रामनवमीचीं परबीं!"
+   },
+   "hi": {
+    "n": "राम नवमी",
+    "w": "जय श्री राम! राम नवमी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "hanuman-jayanti": {
   "t": "Hanuman Jayanti",
@@ -29,7 +71,21 @@
   "what": "Hanuman Jayanti celebrates the birth of Hanuman, Rama's devoted friend and helper, on the full moon of Chaitra in western and northern India.",
   "how": "Devotees visit Hanuman temples early in the morning, recite the Hanuman Chalisa and offer sindoor and oil. Many keep a fast until the morning puja.",
   "goa": "",
-  "wish": "May Hanuman give you strength and devotion."
+  "wish": "May Hanuman give you strength and devotion.",
+  "lang": {
+   "mr": {
+    "n": "हनुमान जयंती",
+    "w": "जय बजरंगबली! हनुमान जयंतीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "हनुमान जयंती",
+    "w": "जय बजरंगबली! हनुमान जयंतीचीं परबीं!"
+   },
+   "hi": {
+    "n": "हनुमान जयंती",
+    "w": "जय बजरंगबली! हनुमान जयंती की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "akshaya-tritiya": {
   "t": "Akshaya Tritiya",
@@ -37,7 +93,21 @@
   "what": "Akshaya Tritiya, on the third day of the bright half of Vaishakha, is thought of as a day whose good deeds never wear out (akshaya means unending).",
   "how": "People begin new ventures, give to charity and buy gold or new things. It is also remembered as the day the Treta Yuga began and the birthday of Parashurama.",
   "goa": "",
-  "wish": "May every good deed today grow without end."
+  "wish": "May every good deed today grow without end.",
+  "lang": {
+   "mr": {
+    "n": "अक्षय्य तृतीया",
+    "w": "अक्षय्य तृतीयेच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "अक्षय तृतीया",
+    "w": "अक्षय तृतीयेचीं परबीं!"
+   },
+   "hi": {
+    "n": "अक्षय तृतीया",
+    "w": "अक्षय तृतीया की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "ashadhi-ekadashi": {
   "t": "Ashadhi Ekadashi",
@@ -45,7 +115,21 @@
   "what": "Ashadhi Ekadashi, also called Devshayani Ekadashi, falls on the eleventh day of the bright half of Ashadha. It is said that Vishnu begins his four-month rest (Chaturmas) on this day.",
   "how": "Lakhs of warkaris walk for weeks to Pandharpur to meet Vitthal on this day, singing abhangs of Dnyaneshwar and Tukaram. At home many people fast and visit a Vitthal or Vishnu temple.",
   "goa": "",
-  "wish": "Jai Jai Ram Krishna Hari! Vitthal Vitthal!"
+  "wish": "Jai Jai Ram Krishna Hari! Vitthal Vitthal!",
+  "lang": {
+   "mr": {
+    "n": "आषाढी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! आषाढी एकादशीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "आषाढी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! आषाढी एकादशीचीं परबीं!"
+   },
+   "hi": {
+    "n": "देवशयनी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! देवशयनी एकादशी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "guru-purnima": {
   "t": "Guru Purnima",
@@ -53,7 +137,21 @@
   "what": "Guru Purnima, on the full moon of Ashadha, is the day to thank our teachers. It is also called Vyasa Purnima, after Maharshi Vyasa, who arranged the Vedas and wrote the Mahabharata.",
   "how": "Students honour their gurus with flowers and a small gift, and many touch the feet of parents and elders. For a gurukul it is one of the most important days of the year.",
   "goa": "",
-  "wish": "Gratitude to every teacher who lit our path."
+  "wish": "Gratitude to every teacher who lit our path.",
+  "lang": {
+   "mr": {
+    "n": "गुरुपौर्णिमा",
+    "w": "गुरुपौर्णिमेच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "गुरुपुनव",
+    "w": "गुरुपुनवेचीं परबीं!"
+   },
+   "hi": {
+    "n": "गुरु पूर्णिमा",
+    "w": "गुरु पूर्णिमा की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "nag-panchami": {
   "t": "Nag Panchami",
@@ -61,7 +159,21 @@
   "what": "Nag Panchami, on the fifth day of the bright half of Shravana, honours snakes, which protect the fields by keeping rats away.",
   "how": "Families draw or make clay images of nagas and offer milk, flowers and turmeric. Many avoid digging or ploughing on this day, out of respect for snakes living in the earth.",
   "goa": "In Goa, clay nag images are made at home or bought, and special sweets such as patoleo (rice cakes steamed in turmeric leaves) are prepared.",
-  "wish": "Wishing you and your family a happy Nag Panchami."
+  "wish": "Wishing you and your family a happy Nag Panchami.",
+  "lang": {
+   "mr": {
+    "n": "नागपंचमी",
+    "w": "नागपंचमीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "नागपंचमी",
+    "w": "नागपंचमीचीं परबीं!"
+   },
+   "hi": {
+    "n": "नाग पंचमी",
+    "w": "नाग पंचमी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "raksha-bandhan": {
   "t": "Raksha Bandhan",
@@ -69,7 +181,21 @@
   "what": "Raksha Bandhan, on the full moon of Shravana, celebrates the bond between brothers and sisters.",
   "how": "Sisters tie a rakhi on their brothers' wrists and pray for their wellbeing, and brothers promise to stand by them. On the west coast the same full moon is Narali Purnima, when coconuts are offered to the sea.",
   "goa": "Fishing communities in Goa offer a coconut to the sea on Narali Purnima, praying for a safe fishing season.",
-  "wish": "Happy Raksha Bandhan to every brother and sister!"
+  "wish": "Happy Raksha Bandhan to every brother and sister!",
+  "lang": {
+   "mr": {
+    "n": "रक्षाबंधन",
+    "w": "रक्षाबंधनाच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "राखी पुनव",
+    "w": "राखी पुनवेचीं परबीं!"
+   },
+   "hi": {
+    "n": "रक्षाबंधन",
+    "w": "रक्षाबंधन की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "krishna-janmashtami": {
   "t": "Krishna Janmashtami",
@@ -77,7 +203,21 @@
   "what": "Janmashtami celebrates the birth of Shri Krishna at midnight on the eighth day of the dark half of Shravana (Bhadrapada in the north Indian reckoning).",
   "how": "Devotees fast during the day, sing bhajans and celebrate the birth at midnight. The next day, in Maharashtra and Goa, teams form human pyramids to break the dahi handi, a pot of curd hung high up.",
   "goa": "Goa celebrates Gokulashtami with bhajans at midnight and dahi handi the next day.",
-  "wish": "Happy Janmashtami! May Krishna fill your life with joy."
+  "wish": "Happy Janmashtami! May Krishna fill your life with joy.",
+  "lang": {
+   "mr": {
+    "n": "गोकुळाष्टमी",
+    "w": "गोकुळाष्टमीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "गोकुळाष्टमी",
+    "w": "गोकुळाष्टमीचीं परबीं!"
+   },
+   "hi": {
+    "n": "श्री कृष्ण जन्माष्टमी",
+    "w": "श्री कृष्ण जन्माष्टमी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "ganesh-chaturthi": {
   "t": "Ganesh Chaturthi",
@@ -85,7 +225,21 @@
   "what": "Ganesh Chaturthi, on the fourth day of the bright half of Bhadrapada, welcomes Shri Ganesha, the remover of obstacles and the lord of beginnings.",
   "how": "Families bring home a clay Ganesha, install him at midday, the time preferred for the puja, and offer modak, durva grass and red flowers. He stays for one and a half, five, seven or ten days before the visarjan.",
   "goa": "Chavath is Goa's biggest family festival. Homes build a matoli (a canopy of fruits and leaves from the forest), relatives gather in the ancestral house, and the visarjan is done in a well, river or the sea.",
-  "wish": "Ganpati Bappa Morya! May Shri Ganesha remove every obstacle."
+  "wish": "Ganpati Bappa Morya! May Shri Ganesha remove every obstacle.",
+  "lang": {
+   "mr": {
+    "n": "गणेश चतुर्थी",
+    "w": "गणपती बाप्पा मोरया! गणेश चतुर्थीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "चवथ",
+    "w": "गणपती बाप्पा मोरया! चवथीचीं परबीं!"
+   },
+   "hi": {
+    "n": "गणेश चतुर्थी",
+    "w": "गणपति बप्पा मोरया! गणेश चतुर्थी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "anant-chaturdashi": {
   "t": "Anant Chaturdashi",
@@ -93,7 +247,21 @@
   "what": "Anant Chaturdashi, on the fourteenth day of the bright half of Bhadrapada, is the last day of the ten-day Ganesh festival and also a day to worship Vishnu as Ananta.",
   "how": "Public and family Ganeshas that stayed for ten days are taken for visarjan in large processions. Some families tie the anant sutra, a fourteen-knotted thread, for protection.",
   "goa": "",
-  "wish": "Ganpati Bappa Morya, pudhchya varshi lavkar ya!"
+  "wish": "Ganpati Bappa Morya, pudhchya varshi lavkar ya!",
+  "lang": {
+   "mr": {
+    "n": "अनंत चतुर्दशी",
+    "w": "गणपती बाप्पा मोरया! अनंत चतुर्दशीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "अनंत चतुर्दशी",
+    "w": "गणपती बाप्पा मोरया! अनंत चतुर्दशीचीं परबीं!"
+   },
+   "hi": {
+    "n": "अनंत चतुर्दशी",
+    "w": "गणपति बप्पा मोरया! अनंत चतुर्दशी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "navaratri-begins": {
   "t": "Navaratri",
@@ -101,7 +269,21 @@
   "what": "Sharad Navaratri, beginning on the first day of the bright half of Ashwin, is nine nights of worship of the Divine Mother in her forms as Durga, Lakshmi and Saraswati.",
   "how": "On the first day a kalash is set up with sown grains (ghatasthapana). Over the nine nights people fast, sing, dance garba and dandiya, and worship young girls as the Goddess. The festival ends with Dussehra.",
   "goa": "Many Goan temples hold a nightly 'makhar' or 'zatra' during Navaratri, with the deity carried in a decorated swing.",
-  "wish": "May the Divine Mother bless you through the nine nights."
+  "wish": "May the Divine Mother bless you through the nine nights.",
+  "lang": {
+   "mr": {
+    "n": "नवरात्रोत्सव",
+    "w": "नवरात्रोत्सवाच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "नवरात्र",
+    "w": "नवरात्रीचीं परबीं!"
+   },
+   "hi": {
+    "n": "नवरात्रि",
+    "w": "नवरात्रि की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "dussehra": {
   "t": "Dussehra (Vijayadashami)",
@@ -109,7 +291,21 @@
   "what": "Dussehra, on the tenth day of the bright half of Ashwin, celebrates the victory of good over evil: Rama's victory over Ravana and Durga's over Mahishasura.",
   "how": "In many places effigies of Ravana are burnt. In Maharashtra and Goa people exchange apta leaves as 'gold', worship their tools, books and vehicles (ayudha puja), and children often begin learning on this day (vidyarambha).",
   "goa": "",
-  "wish": "Happy Dussehra! May good always win over evil."
+  "wish": "Happy Dussehra! May good always win over evil.",
+  "lang": {
+   "mr": {
+    "n": "दसरा",
+    "w": "दसऱ्याच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "दसरो",
+    "w": "दसऱ्याचीं परबीं!"
+   },
+   "hi": {
+    "n": "विजयादशमी",
+    "w": "विजयादशमी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "narak-chaturdashi": {
   "t": "Narak Chaturdashi",
@@ -117,7 +313,21 @@
   "what": "Narak Chaturdashi, the day before Lakshmi Puja, remembers Krishna's victory over the demon Narakasura. It is the first big day of Diwali in the west of India.",
   "how": "People wake before dawn for a special oil bath (abhyanga snan) with ubtan, burst crackers and enjoy faral, the Diwali sweets and snacks.",
   "goa": "In Goa this is the main Diwali day. Villages build huge Narakasura effigies, carry them through the streets at night and burn them before dawn.",
-  "wish": "Happy Diwali! May light win over darkness."
+  "wish": "Happy Diwali! May light win over darkness.",
+  "lang": {
+   "mr": {
+    "n": "नरक चतुर्दशी",
+    "w": "दिवाळीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "नरक चतुर्दशी",
+    "w": "दिवाळेचीं परबीं!"
+   },
+   "hi": {
+    "n": "दीपावली",
+    "w": "दीपावली की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "lakshmi-puja": {
   "t": "Lakshmi Puja (Diwali)",
@@ -125,7 +335,21 @@
   "what": "Lakshmi Puja on the Amavasya of Ashwin (Kartika in the north) is the heart of Diwali, when Goddess Lakshmi, the giver of wealth and wellbeing, is welcomed into every home.",
   "how": "Homes are cleaned, lit with diyas and decorated with rangoli. The puja is done in the evening (pradosh), when the new moon is in the sky, and shops open new account books.",
   "goa": "",
-  "wish": "Happy Diwali! May Lakshmi bless your home."
+  "wish": "Happy Diwali! May Lakshmi bless your home.",
+  "lang": {
+   "mr": {
+    "n": "लक्ष्मीपूजन",
+    "w": "दिवाळीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "लक्ष्मीपूजन",
+    "w": "दिवाळेचीं परबीं!"
+   },
+   "hi": {
+    "n": "दीपावली",
+    "w": "दीपावली की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "bali-pratipada": {
   "t": "Bali Pratipada (Diwali Padwa)",
@@ -133,7 +357,21 @@
   "what": "Bali Pratipada, the first day of Kartika, remembers the generous king Bali. In Maharashtra and Goa it is also Diwali Padwa, and in the north the day of Govardhan Puja.",
   "how": "Wives do aarti of their husbands and receive a gift, cows are honoured, and many businesses start their new year.",
   "goa": "In many Goan villages cattle are bathed, decorated and honoured on this day.",
-  "wish": "Happy Diwali Padwa and a joyful new year!"
+  "wish": "Happy Diwali Padwa and a joyful new year!",
+  "lang": {
+   "mr": {
+    "n": "दिवाळी पाडवा",
+    "w": "दिवाळी पाडव्याच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "बलिप्रतिपदा",
+    "w": "पाडव्याचीं परबीं!"
+   },
+   "hi": {
+    "n": "गोवर्धन पूजा",
+    "w": "गोवर्धन पूजा की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "bhau-beej": {
   "t": "Bhau Beej",
@@ -141,7 +379,21 @@
   "what": "Bhau Beej (Bhai Dooj), on the second day of Kartika, closes the Diwali festival and celebrates brothers and sisters.",
   "how": "Sisters do aarti of their brothers, put a tilak and pray for their long life, and brothers give gifts in return. It is remembered as the day Yamuna fed her brother Yama.",
   "goa": "",
-  "wish": "Happy Bhau Beej to every brother and sister!"
+  "wish": "Happy Bhau Beej to every brother and sister!",
+  "lang": {
+   "mr": {
+    "n": "भाऊबीज",
+    "w": "भाऊबीजेच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "भाऊबीज",
+    "w": "भाऊबिजेचीं परबीं!"
+   },
+   "hi": {
+    "n": "भाई दूज",
+    "w": "भाई दूज की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "kartiki-ekadashi": {
   "t": "Kartiki Ekadashi",
@@ -149,7 +401,21 @@
   "what": "Kartiki Ekadashi, also called Prabodhini Ekadashi, is the day Vishnu is said to wake from his four-month rest, ending Chaturmas.",
   "how": "Warkaris gather again at Pandharpur, and many families fast and visit Vitthal or Vishnu temples. Weddings and other auspicious work begin again after this day.",
   "goa": "",
-  "wish": "Jai Jai Ram Krishna Hari! Happy Kartiki Ekadashi."
+  "wish": "Jai Jai Ram Krishna Hari! Happy Kartiki Ekadashi.",
+  "lang": {
+   "mr": {
+    "n": "कार्तिकी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! कार्तिकी एकादशीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "कार्तिकी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! कार्तिकी एकादशीचीं परबीं!"
+   },
+   "hi": {
+    "n": "देवउठनी एकादशी",
+    "w": "जय जय राम कृष्ण हरी! देवउठनी एकादशी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "tulsi-vivah": {
   "t": "Tulsi Vivah",
@@ -157,7 +423,21 @@
   "what": "Tulsi Vivah celebrates the symbolic wedding of the sacred tulsi plant with Vishnu (as Shaligram or Krishna), starting the wedding season.",
   "how": "The tulsi vrindavan in the courtyard is painted and decorated, sugarcane stalks are tied around it, and the wedding is held in the evening with mangalashtakas and sweets.",
   "goa": "In Goa Tulsi Vivah is a festival in its own right: every home decorates its tulsi vrindavan, often with a paper or bamboo canopy, and celebrates in the evening with family and neighbours.",
-  "wish": "Happy Tulsi Vivah! May your home be blessed."
+  "wish": "Happy Tulsi Vivah! May your home be blessed.",
+  "lang": {
+   "mr": {
+    "n": "तुळशी विवाह",
+    "w": "तुळशी विवाहाच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "तुळशीचें लग्न",
+    "w": "तुळशीच्या लग्नाचीं परबीं!"
+   },
+   "hi": {
+    "n": "तुलसी विवाह",
+    "w": "तुलसी विवाह की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "tripurari-purnima": {
   "t": "Tripurari Purnima (Dev Deepavali)",
@@ -165,7 +445,21 @@
   "what": "Tripurari Purnima, the full moon of Kartika, remembers Shiva's victory over the demon Tripurasura. It is also called Kartik Purnima and Dev Deepavali, the Diwali of the gods.",
   "how": "Temples and riverbanks are lit with hundreds of lamps, and the tall stone lamp towers (deepstambhas) outside temples are lit up.",
   "goa": "Goa's temples light their deepstambhas on this night, and in some places, such as Sanquelim, floating lamp boats (tripurari) are sent down the river.",
-  "wish": "May a thousand lamps light up your life."
+  "wish": "May a thousand lamps light up your life.",
+  "lang": {
+   "mr": {
+    "n": "त्रिपुरारी पौर्णिमा",
+    "w": "त्रिपुरारी पौर्णिमेच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "त्रिपुरारी पुनव",
+    "w": "त्रिपुरारी पुनवेचीं परबीं!"
+   },
+   "hi": {
+    "n": "देव दीपावली",
+    "w": "देव दीपावली की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "gita-jayanti": {
   "t": "Gita Jayanti",
@@ -173,7 +467,21 @@
   "what": "Gita Jayanti, on the eleventh day of the bright half of Margashirsha (Mokshada Ekadashi), is the day Krishna taught the Bhagavad Gita to Arjuna on the field of Kurukshetra.",
   "how": "People read or recite the Gita, often the whole eighteen chapters, and hold talks on its teachings. Many keep the Ekadashi fast.",
   "goa": "",
-  "wish": "May the wisdom of the Gita guide every step."
+  "wish": "May the wisdom of the Gita guide every step.",
+  "lang": {
+   "mr": {
+    "n": "गीता जयंती",
+    "w": "गीता जयंतीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "गीता जयंती",
+    "w": "गीता जयंतीचीं परबीं!"
+   },
+   "hi": {
+    "n": "गीता जयंती",
+    "w": "गीता जयंती की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "datta-jayanti": {
   "t": "Datta Jayanti",
@@ -181,7 +489,21 @@
   "what": "Datta Jayanti, on the full moon of Margashirsha, celebrates the birth of Shri Dattatreya, who brings together Brahma, Vishnu and Shiva and is honoured as a guru of gurus.",
   "how": "Devotees read the Guru Charitra, sing Datta bhajans and celebrate the birth in the evening at Datta temples.",
   "goa": "Datta temples in Goa, such as the Datta Mandir at Sanquelim, hold large celebrations on this day.",
-  "wish": "Shri Gurudev Datta! Happy Datta Jayanti."
+  "wish": "Shri Gurudev Datta! Happy Datta Jayanti.",
+  "lang": {
+   "mr": {
+    "n": "दत्त जयंती",
+    "w": "श्री गुरुदेव दत्त! दत्त जयंतीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "दत्त जयंती",
+    "w": "श्री गुरुदेव दत्त! दत्त जयंतीचीं परबीं!"
+   },
+   "hi": {
+    "n": "दत्तात्रेय जयंती",
+    "w": "श्री गुरुदेव दत्त! दत्तात्रेय जयंती की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "vasant-panchami": {
   "t": "Vasant Panchami",
@@ -189,7 +511,21 @@
   "what": "Vasant Panchami, on the fifth day of the bright half of Magha, welcomes spring and honours Goddess Saraswati, the goddess of learning, music and the arts.",
   "how": "Students place their books, pens and instruments before Saraswati, wear yellow and often write their first letters on this day.",
   "goa": "",
-  "wish": "May Saraswati bless you with learning and music."
+  "wish": "May Saraswati bless you with learning and music.",
+  "lang": {
+   "mr": {
+    "n": "वसंत पंचमी",
+    "w": "वसंत पंचमीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "वसंत पंचमी",
+    "w": "वसंत पंचमीचीं परबीं!"
+   },
+   "hi": {
+    "n": "वसंत पंचमी",
+    "w": "वसंत पंचमी की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "maha-shivaratri": {
   "t": "Maha Shivaratri",
@@ -197,7 +533,21 @@
   "what": "Maha Shivaratri, the great night of Shiva, falls on the fourteenth night of the dark half of Magha (Phalguna in the north). The midnight hours are kept for Shiva's worship.",
   "how": "Devotees fast, offer bel leaves, milk and water to the Shiva linga, chant 'Om Namah Shivaya' and stay awake through the night.",
   "goa": "",
-  "wish": "Om Namah Shivaya! Happy Maha Shivaratri."
+  "wish": "Om Namah Shivaya! Happy Maha Shivaratri.",
+  "lang": {
+   "mr": {
+    "n": "महाशिवरात्री",
+    "w": "ॐ नमः शिवाय! महाशिवरात्रीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "महाशिवरात्र",
+    "w": "ॐ नमः शिवाय! महाशिवरात्रीचीं परबीं!"
+   },
+   "hi": {
+    "n": "महाशिवरात्रि",
+    "w": "ॐ नमः शिवाय! महाशिवरात्रि की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "holika-dahan": {
   "t": "Holika Dahan",
@@ -205,7 +555,21 @@
   "what": "Holika Dahan, on the full moon of Phalguna, remembers how the young devotee Prahlad was saved from the fire while the demoness Holika burnt.",
   "how": "In the evening a bonfire is lit and people walk around it, offering coconuts and grain and praying that bad things in their lives burn away.",
   "goa": "",
-  "wish": "May the fire of Holika burn away all troubles."
+  "wish": "May the fire of Holika burn away all troubles.",
+  "lang": {
+   "mr": {
+    "n": "होलिका दहन",
+    "w": "होळीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "होळी",
+    "w": "होळीचीं परबीं!"
+   },
+   "hi": {
+    "n": "होलिका दहन",
+    "w": "होलिका दहन की हार्दिक शुभकामनाएँ!"
+   }
+  }
  },
  "holi-shigmo": {
   "t": "Holi and Shigmo",
@@ -213,6 +577,20 @@
   "what": "Holi, the day after Holika Dahan, is the festival of colours that welcomes spring.",
   "how": "Friends and families play with coloured powder and water, share sweets such as puran poli and gujiya, and forgive old quarrels.",
   "goa": "In Goa the spring festival is Shigmo: villages celebrate for days with dhol, folk dances such as ghode modni and fugdi, and big parades of colourful floats in the towns.",
-  "wish": "Happy Holi and Shigmo! A colourful spring to you."
+  "wish": "Happy Holi and Shigmo! A colourful spring to you.",
+  "lang": {
+   "mr": {
+    "n": "होळी आणि धुळवड",
+    "w": "होळी आणि धुळवडीच्या हार्दिक शुभेच्छा!"
+   },
+   "kok": {
+    "n": "शिगमो",
+    "w": "शिगम्याचीं परबीं!"
+   },
+   "hi": {
+    "n": "होली",
+    "w": "होली की हार्दिक शुभकामनाएँ!"
+   }
+  }
  }
 }

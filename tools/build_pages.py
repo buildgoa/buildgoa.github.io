@@ -91,7 +91,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
@@ -112,7 +112,7 @@ def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
 URLS = []
-for d in ['library', 'gita', 'subjects', 'stories', 'festivals']:
+for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi']:
     if os.path.isdir(d):
         for x in os.listdir(d):
             p = os.path.join(d, x)
@@ -333,10 +333,10 @@ for i, (k, v) in enumerate(upcoming):
 {f"<h2>In Goa</h2><p>{E(t['goa'])}</p>" if t['goa'] else ""}
 <h2>{E(t['t'])} dates up to 2029</h2>
 <div class="tw"><table><thead><tr><th>Date</th><th>Tithi and month</th><th>Tithi runs (IST)</th><th>Other cities</th></tr></thead><tbody>{''.join(frow(x) for x in v['dates'])}</tbody></table></div>
-<h2>How the date is worked out</h2><p>{E(rule)} Dates are worked out from the positions of the Sun and Moon for Panaji, Goa, and checked for Delhi, Mumbai, Kolkata, Chennai and Bengaluru{" (where a city differs, it is shown above)" if any_diff else ""}. Traditions and temples can differ, so for a vrat or ceremony please confirm with your family priest.</p>
+<h2>How the date is worked out</h2><p>{E(rule)}{f' <a href="../../tithi/{v["tithi"].split()[-1].lower()}/">What is {E(v["tithi"].split()[-1])}?</a>' if v['tithi'] else ''} Dates are worked out from the positions of the Sun and Moon for Panaji, Goa, and checked for Delhi, Mumbai, Kolkata, Chennai and Bengaluru{" (where a city differs, it is shown above)" if any_diff else ""}. Traditions and temples can differ, so for a vrat or ceremony please confirm with your family priest.</p>
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=1" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
+<script src="../../js/greet.js?v=2" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
 <p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)
@@ -348,6 +348,47 @@ page('festivals/', 'Hindu Festival Dates and Tithi Timings | Vidyavana',
      f"""<article class="lesson"><h1>Festival dates</h1><p>The next date of each festival, worked out from the Sun and Moon the traditional way and checked for six big Indian cities. Tap a festival for its tithi timings, its meaning and how it is celebrated.</p>
 <ul class="links">{rows}</ul>
 {cta("../#panchang-calendar", "📅 Open the panchang calendar", "Month view with every festival, Purnima, Amavasya and Ekadashi. Print it for your wall.")}</article>""", kind='CollectionPage')
+
+# ================= Tithis (text from content/tithis.json, dates from data/tithis.json via tools/tithidates.js) =================
+TT = json.load(open('content/tithis.json', encoding='utf-8'))
+TD = json.load(open('data/tithis.json', encoding='utf-8'))
+order = list(TT)
+for n, (k, t) in enumerate(TT.items()):
+    rows = ''.join(f'<tr><td><b>{dfmt(x["date"], False)}</b>{" <span class=note>(also " + dfmt(x["also"], False) + ")</span>" if x["also"] else ""}</td><td>{x["paksha"]} {E(t["t"])}, {E(x["masa"])}</td><td>{E(tfmt(x["span"][0]) + " to " + tfmt(x["span"][1]))}</td></tr>' for x in TD.get(k, []))
+    fl = ''.join(f'<li><a href="../../festivals/{f}/">{E(FT[f]["t"])}</a>{" · " + dfmt(FD[f]["dates"][0]["date"]) if FD.get(f, {}).get("dates") else ""}</li>' for f in t['fest'] if f in FT)
+    nx = (TD.get(k) or [None])[0]
+    nth = lambda n: f'{n}{"th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")}'
+    num = 'the full moon' if t['i'] == 14 else 'the new moon' if t['i'] == 29 else f'the {nth(t["i"] + 1)} day of each half'
+    title = f'{t["t"]} Tithi: Meaning, Deity and Next Dates | Vidyavana'
+    desc = clip(f'What {t["t"]} ({t["dv"]}) means, its deity and what people observe on it.' + (f' Next {t["t"]}: {dfmt(nx["date"])}.' if nx else '') + ' Dates and timings for the coming months.')
+    pv, nxk = order[n - 1], order[(n + 1) % len(order)]
+    body = f"""<article class="lesson">
+<p class="eyebrow">Tithi · {num}</p>
+<h1>{E(t['t'])} <span class="dv" lang="sa">{E(t['dv'])}</span></h1>
+{f'<p class="note">Also called {E(t["also"])}</p>' if t['also'] else ''}
+{f'<div class="callout"><p><b>Next {E(t["t"])}: {dfmt(nx["date"])}</b> ({nx["paksha"]}, {E(nx["masa"])})</p><p>Runs from <b>{E(tfmt(nx["span"][0]))}</b> to <b>{E(tfmt(nx["span"][1]))}</b> (Indian time).</p></div>' if nx else ''}
+<h2>What it means</h2><p>{E(t['mean'])}</p>
+<div class="ideas"><div><h3>Traditional deity</h3><p>{E(t['lord'])}</p></div><div><h3>Nature of the day</h3><p>{E(t['kind'])}</p></div></div>
+<h2>What people observe</h2><p>{E(t['obs'])}</p>
+{f'<h2>Festivals on {E(t["t"])}</h2><ul class="links">{fl}</ul>' if fl else ''}
+<h2>Coming {E(t['t'])} dates</h2>
+<div class="tw"><table><thead><tr><th>Day kept</th><th>Tithi and month</th><th>Runs (IST)</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="note">The day kept is the one whose sunrise falls inside the tithi, the usual rule (worked out for Panaji, Goa; most of India is the same). Some tithis cover two sunrises and some none, so a date can repeat or be skipped. Fasts like Ekadashi, Sankashti and Pradosh have their own rules about the time of day, so please confirm with your family priest.</p>
+{cta("../../#panchang-calendar", "📅 Open the panchang calendar", "See every tithi of the month for your own town, with festivals and fasts marked. Free and printable.")}
+<p class="pn"><a href="../{pv}/">← {E(TT[pv]['t'])}</a> · <a href="../">All tithis</a> · <a href="../{nxk}/">{E(TT[nxk]['t'])} →</a></p>
+</article>"""
+    page(f'tithi/{k}/', title, desc, [('Home', ''), ('Tithis', 'tithi/'), (t['t'], f'tithi/{k}/')], body)
+tl = ''.join(f'<li><a href="{k}/"><b>{E(t["t"])}</b> <span class="dv" lang="sa">{E(t["dv"])}</span></a> <span class="note">{E(t["lord"].split(",")[0].split(" (")[0])}</span></li>' for k, t in TT.items())
+page('tithi/', 'What Is a Tithi? All 16 Tithis Explained | Vidyavana',
+     'A tithi is a lunar day: the time the Moon takes to move 12 degrees ahead of the Sun. Learn the 15 tithis of each half of the month, Purnima and Amavasya, their deities and what people observe.',
+     [('Home', ''), ('Tithis', 'tithi/')],
+     f"""<article class="lesson"><h1>What is a tithi?</h1>
+<p>A <b>tithi</b> is a lunar day. Every month the Moon travels once around the sky, moving ahead of the Sun. Each time it gains another 12 degrees on the Sun, one tithi ends and the next begins, so a month has 30 tithis.</p>
+<p>The first 15 make the <b>Shukla paksha</b> (bright half), when the Moon grows from new to full and ends with <b>Purnima</b>. The next 15 make the <b>Krishna paksha</b> (dark half), when it shrinks again and ends with <b>Amavasya</b>. Because the Moon moves faster at some times than others, a tithi can last anywhere from about 19 to 26 hours, so it rarely matches our midnight-to-midnight day.</p>
+<p>Traditionally, the tithi running at <b>sunrise</b> gives its name to the whole day. Festivals and fasts then use their own time of day: midday for Ganesh Chaturthi, the evening for Pradosh and Lakshmi Puja, midnight for Janmashtami.</p>
+<h2>The tithis</h2><ul class="links">{tl}</ul>
+{cta("../#panchang-calendar", "📅 See today’s tithi", "The panchang calendar shows the tithi of every day, with its start and end time, for your own town.")}
+<p><a href="../festivals/">See all festival dates →</a></p></article>""", kind='CollectionPage')
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

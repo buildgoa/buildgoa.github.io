@@ -1,0 +1,2146 @@
+{
+ "pratipada": [
+  {
+   "date": "2027-01-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-07T20:24:18.782Z",
+    "2027-01-08T23:03:58.387Z"
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-22T12:17:14.459Z",
+    "2027-01-23T08:42:58.876Z"
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-06T15:56:01.397Z",
+    "2027-02-07T17:57:43.757Z"
+   ]
+  },
+  {
+   "date": "2027-02-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-20T23:23:30.634Z",
+    "2027-02-21T20:33:34.421Z"
+   ]
+  },
+  {
+   "date": "2027-03-09",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-08T09:29:23.428Z",
+    "2027-03-09T10:11:11.184Z"
+   ]
+  },
+  {
+   "date": "2027-03-23",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-22T10:43:41.503Z",
+    "2027-03-23T08:58:43.444Z"
+   ]
+  },
+  {
+   "date": "2027-04-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-06T23:51:04.954Z",
+    "2027-04-07T22:58:59.151Z"
+   ]
+  },
+  {
+   "date": "2027-04-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-20T22:27:05.401Z",
+    "2027-04-21T22:00:34.265Z"
+   ]
+  },
+  {
+   "date": "2027-05-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-06T10:58:33.678Z",
+    "2027-05-07T08:44:21.538Z"
+   ]
+  },
+  {
+   "date": "2027-05-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-20T10:58:58.409Z",
+    "2027-05-21T11:53:40.802Z"
+   ]
+  },
+  {
+   "date": "2027-06-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-04T19:40:16.423Z",
+    "2027-06-05T16:28:56.579Z"
+   ]
+  },
+  {
+   "date": "2027-06-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-19T00:44:18.568Z",
+    "2027-06-20T02:45:45.955Z"
+   ]
+  }
+ ],
+ "dwitiya": [
+  {
+   "date": "2027-01-09",
+   "also": "2027-01-10",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-08T23:03:58.387Z",
+    "2027-01-10T01:37:40.774Z"
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-23T08:42:58.876Z",
+    "2027-01-24T05:27:40.427Z"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-07T17:57:43.757Z",
+    "2027-02-08T19:36:52.244Z"
+   ]
+  },
+  {
+   "date": "2027-02-22",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-21T20:33:34.421Z",
+    "2027-02-22T18:09:23.045Z"
+   ]
+  },
+  {
+   "date": "2027-03-10",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-09T10:11:11.184Z",
+    "2027-03-10T10:23:15.748Z"
+   ]
+  },
+  {
+   "date": "2027-03-24",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-23T08:58:43.444Z",
+    "2027-03-24T07:44:36.296Z"
+   ]
+  },
+  {
+   "date": "2027-04-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-07T22:58:59.151Z",
+    "2027-04-08T21:40:34.923Z"
+   ]
+  },
+  {
+   "date": "2027-04-22",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-21T22:00:34.265Z",
+    "2027-04-22T22:07:24.983Z"
+   ]
+  },
+  {
+   "date": "2027-05-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-07T08:44:21.538Z",
+    "2027-05-08T06:13:13.170Z"
+   ]
+  },
+  {
+   "date": "2027-05-22",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-21T11:53:40.802Z",
+    "2027-05-22T13:18:32.915Z"
+   ]
+  },
+  {
+   "date": "2027-06-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-05T16:28:56.579Z",
+    "2027-06-06T13:11:16.615Z"
+   ]
+  },
+  {
+   "date": "2027-06-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-20T02:45:45.955Z",
+    "2027-06-21T05:05:38.492Z"
+   ]
+  }
+ ],
+ "tritiya": [
+  {
+   "date": "2026-12-26",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-25T17:56:24.406Z",
+    "2026-12-26T14:35:23.804Z"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-10T01:37:40.774Z",
+    "2027-01-11T03:58:45.399Z"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-24T05:27:40.427Z",
+    "2027-01-25T02:40:46.044Z"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-08T19:36:52.244Z",
+    "2027-02-09T20:50:12.242Z"
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-22T18:09:23.045Z",
+    "2027-02-23T16:19:19.059Z"
+   ]
+  },
+  {
+   "date": "2027-03-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-10T10:23:15.748Z",
+    "2027-03-11T10:07:50.840Z"
+   ]
+  },
+  {
+   "date": "2027-03-25",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-24T07:44:36.296Z",
+    "2027-03-25T07:08:02.288Z"
+   ]
+  },
+  {
+   "date": "2027-04-09",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-08T21:40:34.923Z",
+    "2027-04-09T20:02:20.170Z"
+   ]
+  },
+  {
+   "date": "2027-04-23",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-22T22:07:24.983Z",
+    "2027-04-23T22:51:05.792Z"
+   ]
+  },
+  {
+   "date": "2027-05-09",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-08T06:13:13.170Z",
+    "2027-05-09T03:33:39.565Z"
+   ]
+  },
+  {
+   "date": "2027-05-23",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-22T13:18:32.915Z",
+    "2027-05-23T15:12:04.884Z"
+   ]
+  },
+  {
+   "date": "2027-06-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-06T13:11:16.615Z",
+    "2027-06-07T09:56:22.205Z"
+   ]
+  }
+ ],
+ "chaturthi": [
+  {
+   "date": "2026-12-27",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-26T14:35:23.804Z",
+    "2026-12-27T11:43:35.267Z"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-11T03:58:45.399Z",
+    "2027-01-12T05:59:36.680Z"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-25T02:40:46.044Z",
+    "2027-01-26T00:30:34.213Z"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-09T20:50:12.242Z",
+    "2027-02-10T21:34:56.050Z"
+   ]
+  },
+  {
+   "date": "2027-02-24",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-23T16:19:19.059Z",
+    "2027-02-24T15:10:29.756Z"
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-11T10:07:50.840Z",
+    "2027-03-12T09:27:33.736Z"
+   ]
+  },
+  {
+   "date": "2027-03-26",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-25T07:08:02.288Z",
+    "2027-03-26T07:13:49.715Z"
+   ]
+  },
+  {
+   "date": "2027-04-10",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-09T20:02:20.170Z",
+    "2027-04-10T18:10:22.334Z"
+   ]
+  },
+  {
+   "date": "2027-04-24",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-23T22:51:05.792Z",
+    "2027-04-25T00:12:10.389Z"
+   ]
+  },
+  {
+   "date": "2027-05-10",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-09T03:33:39.565Z",
+    "2027-05-10T00:53:19.074Z"
+   ]
+  },
+  {
+   "date": "2027-05-24",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-23T15:12:04.884Z",
+    "2027-05-24T17:29:17.797Z"
+   ]
+  },
+  {
+   "date": "2027-06-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-07T09:56:22.205Z",
+    "2027-06-08T06:52:17.420Z"
+   ]
+  }
+ ],
+ "panchami": [
+  {
+   "date": "2026-12-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-27T11:43:35.267Z",
+    "2026-12-28T09:28:28.538Z"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-12T05:59:36.680Z",
+    "2027-01-13T07:32:12.038Z"
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-26T00:30:34.213Z",
+    "2027-01-26T23:03:39.087Z"
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-10T21:34:56.050Z",
+    "2027-02-11T21:48:41.174Z"
+   ]
+  },
+  {
+   "date": "2027-02-25",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-24T15:10:29.756Z",
+    "2027-02-25T14:47:53.735Z"
+   ]
+  },
+  {
+   "date": "2027-03-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-12T09:27:33.736Z",
+    "2027-03-13T08:24:57.446Z"
+   ]
+  },
+  {
+   "date": "2027-03-27",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-26T07:13:49.715Z",
+    "2027-03-27T08:03:44.266Z"
+   ]
+  },
+  {
+   "date": "2027-04-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-10T18:10:22.334Z",
+    "2027-04-11T16:09:58.281Z"
+   ]
+  },
+  {
+   "date": "2027-04-25",
+   "also": "2027-04-26",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-25T00:12:10.389Z",
+    "2027-04-26T02:07:06.469Z"
+   ]
+  },
+  {
+   "date": "2027-05-10",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-10T00:53:19.074Z",
+    "2027-05-10T22:18:32.781Z"
+   ]
+  },
+  {
+   "date": "2027-05-25",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-24T17:29:17.797Z",
+    "2027-05-25T20:01:12.091Z"
+   ]
+  },
+  {
+   "date": "2027-06-09",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-08T06:52:17.420Z",
+    "2027-06-09T04:05:45.722Z"
+   ]
+  }
+ ],
+ "shashthi": [
+  {
+   "date": "2026-12-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-28T09:28:28.538Z",
+    "2026-12-29T07:55:20.448Z"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-13T07:32:12.038Z",
+    "2027-01-14T08:28:57.070Z"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-26T23:03:39.087Z",
+    "2027-01-27T22:24:10.149Z"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-11T21:48:41.174Z",
+    "2027-02-12T21:29:43.243Z"
+   ]
+  },
+  {
+   "date": "2027-02-26",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-25T14:47:53.735Z",
+    "2027-02-26T15:13:25.014Z"
+   ]
+  },
+  {
+   "date": "2027-03-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-13T08:24:57.446Z",
+    "2027-03-14T07:02:18.015Z"
+   ]
+  },
+  {
+   "date": "2027-03-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-27T08:03:44.266Z",
+    "2027-03-28T09:35:20.404Z"
+   ]
+  },
+  {
+   "date": "2027-04-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-11T16:09:58.281Z",
+    "2027-04-12T14:05:17.848Z"
+   ]
+  },
+  {
+   "date": "2027-04-27",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-26T02:07:06.469Z",
+    "2027-04-27T04:27:37.551Z"
+   ]
+  },
+  {
+   "date": "2027-05-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-10T22:18:32.781Z",
+    "2027-05-11T19:54:10.208Z"
+   ]
+  },
+  {
+   "date": "2027-05-26",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-25T20:01:12.091Z",
+    "2027-05-26T22:35:12.202Z"
+   ]
+  },
+  {
+   "date": "2027-06-10",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-09T04:05:45.722Z",
+    "2027-06-10T01:41:56.932Z"
+   ]
+  }
+ ],
+ "saptami": [
+  {
+   "date": "2026-12-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-29T07:55:20.448Z",
+    "2026-12-30T07:06:51.469Z"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-14T08:28:57.070Z",
+    "2027-01-15T08:43:50.485Z"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-27T22:24:10.149Z",
+    "2027-01-28T22:33:13.534Z"
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-12T21:29:43.243Z",
+    "2027-02-13T20:37:10.428Z"
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-26T15:13:25.014Z",
+    "2027-02-27T16:25:04.214Z"
+   ]
+  },
+  {
+   "date": "2027-03-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-14T07:02:18.015Z",
+    "2027-03-15T05:21:36.910Z"
+   ]
+  },
+  {
+   "date": "2027-03-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-28T09:35:20.404Z",
+    "2027-03-29T11:41:24.705Z"
+   ]
+  },
+  {
+   "date": "2027-04-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-12T14:05:17.848Z",
+    "2027-04-13T11:59:21.695Z"
+   ]
+  },
+  {
+   "date": "2027-04-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-27T04:27:37.551Z",
+    "2027-04-28T07:01:03.472Z"
+   ]
+  },
+  {
+   "date": "2027-05-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-11T19:54:10.208Z",
+    "2027-05-12T17:43:26.432Z"
+   ]
+  },
+  {
+   "date": "2027-05-27",
+   "also": "2027-05-28",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-26T22:35:12.202Z",
+    "2027-05-28T00:56:34.024Z"
+   ]
+  },
+  {
+   "date": "2027-06-10",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-10T01:41:56.932Z",
+    "2027-06-10T23:44:23.008Z"
+   ]
+  }
+ ],
+ "ashtami": [
+  {
+   "date": "2026-12-31",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-30T07:06:51.469Z",
+    "2026-12-31T07:02:51.764Z"
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-15T08:43:50.485Z",
+    "2027-01-16T08:13:23.946Z"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-28T22:33:13.534Z",
+    "2027-01-29T23:28:29.327Z"
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-13T20:37:10.428Z",
+    "2027-02-14T19:11:27.456Z"
+   ]
+  },
+  {
+   "date": "2027-02-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-27T16:25:04.214Z",
+    "2027-02-28T18:16:29.549Z"
+   ]
+  },
+  {
+   "date": "2027-03-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-15T05:21:36.910Z",
+    "2027-03-16T03:24:47.817Z"
+   ]
+  },
+  {
+   "date": "2027-03-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-29T11:41:24.705Z",
+    "2027-03-30T14:10:11.838Z"
+   ]
+  },
+  {
+   "date": "2027-04-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-13T11:59:21.695Z",
+    "2027-04-14T09:54:12.722Z"
+   ]
+  },
+  {
+   "date": "2027-04-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-28T07:01:03.472Z",
+    "2027-04-29T09:31:52.122Z"
+   ]
+  },
+  {
+   "date": "2027-05-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-12T17:43:26.432Z",
+    "2027-05-13T15:48:17.764Z"
+   ]
+  },
+  {
+   "date": "2027-05-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-28T00:56:34.024Z",
+    "2027-05-29T02:50:40.313Z"
+   ]
+  },
+  {
+   "date": "2027-06-11",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-10T23:44:23.008Z",
+    "2027-06-11T22:14:59.918Z"
+   ]
+  }
+ ],
+ "navami": [
+  {
+   "date": "2027-01-01",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2026-12-31T07:02:51.764Z",
+    "2027-01-01T07:40:27.748Z"
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-16T08:13:23.946Z",
+    "2027-01-17T06:57:03.451Z"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-29T23:28:29.327Z",
+    "2027-01-31T01:04:09.074Z"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-14T19:11:27.456Z",
+    "2027-02-15T17:14:31.208Z"
+   ]
+  },
+  {
+   "date": "2027-03-01",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-02-28T18:16:29.549Z",
+    "2027-03-01T20:37:22.395Z"
+   ]
+  },
+  {
+   "date": "2027-03-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-16T03:24:47.817Z",
+    "2027-03-17T01:13:58.716Z"
+   ]
+  },
+  {
+   "date": "2027-03-31",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-30T14:10:11.838Z",
+    "2027-03-31T16:46:48.876Z"
+   ]
+  },
+  {
+   "date": "2027-04-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-14T09:54:12.722Z",
+    "2027-04-15T07:51:18.846Z"
+   ]
+  },
+  {
+   "date": "2027-04-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-29T09:31:52.122Z",
+    "2027-04-30T11:44:06.322Z"
+   ]
+  },
+  {
+   "date": "2027-05-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-13T15:48:17.764Z",
+    "2027-05-14T14:09:37.564Z"
+   ]
+  },
+  {
+   "date": "2027-05-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-29T02:50:40.313Z",
+    "2027-05-30T04:05:23.913Z"
+   ]
+  },
+  {
+   "date": "2027-06-12",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-11T22:14:59.918Z",
+    "2027-06-12T21:14:28.897Z"
+   ]
+  }
+ ],
+ "dashami": [
+  {
+   "date": "2027-01-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-01T07:40:27.748Z",
+    "2027-01-02T08:54:34.443Z"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-17T06:57:03.451Z",
+    "2027-01-18T04:57:27.003Z"
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "also": "2027-02-01",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-31T01:04:09.074Z",
+    "2027-02-01T03:11:37.650Z"
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-15T17:14:31.208Z",
+    "2027-02-16T14:49:47.460Z"
+   ]
+  },
+  {
+   "date": "2027-03-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-01T20:37:22.395Z",
+    "2027-03-02T23:14:41.236Z"
+   ]
+  },
+  {
+   "date": "2027-03-17",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-17T01:13:58.716Z",
+    "2027-03-17T22:51:46.346Z"
+   ]
+  },
+  {
+   "date": "2027-04-01",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-31T16:46:48.876Z",
+    "2027-04-01T19:15:32.774Z"
+   ]
+  },
+  {
+   "date": "2027-04-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-15T07:51:18.846Z",
+    "2027-04-16T05:52:02.991Z"
+   ]
+  },
+  {
+   "date": "2027-05-01",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-30T11:44:06.322Z",
+    "2027-05-01T13:24:03.620Z"
+   ]
+  },
+  {
+   "date": "2027-05-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-14T14:09:37.564Z",
+    "2027-05-15T12:47:56.174Z"
+   ]
+  },
+  {
+   "date": "2027-05-31",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-30T04:05:23.913Z",
+    "2027-05-31T04:32:53.157Z"
+   ]
+  },
+  {
+   "date": "2027-06-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-12T21:14:28.897Z",
+    "2027-06-13T20:42:33.536Z"
+   ]
+  }
+ ],
+ "ekadashi": [
+  {
+   "date": "2027-01-03",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-02T08:54:34.443Z",
+    "2027-01-03T10:38:43.448Z"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-18T04:57:27.003Z",
+    "2027-01-19T02:19:51.629Z"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-02-01T03:11:37.650Z",
+    "2027-02-02T05:40:39.006Z"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-16T14:49:47.460Z",
+    "2027-02-17T12:02:13.268Z"
+   ]
+  },
+  {
+   "date": "2027-03-03",
+   "also": "2027-03-04",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-02T23:14:41.236Z",
+    "2027-03-04T01:54:34.424Z"
+   ]
+  },
+  {
+   "date": "2027-03-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-17T22:51:46.346Z",
+    "2027-03-18T20:21:33.838Z"
+   ]
+  },
+  {
+   "date": "2027-04-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-04-01T19:15:32.774Z",
+    "2027-04-02T21:22:22.348Z"
+   ]
+  },
+  {
+   "date": "2027-04-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-16T05:52:02.991Z",
+    "2027-04-17T03:58:14.296Z"
+   ]
+  },
+  {
+   "date": "2027-05-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-05-01T13:24:03.620Z",
+    "2027-05-02T14:22:18.241Z"
+   ]
+  },
+  {
+   "date": "2027-05-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-15T12:47:56.174Z",
+    "2027-05-16T11:43:51.658Z"
+   ]
+  },
+  {
+   "date": "2027-06-01",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-31T04:32:53.157Z",
+    "2027-06-01T04:10:13.393Z"
+   ]
+  },
+  {
+   "date": "2027-06-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-13T20:42:33.536Z",
+    "2027-06-14T20:38:26.746Z"
+   ]
+  }
+ ],
+ "dwadashi": [
+  {
+   "date": "2027-01-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-03T10:38:43.448Z",
+    "2027-01-04T12:46:01.831Z"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-19T02:19:51.629Z",
+    "2027-01-19T23:11:43.050Z"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-02-02T05:40:39.006Z",
+    "2027-02-03T08:20:36.426Z"
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-17T12:02:13.268Z",
+    "2027-02-18T08:58:03.960Z"
+   ]
+  },
+  {
+   "date": "2027-03-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-04T01:54:34.424Z",
+    "2027-03-05T04:24:19.805Z"
+   ]
+  },
+  {
+   "date": "2027-03-19",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-18T20:21:33.838Z",
+    "2027-03-19T17:47:43.221Z"
+   ]
+  },
+  {
+   "date": "2027-04-03",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-04-02T21:22:22.348Z",
+    "2027-04-03T22:56:57.365Z"
+   ]
+  },
+  {
+   "date": "2027-04-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-17T03:58:14.296Z",
+    "2027-04-18T02:12:33.631Z"
+   ]
+  },
+  {
+   "date": "2027-05-03",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-05-02T14:22:18.241Z",
+    "2027-05-03T14:34:32.353Z"
+   ]
+  },
+  {
+   "date": "2027-05-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-16T11:43:51.658Z",
+    "2027-05-17T10:58:36.673Z"
+   ]
+  },
+  {
+   "date": "2027-06-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-06-01T04:10:13.393Z",
+    "2027-06-02T02:59:06.462Z"
+   ]
+  },
+  {
+   "date": "2027-06-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-14T20:38:26.746Z",
+    "2027-06-15T21:01:19.191Z"
+   ]
+  }
+ ],
+ "trayodashi": [
+  {
+   "date": "2027-01-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-04T12:46:01.831Z",
+    "2027-01-05T15:09:56.248Z"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-19T23:11:43.050Z",
+    "2027-01-20T19:41:56.201Z"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-02-03T08:20:36.426Z",
+    "2027-02-04T11:01:42.107Z"
+   ]
+  },
+  {
+   "date": "2027-02-19",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-18T08:58:03.960Z",
+    "2027-02-19T05:44:40.288Z"
+   ]
+  },
+  {
+   "date": "2027-03-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-05T04:24:19.805Z",
+    "2027-03-06T06:33:56.186Z"
+   ]
+  },
+  {
+   "date": "2027-03-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-19T17:47:43.221Z",
+    "2027-03-20T15:15:40.987Z"
+   ]
+  },
+  {
+   "date": "2027-04-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-04-03T22:56:57.365Z",
+    "2027-04-04T23:53:32.292Z"
+   ]
+  },
+  {
+   "date": "2027-04-18",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-18T02:12:33.631Z",
+    "2027-04-19T00:38:47.369Z"
+   ]
+  },
+  {
+   "date": "2027-05-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-05-03T14:34:32.353Z",
+    "2027-05-04T14:01:18.401Z"
+   ]
+  },
+  {
+   "date": "2027-05-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-17T10:58:36.673Z",
+    "2027-05-18T10:34:11.610Z"
+   ]
+  },
+  {
+   "date": "2027-06-03",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-06-02T02:59:06.462Z",
+    "2027-06-03T01:04:55.497Z"
+   ]
+  },
+  {
+   "date": "2027-06-16",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-15T21:01:19.191Z",
+    "2027-06-16T21:50:27.335Z"
+   ]
+  }
+ ],
+ "chaturdashi": [
+  {
+   "date": "2027-01-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-05T15:09:56.248Z",
+    "2027-01-06T17:44:30.743Z"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-20T19:41:56.201Z",
+    "2027-01-21T16:00:20.942Z"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-02-04T11:01:42.107Z",
+    "2027-02-05T13:35:40.729Z"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-19T05:44:40.288Z",
+    "2027-02-20T02:30:13.716Z"
+   ]
+  },
+  {
+   "date": "2027-03-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-06T06:33:56.186Z",
+    "2027-03-07T08:16:45.024Z"
+   ]
+  },
+  {
+   "date": "2027-03-21",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-20T15:15:40.987Z",
+    "2027-03-21T12:51:54.922Z"
+   ]
+  },
+  {
+   "date": "2027-04-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-04-04T23:53:32.292Z",
+    "2027-04-06T00:10:50.948Z"
+   ]
+  },
+  {
+   "date": "2027-04-19",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-19T00:38:47.369Z",
+    "2027-04-19T23:21:45.829Z"
+   ]
+  },
+  {
+   "date": "2027-05-05",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-05-04T14:01:18.401Z",
+    "2027-05-05T12:47:00.291Z"
+   ]
+  },
+  {
+   "date": "2027-05-19",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-18T10:34:11.610Z",
+    "2027-05-19T10:33:19.121Z"
+   ]
+  },
+  {
+   "date": "2027-06-03",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-06-03T01:04:55.497Z",
+    "2027-06-03T22:35:32.886Z"
+   ]
+  },
+  {
+   "date": "2027-06-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-16T21:50:27.335Z",
+    "2027-06-17T23:05:09.736Z"
+   ]
+  }
+ ],
+ "purnima": [
+  {
+   "date": "2027-01-22",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Pausha",
+   "span": [
+    "2027-01-21T16:00:20.942Z",
+    "2027-01-22T12:17:14.459Z"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "also": "",
+   "kshaya": true,
+   "paksha": "Shukla",
+   "masa": "Magha",
+   "span": [
+    "2027-02-20T02:30:13.716Z",
+    "2027-02-20T23:23:30.634Z"
+   ]
+  },
+  {
+   "date": "2027-03-22",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Phalguna",
+   "span": [
+    "2027-03-21T12:51:54.922Z",
+    "2027-03-22T10:43:41.503Z"
+   ]
+  },
+  {
+   "date": "2027-04-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Chaitra",
+   "span": [
+    "2027-04-19T23:21:45.829Z",
+    "2027-04-20T22:27:05.401Z"
+   ]
+  },
+  {
+   "date": "2027-05-20",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-05-19T10:33:19.121Z",
+    "2027-05-20T10:58:58.409Z"
+   ]
+  },
+  {
+   "date": "2027-06-18",
+   "also": "2027-06-19",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-06-17T23:05:09.736Z",
+    "2027-06-19T00:44:18.568Z"
+   ]
+  },
+  {
+   "date": "2027-07-18",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Ashadha",
+   "span": [
+    "2027-07-17T13:18:34.206Z",
+    "2027-07-18T15:44:52.220Z"
+   ]
+  },
+  {
+   "date": "2027-08-17",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Shravana",
+   "span": [
+    "2027-08-16T04:59:07.929Z",
+    "2027-08-17T07:28:35.982Z"
+   ]
+  },
+  {
+   "date": "2027-09-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Bhadrapada",
+   "span": [
+    "2027-09-14T21:18:29.923Z",
+    "2027-09-15T23:03:26.308Z"
+   ]
+  },
+  {
+   "date": "2027-10-15",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Ashwin",
+   "span": [
+    "2027-10-14T13:19:36.911Z",
+    "2027-10-15T13:46:52.851Z"
+   ]
+  },
+  {
+   "date": "2027-11-14",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Kartika",
+   "span": [
+    "2027-11-13T04:25:36.181Z",
+    "2027-11-14T03:25:46.004Z"
+   ]
+  },
+  {
+   "date": "2027-12-13",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Shukla",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-12-12T18:25:26.483Z",
+    "2027-12-13T16:08:40.589Z"
+   ]
+  }
+ ],
+ "amavasya": [
+  {
+   "date": "2027-01-07",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Margashirsha",
+   "span": [
+    "2027-01-06T17:44:30.743Z",
+    "2027-01-07T20:24:18.782Z"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Pausha",
+   "span": [
+    "2027-02-05T13:35:40.729Z",
+    "2027-02-06T15:56:01.397Z"
+   ]
+  },
+  {
+   "date": "2027-03-08",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Magha",
+   "span": [
+    "2027-03-07T08:16:45.024Z",
+    "2027-03-08T09:29:23.428Z"
+   ]
+  },
+  {
+   "date": "2027-04-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Phalguna",
+   "span": [
+    "2027-04-06T00:10:50.948Z",
+    "2027-04-06T23:51:04.954Z"
+   ]
+  },
+  {
+   "date": "2027-05-06",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Chaitra",
+   "span": [
+    "2027-05-05T12:47:00.291Z",
+    "2027-05-06T10:58:33.678Z"
+   ]
+  },
+  {
+   "date": "2027-06-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Vaishakha",
+   "span": [
+    "2027-06-03T22:35:32.886Z",
+    "2027-06-04T19:40:16.423Z"
+   ]
+  },
+  {
+   "date": "2027-07-04",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Jyeshtha",
+   "span": [
+    "2027-07-03T06:36:04.345Z",
+    "2027-07-04T03:01:59.333Z"
+   ]
+  },
+  {
+   "date": "2027-08-02",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Ashadha",
+   "span": [
+    "2027-08-01T13:50:27.674Z",
+    "2027-08-02T10:05:08.715Z"
+   ]
+  },
+  {
+   "date": "2027-08-31",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Shravana",
+   "span": [
+    "2027-08-30T21:11:38.688Z",
+    "2027-08-31T17:41:06.411Z"
+   ]
+  },
+  {
+   "date": "2027-09-30",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Bhadrapada",
+   "span": [
+    "2027-09-29T05:25:32.912Z",
+    "2027-09-30T02:35:58.305Z"
+   ]
+  },
+  {
+   "date": "2027-10-29",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Ashwin",
+   "span": [
+    "2027-10-28T15:18:26.968Z",
+    "2027-10-29T13:36:25.603Z"
+   ]
+  },
+  {
+   "date": "2027-11-28",
+   "also": "",
+   "kshaya": false,
+   "paksha": "Krishna",
+   "masa": "Kartika",
+   "span": [
+    "2027-11-27T03:37:26.582Z",
+    "2027-11-28T03:24:16.941Z"
+   ]
+  }
+ ]
+}
