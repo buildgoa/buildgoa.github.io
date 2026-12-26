@@ -44,15 +44,19 @@
   async function getJSON(url, opt) { const r = await fetch(url, opt); if (!r.ok) throw new Error('map ' + r.status); return r.json(); }
 
   async function find(place) {
-    const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&countrycodes=in&accept-language=en&q=' + encodeURIComponent(place);
+    const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&accept-language=en&viewbox=68,37,98,6&bounded=0&q=' + encodeURIComponent(place);
     const j = await getJSON(u, { headers: { Accept: 'application/json' } });
     if (!j.length) return null;
     const p = j[0], bb = p.boundingbox.map(Number); // s, n, w, e
     const a = p.address || {};
     const name = p.name || a.village || a.hamlet || a.suburb || a.town || a.city || place.split(',')[0];
-    const tal = a.county || a.subdistrict || ''; // districts are left out: OpenStreetMap sometimes has them wrong
-    return { lat: +p.lat, lon: +p.lon, bb, name,
-      sub: [tal && tal !== name ? tal + ' taluka' : '', a.state].filter(Boolean).join(', '),
+    const india = a.country_code === 'in', st = a.state || '';
+    const word = /Goa|Maharashtra|Gujarat|Karnataka/.test(st) ? 'taluka' : /Andhra|Telangana/.test(st) ? 'mandal' : /Tamil|Kerala/.test(st) ? 'taluk' : 'tehsil';
+    let tal = a.county || a.subdistrict || '';
+    if (india && tal && !/\b(taluka|taluk|tehsil|tahsil|mandal|block|subdivision)\b/i.test(tal)) tal += ' ' + word; // Indian districts are left out: OpenStreetMap sometimes has them wrong
+    if (!india) tal = a.city && a.city !== name ? a.city : (a.county || a.state_district || '');
+    return { lat: +p.lat, lon: +p.lon, bb, name, cc: a.country_code || '',
+      sub: [tal && tal.replace(/ (taluka|taluk|tehsil|mandal)$/, '') !== name ? tal : '', st, india ? '' : a.country].filter((v, i, z) => v && z.indexOf(v) === i).join(', '),
       kind: p.addresstype || p.type || '' };
   }
 
@@ -237,7 +241,7 @@ ${leg.join('')}
       if (saved && Date.now() - saved.t < 14 * 864e5) ({ P, J, half } = saved);
       else {
         P = await find(place);
-        if (!P) { body.innerHTML = `<p class="mdst">I could not find “${esc(place)}” on the map. Try adding the taluka or district, for example “Borim, Ponda, Goa”.</p>`; return }
+        if (!P) { body.innerHTML = `<p class="mdst">I could not find “${esc(place)}” on the map. Try adding the district, state or country, for example “Borim, Ponda, Goa”.</p>`; return }
         const [s, n, w, e] = P.bb, kk = Math.cos(P.lat * Math.PI / 180);
         const span = Math.max((n - s) * 110540, (e - w) * kk * 111320);
         if (span > 40000 || /^(country|state|state_district|county|region)$/.test(P.kind)) {
@@ -252,7 +256,7 @@ ${leg.join('')}
       const svg = draw(P, J, half), nm = 'Map of ' + P.name;
       const gm = `https://www.google.com/maps/search/?api=1&query=${P.lat},${P.lon}`, edit = `https://www.openstreetmap.org/#map=16/${P.lat}/${P.lon}`;
       body.innerHTML = `<div class="mdmap">${svg}</div><div class="mdact"><button type="button" data-a="png">⬇️ Download picture</button><button type="button" data-a="pr">🖨️ Print / Save PDF</button><a href="${gm}" target="_blank" rel="noopener">📍 Open in Google Maps</a></div>
-        <p class="mdnote">Drawn only from real OpenStreetMap data, nothing guessed. Missing a temple, school or shop? Anyone can add it free at <a href="${edit}" target="_blank" rel="noopener">openstreetmap.org</a>, a great class project.</p>`;
+        <p class="mdnote">Drawn only from real OpenStreetMap data, nothing guessed. Is a place missing? Anyone can add it free at <a href="${edit}" target="_blank" rel="noopener">openstreetmap.org</a>, and it appears on the next map.</p>`;
       body.querySelector('[data-a="png"]').onclick = () => toPng(svg, nm).catch(() => alert('Could not save the picture on this phone. Try Print / Save PDF.'));
       body.querySelector('[data-a="pr"]').onclick = () => printMap(svg, nm);
       try { window.vvStat && vvStat('mapdraw') } catch (e) { }
