@@ -1682,14 +1682,14 @@ body.rdopen .vmfab{bottom:calc(20px + env(safe-area-inset-bottom))}
  const fab=document.createElement('button');fab.type='button';fab.className='vmfab';fab.id='vmBtn';fab.setAttribute('aria-label','Ask '+NM+', the AI study friend');fab.innerHTML=ICON+`<span>Ask ${esc(NM)}</span>`;document.body.appendChild(fab);
  const sh=document.createElement('div');sh.id='vm';sh.className='sheet';sh.hidden=true;sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-label',NM+', AI study friend');sh.innerHTML='<div class="sheetIn" id="vmIn"></div>';document.body.appendChild(sh);
  const inn=sh.querySelector('#vmIn'),SK='vv2-vm';
- let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='',abortC=null;
+ let hist=[],busy=false,left=null,back=null,photo=null,rec=null,mode='',abortC=null,quote='';
  try{mode=localStorage.getItem('vv2-vm-mode')||''}catch(e){}
  // three ways to use Vina: Learn (tutor), Teach (teachers, adults only), Ask (general questions and tasks for anyone)
  const curMode=()=>{const g=grpNow();if(mode==='teach'&&g!=='a')return 'learn';return ['learn','teach','ask'].includes(mode)?mode:'ask'};
  const teachOn=()=>curMode()==='teach',askOn=()=>curMode()==='ask';
  try{hist=JSON.parse(sessionStorage.getItem(SK))||[]}catch(e){hist=[]}
  if(!hist.length){try{const g=JSON.parse(localStorage.getItem(SK+'-g')||'null');if(g&&g.d===new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10)&&Array.isArray(g.h))hist=g.h}catch(e){}}
- const save=()=>{const h=hist.filter(m=>!m.err&&!m.live).slice(-30).map(m=>({role:m.role,content:m.content,ph:m.ph?1:0,md:m.md||'',next:m.next||undefined,src:m.src||undefined}));try{sessionStorage.setItem(SK,JSON.stringify(h))}catch(e){}
+ const save=()=>{const h=hist.filter(m=>!m.err&&!m.live).slice(-30).map(m=>({role:m.role,content:m.content,ph:m.ph?1:0,md:m.md||'',next:m.next||undefined,src:m.src||undefined,q:m.q||undefined,qt:m.qt||undefined}));try{sessionStorage.setItem(SK,JSON.stringify(h))}catch(e){}
   try{if(!cloudMode)localStorage.setItem(SK+'-g',JSON.stringify({d:new Date(Date.now()+5.5*3600e3).toISOString().slice(0,10),h}));else localStorage.removeItem(SK+'-g')}catch(e){}};
  // saved chats: every chat of a signed-in learner is kept in Firestore (vmChats), so a teacher can open her paper again any time
  const CH='vmChats',KEEP=100;let cid='';try{cid=sessionStorage.getItem(SK+'-id')||''}catch(e){}
@@ -1802,7 +1802,7 @@ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{})
  function bubbles(){const L=[];if(!hist.length)L.push(`<div class="vmm a"><p>🙏 Namaste! I am ${esc(NM)}, the Vidyavana AI. Ask me anything: school homework in any subject (you can even send a photo of the question), writing a letter, general knowledge, or the Gita and the great stories of India.</p></div>`);
   if(!hist.length&&askOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Ask me anything, or give me a task: write a letter or email, explain something, plan a trip or a budget, compare options, summarise a long text, or solve a problem from your work. Add a photo if it helps.</p></div>`;
   if(!hist.length&&teachOn())L[0]=`<div class="vmm a"><p>🙏 Namaste! Teacher mode is on. I can make worksheets, question papers with answer keys, lesson plans, activities and report-card remarks for any class and board. Tell me the class, subject and topic, or send a photo of a textbook page.</p><p class="vmsc"><button type="button" id="vmSc">${(()=>{let v='';try{v=localStorage.getItem('vv2-school')||''}catch(e){}return v?'School on printouts: '+esc(v)+' (change)':'Add your school name for printouts'})()}</button></p></div>`;
-  hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<img src="${m.img}" alt="Your photo">`:m.pdf?`<span class="vmpdf">📄 ${esc(m.pdf)}</span><br>`:m.ph?'📷 ':''}${esc(m.content)}</div>`);
+  hist.forEach((m,i)=>{if(m.role==='user')L.push(`<div class="vmm u">${m.img?`<button type="button" class="vmzb" data-zoom="${i}" aria-label="Open your photo full size"><img src="${m.img}" alt="Your photo"></button>`:m.pdf?`<span class="vmpdf">📄 ${esc(m.pdf)}</span><br>`:m.ph?'📷 ':''}${m.q?`<span class="vmqq">“${esc(m.q)}”</span>${esc(m.qt||'')}`:esc(m.content)}</div>`);
    else if(m.err&&m.gx)L.push(gxCard());
    else if(m.err)L.push(`<div class="vmm e">${esc(m.content)}${i===hist.length-1&&!busy&&hist[i-1]&&hist[i-1].role==='user'&&!hist[i-1].ph?`<div class="vmt"><button type="button" data-rg="${i}">↻ Try again</button></div>`:''}</div>`);
    else L.push(`<div class="vmm a" data-i="${i}">${MTAG[m.md]?`<span class="vmtag">${MTAG[m.md]}</span>`:''}${m.live&&!m.content.trim()?'<span class="vmdots"><i></i><i></i><i></i></span>':md(m.content)}${m.src&&m.src.length?`<p class="vmsrc"><b>Sources:</b> ${m.src.map(z=>`<a href="${esc(z.u)}" target="_blank" rel="noopener nofollow">${esc(z.t||new URL(z.u).hostname)}</a>`).join(' · ')}</p>`:''}${m.live?'':`<div class="vmt">${/<<<SVG/.test(m.content)?'':`<button type="button" data-cp="${i}">Copy</button>`}${ttsOff?'':`<button type="button" data-ls="${i}" class="${lsI===i?'on':''}">${lsI===i?(lsLoad?'⏳ Getting voice…':'■ Stop'):'🔊 Listen'}</button>`}<button type="button" data-sh="${i}">Share</button><button type="button" data-pr="${i}">Print / Save PDF</button>${/^\s*\|.*\|\s*$/m.test(m.content)?`<button type="button" data-xl="${i}">Download Excel</button>`:''}${/<<<DOC/.test(m.content)?`<button type="button" data-wd="${i}">Download Word</button>`:''}${/<<<SVG/.test(m.content)?`<button type="button" data-dl="${i}">Download picture</button>`:''}${/answer key|answers?\s*:/i.test(m.content)?`<button type="button" data-pq="${i}">Print without answers</button>`:''}${i===hist.length-1&&!busy&&hist[i-1]&&hist[i-1].role==='user'&&!hist[i-1].ph?`<button type="button" data-rg="${i}">↻ Try again</button><button type="button" data-ed="${i}">✏️ Edit question</button>`:''}<button type="button" data-r="${i}">Report this answer</button></div>`}</div>`)});
@@ -1920,9 +1920,9 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   L.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{const t=docOnly(hist[+b.dataset.pq].content),k=t.search(/^\s*(\*\*)?\s*(answer key|answers?\s*:)/im);printOut(k>0?t.slice(0,k).trim():t)});
   L.querySelectorAll('.vmgcb').forEach(b=>b.onclick=()=>signIn());
   L.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>listen(+b.dataset.ls));
-  L.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rg,u=hist[i-1];if(busy||!u||u.role!=='user')return;lsStop();hist.splice(i-1,2);save();ask(u.content)});
+  L.querySelectorAll('[data-rg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rg,u=hist[i-1];if(busy||!u||u.role!=='user')return;lsStop();hist.splice(i-1,2);save();if(u.q){quote=u.q;ask(u.qt)}else ask(u.content)});
   L.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ed,u=hist[i-1];if(busy||!u||u.role!=='user')return;lsStop();hist.splice(i-1,2);save();draw();
-   const q=inn.querySelector('#vmQ');if(q){q.value=u.content;q.dispatchEvent(new Event('input'));q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}}});
+   if(u.q){quote=u.q;drawQuote()}const q=inn.querySelector('#vmQ');if(q){q.value=u.q?(u.qt||''):u.content;q.dispatchEvent(new Event('input'));q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}}});
   L.querySelectorAll('[data-sh]').forEach(b=>b.onclick=async()=>{const raw=String(docOnly(hist[+b.dataset.sh].content)||hist[+b.dataset.sh].content);
    let t=raw.replace(/(?:^|\n)[ \t]*<<<SVG[\s\S]*?(SVG>>>|$)/g,'\n[picture]\n').replace(/<<<(DOC|MATCH[^>]*)>>>|<<<DOC|DOC>>>/g,'').replace(/\*\*([^*]+)\*\*/g,'*$1*').replace(/^\s*\|?[-:| ]+\|?\s*$/gm,'').replace(/\\[()\[\]]/g,'').replace(/<br\s*\/?>/gi,' ').replace(/\n{3,}/g,'\n\n').trim();
    if(t.length>1800)t=t.slice(0,1800).replace(/\s+\S*$/,'')+'…';
@@ -1971,8 +1971,34 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  function gxCard(){const any=hist.some(m=>m.role==='assistant'&&!m.err);return `<div class="vmgc"><b>Enjoying ${esc(NM)}? 🪔</b><p>You have used today’s 5 free questions. Sign in free (a few seconds with Google) to ask up to 80 a day (20 on your first day) and keep your chats.${any?' Your answers above stay here to read and copy.':''}</p><button type="button" class="vmgcb">Sign in free</button></div>`}
  function drawLive(){const L=inn.querySelector('#vmL'),i=hist.length-1,el=L&&L.querySelector(`.vmm.a[data-i="${i}"]`);if(!el){draw();return}
   el.innerHTML=hist[i].content.trim()?md(hist[i].content):hist[i].srch?'<p class="vmdraw">🔎 Searching the web…</p>':'<span class="vmdots"><i></i><i></i><i></i></span>';const near=L.scrollHeight-L.scrollTop-L.clientHeight<120;if(near)pin(L)}
- function drawPhoto(){const P=inn.querySelector('#vmP');if(!P)return;P.hidden=!photo;P.innerHTML=photo?`${photo.pdf?`<span class="vmpdf">📄 ${esc(photo.pdf)}</span><span class="note">PDF added. Type what you need, for example “Summarise this” or “Make 10 questions from it”.</span>`:`<img src="${photo.thumb}" alt="Photo to send"><span class="note">Photo added. Type what you need help with, or just tap Ask.</span>`}<button type="button" id="vmPx">Remove</button>`:'';
-  if(photo)P.querySelector('#vmPx').onclick=()=>{photo=null;drawPhoto()}}
+
+ // ask about one part of an answer: select words in an answer, tap “Ask about this”
+ function drawQuote(){const P=inn.querySelector('#vmP');if(!P)return;let c=inn.querySelector('#vmQt');if(!c){c=document.createElement('div');c.id='vmQt';c.className='vmqt';P.parentNode.insertBefore(c,P)}
+  c.hidden=!quote;c.innerHTML=quote?`<span class="vmqi" aria-hidden="true">↩</span><span class="vmqx">Asking about: “${esc(quote.length>140?quote.slice(0,140)+'…':quote)}”</span><button type="button" aria-label="Cancel asking about this part">✕</button>`:'';
+  if(quote)c.querySelector('button').onclick=()=>{quote='';drawQuote();const q=inn.querySelector('#vmQ');if(q)q.placeholder=q.dataset.ph||q.placeholder}}
+ const selBtn=document.createElement('button');selBtn.type='button';selBtn.className='vmsel';selBtn.hidden=true;selBtn.textContent='↩ Ask about this';sh.appendChild(selBtn);
+ const selText=()=>{const s=getSelection();if(!s||s.isCollapsed||!s.rangeCount)return '';const n=s.getRangeAt(0).commonAncestorContainer,el=n.nodeType===1?n:n.parentElement;
+  if(!el||!el.closest||!el.closest('#vmL .vmm.a')&&!(el.querySelector&&el.closest('#vmL')&&[...inn.querySelectorAll('#vmL .vmm.a')].some(b=>s.containsNode(b,true))))return '';return String(s).replace(/\s+/g,' ').trim()};
+ let selT=null;document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(()=>{if(sh.hidden){selBtn.hidden=true;return}const t=selText();selBtn.hidden=!(t.length>=2)||busy},120)});
+ const takeSel=e=>{e.preventDefault();const t=selText();if(!t)return;quote=t.length>600?t.slice(0,600)+'…':t;try{getSelection().removeAllRanges()}catch(x){}selBtn.hidden=true;drawQuote();
+  const q=inn.querySelector('#vmQ');if(q){if(!q.dataset.ph)q.dataset.ph=q.placeholder;q.placeholder='What would you like to know about it?';q.focus()}};
+ selBtn.addEventListener('pointerdown',takeSel);selBtn.addEventListener('click',takeSel);
+ // tap a photo to see it full size; pinch or double-tap to zoom
+ function zoomPhoto(src){if(!src)return;const v=document.createElement('div');v.className='vmzoom';v.setAttribute('role','dialog');v.setAttribute('aria-label','Photo, full size');
+  v.innerHTML=`<img src="${src}" alt="Your photo, full size" draggable="false"><button type="button" class="vmzx" aria-label="Close photo">✕</button><p class="vmzh">Pinch or double-tap to zoom</p>`;document.body.appendChild(v);
+  const im=v.querySelector('img');let s=1,x=0,y=0,pts=new Map(),d0=0,s0=1,last=null,lt=0;const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  const close=()=>{v.remove();document.removeEventListener('keydown',kd,true)},kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
+  v.querySelector('.vmzx').onclick=close;v.addEventListener('click',e=>{if(e.target===v)close()});
+  v.addEventListener('wheel',e=>{e.preventDefault();s=Math.min(5,Math.max(1,s*(e.deltaY<0?1.15:1/1.15)));if(s===1)x=y=0;ap()},{passive:false});
+  im.addEventListener('pointerdown',e=>{im.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [p,q]=[...pts.values()];d0=Math.hypot(p[0]-q[0],p[1]-q[1]);s0=s}last=[e.clientX,e.clientY];
+   const now=Date.now();if(pts.size===1&&now-lt<300){s=s>1?1:2.5;if(s===1)x=y=0;ap();lt=0}else lt=now});
+  im.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const [p,q]=[...pts.values()];s=Math.min(5,Math.max(1,s0*Math.hypot(p[0]-q[0],p[1]-q[1])/d0));if(s===1)x=y=0;ap()}
+   else if(s>1&&last){x+=e.clientX-last[0];y+=e.clientY-last[1];last=[e.clientX,e.clientY];ap()}});
+  const up=e=>{pts.delete(e.pointerId);last=pts.size?[...pts.values()][0]:null};im.addEventListener('pointerup',up);im.addEventListener('pointercancel',up);
+  setTimeout(()=>v.querySelector('.vmzx').focus(),0)}
+ inn.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(!z)return;e.preventDefault();const k=z.dataset.zoom;zoomPhoto(k==='p'?(photo&&(photo.full||photo.thumb)):(hist[+k]&&(hist[+k].full||hist[+k].img)))});
+ function drawPhoto(){const P=inn.querySelector('#vmP');if(!P)return;P.hidden=!photo;P.innerHTML=photo?`${photo.pdf?`<span class="vmpdf">📄 ${esc(photo.pdf)}</span><span class="note">PDF added. Type what you need, for example “Summarise this” or “Make 10 questions from it”.</span>`:`<button type="button" class="vmzb" data-zoom="p" aria-label="Open the photo full size"><img src="${photo.thumb}" alt="Photo to send"></button><span class="note">Photo added. Type what you need help with, or just tap Ask.</span>`}<button type="button" id="vmPx">Remove</button>`:'';
+  if(photo)P.querySelector('#vmPx').onclick=()=>{photo=null;drawPhoto()};drawQuote()}
  // shrink a photo on the phone before sending: faster, cheaper, and nothing is saved
  async function addPhoto(file){if(file.type==='application/pdf'||/\.pdf$/i.test(file.name||'')){if(file.size>3e6){toast('That PDF is too big. Please send one under 3 MB, or a photo of the page.');return}
    const data=await new Promise((ok,no)=>{const rd=new FileReader();rd.onload=()=>ok(String(rd.result).split(',')[1]);rd.onerror=no;rd.readAsDataURL(file)}).catch(()=>null);if(!data){toast('That PDF could not be read.');return}
@@ -1981,7 +2007,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   try{const bm=await createImageBitmap(file,{imageOrientation:'from-image'}).catch(()=>createImageBitmap(file));const sc=Math.min(1,1400/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc);
    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);const full=cv.toDataURL('image/jpeg',.8);
    const ts=Math.min(1,320/Math.max(w,h)),tc=document.createElement('canvas');tc.width=Math.round(w*ts);tc.height=Math.round(h*ts);tc.getContext('2d').drawImage(cv,0,0,tc.width,tc.height);
-   photo={data:full.split(',')[1],thumb:tc.toDataURL('image/jpeg',.7)};drawPhoto();const q=inn.querySelector('#vmQ');if(q&&!matchMedia('(pointer:coarse)').matches)q.focus()}
+   photo={data:full.split(',')[1],thumb:tc.toDataURL('image/jpeg',.7),full};drawPhoto();const q=inn.querySelector('#vmQ');if(q&&!matchMedia('(pointer:coarse)').matches)q.focus()}
   catch(e){toast&&toast('That photo could not be opened. Please try another.')}}
  function micStart(){if(!SR||rec)return;const q=inn.querySelector('#vmQ'),b=inn.querySelector('#vmMic');const r=new SR();rec=r;r.lang=/^(hi|mr|kok)/.test(navigator.language||'')?navigator.language:'en-IN';r.interimResults=true;r.continuous=false;
   const base=q.value?q.value.trim()+' ':'';r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;q.value=(base+t).slice(0,MAXQ);q.dispatchEvent(new Event('input'))};
@@ -1991,9 +2017,9 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  async function token(){let A=window.VV_ACCOUNT;if(!A||!A.token){window.VV_LOAD_CLOUD&&VV_LOAD_CLOUD();await new Promise(r=>{const t=setTimeout(r,15000);addEventListener('vv-account-ready',()=>{clearTimeout(t);r()},{once:true})});A=window.VV_ACCOUNT}
   return A&&A.token?A.token():null}
  const guestId=()=>{let g='';try{g=localStorage.getItem('vv2-gid')||'';if(!g){g=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem('vv2-gid',g)}}catch(e){g=''}return g};
- async function ask(text){text=String(text||'').trim();if(text.length>MAXQ){toast(`Only the first ${MAXQ.toLocaleString('en-IN')} characters were sent. For longer text, send it as a PDF.`);text=text.slice(0,MAXQ)}const pic=photo;if((!text&&!pic)||busy)return;if(!text)text=pic&&pic.pdf?'Please read this PDF and tell me what it is about.':'Please help me with the question in this photo.';
-  micStop();const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto'}photo=null;drawPhoto();
-  hist=hist.filter(m=>!m.err);const um={role:'user',content:text};if(pic){um.ph=1;if(pic.pdf)um.pdf=pic.pdf;else um.img=pic.thumb}hist.push(um);busy=true;draw();
+ async function ask(text){text=String(text||'').trim();if(text.length>MAXQ){toast(`Only the first ${MAXQ.toLocaleString('en-IN')} characters were sent. For longer text, send it as a PDF.`);text=text.slice(0,MAXQ)}const pic=photo,qu=quote;if((!text&&!pic&&!qu)||busy)return;if(!text&&qu)text='Please explain this part in more detail, in simple words.';if(!text)text=pic&&pic.pdf?'Please read this PDF and tell me what it is about.':'Please help me with the question in this photo.';
+  micStop();const q=inn.querySelector('#vmQ');if(q){q.value='';q.style.height='auto';if(q.dataset.ph)q.placeholder=q.dataset.ph}photo=null;quote='';drawPhoto();
+  hist=hist.filter(m=>!m.err);const um={role:'user',content:qu?`About this part of your last answer: “${qu}”\n\n${text}`:text};if(qu){um.q=qu;um.qt=text}if(pic){um.ph=1;if(pic.pdf)um.pdf=pic.pdf;else{um.img=pic.thumb;um.full=pic.full}}hist.push(um);busy=true;draw();
   const msgs=hist.slice(-12).map(m=>({role:m.role,content:m.role==='user'&&m.ph&&m!==um?(m.pdf?'(I sent a PDF) ':'(I sent a photo) ')+m.content:m.content}));
   let am=null;
   try{const tk=cloudMode?await token():null;if(cloudMode&&!tk)throw {msg:'Please sign in again to ask '+NM+'.'};
