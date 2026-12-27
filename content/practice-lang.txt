@@ -801,6 +801,10 @@ Geography | भूगोल | भूगोल
 General science | सामान्य विज्ञान | सामान्य विज्ञान
 Arts and culture | कला और संस्कृति | कला आणि संस्कृती
 Economy | अर्थव्यवस्था | अर्थव्यवस्था
+Computers | कंप्यूटर ज्ञान | संगणक ज्ञान
+Computer awareness | कंप्यूटर ज्ञान | संगणक ज्ञान
+Firsts, world bodies and sport | प्रथम, विश्व संस्थाएँ और खेल | पहिले, जागतिक संस्था आणि खेळ
+Static GK: firsts, world bodies and sport | स्टैटिक जीके: प्रथम, विश्व संस्थाएँ और खेल | स्टॅटिक जीके: पहिले, जागतिक संस्था आणि खेळ
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word

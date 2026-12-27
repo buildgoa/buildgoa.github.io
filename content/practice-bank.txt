@@ -219,3 +219,306 @@ spelling | Choose the correct spelling. | beginning | begining | beggining | beg
 spelling | Choose the correct spelling. | occurred | occured | ocurred | occurrd | Two c and two r.
 spelling | Choose the correct spelling. | privilege | priviledge | previlege | privelege | There is no d in it.
 spelling | Choose the correct spelling. | grammar | grammer | gramar | gramer | It ends in -ar.
+
+# --- added 27 December 2026: topics follow what the 2025 RRB NTPC and SSC GD papers asked; facts checked, see practice-bank-sources.txt
+@gk
+history | The houses in the big Indus cities were mostly built of | baked bricks | marble | wood only | iron sheets | Baked bricks of standard sizes are found at many Indus sites.
+history | Which Indus site, in the Rann of Kutch, is known for its large water reservoirs? | Dholavira | Harappa | Kalibangan | Banawali | It stands on Khadir island in Gujarat.
+history | The bronze “Dancing Girl” was found at | Mohenjo-daro | Lothal | Harappa | Rakhigarhi | It was found in 1926 and was made by lost-wax casting.
+history | Which is the oldest of the four Vedas? | Rigveda | Samaveda | Yajurveda | Atharvaveda | Samaveda is known for its chants.
+history | What was the capital of Magadha before Pataliputra? | Rajagriha | Taxila | Ujjain | Kaushambi | Rajagriha is today’s Rajgir in Bihar.
+history | How many great states (mahajanapadas) do early Buddhist texts name? | 16 | 8 | 12 | 24 | Magadha, Kosala, Vatsa and Avanti were among the strongest.
+history | Which king fought Alexander on the Jhelum in 326 BCE? | Porus | Ambhi | Dhana Nanda | Bindusara | It is called the Battle of the Hydaspes.
+history | Who was the father of Ashoka? | Bindusara | Chandragupta Maurya | Bimbisara | Dasharatha | Bindusara was the son of Chandragupta Maurya.
+history | Who first read the Brahmi writing of Ashoka’s edicts, in the 1830s? | James Prinsep | William Jones | Alexander Cunningham | John Marshall | Alexander Cunningham later founded the Archaeological Survey of India.
+history | The State Emblem of India is adapted from the Lion Capital at | Sarnath | Sanchi | Vaishali | Bodh Gaya | Ashoka had it put up at Sarnath.
+history | Rudradaman, who had the Sudarshana lake repaired, belonged to the | Shakas (Western Kshatrapas) | Kushans | Shungas | Satavahanas | His Junagadh inscription records the repair.
+history | To which dynasty did Kanishka belong? | Kushan | Gupta | Shunga | Maurya | He supported Buddhism, and his empire stretched into Central Asia.
+history | Who wrote the Allahabad pillar inscription praising Samudragupta? | Harishena | Kalidasa | Banabhatta | Ravikirti | Ravikirti wrote the Aihole inscription of Pulakeshin II.
+history | In the Gupta empire, the word “bhukti” meant a | province | tax | coin | temple | A bhukti was divided into districts called vishayas.
+history | The Chinese traveller Xuanzang (Hiuen Tsang) came to India in the time of | Harsha | Ashoka | Chandragupta II | Kanishka | Fa-Hien (Faxian) came earlier, in the time of Chandragupta II.
+history | Who wrote “Harshacharita”? | Banabhatta | Kalidasa | Harisena | Vishakhadatta | He was a poet at the court of Harsha.
+history | The Kailasa temple at Ellora was built mainly under which dynasty? | Rashtrakuta | Chola | Pallava | Hoysala | It is cut out of a single rock, and is linked to King Krishna I.
+history | The Shore Temple at Mahabalipuram was built by the | Pallavas | Cholas | Pandyas | Cheras | It is in Tamil Nadu.
+history | Which Chola king took the title Gangaikonda, “the one who took the Ganga”? | Rajendra I | Rajaraja I | Karikala | Kulottunga I | He built a new capital, Gangaikonda Cholapuram.
+history | Who founded the Vijayanagara empire in 1336? | Harihara and Bukka | Krishnadevaraya | Rama Raya | Saluva Narasimha | They were brothers.
+history | Which battle in 1565 broke the power of Vijayanagara? | Talikota | Khanwa | Plassey | Haldighati | The Deccan Sultanates joined together against it.
+history | Who was the only woman to rule the Delhi Sultanate? | Razia Sultan | Nur Jahan | Chand Bibi | Mumtaz Mahal | She was the daughter of Iltutmish.
+history | Which Sultan of Delhi moved the capital to Daulatabad? | Muhammad bin Tughluq | Alauddin Khalji | Balban | Firoz Shah Tughlaq | Daulatabad, in Maharashtra, was earlier called Devagiri.
+history | Which ruler issued the silver coin called rupiya? | Sher Shah Suri | Akbar | Babur | Humayun | Today’s rupee takes its name from it.
+history | Between whom was the Battle of Haldighati fought in 1576? | Maharana Pratap and Akbar’s army | Babur and Rana Sanga | Shivaji Maharaj and Afzal Khan | Akbar and Hemu | Man Singh I of Amber led Akbar’s army.
+history | Who wrote the “Akbarnama”? | Abu’l-Fazl | Birbal | Tansen | Badauni | The Ain-i-Akbari is its third part.
+history | Who founded the Khalsa in 1699? | Guru Gobind Singh | Guru Nanak | Guru Arjan | Guru Tegh Bahadur | He was the tenth Guru, and founded it at Anandpur Sahib.
+history | What was Shivaji Maharaj’s council of eight ministers called? | Ashta Pradhan | Navaratna | Panchayat | Diwan-i-Khas | Its head was the Peshwa.
+history | Which Ahom general defeated the Mughals at Saraighat in 1671? | Lachit Borphukan | Birsa Munda | Kunwar Singh | Alluri Sitarama Raju | The battle was fought on the Brahmaputra, at today’s Guwahati.
+history | In which year did Vasco da Gama reach Calicut by sea? | 1498 | 1492 | 1510 | 1526 | Calicut is today’s Kozhikode in Kerala.
+history | Who introduced the Permanent Settlement of Bengal in 1793? | Lord Cornwallis | Lord Wellesley | Lord Dalhousie | Lord Ripon | It fixed the land tax that zamindars paid.
+history | The Treaty of Bassein (1802) was signed between the British and | Peshwa Baji Rao II | Tipu Sultan | Ranjit Singh | Siraj ud-Daulah | It led to the Second Anglo-Maratha War.
+history | Which Governor-General is linked with the Doctrine of Lapse? | Lord Dalhousie | Lord Bentinck | Lord Cornwallis | Lord Curzon | Satara, Jhansi and Nagpur were among the states taken.
+history | During whose time was sati banned in Bengal, in 1829? | Lord William Bentinck | Lord Dalhousie | Lord Canning | Warren Hastings | Raja Ram Mohan Roy had campaigned against it.
+history | Who led the Paika rebellion in Odisha in 1817? | Bakshi Jagabandhu | Sidhu and Kanhu | Birsa Munda | Tantia Tope | The Paikas were a soldier class of Khurda.
+history | Sidhu and Kanhu led which rebellion in 1855? | Santhal | Munda | Kol | Bhil | It rose against moneylenders, zamindars and the Company.
+history | The first passenger train in India (1853) ran between | Bombay and Thane | Delhi and Agra | Calcutta and Raniganj | Madras and Arcot | It ran on 16 April 1853.
+history | Who wrote “Poverty and Un-British Rule in India”? | Dadabhai Naoroji | R. C. Dutt | Gopal Krishna Gokhale | Bipin Chandra Pal | He showed how wealth was drained from India.
+history | Who wrote “Hind Swaraj”? | Mahatma Gandhi | Jawaharlal Nehru | Lala Lajpat Rai | Sardar Patel | He wrote it in 1909, on a ship from London to South Africa.
+history | In which year was the Mahad Satyagraha held? | 1927 | 1917 | 1930 | 1942 | Dr B. R. Ambedkar led it for the right to use a public water tank.
+history | Which event made Gandhiji call off the Non-Cooperation Movement in 1922? | Chauri Chaura | Jallianwala Bagh | Kakori train action | Lahore session | A police station was burnt at Chauri Chaura, near Gorakhpur.
+history | At which session of 1929 did the Congress declare Purna Swaraj? | Lahore | Nagpur | Karachi | Surat | Jawaharlal Nehru presided.
+history | The Poona Pact of 1932 was between | Mahatma Gandhi and Dr B. R. Ambedkar | Nehru and Jinnah | Gandhiji and Lord Irwin | Tilak and Jinnah | It was signed in Yerwada jail, about seats for the Depressed Classes.
+history | Who was called “Frontier Gandhi”? | Khan Abdul Ghaffar Khan | Maulana Azad | Muhammad Iqbal | Liaquat Ali Khan | He led the peaceful Khudai Khidmatgars.
+history | Which mission came to India in March 1942? | Cripps Mission | Cabinet Mission | Simon Commission | Hunter Commission | The Cabinet Mission came in 1946.
+geography | Which state has the longest coastline on the mainland of India? | Gujarat | Tamil Nadu | Andhra Pradesh | Kerala | The Andaman and Nicobar Islands also have a very long coast.
+geography | Which of these states has no coast? | Rajasthan | Odisha | Goa | Karnataka | India has nine states on the coast.
+geography | Which of these states does not share a border with Nepal? | Himachal Pradesh | Uttarakhand | Bihar | Sikkim | Uttar Pradesh and West Bengal also touch Nepal.
+geography | Which country lies to the east of Arunachal Pradesh? | Myanmar | Bhutan | Nepal | Bangladesh | Bhutan is to its west and China to its north.
+geography | Kangchenjunga lies on the border of Nepal and which Indian state? | Sikkim | Uttarakhand | Assam | Himachal Pradesh | It is the third highest mountain in the world.
+geography | What is the northernmost and highest range of the Himalayas called? | Himadri | Shivalik | Himachal | Purvanchal | The Shivaliks are the outermost and lowest range.
+geography | Which is the oldest fold mountain range in India? | Aravalli | Himalaya | Satpura | Nilgiri | Its highest peak is Guru Shikhar on Mount Abu.
+geography | The Nilgiri Biosphere Reserve covers parts of | Tamil Nadu, Kerala and Karnataka | Goa, Karnataka and Maharashtra | Kerala, Goa and Odisha | Tamil Nadu, Telangana and Odisha | It was the first biosphere reserve in India.
+geography | Where does the Alaknanda meet the Bhagirathi to form the Ganga? | Devprayag | Rudraprayag | Haridwar | Prayagraj | Prayagraj is where the Yamuna joins the Ganga.
+geography | The Chandra and Bhaga rivers meet at Tandi to form the | Chenab | Beas | Ravi | Sutlej | Tandi is in Himachal Pradesh.
+geography | What was the Vedic name of the Sutlej? | Shutudri | Vipasha | Vitasta | Parushni | Vipasha is the Beas, Vitasta the Jhelum and Parushni the Ravi.
+geography | Which river is known as the “Sorrow of Bihar”? | Kosi | Son | Gandak | Damodar | It often floods and changes its course. The Damodar was called the Sorrow of Bengal.
+geography | The Damodar river flows through which plateau? | Chota Nagpur | Malwa | Deccan | Meghalaya | Its valley is rich in coal.
+geography | The Sabarmati river rises in the | Aravalli hills | Vindhya hills | Satpura hills | Nilgiri hills | It rises in Rajasthan and flows through Ahmedabad.
+geography | Where does the Kaveri river rise? | Talakaveri | Mahabaleshwar | Amarkantak | Multai | The Krishna rises near Mahabaleshwar and the Narmada at Amarkantak.
+geography | Srinagar stands on the bank of which river? | Jhelum | Chenab | Indus | Tawi | Jammu is on the Tawi.
+geography | The Tehri Dam is on which river? | Bhagirathi | Yamuna | Alaknanda | Sharda | It is in Uttarakhand, and is one of the highest dams in India.
+geography | The Nagarjuna Sagar Dam is on which river? | Krishna | Godavari | Kaveri | Tungabhadra | It stands between Telangana and Andhra Pradesh.
+geography | Loktak Lake is in which state? | Manipur | Assam | Meghalaya | Mizoram | It is known for its floating islands, called phumdis.
+geography | Majuli, a large river island, is in which river? | Brahmaputra | Ganga | Godavari | Mahanadi | It is in Assam.
+geography | Which mountain pass joins Sikkim with Tibet? | Nathu La | Zoji La | Shipki La | Rohtang | Zoji La joins the Kashmir valley with Ladakh.
+geography | Which is the only active volcano in India? | Barren Island | Narcondam | Dhinodhar hill | Panhala | It is in the Andaman Sea.
+geography | What is the capital of Lakshadweep? | Kavaratti | Port Blair | Agatti | Minicoy | The islands lie in the Arabian Sea.
+geography | In which state is Mawsynram, one of the wettest places on Earth? | Meghalaya | Kerala | Assam | Sikkim | Cherrapunji is also in Meghalaya.
+geography | Which state grows the most tea in India? | Assam | Kerala | Tamil Nadu | Himachal Pradesh | Karnataka grows the most coffee.
+geography | Which state grows most of India’s coffee? | Karnataka | Assam | Punjab | Rajasthan | Kodagu and Chikkamagaluru are the main areas.
+geography | Farming on steps cut into a hill slope is called | terrace farming | shifting farming | dry farming | mixed farming | The steps slow the water and save the soil.
+geography | Jharia, in Jharkhand, is known for | coal | gold | petroleum | copper | It supplies coking coal.
+geography | Which national park is India’s oldest? | Jim Corbett | Gir | Kanha | Periyar | It began in 1936 as Hailey National Park.
+geography | Which national park floats on a lake? | Keibul Lamjao | Kaziranga | Silent Valley | Bandipur | It is part of Loktak Lake in Manipur, and is home to the sangai deer.
+geography | The Great Indian Bustard, a very rare bird, is seen mainly in | Rajasthan | Kerala | Sikkim | Meghalaya | It is the state bird of Rajasthan.
+geography | The Sundarbans are the world’s largest forest of | mangroves | bamboo | teak | pine | They lie in the delta of the Ganga, Brahmaputra and Meghna.
+geography | Pangaea broke into Laurasia and | Gondwana | Tethys | Panthalassa | Eurasia | India was once a part of Gondwana.
+geography | The rock basalt, seen in the Deccan Traps, is | igneous | sedimentary | metamorphic | organic | It forms when lava cools.
+geography | Marble is formed from which rock? | Limestone | Granite | Sandstone | Shale | Marble is a metamorphic rock.
+geography | Landforms such as gorges and V-shaped valleys form mostly in a river’s | upper course | lower course | delta | mouth | There the river is fast and cuts downwards. Deltas form near the mouth.
+geography | The International Date Line roughly follows which line? | 180° longitude | 0° longitude | 90° E longitude | 23½° N latitude | 0° is the Prime Meridian, through Greenwich.
+geography | The Suez Canal joins the Mediterranean Sea and the | Red Sea | Black Sea | Caspian Sea | Arabian Sea | It is in Egypt, and opened in 1869.
+geography | Which is the deepest lake in the world? | Lake Baikal | Lake Superior | Lake Victoria | Caspian Sea | It is in Russia.
+geography | Which is the largest hot desert in the world? | Sahara | Thar | Gobi | Kalahari | It is in northern Africa.
+polity | The words “socialist”, “secular” and “integrity” were added to the Preamble by which amendment? | 42nd | 24th | 44th | 73rd | This was in 1976.
+polity | The idea of Fundamental Rights was taken from the constitution of | the USA | Ireland | Canada | Japan | The parliamentary system came from Britain.
+polity | The Directive Principles were inspired by the constitution of | Ireland | the USA | Australia | Germany | Ireland’s constitution has similar “directive principles of social policy”.
+polity | Who was the temporary president at the first meeting of the Constituent Assembly? | Dr Sachchidananda Sinha | Dr Rajendra Prasad | Dr B. R. Ambedkar | Jawaharlal Nehru | Dr Rajendra Prasad was elected President two days later.
+polity | Who moved the Objectives Resolution in the Constituent Assembly? | Jawaharlal Nehru | Sardar Patel | Dr B. R. Ambedkar | K. M. Munshi | He moved it on 13 December 1946. The Preamble grew out of it.
+polity | Which Article says that a law which takes away Fundamental Rights is void? | Article 13 | Article 12 | Article 20 | Article 36 | It is the basis of judicial review.
+polity | Which Article gives freedom of speech and expression? | Article 19 | Article 14 | Article 21 | Article 25 | It also covers peaceful assembly and moving freely in India.
+polity | Which Article gives equal opportunity in public jobs? | Article 16 | Article 17 | Article 24 | Article 29 | Article 14 gives equality before law.
+polity | Which Article bans the employment of children below 14 in factories? | Article 24 | Article 15 | Article 21A | Article 45 | Article 23 bans human trafficking and forced labour.
+polity | Which Article gives freedom to follow and practise a religion? | Article 25 | Article 19 | Article 30 | Article 44 | Article 30 lets minorities run their own schools.
+polity | Which Article asks the State to set up village panchayats? | Article 40 | Article 44 | Article 48 | Article 50 | It is a Directive Principle.
+polity | Free legal aid for the poor is in which Article? | Article 39A | Article 32 | Article 41 | Article 51A | It was added by the 42nd Amendment.
+polity | Which Article speaks of a uniform civil code? | Article 44 | Article 40 | Article 47 | Article 370 | It is a Directive Principle.
+polity | Protecting the environment, forests and wildlife is asked of the State in | Article 48A | Article 43A | Article 21A | Article 300A | It is also a duty of every citizen under Article 51A.
+polity | How many Fundamental Duties are there now? | 11 | 10 | 12 | 9 | Ten were added in 1976 and the eleventh, on children’s education, in 2002.
+polity | The President of India can be removed by | impeachment by Parliament | a vote of the Cabinet | the Supreme Court | the Prime Minister | The process is in Article 61.
+polity | Which Article gives the President the power to pardon? | Article 72 | Article 61 | Article 123 | Article 143 | The Governor’s similar power is in Article 161.
+polity | Under which Article can the President issue an ordinance? | Article 123 | Article 110 | Article 143 | Article 213 | The Governor’s power to issue one is in Article 213.
+polity | A Council of Ministers to help and advise the President is in | Article 74 | Article 52 | Article 76 | Article 80 | The Prime Minister is its head.
+polity | Which Article defines a Money Bill? | Article 110 | Article 100 | Article 112 | Article 117 | The Speaker decides whether a bill is a Money Bill.
+polity | The annual budget (annual financial statement) is under which Article? | Article 112 | Article 110 | Article 265 | Article 280 | Article 265 says no tax without the authority of law.
+polity | Who appoints the judges of the Supreme Court? | The President | The Prime Minister | The Lok Sabha Speaker | The Law Minister | The President does so after consulting judges, through the collegium.
+polity | Under which Article can High Courts issue writs? | Article 226 | Article 32 | Article 214 | Article 131 | The Supreme Court’s power is in Article 32.
+polity | The Comptroller and Auditor General is appointed under | Article 148 | Article 76 | Article 280 | Article 324 | The CAG checks the accounts of the Union and the States.
+polity | Which officer is the chief legal adviser of the Government of India? | Attorney General | Solicitor General | Chief Justice of India | Law Secretary | The post is in Article 76.
+polity | The Union Public Service Commission is under which Articles? | 315 to 323 | 256 to 263 | 343 to 351 | 36 to 51 | Articles 343 to 351 are about official languages.
+polity | Which Article deals with disputes between states over river water? | Article 262 | Article 280 | Article 312 | Article 352 | Parliament can make a law to settle such disputes.
+polity | Hindi in Devanagari script is the official language of the Union under | Article 343 | Article 345 | Article 350A | Article 356 | States choose their own official language under Article 345.
+polity | Under which Article can the Constitution be amended? | Article 368 | Article 352 | Article 360 | Article 395 | Some changes also need the consent of half the states.
+polity | Which Article deals with a financial emergency? | Article 360 | Article 352 | Article 356 | Article 365 | It has never been declared.
+polity | Which schedule deals with tribal areas in Assam, Meghalaya, Tripura and Mizoram? | Sixth Schedule | Fourth Schedule | Fifth Schedule | Ninth Schedule | The Fifth Schedule is for Scheduled Areas in other states.
+polity | The 71st Amendment (1992) added which three languages to the Eighth Schedule? | Konkani, Manipuri and Nepali | Sindhi, Urdu and Dogri | Bodo, Santhali and Maithili | Tulu, Kodava and Garo | Bodo, Dogri, Maithili and Santhali were added in 2003.
+polity | Which amendment gave constitutional status to city bodies such as municipalities? | 74th | 61st | 73rd | 86th | The 73rd is for panchayats.
+polity | Which amendment made Delhi the National Capital Territory with an assembly? | 69th | 42nd | 52nd | 91st | It was passed in 1991.
+polity | Which amendment brought in GST? | 101st | 97th | 100th | 103rd | The 103rd gave 10% reservation to economically weaker sections.
+polity | The 106th Amendment (2023) keeps what share of seats for women in the Lok Sabha and state assemblies? | One-third | One-half | One-fourth | One-fifth | The law is called the Nari Shakti Vandan Adhiniyam.
+polity | Which case (1973) gave the “basic structure” rule of the Constitution? | Kesavananda Bharati | Golaknath | Minerva Mills | Maneka Gandhi | Parliament can amend the Constitution but not destroy its basic structure.
+polity | The right to privacy is part of which Article? | Article 21 | Article 14 | Article 17 | Article 32 | The Supreme Court said so in the Puttaswamy case of 2017.
+polity | Police and public order are in which list? | State List | Union List | Concurrent List | None of the lists | Defence is in the Union List; education is in the Concurrent List.
+polity | What is the longest gap allowed between two sessions of Parliament? | Six months | Three months | Nine months | One year | There are usually three sessions a year.
+polity | How many members can the President nominate to the Rajya Sabha? | 12 | 2 | 6 | 14 | They are chosen for literature, science, art and social service.
+polity | Elections to panchayats and municipalities are held by the | State Election Commission | Election Commission of India | High Court | State Public Service Commission | The Election Commission of India holds elections to Parliament and the assemblies.
+polity | In which year was the Right to Information Act passed? | 2005 | 1995 | 2002 | 2010 | It lets citizens ask public offices for information.
+polity | Who was the first Speaker of the Lok Sabha? | G. V. Mavalankar | M. A. Ayyangar | Sardar Hukam Singh | Rabi Ray | He took office in 1952.
+polity | Lok Adalats settle cases by | agreement between the two sides | a long trial | a vote in the village | police orders | Their award is final, and no appeal lies against it.
+science | What is the SI unit of power? | watt | joule | newton | volt | One watt is one joule of work in a second.
+science | What is the SI unit of frequency? | hertz | decibel | metre | lux | One hertz is one cycle in a second.
+science | The loudness of sound is measured in | decibels | hertz | ohms | amperes | Hertz measures the pitch, or frequency.
+science | About how fast does light travel in a vacuum? | 3,00,000 km a second | 3,000 km a second | 30,000 km an hour | 340 m a second | Sound in air travels only about 340 m a second.
+science | A body moving at a steady speed in a straight line has a net force of | zero | its weight | its mass × speed | 9.8 newtons | This is Newton’s first law of motion.
+science | Ohm’s law links current with | voltage | mass | temperature | time | Current is proportional to voltage when the temperature stays the same.
+science | Who discovered electromagnetic induction, in 1831? | Michael Faraday | Albert Einstein | Isaac Newton | Alessandro Volta | Generators and transformers work on it.
+science | Which instrument measures electric current? | Ammeter | Voltmeter | Barometer | Galvaniser | A voltmeter measures voltage.
+science | Optical fibres carry light by | total internal reflection | dispersion | diffraction | absorption | A mirage and the sparkle of a diamond also come from it.
+science | Why does the sky look blue? | Air scatters blue light the most | The sea reflects on it | Ozone is blue | Space is blue | Blue light has a shorter wavelength, so it scatters more.
+science | A magnifying glass is a | convex lens | concave lens | plane mirror | convex mirror | It makes near things look bigger.
+science | Which mirror do dentists use to see a tooth larger? | Concave mirror | Convex mirror | Plane mirror | Two-way mirror | A concave mirror enlarges things held close to it.
+science | The filament of an old-style electric bulb is made of | tungsten | copper | aluminium | silver | Tungsten has a very high melting point.
+science | What is absolute zero on the Celsius scale? | −273.15 °C | 0 °C | −100 °C | −373.15 °C | It is 0 kelvin.
+science | What is the escape velocity from the Earth? | 11.2 km a second | 7.9 km a second | 9.8 km a second | 2.4 km a second | At this speed a body leaves the Earth without falling back.
+science | Which kind of waves carries radio and TV signals? | Electromagnetic waves | Sound waves | Water waves | Ultrasonic waves | James Clerk Maxwell gave the theory behind them.
+science | Bats find their way in the dark using | ultrasonic sound | infrared light | smell | radio waves | They listen to the echo.
+science | Who discovered X-rays? | Wilhelm Röntgen | Marie Curie | Henri Becquerel | J. J. Thomson | He discovered them in 1895. Becquerel discovered radioactivity.
+science | Who discovered the electron? | J. J. Thomson | James Chadwick | Ernest Rutherford | Niels Bohr | James Chadwick discovered the neutron.
+science | The gold foil experiment, which showed the nucleus of the atom, was planned by | Ernest Rutherford | John Dalton | J. J. Thomson | Dmitri Mendeleev | Most of an atom is empty space.
+science | Mendeleev arranged the elements in order of increasing | atomic mass | atomic number | density | size | The modern table uses atomic number.
+science | The modern periodic table is arranged by | atomic number | atomic mass | colour | melting point | The atomic number is the number of protons.
+science | What is the common name of calcium oxychloride (chlorinated lime)? | Bleaching powder | Baking soda | Washing soda | Plaster of Paris | It is used to whiten cloth and make water safe.
+science | Plaster of Paris is made by heating | gypsum | limestone | marble | common salt | Doctors use it to hold broken bones still.
+science | What is washing soda? | Sodium carbonate | Sodium chloride | Calcium carbonate | Sodium hydroxide | Baking soda is sodium hydrogencarbonate.
+science | Which of these is used to relieve acidity in the stomach? | Baking soda | Vinegar | Lemon juice | Common salt | It is a mild base, so it neutralises acid.
+science | Which gas is called laughing gas? | Nitrous oxide | Nitrogen dioxide | Carbon monoxide | Ammonia | It has been used to dull pain during dental work.
+science | What is dry ice? | Solid carbon dioxide | Ice without salt | Solid nitrogen | Frozen ammonia | It turns straight into gas without melting.
+science | Brass is a mixture of copper and | zinc | tin | iron | nickel | Bronze is copper and tin.
+science | Coating iron with zinc to stop rust is called | galvanising | vulcanising | tempering | annealing | Vulcanising is heating rubber with sulphur.
+science | Which form of carbon conducts electricity well? | Graphite | Diamond | Charcoal ash | Coal gas | It is used in pencils and as electrodes.
+science | Which metal is most abundant in the Earth’s crust? | Aluminium | Iron | Copper | Gold | It is mainly taken from bauxite.
+science | Burning of wood is an example of | a chemical change | a physical change | melting | evaporation | New substances such as ash and gases form.
+science | Which acid is made in the human stomach? | Hydrochloric acid | Sulphuric acid | Nitric acid | Citric acid | It helps digest food and kills germs.
+science | The sting of a red ant contains which acid? | Formic acid | Tartaric acid | Lactic acid | Oxalic acid | Tamarind has tartaric acid.
+science | An acid turns blue litmus paper | red | green | yellow | white | A base turns red litmus blue.
+science | Tooth enamel is made mostly of | calcium phosphate (hydroxyapatite) | calcium oxide | iron | sodium chloride | It is the hardest substance in the human body.
+science | Which vitamin is also called retinol? | Vitamin A | Vitamin B1 | Vitamin C | Vitamin K | Lack of it causes night blindness.
+science | Which vitamin helps blood to clot? | Vitamin K | Vitamin A | Vitamin B12 | Vitamin E | Green leafy vegetables have it.
+science | Lack of vitamin B1 causes | beriberi | scurvy | rickets | goitre | Whole grains and pulses are good sources.
+science | A person of which blood group is called the universal donor? | O negative | AB positive | A positive | B negative | AB positive is the universal recipient.
+science | Who discovered the ABO blood groups? | Karl Landsteiner | William Harvey | Louis Pasteur | Edward Jenner | William Harvey explained how blood circulates.
+science | How many bones does an adult human have? | 206 | 201 | 216 | 300 | A baby has more, and some join as it grows.
+science | Which is the longest bone in the human body? | Femur (thigh bone) | Tibia (shin bone) | Humerus (upper arm) | Radius (forearm) | The smallest is the stapes, in the ear.
+science | How many pairs of chromosomes are there in a normal human body cell? | 23 | 21 | 24 | 46 | That makes 46 in all.
+science | What holds the two strands of DNA together? | Hydrogen bonds between bases | Iron atoms | Fat | Water only | A pairs with T, and G pairs with C.
+science | Who is called the father of genetics? | Gregor Mendel | Charles Darwin | Robert Hooke | James Watson | He worked with pea plants.
+science | Who first saw and named the “cell”, in 1665? | Robert Hooke | Robert Brown | Louis Pasteur | Gregor Mendel | He looked at a thin slice of cork.
+science | Which part of the cell makes proteins? | Ribosome | Vacuole | Cell wall | Lysosome | Lysosomes digest waste inside the cell.
+science | Which part of the plant cell carries out photosynthesis? | Chloroplast | Mitochondrion | Nucleus | Ribosome | It holds the green pigment chlorophyll.
+science | Which tissue carries water from the roots to the leaves? | Xylem | Phloem | Cambium | Cortex | Phloem carries food.
+science | Which part of the blood fights infection? | White blood cells | Red blood cells | Platelets | Plasma sugar | Platelets help blood to clot.
+science | What is the filtering unit of the kidney called? | Nephron | Neuron | Alveolus | Villus | Neurons are nerve cells; alveoli are in the lungs.
+science | Which gland is called the master gland? | Pituitary | Thyroid | Adrenal | Pancreas | It controls many other glands and sits at the base of the brain.
+science | What is the first step of digestion in animals that eat solid food? | Ingestion | Absorption | Egestion | Assimilation | The order is ingestion, digestion, absorption, assimilation, egestion.
+science | Tuberculosis (TB) is caused by | a bacterium | a virus | a fungus | a worm | Robert Koch found the germ in 1882.
+science | Dengue is spread by which mosquito? | Aedes | Anopheles | Culex | Mansonia | Anopheles spreads malaria.
+science | Who discovered penicillin? | Alexander Fleming | Edward Jenner | Louis Pasteur | Robert Koch | It was discovered in 1928.
+science | Edward Jenner is known for the vaccine against | smallpox | polio | rabies | cholera | Louis Pasteur made the rabies vaccine.
+science | A close, long-term living together of two kinds of living things is called | symbiosis | competition | migration | pollination | Bees and flowers help each other in this way.
+science | Which was India’s first satellite, launched in 1975? | Aryabhata | Bhaskara-I | Rohini | INSAT-1A | It was launched from the Soviet Union.
+science | Which Indian mission landed near the Moon’s south pole in 2023? | Chandrayaan-3 | Chandrayaan-1 | Mangalyaan | Aditya-L1 | Aditya-L1 studies the Sun.
+science | Who was the first Indian to travel in space? | Rakesh Sharma | Kalpana Chawla | Ravish Malhotra | Vikram Sarabhai | He flew in a Soviet spacecraft in 1984.
+science | Which layer of gas protects us from harmful ultraviolet rays? | Ozone | Nitrogen | Argon | Methane | It is in the stratosphere.
+science | Which gas adds most to global warming caused by people? | Carbon dioxide | Oxygen | Nitrogen | Helium | Methane is another strong greenhouse gas.
+computer | What does CPU stand for? | Central Processing Unit | Computer Personal Unit | Central Program Utility | Control Print Unit | It carries out instructions and processes data.
+computer | Which of these is not a part of the CPU? | Hard disk | Control unit | Arithmetic logic unit | Registers | A hard disk only stores data.
+computer | Which memory loses its data when the power goes off? | RAM | ROM | Hard disk | Pen drive | RAM is temporary (volatile) memory.
+computer | What does ROM stand for? | Read-only memory | Random open memory | Run-on memory | Real order memory | It keeps its data without power.
+computer | How many bits make one byte? | 8 | 2 | 4 | 16 | 1,024 bytes are often called one kilobyte.
+computer | Which of these is the largest? | Terabyte | Gigabyte | Megabyte | Kilobyte | The order is KB, MB, GB, TB.
+computer | What is the main job of an operating system? | To manage the computer’s hardware and software | To type letters | To browse the web | To draw pictures | Windows, Linux and Android are operating systems.
+computer | Which of these is an operating system? | Linux | MS Excel | Google Chrome | Adobe Photoshop | The others are application programs.
+computer | Which of these is an input device? | Keyboard | Monitor | Printer | Speaker | The others give output.
+computer | Which of these is an output device? | Printer | Mouse | Scanner | Microphone | The others are input devices.
+computer | Which shortcut copies the selected text in Windows? | Ctrl + C | Ctrl + V | Ctrl + X | Ctrl + Z | Ctrl + V pastes and Ctrl + X cuts.
+computer | Which shortcut undoes the last action? | Ctrl + Z | Ctrl + Y | Ctrl + U | Ctrl + S | Ctrl + Y does it again.
+computer | Which shortcut saves a file in most Windows programs? | Ctrl + S | Ctrl + P | Ctrl + O | Ctrl + N | Ctrl + P prints and Ctrl + O opens a file.
+computer | Which shortcut switches between open windows? | Alt + Tab | Ctrl + Tab | Shift + Tab | Alt + F4 | Alt + F4 closes the window.
+computer | Which key refreshes a web page? | F5 | F1 | F2 | F7 | F1 usually opens help.
+computer | In MS Word, Ctrl + B makes the text | bold | bigger | blue | bulleted | Ctrl + I is italic and Ctrl + U is underline.
+computer | An MS Excel file is called a | workbook | document | slide show | database | A workbook has one or more worksheets.
+computer | Every formula in MS Excel begins with | = | # | @ | & | For example, =A1+B1.
+computer | In MS Excel, which function adds numbers? | SUM | COUNT | MAX | AVERAGE | =SUM(A1:A5) adds five cells.
+computer | In MS PowerPoint, the Slide Master is used to | give all slides the same look | run the slide show | check spelling | add sound to one slide | Fonts, colours and logos set there appear on every slide.
+computer | Which MS Office program is best for making slides? | PowerPoint | Word | Excel | Outlook | Outlook is for email.
+computer | What does WWW stand for? | World Wide Web | World Web Work | Wide World Window | Web World Wide | Tim Berners-Lee invented it.
+computer | What does URL stand for? | Uniform Resource Locator | Universal Read Link | United Resource Line | Uniform Record List | It is the address of a web page.
+computer | What does HTTP stand for? | Hypertext Transfer Protocol | High Text Transfer Program | Hyper Tool Text Process | Home Text Transfer Protocol | HTTPS is its secure form.
+computer | What does HTML do? | It describes how a web page is built | It prints a page | It removes viruses | It sends an SMS | It stands for HyperText Markup Language.
+computer | Which of these is a web browser? | Mozilla Firefox | MS Word | Windows | Oracle | Chrome, Edge and Safari are also browsers.
+computer | What does Wi-Fi do? | Joins devices to a network without wires | Charges a phone | Stores files | Prints photos | It uses radio waves.
+computer | What does LAN stand for? | Local Area Network | Large Area Network | Long Access Network | Line Area Node | A WAN covers a much larger area.
+computer | Which device joins two different networks? | Router | Scanner | Printer | Keyboard | It sends data by the right path between networks.
+computer | Malware is | harmful software | a computer part | an email account | a kind of memory | Viruses, worms and ransomware are examples.
+computer | Tricking people into giving passwords through fake messages is called | phishing | browsing | formatting | booting | Never share an OTP or a PIN with anyone.
+computer | What does a firewall do? | Blocks unwanted network traffic | Cools the computer | Makes the screen brighter | Saves electricity | It follows set security rules.
+computer | Starting a computer that was fully switched off is called | cold booting | warm booting | logging in | formatting | A warm boot restarts a computer that is already on.
+computer | How many characters are there in standard ASCII? | 128 | 64 | 100 | 512 | It uses 7 bits for each character.
+computer | What does PDF stand for? | Portable Document Format | Printed Data File | Public Document Form | Personal Data Folder | A PDF looks the same on every device.
+economy | In which year did India’s First Five-Year Plan begin? | 1951 | 1947 | 1950 | 1956 | It ran till 1956.
+economy | What did the First Five-Year Plan give most importance to? | Agriculture | Heavy industry | Space research | Banking | It was based on the Harrod–Domar model.
+economy | The Second Five-Year Plan was based on whose model? | P. C. Mahalanobis | M. S. Swaminathan | Amartya Sen | C. Rangarajan | It put heavy industry first.
+economy | Which Five-Year Plan stressed removing poverty and self-reliance (1974–78)? | Fifth | Second | Third | Seventh | It was ended a year early, when the government changed.
+economy | What replaced the Planning Commission in 2015? | NITI Aayog | Finance Commission | National Development Council | SEBI | The Prime Minister is its chairperson.
+economy | Who is called the father of the White Revolution in India? | Verghese Kurien | M. S. Swaminathan | Norman Borlaug | Homi Bhabha | It made India a leading milk producer, through Operation Flood.
+economy | Who led the Green Revolution in India? | M. S. Swaminathan | Verghese Kurien | Vikram Sarabhai | C. V. Raman | It used better wheat and rice seeds, fertiliser and irrigation.
+economy | The Golden Revolution is about | fruits, honey and other garden crops | milk | fish | oilseeds | The Blue Revolution is about fish and the Yellow about oilseeds.
+economy | The Blue Revolution is about | fish | water pipes | milk | cotton | It means growing far more fish.
+economy | How many big banks were nationalised in July 1969? | 14 | 6 | 10 | 20 | Six more followed in 1980.
+economy | Which bank became the State Bank of India in 1955? | Imperial Bank of India | Bank of Bombay | Punjab National Bank | Allahabad Bank | The Imperial Bank was formed in 1921 from three older banks.
+economy | Which body watches over the stock market in India? | SEBI | RBI | IRDAI | NABARD | It got its legal powers in 1992.
+economy | Which is Asia’s oldest stock exchange? | BSE, Mumbai | Tokyo Stock Exchange | NSE, Mumbai | Hong Kong Stock Exchange | It began in 1875.
+economy | The Sensex follows the shares of how many companies? | 30 | 50 | 100 | 500 | It is the index of the BSE. The Nifty 50 of the NSE follows 50.
+economy | Which body watches over insurance companies in India? | IRDAI | SEBI | TRAI | PFRDA | Its head office is in Hyderabad.
+economy | What is the share of deposits that banks must keep with the RBI as cash called? | Cash Reserve Ratio | Repo rate | Bank rate | Fiscal deficit | A higher ratio leaves banks less money to lend.
+economy | The rate at which the RBI lends to banks for a short time against securities is the | repo rate | savings rate | tax rate | exchange rate | RBI raises it to slow price rise.
+economy | Who chairs the GST Council? | The Union Finance Minister | The Prime Minister | The RBI Governor | The President | It is set up under Article 279A.
+economy | Transport, banking and teaching belong to which sector? | Tertiary | Primary | Secondary | Unorganised | It is also called the service sector.
+economy | Making cloth from cotton in a mill belongs to which sector? | Secondary | Primary | Tertiary | Service | The secondary sector makes goods from raw materials.
+economy | When more people work on a farm than are needed, it is called | disguised unemployment | seasonal unemployment | full employment | migration | If some of them leave, the output does not fall.
+economy | Changing goods for goods, without money, is called | barter | credit | export | auction | It works only when each person wants what the other has.
+economy | Minimum Support Price is the price at which | the government buys crops from farmers | shops must sell medicines | banks give loans | factories sell cars | It is announced before sowing, so that farmers are safe from a fall in price.
+economy | Which commission recommends Minimum Support Prices? | Commission for Agricultural Costs and Prices | Finance Commission | Election Commission | Law Commission | The government takes the final decision.
+economy | Who was the Finance Minister when the economic reforms of 1991 began? | Dr Manmohan Singh | P. Chidambaram | Yashwant Sinha | Pranab Mukherjee | The Prime Minister was P. V. Narasimha Rao.
+economy | Who designed the symbol of the Indian rupee (₹)? | D. Udaya Kumar | Satyajit Ray | Pingali Venkayya | R. K. Laxman | It was adopted in 2010.
+economy | Which body runs UPI payments in India? | National Payments Corporation of India | SEBI | India Post | NABARD | UPI is Unified Payments Interface.
+economy | Which mark shows the purity of gold jewellery in India? | BIS hallmark | Agmark | FPO mark | Ecomark | Agmark is for farm products.
+economy | The Human Development Index is brought out by | the UNDP | the World Bank | the IMF | the WTO | It looks at health, education and income.
+economy | The population census of India is usually taken every | 10 years | 5 years | 7 years | 12 years | The first complete census at one time was in 1881.
+culture | Which is the oldest text on Indian dance and drama? | Natya Shastra | Arthashastra | Gita Govinda | Manusmriti | It is by Bharata Muni.
+culture | Kathak is a classical dance of | North India | Kerala | Assam | Andhra Pradesh | Its well-known schools are Lucknow, Jaipur and Banaras.
+culture | Kuchipudi dance began in which state? | Andhra Pradesh | Karnataka | Odisha | Gujarat | It takes its name from a village in Krishna district.
+culture | Sattriya is a classical dance of | Assam | Manipur | West Bengal | Bihar | It was started by the saint Sankardev in Vaishnava monasteries.
+culture | Odissi is a classical dance of | Odisha | Tamil Nadu | Kerala | Punjab | Its poses are seen in old temples such as Konark.
+culture | Garba is a folk dance of | Gujarat | Punjab | Kerala | Nagaland | It is danced during Navaratri.
+culture | Giddha is a folk dance by women of | Punjab | Rajasthan | Assam | Tamil Nadu | Bhangra is also from Punjab.
+culture | Ghoomar is a folk dance of | Rajasthan | Gujarat | Haryana | Bihar | Women dance it in long, flowing skirts.
+culture | Lavani is a folk dance and song of | Maharashtra | Goa | Karnataka | Telangana | It is danced to the beat of the dholki.
+culture | Jat-Jatin is a folk dance of | Bihar | Haryana | Odisha | Himachal Pradesh | It tells the story of a married couple.
+culture | The Chhau dance is performed mainly in | Odisha, Jharkhand and West Bengal | Kerala, Goa and Karnataka | Punjab, Haryana and Delhi | Assam, Nagaland and Mizoram | Many of its dancers wear masks.
+culture | Warli painting belongs to | Maharashtra | Bihar | Odisha | Kerala | It uses white shapes on a mud wall.
+culture | Pattachitra is a painting style of | Odisha and West Bengal | Punjab and Haryana | Kerala and Goa | Rajasthan and Gujarat | It is made on cloth.
+culture | Pongal is the harvest festival of | Tamil Nadu | Punjab | Assam | Kashmir | Onam is the harvest festival of Kerala.
+culture | Onam is the main festival of | Kerala | Karnataka | Odisha | Manipur | It welcomes King Mahabali.
+culture | The Hornbill Festival is held every year in | Nagaland | Sikkim | Tripura | Goa | It is held in December, near Kohima.
+culture | Sarhul, a spring festival, is celebrated mainly in | Jharkhand | Kerala | Punjab | Goa | People honour the sal tree and nature.
+culture | Losar is the New Year festival of | Ladakh and other Buddhist hill regions | Kerala | Tamil Nadu | Gujarat | It is also kept in Sikkim and Arunachal Pradesh.
+culture | Pandit Ravi Shankar is famous for playing the | sitar | tabla | flute | shehnai | He received the Bharat Ratna in 1999.
+culture | Ustad Bismillah Khan is famous for playing the | shehnai | sarod | santoor | veena | He played at the Red Fort on the eve of freedom in 1947.
+culture | Ustad Zakir Hussain was famous for playing the | tabla | sitar | violin | flute | He was the son of Ustad Alla Rakha.
+culture | M. S. Subbulakshmi was famous for | Carnatic singing | Kathak dance | painting | chess | She was the first musician to receive the Bharat Ratna.
+culture | In a South Indian temple, the tall tower above the entrance gate is called the | gopuram | garbhagriha | mandapa | shikhara | The tower above the main shrine is called the vimana.
+culture | The Khajuraho temples were built by the | Chandelas | Cholas | Guptas | Marathas | They are in Madhya Pradesh.
+culture | Who wrote the novel “Anandamath”, which has the song “Vande Mataram”? | Bankim Chandra Chatterjee | Rabindranath Tagore | Sarat Chandra Chattopadhyay | Premchand | Premchand wrote “Godaan”.
+static | Who was the first President of India? | Dr Rajendra Prasad | Dr S. Radhakrishnan | Dr B. R. Ambedkar | Dr Zakir Husain | He held the office from 1950 to 1962.
+static | Who was the first woman President of India? | Pratibha Patil | Sarojini Naidu | Indira Gandhi | Sucheta Kripalani | She held the office from 2007 to 2012.
+static | Who was the first woman judge of the Supreme Court of India? | M. Fathima Beevi | Leila Seth | Ruma Pal | Anna Chandy | She was appointed in 1989.
+static | Who was the first Indian to win a Nobel Prize? | Rabindranath Tagore | C. V. Raman | Mother Teresa | Amartya Sen | He won it for literature in 1913.
+static | Who was the first Indian woman to climb Mount Everest? | Bachendri Pal | Arunima Sinha | Santosh Yadav | Kalpana Chawla | She reached the top in 1984.
+static | Who were the first two people to walk on the Moon? | Neil Armstrong and Buzz Aldrin | Yuri Gagarin and Neil Armstrong | Michael Collins and Buzz Aldrin | Rakesh Sharma and Yuri Gagarin | They landed in July 1969. Michael Collins stayed in orbit.
+static | Where is the head office of the United Nations? | New York | Geneva | Paris | London | The UN was founded on 24 October 1945.
+static | Where is the head office of the World Health Organization (WHO)? | Geneva | New York | Rome | Vienna | World Health Day is on 7 April.
+static | Where is the head office of UNESCO? | Paris | Geneva | New York | Rome | It lists World Heritage Sites.
+static | Where is the International Court of Justice? | The Hague | Geneva | Brussels | Paris | It is in the Netherlands.
+static | Where is the SAARC secretariat? | Kathmandu | New Delhi | Dhaka | Colombo | SAARC has eight member countries.
+static | Where were the first Asian Games held, in 1951? | New Delhi | Tokyo | Manila | Bangkok | New Delhi held them again in 1982.
+static | The Durand Cup is linked with which sport? | Football | Hockey | Cricket | Badminton | It is Asia’s oldest football tournament and began in 1888.
+static | The Thomas Cup is linked with which sport? | Badminton | Tennis | Table tennis | Golf | It is for men’s teams. The Uber Cup is for women’s teams.
+static | National Sports Day (29 August) marks the birthday of | Major Dhyan Chand | Milkha Singh | P. T. Usha | Sachin Tendulkar | He was a great hockey player.

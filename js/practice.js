@@ -13,7 +13,7 @@
   function make(id) { var q = G.make(id); return TR && !EN ? TR.q(q) : q; }
   function L(s) { return TR ? TR.ui(s) : s; }
   var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20 };
-  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy' };
+  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy', computer: 'Computers', 'static': 'Firsts, world bodies and sport' };
   var TOP = G.topics.map(function (t) { return { k: t.k, s: t.sec, n: t.n, tips: t.tips }; }).concat(Object.keys(BT).map(function (k, i) { return { k: k, s: i < 6 ? 'english' : 'gk', n: BT[k] }; }));
   var MOCK = {
     quick: { n: 'Quick mock', d: '25 questions · 20 minutes', min: 20, plus: 1, minus: 1 / 3, sec: { maths: 7, reasoning: 7, english: 5, gk: 6 } },
@@ -55,7 +55,7 @@
   /* ---------- keeping score ---------- */
   function record(q, ok, ms) {
     var t = D.top[q.topic] = D.top[q.topic] || { n: 0, c: 0, t: 0, r: '' }; t.n++; if (ok) t.c++; t.t += Math.min(ms, 3e5); t.r = (t.r + (ok ? 1 : 0)).slice(-20);
-    if (q.id[0] === 'b') { var i = +q.id.slice(2), at = D.seen.indexOf(i); if (at >= 0) D.seen.splice(at, 1); D.seen.push(i); if (D.seen.length > 400) D.seen.shift(); }
+    if (q.id[0] === 'b') { var i = +q.id.slice(2), at = D.seen.indexOf(i); if (at >= 0) D.seen.splice(at, 1); D.seen.push(i); if (D.seen.length > 1500) D.seen.shift(); }
     var m = D.mis[q.id], GAP = [1, 3, 7, 21], d = today();
     if (!ok) D.mis[q.id] = { lv: 0, due: d + 1 };
     else if (m && m.due <= d) { delete D.mis[q.id]; if (m.lv < 3) D.mis[G.similar(q.id)] = { lv: m.lv + 1, due: d + GAP[m.lv + 1] }; } // next time: same kind, new numbers
@@ -176,6 +176,6 @@
 
   function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
   app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
-  fetch('/data/practice-bank.json?v=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { BANK = b; G.bank(b); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
+  fetch('/data/practice-bank.json?v=2').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { BANK = b; G.bank(b); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
 })();
