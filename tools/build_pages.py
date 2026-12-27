@@ -491,27 +491,56 @@ PW = {
    'tt': lambda n: f'{n}: Practice Questions with Steps | Vidyavana', 'td': lambda n, made: f"Free {n.lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.'),
    'title': 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana', 'desc': 'Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.',
    'eye': 'Exam practice · free, no sign-in', 'h1': 'Practise a little every day', 'lead': 'Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams.', 'js': 'Practice needs JavaScript. You can still read the topics below.', 'learn': 'Learn a topic first', 'learnp': 'Short notes and worked examples.', 'how': 'How it works',
-   'how1': f'Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us. The general knowledge topics follow what recent railway and SSC papers asked. Current affairs and full subject papers, such as JEE physics or NEET biology, are not covered yet.',
+   'how1': f'Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us. The general knowledge topics follow what recent railway and SSC papers asked. Current affairs questions are checked against official pages or at least two sources, and taken out when they go out of date. Full subject papers, such as JEE physics or NEET biology, are not covered yet.',
    'how2': 'When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.', 'dates': '📅 See exam dates and last dates →'},
  'hi': {'sec': {'maths': 'गणित', 'reasoning': 'तर्कशक्ति (रीज़निंग)', 'english': 'अंग्रेज़ी', 'gk': 'सामान्य ज्ञान'}, 'crumb': 'परीक्षा अभ्यास', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर देखें', 'ans': 'उत्तर', 'rem': 'याद रखें', 'go': '✍️ इस विषय का अभ्यास करें', 'worked': 'हल किए हुए उदाहरण', 'try': '✍️ अब खुद हल करें',
    'sub1': 'नए प्रश्न कभी खत्म नहीं होते। जो छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'sub2': 'जो प्रश्न छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'all': 'सारा अभ्यास',
    'tt': lambda n: f'{n}: प्रश्न और हल सहित उत्तर | विद्यावन', 'td': lambda n, made: f'प्रतियोगी परीक्षाओं के लिए {n} के मुफ़्त प्रश्न, चरण-दर-चरण हल के साथ। ' + ('हर बार नई संख्याएँ, इसलिए प्रश्न कभी खत्म नहीं होते।' if made else 'हर उत्तर का छोटा और साफ़ कारण।'),
    'title': 'मुफ़्त परीक्षा अभ्यास: गणित, रीज़निंग, अंग्रेज़ी, सामान्य ज्ञान और मॉक टेस्ट | विद्यावन', 'desc': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए हिन्दी में मुफ़्त अभ्यास। चरणों सहित हल, समयबद्ध मॉक टेस्ट, कमज़ोर विषयों की रिपोर्ट, और गलतियाँ जो सीखने तक लौटती रहती हैं।',
    'eye': 'परीक्षा अभ्यास · मुफ़्त, साइन-इन की ज़रूरत नहीं', 'h1': 'रोज़ थोड़ा-थोड़ा अभ्यास', 'lead': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए गणित, रीज़निंग, अंग्रेज़ी और सामान्य ज्ञान।', 'js': 'अभ्यास के लिए JavaScript चाहिए। नीचे दिए विषय आप फिर भी पढ़ सकते हैं।', 'learn': 'पहले विषय समझें', 'learnp': 'छोटे नोट्स और हल किए हुए उदाहरण।', 'how': 'यह कैसे काम करता है',
-   'how1': f'गणित और रीज़निंग के प्रश्न हर बार नए बनते हैं और हर उत्तर गणना से निकलता है, इसलिए प्रश्न कभी खत्म नहीं होते। अंग्रेज़ी और सामान्य ज्ञान के {NB} प्रश्न हमने लिखे हैं। सामान्य ज्ञान के विषय हाल के रेलवे और SSC प्रश्नपत्रों के अनुसार चुने गए हैं। अंग्रेज़ी के प्रश्न अंग्रेज़ी में ही हैं, जैसे परीक्षा में होते हैं, पर कारण हिन्दी में है। समसामयिकी और पूरे विषय के प्रश्नपत्र, जैसे JEE भौतिकी या NEET जीव विज्ञान, अभी शामिल नहीं हैं।',
+   'how1': f'गणित और रीज़निंग के प्रश्न हर बार नए बनते हैं और हर उत्तर गणना से निकलता है, इसलिए प्रश्न कभी खत्म नहीं होते। अंग्रेज़ी और सामान्य ज्ञान के {NB} प्रश्न हमने लिखे हैं। सामान्य ज्ञान के विषय हाल के रेलवे और SSC प्रश्नपत्रों के अनुसार चुने गए हैं। अंग्रेज़ी के प्रश्न अंग्रेज़ी में ही हैं, जैसे परीक्षा में होते हैं, पर कारण हिन्दी में है। करेंट अफ़ेयर्स का हर प्रश्न आधिकारिक पेज या कम से कम दो स्रोतों से जाँचा जाता है और पुराना होने पर हटा दिया जाता है। पूरे विषय के प्रश्नपत्र, जैसे JEE भौतिकी या NEET जीव विज्ञान, अभी शामिल नहीं हैं।',
    'how2': 'जो प्रश्न छूटता है, वह 1, 3, 7 और 21 दिन बाद नई संख्याओं के साथ लौटता है। खुद को जाँचना और बीच-बीच में दोहराना याद रखने के सबसे परखे हुए तरीकों में से है।', 'dates': '📅 परीक्षा की तारीखें और अंतिम तिथियाँ देखें (अंग्रेज़ी में) →'},
  'mr': {'sec': {'maths': 'गणित', 'reasoning': 'बुद्धिमत्ता चाचणी (रीझनिंग)', 'english': 'इंग्रजी', 'gk': 'सामान्य ज्ञान'}, 'crumb': 'परीक्षा सराव', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर पाहा', 'ans': 'उत्तर', 'rem': 'लक्षात ठेवा', 'go': '✍️ या विषयाचा सराव करा', 'worked': 'सोडवलेली उदाहरणे', 'try': '✍️ आता स्वतः सोडवा',
    'sub1': 'नवे प्रश्न कधीच संपत नाहीत. चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'sub2': 'चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'all': 'सर्व सराव',
    'tt': lambda n: f'{n}: सराव प्रश्न आणि स्पष्टीकरणासह उत्तरे | विद्यावन', 'td': lambda n, made: f'स्पर्धा परीक्षांसाठी मोफत सराव प्रश्न: {n}. प्रत्येक उत्तर पायरी-पायरीने समजावलेले. ' + ('दरवेळी नव्या संख्या, म्हणून प्रश्न कधीच संपत नाहीत.' if made else 'प्रत्येक उत्तराचे थोडक्यात, स्पष्ट कारण.'),
    'title': 'मोफत परीक्षा सराव: गणित, बुद्धिमत्ता, इंग्रजी, सामान्य ज्ञान आणि सराव परीक्षा | विद्यावन', 'desc': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी मराठीत मोफत सराव. पायऱ्यांसह उत्तरे, वेळ लावून सराव परीक्षा, कच्च्या विषयांचा अहवाल, आणि येईपर्यंत पुन्हा येणाऱ्या चुका.',
    'eye': 'परीक्षा सराव · मोफत, साइन-इनची गरज नाही', 'h1': 'रोज थोडा थोडा सराव', 'lead': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी गणित, बुद्धिमत्ता, इंग्रजी आणि सामान्य ज्ञान.', 'js': 'सरावासाठी JavaScript लागते. खालचे विषय तुम्ही तरीही वाचू शकता.', 'learn': 'आधी विषय समजून घ्या', 'learnp': 'छोट्या नोंदी आणि सोडवलेली उदाहरणे.', 'how': 'हे कसे चालते',
-   'how1': f'गणित आणि बुद्धिमत्तेचे प्रश्न दरवेळी नवे तयार होतात आणि प्रत्येक उत्तर गणनेने काढले जाते, म्हणून प्रश्न कधीच संपत नाहीत. इंग्रजी आणि सामान्य ज्ञानाचे {NB} प्रश्न आम्ही लिहिले आहेत. सामान्य ज्ञानाचे विषय अलीकडच्या रेल्वे आणि SSC प्रश्नपत्रिकांनुसार निवडले आहेत. इंग्रजीचे प्रश्न परीक्षेप्रमाणे इंग्रजीतच आहेत, पण कारण मराठीत आहे. चालू घडामोडी आणि संपूर्ण विषयाच्या प्रश्नपत्रिका, जसे JEE भौतिकशास्त्र किंवा NEET जीवशास्त्र, अजून यात नाहीत.',
+   'how1': f'गणित आणि बुद्धिमत्तेचे प्रश्न दरवेळी नवे तयार होतात आणि प्रत्येक उत्तर गणनेने काढले जाते, म्हणून प्रश्न कधीच संपत नाहीत. इंग्रजी आणि सामान्य ज्ञानाचे {NB} प्रश्न आम्ही लिहिले आहेत. सामान्य ज्ञानाचे विषय अलीकडच्या रेल्वे आणि SSC प्रश्नपत्रिकांनुसार निवडले आहेत. इंग्रजीचे प्रश्न परीक्षेप्रमाणे इंग्रजीतच आहेत, पण कारण मराठीत आहे. चालू घडामोडींचा प्रत्येक प्रश्न अधिकृत पानावर किंवा किमान दोन स्रोतांत तपासला जातो आणि जुना झाला की काढला जातो. संपूर्ण विषयाच्या प्रश्नपत्रिका, जसे JEE भौतिकशास्त्र किंवा NEET जीवशास्त्र, अजून यात नाहीत.',
    'how2': 'चुकलेला प्रश्न 1, 3, 7 आणि 21 दिवसांनी नव्या संख्यांसह परत येतो. स्वतःला तपासणे आणि अंतराने उजळणी करणे ही लक्षात ठेवण्याची सर्वांत अभ्यासलेली पद्धत आहे.', 'dates': '📅 परीक्षांच्या तारखा आणि शेवटच्या तारखा पाहा (इंग्रजीत) →'},
 }
 PLN = {'en': 'English', 'hi': 'हिन्दी', 'mr': 'मराठी'}
 def pbase(l): return 'practice/' if l == 'en' else f'practice/{l}/'
 def plangs(l, up, tail=''):
     return '<nav class="plangs" aria-label="Language">' + ''.join(f'<a href="{up}{pbase(x)}{tail}" lang="{x}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{n}</a>' for x, n in PLN.items()) + '</nav>'
+# current affairs to read, by month (content/current-affairs.txt; run tools/current-affairs.js first)
+CA = json.load(open('data/current.json', encoding='utf-8')); CAQ = sorted((q for q in CA['q'] if q['u'] >= str(TODAY)), key=lambda q: q['m'], reverse=True)
+CAD = datetime.date.fromisoformat(CA['checked'])
+CAM = {'en': 'January February March April May June July August September October November December'.split(),
+       'hi': 'जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'.split(),
+       'mr': 'जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर'.split()}
+CAJ = """<script>(function(){var t=new Date().toISOString().slice(0,10);document.querySelectorAll('[data-u]').forEach(function(e){if(e.dataset.u<t)e.remove()})})()</script>"""
+def cam(l, m): return CAM[l][int(m[5:]) - 1] + ' ' + m[:4]
+CAW = {'en': {'h1': 'Current affairs with answers', 'title': 'Current Affairs Quiz {y}: Questions with Answers for SSC, Railway and Bank Exams | Vidyavana', 'desc': '{n} current affairs questions up to {m}, with answers and short reasons, for SSC, railway, bank and state exams. Free, in English, Hindi and Marathi.',
+              'lead': 'News that exams ask about, month by month. Try to answer first, then tap to check.', 'go': '✍️ Take the quiz', 'sub': '15 questions at a time. The ones you miss come back until you know them.',
+              'note': 'Checked on {d}. Every fact was read on an official page or in at least two sources. When a post, a rate or a rank changes, we take the question out. Found a mistake? Write to', 'n': 'Current affairs'},
+       'hi': {'h1': 'करेंट अफ़ेयर्स उत्तर सहित', 'title': 'करेंट अफ़ेयर्स {y}: SSC, रेलवे और बैंक परीक्षा के प्रश्न उत्तर सहित | विद्यावन', 'desc': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए {m} तक के {n} करेंट अफ़ेयर्स प्रश्न, उत्तर और छोटे कारण सहित। हिन्दी में मुफ़्त।',
+              'lead': 'परीक्षाओं में पूछी जाने वाली ख़बरें, महीने के अनुसार। पहले खुद उत्तर सोचें, फिर छूकर जाँचें।', 'go': '✍️ क्विज़ खेलें', 'sub': 'एक बार में 15 प्रश्न। जो छूटते हैं, वे याद होने तक लौटते हैं।',
+              'note': '{d} को जाँचा गया। हर तथ्य आधिकारिक पेज पर या कम से कम दो स्रोतों में पढ़ा गया है। कोई पद, दर या स्थान बदलने पर हम वह प्रश्न हटा देते हैं। गलती दिखे तो लिखें:', 'n': 'करेंट अफ़ेयर्स'},
+       'mr': {'h1': 'चालू घडामोडी उत्तरांसह', 'title': 'चालू घडामोडी {y}: SSC, रेल्वे आणि बँक परीक्षांचे प्रश्न उत्तरांसह | विद्यावन', 'desc': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी {m} पर्यंतचे {n} चालू घडामोडी प्रश्न, उत्तर आणि थोडक्यात कारणासह. मराठीत मोफत.',
+              'lead': 'परीक्षांमध्ये विचारल्या जाणाऱ्या बातम्या, महिन्यानुसार. आधी स्वतः उत्तर द्या, मग स्पर्श करून तपासा.', 'go': '✍️ प्रश्नमंजुषा सोडवा', 'sub': 'एका वेळी 15 प्रश्न. चुकलेले प्रश्न लक्षात राहीपर्यंत पुन्हा येतात.',
+              'note': '{d} रोजी तपासले. प्रत्येक तथ्य अधिकृत पानावर किंवा किमान दोन स्रोतांत वाचले आहे. एखादे पद, दर किंवा क्रमांक बदलला की आम्ही तो प्रश्न काढून टाकतो. चूक दिसल्यास लिहा:', 'n': 'चालू घडामोडी'}}
+for l, w in PW.items():
+    c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
+    sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
+    page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=3"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+{plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
+<p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
+{sec}
+<p class="note">{f(c['note'])} <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a></p>
+{cta('../#current', c['go'], c['sub'])}
+<p class="pn"><a href="../">{w['all']}</a></p></article>
+{CAJ}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}current-affairs/') for q in PW])
 for l, w in PW.items():
     up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=3'
     def tx(t): return t if l == 'en' else t['tr'][l]
@@ -535,10 +564,11 @@ for l, w in PW.items():
 <p>{w['lead']}</p>{plangs(l, up)}
 <div id="pr"><p class="note">{w['js']}</p></div>
 <h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
+<p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a></p>
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=2" defer></script><script src="{up}js/practice-{l}.js?v=4" defer></script>'}<script src="{up}js/practice.js?v=5" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=3" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=5" defer></script>'}<script src="{up}js/practice.js?v=6" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

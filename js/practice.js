@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var app = document.getElementById('pr'); if (!app) return;
-  var G = window.VVGen, KEY = 'vv2-prac', BANK = [];
+  var G = window.VVGen, KEY = 'vv2-prac', BANK = [], CUR = []; // CUR: current affairs still in date, newest first
   // language: /practice/ is English; /practice/hi/ and /practice/mr/ load js/practice-tr.js and a sentence table
   var LANG = document.documentElement.lang, TR = window.VVL && window.VVTr ? window.VVTr(window.VVL, G) : null, EN = false, NAME = { hi: 'हिन्दी', mr: 'मराठी' }, LK = 'vv2-prac-lang';
   function pref(v) { try { if (v) localStorage.setItem(LK, v); return localStorage.getItem(LK); } catch (e) { return null; } }
@@ -13,10 +13,10 @@
   function make(id) { var q = G.make(id); return TR && !EN ? TR.q(q) : q; }
   function L(s) { return TR ? TR.ui(s) : s; }
   var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20 };
-  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy', computer: 'Computers', 'static': 'Firsts, world bodies and sport' };
+  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy', computer: 'Computers', 'static': 'Firsts, world bodies and sport', current: 'Current affairs' };
   var TOP = G.topics.map(function (t) { return { k: t.k, s: t.sec, n: t.n, tips: t.tips }; }).concat(Object.keys(BT).map(function (k, i) { return { k: k, s: i < 6 ? 'english' : 'gk', n: BT[k] }; }));
-  // subject mix of the general awareness part: average of published RRB NTPC CBT-1 (2025) shift reviews, without current affairs, scaled to 40
-  var RMIX = { science: 10, history: 7, polity: 6, geography: 5, computer: 5, 'static': 3, economy: 2, culture: 2 };
+  // subject mix of the general awareness part: average of published RRB NTPC CBT-1 (2025) shift reviews, scaled to 40
+  var RMIX = { current: 10, science: 8, history: 5, polity: 5, geography: 4, computer: 4, 'static': 2, economy: 1, culture: 1 };
   var MOCK = {
     quick: { n: 'Quick mock', d: '25 questions · 20 minutes', min: 20, plus: 1, minus: 1 / 3, sec: { maths: 7, reasoning: 7, english: 5, gk: 6 } },
     rrb: { n: 'RRB NTPC pattern (CBT-1)', d: '100 questions · 90 minutes · −⅓ for a wrong answer', min: 90, plus: 1, minus: 1 / 3, mix: RMIX, real: 0, sec: { gk: 40, maths: 30, reasoning: 30 } },
@@ -28,7 +28,7 @@
     calm: { n: 'Mixed mock, no negative marking', d: '50 questions · 60 minutes', min: 60, plus: 1, minus: 0, sec: { english: 15, maths: 15, reasoning: 10, gk: 10 } }
   };
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  var D = load(); D.top = D.top || {}; D.mis = D.mis || {}; D.mocks = D.mocks || []; D.daily = D.daily || {}; D.seen = D.seen || []; D.day = D.day || {};
+  var D = load(); D.top = D.top || {}; D.mis = D.mis || {}; D.mocks = D.mocks || []; D.daily = D.daily || {}; D.seen = D.seen || []; D.day = D.day || {}; D.cs = D.cs || [];
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
   function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -45,8 +45,10 @@
 
   /* ---------- choosing questions ---------- */
   function bankIds(f) { var a = [], b = [], seen = {}; D.seen.forEach(function (i) { seen[i] = 1; }); BANK.forEach(function (q, i) { if (f(q)) (seen[i] ? b : a).push('b:' + i); }); return mix(a).concat(mix(b)); } // unseen ones first
-  function topicIds(k, n) { return BT[k] ? bankIds(function (q) { return q.t === k; }).slice(0, n) : Array.apply(null, Array(n)).map(function () { return k + ':' + (1 + rnd(9e8)); }); }
-  function mixIds(m) { var o = []; Object.keys(m).forEach(function (k) { o = o.concat(topicIds(k, m[k])); }); return mix(o); } // so many from each subject, shuffled
+  function curIds(n, f) { var a = [], b = []; CUR.forEach(function (c) { if (!f || f(c)) (D.cs.indexOf(c.i) < 0 ? a : b).push('c:' + c.i); }); return mix(a.concat(mix(b)).slice(0, n)); } // the newest you have not seen, then ones to repeat
+  function month(m, short) { return new Date(m + '-15T00:00:00Z').toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { month: short ? 'short' : 'long', year: 'numeric', timeZone: 'UTC' }); }
+  function topicIds(k, n) { return k === 'current' ? curIds(n) : BT[k] ? bankIds(function (q) { return q.t === k; }).slice(0, n) : Array.apply(null, Array(n)).map(function () { return k + ':' + (1 + rnd(9e8)); }); }
+  function mixIds(m) { var o = []; Object.keys(m).forEach(function (k) { o = o.concat(topicIds(k, m[k])); }); var tot = Object.keys(m).reduce(function (p, k) { return p + m[k]; }, 0); if (o.length < tot) o = o.concat(bankIds(function (q) { return q.s === 'gk'; }).filter(function (i) { return o.indexOf(i) < 0; }).slice(0, tot - o.length)); return mix(o); } // so many from each subject, shuffled
   function secIds(s, n) { if (s === 'english' || s === 'gk') return bankIds(function (q) { return q.s === s; }).slice(0, n); var ks = mix(G.topics.filter(function (t) { return t.sec === s; }).map(function (t) { return t.k; })), o = []; for (var i = 0; i < n; i++) o.push(ks[i % ks.length] + ':' + (1 + rnd(9e8))); return o; }
   function dailyIds() { // the same ten for everyone on a day
     var d = today(), r = G.rng(d * 7919), pick = function (s) { var l = G.topics.filter(function (t) { return t.sec === s; }), o = []; while (o.length < 3) { var k = l[Math.floor(r() * l.length)].k; if (!o.some(function (z) { return z.split(':')[0] === k; })) o.push(k + ':' + (d * 100 + o.length)); } return o; };
@@ -63,6 +65,7 @@
   function record(q, ok, ms) {
     var t = D.top[q.topic] = D.top[q.topic] || { n: 0, c: 0, t: 0, r: '' }; t.n++; if (ok) t.c++; t.t += Math.min(ms, 3e5); t.r = (t.r + (ok ? 1 : 0)).slice(-20);
     if (q.id[0] === 'b') { var i = +q.id.slice(2), at = D.seen.indexOf(i); if (at >= 0) D.seen.splice(at, 1); D.seen.push(i); if (D.seen.length > 1500) D.seen.shift(); }
+    if (q.topic === 'current') { var ci = q.id.slice(2); if (D.cs.indexOf(ci) < 0) D.cs.push(ci); if (D.cs.length > 800) D.cs.shift(); }
     var m = D.mis[q.id], GAP = [1, 3, 7, 21], d = today();
     if (!ok) D.mis[q.id] = { lv: 0, due: d + 1 };
     else if (m && m.due <= d) { delete D.mis[q.id]; if (m.lv < 3) D.mis[G.similar(q.id)] = { lv: m.lv + 1, due: d + GAP[m.lv + 1] }; } // next time: same kind, new numbers
@@ -81,6 +84,7 @@
       '<div class="pcard"><b>🔁 My mistakes</b><p>' + (n ? n + ' ready to try again today.' : Object.keys(D.mis).length ? 'Nothing to redo today. ' + Object.keys(D.mis).length + ' will come back on the right day.' : 'Questions you get wrong come back after 1, 3, 7 and 21 days, with new numbers.') + '</p><button class="btn' + (n ? '' : ' ghost') + '" data-go="mist"' + (n ? '' : ' disabled') + '>Try again</button></div>' +
       '<div class="pcard"><b>🎯 For me</b><p>' + (any ? 'Ten questions picked from your weaker topics.' : 'Picks your weaker topics once you have answered a few.') + '</p><button class="btn ghost" data-go="smart">Start</button></div>' +
       '<div class="pcard"><b>📊 My report</b><p>' + (any ? 'Strong and weak topics, speed and mock scores.' : 'See which topics cost you marks.') + '</p><button class="btn ghost" data-go="report">Open</button></div></div>';
+    if (CUR.length) { var fresh = CUR.filter(function (c) { return D.cs.indexOf(c.i) < 0; }).length; h += '<div class="pcard" style="margin-top:12px"><b>📰 Current affairs</b><p>' + CUR.length + ' questions on the news that exams ask about. ' + (fresh ? fresh + ' you have not seen yet.' : 'You have seen them all. New ones are added regularly.') + '</p><button class="btn" data-go="cur">Start 15 questions</button> <button class="btn ghost" data-go="months">Choose a month</button></div>'; }
     h += '<h2 id="mocks">⏱ Mock tests</h2><div class="plist">' + Object.keys(MOCK).map(function (k) { var b = D.mocks.filter(function (m) { return m.k === k; }); b = b.length ? ' · best ' + two(Math.max.apply(null, b.map(function (m) { return m.s; }))) + '/' + b[0].max : ''; return '<button class="prow" data-mock="' + k + '"><span><b>' + MOCK[k].n + '</b><small>' + MOCK[k].d + b + '</small></span><i>›</i></button>'; }).join('') + '</div>';
     h += '<h2 id="topics">📚 Practise a topic</h2>' + Object.keys(SEC).map(function (s) {
       return '<h3 class="psec">' + SEC[s] + '</h3><div class="ptopics">' + TOP.filter(function (t) { return t.s === s; }).map(function (t) { var a = acc(t.k), l = level(t.k); return '<button data-topic="' + t.k + '" class="l-' + l + '"><b>' + esc(t.n) + '</b><small>' + (a && a.n > 5 ? a.p + '% · ' + LV[l] : 'Start') + '</small></button>'; }).join('') + '</div>'; }).join('');
@@ -90,9 +94,16 @@
   }
   function go(w) {
     if (w === 'daily') start('Today’s 10', dailyIds(), 'daily'); else if (w === 'mist') start('My mistakes', mix(due()).slice(0, 15), 'mist'); else if (w === 'smart') start('For me', smartIds(), 'smart');
-    else if (w === 'report') report(); else if (w === 'resume') { mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
+    else if (w === 'cur') start('Current affairs', curIds(15), 'cur', 'current'); else if (w === 'months') months();
+    else if (w === 'report') report(); else if (w === 'resume') { D.open.ids = D.open.ids.map(function (i) { return G.make(i) ? i : bankIds(function (q) { return q.s === 'gk'; }).filter(function (z) { return D.open.ids.indexOf(z) < 0; })[0]; }); mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
+  }
+  function months() {
+    var ms = []; CUR.forEach(function (c) { if (ms.indexOf(c.m) < 0) ms.push(c.m); });
+    show('<button class="pback" data-go="home">← All practice</button><h2>Current affairs</h2><p><button class="btn" data-go="cur">Start 15 questions</button></p><div class="plist">' + ms.map(function (m) { var l = CUR.filter(function (c) { return c.m === m; }), s = l.filter(function (c) { return D.cs.indexOf(c.i) >= 0; }).length; return '<button class="prow" data-m="' + m + '"><span><b class="nt">' + month(m) + '</b><small>' + l.length + (l.length === 1 ? ' question' : ' questions') + '' + (s ? ' · ' + s + ' seen' : '') + '</small></span><i>›</i></button>'; }).join('') + '</div><p class="note">Every fact was checked against official pages or at least two sources. When a post, a rate or a rank changes, we take the question out.</p><p><a href="current-affairs/">Read them all with answers →</a></p>');
+    on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-m]', function (b) { start(month(b.dataset.m), curIds(30, function (c) { return c.m === b.dataset.m; }), 'cur', 'current'); });
   }
   function topicIntro(k) {
+    if (k === 'current') return CUR.length ? months() : home();
     var t = top(k); if (!t) return home(); var have = BT[k] ? BANK.filter(function (q) { return q.t === k; }).length : 1e4;
     show('<button class="pback" data-go="home">← All practice</button><h2>' + esc(t.n) + '</h2>' + (t.tips ? '<div class="pcard"><b>Remember</b><ul>' + t.tips.map(function (x) { return '<li class="nt">' + (TR ? TR.tip(x) : x) + '</li>'; }).join('') + '</ul></div>' : '') + '<p><button class="btn" data-s="' + Math.min(10, have) + '">' + Math.min(10, have) + ' questions</button>' + (have > 10 ? ' <button class="btn ghost" data-s="' + Math.min(20, have) + '">' + Math.min(20, have) + ' questions</button>' : '') + '</p>');
     on('[data-go]', function () { home(); }); on('[data-s]', function (b) { start(t.n, topicIds(k, +b.dataset.s), 'topic', k); });
@@ -101,7 +112,7 @@
   /* ---------- practice: answer, then see why ---------- */
   function start(title, ids, mode, k) { run = { title: title, ids: ids, mode: mode, k: k, i: 0, log: [] }; stat('practice-' + mode); ask(); }
   function steps(q) { return q.s.map(function (s) { return '<li>' + s + '</li>'; }).join(''); }
-  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span><span>' + SEC[q.sec] + '</span>' + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
+  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span>' + (q.m ? '<span class="nt">📰 ' + month(q.m, 1) + '</span>' : '<span>' + SEC[q.sec] + '</span>') + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
   function ask() {
     var q = make(run.ids[run.i]), t0 = Date.now(), n = run.ids.length, done = false;
     show('<div class="ptop"><button class="pback" data-x="1">✕ Stop</button><b>' + esc(run.title) + '</b></div><div class="pbar"><i style="width:' + run.i / n * 100 + '%"></i></div>' + qhtml(q, run.i, n, '<span class="pt" aria-hidden="true">0:00</span>') +
@@ -112,7 +123,7 @@
       app.querySelectorAll('.po button').forEach(function (b, z) { b.disabled = true; if (z === q.a) b.classList.add('ok'); else if (z === j) b.classList.add('no'); }); var sk = app.querySelector('.pskip'); if (sk) sk.remove();
       var last = run.i === n - 1, w = app.querySelector('.pwhy');
       w.innerHTML = '<p class="pv ' + (ok ? 'g' : 'r') + '">' + (ok ? '✓ Correct' : j < 0 ? 'Here is how' : '✗ Not this one') + ' <small>' + mmss(ms / 1000) + (ms / 1000 > PACE[q.sec] * 1.3 ? ' · aim for under ' + PACE[q.sec] + ' seconds' : '') + '</small></p><ol class="nt">' + steps(q) + '</ol>' + (ok ? '' : '<p class="note">🔁 Saved. It will come back tomorrow.</p>') +
-        '<p><button class="btn" data-n="1">' + (last ? 'See my result' : 'Next') + '</button>' + (q.id[0] !== 'b' && run.mode !== 'daily' ? ' <button class="btn ghost" data-like="1">One more like this</button>' : '') + '</p><p class="prep"><a href="mailto:contact@vidyavanagurukul.in?subject=' + encodeURIComponent('Practice question ' + q.id) + '">Something wrong with this question?</a></p>'; if (TR) TR.dom(w);
+        '<p><button class="btn" data-n="1">' + (last ? 'See my result' : 'Next') + '</button>' + (!/^[bc]:/.test(q.id) && run.mode !== 'daily' ? ' <button class="btn ghost" data-like="1">One more like this</button>' : '') + '</p><p class="prep"><a href="mailto:contact@vidyavanagurukul.in?subject=' + encodeURIComponent('Practice question ' + q.id) + '">Something wrong with this question?</a></p>'; if (TR) TR.dom(w);
       var nb = w.querySelector('[data-n]'); nb.onclick = function () { run.i++; if (run.i < run.ids.length) ask(); else result(); }; var lk = w.querySelector('[data-like]'); if (lk) lk.onclick = function () { run.ids.splice(run.i + 1, 0, G.similar(q.id)); run.i++; ask(); };
       nb.focus({ preventScroll: true }); if (nb.getBoundingClientRect().bottom > innerHeight - 10) w.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
@@ -136,7 +147,7 @@
   /* ---------- mock tests ---------- */
   function mockIntro(k) {
     var m = MOCK[k]; if (!m) return home(); var tot = 0; Object.keys(m.sec).forEach(function (s) { tot += m.sec[s]; });
-    show('<button class="pback" data-go="home">← All practice</button><h2>' + m.n + '</h2><div class="pcard"><p>' + (m.show ? m.show.map(function (z) { return z.join(': '); }) : m.sub ? Object.keys(m.mix).map(function (t) { return BT[t] + ': ' + m.mix[t]; }) : Object.keys(m.sec).map(function (s) { return SEC[s] + ': ' + m.sec[s]; })).join(' · ') + '</p><ul><li>' + tot + ' questions in ' + m.min + ' minutes.</li><li>Right answer +' + m.plus + ', wrong answer ' + (m.minus ? '−' + (m.minus === .5 ? '0.5' : m.minus < .3 ? '0.25' : '⅓') : 'no loss') + ', left blank 0.</li><li>You can move around, mark a question to come back to, and change answers.</li><li>If you close the page, the test waits for you.</li></ul>' + (m.real ? '<p class="note">In the real exam each part is locked to ' + m.real + ' minutes. Here you have one clock, so try to keep to that yourself.</p>' : '') + ('real' in m ? '<p class="note">It follows the pattern reported for this exam’s latest cycle. The questions are Vidyavana’s own, not past papers, and current affairs are not included. Check the official notice for your exam.</p>' : m.sub ? '<p class="note">The subject mix follows published reviews of the 2025 RRB NTPC shifts. The real paper also has about 8 to 12 current affairs questions, which are not included here. The questions are Vidyavana’s own, and the 20 minutes is our time limit.</p>' : '') + '</div><p><button class="btn" data-b="1">Start the test</button></p>');
+    show('<button class="pback" data-go="home">← All practice</button><h2>' + m.n + '</h2><div class="pcard"><p>' + (m.show ? m.show.map(function (z) { return z.join(': '); }) : m.sub ? Object.keys(m.mix).map(function (t) { return BT[t] + ': ' + m.mix[t]; }) : Object.keys(m.sec).map(function (s) { return SEC[s] + ': ' + m.sec[s]; })).join(' · ') + '</p><ul><li>' + tot + ' questions in ' + m.min + ' minutes.</li><li>Right answer +' + m.plus + ', wrong answer ' + (m.minus ? '−' + (m.minus === .5 ? '0.5' : m.minus < .3 ? '0.25' : '⅓') : 'no loss') + ', left blank 0.</li><li>You can move around, mark a question to come back to, and change answers.</li><li>If you close the page, the test waits for you.</li></ul>' + (m.real ? '<p class="note">In the real exam each part is locked to ' + m.real + ' minutes. Here you have one clock, so try to keep to that yourself.</p>' : '') + (k === 'rrb' ? '<p class="note">It follows the pattern reported for this exam’s latest cycle, with about 10 current affairs questions. The questions are Vidyavana’s own, not past papers. Check the official notice for your exam.</p>' : 'real' in m ? '<p class="note">It follows the pattern reported for this exam’s latest cycle. The questions are Vidyavana’s own, not past papers, and current affairs are not included. Check the official notice for your exam.</p>' : m.sub ? '<p class="note">The subject mix follows published reviews of the 2025 RRB NTPC shifts. The questions are Vidyavana’s own, and the 20 minutes is our time limit.</p>' : '') + '</div><p><button class="btn" data-b="1">Start the test</button></p>');
     on('[data-go]', function () { home(); }); on('[data-b]', function () { var ids = []; Object.keys(m.sec).forEach(function (s) { ids = ids.concat(s === 'gk' && m.mix ? mixIds(m.mix) : secIds(s, m.sec[s])); }); D.open = { k: k, ids: ids, a: ids.map(function () { return -1; }), f: [], v: [0], t: ids.map(function () { return 0; }), left: m.min * 60, i: 0 }; save(); stat('mock-' + k); mock(D.open); });
   }
   function mock(S) {
@@ -181,8 +192,11 @@
     on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-topic]', function (b) { topicIntro(b.dataset.topic); });
   }
 
-  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
+  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
   app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
-  fetch('/data/practice-bank.json?v=2').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { BANK = b; G.bank(b); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
+  function json(r) { if (!r.ok) throw 0; return r.json(); }
+  Promise.all([fetch('/data/practice-bank.json?v=2').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
+    var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); G.current(CUR); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
 })();

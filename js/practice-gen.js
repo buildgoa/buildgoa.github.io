@@ -340,16 +340,18 @@
   ].map(function (t) { return { k: t[0], sec: t[1], n: t[2], tips: t[3] }; });
 
   // ids: "<topic>:<seed>" for made questions, "b:<n>" for the written bank (set with VVGen.bank)
-  var BANK = [];
-  function make(id) {
+  // "c:<id>" for current affairs (set with VVGen.current); a question past its last day is no longer made
+  var BANK = [], CUR = {};
+  function make(id, lang) {
     var p = id.split(':'), x = R(rng(hash(id))), o, d;
     if (p[0] === 'b') { var b = BANK[+p[1]]; if (!b) return null; d = { q: b.q, a: b.o[0], w: b.o.slice(1), s: [b.e] }; o = x.sh(b.o); return { id: id, topic: b.t, sec: b.s, q: d.q, o: o, a: o.indexOf(d.a), s: d.s }; }
+    if (p[0] === 'c') { var c = CUR[p[1]]; if (!c) return null; var l = c[lang] || c.en, ix = x.sh([0, 1, 2, 3]); return { id: id, topic: 'current', sec: 'gk', q: l[0], o: ix.map(function (j) { return l[1 + j]; }), a: ix.indexOf(0), s: [l[5]], m: c.m }; }
     var g = G[p[0]]; if (!g) return null; d = g[hash(id + 'v') % g.length](x);
     o = d.keep || x.sh([d.a].concat(d.w)); var T = TOPICS.filter(function (t) { return t.k === p[0]; })[0];
     return { id: id, topic: p[0], sec: T.sec, q: d.q, o: o, a: o.indexOf(d.a), s: d.s, v: hash(id + 'v') % g.length, meta: d.meta };
   }
   // "same kind, new numbers": the next seed that uses the same question pattern
-  function similar(id) { var p = id.split(':'); if (p[0] === 'b') return id; var v = hash(id + 'v') % G[p[0]].length, s = +p[1] + 1; while (hash(p[0] + ':' + s + 'v') % G[p[0]].length !== v) s++; return p[0] + ':' + s; }
-  var api = { make: make, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, src: function (i) { return BANK[i]; }, holds: holds };
+  function similar(id) { var p = id.split(':'); if (p[0] === 'b' || p[0] === 'c') return id; var v = hash(id + 'v') % G[p[0]].length, s = +p[1] + 1; while (hash(p[0] + ':' + s + 'v') % G[p[0]].length !== v) s++; return p[0] + ':' + s; }
+  var api = { make: make, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, current: function (l) { CUR = {}; l.forEach(function (c) { CUR[c.i] = c; }); }, src: function (i) { return BANK[i]; }, holds: holds };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VVGen = api;
 })(typeof window !== 'undefined' ? window : this);
