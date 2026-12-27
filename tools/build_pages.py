@@ -504,7 +504,7 @@ page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEE
 # ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
 PP = json.load(open('data/practice-pages.json', encoding='utf-8'))
 PASS = json.load(open('data/passages.json', encoding='utf-8'))
-def tet_notes():
+def tet_notes(f, h):
     out, key, tab, ul = {}, None, [], []
     def flush():
         nonlocal tab, ul
@@ -512,10 +512,10 @@ def tet_notes():
         if ul: out[key] += '<ul>' + ''.join(f'<li>{z}</li>' for z in ul) + '</ul>'
         tab, ul = [], []
     B2 = lambda z: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(z.strip()))
-    for l in open('content/tet-notes.txt', encoding='utf-8'):
+    for l in open(f, encoding='utf-8'):
         l = l.rstrip('\n')
         if l.startswith('#') and not l.startswith('## '): continue
-        if l.startswith('== '): flush() if key else None; key = l[3:].strip(); out[key] = '<h2 id="notes">Short notes</h2>'
+        if l.startswith('== '): flush() if key else None; key = l[3:].strip(); out[key] = f'<h2 id="notes">{h}</h2>'
         elif l.startswith('## '): flush(); out[key] += f'<h3>{B2(l[3:])}</h3>'
         elif l.startswith('- '):
             if tab: flush()
@@ -525,7 +525,7 @@ def tet_notes():
             tab.append([B2(c) for c in l[2:].split('|')]); assert len(tab[-1]) == len(tab[0]), l
         elif l.strip(): raise ValueError(l)
     flush(); return out
-TNOTE = tet_notes()
+TNOTE = tet_notes('content/tet-notes.txt', 'Short notes'); TNOTEH = tet_notes('content/tet-notes.hi.txt', 'छोटे नोट्स'); assert list(TNOTE) == list(TNOTEH)
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
 # every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
 PW = {
@@ -536,7 +536,7 @@ PW = {
    'eye': 'Exam practice · free, no sign-in', 'h1': 'Practise a little every day', 'lead': 'Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams, and full practice for teacher tests (TET).', 'js': 'Practice needs JavaScript. You can still read the topics below.', 'learn': 'Learn a topic first', 'learnp': 'Short notes and worked examples.', 'how': 'How it works',
    'how1': f'Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us. The general knowledge topics follow what recent railway and SSC papers asked. Current affairs questions are checked against official pages or at least two sources, and taken out when they go out of date. Full subject papers, such as JEE physics or NEET biology, are not covered yet.',
    'how2': 'When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.', 'dates': '📅 See exam dates and last dates →'},
- 'hi': {'sec': {'maths': 'गणित', 'reasoning': 'तर्कशक्ति (रीज़निंग)', 'english': 'अंग्रेज़ी', 'gk': 'सामान्य ज्ञान', 'state': 'राज्य का सामान्य ज्ञान'}, 'crumb': 'परीक्षा अभ्यास', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर देखें', 'ans': 'उत्तर', 'rem': 'याद रखें', 'go': '✍️ इस विषय का अभ्यास करें', 'worked': 'हल किए हुए उदाहरण', 'try': '✍️ अब खुद हल करें',
+ 'hi': {'sec': {'maths': 'गणित', 'reasoning': 'तर्कशक्ति (रीज़निंग)', 'english': 'अंग्रेज़ी', 'gk': 'सामान्य ज्ञान', 'state': 'राज्य का सामान्य ज्ञान', 'teach': 'शिक्षण (TET)'}, 'crumb': 'परीक्षा अभ्यास', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर देखें', 'ans': 'उत्तर', 'rem': 'याद रखें', 'go': '✍️ इस विषय का अभ्यास करें', 'worked': 'हल किए हुए उदाहरण', 'try': '✍️ अब खुद हल करें',
    'sub1': 'नए प्रश्न कभी खत्म नहीं होते। जो छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'sub2': 'जो प्रश्न छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'all': 'सारा अभ्यास',
    'tt': lambda n: f'{n}: प्रश्न और हल सहित उत्तर | विद्यावन', 'td': lambda n, made: f'प्रतियोगी परीक्षाओं के लिए {n} के मुफ़्त प्रश्न, चरण-दर-चरण हल के साथ। ' + ('हर बार नई संख्याएँ, इसलिए प्रश्न कभी खत्म नहीं होते।' if made else 'हर उत्तर का छोटा और साफ़ कारण।'),
    'title': 'मुफ़्त परीक्षा अभ्यास: गणित, रीज़निंग, अंग्रेज़ी, सामान्य ज्ञान और मॉक टेस्ट | विद्यावन', 'desc': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए हिन्दी में मुफ़्त अभ्यास। चरणों सहित हल, समयबद्ध मॉक टेस्ट, कमज़ोर विषयों की रिपोर्ट, और गलतियाँ जो सीखने तक लौटती रहती हैं।',
@@ -576,7 +576,7 @@ for l, w in PW.items():
     c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
     sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
     page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
-         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=6"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=7"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
 {plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
 {sec}
@@ -600,7 +600,7 @@ for l, w in PW.items():
     c = STN[l]; dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; n2 = '../' * (2 if l == 'en' else 3); slug = 'bihar-budget-schemes/'
     sec = ''.join(f'<section data-g><h2>{c[g]}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in STQ if stpart(q) == g) + '</section>' for g in 'bsy' if any(stpart(q) == g for q in STQ))
     page(f'{pbase(l)}{slug}', c['title'], clip(c['desc'].replace('{n}', str(len(STQ)))), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}{slug}')],
-         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=6"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=7"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
 {plangs(l, n2, slug)}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#topic=biharnow">{c['go']}</a></div>
 {sec}
@@ -610,9 +610,9 @@ for l, w in PW.items():
 <p class="pn"><a href="../bihar-gk/">← {c['gk']}</a> · <a href="../">{w['all']}</a></p></article>
 {CAJ.replace('})()</script>', ";document.querySelectorAll('[data-g]').forEach(function(e){if(!e.querySelector('[data-u]'))e.remove()});if(!document.querySelector('[data-u]'))document.getElementById('none').hidden=false})()</script>")}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}{slug}') for q in PW])
 for l, w in PW.items():
-    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=6'
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=7'
     def tx(t): return t if l == 'en' else t['tr'][l]
-    QP = PP if l == 'en' else [t for t in PP if t['sec'] != 'teach']  # the teaching questions are in English only for now
+    QP = PP if l != 'mr' else [t for t in PP if t['sec'] != 'teach']  # the teaching questions are not in Marathi yet
     for i, t in enumerate(QP):
         made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
         def pas(j): # the reading passage goes in front of its first question
@@ -623,14 +623,14 @@ for l, w in PW.items():
         page(f"{pbase(l)}{t['slug']}/", w['tt'](n), clip(w['td'](n, made)),
              [(w['home'], ''), (w['crumb'], pbase(l)), (n, f"{pbase(l)}{t['slug']}/")],
              f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec'][t['sec']]}</p><h1>{E(n)}</h1>
-{plangs(l, up, t['slug'] + '/') if t['sec'] != 'teach' else ''}
+{plangs(l, up, t['slug'] + '/') if t['sec'] != 'teach' else re.sub(r'<a [^>]*lang="mr".*?</a>', '', plangs(l, up, t['slug'] + '/'))}
 {f'<div class="callout"><p><b>{w["rem"]}</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in x['tips']) + '</ul></div>' if x['tips'] else ''}
 <div class="rmb"><a class="btn" href="../#topic={t['k']}">{w['go']}</a></div>
-{TNOTE.get(t['k'], '')}
+{(TNOTE if l == 'en' else TNOTEH).get(t['k'], '')}
 <h2>{w['worked']}</h2>{exs}
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
 {f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
-<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW] if t['sec'] != 'teach' else None)
+<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW if t['sec'] != 'teach' or q != 'mr'])
     tl2 = ''.join(f'<h3>{w["sec"][c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in w['sec'])
     up = '../' * (1 if l == 'en' else 2)
     page(pbase(l), w['title'], clip(w['desc']), [(w['home'], ''), (w['crumb'], pbase(l))],
@@ -642,7 +642,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=12" defer></script>'}<script src="{up}js/practice.js?v=14" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=13" defer></script>'}<script src="{up}js/practice.js?v=15" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -664,15 +664,16 @@ FAQ = [('Which paper should I take?', 'Paper 1 is for teaching Classes 1 to 5. P
 page('exams/tet/', 'TET 2027: Free Mock Tests, Notes and Dates for CTET, GTET, UPTET and State Teacher Tests | Vidyavana',
      clip(f'Free preparation for teacher eligibility tests: full Paper 1 and Paper 2 mocks, {NTQ} questions with reasons, English, Marathi and Hindi passages, short notes, a daily plan and exam dates. No sign-in.'),
      [('Home', ''), ('Exam Desk', 'exams/'), ('Teacher tests (TET)', 'exams/tet/')],
-     f"""<link rel="stylesheet" href="../../css/practice.css?v=6"><article class="lesson exam"><p class="eyebrow">Exam Desk · Teaching · free</p><h1>Teacher tests (TET)</h1>
+     f"""<link rel="stylesheet" href="../../css/practice.css?v=7"><article class="lesson exam"><p class="eyebrow">Exam Desk · Teaching · free</p><h1>Teacher tests (TET)</h1>
 <p class="lead">Dates, notes, practice, full mocks and a daily plan for teacher eligibility tests across India. Free, no sign-in.</p>
+<p class="tch"><a href="../../practice/hi/" lang="hi">हिन्दी में अभ्यास करें</a><a href="../../practice/mr/" lang="mr">मराठीत सराव करा</a></p>
 <h2>Pick your exam</h2><div class="xlist" id="xlist">{''.join(f"""<a class="xc" href="../{x['id']}/" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'><span class="xcat">{E(x.get('st') or 'All India')}{' · date awaited' if not dated(x) else ' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(TX, key=nxt))}</div>
 <p class="note">Your state is not here? The papers of most states follow the same pattern, so the practice below still helps. <a href="../../contact.html">Tell us which one to add</a>.</p>
 <h2>Full mock tests</h2><div class="plist">{''.join(f'<a class="prow" style="text-decoration:none;display:flex;padding:10px 14px" href="../../practice/#mock={k}"><span><b>{n}</b><small>{d}</small></span><i>›</i></a>' for k, n, d in [('tet1', 'Paper 1: Classes 1 to 5', '150 questions · 2½ hours'), ('tet2m', 'Paper 2: Maths and Science', '150 questions · 2½ hours'), ('tet2s', 'Paper 2: Social Studies', '150 questions · 2½ hours'), ('tetcdp', 'Child Development only', '30 questions · 30 minutes')])}</div>
 <h2>Paper 1, part by part</h2><p>Tap a topic to practise. 📖 opens the short notes.</p>{ttab(r1)}
 <h2>Paper 2, part by part</h2><p>Child Development and the two languages are as in Paper 1. The rest is one of these two.</p>{ttab(r2)}
 {cta('../../practice/#plan', '📅 What should I do today?', 'Choose your exam and paper, and get a short list for each day until the exam. Your weak topics come more often.')}
-<h2>What we do not have yet</h2><ul><li>Language papers in Konkani, Telugu, Odia, Gujarati, Urdu, Sanskrit and other languages.</li><li>The Child Development and teaching questions in Hindi and Marathi. For now they are in English.</li><li>State-specific parts, such as current trends in education in Gujarat.</li></ul>
+<h2>What we do not have yet</h2><ul><li>Language papers in Konkani, Telugu, Odia, Gujarati, Urdu, Sanskrit and other languages.</li><li>The Child Development and teaching questions in Marathi. They are in English and Hindi.</li><li>State-specific parts, such as current trends in education in Gujarat.</li></ul>
 <h2>Common questions</h2>{''.join(f'<details class="prv"><summary>{a}</summary><p>{b}</p></details>' for a, b in FAQ)}
 <p class="note">{NTQ} teacher-test questions, all written by Vidyavana. Found a mistake? Write to <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a>.</p>
 <p class="pn"><a href="../">← All exams</a> · <a href="../../practice/">All practice</a></p></article><script src="../../js/exams.js?v=2" defer></script>""", kind='CollectionPage')

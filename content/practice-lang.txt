@@ -801,6 +801,22 @@ Reading: Marathi | पठन: मराठी | वाचन: मराठी
 Teaching Marathi | मराठी पढ़ाना | मराठी शिकवणे
 Reading: Hindi | पठन: हिन्दी | वाचन: हिंदी
 Teaching Hindi | हिन्दी पढ़ाना | हिंदी शिकवणे
+Child development for TET | TET के लिए बाल विकास | TET साठी बालविकास
+How children learn, for TET | बच्चे कैसे सीखते हैं: TET के लिए | मुले कशी शिकतात: TET साठी
+Curriculum and evaluation for TET | TET के लिए पाठ्यचर्या और मूल्यांकन | TET साठी अभ्यासक्रम आणि मूल्यमापन
+Inclusive education for TET | TET के लिए समावेशी शिक्षा | TET साठी समावेशक शिक्षण
+Teaching English and languages: TET pedagogy | अंग्रेज़ी और भाषा शिक्षण: TET | इंग्रजी आणि भाषा अध्यापन: TET
+Teaching maths: TET pedagogy | गणित शिक्षण: TET | गणित अध्यापन: TET
+Teaching EVS: TET pedagogy | पर्यावरण अध्ययन शिक्षण: TET | परिसर अभ्यास अध्यापन: TET
+EVS questions for TET Paper 1 | TET पेपर 1 के लिए पर्यावरण अध्ययन के प्रश्न | TET पेपर 1 साठी परिसर अभ्यासाचे प्रश्न
+Teaching science: TET pedagogy | विज्ञान शिक्षण: TET | विज्ञान अध्यापन: TET
+Teaching social studies: TET pedagogy | सामाजिक अध्ययन शिक्षण: TET | सामाजिक अभ्यास अध्यापन: TET
+Social and political life for TET Paper 2 | TET पेपर 2 के लिए सामाजिक और राजनीतिक जीवन | TET पेपर 2 साठी सामाजिक आणि राजकीय जीवन
+English passages and poems for TET | TET के लिए अंग्रेज़ी गद्यांश और कविताएँ | TET साठी इंग्रजी उतारे आणि कविता
+मराठी उतारे आणि कविता (Marathi passages for TET) | TET के लिए मराठी गद्यांश और कविताएँ | TET साठी मराठी उतारे आणि कविता
+मराठी अध्यापन (Marathi pedagogy for TET) | TET के लिए मराठी शिक्षण | TET साठी मराठी अध्यापन
+हिन्दी गद्यांश और कविताएँ (Hindi passages for TET) | TET के लिए हिन्दी गद्यांश और कविताएँ | TET साठी हिंदी उतारे आणि कविता
+हिन्दी शिक्षण (Hindi pedagogy for TET) | TET के लिए हिन्दी शिक्षण | TET साठी हिंदी अध्यापन
 Bihar | बिहार | बिहार
 Bihar budget and schemes | बिहार का बजट और योजनाएँ | बिहारचे बजेट आणि योजना
 Andhra Pradesh | आंध्र प्रदेश | आंध्र प्रदेश
@@ -1047,11 +1063,14 @@ m TET पेपर 2 पूर्ण मॉक: सामाजिक अभ्�
 = Paper 1 and Paper 2 both have 30 questions on Child Development and Pedagogy. The questions are Vidyavana’s own, not past papers.
 h पेपर 1 और पेपर 2 दोनों में बाल विकास और शिक्षण के 30 प्रश्न होते हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
 m पेपर 1 आणि पेपर 2 दोन्हींमध्ये बालविकास आणि अध्यापनाचे 30 प्रश्न असतात. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= These questions are in English, as in the exam.
+h ये प्रश्न अंग्रेज़ी में हैं, जैसे परीक्षा में होते हैं।
+m हे प्रश्न इंग्रजीत आहेत, जसे परीक्षेत असतात.
 = These questions are in English for now.
 h ये प्रश्न अभी अंग्रेज़ी में हैं।
 m हे प्रश्न सध्या इंग्रजीत आहेत.
 = 📖 Read the short notes first
-h 📖 पहले छोटे नोट्स पढ़ें (अंग्रेज़ी में)
+h 📖 पहले छोटे नोट्स पढ़ें
 m 📖 आधी थोडक्यात नोट्स वाचा (इंग्रजीत)
 = Teacher tests give one passage and one poem, with 15 questions on them.
 h शिक्षक पात्रता परीक्षा में एक गद्यांश और एक कविता आती है, और उन पर 15 प्रश्न।
