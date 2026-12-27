@@ -1258,6 +1258,503 @@
     "ok": false
    },
    "v": true
+  },
+  {
+   "id": "uppsc-pcs",
+   "n": "UPPSC PCS 2026 and 2027",
+   "by": "Uttar Pradesh Public Service Commission",
+   "cat": "state",
+   "st": "Uttar Pradesh",
+   "for": "Graduates, for Deputy Collector, DSP and other Uttar Pradesh state services.",
+   "url": "https://uppsc.up.nic.in/",
+   "src": "UPPSC exam calendar of 30 January 2026 and the UPPSC website",
+   "ev": [
+    {
+     "k": "result",
+     "t": "PCS 2026 prelims result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "PCS 2026 mains",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "PCS 2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read uppsc.up.nic.in: its calendar put the PCS 2026 prelims on 6 December 2026, and the 2027 calendar is not out yet",
+   "note": "Some websites print a month for the mains. That is a guess until UPPSC puts out its 2027 calendar.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      150,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "mpsc-rajyaseva",
+   "n": "MPSC Rajyaseva 2027",
+   "by": "Maharashtra Public Service Commission",
+   "cat": "state",
+   "st": "Maharashtra",
+   "for": "Graduates, for Deputy Collector, DSP, Tahsildar and other Maharashtra state services.",
+   "url": "https://mpsc.gov.in/",
+   "src": "MPSC website (exam schedule page)",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "2027 exam schedule and advertisement",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Prelims 2027",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the schedule page on mpsc.gov.in: the newest schedule there is for 2026, and no 2027 dates are out",
+   "note": "Reported changes: from the 2027 exam the mains has no optional subject and the interview is 175 marks. The plan for computer-based prelims is on hold until July 2027. Last time, the prelims were on 31 May 2026.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "¼ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "wbcs",
+   "n": "WBCS 2024 and 2025 (West Bengal Civil Service)",
+   "by": "Public Service Commission, West Bengal",
+   "cat": "state",
+   "st": "West Bengal",
+   "for": "Graduates, for West Bengal Civil Service (Executive), Police Service and other state posts.",
+   "url": "https://psc.wb.gov.in/",
+   "src": "PSC West Bengal notices up to 22 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "WBCS 2024 mains",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "WBCS 2025 application dates",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the notices on psc.wb.gov.in: the WBCS 2024 prelims result came on 5 November 2026, and there is no mains date yet",
+   "note": "The year in the name is not the year of the test: the WBCS 2024 prelims were held on 14 June 2026. For WBCS 2025, the Commission has only said that the exam will be held.",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Studies: eight subjects, 25 questions each",
+      200,
+      200
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "x": "The subjects are English, general science, current events, history, geography, polity and economy, the national movement, and mental ability.",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "tnpsc-group-1",
+   "n": "TNPSC Group 1 and Group 2 (2027)",
+   "by": "Tamil Nadu Public Service Commission",
+   "cat": "state",
+   "st": "Tamil Nadu",
+   "for": "Graduates, for Deputy Collector, DSP and other Group 1 posts, and for Group 2 and 2A posts in Tamil Nadu.",
+   "url": "https://www.tnpsc.gov.in/",
+   "src": "TNPSC Annual Planner 2027, published on 8 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Group 1 notification",
+     "d": "2027-07-14"
+    },
+    {
+     "k": "exam",
+     "t": "Group 1 prelims",
+     "d": "2027-10-03"
+    },
+    {
+     "k": "notice",
+     "t": "Group 2 and 2A notification",
+     "d": "2027-10-20"
+    },
+    {
+     "k": "exam",
+     "t": "Group 2 and 2A prelims",
+     "d": "2028-01-08"
+    }
+   ],
+   "note": "TNPSC calls this planner tentative, so the dates can move.",
+   "pat": {
+    "h": "Group 1 prelims paper",
+    "r": [
+     [
+      "General Studies (175 questions) and aptitude (25 questions)",
+      200,
+      300
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "none",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "tnpsc-group-4",
+   "n": "TNPSC Group 4 (2027)",
+   "by": "Tamil Nadu Public Service Commission",
+   "cat": "state",
+   "st": "Tamil Nadu",
+   "for": "People who have passed Class 10, for Village Administrative Officer, Junior Assistant, Typist and similar posts in Tamil Nadu.",
+   "url": "https://www.tnpsc.gov.in/",
+   "src": "TNPSC Annual Planner 2027, published on 8 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "d": "2027-09-22"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-12-11"
+    }
+   ],
+   "note": "TNPSC calls this planner tentative, so the dates can move.",
+   "pat": {
+    "h": "The paper",
+    "r": [
+     [
+      "Part A: Tamil",
+      100,
+      150
+     ],
+     [
+      "Part B: General Studies and aptitude",
+      100,
+      150
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "none",
+    "x": "You need 40% in Part A for Part B to be marked.",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "rpsc-ras",
+   "n": "RPSC RAS 2026 (Rajasthan)",
+   "by": "Rajasthan Public Service Commission",
+   "cat": "state",
+   "st": "Rajasthan",
+   "for": "Graduates who cleared the prelims, for Rajasthan Administrative Service, Police Service and other state posts (607 posts).",
+   "url": "https://rpsc.rajasthan.gov.in/",
+   "src": "RPSC press notes of 2 July and 18 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains",
+     "ds": [
+      "2027-05-01",
+      "2027-05-02"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "RAS 2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "RPSC says the dates are proposed and it will give the detailed mains timetable later.",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Knowledge and General Science",
+      150,
+      200
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "kpsc-kas",
+   "n": "KPSC KAS (Gazetted Probationers) 2026-27",
+   "by": "Karnataka Public Service Commission",
+   "cat": "state",
+   "st": "Karnataka",
+   "for": "Graduates who cleared the prelims, for Karnataka Administrative Service and other Group A and B posts (319 posts).",
+   "url": "https://kpsc.karnataka.gov.in/",
+   "src": "KPSC notice of 22 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains begin",
+     "d": "2027-02-18"
+    }
+   ],
+   "note": "KPSC has moved the start of the mains to 18 February. Some websites still show 12 February, the older date. The full timetable is not out yet.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1",
+      100,
+      200
+     ],
+     [
+      "Paper 2",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "¼ of the marks for a wrong answer",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "gpsc-class-1-2",
+   "n": "GPSC Class 1 and 2 (2026-27)",
+   "by": "Gujarat Public Service Commission",
+   "cat": "state",
+   "st": "Gujarat",
+   "for": "Graduates who cleared the prelims, for Gujarat Administrative Service, Civil Services and Municipal Chief Officer posts (218 posts).",
+   "url": "https://gpsc.gujarat.gov.in/",
+   "src": "GPSC exam schedule of 23 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains (Advt 5/2026-27)",
+     "ds": [
+      "2027-01-16",
+      "2027-01-17",
+      "2027-01-18",
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The mains were first planned for October 2026. We do not show a prelims pattern here, because websites disagree about it: read it in the GPSC advertisement.",
+   "v": true
+  },
+  {
+   "id": "appsc-group-1",
+   "n": "APPSC Group I 2026",
+   "by": "Andhra Pradesh Public Service Commission",
+   "cat": "state",
+   "st": "Andhra Pradesh",
+   "for": "Graduates who have applied, for Deputy Collector, DSP and other Group I posts in Andhra Pradesh (166 posts).",
+   "url": "https://psc.ap.gov.in/",
+   "src": "APPSC Notification 07/2026 of 6 October 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Screening test (prelims)",
+     "d": "2027-01-24"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The screening test is on paper (OMR). The mains is a written, descriptive exam.",
+   "pat": {
+    "h": "Screening test papers",
+    "r": [
+     [
+      "Paper 1: history and culture; polity and society; economy; geography",
+      120,
+      120
+     ],
+     [
+      "Paper 2: mental ability; science and technology; current events",
+      120,
+      120
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": true,
+    "src": "Notification 07/2026"
+   },
+   "v": true
+  },
+  {
+   "id": "appsc-group-2",
+   "n": "APPSC Group II 2026",
+   "by": "Andhra Pradesh Public Service Commission",
+   "cat": "state",
+   "st": "Andhra Pradesh",
+   "for": "Graduates who have applied, for Deputy Tahsildar, Municipal Commissioner, Assistant Section Officer and other Group II posts (720 posts).",
+   "url": "https://psc.ap.gov.in/",
+   "src": "APPSC Notification 37/2026 of 10 November 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Screening test",
+     "d": "2027-02-21"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Applications closed on 21 December 2026. The screening test is on paper (OMR) and the mains is on computer.",
+   "pat": {
+    "h": "Screening test paper",
+    "r": [
+     [
+      "General Studies and Mental Ability",
+      150,
+      150
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": true,
+    "src": "Notification 37/2026"
+   },
+   "v": true
+  },
+  {
+   "id": "opsc-ocs",
+   "n": "OPSC Odisha Civil Service 2025",
+   "by": "Odisha Public Service Commission",
+   "cat": "state",
+   "st": "Odisha",
+   "for": "Graduates, for Odisha Administrative Service and other Group A and B posts (465 posts in this round).",
+   "url": "https://opsc.gov.in/",
+   "src": "OPSC recruitment calendar",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Interviews (March or April)",
+     "m": "2027-03"
+    },
+    {
+     "k": "result",
+     "t": "Final result (April or May)",
+     "m": "2027-04"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "In this round, the prelims were on 7 June 2026 and the mains from 31 October to 7 November 2026. The last notification came on 31 December 2025, so keep an eye on the website if you want to apply for the next round.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
+    "ok": false
+   },
+   "v": true
+  },
+  {
+   "id": "tgpsc-group-1",
+   "n": "TGPSC Group I and Group II (Telangana)",
+   "by": "Telangana Public Service Commission",
+   "cat": "state",
+   "st": "Telangana",
+   "for": "Graduates, for Deputy Collector, DSP, Municipal Commissioner and other Group I and II posts in Telangana.",
+   "url": "https://www.tgpsc.gov.in/",
+   "src": "TGPSC website",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next Group I notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "Next Group II notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the news list on the TGPSC website: it has no new Group I or Group II notice",
+   "note": "Some websites show dates for a 2026 Group II notification. We did not find one in the TGPSC news list.",
+   "pat": {
+    "h": "Group I prelims paper (last time)",
+    "r": [
+     [
+      "General Studies and Mental Ability",
+      150,
+      150
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none",
+    "ok": false
+   },
+   "v": true
   }
  ]
 }
