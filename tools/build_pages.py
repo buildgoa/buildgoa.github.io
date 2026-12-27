@@ -53,6 +53,32 @@ def clip(t, n=155):
     t = re.sub(r'\s+', ' ', t).strip()
     return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
+# ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
+XV = '1'  # version of css/exam.css and js/exam-app.js
+XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
+XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ']}
+EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
+def xsvg(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{XIC[k]}</svg>'
+def exam_shell(doc, path, crumbs, up, lang):
+    w = XW[lang]; pl = 'practice/' + ('' if lang == 'en' else lang + '/')
+    tab = 'my' if path == 'exams/' else 'all' if path == 'exams/all/' else 'practice' if path.startswith('practice/') else 'all'
+    kind = 'exam' if path.startswith('exams/') and path not in ('exams/', 'exams/all/', 'exams/tet/') else 'notes' if path.count('/') > (1 if lang == 'en' else 2) and path.startswith('practice/') else 'page'
+    link = [('my', 'exams/', w[0]), ('all', 'exams/all/', w[1]), ('practice', pl, w[2]), ('report', pl + '#report', w[3])]
+    nav = lambda ic: ''.join(f'<a href="{up}{u}" data-bar="{k}"{" aria-current=page" if k == tab else ""}>{xsvg(k) if ic else ""}{n}</a>' for k, u, n in link)
+    head = f'''<a class="skip" href="#main">{w[6]}</a><header class="xh"><div class="w"><a class="xb" href="{up}exams/"><img src="{up}img/logo-96.png?v=3" alt="" width="34" height="34"><span>Vidyavana <i>Exams</i></span></a><nav class="xtab" aria-label="{w[5]}">{nav(0)}</nav><button type="button" class="xsb" data-search aria-label="{w[4]}">{xsvg('find')}<span>{w[4]}</span><kbd>/</kbd></button></div></header>'''
+    doc = re.sub(r'<header class="top">.*?</header>', lambda m: head, doc, count=1, flags=re.S)
+    cr = [(w[5], 'exams/')] + ([(w[2], pl)] if path.startswith('practice/') and path != pl else []) + [c for c in crumbs if c[1] not in ('', 'exams/', pl)]
+    if path == pl: cr = [(w[5], 'exams/'), (w[2], pl)]
+    ch = '' if path == 'exams/' else '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">›</span> '.join(f'<a href="{up}{u}">{E(n)}</a>' if i < len(cr) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, u) in enumerate(cr)) + '</nav>'
+    doc = re.sub(r'<nav class="crumbs".*?</nav>', lambda m: ch, doc, count=1, flags=re.S)
+    a, b = doc.index('<main'), doc.index('</main>'); mid = EMO.sub('', doc[a:b]).replace(' →</', '</'); doc = doc[:a] + mid + doc[b:]
+    doc = doc.replace('<main class="w">', '<main class="w" id="main">').replace('<body>', f'<body class="x" data-tab="{tab}" data-kind="{kind}"' + (' data-norec="1"' if path in ('exams/', 'exams/all/') else '') + '>', 1)
+    doc = doc.replace('</footer>\n</body>', f'</footer>\n<nav class="xn" aria-label="{w[5]}">{nav(1)}</nav>\n<script src="{up}js/exam-app.js?v={XV}" defer></script>\n<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/exams/*"}},{{"not":{{"href_matches":"/*\\\\?*"}}}}]}},"eagerness":"moderate"}}]}}</script>\n</body>')
+    doc = doc.replace(f'<link rel="stylesheet" href="{up}css/watermark.css?v=1">', f'<link rel="stylesheet" href="{up}css/practice.css?v=8"><link rel="stylesheet" href="{up}css/exam.css?v={XV}">')
+    doc = re.sub(r'<link rel="stylesheet" href="[./]*css/practice\.css\?v=7">', '', doc)
+    doc = doc.replace('family=Marcellus&family=Mukta:wght@400;500;600', 'family=Anek+Devanagari:wdth,wght@100..112,500..800&family=Mukta:wght@400;500;600').replace("""<style>h1,h2,h3,.brand{font-family:"Tiro""", """<style>.notiro{font-family:"Tiro""")
+    return doc.replace('</head>', '<script>try{if(localStorage["vv2-exam"]||(JSON.parse(localStorage["vv2-prac"]||"{}").plan||{}).x)document.documentElement.className="has-exam"}catch(e){}</script>\n</head>', 1)
+
 def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jpg?v=3', extra_ld=None, lang='en', alts=None):
     """Write one page. path like 'gita/chapter-2/' (directory, gets index.html)."""
     url = B + path
@@ -101,7 +127,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">{W("Library")}</a><a href="{up}gita/">{W("Gita")}</a><a href="{up}subjects/">{W("Subjects")}</a><a href="{up}stories/">{W("Stories")}</a><a href="{up}festivals/">{W("Festivals")}</a><a href="{up}tithi/">{W("Tithis")}</a><a href="{up}exams/">{W("Exams")}</a><a href="{up}practice/{"" if lang == "en" else lang + "/"}">{W("Practice")}</a><a href="{up}#vina">{W("✨ Ask Vina")}</a><a class="app" href="{up}">{W("Open the app")}</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">{W("Library")}</a><a href="{up}gita/">{W("Gita")}</a><a href="{up}subjects/">{W("Subjects")}</a><a href="{up}stories/">{W("Stories")}</a><a href="{up}festivals/">{W("Festivals")}</a><a href="{up}tithi/">{W("Tithis")}</a><a href="{up}exams/">{W("Exams")}</a><a href="{up}#vina">{W("✨ Ask Vina")}</a><a class="app" href="{up}">{W("Open the app")}</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
@@ -111,6 +137,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 </body>
 </html>
 '''
+    if path.startswith(('exams/', 'practice/')): doc = exam_shell(doc, path, crumbs, up, lang)
     os.makedirs(path, exist_ok=True)
     open(os.path.join(path, 'index.html'), 'w', encoding='utf-8').write(doc)
     URLS.append((path, '0.7' if depth > 1 else '0.8'))
@@ -436,7 +463,7 @@ for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'A
 TETS = [x['id'] for x in EX['exams'] if x['cat'] == 'teach']
 for q in TETS: PRAC[q] = ('#mock=tet1', 'Take the full Paper 1 mock', '150 questions in the common teacher test pattern, with reasons for every answer. English, Marathi and Hindi language papers are in it. If your language is another one, leave that part out.')
 PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC4 = [('#topic=cddev', 'Child development'), ('#topic=cdlearn', 'How children learn'), ('#topic=cdeval', 'Curriculum and evaluation'), ('#topic=cdincl', 'Inclusive education'), ('#topic=pedlang', 'Teaching English'), ('#topic=pedmath', 'Teaching maths'), ('#topic=pedevs', 'Teaching EVS'), ('#topic=evsfacts', 'EVS facts'), ('#topic=readen', 'English passages'), ('#topic=readmr', 'Marathi passages'), ('#topic=readhi', 'Hindi passages'), ('#topic=edusci', 'Teaching science'), ('#topic=edusoc', 'Teaching social studies'), ('#mock=tet2m', 'Paper 2 mock: Maths and Science') , ('#mock=tet2s', 'Paper 2 mock: Social Studies')]; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
-KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
+KI = {k: '' for k in ('apply', 'exam', 'notice', 'admit', 'result')}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
           open('data/exams.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -451,54 +478,107 @@ assert len(PLX) == len(PLN0['exams']) and all(g in PLN0['gaps'] for x in PLX for
 assert all(sorted(x['pd'].values()) and set(x['pd'].values()) == set(x['d']) for x in PLX if x.get('pd')), 'paper days in plan.json differ from exams.json'
 json.dump({'x': PLX, 'g': PLN0['gaps'], 'p': PLN0['papers']}, open('data/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 PLI = {x['i'] for x in PLX}
-EXJS = '<script src="../../js/exams.js?v=2" defer></script>'
+EXJS = '<script src="../../js/exams.js?v=3" defer></script>'
+PP0 = json.load(open('data/practice-pages.json', encoding='utf-8')); PPK = {t['k']: t for t in PP0}; PSN = {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge', 'state': 'Your state', 'teach': 'Teaching'}
+TNAME = {'cddev': 'Child development', 'cdlearn': 'How children learn', 'cdeval': 'Curriculum and evaluation', 'cdincl': 'Inclusive education', 'pedlang': 'Teaching English', 'pedmath': 'Teaching maths', 'pedevs': 'Teaching EVS', 'evsfacts': 'EVS facts', 'edusci': 'Teaching science', 'edusoc': 'Teaching social studies', 'civic': 'Social and political life', 'readen': 'English passages', 'readmr': 'मराठी उतारे', 'pedmr': 'मराठी अध्यापन', 'readhi': 'हिन्दी गद्यांश', 'pedhi': 'हिन्दी शिक्षण', 'bihar': 'Bihar', 'biharnow': 'Bihar budget and schemes', 'andhra': 'Andhra Pradesh', 'mp': 'Madhya Pradesh', 'current': 'Current affairs', 'static': 'Firsts, world bodies and sport', 'polity': 'Constitution', 'science': 'General science'}
+def tname(k): return TNAME.get(k) or PPK[k]['n']
+NOTED = [l[3:].strip() for l in open('content/tet-notes.txt', encoding='utf-8') if l.startswith('== ')]
+MOCKN = {'tet1': ('Paper 1 full mock', '150 questions, 2½ hours, Classes 1 to 5'), 'tet2m': ('Paper 2 full mock: Maths and Science', '150 questions, 2½ hours, Classes 6 to 8'), 'tet2s': ('Paper 2 full mock: Social Studies', '150 questions, 2½ hours, Classes 6 to 8'), 'tetcdp': ('Child Development mock', '30 questions, 30 minutes'), 'rrb': ('Full mock in this exam’s pattern', '100 questions, 90 minutes'), 'rrbgk': ('GK mock', '40 questions, 20 minutes'), 'sscgd': ('Full mock in this exam’s pattern', '80 questions, 60 minutes'), 'ssctier': ('Full mock in this exam’s pattern', '100 questions, 60 minutes'), 'bank': ('Full mock in this exam’s pattern', '100 questions, 60 minutes'), 'groupd': ('Full mock in this exam’s pattern', '100 questions, 90 minutes'), 'bpsc': ('Full mock in this exam’s pattern', '150 questions, 2 hours, with choice E')}
+def ex_mocks(i):
+    q = next((z for z in PLX if z['i'] == i), None)
+    ks = [PLN0['papers'][z]['k'] for z in q['p']] + ['tetcdp'] if q and q.get('p') else [PRAC[i][0][6:]] if i in PRAC and PRAC[i][0].startswith('#mock=') else []
+    return [(k, *MOCKN[k]) for k in ks]
+def ex_topics(i):
+    q = next((z for z in PLX if z['i'] == i), None)
+    if not q: return []
+    t = sum((PLN0['papers'][z]['t'].split() for z in q['p']), []) + sum((['read' + l, 'ped' + l] for l in q.get('l2', []) if l != 'no'), []) if q.get('p') else q['t']
+    G = {}
+    for z in t:
+        z = z.split('*')[0]; l = [k for k in PPK if PPK[k]['sec'] == z] if z in ('maths', 'reasoning', 'english', 'gk') else [z]
+        for k in l:
+            g = 'state' if k == 'biharnow' else 'gk' if k == 'current' else PPK[k]['sec']; G.setdefault(g, []); k in G[g] or G[g].append(k)
+    return sorted(G.items(), key=lambda z: ('teach', 'state', 'gk', 'maths', 'reasoning', 'english').index(z[0]))
+CHEV = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; XI2 = {'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 'list': '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.8-2M4 12l1 1 1.8-2M4 18l1 1 1.8-2"/>', 'book': '<path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2zM12 6.4v13.2"/>', 'cal': XIC['all'], 'chat': '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>'}
+def nm2(n):
+    m = re.match(r'(.*?) \((.+)\)$', n); return (m[1], m[2]) if m else (n, '')
+def xrow(href, ic, b, sm=''): return f'<li><a href="{href}"><svg viewBox="0 0 24 24" aria-hidden="true">{XI2[ic]}</svg><span><b>{E(b)}</b>{f"<small>{E(sm)}</small>" if sm else ""}</span>{CHEV}</a></li>'
+def chips(ks, up='../../'): return '<ul class="tps">' + ''.join(f'<li><a href="{up}practice/#{"current" if k == "current" else "topic=" + k}" data-lv="{k}"><i></i>{tname(k)}</a></li>' for k in ks) + '</ul>'
 for x in EX['exams']:
-    rows = ''.join(f'<tr data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{KI[e["k"]]} {E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
-    first = next((e for e in x['ev'] if not e.get('w')), x['ev'][0]); P = x.get('pat')
-    patt = '' if not P else f'''<h2>{E(P['h'])}</h2>
-<div class="tw"><table style="width:100%;min-width:0;white-space:normal"><thead><tr><th>Part</th><th>Questions</th><th>Marks</th></tr></thead><tbody>{''.join(f'<tr><td style="white-space:normal">{E(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in P['r'])}{f"<tr><td><b>Total</b></td><td><b>{sum(r[1] for r in P['r'])}</b></td><td><b>{sum(r[2] for r in P['r'])}</b></td></tr>" if len(P['r']) > 1 else ''}</tbody></table></div>
+    rows = ''.join(f'<tr data-k="{e["k"]}" data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
+    first = next((e for e in x['ev'] if not e.get('w')), x['ev'][0]); P = x.get('pat'); i = x['id']; pq = next((z for z in PLX if z['i'] == i), None)
+    patt = '' if not P else f'''<section id="pattern"><h2>Pattern</h2><p class="lead">{E(P['h'])}</p>
+<div class="tw"><table class="xt"><thead><tr><th>Part</th><th>Questions</th><th>Marks</th></tr></thead><tbody>{''.join(f'<tr><td>{E(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in P['r'])}{f"<tr><td><b>Total</b></td><td><b>{sum(r[1] for r in P['r'])}</b></td><td><b>{sum(r[2] for r in P['r'])}</b></td></tr>" if len(P['r']) > 1 else ''}</tbody></table></div>
 <p><b>Time:</b> {E(P['t'])}. <b>Cut for wrong answers:</b> {E(P['neg'])}.{(' ' + E(P['x'])) if P.get('x') else ''}</p>
-<p class="note">{'✅ Read in the official ' + E(P['src']) if P['ok'] else '⚠️ As reported by coaching sites'}. The next notice can change it.</p>'''
+<p class="note">{'Read in the official ' + E(P['src']) if P['ok'] else 'As reported by coaching sites, so please confirm'}. The next notice can change it.</p></section>'''
     title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'
     desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. {x["for"]}')
+    mk, tp = ex_mocks(i), ex_topics(i); nts = [k for g, l in tp for k in l if k in NOTED]
+    prac = '<section id="practise"><h2>Practise</h2>' + ('<ul class="xr">' + (xrow(f'../../practice/#plan={i}', 'list', 'Today’s list', 'A short list for each day, from the days left and your weak topics') if pq else '') + ''.join(xrow(f'../../practice/#mock={k}', 'clock', n, d) for k, n, d in mk) + (xrow('../../practice/bihar-budget-schemes/', 'book', 'Read the Bihar budget and schemes', 'Budget 2026-27 and the Economic Survey') if i == 'bpsc-72' else '') + '</ul>' if pq or mk else f'<p>We do not have practice in this exam’s own subjects yet.</p><ul class="xr">{xrow("../../practice/", "list", "Practise maths, reasoning, English and general knowledge", "Useful for most exams")}</ul>')
+    if tp:
+        prac += '<h3>Topics</h3><p class="key" aria-label="What the circles mean"><span class="tps"><i class="strong"></i> strong</span><span class="tps"><i class="fair"></i> getting there</span><span class="tps"><i class="weak"></i> needs work</span><span class="tps"><i></i> not tried yet</span></p>'
+        prac += ''.join(chips(l) if len(tp) == 1 else f'<details class="psecd"{" open" if n == 0 else ""}><summary>{PSN[g]}<span>{len(l)} topics</span></summary><div class="ptopics2">{chips(l)}</div></details>' for n, (g, l) in enumerate(tp))
+    if nts: prac += '<h3>Short notes</h3><ul class="tps">' + ''.join(f'<li><a href="../../practice/{PPK[k]["slug"]}/#notes">{tname(k)}</a></li>' for k in nts) + '</ul>'
+    if pq and pq['g']: prac += '<h3>Not covered here</h3><ul>' + ''.join(f'<li>{E(PLN0["gaps"][g][0])}</li>' for g in pq['g']) + '</ul><p class="note">Use your books and the official syllabus for these.</p>'
+    prac += '</section>'
     body = f"""<article class="lesson exam">
-<p class="eyebrow">Exam Desk · {E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}</p>
-<h1>{E(x['n'])}</h1>
-<p class="lead">{E(x['for'])}</p>
-<div class="callout"><p class="xnext" data-id="{x['id']}"><b>{KI[first['k']]} {E(first['t'])}: {E(ev_when(first))}</b></p>
-<div class="rmb"><a class="btn" href="{E(x['url'])}" target="_blank" rel="noopener">Official website ↗</a><div id="xremind" data-id="{x['id']}" data-name="{E(x['n'])}"></div></div></div>
-<h2>Important dates</h2>
+<div class="tk"><h1 class="tkn" data-t="{E(x['n'])}">{E(nm2(x['n'])[0])}</h1>{f'<p class="tkf">{E(nm2(x["n"])[1])}</p>' if nm2(x['n'])[1] else ''}<p class="tkp">{E(EX['cats'][x['cat']])}{(', ' + E(x['st'])) if x.get('st') else ''}</p>
+<p class="xnext" data-id="{i}"><b>{E(first['t'])}: {E(ev_when(first))}</b></p>
+<div class="act"><a class="btn gd" href="../" data-make="{i}"{' data-plan="1"' if pq else ''}>Make this my exam</a><a class="btn" href="{E(x['url'])}" target="_blank" rel="noopener">Official website ↗</a></div></div>
+<nav class="xsec" aria-label="On this page"><a href="#practise">Practise</a><a href="#dates">Dates</a>{'<a href="#pattern">Pattern</a>' if P else ''}<a href="#about">About</a></nav>
+{prac}
+<section id="dates"><h2>Dates</h2>
 <div class="tw"><table class="xt"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>{rows}</tbody></table></div>
-{f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
-<p class="note">{E(x['chk']) if x.get('chk') else '✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+<div class="rmb"><div id="xremind" data-id="{i}" data-name="{E(x['n'])}"></div></div>
+{f'<p>{E(x["note"])}</p>' if x.get('note') else ''}
+<p class="note">{E(EMO.sub('', x['chk'])) if x.get('chk') else 'Seen on the official website' if x['v'] else 'Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p></section>
 {patt}
-{cta('../../practice/#plan=' + x['id'], '📅 What should I do today?', 'Get a short practice list for each day, based on the days left to this exam and your weak topics. It also tells you what we do not cover. Free, no sign-in.') if x['id'] in PLI else ''}
-{cta('../../practice/' + PRAC[x['id']][0], '✍️ ' + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
-{'<p><b>More practice for this exam:</b> ' + ' · '.join(f'<a href="../../practice/{z[0]}">{E(z[1])}</a>' for z in (PRAC2.get(x['id']), PRAC3.get(x['id'])) if z) + '</p>' if x['id'] in PRAC2 else ''}
-{'<p><b>Practise one part:</b> ' + ' · '.join(f'<a href="../../practice/{a}">{b}</a>' for a, b in PRAC4) + '</p><p><a href="../tet/">Everything for teacher tests in one place →</a></p>' if x['id'] in TETS else ''}
-{cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
-<p class="pn"><a href="../">← All exams</a></p>
+<section id="about"><h2>About</h2><p>{E(x['for'])}</p><p>Conducted by {E(x['by'])}.</p><ul class="xr">{xrow('../../#vina', 'chat', 'Ask Vina about this exam', 'She plans, explains and solves doubts, also from a photo')}{xrow('../tet/', 'book', 'Everything for teacher tests', 'All papers, notes and mocks in one place') if i in TETS else ''}{xrow('../all/', 'cal', 'All exams', 'Dates for every exam we follow')}</ul></section>
 </article>{EXJS}"""
-    page(f'exams/{x["id"]}/', title, desc, [('Home', ''), ('Exam Desk', 'exams/'), (x['n'], f'exams/{x["id"]}/')], body)
+    page(f'exams/{i}/', title, desc, [('Home', ''), ('Exam Desk', 'exams/'), (nm2(x['n'])[0], f'exams/{i}/')], body)
 # the list, soonest first
 def nxt(x): return min(ev_first(e) or '9998' for e in x['ev'])
 def dated(x): return any(not e.get('w') for e in x['ev'])
 def head(x): return next((e for e in x['ev'] if not e.get('w')), x['ev'][0])
-cards = ''.join(f"""<a class="xc" href="{x['id']}/" data-cat="{x['cat']}" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'>
-<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}{' · date awaited' if not dated(x) else ' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
-chips = '<button type="button" data-c="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{E(v)}</button>' for k, v in EX['cats'].items())
-page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana',
+chips2 = '<button type="button" data-c="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{E(v)}</button>' for k, v in EX['cats'].items())
+def lrow(x):
+    h = head(x); return f'<li><a href="{{0}}{x["id"]}/" data-ex="{x["id"]}"><svg viewBox="0 0 24 24" aria-hidden="true">{XI2["cal"]}</svg><span><b>{E(nm2(x["n"])[0])}</b><small>{E(nm2(x["n"])[1]) + "<br>" if nm2(x["n"])[1] else ""}{E(h["t"])}: {E(ev_when(h))}</small></span>{CHEV}</a></li>'
+SXS = sorted(EX['exams'], key=nxt); CORD = ['teach', 'ssc', 'bank', 'rail', 'state', 'civil', 'defence', 'entrance']; assert set(CORD) == set(EX['cats'])
+FAM = ''.join(f'<details><summary>{E(EX["cats"][c])}<span>{sum(x["cat"] == c for x in SXS)} exams</span></summary><ul class="xr">{"".join(lrow(x).replace("{0}", "") for x in SXS if x["cat"] == c)}</ul></details>' for c in CORD)
+SOON = [x for x in SXS if any(e['k'] == 'apply' and ev_first(e) >= str(TODAY) for e in x['ev'])][:5]
+page('exams/', 'Vidyavana Exams: Free Practice, Mock Tests and Dates for Exams in India | Vidyavana',
+     clip('Choose your exam and see what to do today: days left, a daily list, full mock tests, notes and official dates for teaching, SSC, bank, railway, state, UPSC and entrance exams. Free, no sign-in.'),
+     [('Home', ''), ('Vidyavana Exams', 'exams/')],
+     f"""<article class="lesson exam"><div id="xhome" class="xgrid if-ex"></div>
+<div class="pick no-ex"><h1>Which exam is yours?</h1><p class="lead">Choose once. After that, this page shows only your exam: the days left, what to do today, mock tests, notes and dates.</p>
+<label class="xf">{xsvg('find')}<input id="xpick" type="search" autocomplete="off" spellcheck="false" placeholder="Type a name: UPTET, SSC, BPSC" aria-label="Type the name of your exam"></label><div id="xpickres" aria-live="polite"></div>
+<div class="fams">{FAM}</div>
+<p>Not sure yet? <a href="../practice/">Just start practising</a>.</p></div>
+<h2>Last dates to apply</h2><div id="xsoon"><ul class="xr">{''.join(lrow(x).replace('{0}', '').replace(f' data-ex="{x["id"]}"', '') for x in SOON)}</ul></div>
+<p><a href="all/">See the dates of all {len(EX['exams'])} exams</a></p></article>""", kind='CollectionPage')
+page('exams/all/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana',
      clip('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams, with official links and phone reminders.'),
-     [('Home', ''), ('Exam Desk', 'exams/')],
-     f"""<article class="lesson exam"><p class="eyebrow">Exam Desk · free</p><h1>Exam calendar 2027</h1>
-<p class="lead">Last dates to apply and exam dates in one place. ✅ means we saw the dates on the official website; ⚠️ means they are reported, so please confirm. “Date awaited” means none is out yet. Tap an exam for every date and a reminder on your phone.</p>
-<div class="xchips" role="group" aria-label="Show">{chips}</div>
-<p><a href="tet/"><b>🍎 Teacher tests (TET): notes, mocks and dates in one place →</b></a></p>
-<div class="xlist" id="xlist">{cards}</div>
-<p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
-{cta("../practice/", "✍️ Free exam practice", "In English, हिन्दी and मराठी: maths, reasoning, English and general knowledge, with worked steps, mock tests and a report of your weak topics.")}
-{cta("../#vina", "✨ Make a study plan with Vina", "Vina, the free Vidyavana AI, plans your days to the exam, sets practice questions and solves doubts from a photo.")}
-</article>{EXJS.replace('../../', '../')}""", kind='CollectionPage')
+     [('Home', ''), ('Vidyavana Exams', 'exams/'), ('All exams', 'exams/all/')],
+     f"""<article class="lesson exam"><h1>All exams</h1>
+<p class="lead">Last dates to apply and exam dates, soonest first. “Please confirm” means that a date is reported by news sites and we have not yet seen it on the official website.</p>
+<label class="xf">{xsvg('find')}<input id="xq" type="search" autocomplete="off" spellcheck="false" placeholder="Exam or state" aria-label="Find an exam or a state"></label>
+<div class="xchips" role="group" aria-label="Show">{chips2}</div>
+<div id="xall"><ul class="xr">{''.join(lrow(x).replace('{0}', '../').replace(f' data-ex="{x["id"]}"', '') for x in SXS)}</ul></div>
+<p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. Want your state’s exams here? <a href="../../contact.html">Tell us</a>.</p></article>""", kind='CollectionPage')
+# the index behind the search box and the exam home
+_kw = {'teach': 'teacher shikshak tet', 'ssc': 'staff selection', 'bank': 'banking', 'rail': 'railway', 'state': 'psc state', 'civil': 'ias upsc', 'defence': 'army navy air force police', 'entrance': 'college admission'}
+XTR = {l: {a: b for a, b in (z for z in json.load(open('data/practice-names.json', encoding='utf-8'))[l].items())} for l in ('hi', 'mr')}
+def sr(kind, en, url, kw='', ic='', hi='', mr=''): return [kind, en, hi, mr, url, kw] + ([ic] if ic else [])
+SI = [sr('page', 'My exam', '/exams/', 'home countdown days left', 'tgt', 'मेरी परीक्षा', 'माझी परीक्षा'), sr('page', 'All exam dates', '/exams/all/', 'calendar last date apply admit card', 'cal', 'सभी परीक्षाओं की तारीखें', 'सर्व परीक्षांच्या तारखा'), sr('page', 'Today’s 10', '/practice/#daily', 'daily quiz', 'list', 'आज के 10', 'आजचे 10'), sr('page', 'My mistakes', '/practice/#mist', 'wrong answers revise again', 'back', 'मेरी गलतियाँ', 'माझ्या चुका'), sr('page', 'My report', '/practice/#report', 'score marks progress strong weak topics', 'chart', 'मेरी रिपोर्ट', 'माझा अहवाल'), sr('page', 'Current affairs', '/practice/#current', 'news samachar', 'news', 'करेंट अफ़ेयर्स', 'चालू घडामोडी'), sr('page', 'Today’s list', '/practice/#plan', 'study plan timetable what should i do', '', 'आज की सूची', 'आजची यादी'), sr('page', 'Challenge a friend', '/practice/#vs', 'whatsapp compete', '', 'मित्र को चुनौती दें', 'मित्राला आव्हान द्या'), sr('page', 'All mock tests', '/practice/#mocks', 'full test paper', '', 'सभी मॉक टेस्ट', 'सर्व मॉक टेस्ट'), sr('page', 'Teacher tests (TET)', '/exams/tet/', 'ctet gtet uptet shikshak', '', 'शिक्षक पात्रता परीक्षा (TET)', 'शिक्षक पात्रता परीक्षा (TET)'), sr('page', 'Vidyavana home', '/', 'main site gita subjects stories', 'home', 'विद्यावन मुखपृष्ठ', 'विद्यावन मुखपृष्ठ'), sr('page', 'Ask Vina', '/#vina', 'ai doubt help question', '', 'वीणा से पूछें', 'वीणाला विचारा')]
+SI += [sr('exam', x['n'], f'/exams/{x["id"]}/', ' '.join([x['id'].replace('-', ' '), x.get('st', ''), x['by'], EX['cats'][x['cat']], _kw[x['cat']]])) for x in EX['exams']]
+SI += [sr('mock', {'tet1': 'TET Paper 1', 'tet2m': 'TET Paper 2 Maths and Science', 'tet2s': 'TET Paper 2 Social Studies', 'tetcdp': 'TET Child Development', 'rrb': 'RRB NTPC', 'rrbgk': 'Railway GK', 'ssctier': 'SSC CGL and CHSL', 'sscgd': 'SSC GD', 'groupd': 'RRB Group D', 'bank': 'Bank clerk prelims', 'bpsc': 'BPSC prelims', 'quick': 'Quick', 'calm': 'Mixed, no negative marking'}[k] + ' mock test', f'/practice/#mock={k}', 'full test paper practice set') for k in ('tet1', 'tet2m', 'tet2s', 'tetcdp', 'rrb', 'rrbgk', 'ssctier', 'sscgd', 'groupd', 'bank', 'bpsc', 'quick', 'calm')]
+SI += [sr('topic', XTR['en'][k] if 'en' in XTR else tname(k), f'/practice/#topic={k}', PSN[PPK[k]['sec']] + ' ' + PPK[k]['slug'].replace('-', ' '), '', XTR['hi'].get(k, ''), XTR['mr'].get(k, '')) for k in PPK]
+_nt = {}
+for l in open('content/tet-notes.txt', encoding='utf-8'):  # names and terms in the notes, so that “Piaget” or “scaffolding” finds the right page
+    if l.startswith('== '): _nt[l[3:].strip()] = _c = set()
+    elif not l.startswith('#'): _c.update(re.findall(r'\b[A-Z][a-zö]{4,}', l)); _c.update(w for b in re.findall(r'\*\*(.+?)\*\*', l) for w in re.findall(r'[A-Za-z]{5,}', b))
+SI += [sr('notes', tname(k), f'/practice/{PPK[k]["slug"]}/', 'notes read learn examples ' + ' '.join(sorted(_nt.get(k, ()))) + ' ' + PPK[k]['slug'].replace('-', ' '), '', XTR['hi'].get(k, ''), XTR['mr'].get(k, '')) for k in PPK]
+XEV = lambda x: [[e['k'], e['t'], ev_days(e), e.get('m', '')] for e in x['ev']]
+json.dump({'x': [{k: v for k, v in {'i': x['id'], 'n': x['n'], 's': x.get('st', ''), 'c': x['cat'], 'v': int(x['v']), 'e': XEV(x), 'p': int(any(z['i'] == x['id'] for z in PLX)), 'k': ex_mocks(x['id']), 'pp': next((z.get('p') for z in PLX if z['i'] == x['id']), None), 'pd': next((z.get('pd') for z in PLX if z['i'] == x['id']), None)}.items() if v or k in 'ev'} for x in EX['exams']], 'c': EX['cats'], 't': {k: tname(k) for k in list(PPK) + ['current', 'biharnow']}, 's': SI}, open('data/exam-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
 # ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
@@ -631,18 +711,18 @@ for l, w in PW.items():
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
 {f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
 <p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW if t['sec'] != 'teach' or q != 'mr'])
-    tl2 = ''.join(f'<h3>{w["sec"][c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in w['sec'])
+    tl2 = '<div class="pfold">' + ''.join(f'<details class="psecd"><summary>{w["sec"][c]}</summary><div class="ptopics2"><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul></div></details>' for c in w['sec']) + '</div>'
     up = '../' * (1 if l == 'en' else 2)
     page(pbase(l), w['title'], clip(w['desc']), [(w['home'], ''), (w['crumb'], pbase(l))],
-         f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><p class="eyebrow">{w['eye']}</p><h1>{w['h1']}</h1>
-<p>{w['lead']}</p>{plangs(l, up)}
-<div id="pr"><p class="note">{w['js']}</p></div>
-<h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
+         f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><div class="ptitle"><p class="eyebrow">{w['eye']}</p><h1>{w['h1']}</h1>
+<p class="plead">{w['lead']}</p>{plangs(l, up)}</div>
+<div id="pr" class="xp"><p class="note">{w['js']}</p></div>
+<div class="pafter"><h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
 <p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a><br><a href="bihar-budget-schemes/">🏛 {STN[l]['h1']} →</a></p>
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
-<p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=13" defer></script>'}<script src="{up}js/practice.js?v=15" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<p><a href="{up}exams/all/">{w['dates']}</a></p></div></article>
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=14" defer></script>'}<script src="{up}js/practice.js?v=16" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -667,7 +747,7 @@ page('exams/tet/', 'TET 2027: Free Mock Tests, Notes and Dates for CTET, GTET, U
      f"""<link rel="stylesheet" href="../../css/practice.css?v=7"><article class="lesson exam"><p class="eyebrow">Exam Desk · Teaching · free</p><h1>Teacher tests (TET)</h1>
 <p class="lead">Dates, notes, practice, full mocks and a daily plan for teacher eligibility tests across India. Free, no sign-in.</p>
 <p class="tch"><a href="../../practice/hi/" lang="hi">हिन्दी में अभ्यास करें</a><a href="../../practice/mr/" lang="mr">मराठीत सराव करा</a></p>
-<h2>Pick your exam</h2><div class="xlist" id="xlist">{''.join(f"""<a class="xc" href="../{x['id']}/" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'><span class="xcat">{E(x.get('st') or 'All India')}{' · date awaited' if not dated(x) else ' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(TX, key=nxt))}</div>
+<h2>Pick your exam</h2><div class="xlist" id="xlist">{''.join(f"""<a class="xc" href="../{x['id']}/" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'><span class="xcat">{E(x.get('st') or 'All India')}{', date awaited' if not dated(x) else '' if x['v'] else ', please confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(TX, key=nxt))}</div>
 <p class="note">Your state is not here? The papers of most states follow the same pattern, so the practice below still helps. <a href="../../contact.html">Tell us which one to add</a>.</p>
 <h2>Full mock tests</h2><div class="plist">{''.join(f'<a class="prow" style="text-decoration:none;display:flex;padding:10px 14px" href="../../practice/#mock={k}"><span><b>{n}</b><small>{d}</small></span><i>›</i></a>' for k, n, d in [('tet1', 'Paper 1: Classes 1 to 5', '150 questions · 2½ hours'), ('tet2m', 'Paper 2: Maths and Science', '150 questions · 2½ hours'), ('tet2s', 'Paper 2: Social Studies', '150 questions · 2½ hours'), ('tetcdp', 'Child Development only', '30 questions · 30 minutes')])}</div>
 <h2>Paper 1, part by part</h2><p>Tap a topic to practise. 📖 opens the short notes.</p>{ttab(r1)}
@@ -676,7 +756,7 @@ page('exams/tet/', 'TET 2027: Free Mock Tests, Notes and Dates for CTET, GTET, U
 <h2>What we do not have yet</h2><ul><li>Language papers in Konkani, Telugu, Odia, Gujarati, Urdu, Sanskrit and other languages.</li><li>The Child Development and teaching questions in Marathi. They are in English and Hindi.</li><li>State-specific parts, such as current trends in education in Gujarat.</li></ul>
 <h2>Common questions</h2>{''.join(f'<details class="prv"><summary>{a}</summary><p>{b}</p></details>' for a, b in FAQ)}
 <p class="note">{NTQ} teacher-test questions, all written by Vidyavana. Found a mistake? Write to <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a>.</p>
-<p class="pn"><a href="../">← All exams</a> · <a href="../../practice/">All practice</a></p></article><script src="../../js/exams.js?v=2" defer></script>""", kind='CollectionPage')
+<p class="pn"><a href="../">← All exams</a> · <a href="../../practice/">All practice</a></p></article><script src="../../js/exams.js?v=3" defer></script>""", kind='CollectionPage')
 
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():

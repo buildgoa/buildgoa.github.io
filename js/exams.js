@@ -4,7 +4,7 @@
    📅 Calendar: an .ics file with every coming date of this exam and the same alerts; works on every phone. */
 (function () {
   var PUSH = 'https://vidya.vidyavana.workers.dev/push/';
-  var KI = { apply: '📝', exam: '✍️', notice: '📢', admit: '🎫', result: '🏁' };
+  var KI = { apply: '', exam: '', notice: '', admit: '', result: '' };
   var now = new Date(Date.now() + 5.5 * 36e5), TODAY = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   function day(s) { return Date.parse(s + 'T00:00:00Z'); }
   function left(s) { var n = Math.round((day(s) - TODAY) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : n > 1 ? 'in ' + n + ' days' : ''; }
@@ -61,10 +61,10 @@
   var ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   var canPush = ok && !(ios && !standalone);
-  box.innerHTML = (canPush ? '<button type="button" class="btn rmp"></button>' : '') + '<button type="button" class="btn ghost rmc" style="margin-left:8px">📅 Calendar</button><p class="note rmn" aria-live="polite"></p>';
+  box.innerHTML = (canPush ? '<button type="button" class="btn rmp"></button>' : '') + '<button type="button" class="btn ghost rmc" >Add to calendar</button><p class="note rmn" aria-live="polite"></p>';
   var bp = box.querySelector('.rmp'), bc = box.querySelector('.rmc'), note = box.querySelector('.rmn');
   function mine() { return get('vv2-exams', []); }
-  function paint() { if (!bp) return; var on = mine().indexOf(id) >= 0; bp.setAttribute('aria-pressed', on ? 'true' : 'false'); bp.textContent = on ? '✓ Reminders on' : '🔔 Remind me'; }
+  function paint() { if (!bp) return; var on = mine().indexOf(id) >= 0; bp.setAttribute('aria-pressed', on ? 'true' : 'false'); bp.textContent = on ? '✓ Reminders on' : 'Remind me'; }
   paint();
   if (canPush && !nextRow && rows.some(function (r) { return !r.dataset.d; })) note.textContent = 'No date is out yet. Tap Remind me now, and your phone will be alerted before the last date and the exam once we add them here.';
   if (!canPush) note.textContent = ios && !standalone ? 'On iPhone, phone reminders work after you add Vidyavana to your Home Screen (Share, then “Add to Home Screen”). The calendar works right away.' : 'This browser cannot show reminders, but the calendar works.';
@@ -96,7 +96,7 @@
     function esc(s) { return String(s).replace(/[\\,;]/g, function (c) { return '\\' + c; }); }
     rows.forEach(function (r, i) {
       if (!r.dataset.d || r.classList.contains('xpast') || r.textContent.indexOf('Expected') >= 0) return;
-      var what = r.cells[0].textContent.replace(/^\S+\s/, ''), a = r.dataset.d, z = r.dataset.last, apply = r.cells[0].textContent.indexOf('📝') === 0;
+      var what = r.cells[0].textContent, a = r.dataset.d, z = r.dataset.last, apply = r.dataset.k === 'apply';
       var st = (day(a) >= TODAY ? a : z).replace(/-/g, ''), en = new Date(day(z) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
       out.push('BEGIN:VEVENT', 'UID:' + id + '-' + i + '-' + st + '@vidyavanagurukul.in', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + st, 'DTEND;VALUE=DATE:' + en,
         'SUMMARY:' + esc((apply ? '📝 ' : '✍️ ') + name + ': ' + what), 'DESCRIPTION:' + esc('From the Vidyavana Exam Desk. Always confirm on the official website. ' + url), 'URL:' + url, 'TRANSP:TRANSPARENT',
@@ -108,6 +108,6 @@
     if (!n) { note.textContent = 'No date is out yet, so there is nothing to add. Come back when it is announced.'; return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\r\n')], { type: 'text/calendar' })); a.download = id + '-dates.ics'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
-    note.textContent = '📅 Open the file to add ' + n + (n > 1 ? ' dates' : ' date') + ' to your calendar, with alerts before each one.';
+    note.textContent = 'Open the file to add ' + n + (n > 1 ? ' dates' : ' date') + ' to your calendar, with alerts before each one.';
   };
 })();

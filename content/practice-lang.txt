@@ -1126,6 +1126,12 @@ m बरोबर उत्तर +1, चुकीच्या उत्तर�
 = The parts follow the common teacher test pattern: CTET, GTET, UPTET and most states. Some states change a part, so check your official notice. The questions are Vidyavana’s own, not past papers.
 h भाग शिक्षक पात्रता परीक्षा के आम पैटर्न पर हैं: CTET, GTET, UPTET और ज़्यादातर राज्य। कुछ राज्य कोई भाग बदल देते हैं, इसलिए अपनी आधिकारिक सूचना देखें। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
 m भाग शिक्षक पात्रता परीक्षेच्या नेहमीच्या पॅटर्नप्रमाणे आहेत: CTET, GTET, UPTET आणि बहुतेक राज्ये. काही राज्ये एखादा भाग बदलतात, म्हणून तुमची अधिकृत सूचना पाहा. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= More mock tests
+h और मॉक टेस्ट
+m आणखी मॉक टेस्ट
+= Railway, SSC, bank and state exams
+h रेलवे, SSC, बैंक और राज्य परीक्षाएँ
+m रेल्वे, SSC, बँक आणि राज्य परीक्षा
 = Which paper are you taking?
 h आप कौन-सा पेपर दे रहे हैं?
 m तुम्ही कोणता पेपर देत आहात?

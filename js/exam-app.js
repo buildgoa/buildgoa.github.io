@@ -1,0 +1,148 @@
+/* Vidyavana Exams: header search, "recently opened", the exam home, the all-exams list and topic strength on exam pages.
+   Everything it remembers stays on this phone: vv2-exam (your exam), vv2-recent (last pages opened), vv2-prac (practice progress, written by practice.js). */
+(function () {
+  'use strict';
+  var LANG = document.documentElement.lang, LI = LANG === 'hi' ? 1 : LANG === 'mr' ? 2 : 0, PRAC = '/practice/' + (LI ? LANG + '/' : '');
+  var T = { // English, Hindi, Marathi
+    ph: ['Exam, topic, mock test or date', 'परीक्षा, विषय, मॉक टेस्ट या तारीख', 'परीक्षा, विषय, मॉक टेस्ट किंवा तारीख'], close: ['Close', 'बंद करें', 'बंद करा'], rec: ['You opened these last', 'आपने आख़िर में ये खोले थे', 'तुम्ही शेवटी हे उघडले होते'], goto_: ['Go to', 'यहाँ जाएँ', 'येथे जा'],
+    none: ['Nothing found for “{}”. Try a shorter word, such as an exam name or a subject.', '“{}” के लिए कुछ नहीं मिला। छोटा शब्द लिखें, जैसे परीक्षा या विषय का नाम।', '“{}” साठी काही सापडले नाही. लहान शब्द लिहा, जसे परीक्षेचे किंवा विषयाचे नाव.'], ask: ['Ask Vina', 'वीणा से पूछें', 'वीणाला विचारा'],
+    exam: ['Exam', 'परीक्षा', 'परीक्षा'], topic: ['Topic to practise', 'अभ्यास का विषय', 'सरावाचा विषय'], mock: ['Mock test', 'मॉक टेस्ट', 'मॉक टेस्ट'], notes: ['Notes and examples', 'नोट्स और उदाहरण', 'नोट्स आणि उदाहरणे'], page: ['Page', 'पृष्ठ', 'पान'] };
+  function t(k) { return T[k][LI]; }
+  function get(k, f) { try { return JSON.parse(localStorage.getItem(k)) || f; } catch (e) { return f; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
+  var IC = { go: '<path d="M9 5l7 7-7 7"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.8-2M4 12l1 1 1.8-2M4 18l1 1 1.8-2"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', book: '<path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2zM12 6.4v13.2"/>', back: '<path d="M4 9h10a5.5 5.5 0 0 1 0 11H8M4 9l4-4M4 9l4 4"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', pen: '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', news: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h6M7 12h10M7 15h10"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', tgt: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', home: '<path d="M3.5 10.5 12 3.8l8.5 6.7M5.8 9v10.7h12.4V9"/>' };
+  function ic(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || IC.go) + '</svg>'; }
+  var GO = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true">' + IC.go + '</svg>';
+  function two(n) { var m = /^(.*?) \((.+)\)$/.exec(n); return m ? [m[1], m[2]] : [n, '']; } // “GTET January 2027 (Goa Teacher Eligibility Test)”: the short name and the long one
+  function row(href, icon, title, sub, end) { return '<li><a href="' + esc(href) + '">' + ic(icon) + '<span><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</span>' + (end || GO) + '</a></li>'; }
+
+  /* ---------- days, in Indian time ---------- */
+  var ist = new Date(Date.now() + 5.5 * 36e5), NOW = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate()), D1 = 864e5, MON = 'January February March April May June July August September October November December'.split(' ');
+  function ms(s) { return Date.parse(s + 'T00:00:00Z'); }
+  function left(s) { return Math.round((ms(s) - NOW) / D1); }
+  function inDays(n) { return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
+  function nice(s, wd) { var d = new Date(ms(s)); return d.toLocaleDateString('en-IN', { weekday: wd ? 'long' : undefined, day: 'numeric', month: 'long', timeZone: 'UTC' }); }
+  function next(x, kind) { // the first coming date: {k, t, d}
+    var b = null; x.e.forEach(function (e) { if (kind && e[0] !== kind) return; var u = (e[2] || []).filter(function (d) { return ms(d) >= NOW; }); if (u.length && (!b || u[0] < b.d)) b = { k: e[0], t: e[1], d: u[0], more: e[2].length > 1 }; }); return b;
+  }
+
+  /* ---------- your exam ---------- */
+  var P = get('vv2-prac', {}), mine = get('vv2-exam', null) || (P.plan && P.plan.x) || '';
+  function choose(id, IX) {
+    var x = IX.x.filter(function (z) { return z.i === id; })[0]; if (!x) return;
+    put('vv2-exam', id); var p = get('vv2-prac', {}); if (x.p && (!p.plan || p.plan.x !== id)) { p.plan = { x: id, on: '', pa: '', m: p.plan ? p.plan.m : 40, log: p.plan ? p.plan.log : [] }; put('vv2-prac', p); } mine = id;
+  }
+
+  /* ---------- index: loaded once, when it is first needed ---------- */
+  var IXP; function index() { return IXP || (IXP = fetch('/data/exam-index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { IXP = null; throw e; })); }
+
+  /* ---------- recently opened ---------- */
+  function remember() {
+    var h = location.hash, app = $('#pr'), ttl, sub; if (/^#(vs=|daily|mist|smart)/.test(h) || document.body.dataset.norec) return;
+    if (app) { var hd = $('#pr h2'); if (!/^#(topic|mock|plan|report|current)/.test(h) || !hd) return; ttl = hd.textContent; if (/^#plan/.test(h)) { var pn = $('#pr .pxn'); if (!pn) return; ttl = pn.textContent; } sub = /^#mock/.test(h) ? 'mock' : /^#topic/.test(h) ? 'topic' : 'page'; }
+    else { var h1 = $('main h1'); if (!h1) return; ttl = h1.dataset.t || h1.textContent; sub = document.body.dataset.kind || 'page'; h = ''; }
+    var u = location.pathname + h, l = get('vv2-recent', []).filter(function (z) { return z.u !== u; }); l.unshift({ u: u, t: ttl.trim().slice(0, 90), k: sub }); put('vv2-recent', l.slice(0, 8));
+  }
+
+  /* ---------- search ---------- */
+  function norm(s) { return s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim(); }
+  function near(a, b) { // one letter wrong, missing, extra, or two swapped
+    if (Math.abs(a.length - b.length) > 1) return false; var i = 0; while (i < a.length && a[i] === b[i]) i++; var x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+  }
+  function search(IX, q) {
+    var w = norm(q).split(' ').filter(Boolean); if (!w.length) return [];
+    return IX.s.map(function (s) {
+      if (!s.h) { s.h = norm(s.slice(1, 4).join(' ') + ' ' + s[5]).split(' '); s.t = norm(s[1 + LI] || s[1]); }
+      var pt = 0; for (var i = 0; i < w.length; i++) { var a = w[i], b = 0; for (var j = 0; j < s.h.length; j++) { var z = s.h[j]; if (z === a) b = Math.max(b, 6); else if (z.indexOf(a) === 0) b = Math.max(b, 4); else if (a.length > 3 && z.indexOf(a) > 0) b = Math.max(b, 2); else if (a.length > 3 && near(a, z.length > a.length + 1 ? z.slice(0, a.length) : z)) b = Math.max(b, 1); } if (!b) return null; pt += b; }
+      if (s.t.indexOf(w.join(' ')) === 0) pt += 6; if (s[0] === 'exam') pt += 1.5; return { s: s, p: pt / w.length };
+    }).filter(Boolean).sort(function (a, b) { return b.p - a.p; }).slice(0, 14).map(function (z) { return z.s; });
+  }
+  var ICK = { exam: 'cal', topic: 'pen', mock: 'clock', notes: 'book', page: 'go' }, dlg;
+  function url(u) { return u.replace('/practice/#', PRAC + '#'); }
+  function openSearch() {
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.className = 'xd'; dlg.setAttribute('aria-label', t('ph'));
+      dlg.innerHTML = '<form><label class="xf">' + ic('find') + '<input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="' + t('ph') + '" aria-label="' + t('ph') + '"></label><button type="button" class="cl">' + t('close') + '</button></form><div class="res" aria-live="polite"></div>'; document.body.appendChild(dlg);
+      var inp = $('input', dlg), res = $('.res', dlg), at = -1;
+      var paint = function () {
+        at = -1; var q = inp.value.trim();
+        if (!q) { var l = get('vv2-recent', []); res.innerHTML = (l.length ? '<h2>' + t('rec') + '</h2><ul class="xr">' + l.map(function (z) { return row(z.u, ICK[z.k] || 'go', esc(z.t), t(T[z.k] ? z.k : 'page')); }).join('') + '</ul>' : '') + '<h2>' + t('goto_') + '</h2><ul class="xr" id="xgo"></ul>'; index().then(function (IX) { var g = $('#xgo', res); if (g) g.innerHTML = IX.s.filter(function (s) { return s[6]; }).map(function (s) { return row(url(s[4]), s[6], esc(s[1 + LI] || s[1])); }).join(''); }).catch(function () {}); return; }
+        index().then(function (IX) { if (inp.value.trim() !== q) return; var l = search(IX, q); res.innerHTML = l.length ? '<ul class="xr">' + l.map(function (s) { return row(url(s[4]), ICK[s[0]], esc(s[1 + LI] || s[1]), t(s[0])); }).join('') + '</ul>' : '<p class="none">' + esc(t('none')).replace('{}', esc(q)) + '</p><p><a class="btn" href="/#vina">' + t('ask') + '</a></p>'; }).catch(function () { res.innerHTML = '<p class="none">Search needs internet. Check your connection and try again.</p>'; });
+      };
+      inp.addEventListener('input', paint); $('.cl', dlg).onclick = function () { dlg.close(); }; dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); var a = e.target.closest && e.target.closest('a'); if (a && a.pathname === location.pathname) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) { var A = $$('.xr a', res); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!A.length) return; at = (at + (e.key === 'ArrowDown' ? 1 : -1) + A.length) % A.length; A.forEach(function (a, i) { a.setAttribute('aria-selected', i === at); }); A[at].scrollIntoView({ block: 'nearest' }); } });
+      $('form', dlg).addEventListener('submit', function (e) { e.preventDefault(); var A = $$('.xr a', res), a = A[Math.max(0, at)]; if (a && inp.value.trim()) a.click(); });
+      dlg._p = paint;
+    }
+    $('input', dlg).value = ''; dlg._p(); dlg.showModal(); $('input', dlg).focus();
+  }
+  $$('[data-search]').forEach(function (b) { b.onclick = openSearch; });
+  document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !(dlg && dlg.open)) { e.preventDefault(); openSearch(); } });
+
+  /* ---------- which button of the bar is on ---------- */
+  function bar() { var on = document.body.dataset.tab || '', me = $('[data-make]'); if (me && me.dataset.make === mine) on = 'my'; if (on === 'practice' && location.hash === '#report') on = 'report'; if (on === 'practice' && /^#plan/.test(location.hash)) on = 'my'; $$('[data-bar]').forEach(function (a) { if (a.dataset.bar === on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+  bar(); addEventListener('hashchange', function () { bar(); setTimeout(remember, 500); }); setTimeout(remember, 1500);
+
+  /* ---------- the hall ticket ---------- */
+  function ticket(x) {
+    var pl = P.plan && P.plan.x === x.i ? P.plan : {}, pa = x.pp && (x.pp.indexOf(pl.pa) >= 0 ? pl.pa : x.pp[0]), ex = next(x, 'exam'), nx = next(x), day = x.pd && ms(x.pd[pa]) >= NOW ? x.pd[pa] : pl.on && ms(pl.on) >= NOW ? pl.on : ex && ex.d, n = day ? left(day) : null;
+    var PN = { '1': 'Paper 1, Classes 1 to 5', '2m': 'Paper 2, Maths and Science', '2s': 'Paper 2, Social Studies' }, nm = two(x.n), h = '<div class="tk"><p class="tkn">' + esc(nm[0]) + '</p>' + (nm[1] ? '<p class="tkf">' + esc(nm[1]) + '</p>' : '') + (x.pp && x.pp.length > 1 ? '<p class="tkp">' + PN[pa] + '</p>' : x.s ? '<p class="tkp">' + esc(x.s) + '</p>' : '') + '<button type="button" class="chg" data-chg>Change</button>';
+    h += '<div class="big">' + (n === null ? '<b class="wd">Date not<br>announced yet</b>' : n === 0 ? '<b class="wd">Your exam<br>is today</b><span>Good luck. Read each question twice.</span>' : '<b>' + n + '</b><span>' + (n === 1 ? 'day left' : 'days left') + '<small>' + nice(day, 1) + '</small></span>') + '</div>';
+    if (nx && nx.k !== 'exam') h += '<p class="xnext">' + esc(nx.t) + ': <b>' + nice(nx.d) + '</b> <span class="xin">' + inDays(left(nx.d)) + '</span></p>';
+    if (n) { // OMR strip: seven days back, then every day to the exam
+      var tdy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / D1), log = pl.log || [], back = log.some(function (z) { return z < tdy; }) ? 7 : 0, show = Math.min(n, 48), l = ''; for (var i = -back; i <= show; i++) { var done = log.indexOf(tdy + i) >= 0, last = i === n, dd = new Date(NOW + i * D1).getUTCDate(); l += '<li class="' + (last ? 'e' : i < 0 ? 'p' : i === 0 ? 't' : '') + (done ? ' f' : '') + '">' + (done ? '' : dd) + '</li>'; }
+      h += '<div class="perf"></div><ol class="omr" aria-hidden="true">' + l + '</ol><p class="cap">' + (n > show ? 'Each circle is a day. ' + (n - show) + ' more days follow. ' : 'Each circle is a day, up to your exam. ') + (x.p ? 'Finish today’s list to <b>fill today’s circle</b>.' : '') + '</p>';
+    }
+    return h + '</div>';
+  }
+  function dates(l) { return '<ul class="xr">' + l.map(function (z) { var d = new Date(ms(z.n.d)), n = left(z.n.d); return '<li><a href="/exams/' + z.x.i + '/"><span class="dt">' + d.getUTCDate() + '<small>' + MON[d.getUTCMonth()].slice(0, 3) + '</small></span><span><b>' + esc(two(z.x.n)[0]) + '</b><small>' + (two(z.x.n)[1] ? esc(two(z.x.n)[1]) + '<br>' : '') + esc(z.n.t) + (z.x.v ? '' : ', please confirm') + '</small></span><span class="lf' + (n < 8 ? ' soon' : '') + '">' + (n === 0 ? 'today' : n === 1 ? 'tomorrow' : n + ' days') + '</span></a></li>'; }).join('') + '</ul>'; }
+  function soon(IX, k, m) { return IX.x.map(function (x) { return { x: x, n: next(x, k) }; }).filter(function (z) { return z.n; }).sort(function (a, b) { return a.n.d < b.n.d ? -1 : 1; }).slice(0, m); }
+
+  /* ---------- exam home ---------- */
+  var home = $('#xhome');
+  function paintHome(IX) {
+    P = get('vv2-prac', {}); var x = IX.x.filter(function (z) { return z.i === mine; })[0]; document.documentElement.classList.toggle('has-exam', !!x);
+    $('#xsoon').innerHTML = dates(soon(IX, 'apply', 5)); if (!x) return;
+    var tdy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / D1), y = P.plan && P.plan.x === x.i && P.plan.day, h = '', due = Object.keys(P.mis || {}).filter(function (i) { return P.mis[i].due <= tdy; }).length;
+    h += '<div>' + ticket(x) + '</div><div>';
+    if (P.open) h += '<h2>Pick up where you stopped</h2><ul class="xr">' + row('/practice/#resume', 'play', 'Mock test in progress', Math.floor(P.open.left / 60) + ' minutes left') + '</ul>';
+    if (x.p) {
+      h += '<h2>Today</h2><ul class="xr">'; var ok = y && y.d === tdy && y.l.length ? y.l.filter(function (z) { return z.ok; }).length : -1;
+      h += ok < 0 ? row('/practice/#plan=' + x.i, 'list', 'Today’s list', 'A short list made for today, from your weak topics') : row('/practice/#plan=' + x.i, 'list', ok === y.l.length ? 'Today’s list is done' : 'Today’s list', y.l.map(function (z) { return esc(z.k === 'mock' ? 'Full mock test' : z.k === 'mist' ? 'My mistakes' : IX.t[z.k] || z.k); }).join(', '), '<span class="pg">' + ok + '/' + y.l.length + '</span>');
+      if (due) h += row('/practice/#mist', 'back', 'My mistakes', due + ' ready to try again');
+      h += '</ul>';
+    } else h += '<h2>Today</h2><p>We do not have practice in this exam’s own subjects yet. Its dates and pattern are here, and these help with most exams.</p><ul class="xr">' + row('/practice/#daily', 'list', 'Today’s 10', 'Ten mixed questions, about 8 minutes') + '</ul>';
+    h += '<h2>For this exam</h2><ul class="xr">' + (x.k || []).filter(function (m, i) { return !x.pp || i >= x.pp.length || x.pp[i] === (P.plan && x.pp.indexOf(P.plan.pa) >= 0 ? P.plan.pa : x.pp[0]); }).map(function (m) { return row('/practice/#mock=' + m[0], 'clock', esc(m[1]), esc(m[2])); }).join('') + row('/exams/' + x.i + '/#practise', 'book', x.p ? 'Topics and notes' : 'Practice', '') + row('/exams/' + x.i + '/#dates', 'cal', 'Dates, pattern and reminders', '') + row('/practice/#report', 'chart', 'My report', 'Strong and weak topics, mock scores') + '</ul></div>';
+    home.innerHTML = h; $('[data-chg]', home).onclick = function () { document.documentElement.classList.remove('has-exam'); scrollTo(0, 0); var i = $('#xpick'); if (i) i.focus({ preventScroll: true }); };
+  }
+  function pickList(IX, q) { var w = norm(q), l = search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q); return l.length ? '<ul class="xr">' + l.map(function (s) { return '<li><button type="button" data-ex="' + s[4].split('/')[2] + '">' + ic('cal') + '<span><b>' + esc(s[1]) + '</b></span>' + GO + '</button></li>'; }).join('') + '</ul>' : w ? '<p>We do not have “' + esc(q) + '” yet. <a href="/contact.html">Ask us to add it</a>, or <a href="/practice/">start practising</a>.</p>' : ''; }
+  if (home) index().then(function (IX) {
+    paintHome(IX); addEventListener('pageshow', function (e) { if (e.persisted) paintHome(IX); });
+    var inp = $('#xpick'), out = $('#xpickres'); inp.addEventListener('input', function () { out.innerHTML = pickList(IX, inp.value); $('.fams').hidden = !!inp.value.trim(); });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-ex]'); if (!b) return; e.preventDefault(); choose(b.dataset.ex, IX); inp.value = ''; out.innerHTML = ''; $('.fams').hidden = false; paintHome(IX); scrollTo(0, 0); });
+  }).catch(function () { document.documentElement.classList.remove('has-exam'); });
+
+  /* ---------- all exams, by month ---------- */
+  var all = $('#xall');
+  if (all) index().then(function (IX) {
+    var cat = '', q = $('#xq'), draw = function () {
+      var ids = q.value.trim() ? search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q.value).map(function (s) { return s[4].split('/')[2]; }) : null, l = IX.x.filter(function (x) { return (!cat || x.c === cat) && (!ids || ids.indexOf(x.i) >= 0); }), G = {}, O = [];
+      l.map(function (x) { return { x: x, n: next(x) }; }).sort(function (a, b) { return (a.n ? a.n.d : '9') < (b.n ? b.n.d : '9') ? -1 : 1; }).forEach(function (z) { var over = !z.n && z.x.e.length && z.x.e.every(function (e) { return e[2] && e[2].length; }), g = z.n ? (left(z.n.d) < 8 ? 'In the next 7 days' : MON[+z.n.d.slice(5, 7) - 1] + ' ' + z.n.d.slice(0, 4)) : over ? 'Over for this cycle' : 'Date not announced yet'; if (!G[g]) { G[g] = []; O.push(g); } G[g].push(z); });
+      O.sort(function (a, b) { return /^Over/.test(a) - /^Over/.test(b); });
+      all.innerHTML = O.map(function (g) { return '<h2>' + g + '</h2>' + (G[g][0].n ? dates(G[g]) : '<ul class="xr">' + G[g].map(function (z) { var e = z.x.e.filter(function (e) { return e[3]; })[0]; return row('/exams/' + z.x.i + '/', 'cal', esc(two(z.x.n)[0]), (two(z.x.n)[1] ? esc(two(z.x.n)[1]) + '<br>' : '') + (e ? 'Expected in ' + MON[+e[3].slice(5, 7) - 1] + ' ' + e[3].slice(0, 4) : esc(z.x.s || IX.c[z.x.c]))); }).join('') + '</ul>'); }).join('') || '<p>No exam matches. Try another word, or <a href="/contact.html">ask us to add it</a>.</p>';
+    };
+    q.addEventListener('input', draw); $$('.xchips button').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $$('.xchips button').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); draw(); }; }); draw();
+  }).catch(function () {});
+
+  /* ---------- one exam’s page ---------- */
+  var mk = $('[data-make]');
+  if (mk) {
+    var id = mk.dataset.make, pm = function () { if (mine === id) { mk.textContent = mk.dataset.plan ? 'Open today’s list' : 'Your exam'; mk.href = mk.dataset.plan ? '/practice/#plan=' + id : '/exams/'; } };
+    pm(); bar(); mk.addEventListener('click', function (e) { if (mine === id) return; e.preventDefault(); index().then(function (IX) { choose(id, IX); location.href = '/exams/'; }).catch(function () { put('vv2-exam', id); location.href = '/exams/'; }); });
+    $$('[data-lv]').forEach(function (a) { var z = (P.top || {})[a.dataset.lv], r = z && z.r || '', c = r.split('1').length - 1; if (r.length < 6) return; var p = c / r.length; $('i', a).className = p >= .8 ? 'strong' : p >= .6 ? 'fair' : 'weak'; });
+    var tabs = $$('.xsec a'); if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) tabs.forEach(function (a) { if (a.hash === '#' + e.target.id) { a.setAttribute('aria-current', 'true'); a.parentNode.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); }); }); }, { rootMargin: '-25% 0px -65%' }); $$('main section[id]').forEach(function (s) { io.observe(s); }); }
+  }
+})();
