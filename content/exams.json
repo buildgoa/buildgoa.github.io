@@ -1,5 +1,5 @@
 {
- "_about": "Vidyavana Exam Desk. v:true = the dates were read on the exam body's own website or notice on the 'checked' date; v:false = reported by news or coaching sites quoting the notice. Event kinds: apply (last date to apply), exam, notice (notification out), admit (admit card), result. 'ds' lists exam days; 'm' (YYYY-MM) marks a month that is only expected. Rebuild with tools/build_pages.py.",
+ "_about": "Vidyavana Exam Desk. v:true = the dates were read on the exam body's own website or notice on the 'checked' date; v:false = reported by news or coaching sites quoting the notice. Event kinds: apply (last date to apply), exam, notice (notification out), admit (admit card), result. 'ds' lists exam days; 'm' (YYYY-MM) marks a month that is only expected. 'w' is said in place of a date when none is out ('Not announced yet'). 'chk' replaces the standard checked line. 'pat' is the paper: r = [part, questions, marks], ok = read in the official notice. Rebuild with tools/build_pages.py.",
  "checked": "2026-12-27",
  "cats": {
   "entrance": "Entrance (college)",
@@ -8,6 +8,7 @@
   "rail": "Railways",
   "defence": "Defence and police",
   "ssc": "SSC",
+  "teach": "Teaching",
   "state": "State exams"
  },
  "exams": [
@@ -619,6 +620,644 @@
    ],
    "note": "Moved from 24 January, the date in MPPSC's first calendar.",
    "v": false
+  },
+  {
+   "id": "ssc-cgl",
+   "n": "SSC CGL 2026",
+   "by": "Staff Selection Commission (SSC)",
+   "cat": "ssc",
+   "for": "Graduates, for Assistant Section Officer, Inspector and other Group B and C posts in central government offices.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice of 21 May 2026 and the SSC notice board",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Tier 2",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "CGL 2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SSC notice board: its latest CGL notice is the Tier 1 answer key of 4 November 2026, and there is no Tier 2 date yet",
+   "note": "The CGL 2026 notice planned Tier 2 for December 2026, but SSC has not given a date. Some websites print one; do not trust it until it is on ssc.gov.in.",
+   "pat": {
+    "h": "Tier 1 paper",
+    "r": [
+     [
+      "General Intelligence and Reasoning",
+      25,
+      50
+     ],
+     [
+      "General Awareness",
+      25,
+      50
+     ],
+     [
+      "Quantitative Aptitude",
+      25,
+      50
+     ],
+     [
+      "English Comprehension",
+      25,
+      50
+     ]
+    ],
+    "t": "60 minutes, with a separate limit of 15 minutes for each part",
+    "neg": "0.50 mark for a wrong answer",
+    "ok": true,
+    "src": "CGL 2026 notice"
+   },
+   "v": true
+  },
+  {
+   "id": "ssc-chsl",
+   "n": "SSC CHSL 2026",
+   "by": "Staff Selection Commission (SSC)",
+   "cat": "ssc",
+   "for": "Class 12 pass candidates, for Lower Division Clerk, Junior Secretariat Assistant and Data Entry Operator posts.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice of 7 September 2026 and the SSC notice board",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Tier 1 result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Tier 2",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SSC notice and notice board: the Tier 2 date will be notified later",
+   "note": "Tier 1 is reported to be running from 30 November to 31 December 2026. Your own day is on your admission certificate.",
+   "pat": {
+    "h": "Tier 1 paper",
+    "r": [
+     [
+      "English Language",
+      25,
+      50
+     ],
+     [
+      "General Intelligence",
+      25,
+      50
+     ],
+     [
+      "Quantitative Aptitude",
+      25,
+      50
+     ],
+     [
+      "General Awareness",
+      25,
+      50
+     ]
+    ],
+    "t": "60 minutes, with a separate limit of 15 minutes for each part",
+    "neg": "0.50 mark for a wrong answer",
+    "ok": true,
+    "src": "CHSL 2026 notice"
+   },
+   "v": true
+  },
+  {
+   "id": "ssc-mts",
+   "n": "SSC MTS and Havaldar 2026",
+   "by": "Staff Selection Commission (SSC)",
+   "cat": "ssc",
+   "for": "Class 10 pass candidates, for Multi-Tasking Staff and Havaldar posts in central government offices.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice board",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SSC notice board up to 24 December 2026: there is no MTS 2026 notice yet",
+   "note": "Some websites say the notice came out in August 2026. It is not on SSC's own notice board, so no form is open yet.",
+   "pat": {
+    "h": "Last exam's paper (MTS 2025)",
+    "r": [
+     [
+      "Session 1: Numerical and Mathematical Ability",
+      20,
+      60
+     ],
+     [
+      "Session 1: Reasoning and Problem Solving",
+      20,
+      60
+     ],
+     [
+      "Session 2: General Awareness",
+      25,
+      75
+     ],
+     [
+      "Session 2: English Language",
+      25,
+      75
+     ]
+    ],
+    "t": "45 minutes for each session",
+    "neg": "none in Session 1; 1 mark for a wrong answer in Session 2",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "ssc-cpo",
+   "n": "SSC Sub-Inspector (CPO) 2026",
+   "by": "Staff Selection Commission (SSC)",
+   "cat": "ssc",
+   "for": "Graduates, for Sub-Inspector posts in Delhi Police and the central armed police forces.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice of 10 September 2026 and the SSC notice board",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Paper 1 result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SSC notice board: the Paper 1 answer key came on 15 December 2026, and there is no Paper 2 date yet",
+   "note": "The paper changed this year: Paper 1 now has 100 questions in 1 hour, not 200 in 2 hours. Many websites still show the old pattern.",
+   "pat": {
+    "h": "Paper 1",
+    "r": [
+     [
+      "General Intelligence and Reasoning",
+      25,
+      25
+     ],
+     [
+      "General Awareness",
+      25,
+      25
+     ],
+     [
+      "Quantitative Aptitude",
+      25,
+      25
+     ],
+     [
+      "English Comprehension",
+      25,
+      25
+     ]
+    ],
+    "t": "60 minutes, with a separate limit of 15 minutes for each part",
+    "neg": "0.25 mark for a wrong answer",
+    "ok": true,
+    "src": "Sub-Inspector 2026 notice"
+   },
+   "v": true
+  },
+  {
+   "id": "sbi-po",
+   "n": "SBI PO",
+   "by": "State Bank of India",
+   "cat": "bank",
+   "for": "Graduates, for Probationary Officer posts in the State Bank of India.",
+   "url": "https://sbi.bank.in/web/careers/current-openings",
+   "src": "SBI careers page",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Final result of the 2026 exam",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SBI careers page: the 2026 selection is at the interview stage, and there is no 2027 notice yet",
+   "note": "Last time, the prelims were reported on 1 and 2 August 2026 and the mains on 12 September 2026. That is a guide for planning, not the 2027 date.",
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "English Language",
+      40,
+      40
+     ],
+     [
+      "Quantitative Aptitude",
+      30,
+      30
+     ],
+     [
+      "Reasoning Ability",
+      30,
+      30
+     ]
+    ],
+    "t": "60 minutes, 20 minutes for each part",
+    "neg": "a quarter of the marks for a wrong answer",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "sbi-clerk",
+   "n": "SBI Clerk (Junior Associate)",
+   "by": "State Bank of India",
+   "cat": "bank",
+   "for": "Graduates, for customer support and sales posts in the State Bank of India.",
+   "url": "https://sbi.bank.in/web/careers/current-openings",
+   "src": "SBI careers page",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Mains result of the 2026 exam",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the SBI careers page: the 2026 mains result is not shown there yet, and there is no 2027 notice",
+   "note": "Last time, the prelims were reported in late September 2026 and the mains in late November 2026. That is a guide for planning, not the 2027 date.",
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Numerical Ability",
+      35,
+      35
+     ],
+     [
+      "Reasoning Ability",
+      35,
+      35
+     ]
+    ],
+    "t": "60 minutes, 20 minutes for each part",
+    "neg": "a quarter of the marks for a wrong answer",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "ibps-po",
+   "n": "IBPS PO",
+   "by": "Institute of Banking Personnel Selection (IBPS)",
+   "cat": "bank",
+   "for": "Graduates, for Probationary Officer and Management Trainee posts in public sector banks.",
+   "url": "https://www.ibps.in/",
+   "src": "IBPS notification CRP PO/MT-XVI",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Provisional allotment, 2026 exam",
+     "m": "2027-01"
+    },
+    {
+     "k": "notice",
+     "t": "Dates of the 2027 exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ The allotment month and the paper were read in the IBPS notification",
+   "note": "IBPS publishes a calendar for the whole year; the last one is reported to have come in mid-January. In 2026 the prelims were planned for August and the mains for October.",
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Quantitative Aptitude",
+      35,
+      30
+     ],
+     [
+      "Reasoning Ability",
+      35,
+      40
+     ]
+    ],
+    "t": "60 minutes, 20 minutes for each part",
+    "neg": "a quarter of the marks for a wrong answer",
+    "ok": true,
+    "src": "IBPS notification"
+   },
+   "v": true
+  },
+  {
+   "id": "ibps-clerk",
+   "n": "IBPS Clerk (Customer Service Associate)",
+   "by": "Institute of Banking Personnel Selection (IBPS)",
+   "cat": "bank",
+   "for": "Graduates, for clerk posts in public sector banks.",
+   "url": "https://www.ibps.in/",
+   "src": "IBPS notification CRP CSA-XVI",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Provisional allotment, 2026 exam",
+     "m": "2027-03"
+    },
+    {
+     "k": "notice",
+     "t": "Dates of the 2027 exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ The allotment month and the paper were read in the IBPS notification",
+   "note": "The mains of the 2026 exam is reported for 27 December 2026. In 2026 the prelims were planned for October. The 2027 dates will come with the next IBPS calendar.",
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Numerical Ability",
+      35,
+      35
+     ],
+     [
+      "Reasoning Ability",
+      35,
+      35
+     ]
+    ],
+    "t": "60 minutes, 20 minutes for each part",
+    "neg": "a quarter of the marks for a wrong answer",
+    "ok": true,
+    "src": "IBPS notification"
+   },
+   "v": true
+  },
+  {
+   "id": "rrb-group-d",
+   "n": "RRB Group D (Level 1) 2026-27",
+   "by": "Railway Recruitment Boards",
+   "cat": "rail",
+   "for": "Class 10 pass or ITI candidates, for track maintainer, helper and other Level 1 posts in Indian Railways.",
+   "url": "https://rrb.indianrailways.gov.in/",
+   "src": "News and coaching reports, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Computer test (CBT)",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "⚠️ Reported by news and coaching sites; we have not found an official notice yet",
+   "note": "The Railways are reported to have approved about 35,600 posts on 18 December 2026. No form, last date or exam date is out, so do not pay anyone for a form.",
+   "pat": {
+    "h": "Computer test (last exam)",
+    "r": [
+     [
+      "General Science",
+      25,
+      25
+     ],
+     [
+      "Mathematics",
+      25,
+      25
+     ],
+     [
+      "General Intelligence and Reasoning",
+      30,
+      30
+     ],
+     [
+      "General Awareness and Current Affairs",
+      20,
+      20
+     ]
+    ],
+    "t": "90 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "rrb-alp",
+   "n": "RRB Assistant Loco Pilot (CEN 01/2026)",
+   "by": "Railway Recruitment Boards",
+   "cat": "rail",
+   "for": "Class 10 pass candidates with ITI, or with a diploma or degree in engineering, for Assistant Loco Pilot posts.",
+   "url": "https://rrb.indianrailways.gov.in/",
+   "src": "News and coaching reports, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "CBT-1 result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "CBT-2",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "⚠️ Reported by news and coaching sites; we have not found an official notice with these dates yet",
+   "note": "CBT-1 is reported to have been held from 3 to 5 November 2026. Its result comes before the CBT-2 date.",
+   "pat": {
+    "h": "CBT-1 paper (last exam)",
+    "r": [
+     [
+      "Mathematics",
+      20,
+      20
+     ],
+     [
+      "General Intelligence and Reasoning",
+      25,
+      25
+     ],
+     [
+      "General Science",
+      20,
+      20
+     ],
+     [
+      "General Awareness and Current Affairs",
+      10,
+      10
+     ]
+    ],
+    "t": "60 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "ctet",
+   "n": "CTET 2027",
+   "by": "Central Board of Secondary Education (CBSE)",
+   "cat": "teach",
+   "for": "People who want to teach Classes 1 to 8. The certificate is valid for life.",
+   "url": "https://ctet.nic.in/",
+   "src": "CTET website and the bulletin of the 22nd CTET",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of the December 2026 test",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next CTET (2027)",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read ctet.nic.in: there is no 2027 notice yet",
+   "note": "The 22nd CTET was held on 12 and 13 December 2026. Paper 1 is for teaching Classes 1 to 5 and Paper 2 for Classes 6 to 8. The pass mark is 60%.",
+   "pat": {
+    "h": "Paper 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none",
+    "x": "In Paper 2, Mathematics and Science or Social Studies (60 questions) takes the place of Mathematics and Environmental Studies.",
+    "ok": true,
+    "src": "CTET information bulletin, 2026"
+   },
+   "v": true
+  },
+  {
+   "id": "cuet-ug",
+   "n": "CUET UG 2027",
+   "by": "National Testing Agency (NTA)",
+   "cat": "entrance",
+   "for": "Class 12 students, for BA, BSc, BCom and other degree courses at central and many other universities.",
+   "url": "https://nta.gov.in/exams/cuet/",
+   "src": "NTA's CUET (UG) page; the 2026 exam was planned for 11 to 31 May",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "m": "2027-05"
+    }
+   ],
+   "chk": "⚠️ We read NTA's CUET page: it says the 2027 details are yet to be published. May is our estimate from last year",
+   "note": "Some websites say forms opened on 10 December 2026. NTA's own page does not show any 2027 form yet.",
+   "pat": {
+    "h": "Each paper (2026)",
+    "r": [
+     [
+      "Any one subject you choose",
+      50,
+      250
+     ]
+    ],
+    "t": "60 minutes for each subject",
+    "neg": "1 mark for a wrong answer; a right answer gives 5",
+    "ok": false
+   },
+   "v": false
+  },
+  {
+   "id": "bpsc-72",
+   "n": "BPSC 72nd Combined Exam",
+   "by": "Bihar Public Service Commission",
+   "cat": "state",
+   "st": "Bihar",
+   "for": "Graduates who have applied, for Deputy Collector, DSP, Revenue Officer and other Bihar state services.",
+   "url": "https://bpsc.bihar.gov.in/",
+   "src": "BPSC notice of 22 December 2026 and exam calendar of 20 November 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Prelims, 12 noon to 2 pm",
+     "d": "2027-01-17"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Every question now has a fifth choice, E, for “not attempted”. Mark E when you skip a question: a row left fully blank is reported to lose ⅓ mark, like a wrong answer.",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Studies",
+      150,
+      150
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false
+   },
+   "v": true
   }
  ]
 }

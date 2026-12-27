@@ -414,11 +414,11 @@ page('tithi/', 'What Is a Tithi? All 16 Tithis Explained | Vidyavana',
 EX = json.load(open('content/exams.json', encoding='utf-8'))
 EXCHK = datetime.date.fromisoformat(EX['checked'])
 def ev_days(e): return e.get('ds') or ([e['d']] if e.get('d') else [])
-def ev_first(e): return (ev_days(e) or [e['m'] + '-01'])[0]
+def ev_first(e): return (ev_days(e) or [e['m'] + '-01' if e.get('m') else ''])[0]  # '' = no date yet
 def mfmt(m): x = datetime.date.fromisoformat(m + '-01'); return x.strftime('%B %Y')
 def ev_when(e):
     ds = ev_days(e)
-    if not ds: return 'Expected in ' + mfmt(e['m'])
+    if not ds: return 'Expected in ' + mfmt(e['m']) if e.get('m') else e['w']
     if len(ds) == 1: return dfmt(ds[0])
     a, b = datetime.date.fromisoformat(ds[0]), datetime.date.fromisoformat(ds[-1])
     span = (b - a).days + 1 == len(ds)
@@ -427,16 +427,22 @@ def ev_when(e):
     return f'{a.strftime("%d %b").lstrip("0")} to {b.strftime("%d %b %Y").lstrip("0")} ({len(ds)} days)'
 # which free practice fits which exam: exam id -> (link, button, words)
 PRAC = {'rrb-ntpc-ug': ('#mock=rrb', 'Take a mock in this exam’s pattern', '100 questions in 90 minutes, with a report of your weak topics.'), 'ssc-gd': ('#mock=sscgd', 'Take a mock in this exam’s pattern', '80 questions in 60 minutes, with a report of your weak topics.')}
-for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'maths, reasoning and English', 'nabard-grade-a': 'maths, reasoning and English', 'rbi-grade-a': 'maths, reasoning and English', 'rbi-grade-b': 'maths, reasoning and English', 'afcat-1': 'maths, reasoning, English and general knowledge', 'mppsc-sse': 'maths, reasoning and general knowledge', 'upsc-cse': 'the maths and reasoning of the CSAT paper, and basic general knowledge', 'nda-cds-1': 'English and general knowledge', 'nda-cds-2': 'English and general knowledge', 'cmat': 'maths, reasoning, English and general knowledge', 'capf-ac': 'maths, reasoning and general knowledge'}.items():
+for _x, _m, _n in (('ssc-cgl', 'ssctier', 60), ('ssc-chsl', 'ssctier', 60), ('sbi-clerk', 'bank', 60), ('ibps-clerk', 'bank', 60), ('rrb-group-d', 'groupd', 90)):
+    PRAC[_x] = ('#mock=' + _m, 'Take a mock in this exam’s pattern', f'100 questions in {_n} minutes, with a report of your weak topics.')
+for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'maths, reasoning and English', 'nabard-grade-a': 'maths, reasoning and English', 'rbi-grade-a': 'maths, reasoning and English', 'rbi-grade-b': 'maths, reasoning and English', 'afcat-1': 'maths, reasoning, English and general knowledge', 'mppsc-sse': 'maths, reasoning and general knowledge', 'upsc-cse': 'the maths and reasoning of the CSAT paper, and basic general knowledge', 'nda-cds-1': 'English and general knowledge', 'nda-cds-2': 'English and general knowledge', 'cmat': 'maths, reasoning, English and general knowledge', 'capf-ac': 'maths, reasoning and general knowledge', 'ssc-mts': 'maths, reasoning, English and general knowledge', 'ssc-cpo': 'maths, reasoning, English and general knowledge', 'sbi-po': 'maths, reasoning and English', 'ibps-po': 'maths, reasoning and English', 'rrb-alp': 'maths, reasoning, science and general knowledge', 'ctet': 'the maths part', 'cuet-ug': 'the general aptitude test', 'bpsc-72': 'general knowledge, maths and reasoning'}.items():
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
-json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev']]} for x in EX['exams']],
+json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
           open('data/exams.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-EXJS = '<script src="../../js/exams.js?v=1" defer></script>'
+EXJS = '<script src="../../js/exams.js?v=2" defer></script>'
 for x in EX['exams']:
     rows = ''.join(f'<tr data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{KI[e["k"]]} {E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
-    first = x['ev'][0]
+    first = next((e for e in x['ev'] if not e.get('w')), x['ev'][0]); P = x.get('pat')
+    patt = '' if not P else f'''<h2>{E(P['h'])}</h2>
+<div class="tw"><table style="width:100%;min-width:0;white-space:normal"><thead><tr><th>Part</th><th>Questions</th><th>Marks</th></tr></thead><tbody>{''.join(f'<tr><td style="white-space:normal">{E(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in P['r'])}{f"<tr><td><b>Total</b></td><td><b>{sum(r[1] for r in P['r'])}</b></td><td><b>{sum(r[2] for r in P['r'])}</b></td></tr>" if len(P['r']) > 1 else ''}</tbody></table></div>
+<p><b>Time:</b> {E(P['t'])}. <b>Cut for wrong answers:</b> {E(P['neg'])}.{(' ' + E(P['x'])) if P.get('x') else ''}</p>
+<p class="note">{'✅ Read in the official ' + E(P['src']) if P['ok'] else '⚠️ As reported by coaching sites'}. The next notice can change it.</p>'''
     title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'
     desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. {x["for"]}')
     body = f"""<article class="lesson exam">
@@ -448,22 +454,25 @@ for x in EX['exams']:
 <h2>Important dates</h2>
 <div class="tw"><table class="xt"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
-<p class="note">{'✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+<p class="note">{E(x['chk']) if x.get('chk') else '✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+{patt}
 {cta("../../practice/" + PRAC[x['id']][0], "✍️ " + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
     page(f'exams/{x["id"]}/', title, desc, [('Home', ''), ('Exam Desk', 'exams/'), (x['n'], f'exams/{x["id"]}/')], body)
 # the list, soonest first
-def nxt(x): return min(ev_first(e) for e in x['ev'])
+def nxt(x): return min(ev_first(e) or '9998' for e in x['ev'])
+def dated(x): return any(not e.get('w') for e in x['ev'])
+def head(x): return next((e for e in x['ev'] if not e.get('w')), x['ev'][0])
 cards = ''.join(f"""<a class="xc" href="{x['id']}/" data-cat="{x['cat']}" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'>
-<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}{' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[x['ev'][0]['k']]} {E(x['ev'][0]['t'])}: {E(ev_when(x['ev'][0]))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
+<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}{' · date awaited' if not dated(x) else ' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
 chips = '<button type="button" data-c="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{E(v)}</button>' for k, v in EX['cats'].items())
 page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana',
      clip('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams, with official links and phone reminders.'),
      [('Home', ''), ('Exam Desk', 'exams/')],
      f"""<article class="lesson exam"><p class="eyebrow">Exam Desk · free</p><h1>Exam calendar 2027</h1>
-<p class="lead">Last dates to apply and exam dates in one place. ✅ means we saw the dates on the official website; ⚠️ means they are reported, so please confirm. Tap an exam for every date and a reminder on your phone.</p>
+<p class="lead">Last dates to apply and exam dates in one place. ✅ means we saw the dates on the official website; ⚠️ means they are reported, so please confirm. “Date awaited” means none is out yet. Tap an exam for every date and a reminder on your phone.</p>
 <div class="xchips" role="group" aria-label="Show">{chips}</div>
 <div class="xlist" id="xlist">{cards}</div>
 <p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
@@ -529,7 +538,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=2" defer></script><script src="{up}js/practice-{l}.js?v=3" defer></script>'}<script src="{up}js/practice.js?v=4" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=2" defer></script><script src="{up}js/practice-{l}.js?v=4" defer></script>'}<script src="{up}js/practice.js?v=5" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

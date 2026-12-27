@@ -25,6 +25,7 @@
         else if (m && !best) { var me = Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0); if (me >= TODAY) best = { k: e[0], t: e[1], m: m }; }
       });
       var nx = c.querySelector('.xnx');
+      if (!best && ev.some(function (e) { return !e[2].length && !e[3]; })) { var w = ev.filter(function (e) { return !e[2].length && !e[3]; })[0]; nx.textContent = KI[w[0]] + ' ' + w[1] + ': not announced yet'; c.dataset.sort = '9998'; return; }
       if (!best) { c.classList.add('xdone'); nx.textContent = '✓ All dates of this cycle are over'; c.dataset.sort = '9999'; return; }
       if (best.d) { var l = left(best.d); nx.innerHTML = KI[best.k] + ' ' + best.t + ': <b>' + short(best.d) + '</b>' + (l ? ' <span class="xin' + (Math.round((day(best.d) - TODAY) / 864e5) <= 7 ? ' soon' : '') + '">' + l + '</span>' : ''); c.dataset.sort = best.d; }
       else { c.dataset.sort = best.m + '-28'; }
@@ -34,13 +35,14 @@
     if (chips) chips.onclick = function (e) {
       var b = e.target.closest('[data-c]'); if (!b) return;
       chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      cards.forEach(function (c) { c.hidden = !!b.dataset.c && c.dataset.cat !== b.dataset.c; });
+      cards.forEach(function (c) { var off = !!b.dataset.c && c.dataset.cat !== b.dataset.c; c.hidden = off; c.style.display = off ? 'none' : ''; });
     };
   }
 
   /* ---------- an exam page ---------- */
   var rows = [].slice.call(document.querySelectorAll('.xt tbody tr')), nextRow = null;
   rows.forEach(function (r) {
+    if (!r.dataset.d) return; // no date out yet
     var a = r.dataset.d, z = r.dataset.last, sp = r.querySelector('.xleft');
     var exp = r.textContent.indexOf('Expected') >= 0, end = exp ? Date.UTC(+a.slice(0, 4), +a.slice(5, 7), 0) : day(z);
     if (end < TODAY) { r.classList.add('xpast'); sp.textContent = ' · done'; return; }
@@ -59,11 +61,12 @@
   var ok = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   var canPush = ok && !(ios && !standalone);
-  box.innerHTML = (canPush ? '<button type="button" class="btn rmp"></button>' : '') + '<button type="button" class="btn ghost rmc">📅 Calendar</button><p class="note rmn" aria-live="polite"></p>';
+  box.innerHTML = (canPush ? '<button type="button" class="btn rmp"></button>' : '') + '<button type="button" class="btn ghost rmc" style="margin-left:8px">📅 Calendar</button><p class="note rmn" aria-live="polite"></p>';
   var bp = box.querySelector('.rmp'), bc = box.querySelector('.rmc'), note = box.querySelector('.rmn');
   function mine() { return get('vv2-exams', []); }
   function paint() { if (!bp) return; var on = mine().indexOf(id) >= 0; bp.setAttribute('aria-pressed', on ? 'true' : 'false'); bp.textContent = on ? '✓ Reminders on' : '🔔 Remind me'; }
   paint();
+  if (canPush && !nextRow && rows.some(function (r) { return !r.dataset.d; })) note.textContent = 'No date is out yet. Tap Remind me now, and your phone will be alerted before the last date and the exam once we add them here.';
   if (!canPush) note.textContent = ios && !standalone ? 'On iPhone, phone reminders work after you add Vidyavana to your Home Screen (Share, then “Add to Home Screen”). The calendar works right away.' : 'This browser cannot show reminders, but the calendar works.';
   function b64k(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   async function save(list) {
@@ -92,7 +95,7 @@
     var url = location.origin + location.pathname, stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vidyavana Online Gurukul//Exam Desk//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'], n = 0;
     function esc(s) { return String(s).replace(/[\\,;]/g, function (c) { return '\\' + c; }); }
     rows.forEach(function (r, i) {
-      if (r.classList.contains('xpast') || r.textContent.indexOf('Expected') >= 0) return;
+      if (!r.dataset.d || r.classList.contains('xpast') || r.textContent.indexOf('Expected') >= 0) return;
       var what = r.cells[0].textContent.replace(/^\S+\s/, ''), a = r.dataset.d, z = r.dataset.last, apply = r.cells[0].textContent.indexOf('📝') === 0;
       var st = (day(a) >= TODAY ? a : z).replace(/-/g, ''), en = new Date(day(z) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
       out.push('BEGIN:VEVENT', 'UID:' + id + '-' + i + '-' + st + '@vidyavanagurukul.in', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + st, 'DTEND;VALUE=DATE:' + en,
@@ -102,7 +105,7 @@
       out.push('END:VEVENT'); n++;
     });
     out.push('END:VCALENDAR');
-    if (!n) { note.textContent = 'There are no coming dates to add yet.'; return; }
+    if (!n) { note.textContent = 'No date is out yet, so there is nothing to add. Come back when it is announced.'; return; }
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out.join('\r\n')], { type: 'text/calendar' })); a.download = id + '-dates.ics'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     note.textContent = '📅 Open the file to add ' + n + (n > 1 ? ' dates' : ' date') + ' to your calendar, with alerts before each one.';

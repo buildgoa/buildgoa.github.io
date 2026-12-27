@@ -783,6 +783,7 @@ Maths | गणित | गणित
 Reasoning | तर्कशक्ति | बुद्धिमत्ता चाचणी
 English | अंग्रेज़ी | इंग्रजी
 General knowledge | सामान्य ज्ञान | सामान्य ज्ञान
+General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Table: | तालिका: | तक्ता:
 Grammar | अंग्रेज़ी व्याकरण | इंग्रजी व्याकरण
 English grammar | अंग्रेज़ी व्याकरण | इंग्रजी व्याकरण
@@ -1008,6 +1009,15 @@ m RRB NTPC पॅटर्न (CBT-1)
 = Railway GK mock
 h रेलवे GK मॉक टेस्ट
 m रेल्वे GK सराव परीक्षा
+= SSC CGL and CHSL pattern (Tier 1)
+h SSC CGL और CHSL पैटर्न (टियर 1)
+m SSC CGL आणि CHSL पॅटर्न (टियर 1)
+= RRB Group D pattern
+h RRB ग्रुप D पैटर्न
+m RRB ग्रुप D पॅटर्न
+= Bank clerk prelims pattern
+h बैंक क्लर्क प्रीलिम्स पैटर्न
+m बँक क्लर्क पूर्व परीक्षा पॅटर्न
 = SSC GD pattern
 h SSC GD पैटर्न
 m SSC GD पॅटर्न
@@ -1017,6 +1027,12 @@ m मिश्र सराव परीक्षा, उणे गुण ना
 = −⅓ for a wrong answer
 h गलत उत्तर पर −⅓
 m चुकीच्या उत्तराला −⅓
+= −0.25 for a wrong answer
+h गलत उत्तर पर −0.25
+m चुकीच्या उत्तराला −0.25
+= +2 and −0.5
+h सही +2, गलत −0.5
+m बरोबर +2, चूक −0.5
 = +2 and −0.25
 h सही +2, गलत −0.25
 m बरोबर +2, चूक −0.25
@@ -1221,6 +1237,9 @@ m पान बंद केले तरी परीक्षा तुमच�
 = The subject mix follows published reviews of the 2025 RRB NTPC shifts. The real paper also has about 8 to 12 current affairs questions, which are not included here. The questions are Vidyavana’s own, and the 20 minutes is our time limit.
 h विषयों का अनुपात 2025 की RRB NTPC पालियों की प्रकाशित समीक्षाओं के अनुसार है। असली पेपर में करीब 8 से 12 प्रश्न करेंट अफ़ेयर्स के भी होते हैं, जो यहाँ शामिल नहीं हैं। प्रश्न विद्यावन के अपने हैं और 20 मिनट की समय-सीमा हमने रखी है।
 m विषयांचे प्रमाण 2025 च्या RRB NTPC सत्रांच्या प्रकाशित विश्लेषणांनुसार आहे. खऱ्या पेपरमध्ये चालू घडामोडींचेही सुमारे 8 ते 12 प्रश्न असतात, ते इथे नाहीत. प्रश्न विद्यावनचे स्वतःचे आहेत आणि 20 मिनिटांची वेळमर्यादा आम्ही ठरवली आहे.
+= In the real exam each part is locked to {n} minutes. Here you have one clock, so try to keep to that yourself.
+h असली परीक्षा में हर भाग के लिए {1} मिनट तय हैं। यहाँ पूरे टेस्ट का एक ही समय है, इसलिए यह सीमा खुद ध्यान में रखें।
+m खऱ्या परीक्षेत प्रत्येक भागासाठी {1} मिनिटे ठरलेली असतात. इथे संपूर्ण चाचणीसाठी एकच वेळ आहे, म्हणून ही मर्यादा स्वतः पाळा.
 = It follows the pattern reported for this exam’s latest cycle. The questions are Vidyavana’s own, not past papers, and current affairs are not included. Check the official notice for your exam.
 h यह इस परीक्षा के नवीनतम बताए गए पैटर्न पर है। प्रश्न विद्यावन के अपने हैं, पुराने प्रश्नपत्र नहीं, और समसामयिकी शामिल नहीं है। अपनी परीक्षा की आधिकारिक सूचना ज़रूर देखें।
 m ही या परीक्षेच्या ताज्या सांगितलेल्या पॅटर्नवर आधारित आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या प्रश्नपत्रिकांतील नाहीत, आणि चालू घडामोडी यात नाहीत. तुमच्या परीक्षेची अधिकृत सूचना नक्की पाहा.
