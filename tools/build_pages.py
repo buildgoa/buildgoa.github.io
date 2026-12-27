@@ -427,7 +427,7 @@ for x in EX['exams']:
     rows = ''.join(f'<tr data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{KI[e["k"]]} {E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
     first = x['ev'][0]
     title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'
-    desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. Checked against the official source. {x["for"]}')
+    desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. {x["for"]}')
     body = f"""<article class="lesson exam">
 <p class="eyebrow">Exam Desk · {E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}</p>
 <h1>{E(x['n'])}</h1>
@@ -437,7 +437,7 @@ for x in EX['exams']:
 <h2>Important dates</h2>
 <div class="tw"><table class="xt"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
-<p class="note">Conducted by {E(x['by'])}. Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')} against: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+<p class="note">{'✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -445,13 +445,13 @@ for x in EX['exams']:
 # the list, soonest first
 def nxt(x): return min(ev_first(e) for e in x['ev'])
 cards = ''.join(f"""<a class="xc" href="{x['id']}/" data-cat="{x['cat']}" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'>
-<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}</span><b>{E(x['n'])}</b><span class="xnx">{KI[x['ev'][0]['k']]} {E(x['ev'][0]['t'])}: {E(ev_when(x['ev'][0]))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
+<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}{' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[x['ev'][0]['k']]} {E(x['ev'][0]['t'])}: {E(ev_when(x['ev'][0]))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
 chips = '<button type="button" data-c="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{E(v)}</button>' for k, v in EX['cats'].items())
 page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana',
-     clip('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams. Checked against official notices, with phone reminders.'),
+     clip('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams, with official links and phone reminders.'),
      [('Home', ''), ('Exam Desk', 'exams/')],
      f"""<article class="lesson exam"><p class="eyebrow">Exam Desk · free</p><h1>Exam calendar 2027</h1>
-<p class="lead">Last dates to apply and exam dates, checked against each exam body’s official calendar or notice. Tap an exam for every date, the official website and a reminder on your phone.</p>
+<p class="lead">Last dates to apply and exam dates in one place. ✅ means we saw the dates on the official website; ⚠️ means they are reported, so please confirm. Tap an exam for every date and a reminder on your phone.</p>
 <div class="xchips" role="group" aria-label="Show">{chips}</div>
 <div class="xlist" id="xlist">{cards}</div>
 <p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>

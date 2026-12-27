@@ -411,12 +411,12 @@ async function pushRoutes(path, req, env, h) {
 // The cron runs every 5 minutes in two windows. Each run sends to up to 40 phones and remembers where it stopped,
 // so the free plan's limit on outgoing requests is never crossed.
 // Exam alerts (Exam Desk): each phone gets its own message, kept at m:<id> until the phone reads it.
-// 3 days before and the evening before each last date to apply, and the evening before each exam day.
+// 3 days before and the evening before each last date to apply, and the evening before each exam (its first day, if it runs over many days).
 async function examCron(env, dIST) {
   const jk = `job:x:${dIST}`; let job = await env.VM.get(jk, 'json');
   if (job && job.done) return;
   if (!job) {
-    let ex = []; try { ex = await (await fetch(SITE + '/data/exams.json', { cf: { cacheTtl: 3600 } })).json(); } catch (e) {}
+    let ex; try { ex = await (await fetch(SITE + '/data/exams.json', { cf: { cacheTtl: 3600 } })).json(); } catch (e) { return; } // try again at the next run
     const add = n => new Date(Date.parse(dIST) + n * 86400e3).toISOString().slice(0, 10), t1 = add(1), t3 = add(3), al = {};
     for (const x of ex) for (const e of x.ev || []) {
       const ds = e.ds || (e.d ? [e.d] : []); if (!ds.length) continue;
@@ -424,8 +424,8 @@ async function examCron(env, dIST) {
       let title = '';
       if (apply && first === t3) title = '📝 3 days left: ' + x.n;
       else if (apply && first === t1) title = '📝 Tomorrow is the last date: ' + x.n;
-      else if (e.k === 'exam' && ds.includes(t1)) title = '✍️ Tomorrow: ' + x.n + (ds.length > 1 ? ' (' + e.t + ')' : '');
-      if (title && !al[x.id]) al[x.id] = { title, body: apply ? 'Apply on the official website before the last date. Tap for every date and the link.' : (ds.length > 1 ? 'If your exam day is tomorrow, keep your admit card and ID ready. All the best! 🙏' : 'Keep your admit card and ID ready. All the best! 🙏'), url: '/exams/' + x.id + '/', tag: 'exam-' + x.id };
+      else if (e.k === 'exam' && first === t1) title = '✍️ ' + (ds.length > 1 ? 'Begins tomorrow: ' + x.n + ' (' + e.t + ')' : 'Tomorrow: ' + x.n);
+      if (title && !al[x.id]) al[x.id] = { title, body: apply ? 'Apply on the official website before the last date. Tap for every date and the link.' : (ds.length > 1 ? 'Check your own exam day on your admit card. All the best! 🙏' : 'Keep your admit card and ID ready. All the best! 🙏'), url: '/exams/' + x.id + '/', tag: 'exam-' + x.id };
     }
     if (!Object.keys(al).length) { await env.VM.put(jk, JSON.stringify({ done: true }), { expirationTtl: 3 * 86400 }); return; }
     job = { al, cursor: null, sent: 0 };
@@ -433,9 +433,10 @@ async function examCron(env, dIST) {
   const list = await env.VM.list({ prefix: 's:', cursor: job.cursor || undefined, limit: 30 });
   const dead = [];
   await Promise.all(list.keys.filter(k => k.metadata && k.metadata.x).map(async k => {
-    const hit = String(k.metadata.x).split(',').find(v => job.al[v]); if (!hit) return;
+    const hits = String(k.metadata.x).split(',').filter(v => job.al[v]); if (!hits.length) return;
+    const msg = hits.length === 1 ? job.al[hits[0]] : { title: '📅 ' + hits.length + ' exam alerts', body: hits.map(v => job.al[v].title).join('\n'), url: '/exams/', tag: 'exam-many' };
     try {
-      await env.VM.put('m:' + k.name.slice(2), JSON.stringify(job.al[hit]), { expirationTtl: 86400 });
+      await env.VM.put('m:' + k.name.slice(2), JSON.stringify(msg), { expirationTtl: 86400 });
       const r = await fetch(k.metadata.e, { method: 'POST', headers: { Authorization: await vapidAuth(env, k.metadata.e), TTL: '36000', Urgency: 'normal', 'Content-Length': '0' } });
       if (r.status === 404 || r.status === 410) dead.push(k.name); else if (r.ok) job.sent++;
     } catch (e) {}

@@ -84,7 +84,7 @@
     var l = mine().slice(), on = l.indexOf(id) >= 0;
     if (on) l.splice(l.indexOf(id), 1); else { l.push(id); if (l.length > 20) l.shift(); }
     bp.disabled = true; note.textContent = 'Saving…';
-    try { await save(l); paint(); note.textContent = on ? 'Reminders for this exam are off.' : '✓ Done. You will get an alert 3 days before and the evening before each last date, and the evening before the exam.'; try { window.vvStat && window.vvStat('examremind'); } catch (e) {} }
+    try { await save(l); paint(); note.textContent = on ? 'Reminders for this exam are off.' : '✓ Done. You will get an alert 3 days before and the evening before each last date, and the evening before the exam (or its first day).'; try { window.vvStat && window.vvStat('examremind'); } catch (e) {} }
     catch (e) { note.textContent = e && e.message === 'perm' ? (Notification.permission === 'denied' ? 'Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.' : 'Please tap “Allow” when your browser asks, so the reminder can reach you.') : 'Could not save the reminder. Check your connection and try again.'; }
     bp.disabled = false;
   };
@@ -96,7 +96,7 @@
       var what = r.cells[0].textContent.replace(/^\S+\s/, ''), a = r.dataset.d, z = r.dataset.last, apply = r.cells[0].textContent.indexOf('📝') === 0;
       var st = (day(a) >= TODAY ? a : z).replace(/-/g, ''), en = new Date(day(z) + 864e5).toISOString().slice(0, 10).replace(/-/g, '');
       out.push('BEGIN:VEVENT', 'UID:' + id + '-' + i + '-' + st + '@vidyavanagurukul.in', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + st, 'DTEND;VALUE=DATE:' + en,
-        'SUMMARY:' + esc((apply ? '📝 ' : '✍️ ') + name + ': ' + what), 'DESCRIPTION:' + esc('Dates checked by Vidyavana Exam Desk. Always confirm on the official website. ' + url), 'URL:' + url, 'TRANSP:TRANSPARENT',
+        'SUMMARY:' + esc((apply ? '📝 ' : '✍️ ') + name + ': ' + what), 'DESCRIPTION:' + esc('From the Vidyavana Exam Desk. Always confirm on the official website. ' + url), 'URL:' + url, 'TRANSP:TRANSPARENT',
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('Tomorrow: ' + name + ', ' + what), 'TRIGGER:-PT6H', 'END:VALARM');
       if (apply) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc('3 days left: ' + name + ', ' + what), 'TRIGGER:-P2DT6H', 'END:VALARM');
       out.push('END:VEVENT'); n++;
