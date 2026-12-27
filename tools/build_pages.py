@@ -54,7 +54,7 @@ def clip(t, n=155):
     return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
-XV = '1'  # version of css/exam.css and js/exam-app.js
+XV='2'  # version of css/exam.css and js/exam-app.js
 XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
 XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ']}
 EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
