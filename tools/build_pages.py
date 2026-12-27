@@ -529,7 +529,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=2" defer></script><script src="{up}js/practice-{l}.js?v=2" defer></script>'}<script src="{up}js/practice.js?v=3" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=2" defer></script><script src="{up}js/practice-{l}.js?v=3" defer></script>'}<script src="{up}js/practice.js?v=4" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

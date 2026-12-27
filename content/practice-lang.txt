@@ -1005,6 +1005,9 @@ m छोटी सराव परीक्षा
 = RRB NTPC pattern (CBT-1)
 h RRB NTPC पैटर्न (CBT-1)
 m RRB NTPC पॅटर्न (CBT-1)
+= Railway GK mock
+h रेलवे GK मॉक टेस्ट
+m रेल्वे GK सराव परीक्षा
 = SSC GD pattern
 h SSC GD पैटर्न
 m SSC GD पॅटर्न
@@ -1215,6 +1218,9 @@ m तुम्ही कोणत्याही प्रश्नावर ज
 = If you close the page, the test waits for you.
 h पेज बंद करने पर भी टेस्ट आपका इंतज़ार करेगा।
 m पान बंद केले तरी परीक्षा तुमची वाट पाहील.
+= The subject mix follows published reviews of the 2025 RRB NTPC shifts. The real paper also has about 8 to 12 current affairs questions, which are not included here. The questions are Vidyavana’s own, and the 20 minutes is our time limit.
+h विषयों का अनुपात 2025 की RRB NTPC पालियों की प्रकाशित समीक्षाओं के अनुसार है। असली पेपर में करीब 8 से 12 प्रश्न करेंट अफ़ेयर्स के भी होते हैं, जो यहाँ शामिल नहीं हैं। प्रश्न विद्यावन के अपने हैं और 20 मिनट की समय-सीमा हमने रखी है।
+m विषयांचे प्रमाण 2025 च्या RRB NTPC सत्रांच्या प्रकाशित विश्लेषणांनुसार आहे. खऱ्या पेपरमध्ये चालू घडामोडींचेही सुमारे 8 ते 12 प्रश्न असतात, ते इथे नाहीत. प्रश्न विद्यावनचे स्वतःचे आहेत आणि 20 मिनिटांची वेळमर्यादा आम्ही ठरवली आहे.
 = It follows the pattern reported for this exam’s latest cycle. The questions are Vidyavana’s own, not past papers, and current affairs are not included. Check the official notice for your exam.
 h यह इस परीक्षा के नवीनतम बताए गए पैटर्न पर है। प्रश्न विद्यावन के अपने हैं, पुराने प्रश्नपत्र नहीं, और समसामयिकी शामिल नहीं है। अपनी परीक्षा की आधिकारिक सूचना ज़रूर देखें।
 m ही या परीक्षेच्या ताज्या सांगितलेल्या पॅटर्नवर आधारित आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या प्रश्नपत्रिकांतील नाहीत, आणि चालू घडामोडी यात नाहीत. तुमच्या परीक्षेची अधिकृत सूचना नक्की पाहा.
@@ -1299,6 +1305,9 @@ m मागच्या वेळी {1}
 = Section
 h भाग
 m विभाग
+= Subject
+h विषय
+m विषय
 = Right
 h सही
 m बरोबर
