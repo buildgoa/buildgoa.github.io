@@ -2,7 +2,7 @@
 """Builds the public library pages (Gita, subjects, stories) from content/*.json
 so search engines can read every lesson and story. Run from the repo root:
     python3 tools/build_pages.py
-It rewrites /library, /gita, /subjects, /stories, /festivals, /exams and sitemap.xml.
+It rewrites /library, /gita, /subjects, /stories, /festivals, /exams, /practice and sitemap.xml.
 (Festival dates come from data/festivals.json: run node tools/festdates.js first, once a year.)"""
 import json, re, os, html, shutil, datetime
 from urllib.parse import quote
@@ -96,7 +96,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}exams/">Exams</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}exams/">Exams</a><a href="{up}practice/">Practice</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
@@ -117,7 +117,7 @@ def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
 URLS = []
-for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi', 'exams']:
+for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi', 'exams', 'practice']:
     if os.path.isdir(d):
         for x in os.listdir(d):
             p = os.path.join(d, x)
@@ -418,6 +418,10 @@ def ev_when(e):
     if span and a.month == b.month: return f'{a.day} to {b.day} {b.strftime("%B %Y")}'
     if a.month == b.month: return ', '.join(str(datetime.date.fromisoformat(d).day) for d in ds[:-1]) + ' and ' + str(b.day) + ' ' + b.strftime('%B %Y')
     return f'{a.strftime("%d %b").lstrip("0")} to {b.strftime("%d %b %Y").lstrip("0")} ({len(ds)} days)'
+# which free practice fits which exam: exam id -> (link, button, words)
+PRAC = {'rrb-ntpc-ug': ('#mock=rrb', 'Take a mock in this exam’s pattern', '100 questions in 90 minutes, with a report of your weak topics.'), 'ssc-gd': ('#mock=sscgd', 'Take a mock in this exam’s pattern', '80 questions in 60 minutes, with a report of your weak topics.')}
+for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'maths, reasoning and English', 'nabard-grade-a': 'maths, reasoning and English', 'rbi-grade-a': 'maths, reasoning and English', 'rbi-grade-b': 'maths, reasoning and English', 'afcat-1': 'maths, reasoning, English and general knowledge', 'mppsc-sse': 'maths, reasoning and general knowledge', 'upsc-cse': 'the maths and reasoning of the CSAT paper, and basic general knowledge', 'nda-cds-1': 'English and general knowledge', 'nda-cds-2': 'English and general knowledge', 'cmat': 'maths, reasoning, English and general knowledge', 'capf-ac': 'maths, reasoning and general knowledge'}.items():
+    PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev']]} for x in EX['exams']],
@@ -438,6 +442,7 @@ for x in EX['exams']:
 <div class="tw"><table class="xt"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
 <p class="note">{'✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+{cta("../../practice/" + PRAC[x['id']][0], "✍️ " + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -455,8 +460,40 @@ page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEE
 <div class="xchips" role="group" aria-label="Show">{chips}</div>
 <div class="xlist" id="xlist">{cards}</div>
 <p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
+{cta("../practice/", "✍️ Free exam practice", "Maths, reasoning, English and general knowledge, with worked steps, mock tests and a report of your weak topics.")}
 {cta("../#vina", "✨ Make a study plan with Vina", "Vina, the free Vidyavana AI, plans your days to the exam, sets practice questions and solves doubts from a photo.")}
 </article>{EXJS.replace('../../', '../')}""", kind='CollectionPage')
+
+
+# ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js and tools/practice-pages.js first) =================
+PP = json.load(open('data/practice-pages.json', encoding='utf-8'))
+PSEC = {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge'}
+NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
+for i, t in enumerate(PP):
+    made = t['sec'] in ('maths', 'reasoning')
+    exs = ''.join(f"""<div class="pq"><div class="pqh"><span>Example {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>Show the answer</summary><p>Answer: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(t['ex']))
+    pv, nx2 = PP[i - 1], PP[(i + 1) % len(PP)]
+    page(f"practice/{t['slug']}/", f"{t['n']}: Practice Questions with Steps | Vidyavana",
+         clip(f"Free {t['n'].lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.')),
+         [('Home', ''), ('Exam practice', 'practice/'), (t['n'], f"practice/{t['slug']}/")],
+         f"""<link rel="stylesheet" href="../../css/practice.css?v=1"><article class="lesson"><p class="eyebrow">Exam practice · {PSEC[t['sec']]}</p><h1>{E(t['n'])}</h1>
+{'<div class="callout"><p><b>Remember</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in t['tips']) + '</ul></div>' if t['tips'] else ''}
+<div class="rmb"><a class="btn" href="../#topic={t['k']}">✍️ Practise this topic</a></div>
+<h2>Worked examples</h2>{exs}
+{cta(f"../#topic={t['k']}", "✍️ Now try it yourself", 'Unlimited new questions. The ones you miss come back later, until you have them.' if made else 'The ones you miss come back later, until you have them.')}
+<p class="pn"><a href="../{pv['slug']}/">← {E(pv['n'])}</a> · <a href="../">All practice</a> · <a href="../{nx2['slug']}/">{E(nx2['n'])} →</a></p></article>""", kind='LearningResource')
+tl2 = ''.join(f'<h3>{PSEC[c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(t["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in PSEC)
+page('practice/', 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana',
+     clip('Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.'),
+     [('Home', ''), ('Exam practice', 'practice/')],
+     f"""<link rel="stylesheet" href="../css/practice.css?v=1"><article class="lesson"><p class="eyebrow">Exam practice · free, no sign-in</p><h1>Practise a little every day</h1>
+<p>Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams.</p>
+<div id="pr"><p class="note">Practice needs JavaScript. You can still read the topics below.</p></div>
+<h2>Learn a topic first</h2><p>Short notes and worked examples.</p>{tl2}
+<h2>How it works</h2><p>Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us, and more will be added. Current affairs and full subject papers, such as JEE physics or NEET biology, are not covered yet.</p>
+<p>When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.</p>
+<p><a href="../exams/">📅 See exam dates and last dates →</a></p></article>
+<script src="../js/practice-gen.js?v=1" defer></script><script src="../js/practice.js?v=1" defer></script>""", kind='CollectionPage')
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

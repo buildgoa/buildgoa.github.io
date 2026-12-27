@@ -1,0 +1,221 @@
+# Written questions for /practice/. One a line:  topic | question | RIGHT answer | wrong | wrong | wrong | why
+# Facts that change (office holders, records, current affairs) are left out on purpose.
+# Add new lines only at the END of the file: a question's place in the file is its id on people's phones.
+@english
+grammar | Neither of the two boys ___ finished his work. | has | have | are | were | “Neither” is singular, so it takes “has”.
+grammar | The quality of these mangoes ___ not good. | is | are | were | have | The subject is “quality”, not “mangoes”, so the verb is singular.
+grammar | She has been living in Pune ___ 2015. | since | for | from | by | Use “since” with a starting point and “for” with a length of time.
+grammar | He has been waiting here ___ two hours. | for | since | from | until | Use “for” with a length of time.
+grammar | If I ___ you, I would accept the offer. | were | am | was being | will be | For something imagined, English uses “were” with every subject.
+grammar | He is good ___ mathematics. | at | in | on | with | The fixed phrase is “good at” a subject or skill.
+grammar | She prefers tea ___ coffee. | to | than | over than | from | “Prefer” is followed by “to”, never “than”.
+grammar | No sooner did the bell ring ___ the children ran out. | than | when | then | but | “No sooner” always pairs with “than”.
+grammar | Hardly had we reached the station ___ the train left. | when | than | then | that | “Hardly” and “scarcely” pair with “when”.
+grammar | He is ___ honest man. | an | a | the | some | “Honest” starts with a vowel sound because the h is silent.
+grammar | She wants to join ___ university in Delhi. | a | an | any of | those | “University” starts with a “yoo” sound, so it takes “a”.
+grammar | Each of the players ___ given a medal. | was | were | are | have been | “Each” is singular.
+grammar | The teacher, along with her students, ___ going to the museum. | is | are | were | have been | Words like “along with” do not change the subject. The subject is “teacher”.
+grammar | I look forward to ___ you. | meeting | meet | met | have met | Here “to” is a preposition, so the -ing form follows.
+grammar | He was accused ___ theft. | of | for | with | about | The fixed phrase is “accused of”.
+grammar | By next June, she ___ here for ten years. | will have worked | works | worked | has work | An action completed by a point in the future takes “will have” + past participle.
+grammar | This is the ___ of the two books. | better | best | good | most good | For two things use the comparative; the superlative is for three or more.
+grammar | He runs ___ than his brother. | faster | more fast | fastest | more faster | “Fast” becomes “faster”. Do not use “more” with an -er form.
+grammar | There is only ___ water left, so use it carefully. | a little | a few | few | many | Water cannot be counted, so use “little”. “A little” means some.
+grammar | Choose the passive: “Ravi wrote a letter.” | A letter was written by Ravi. | A letter is written by Ravi. | A letter wrote Ravi. | A letter has been writing by Ravi. | Simple past active becomes “was/were” + past participle.
+grammar | Choose the reported speech: He said, “I am tired.” | He said that he was tired. | He said that I am tired. | He said that he is being tired. | He told that he was tired. | The present moves to the past, and “I” becomes “he”. “Told” needs a listener.
+grammar | Which sentence is correct? | He does not know anything. | He does not knows anything. | He do not know nothing. | He not know anything. | After “does” the verb stays in its base form.
+grammar | Which sentence is correct? | The news is good. | The news are good. | The newses are good. | A news is good. | “News” looks plural but is singular and cannot be counted.
+grammar | Which sentence is correct? | She gave me some useful advice. | She gave me some useful advices. | She gave me an useful advice. | She gave me many advice. | “Advice” cannot be counted, so it has no plural and no “a/an”.
+grammar | You will miss the bus ___ you hurry. | unless | if | until when | because | “Unless” means “if not”.
+grammar | The thief was caught because he ran ___ a dead end. | into | onto | at by | over | “Run into” a place means to enter it while running.
+grammar | He ___ to school every day. | goes | go | going | gone | A daily habit with “he” takes the -s form.
+grammar | While I ___ dinner, the phone rang. | was cooking | cook | have cooked | am cooking | A longer past action interrupted by a shorter one takes the past continuous.
+grammar | One of my friends ___ in Chennai. | lives | live | are living | have lived | The subject is “one”, so the verb is singular.
+grammar | We should help the poor, ___? | shouldn’t we | should we | don’t we | isn’t it | A positive sentence takes a negative tag with the same helping verb.
+synonym | Choose the word closest in meaning to ABUNDANT. | plentiful | rare | heavy | useful | Abundant means more than enough.
+synonym | Choose the word closest in meaning to BRIEF. | short | clear | bold | slow | A brief talk is a short one.
+synonym | Choose the word closest in meaning to CANDID. | frank | sweet | secret | careless | A candid person speaks openly and honestly.
+synonym | Choose the word closest in meaning to DILIGENT. | hard-working | lazy | clever | polite | Diligent means careful and hard-working.
+synonym | Choose the word closest in meaning to ENORMOUS. | huge | tiny | noisy | strange | Enormous means very large.
+synonym | Choose the word closest in meaning to FEEBLE. | weak | brave | firm | angry | Feeble means lacking strength.
+synonym | Choose the word closest in meaning to HOSTILE. | unfriendly | sick | welcoming | crowded | Hostile means showing dislike, like an enemy.
+synonym | Choose the word closest in meaning to METICULOUS. | very careful | very quick | very proud | very old | Meticulous means giving attention to every small detail.
+synonym | Choose the word closest in meaning to OBSOLETE. | out of date | hard to see | newly made | well known | Obsolete means no longer used.
+synonym | Choose the word closest in meaning to PRUDENT. | wise | rude | proud | poor | Prudent means sensible and careful about the future.
+synonym | Choose the word closest in meaning to VACANT. | empty | full | noisy | broken | A vacant seat is an empty one.
+synonym | Choose the word closest in meaning to RELUCTANT. | unwilling | eager | relaxed | related | Reluctant means not wanting to do something.
+antonym | Choose the opposite of ANCIENT. | modern | old | historic | famous | Ancient means very old; modern means of the present time.
+antonym | Choose the opposite of EXPAND. | contract | extend | spread | explain | Expand means to grow bigger; contract means to become smaller.
+antonym | Choose the opposite of GENEROUS. | miserly | kind | wealthy | gentle | A miserly person hates to spend or give.
+antonym | Choose the opposite of HUMBLE. | arrogant | simple | modest | quiet | Arrogant means too proud.
+antonym | Choose the opposite of TRANSPARENT. | opaque | clear | thin | shiny | Light passes through transparent things but not through opaque ones.
+antonym | Choose the opposite of VICTORY. | defeat | success | battle | glory | The other side of winning is losing.
+antonym | Choose the opposite of PERMANENT. | temporary | lasting | fixed | daily | Temporary means for a short time only.
+antonym | Choose the opposite of SCARCE. | plentiful | rare | scared | costly | Scarce means hard to find.
+antonym | Choose the opposite of ACCEPT. | reject | receive | agree | except | To reject is to refuse. “Except” only sounds similar.
+antonym | Choose the opposite of ARTIFICIAL. | natural | false | plastic | skilful | Artificial things are made by people.
+antonym | Choose the opposite of CONCEAL. | reveal | hide | cover | bury | To conceal is to hide; to reveal is to show.
+antonym | Choose the opposite of OPTIMISTIC. | pessimistic | cheerful | realistic | hopeful | An optimist expects the best; a pessimist expects the worst.
+idiom | “A piece of cake” means | something very easy | something sweet | a small share | a birthday gift | If the test was a piece of cake, it was very easy.
+idiom | “Once in a blue moon” means | very rarely | every month | at midnight | very happily | It is used for things that almost never happen.
+idiom | “To let the cat out of the bag” means | to reveal a secret | to set an animal free | to waste money | to make a mistake | The secret is out, usually by accident.
+idiom | “To burn the midnight oil” means | to study or work late at night | to waste fuel | to sleep early | to start a fight | People once worked at night by the light of oil lamps.
+idiom | “To turn a deaf ear” means | to ignore what someone says | to lose hearing | to listen carefully | to speak loudly | It means choosing not to listen.
+idiom | “To hit the nail on the head” means | to say exactly the right thing | to hurt oneself | to work as a carpenter | to break something | It is used when someone describes a thing exactly.
+idiom | “To beat about the bush” means | to avoid the main point | to search in a forest | to win easily | to cut plants | The speaker talks around the subject without saying it.
+idiom | “To be under the weather” means | to feel unwell | to stand in the rain | to be very happy | to travel by air | It is a gentle way of saying a person is ill.
+idiom | “A blessing in disguise” means | something good that first seemed bad | a hidden enemy | a costly gift | a false promise | The good side becomes clear only later.
+idiom | “To cost an arm and a leg” means | to be very expensive | to cause an injury | to be free | to take a long time | It is said of something with a very high price.
+oneword | A person who cannot read or write | illiterate | ignorant | foreigner | orator | “Literate” means able to read and write; “il-” makes it negative.
+oneword | A person who eats no meat or fish | vegetarian | carnivore | cannibal | farmer | A carnivore eats meat.
+oneword | A doctor who treats children | paediatrician | cardiologist | dentist | surgeon | A cardiologist treats the heart.
+oneword | The life story of a person written by that person | autobiography | biography | novel | dictionary | “Auto” means self. A biography is written by someone else.
+oneword | A place where bees are kept | apiary | aviary | aquarium | orchard | An aviary is for birds and an aquarium is for fish.
+oneword | One who knows everything | omniscient | omnipotent | omnipresent | optimist | Omnipotent means all-powerful; omnipresent means present everywhere.
+oneword | A speech made without preparation | extempore | sermon | debate | recital | “Extempore” means on the spot.
+oneword | A person who looks on the bright side of things | optimist | pessimist | artist | tourist | A pessimist looks on the dark side.
+oneword | Government by the people | democracy | monarchy | autocracy | anarchy | Monarchy is rule by a king or queen.
+oneword | An animal that lives both on land and in water | amphibian | reptile | mammal | insect | Frogs are amphibians.
+spelling | Choose the correct spelling. | necessary | neccessary | necesary | neccesary | One c, two s.
+spelling | Choose the correct spelling. | accommodation | accomodation | acommodation | acomodation | Two c and two m.
+spelling | Choose the correct spelling. | separate | seperate | separete | saperate | There is “a rat” in sep-a-rat-e.
+spelling | Choose the correct spelling. | definitely | definately | definitly | defanitely | It comes from “finite”: de-finite-ly.
+spelling | Choose the correct spelling. | receive | recieve | receeve | receve | After c, it is “ei”.
+spelling | Choose the correct spelling. | environment | enviroment | envirnoment | enviornment | Remember the n: environ + ment.
+spelling | Choose the correct spelling. | government | goverment | governmant | govenment | Remember the n: govern + ment.
+spelling | Choose the correct spelling. | tomorrow | tommorow | tommorrow | tomorow | One m, two r.
+@gk
+polity | Which part of the Constitution of India contains the Fundamental Rights? | Part III | Part II | Part IV | Part IV-A | Part III covers Articles 12 to 35.
+polity | Which part of the Constitution contains the Directive Principles of State Policy? | Part IV | Part III | Part V | Part VI | Part IV covers Articles 36 to 51. They guide governments but cannot be enforced in court.
+polity | Which amendment added the Fundamental Duties to the Constitution? | 42nd | 44th | 61st | 73rd | The 42nd Amendment of 1976 added Part IV-A, Article 51A.
+polity | Which Article protects life and personal liberty? | Article 21 | Article 14 | Article 19 | Article 32 | Article 14 is equality before law; Article 19 has the freedoms such as speech.
+polity | Which Article did Dr B. R. Ambedkar call the heart and soul of the Constitution? | Article 32 | Article 14 | Article 21 | Article 370 | Article 32 lets a citizen go straight to the Supreme Court to protect Fundamental Rights.
+polity | Which amendment lowered the voting age from 21 to 18? | 61st | 42nd | 52nd | 86th | The 61st Amendment, passed in 1988.
+polity | What is the minimum age to become a member of the Lok Sabha? | 25 years | 18 years | 21 years | 30 years | It is 25 for the Lok Sabha and 30 for the Rajya Sabha.
+polity | What is the minimum age to become President of India? | 35 years | 25 years | 30 years | 40 years | It is 35 for the President, the Vice-President and Governors.
+polity | What is the term of a Rajya Sabha member? | 6 years | 4 years | 5 years | 2 years | One-third of the members retire every second year.
+polity | Who presides over a joint sitting of Parliament? | Speaker of the Lok Sabha | President of India | Vice-President of India | Prime Minister | The President calls the joint sitting, but the Speaker presides.
+polity | Who is the ex-officio Chairman of the Rajya Sabha? | Vice-President of India | President of India | Prime Minister | Speaker of the Lok Sabha | “Ex-officio” means by virtue of holding the office.
+polity | Where can a Money Bill be introduced? | Only in the Lok Sabha | Only in the Rajya Sabha | In either House | In a State Assembly | The Rajya Sabha can only suggest changes, within 14 days.
+polity | On which date did the Constituent Assembly adopt the Constitution? | 26 November 1949 | 15 August 1947 | 26 January 1950 | 9 December 1946 | It came fully into force on 26 January 1950. 26 November is Constitution Day.
+polity | Who chaired the Drafting Committee of the Constitution? | Dr B. R. Ambedkar | Dr Rajendra Prasad | Jawaharlal Nehru | Sardar Patel | Dr Rajendra Prasad was the President of the Constituent Assembly.
+polity | Which amendment gave constitutional status to Panchayati Raj? | 73rd | 42nd | 74th | 86th | The 73rd is for villages; the 74th is for towns and cities.
+polity | Which Article abolishes untouchability? | Article 17 | Article 15 | Article 18 | Article 23 | Article 18 abolishes titles; Article 23 bans forced labour.
+polity | The right to education for children aged 6 to 14 is given by | Article 21A | Article 19 | Article 45A | Article 51A | It was added by the 86th Amendment.
+polity | Which writ means “you may have the body”? | Habeas corpus | Mandamus | Certiorari | Quo warranto | It protects a person from being held unlawfully.
+polity | Under which Article is a Finance Commission set up? | Article 280 | Article 265 | Article 324 | Article 356 | It is set up every five years to advise on sharing taxes between the Centre and the States.
+polity | Which Schedule of the Constitution lists the recognised languages? | Eighth Schedule | Sixth Schedule | Seventh Schedule | Tenth Schedule | The Seventh Schedule has the Union, State and Concurrent Lists.
+polity | The anti-defection law is in which Schedule? | Tenth Schedule | Eighth Schedule | Ninth Schedule | Twelfth Schedule | It was added by the 52nd Amendment in 1985.
+polity | To whom is the Union Council of Ministers collectively responsible? | The Lok Sabha | The Rajya Sabha | The President | The Supreme Court | It must keep the confidence of the Lok Sabha.
+polity | Under which Article can a National Emergency be declared? | Article 352 | Article 356 | Article 360 | Article 370 | Article 356 is President’s Rule in a State; Article 360 is a financial emergency.
+polity | At what age does a Supreme Court judge retire? | 65 years | 60 years | 62 years | 70 years | High Court judges retire at 62.
+polity | The Right to Property is now | a legal right under Article 300A | a Fundamental Right | a Directive Principle | a Fundamental Duty | The 44th Amendment of 1978 removed it from the Fundamental Rights.
+polity | Which body conducts elections to Parliament and the State Assemblies? | Election Commission of India | Supreme Court | Union Public Service Commission | Home Ministry | It works under Article 324.
+history | Which was the first site of the Indus civilisation to be excavated, in 1921? | Harappa | Lothal | Kalibangan | Dholavira | That is why it is also called the Harappan civilisation.
+history | The Great Bath was found at | Mohenjo-daro | Harappa | Lothal | Ropar | Lothal, in Gujarat, is known for its dockyard.
+history | Who founded the Maurya empire? | Chandragupta Maurya | Ashoka | Bindusara | Bimbisara | He was guided by Chanakya (Kautilya).
+history | After which war did Ashoka turn away from conquest? | Kalinga war | Battle of Hydaspes | First Battle of Tarain | Battle of Plassey | Kalinga is in today’s Odisha.
+history | Who wrote “Indica”, about life in the Maurya empire? | Megasthenes | Fa-Hien | Hiuen Tsang | Al-Biruni | He was a Greek ambassador at the court of Chandragupta Maurya.
+history | Who wrote the Arthashastra? | Kautilya | Kalidasa | Panini | Banabhatta | It is about running a state and its economy.
+history | Where did the Buddha give his first sermon? | Sarnath | Bodh Gaya | Lumbini | Kushinagar | He was born at Lumbini, enlightened at Bodh Gaya and died at Kushinagar.
+history | Who was the 24th Tirthankara of Jainism? | Mahavira | Rishabhanatha | Parshvanatha | Neminatha | Parshvanatha was the 23rd.
+history | Who fought the First Battle of Panipat in 1526? | Babur and Ibrahim Lodi | Akbar and Hemu | Marathas and Ahmad Shah Abdali | Prithviraj Chauhan and Muhammad Ghori | It began Mughal rule in India.
+history | Who fought the Third Battle of Panipat in 1761? | Marathas and Ahmad Shah Abdali | Babur and Ibrahim Lodi | Akbar and Hemu | Marathas and the British | The Second Battle, in 1556, was between Akbar’s army and Hemu.
+history | In which year was the Battle of Plassey fought? | 1757 | 1764 | 1857 | 1707 | The Battle of Buxar followed in 1764.
+history | Where was Chhatrapati Shivaji Maharaj crowned in 1674? | Raigad | Shivneri | Pratapgad | Sinhagad | He was born at Shivneri fort.
+history | Who built the Brihadisvara temple at Thanjavur? | Rajaraja Chola I | Krishnadevaraya | Narasimhavarman I | Pulakeshin II | It is a Chola temple of the early 11th century.
+history | Who began the building of the Qutb Minar? | Qutb-ud-din Aibak | Akbar | Alauddin Khalji | Shah Jahan | Iltutmish completed the work after him.
+history | In which year was the Indian National Congress founded? | 1885 | 1857 | 1905 | 1920 | W. C. Bonnerjee was its first president.
+history | Who was Viceroy when Bengal was partitioned in 1905? | Lord Curzon | Lord Ripon | Lord Dalhousie | Lord Mountbatten | The partition was cancelled in 1911.
+history | Which was Gandhiji’s first satyagraha in India? | Champaran | Kheda | Dandi | Bardoli | It was in Bihar in 1917, for the indigo farmers.
+history | When did the Jallianwala Bagh massacre take place? | 13 April 1919 | 12 March 1930 | 8 August 1942 | 26 January 1930 | It was in Amritsar, on Baisakhi day.
+history | The Dandi March of 1930 was against | the salt tax | the partition of Bengal | the Simon Commission | the Rowlatt Act | It began at Sabarmati on 12 March and reached Dandi on 5 April.
+history | In which year was the Quit India Movement launched? | 1942 | 1920 | 1930 | 1946 | The call was “Do or Die”.
+history | Who said, “Swaraj is my birthright and I shall have it”? | Bal Gangadhar Tilak | Subhas Chandra Bose | Bhagat Singh | Lala Lajpat Rai | He also began the public celebration of Ganeshotsav.
+history | Who founded the Brahmo Samaj? | Raja Ram Mohan Roy | Swami Dayananda Saraswati | Swami Vivekananda | Jyotirao Phule | It began in 1828. He also worked to end sati.
+history | Who founded the Arya Samaj? | Swami Dayananda Saraswati | Raja Ram Mohan Roy | Swami Vivekananda | Sri Aurobindo | It was founded in 1875.
+history | On which date was Goa liberated from Portuguese rule? | 19 December 1961 | 15 August 1947 | 30 May 1987 | 26 January 1950 | Goa became a state on 30 May 1987.
+history | Where did the Revolt of 1857 begin on 10 May? | Meerut | Delhi | Kanpur | Jhansi | The soldiers marched from Meerut to Delhi.
+history | Who was the first Indian Governor-General of free India? | C. Rajagopalachari | Dr Rajendra Prasad | Jawaharlal Nehru | Sardar Patel | Lord Mountbatten held the office before him.
+geography | Which is the largest state of India by area? | Rajasthan | Madhya Pradesh | Maharashtra | Uttar Pradesh | Goa is the smallest.
+geography | Which is the longest river of peninsular India? | Godavari | Krishna | Kaveri | Mahanadi | It rises at Trimbakeshwar near Nashik.
+geography | Which river flows west into the Arabian Sea? | Narmada | Godavari | Krishna | Mahanadi | The other three flow east into the Bay of Bengal.
+geography | The Narmada flows between which two ranges? | Vindhya and Satpura | Aravalli and Vindhya | Satpura and Ajanta | Eastern and Western Ghats | It flows in a rift valley.
+geography | Indian Standard Time is based on which longitude? | 82°30′ E | 68°7′ E | 90° E | 97°25′ E | It passes near Mirzapur in Uttar Pradesh and makes India 5½ hours ahead of GMT.
+geography | Through which of these states does the Tropic of Cancer NOT pass? | Odisha | Gujarat | Madhya Pradesh | Jharkhand | It passes through eight states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.
+geography | Which is the southernmost point of India? | Indira Point | Kanyakumari | Rameswaram | Point Calimere | It is on Great Nicobar. Kanyakumari is the southern tip of the mainland.
+geography | Which soil is best known for growing cotton? | Black soil | Laterite soil | Desert soil | Mountain soil | It is also called regur, and it holds moisture well.
+geography | Which coast gets most of its rain from the north-east monsoon? | Tamil Nadu coast | Konkan coast | Kerala coast | Gujarat coast | It rains there mainly from October to December.
+geography | Chilika lake is in which state? | Odisha | Kerala | Andhra Pradesh | West Bengal | It is a brackish-water lagoon.
+geography | Which is the highest peak in the Western Ghats? | Anamudi | Doddabetta | Kalsubai | Mahendragiri | It is in Kerala. Doddabetta is in the Nilgiris.
+geography | Jog Falls is on which river? | Sharavati | Kaveri | Mandovi | Tungabhadra | It is in Karnataka. Dudhsagar Falls is on the Mandovi.
+geography | The Hirakud Dam is on which river? | Mahanadi | Sutlej | Damodar | Krishna | The Bhakra Dam is on the Sutlej.
+geography | Kaziranga National Park is known for | the one-horned rhinoceros | the Asiatic lion | the snow leopard | the wild ass | It is in Assam. Asiatic lions live in Gir, Gujarat.
+geography | What separates India from Sri Lanka? | Palk Strait | Ten Degree Channel | Strait of Malacca | Bering Strait | The Ten Degree Channel lies between the Andaman and the Nicobar Islands.
+geography | By what name is the Brahmaputra known in Tibet? | Yarlung Tsangpo | Jamuna | Padma | Lohit | It is called the Jamuna in Bangladesh.
+geography | Which is the largest ocean? | Pacific Ocean | Atlantic Ocean | Indian Ocean | Arctic Ocean | It also has the deepest place on Earth, the Mariana Trench.
+geography | In which layer of the atmosphere does weather take place? | Troposphere | Stratosphere | Mesosphere | Thermosphere | It is the layer closest to the ground. The ozone layer is in the stratosphere.
+geography | What causes day and night? | Rotation of the Earth | Revolution of the Earth | The Moon’s movement | The tilt of the Earth | Revolution around the Sun together with the tilt gives the seasons.
+geography | Which instrument records earthquakes? | Seismograph | Barometer | Hygrometer | Anemometer | A barometer measures air pressure, a hygrometer humidity and an anemometer wind speed.
+geography | Which is the largest planet in the solar system? | Jupiter | Saturn | Earth | Neptune | Mercury is the smallest and the closest to the Sun.
+geography | Through which of these countries does the Equator pass? | Indonesia | Thailand | Sri Lanka | Egypt | Sri Lanka lies a little to the north of it.
+science | What is the SI unit of force? | newton | joule | watt | pascal | Joule is for energy, watt for power and pascal for pressure.
+science | What is the SI unit of electrical resistance? | ohm | volt | ampere | coulomb | Volt is for voltage and ampere for current.
+science | Lack of vitamin C causes | scurvy | rickets | night blindness | goitre | Amla, lemon and orange are good sources.
+science | Lack of vitamin D in children causes | rickets | scurvy | anaemia | beriberi | Bones become soft. Sunlight helps the body make vitamin D.
+science | Lack of iodine causes | goitre | anaemia | night blindness | scurvy | It is a swelling of the thyroid gland, prevented by iodised salt.
+science | Lack of iron in the diet can cause | anaemia | goitre | rickets | diabetes | Iron is needed to make haemoglobin.
+science | Which part of the cell is called its powerhouse? | Mitochondria | Nucleus | Ribosome | Vacuole | It releases energy from food.
+science | How many chambers does the human heart have? | 4 | 2 | 3 | 6 | Two atria and two ventricles.
+science | Which is the largest gland in the human body? | Liver | Pancreas | Thyroid | Salivary gland | The skin is the largest organ.
+science | Insulin is made in the | pancreas | liver | kidney | stomach | It controls the level of sugar in the blood.
+science | Where are red blood cells made in adults? | Bone marrow | Heart | Liver | Kidneys | They live for about 120 days.
+science | Malaria is caused by | a protozoan (Plasmodium) | a virus | a bacterium | a fungus | The female Anopheles mosquito spreads it.
+science | Which gas do plants take in for photosynthesis? | Carbon dioxide | Nitrogen | Hydrogen | Helium | They give out oxygen.
+science | Which gas makes up most of the air? | Nitrogen | Oxygen | Carbon dioxide | Argon | About 78% nitrogen and 21% oxygen.
+science | What is the chemical name of baking soda? | Sodium hydrogencarbonate | Sodium carbonate | Sodium chloride | Calcium carbonate | It is also called sodium bicarbonate. Sodium chloride is common salt.
+science | What is the pH of pure water at room temperature? | 7 | 0 | 5 | 14 | Below 7 is acidic; above 7 is basic.
+science | What is the chemical symbol of gold? | Au | Ag | Go | Gd | It comes from the Latin “aurum”. Ag is silver.
+science | Which metal is liquid at room temperature? | Mercury | Sodium | Lead | Zinc | It was used in older thermometers.
+science | Which is the hardest natural substance? | Diamond | Iron | Quartz | Gold | Diamond is a form of carbon.
+science | Sound cannot travel through | a vacuum | water | steel | air | Sound needs a material to pass through.
+science | Which mirror is used as the rear-view mirror in vehicles? | Convex mirror | Concave mirror | Plane mirror | Cylindrical mirror | It gives a wider view and an upright image.
+science | Short-sightedness (myopia) is corrected with a | concave lens | convex lens | plane mirror | prism | Long-sightedness needs a convex lens.
+science | A rainbow is formed mainly by | dispersion of light in water drops | absorption of light by clouds | smoke in the air | reflection from the sea | Sunlight bends, reflects inside the drops and splits into colours.
+science | What does iron need in order to rust? | Air and moisture | Only dry air | Only heat | Only light | Paint, oil and galvanising keep them away.
+science | Which acid is found in vinegar? | Acetic acid | Citric acid | Formic acid | Lactic acid | Citric acid is in lemons and lactic acid is in curd.
+science | A rocket rises because of Newton’s | third law of motion | first law of motion | second law of cooling | law of gravitation | Every action has an equal and opposite reaction.
+science | What is the main gas in CNG? | Methane | Butane | Ethane | Propane | LPG is mainly propane and butane.
+science | Which is the lightest element? | Hydrogen | Helium | Oxygen | Lithium | It has one proton and one electron.
+culture | Kathakali is a classical dance of | Kerala | Tamil Nadu | Odisha | Manipur | Mohiniyattam is also from Kerala.
+culture | Bharatanatyam comes from | Tamil Nadu | Kerala | Assam | Uttar Pradesh | It grew in the temples of Tamil Nadu.
+culture | Bihu is a festival and dance of | Assam | Odisha | Punjab | Bihar | It is celebrated three times a year.
+culture | Yakshagana is a theatre form mainly of | Karnataka | Gujarat | West Bengal | Punjab | It mixes dance, music, dialogue and bright costumes.
+culture | Madhubani painting comes from | Bihar | Rajasthan | Maharashtra | Gujarat | It is from the Mithila region. Warli painting is from Maharashtra.
+culture | Who wrote the national anthem “Jana Gana Mana”? | Rabindranath Tagore | Bankim Chandra Chatterjee | Sarojini Naidu | Muhammad Iqbal | Bankim Chandra Chatterjee wrote “Vande Mataram”.
+culture | How many spokes does the Ashoka Chakra on the national flag have? | 24 | 12 | 20 | 32 | It is navy blue and sits on the white band.
+culture | The words “Satyameva Jayate” come from the | Mundaka Upanishad | Rigveda | Bhagavad Gita | Ramayana | They mean “Truth alone triumphs”.
+culture | The Sun Temple at Konark is in | Odisha | Gujarat | Tamil Nadu | Madhya Pradesh | It is shaped like a giant chariot.
+culture | The ruins of Hampi are in | Karnataka | Telangana | Maharashtra | Kerala | It was the capital of the Vijayanagara empire.
+culture | The Ajanta caves are in | Maharashtra | Bihar | Karnataka | Madhya Pradesh | They are famous for Buddhist paintings.
+culture | Who wrote “Abhijnanashakuntalam”? | Kalidasa | Banabhatta | Bhasa | Jayadeva | He also wrote “Meghaduta” and “Raghuvamsha”.
+culture | Who is traditionally the author of the Panchatantra? | Vishnu Sharma | Tulsidas | Vyasa | Valmiki | It teaches wise living through animal stories.
+culture | International Day of Yoga is celebrated on | 21 June | 5 June | 7 April | 1 May | 5 June is World Environment Day and 7 April is World Health Day.
+culture | National Science Day is celebrated on | 28 February | 5 September | 14 November | 22 December | It marks the discovery of the Raman Effect in 1928. 22 December is National Mathematics Day.
+economy | In which year did the Reserve Bank of India begin work? | 1935 | 1947 | 1949 | 1969 | It was nationalised in 1949. Its head office is in Mumbai.
+economy | Who signs the one-rupee note? | The Finance Secretary | The Governor of the RBI | The President | The Prime Minister | All other notes carry the signature of the RBI Governor.
+economy | From which date did GST begin in India? | 1 July 2017 | 1 April 2016 | 8 November 2016 | 1 January 2018 | GST replaced many Central and State indirect taxes.
+economy | Which of these is a direct tax? | Income tax | GST | Customs duty | Excise duty | A direct tax is paid by the person on whom it is charged.
+economy | What is inflation? | A general rise in prices | A fall in population | A rise in exports | A cut in taxes | The same money then buys fewer things.
+economy | What does GDP measure? | The value of all final goods and services made in a country in a year | The gold kept by a country | The total loans of a country | The number of people with jobs | GDP is Gross Domestic Product.
+economy | When the RBI raises the repo rate, loans usually become | costlier | cheaper | free | impossible | The repo rate is what banks pay to borrow from the RBI for a short time.
+economy | NABARD mainly supports | farming and rural development | foreign trade | large industries | housing in cities | Its full name is National Bank for Agriculture and Rural Development.
+economy | Which bank issues currency notes in India, other than the one-rupee note? | Reserve Bank of India | State Bank of India | NABARD | Bank of Baroda | The RBI has the sole right to issue them under the RBI Act, 1934.
+economy | What does “fiscal deficit” mean? | The government spends more than it earns, leaving out borrowing | Exports are more than imports | Banks have too much cash | Prices are falling | The gap is filled by borrowing.
+economy | The financial year of the Government of India runs from | 1 April to 31 March | 1 January to 31 December | 1 July to 30 June | 1 October to 30 September | The Union Budget is made for this period.
+economy | Which of these belongs to the primary sector? | Farming | Banking | Car making | Teaching | The primary sector takes from nature: farming, fishing, forestry and mining.
+@english
+spelling | Choose the correct spelling. | beginning | begining | beggining | beginnning | Begin doubles its n before -ing.
+spelling | Choose the correct spelling. | occurred | occured | ocurred | occurrd | Two c and two r.
+spelling | Choose the correct spelling. | privilege | priviledge | previlege | privelege | There is no d in it.
+spelling | Choose the correct spelling. | grammar | grammer | gramar | gramer | It ends in -ar.
