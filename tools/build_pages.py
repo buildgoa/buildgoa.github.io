@@ -321,7 +321,7 @@ for i, (k, v) in enumerate(upcoming):
     t, nx = FT[k], v['dates'][0]
     yr = nx['date'][:4]
     sp = nx.get('span')
-    title = f'{t["t"]} {yr}: Date and ' + ('Punya Kaal and Sankranti Time' if v['moment'] == 'sun' else 'Tithi Timings') + ' | Vidyavana'
+    title = f'{t["t"]} {yr}: ' + ('Date, Punya Kaal and Sankranti Time' if v['moment'] == 'sun' else 'Date and Tithi Timings') + ' | Vidyavana'
     desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else (f' The Sun enters Makara at {tfmt(nx["sankranti"])} (IST).' if nx.get('sankranti') else '')) + (' Punya Kaal for your town, ' if k in EXTRA else ' ') + ('meaning' if k in EXTRA else 'Meaning') + ', how it is celebrated and dates up to 2029.')
     rule = (f'{t["t"]} is kept on the day after Holika Dahan.' if v['after'] else
             f'{t["t"]} follows the Sun: it is kept on the day the Sun enters Makara (sidereal Capricorn). When that happens after sunset, as it often does, the festival moves to the next day.' if v['moment'] == 'sun' else
