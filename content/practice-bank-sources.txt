@@ -301,3 +301,10 @@ Where were the first Asian Games held, in 1951? => New Delhi => Asian Games
 The Durand Cup is linked with which sport? => Football => Durand Cup
 The Thomas Cup is linked with which sport? => Badminton => Thomas Cup
 National Sports Day (29 August) marks the birthday of => Major Dhyan Chand => National Sports Day
+
+# --- The first 215 questions, checked on 27 December 2026. No wrong answer was found.
+# 129 general knowledge: matching sentence read in the topic's Wikipedia article. Extra sources: judges' retirement ages 65 and 62 (newsonair.gov.in, July 2026),
+#   President's minimum age 35 (Article 58, constitution.org), Tropic of Cancer states and lenses for eyesight (school and NCERT notes).
+#   From knowledge only: India's financial year, 1 April to 31 March.
+# 86 English: synonyms, opposites, idioms and one-word answers against Wiktionary; every wrong spelling is a listed misspelling, an obsolete form or not a word there.
+#   The 30 grammar questions were read through one by one against standard exam grammar; 9 of the rules were also looked up in Wiktionary.
