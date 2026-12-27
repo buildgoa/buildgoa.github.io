@@ -1209,16 +1209,17 @@ function remindPanel(box){if(!box)return;if(!CFG.push){box.remove();return}const
  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
  box.innerHTML=`<h3>🔔 Reminders on this phone</h3>
   <label class="pjsw"><input type="checkbox" data-rm="vrat" ${st.vrat?'checked':''} ${ok?'':'disabled'}><span><b>Key days</b><small>The evening before Ekadashi, Purnima, Amavasya and Sankashti, about 6 PM (dates as in Goa)</small></span></label>
+  <label class="pjsw"><input type="checkbox" data-rm="fest" ${st.fest?'checked':''} ${ok?'':'disabled'}><span><b>Festivals</b><small>The evening before each festival, about 6 PM, with timings and greetings to share</small></span></label>
   <label class="pjsw"><input type="checkbox" data-rm="riddle" ${st.riddle?'checked':''} ${ok?'':'disabled'}><span><b>Riddle of the day</b><small>Each morning, about 8 AM</small></span></label>
   <p class="note" id="rmNote">${!ok?(ios&&!standalone?'On iPhone, first add Vidyavana to your Home Screen (tap Share, then “Add to Home Screen”), open it from there, and turn reminders on here.':'This browser cannot show reminders. Please open Vidyavana in Chrome.'):Notification.permission==='denied'?'Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.':'Free. You can turn them off here any time.'}</p>`;
- box.querySelectorAll('[data-rm]').forEach(cb=>cb.onchange=async()=>{const note=box.querySelector('#rmNote'),want={vrat:box.querySelector('[data-rm=vrat]').checked,riddle:box.querySelector('[data-rm=riddle]').checked};
+ box.querySelectorAll('[data-rm]').forEach(cb=>cb.onchange=async()=>{const note=box.querySelector('#rmNote'),want={vrat:box.querySelector('[data-rm=vrat]').checked,fest:box.querySelector('[data-rm=fest]').checked,riddle:box.querySelector('[data-rm=riddle]').checked},any=want.vrat||want.fest||want.riddle;
   box.querySelectorAll('[data-rm]').forEach(x=>x.disabled=true);note.textContent='Saving…';
   try{const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
-   if(want.vrat||want.riddle){if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw new Error('perm');
+   if(any){if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw new Error('perm');
     if(!sub){const k=(await (await fetch(VV_PUSH+'key')).json()).key;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64k(k)})}}
    if(sub){const r=await fetch(VV_PUSH+'sub',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint,...want})});if(!r.ok)throw new Error('save');
-    if(!want.vrat&&!want.riddle)await sub.unsubscribe().catch(()=>{})}
-   store.set('vv2-push',want);note.textContent=want.vrat||want.riddle?'✓ Reminders are on for this phone.':'Reminders are off.'}
+    if(!any)await sub.unsubscribe().catch(()=>{})}
+   store.set('vv2-push',want);note.textContent=any?'✓ Reminders are on for this phone.':'Reminders are off.'}
   catch(e){const p=e&&e.message==='perm';cb.checked=!cb.checked;note.textContent=p?'Please allow notifications when your browser asks, so reminders can reach you.':'Could not save the reminder. Check your connection and try again.'}
   box.querySelectorAll('[data-rm]').forEach(x=>x.disabled=false)})}
 // a calendar file for the next 12 months: phones add every Purnima, Amavasya and Ekadashi with a reminder the evening before

@@ -89,7 +89,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="{up}library/lib.css?v=3">
+<link rel="stylesheet" href="{up}library/lib.css?v=4">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=3" defer></script>
@@ -334,7 +334,7 @@ for i, (k, v) in enumerate(upcoming):
 <p class="dv">{E(t['dv'])}</p>
 <div class="callout"><p><b>{E(t['t'])} {yr}: {dfmt(nx['date'])}</b></p>
 {f"<p>{E(nx['tithi'])} runs from <b>{E(tfmt(sp['start']))}</b> to <b>{E(tfmt(sp['end']))}</b> (Indian time, the same moment everywhere in India).</p>" if sp else ""}{f"<p>The Sun enters Makara at <b>{E(tfmt(nx['sankranti']))}</b> (Indian time).</p>" if nx.get('sankranti') else ""}
-<p><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ Make a greeting for WhatsApp</button></p>
+<div class="rmb"><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ WhatsApp greeting</button><div id="remind" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{nx['date']}"></div></div>
 {"<p>" + E('Date by city: ' + '; '.join(f'{c}: {dfmt(d, False)}' for c, d in nx['differs'])) + ". Other cities follow Panaji's date.</p>" if nx['differs'] else "<p>The date is the same in Delhi, Mumbai, Kolkata, Chennai, Bengaluru and Panaji.</p>"}</div>
 <h2>What is {E(t['t'])}?</h2><p>{E(t['what'])}</p>
 <h2>How it is celebrated</h2><p>{E(t['how'])}</p>
@@ -345,7 +345,7 @@ for i, (k, v) in enumerate(upcoming):
 {EXTRA.get(k, "")}
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=5" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
+<script src="../../js/greet.js?v=5" defer></script><script src="../../js/remind.js?v=1" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}};VVRemind.mount(document.getElementById('remind'))}})</script>
 <p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)

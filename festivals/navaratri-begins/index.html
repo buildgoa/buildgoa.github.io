@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="../../library/lib.css?v=3">
+<link rel="stylesheet" href="../../library/lib.css?v=4">
 <link rel="stylesheet" href="../../css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="../../js/vc.js?v=3" defer></script>
@@ -30,7 +30,7 @@
 <p class="dv">नवरात्रि</p>
 <div class="callout"><p><b>Navaratri 2027: Thursday, 30 September 2027</b></p>
 <p>Shukla Pratipada runs from <b>8:05 AM, Thu 30 Sep</b> to <b>5:35 AM, Fri 1 Oct</b> (Indian time, the same moment everywhere in India).</p>
-<p><button type="button" class="btn" id="greetBtn" data-slug="navaratri-begins" data-name="Navaratri" data-icon="🪔" data-date="Thursday, 30 September 2027">🖼️ Make a greeting for WhatsApp</button></p>
+<div class="rmb"><button type="button" class="btn" id="greetBtn" data-slug="navaratri-begins" data-name="Navaratri" data-icon="🪔" data-date="Thursday, 30 September 2027">🖼️ WhatsApp greeting</button><div id="remind" data-slug="navaratri-begins" data-name="Navaratri" data-icon="🪔" data-date="2027-09-30"></div></div>
 <p>Date by city: Kolkata: Fri 1 Oct 2027. Other cities follow Panaji's date.</p></div>
 <h2>What is Navaratri?</h2><p>Sharad Navaratri, beginning on the first day of the bright half of Ashwin, is nine nights of worship of the Divine Mother in her forms as Durga, Lakshmi and Saraswati.</p>
 <h2>How it is celebrated</h2><p>On the first day a kalash is set up with sown grains (ghatasthapana). Over the nine nights people fast, sing, dance garba and dandiya, and worship young girls as the Goddess. The festival ends with Dussehra.</p>
@@ -41,7 +41,7 @@
 
 <div class="cta"><a class="btn" href="../../#panchang-calendar">📅 See the full panchang calendar</a><p>Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.</p></div>
 <p>Have a question about Navaratri? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=5" defer></script><script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('greetBtn');if(b)b.onclick=function(){VVGreet.share({slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date},b)}})</script>
+<script src="../../js/greet.js?v=5" defer></script><script src="../../js/remind.js?v=1" defer></script><script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('greetBtn');if(b)b.onclick=function(){VVGreet.share({slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date},b)};VVRemind.mount(document.getElementById('remind'))})</script>
 <p class="pn"><a href="../anant-chaturdashi/">← Anant Chaturdashi</a> · <a href="../">All festivals</a> · <a href="../dussehra/">Dussehra (Vijayadashami) →</a></p>
 </article>
 <p class="share"><a class="wa" href="https://wa.me/?text=Navaratri%202027%3A%20Date%20and%20Tithi%20Timings%0Ahttps%3A//vidyavanagurukul.in/festivals/navaratri-begins/%3Futm_source%3Dshare" target="_blank" rel="noopener">Share on WhatsApp</a></p>

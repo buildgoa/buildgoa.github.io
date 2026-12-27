@@ -398,7 +398,7 @@ async function pushRoutes(path, req, env, h) {
   const id = 's:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ep))).slice(0, 32);
   if (path === '/push/unsub') { await env.VM.delete(id); return json({ ok: true }, 200, h); }
   if (path === '/push/sub') {
-    const p = (b.vrat ? 'v' : '') + (b.riddle ? 'r' : '');
+    const p = (b.vrat ? 'v' : '') + (b.riddle ? 'r' : '') + (b.fest ? 'f' : '');
     if (!p) { await env.VM.delete(id); return json({ ok: true, off: true }, 200, h); }
     await env.VM.put(id, '1', { metadata: { e: ep, p } });
     return json({ ok: true }, 200, h);
@@ -420,7 +420,10 @@ async function pushCron(env) {
       const tm = new Date(Date.parse(dIST) + 86400e3).toISOString().slice(0, 10);
       let kd = {}; try { kd = await (await fetch(SITE + '/data/keydays.json', { cf: { cacheTtl: 3600 } })).json(); } catch (e) {}
       const ks = kd[tm];
-      if (ks && ks.length) msg = { title: '🌙 Tomorrow: ' + ks.join(' and '), body: 'Tap to see the tithi timings for your place in the panchang calendar.', url: '/#panchang-calendar', tag: 'vrat' };
+      // festivals tomorrow (people who asked for festival reminders only get a message on these evenings)
+      let fs = []; try { fs = (await (await fetch(SITE + '/data/fest-next.json', { cf: { cacheTtl: 3600 } })).json()).filter(x => x.d === tm); } catch (e) {}
+      if (fs.length) msg = { title: fs[0].i + ' Tomorrow: ' + (ks && ks.length ? ks : fs.map(x => x.n)).join(' and '), body: fs[0].s === 'makar-sankranti' ? 'Tap for the Punya Kaal in your town and greetings to share.' : 'Tap for the timings, the meaning and greetings to share.', url: '/festivals/' + fs[0].s + '/', tag: 'fest', fest: true };
+      else if (ks && ks.length) msg = { title: '🌙 Tomorrow: ' + ks.join(' and '), body: 'Tap to see the tithi timings for your place in the panchang calendar.', url: '/#panchang-calendar', tag: 'vrat' };
     }
     if (!msg) { await env.VM.put(jk, JSON.stringify({ done: true }), { expirationTtl: 3 * 86400 }); return; }
     job = { msg, cursor: null, sent: 0 };
@@ -428,7 +431,8 @@ async function pushCron(env) {
   await env.VM.put('push:msg', JSON.stringify({ ...job.msg, at: Date.now() }));
   const list = await env.VM.list({ prefix: 's:', cursor: job.cursor || undefined, limit: 40 });
   const dead = [];
-  await Promise.all(list.keys.filter(k => k.metadata && String(k.metadata.p).includes(slot)).map(async k => {
+  const wants = p => String(p).includes(slot) || (slot === 'v' && job.msg.fest && String(p).includes('f'));
+  await Promise.all(list.keys.filter(k => k.metadata && wants(k.metadata.p)).map(async k => {
     try {
       const r = await fetch(k.metadata.e, { method: 'POST', headers: { Authorization: await vapidAuth(env, k.metadata.e), TTL: '36000', Urgency: 'normal', 'Content-Length': '0' } });
       if (r.status === 404 || r.status === 410) dead.push(k.name); else if (r.ok) job.sent++;
