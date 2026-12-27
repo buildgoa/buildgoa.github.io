@@ -45,7 +45,7 @@
   "cmat": {"t": "maths reasoning english gk current", "g": "innov"},
   "cuet-ug": {"t": "maths reasoning gk current", "g": "subj"},
   "bpsc-72": {"t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current", "k": "bpsc", "g": "bihnews gsdeep"},
-  "mppsc-sse": {"t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current", "g": "statebud gsdeep"},
+  "mppsc-sse": {"t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current", "k": "mppsc", "g": "statebud gsdeep"},
   "appsc-group-1": {"t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current", "g": "statebud gsdeep ownlang"},
   "appsc-group-2": {"t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current", "g": "statebud gsdeep ownlang"},
   "uppsc-pcs": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep"},

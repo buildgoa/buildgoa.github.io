@@ -1009,6 +1009,24 @@ m वार दर 7 दिवसांनी पुन्हा येतो, �
 h लीप वर्ष में फ़रवरी 29 दिन की होती है।
 m लीप वर्षात फेब्रुवारीत 29 दिवस असतात.
 @ui
+= 🖨️ For teachers and parents
+h 🖨️ शिक्षकों और माता-पिता के लिए
+m 🖨️ शिक्षक आणि पालकांसाठी
+= Make a printed question paper with an answer key. You can add your own questions.
+h उत्तर कुंजी के साथ छपने लायक प्रश्नपत्र बनाएँ। आप अपने प्रश्न भी जोड़ सकते हैं।
+m उत्तरसूचीसह छापण्यायोग्य प्रश्नपत्रिका तयार करा. तुम्ही स्वतःचे प्रश्नही जोडू शकता.
+= Make a question paper
+h प्रश्नपत्र बनाएँ
+m प्रश्नपत्रिका तयार करा
+= MPPSC prelims pattern (Paper 1)
+h MPPSC प्रीलिम्स पैटर्न (पेपर 1)
+m MPPSC पूर्व परीक्षा पॅटर्न (पेपर 1)
+= +3 and −1
+h +3 और −1
+m +3 आणि −1
+= The marks and the time are from MPPSC’s own exam plan for 2027. You need at least 40% in each paper, or 30% for SC, ST, OBC, EWS and disabled candidates. The subject mix follows published estimates of the April 2026 paper. The questions are Vidyavana’s own, not past papers. Madhya Pradesh’s budget, schemes and monthly news are not covered yet, and Paper 2 is not included.
+h अंक और समय MPPSC की 2027 की अपनी परीक्षा योजना से हैं। हर पेपर में कम से कम 40% अंक चाहिए, और SC, ST, OBC, EWS तथा दिव्यांग उम्मीदवारों को 30%। विषयों का अनुपात अप्रैल 2026 के पेपर के प्रकाशित अनुमानों के अनुसार है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं। मध्य प्रदेश का बजट, योजनाएँ और मासिक ख़बरें अभी शामिल नहीं हैं, और पेपर 2 इसमें नहीं है।
+m गुण आणि वेळ MPPSC च्या 2027 च्या परीक्षा योजनेतून घेतले आहेत. प्रत्येक पेपरमध्ये किमान 40% गुण हवेत, आणि SC, ST, OBC, EWS व दिव्यांग उमेदवारांना 30%. विषयांचे प्रमाण एप्रिल 2026 च्या पेपरच्या प्रकाशित अंदाजांनुसार आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत. मध्य प्रदेशचे बजेट, योजना आणि मासिक बातम्या अजून यात नाहीत, आणि पेपर 2 यात नाही.
 = ⚔️ Challenge a friend
 h ⚔️ दोस्त को चुनौती दें
 m ⚔️ मित्राला आव्हान द्या

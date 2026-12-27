@@ -605,7 +605,7 @@
    "st": "Madhya Pradesh",
    "for": "Graduates, for Deputy Collector, DSP and other Madhya Pradesh state services.",
    "url": "https://mppsc.mp.gov.in/",
-   "src": "MPPSC notification (December 2026)",
+   "src": "MPPSC advertisement 15/2026 of 24 December 2026",
    "ev": [
     {
      "k": "apply",
@@ -613,13 +613,43 @@
      "d": "2027-01-08"
     },
     {
+     "k": "apply",
+     "t": "Last date to apply with a late fee of ₹3,000",
+     "d": "2027-01-12"
+    },
+    {
+     "k": "admit",
+     "t": "Admit card",
+     "d": "2027-01-28"
+    },
+    {
      "k": "exam",
-     "t": "Prelims",
+     "t": "Prelims, 10:30 am and 2:45 pm",
      "d": "2027-02-07"
     }
    ],
-   "note": "Moved from 24 January, the date in MPPSC's first calendar.",
-   "v": false
+   "note": "Wrong answers now lose marks: +3 for a right answer, −1 for a wrong one, 0 for a blank. If the Hindi and English versions of a question differ, the Hindi one is taken as correct.",
+   "v": true,
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      300
+     ],
+     [
+      "Paper 2: General Aptitude Test",
+      100,
+      300
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "1 mark for a wrong answer",
+    "x": "You need at least 40% in each paper, or 30% for SC, ST, OBC, EWS and disabled candidates. For the State Service, Paper 2 only has to be passed. For the Forest Service, both papers count for the merit list.",
+    "ok": true,
+    "src": "exam plan of 26 November 2026"
+   }
   },
   {
    "id": "ssc-cgl",

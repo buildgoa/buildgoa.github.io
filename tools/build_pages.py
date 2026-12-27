@@ -433,7 +433,7 @@ for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'm
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'Andhra Pradesh'), ('appsc-group-2', 'andhra', 'Andhra Pradesh'), ('mppsc-sse', 'mp', 'Madhya Pradesh')):
     PRAC[_x] = ('#topic=' + _k, f'Practise {_s} questions', f'40 questions on the history, rivers, people and culture of {_s}, each with a reason, in English, हिन्दी and मराठी. Maths, reasoning and general knowledge are there too. It does not cover the full syllabus of this exam.')
-PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
+PRAC2 = {'bpsc-72': PRAC['bpsc-72'], 'mppsc-sse': PRAC['mppsc-sse']}; PRAC['mppsc-sse'] = ('#mock=mppsc', 'Take a full MPPSC Paper 1 mock test', '100 questions in 2 hours, with +3 and −1 marking from the 2027 exam plan, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.'); PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
@@ -528,6 +528,7 @@ def pbase(l): return 'practice/' if l == 'en' else f'practice/{l}/'
 def plangs(l, up, tail=''):
     return '<nav class="plangs" aria-label="Language">' + ''.join(f'<a href="{up}{pbase(x)}{tail}" lang="{x}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{n}</a>' for x, n in PLN.items()) + '</nav>'
 # current affairs to read, by month (content/current-affairs.txt; run tools/current-affairs.js first)
+PQ = json.load(open('content/paper.json', encoding='utf-8'))
 CA = json.load(open('data/current.json', encoding='utf-8')); CAQ = sorted((q for q in CA['q'] if q['u'] >= str(TODAY)), key=lambda q: q['m'], reverse=True)
 CAD = datetime.date.fromisoformat(CA['checked'])
 CAM = {'en': 'January February March April May June July August September October November December'.split(),
@@ -605,12 +606,27 @@ for l, w in PW.items():
 <p>{w['lead']}</p>{plangs(l, up)}
 <div id="pr"><p class="note">{w['js']}</p></div>
 <h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
-<p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a><br><a href="bihar-budget-schemes/">🏛 {STN[l]['h1']} →</a></p>
+<p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a><br><a href="bihar-budget-schemes/">🏛 {STN[l]['h1']} →</a><br><a href="paper/">🖨️ {PQ['page'][l]['h1']} →</a></p>
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=9" defer></script>'}<script src="{up}js/practice.js?v=10" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=10" defer></script>'}<script src="{up}js/practice.js?v=11" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
+# question paper maker (content/paper.json, js/paper.js)
+def j(x): return json.dumps(x, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+PQT = [{'k': t['k'], 's': t['sec'], 'm': 1 if t['sec'] in ('maths', 'reasoning') else 0, 'n': {'en': t['n'], 'hi': t['tr']['hi']['n'], 'mr': t['tr']['mr']['n']}} for t in PP]
+PQT.insert(next(i for i, t in enumerate(PQT) if t['s'] == 'state'), {'k': 'current', 's': 'gk', 'm': 0, 'n': {l: CAW[l]['n'] for l in PW}}); PQT.append({'k': 'biharnow', 's': 'state', 'm': 0, 'n': {l: STN[l]['n'] for l in PW}})
+assert all(k in {t['k'] for t in PQT} for q in PQ['quick'] for k in q) and all(set(PQ['w'][l]) == set(PQ['w']['en']) for l in PW)
+for l, w in PW.items():
+    c = PQ['page'][l]; n2 = '../' * (2 if l == 'en' else 3); jl = lambda x: f'/js/practice-{x}.js?v=10'
+    page(f'{pbase(l)}paper/', c['title'], clip(c['desc']), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}paper/')],
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=5"><link rel="stylesheet" href="{n2}css/paper.css?v=1"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+<p class="lead">{c['lead']}</p>{plangs(l, n2, 'paper/')}
+<div id="pm"><p class="note">{c['js']}</p></div>
+<h2>{c['h']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in c['p'])}</ul>
+<p class="pn"><a href="../">{w['all']}</a></p></article>
+<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=3', 'lang': {x: jl(x) for x in ('hi', 'mr')}})}</script>
+<script src="{n2}js/practice-gen.js?v=4" defer></script><script src="{n2}js/paper.js?v=1" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
     p = pbase(l) + 'challenge/'; os.makedirs(p, exist_ok=True); im = f'{B}img/challenge-{l}.jpg'
