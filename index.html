@@ -75,6 +75,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth;overflow-x:hidden;overflow-x
 .nw{white-space:nowrap}
 .flinks i{font-style:normal}
 @media (max-width:700px){footer .wrap{text-align:center}.flinks .fn,.flinks .fm{display:block}.flinks .fn{margin-bottom:2px}.flinks .d{display:none}.flinks a{margin:0 4px}}
+.fchip{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 14px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(214,174,92,.16);border:1.5px solid #d6ae5c;color:inherit;text-decoration:none;font:600 15.5px/1.3 Mukta,system-ui,sans-serif;animation:fcin .5s ease-out}.fchip .fci{font-size:24px;line-height:1}.fchip small{display:block;font-weight:500;font-size:13px;opacity:.8}.fchip .fcg{margin-left:auto;font-size:18px}@keyframes fcin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.fchip{animation:none}}
 </style>
 <style>
 /* phones: shorter home page (Vina as three buttons, subjects as a 2-column grid) */
@@ -158,14 +159,15 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 <nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya" hidden>Acharya</a><a href="#app" data-getapp>📲 Get the app</a></div></div><button type="button" class="navvidya" data-vidya-open data-vidya-only hidden aria-label="Ask Vina, the Vidyavana AI">✨ <span class="nvl">Ask </span>Vina</button><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
+  <a class="fchip" id="festChip" hidden></a>
   <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
   <h1>The gurukul, reimagined for the modern shishya</h1>
-  <p class="intro lmob">A 12-minute riddle test finds your kula and study path.</p>
+  <p class="intro lmob">A 14-minute riddle test finds your kula and study path.</p>
   <p class="intro ldesk">Each student begins with a path-finding test of riddles across twenty traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
   <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Find my path</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
-  <p class="note" style="margin:10px 0 0">Free · about 12 minutes · discover your kula</p>
+  <p class="note" style="margin:10px 0 0">Free · about 14 minutes · discover your kula</p>
   <form class="heroask ha-d" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQd" style="position:absolute;left:-9999px">Ask Vina AI</label><input id="heroQd" type="text" maxlength="4000" placeholder="Ask anything: homework, a letter…" autocomplete="off"><button type="button" class="ha-cam" data-vidya-cam aria-label="Ask with a photo of your homework" title="Ask with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button type="submit">Ask Vina AI</button></form>
-  <div class="facts"><div><b>15</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>45</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
+  <div class="facts"><div><b>20</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>26</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
  </div>
  <div class="archwin" id="archWin" aria-roledescription="carousel" aria-label="Today at Vidyavana">
  <div class="archpic">
@@ -716,6 +718,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
-<script src="app.js?v=118" defer></script>
+<script src="app.js?v=119" defer></script>
 </body>
 </html>

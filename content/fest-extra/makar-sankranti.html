@@ -1,0 +1,118 @@
+<style>
+.kit-nav{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}.kit-nav a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.pk{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px;margin:12px 0 20px}
+.pkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pkl{font-weight:600}
+.pkbar select{flex:1 1 160px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Mukta,system-ui,sans-serif;padding:0 10px}
+.pkme{min-height:44px;border-radius:999px;border:1.5px solid var(--vana);background:transparent;color:var(--ink);font:600 15px Mukta,system-ui,sans-serif;padding:0 14px;cursor:pointer}
+.pkyrs{display:flex;gap:8px;margin:10px 0 4px}.pkyrs button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 15px Mukta,sans-serif;cursor:pointer}
+.pkyrs button[aria-pressed=true]{background:var(--vana);color:#f6f1e6;border-color:var(--vana)}
+.pkday{font-size:18px;margin:10px 0 8px}.pkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.pkc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}.pkc span{display:block;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.pkc b{display:block;font-size:18px;margin:2px 0}.pkc i{font-style:normal;font-size:13.5px;color:var(--mut)}.pkmaha{border-color:var(--gold);background:var(--saf2)}.pkn{margin:10px 0 0}
+.ut{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:12px 0 18px}.ut svg{display:block;width:100%;max-width:400px;margin:0 auto}
+.uttx{fill:var(--ink)}.utsk{fill:#b0802a}.utst{fill:var(--mut);opacity:.5}
+.utc{display:flex;align-items:center;gap:10px;margin:8px 0}.utc input{flex:1;accent-color:#2b7a57;min-height:32px}.uty{min-width:64px;text-align:right;font-size:17px}
+.utp{width:44px;height:44px;border-radius:50%;border:0;background:var(--vana);color:#f6f1e6;font-size:16px;cursor:pointer}
+.uto{min-height:3em;margin:4px 0 8px}.utj{display:flex;flex-wrap:wrap;gap:8px}.utj button{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:600 14px Mukta,sans-serif;cursor:pointer}
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0 18px}.reg div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.reg b{display:block}.reg span{font-size:14.5px;color:var(--mut)}
+.kids{background:var(--saf2);border-radius:16px;padding:4px 16px 12px;margin:18px 0}
+.rec ol{padding-left:22px}.rec li{margin:4px 0}.warn{border-left:4px solid #e07b2e;padding:6px 12px;background:var(--card);border-radius:8px}
+.qz{counter-reset:q}.qq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}.qq p{margin:0 0 8px;font-weight:600}
+.qq button{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Mukta,system-ui,sans-serif;padding:6px 12px;cursor:pointer}
+.qq button.ok{background:#e3f3e6;border-color:#2b7a57;color:#13221c}.qq button.no{background:#fbe6e0;border-color:#c0502e;color:#13221c}.qq .ex{font-size:14.5px;color:var(--mut);margin:4px 0 0;font-weight:400}
+.qscore{font-weight:700;font-size:17px}
+</style>
+<nav class="kit-nav" aria-label="On this page"><a href="#punya-kaal">⏰ Punya Kaal</a><a href="#why-north">☀️ Why north?</a><a href="#across-india">🗺️ Across India</a><a href="#kids">🧒 Kids’ corner</a><a href="#bhishma">🏹 Bhishma</a></nav>
+
+<h2 id="punya-kaal">⏰ Punya Kaal for your town</h2>
+<p>Punya Kaal is the holy window for the bath, prayers to Surya and giving. Pick your town, or tap 📍 to use where you are, anywhere in the world.</p>
+<div id="punya"></div>
+
+<h2 id="why-north">☀️ Why does the Sun “turn north”?</h2>
+<p><b>Uttarayana</b> means the Sun’s journey north. After the shortest day of the year, the Sun rises a little further north each morning and the days grow longer.</p>
+<p><b>Makar Sankranti</b> is the day the Sun enters the rashi Makara, measured against the stars. About 1,700 years ago, the two fell on the same day. Since then they have slowly drifted apart, because the Earth’s axis wobbles like a slowing spinning top, one full wobble in about 25,800 years. The shortest-day point slips back against the stars by about 1° every 72 years, and the Sun moves about 1° a day, so the gap grows by a day roughly every 72 years.</p>
+<p>Drag the slider or press ▶ to watch the centuries go by.</p>
+<div id="uttara"></div>
+<p class="note">Fun fact: Swami Vivekananda was born on Makar Sankranti, 12 January 1863. Today Sankranti comes on 14 or 15 January, and around the year 2500 it will be about 21 January. Indian tradition keeps both clocks: the seasons from the Sun, and festivals by the stars.</p>
+
+<h2 id="across-india">🗺️ One festival, many names</h2>
+<div class="reg">
+<div><b>Maharashtra and Goa: Makar Sankrant</b><span>Tilgul and “tilgul ghya, god god bola”; haldi-kumkum and vaan for women.</span></div>
+<div><b>Gujarat: Uttarayan</b><span>Whole cities on rooftops flying kites, with undhiyu and chikki.</span></div>
+<div><b>Tamil Nadu: Thai Pongal</b><span>Four days: Bhogi, Thai Pongal (rice boiled in milk till it overflows), Mattu Pongal for cattle, Kaanum Pongal.</span></div>
+<div><b>Andhra Pradesh and Telangana: Sankranti</b><span>Bhogi bonfires, big muggulu (rangoli), and Kanuma for the animals.</span></div>
+<div><b>Karnataka: Sankranti</b><span>“Ellu bella tindu olle maatadi”: eat sesame and jaggery, speak kind words.</span></div>
+<div><b>Kerala: Makaravilakku</b><span>The light seen at Sabarimala on Makara Sankranti evening.</span></div>
+<div><b>Punjab: Lohri and Maghi</b><span>Lohri bonfire the night before, Maghi on the day itself.</span></div>
+<div><b>Assam: Magh Bihu</b><span>A harvest feast after bonfires of the meji, with pitha and laru.</span></div>
+<div><b>West Bengal: Poush Sankranti</b><span>Pithe sweets at home, and the Gangasagar Mela where the Ganga meets the sea.</span></div>
+<div><b>Bihar and Uttar Pradesh: Khichdi</b><span>A dip in the Ganga, khichdi and til laddoos; the Magh Mela begins at Prayagraj.</span></div>
+<div><b>Uttarakhand: Ghughutiya</b><span>Children wear garlands of sweet ghughute and call the crows to share them.</span></div>
+<div><b>Nepal: Maghe Sankranti</b><span>Til ko laddu, chaku (molasses) and sweet potato, and family gatherings.</span></div>
+</div>
+
+<section class="kids" id="kids">
+<h2>🧒 Kids’ corner</h2>
+<div class="rec">
+<h3>🍬 Make tilgul laddoos (about 15)</h3>
+<p class="warn"><b>With a grown-up, please.</b> Hot jaggery syrup sticks and burns. Check for sesame or peanut allergies first.</p>
+<p><b>You need:</b> 1 cup white sesame (til), ¾ cup grated jaggery (gud), ½ cup roasted peanuts lightly crushed (optional), 1 teaspoon ghee, a pinch of cardamom powder.</p>
+<ol>
+<li>Dry-roast the sesame on low heat, stirring, for 3 to 4 minutes, till it smells nutty and a few seeds pop. Tip it into a plate.</li>
+<li>In the same pan, melt the ghee and jaggery on low heat, stirring, till it bubbles.</li>
+<li>Drop a little syrup into a bowl of cold water. When it rolls into a soft ball, turn off the heat.</li>
+<li>Stir in the sesame, peanuts and cardamom quickly.</li>
+<li>Let it cool for a minute. Grease your palms with ghee and roll small balls while the mix is still warm.</li>
+<li>Share them with friends and say: <i>tilgul ghya, god god bola</i>, “take this sweet and speak sweetly”.</li>
+</ol>
+<p class="note">Why sesame and jaggery in winter? Both give warmth and energy in the cold season, and sharing them is a promise to forget old quarrels.</p>
+</div>
+
+<h3>🪁 Fly kites safely</h3>
+<ul>
+<li><b>Use plain cotton thread.</b> Nylon “Chinese” manja and glass-coated manja cut birds, animals and people, even riders on bikes. India’s National Green Tribunal banned them across the country in 2017.</li>
+<li><b>Stay away from power lines.</b> Never pull a kite out of wires or a tree; let it go.</li>
+<li><b>Fly from an open ground, or a terrace with a high wall.</b> Never from a roof edge, and never chase a cut kite onto a road.</li>
+<li><b>Rest your kite at dawn and dusk.</b> Birds fly out and home at those times, so many cities ask people not to fly kites then.</li>
+<li><b>Pick up broken string</b> lying on trees and roads. Old manja traps birds for weeks.</li>
+<li><b>Found a hurt bird?</b> Put it gently in a cardboard box with air holes, keep it quiet and dark, and call a local animal rescue. Do not give it water or food.</li>
+</ul>
+
+<h3>❓ Quick quiz</h3>
+<div class="qz" id="sqz"></div>
+</section>
+
+<h2 id="bhishma">🏹 Why Bhishma waited for Uttarayana</h2>
+<p>In the Mahabharata, the great warrior Bhishma had a rare blessing from his father, King Shantanu: he would leave his body only when he chose to.</p>
+<p>On the tenth day of the Kurukshetra war, Arjuna’s arrows brought him down. So many arrows held him that his body did not touch the ground. Lying on this bed of arrows, Bhishma said he would not go yet. He would wait for Uttarayana, the Sun’s journey north, the most blessed time to leave the world.</p>
+<p>The war ended, and still he waited. Krishna brought Yudhishthira to him, and for many days the old grandsire taught him how a good king rules, with fairness and care for every person. These talks fill the Shanti Parva and Anushasana Parva, and from them comes the Vishnu Sahasranama, the thousand names of Vishnu. The Mahabharata says he lay there fifty-eight nights. When the Sun turned north, Bhishma folded his hands and left his body in peace.</p>
+<p class="note">For Bhishma, Uttarayana meant the turn after the shortest day. In his age the stars stood in a different place against that day, as the wheel above shows.</p>
+<p>📖 Read the full story with pictures and a quiz: <a href="../../stories/mahabharata/episode-16/">The bed of arrows</a> and <a href="../../stories/mahabharata/episode-22/">Wisdom from the bed of arrows</a>.</p>
+
+<script src="../../js/punya.js?v=1" defer></script><script src="../../js/uttarayana.js?v=1" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  VVPunya.mount(document.getElementById('punya'));
+  var u = document.getElementById('uttara'), seen = false;
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting && !seen) { seen = true; io.disconnect(); VVUttara.mount(u); } }, { rootMargin: '300px' }); io.observe(u); } else VVUttara.mount(u);
+  var Q = [
+    ['What does “Uttarayana” mean?', ['The Sun’s journey north', 'The kite festival', 'The harvest of rice'], 0, 'Uttara means north and ayana means journey: after the shortest day the Sun rises further north each morning.'],
+    ['Makar Sankranti follows the…', ['Sun', 'Moon', 'Rain'], 0, 'Most festivals follow the Moon’s tithis, but Sankranti follows the Sun entering Makara, so it stays on 14 or 15 January.'],
+    ['In Tamil Nadu this season’s festival is called…', ['Pongal', 'Onam', 'Bihu'], 0, 'Thai Pongal is named after the sweet rice boiled in milk till it overflows, a sign of plenty.'],
+    ['Why did Bhishma wait on his bed of arrows?', ['To leave his body in Uttarayana', 'To win the war', 'To meet Duryodhana'], 0, 'He had the blessing to choose his time, and chose the Sun’s northward journey.'],
+    ['Which kite string is safe for birds?', ['Plain cotton thread', 'Glass-coated manja', 'Nylon “Chinese” manja'], 0, 'Glass-coated and nylon manja cut birds and people, and are banned in India.'],
+    ['About how far apart are the shortest day and Makar Sankranti today?', ['About 24 days', 'Exactly the same day', 'About 6 months'], 0, 'The shortest day is around 21 December and the Sun enters Makara on 14 or 15 January.']
+  ], box = document.getElementById('sqz'), got = 0, done = 0;
+  box.innerHTML = Q.map(function (q, i) {
+    var o = q[1].map(function (t, j) { return [t, j]; }).sort(function () { return Math.random() - .5; });
+    return '<div class="qq" data-i="' + i + '"><p>' + (i + 1) + '. ' + q[0] + '</p>' + o.map(function (x) { return '<button type="button" data-j="' + x[1] + '">' + x[0] + '</button>'; }).join('') + '<p class="ex" hidden></p></div>';
+  }).join('') + '<p class="qscore" id="sqs" aria-live="polite"></p>';
+  box.onclick = function (e) {
+    var b = e.target.closest('button[data-j]'); if (!b) return; var card = b.closest('.qq'); if (card.dataset.done) return;
+    var q = Q[+card.dataset.i], ok = +b.dataset.j === q[2]; card.dataset.done = 1; done++; if (ok) got++;
+    b.classList.add(ok ? 'ok' : 'no'); if (!ok) card.querySelector('[data-j="' + q[2] + '"]').classList.add('ok');
+    var ex = card.querySelector('.ex'); ex.hidden = false; ex.textContent = (ok ? '✅ Right! ' : '❌ Not quite. ') + q[3];
+    if (done === Q.length) document.getElementById('sqs').textContent = '🪁 You got ' + got + ' of ' + Q.length + '. ' + (got === Q.length ? 'Tilgul for you!' : 'Try again after a sweet!');
+  };
+});
+</script>

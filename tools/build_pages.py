@@ -297,6 +297,8 @@ page('library/', 'Free library of Indian knowledge for children: Gita, subjects 
 # ================= Festivals (dates from data/festivals.json, text from content/festivals.json) =================
 FD = json.load(open('data/festivals.json', encoding='utf-8'))
 FT = json.load(open('content/festivals.json', encoding='utf-8'))
+# optional extra sections for a festival page (tools, lessons, kids' corner): content/fest-extra/<slug>.html
+EXTRA = {f[:-5]: open('content/fest-extra/' + f, encoding='utf-8').read() for f in (os.listdir('content/fest-extra') if os.path.isdir('content/fest-extra') else []) if f.endswith('.html')}
 assert set(FD) == set(FT), set(FD) ^ set(FT)
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 def ist(iso): return datetime.datetime.fromisoformat(iso.replace('Z', '+00:00')).astimezone(IST)
@@ -319,8 +321,8 @@ for i, (k, v) in enumerate(upcoming):
     t, nx = FT[k], v['dates'][0]
     yr = nx['date'][:4]
     sp = nx.get('span')
-    title = f'{t["t"]} {yr}: Date and ' + ('Sankranti Time' if v['moment'] == 'sun' else 'Tithi Timings') + ' | Vidyavana'
-    desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else (f' The Sun enters Makara at {tfmt(nx["sankranti"])} (IST).' if nx.get('sankranti') else '')) + ' Meaning, how it is celebrated and dates up to 2029.')
+    title = f'{t["t"]} {yr}: Date and ' + ('Punya Kaal and Sankranti Time' if v['moment'] == 'sun' else 'Tithi Timings') + ' | Vidyavana'
+    desc = clip(f'{t["t"]} {yr} is on {dfmt(nx["date"])}.' + (f' {nx["tithi"]} runs from {tfmt(sp["start"])} to {tfmt(sp["end"])} (IST).' if sp else (f' The Sun enters Makara at {tfmt(nx["sankranti"])} (IST).' if nx.get('sankranti') else '')) + (' Punya Kaal for your town, ' if k in EXTRA else ' ') + ('meaning' if k in EXTRA else 'Meaning') + ', how it is celebrated and dates up to 2029.')
     rule = (f'{t["t"]} is kept on the day after Holika Dahan.' if v['after'] else
             f'{t["t"]} follows the Sun: it is kept on the day the Sun enters Makara (sidereal Capricorn). When that happens after sunset, as it often does, the festival moves to the next day.' if v['moment'] == 'sun' else
             f'{t["t"]} falls on {v["tithi"]} of {v["masa"]} (the lunar month named the amanta way, as in Goa, Maharashtra, Gujarat and the south). It is kept on {RULE[v["moment"]]}.')
@@ -340,12 +342,16 @@ for i, (k, v) in enumerate(upcoming):
 <h2>{E(t['t'])} dates up to 2029</h2>
 <div class="tw"><table><thead><tr><th>Date</th><th>Tithi and month</th><th>Tithi runs (IST)</th><th>Other cities</th></tr></thead><tbody>{''.join(frow(x) for x in v['dates'])}</tbody></table></div>
 <h2>How the date is worked out</h2><p>{E(rule)}{f' <a href="../../tithi/{v["tithi"].split()[-1].lower()}/">What is {E(v["tithi"].split()[-1])}?</a>' if v['tithi'] else ''} Dates are worked out from the positions of the Sun and Moon for Panaji, Goa, and checked for Delhi, Mumbai, Kolkata, Chennai and Bengaluru{" (where a city differs, it is shown above)" if any_diff else ""}. Traditions and temples can differ, so for a vrat or ceremony please confirm with your family priest.</p>
+{EXTRA.get(k, "")}
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=4" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
+<script src="../../js/greet.js?v=5" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}}}})</script>
 <p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)
+# a small list of coming festival days for the home-page countdown (app.js reads /data/fest-next.json)
+_nx = sorted((x['date'], k) for k, v in FD.items() for x in v['dates'])
+json.dump([{'s': k, 'n': FT[k]['t'], 'i': FD[k]['icon'], 'd': d} for d, k in _nx], open('data/fest-next.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the festivals list, in the order they come next
 rows = ''.join(f'<li><a href="{k}/"><b>{E(v["icon"])} {E(FT[k]["t"])}</b></a> <span class="note">{dfmt(v["dates"][0]["date"])}</span></li>' for k, v in upcoming)
 page('festivals/', 'Hindu Festival Dates and Tithi Timings | Vidyavana',

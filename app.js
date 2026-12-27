@@ -1112,7 +1112,7 @@ let nxList=null;async function nxFill(el){const b=el.querySelector('#pjNx');if(!
   const f=nxList.find(x=>x.d>=t);if(!f)return;const days=Math.round((Date.parse(f.d)-Date.parse(t))/864e5),dt=new Date(f.d+'T00:00:00Z');
   const when=days===0?'today':days===1?'tomorrow':`in ${days} days`,ds=dt.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   b.innerHTML=`<div><b>${esc(f.i)} ${days===0?'Today':'Next festival'}: ${esc(f.n)}</b> <span class="note">${ds} · ${when}</span>${f.a?`<p class="pjnxa">${esc(f.a)}</p>`:''}<p class="pjnxb"><a class="ghost sm" href="/festivals/${f.s}/">Learn more →</a><button type="button" class="ghost sm" id="pjNxG">🖼️ Greeting</button></p></div>`;b.hidden=false;
-  b.querySelector('#pjNxG').onclick=async e=>{const bt=e.currentTarget;try{if(!window.VVGreet)await pjScript('js/greet.js?v=4');VVGreet.share({slug:f.s,name:f.n,icon:f.i,date:dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},bt)}catch(x){toast('Could not make the greeting just now.')}}}catch(e){}}
+  b.querySelector('#pjNxG').onclick=async e=>{const bt=e.currentTarget;try{if(!window.VVGreet)await pjScript('js/greet.js?v=5');VVGreet.share({slug:f.s,name:f.n,icon:f.i,date:dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},bt)}catch(x){toast('Could not make the greeting just now.')}}}catch(e){}}
 function pjFill(el){const box=el.querySelector('#pjCard');if(!box)return;const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');
  const wire=()=>{const me=box.querySelector('#pjMe'),hm=box.querySelector('#pjHome');
   if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -1195,7 +1195,7 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
  rdBody.querySelector('#pjIcs').onclick=e=>pjIcs(e.currentTarget,L);
  rdBody.querySelector('#pjPr').onclick=()=>pjPrint(L,ks,fd);
  rdBody.querySelectorAll('[data-gr]').forEach(b=>b.onclick=async()=>{const t=b.dataset.gr,ic=t.split(' ')[0],nm=t.slice(ic.length+1),d=+b.dataset.gd;
-  try{if(!window.VVGreet)await pjScript('js/greet.js?v=4');VVGreet.share({slug:pjSlug(t),name:nm,icon:ic,date:new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},b)}catch(e){toast('Could not make the greeting just now.')}});
+  try{if(!window.VVGreet)await pjScript('js/greet.js?v=5');VVGreet.share({slug:pjSlug(t),name:nm,icon:ic,date:new Date(Date.UTC(y,m-1,d)).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})},b)}catch(e){toast('Could not make the greeting just now.')}});
  remindPanel(rdBody.querySelector('#pjRem'));if(pjM.toRem){pjM.toRem=0;setTimeout(()=>{const r=rdBody.querySelector('#pjRem');r&&r.scrollIntoView({behavior:'smooth',block:'center'})},200)}
  const me=rdBody.querySelector('#pjMe2'),hm=rdBody.querySelector('#pjHome2');
  if(me)me.onclick=()=>{if(!navigator.geolocation){toast('Location is not available on this device.');return}me.disabled=true;me.textContent='Finding your location…';
@@ -2206,3 +2206,13 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   const [path,hash]=(b.dataset.su||'/').split('#');const url=location.origin+path+'?utm_source=share'+(hash?'#'+hash:''),text=b.dataset.st||'Vidyavana Online Gurukul';
   if(mob()&&navigator.share)navigator.share({text,url}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank','noopener')},true)}
 }
+
+/* home-page festival countdown: a chip in the hero from 7 days before a festival to the day itself */
+(function(){const el=document.getElementById('festChip');if(!el)return;
+ const go=()=>fetch('/data/fest-next.json').then(r=>r.json()).then(L=>{
+  const now=new Date(Date.now()+5.5*36e5),today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+  const f=L.map(x=>Object.assign({},x,{n0:Math.round((Date.parse(x.d+'T00:00:00Z')-today)/864e5)})).find(x=>x.n0>=0);
+  if(!f||f.n0>7)return;
+  const when=f.n0===0?'Today is '+f.n:f.n0===1?f.n+' is tomorrow':f.n+' in '+f.n0+' days',sub=f.s==='makar-sankranti'?'Punya Kaal for your town · greetings':'Date, timings · greetings for WhatsApp';
+  el.href='/festivals/'+f.s+'/';el.innerHTML='<span class="fci" aria-hidden="true">'+f.i+'</span><span>'+when+'<small>'+sub+'</small></span><span class="fcg" aria-hidden="true">›</span>';el.hidden=false}).catch(()=>{});
+ ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200)})();
