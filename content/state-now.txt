@@ -1,0 +1,107 @@
+# State budget, economic survey and scheme questions for /practice/ (built by tools/current-affairs.js into data/current.json, list "st").
+# One question = 5 lines:  id @ state @ last day it is asked @ where it was checked
+#   then  en / hi / mr:  question | RIGHT | wrong | wrong | wrong | why
+# These stay out of the all-India current affairs quiz. Figures come from the state government's own documents.
+# Bihar presents its next survey and budget around the first days of February 2027, so these stop on 2 February 2027. Then read the new papers and write new ones.
+# Papers: state.bihar.gov.in/finance > Budget > Budget 2026-2027 (speech, highlights book, Economic Survey 2025-26). Never reuse an id.
+# First set checked on 27 December 2026.
+
+9001 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, page 3
+en: What is the total size of the Bihar Budget for 2026-27? | ₹3.47 lakh crore | ₹2.79 lakh crore | ₹3.17 lakh crore | ₹4.25 lakh crore | The exact figure is ₹3,47,589.76 crore. The year before, it was ₹3.17 lakh crore.
+hi: 2026-27 के लिए बिहार के बजट का कुल आकार कितना है? | ₹3.47 लाख करोड़ | ₹2.79 लाख करोड़ | ₹3.17 लाख करोड़ | ₹4.25 लाख करोड़ | सही आँकड़ा ₹3,47,589.76 करोड़ है। पिछले साल यह ₹3.17 लाख करोड़ था।
+mr: 2026-27 साठी बिहारच्या अर्थसंकल्पाचा एकूण आकार किती आहे? | ₹3.47 लाख कोटी | ₹2.79 लाख कोटी | ₹3.17 लाख कोटी | ₹4.25 लाख कोटी | नेमका आकडा ₹3,47,589.76 कोटी आहे. मागील वर्षी तो ₹3.17 लाख कोटी होता.
+
+9002 @ bihar @ 2027-02-02 @ Cover of the budget speech 2026-27; PRS Legislative Research
+en: Who presented the Bihar Budget for 2026-27? | Bijendra Prasad Yadav | Samrat Choudhary | Vijay Kumar Sinha | Tarkishore Prasad | He presented it as Finance Minister on 3 February 2026. Samrat Choudhary had presented the one before.
+hi: 2026-27 का बिहार बजट किसने पेश किया? | बिजेन्द्र प्रसाद यादव | सम्राट चौधरी | विजय कुमार सिन्हा | तारकिशोर प्रसाद | उन्होंने वित्त मंत्री के रूप में इसे 3 फ़रवरी 2026 को पेश किया। इससे पहले का बजट सम्राट चौधरी ने पेश किया था।
+mr: 2026-27 चा बिहारचा अर्थसंकल्प कोणी मांडला? | बिजेंद्र प्रसाद यादव | सम्राट चौधरी | विजय कुमार सिन्हा | तारकिशोर प्रसाद | त्यांनी अर्थमंत्री म्हणून तो 3 फेब्रुवारी 2026 रोजी मांडला. त्याआधीचा अर्थसंकल्प सम्राट चौधरी यांनी मांडला होता.
+
+9003 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, page 6
+en: Which area gets the most money in the Bihar Budget for 2026-27? | Education | Health | Rural development | Energy | School and higher education together get ₹68,216.95 crore. Rural development and health come next.
+hi: 2026-27 के बिहार बजट में सबसे ज़्यादा पैसा किस क्षेत्र को मिला है? | शिक्षा | स्वास्थ्य | ग्रामीण विकास | ऊर्जा | शिक्षा और उच्च शिक्षा को मिलाकर ₹68,216.95 करोड़ मिले हैं। इसके बाद ग्रामीण विकास और स्वास्थ्य हैं।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात सर्वात जास्त पैसा कोणत्या क्षेत्राला मिळाला आहे? | शिक्षण | आरोग्य | ग्रामीण विकास | ऊर्जा | शालेय आणि उच्च शिक्षणाला मिळून ₹68,216.95 कोटी मिळाले आहेत. त्यानंतर ग्रामीण विकास आणि आरोग्य आहेत.
+
+9004 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, page 5; Budget Highlights 2026-27
+en: In the Bihar Budget for 2026-27, the fiscal deficit is estimated at what share of the state’s GSDP? | 2.99% | 1.99% | 4.99% | 5.99% | That is ₹39,111.80 crore. It is just under the 3% limit.
+hi: 2026-27 के बिहार बजट में राजकोषीय घाटा राज्य के GSDP का कितना अनुमानित है? | 2.99% | 1.99% | 4.99% | 5.99% | यह ₹39,111.80 करोड़ है, जो 3% की सीमा से थोड़ा ही कम है।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात राजकोषीय तूट राज्याच्या GSDP च्या किती टक्के अंदाजित आहे? | 2.99% | 1.99% | 4.99% | 5.99% | ही रक्कम ₹39,111.80 कोटी आहे. ती 3% च्या मर्यादेपेक्षा किंचित कमी आहे.
+
+9005 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, page 5
+en: What does the Bihar Budget for 2026-27 estimate on the revenue account? | A surplus of ₹1,143 crore | A deficit of ₹1,143 crore | A surplus of ₹39,112 crore | A deficit of ₹39,112 crore | A revenue surplus means regular income is more than regular spending. ₹39,112 crore is the fiscal deficit.
+hi: 2026-27 के बिहार बजट में राजस्व खाते का अनुमान क्या है? | ₹1,143 करोड़ का अधिशेष | ₹1,143 करोड़ का घाटा | ₹39,112 करोड़ का अधिशेष | ₹39,112 करोड़ का घाटा | राजस्व अधिशेष का मतलब है कि नियमित आय नियमित खर्च से ज़्यादा है। ₹39,112 करोड़ राजकोषीय घाटा है।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात महसुली खात्याचा अंदाज काय आहे? | ₹1,143 कोटींची शिल्लक | ₹1,143 कोटींची तूट | ₹39,112 कोटींची शिल्लक | ₹39,112 कोटींची तूट | महसुली शिल्लक म्हणजे नियमित उत्पन्न नियमित खर्चापेक्षा जास्त आहे. ₹39,112 कोटी ही राजकोषीय तूट आहे.
+
+9006 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, pages 4 and 5
+en: In the Bihar Budget for 2026-27, which is the largest source of revenue? | Bihar’s share of central taxes | Bihar’s own taxes | Grants from the Centre | Mining and other non-tax income | The share of central taxes is ₹1,58,178 crore, more than half of the total. Bihar’s own taxes bring ₹65,800 crore.
+hi: 2026-27 के बिहार बजट में राजस्व का सबसे बड़ा स्रोत कौन-सा है? | केंद्रीय करों में बिहार का हिस्सा | बिहार के अपने कर | केंद्र से मिला अनुदान | खनन और दूसरी गैर-कर आय | केंद्रीय करों का हिस्सा ₹1,58,178 करोड़ है, यानी कुल राजस्व के आधे से ज़्यादा। बिहार के अपने करों से ₹65,800 करोड़ आते हैं।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात महसुलाचा सर्वात मोठा स्रोत कोणता आहे? | केंद्रीय करांतील बिहारचा वाटा | बिहारचे स्वतःचे कर | केंद्राकडून मिळणारे अनुदान | खाणकाम आणि इतर करेतर उत्पन्न | केंद्रीय करांतील वाटा ₹1,58,178 कोटी आहे, म्हणजे एकूण महसुलाच्या निम्म्याहून जास्त. बिहारच्या स्वतःच्या करांतून ₹65,800 कोटी येतात.
+
+9007 @ bihar @ 2027-02-02 @ Finance Minister's budget speech 2026-27, page 3
+en: About what share of the Bihar Budget for 2026-27 is capital expenditure? | 18% | 8% | 28% | 38% | It is ₹63,455.84 crore, or 18.26%. It covers building work, loan repayment and loans given.
+hi: 2026-27 के बिहार बजट में पूंजीगत व्यय का हिस्सा लगभग कितना है? | 18% | 8% | 28% | 38% | यह ₹63,455.84 करोड़ यानी 18.26% है। इसमें निर्माण कार्य, कर्ज़ की वापसी और दिए गए ऋण शामिल हैं।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात भांडवली खर्चाचा वाटा साधारण किती आहे? | 18% | 8% | 28% | 38% | तो ₹63,455.84 कोटी म्हणजे 18.26% आहे. त्यात बांधकामे, कर्जाची परतफेड आणि दिलेली कर्जे येतात.
+
+9008 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xxvii
+en: According to the Bihar Economic Survey 2025-26, how much did Bihar’s economy grow in 2024-25 at constant prices? | 8.6% | 6.5% | 9.8% | 13.1% | At current prices, which include price rises, it grew 13.1%. India grew 6.5% at constant prices.
+hi: बिहार आर्थिक सर्वेक्षण 2025-26 के अनुसार 2024-25 में स्थिर मूल्यों पर बिहार की अर्थव्यवस्था कितनी बढ़ी? | 8.6% | 6.5% | 9.8% | 13.1% | वर्तमान मूल्यों पर, जिनमें महंगाई शामिल है, वृद्धि 13.1% थी। स्थिर मूल्यों पर भारत 6.5% बढ़ा।
+mr: बिहार आर्थिक सर्वेक्षण 2025-26 नुसार 2024-25 मध्ये स्थिर किमतींनुसार बिहारची अर्थव्यवस्था किती वाढली? | 8.6% | 6.5% | 9.8% | 13.1% | चालू किमतींनुसार, ज्यात महागाई धरली जाते, वाढ 13.1% होती. स्थिर किमतींनुसार भारत 6.5% वाढला.
+
+9009 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xxvii
+en: Which district has the highest per person income in the Bihar Economic Survey 2025-26? | Patna | Begusarai | Munger | Gaya | Patna’s figure is ₹2,41,220 a year. Begusarai is second and Munger is third.
+hi: बिहार आर्थिक सर्वेक्षण 2025-26 में प्रति व्यक्ति आय किस ज़िले की सबसे ज़्यादा है? | पटना | बेगूसराय | मुंगेर | गया | पटना का आँकड़ा सालाना ₹2,41,220 है। बेगूसराय दूसरे और मुंगेर तीसरे स्थान पर है।
+mr: बिहार आर्थिक सर्वेक्षण 2025-26 मध्ये दरडोई उत्पन्न कोणत्या जिल्ह्याचे सर्वात जास्त आहे? | पाटणा | बेगूसराय | मुंगेर | गया | पाटण्याचा आकडा वर्षाला ₹2,41,220 आहे. बेगूसराय दुसऱ्या आणि मुंगेर तिसऱ्या क्रमांकावर आहे.
+
+9010 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xxvii
+en: What share of Bihar’s economy came from the tertiary (services) sector in 2024-25? | 54.8% | 18.3% | 26.8% | 40.7% | The secondary sector gave 26.8% and the primary sector 18.3%, at constant prices.
+hi: 2024-25 में बिहार की अर्थव्यवस्था में तृतीयक (सेवा) क्षेत्र का हिस्सा कितना था? | 54.8% | 18.3% | 26.8% | 40.7% | स्थिर मूल्यों पर द्वितीयक क्षेत्र का हिस्सा 26.8% और प्राथमिक क्षेत्र का 18.3% था।
+mr: 2024-25 मध्ये बिहारच्या अर्थव्यवस्थेत तृतीयक (सेवा) क्षेत्राचा वाटा किती होता? | 54.8% | 18.3% | 26.8% | 40.7% | स्थिर किमतींनुसार द्वितीयक क्षेत्राचा वाटा 26.8% आणि प्राथमिक क्षेत्राचा 18.3% होता.
+
+9011 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xxxv; budget speech 2026-27, page 2
+en: How much electricity did each person in Bihar use on average in 2024-25? | 374 units | 134 units | 203 units | 874 units | It was only 134 units in 2011-12. One unit is one kilowatt-hour.
+hi: 2024-25 में बिहार में प्रति व्यक्ति बिजली की औसत खपत कितनी थी? | 374 यूनिट | 134 यूनिट | 203 यूनिट | 874 यूनिट | 2011-12 में यह केवल 134 यूनिट थी। एक यूनिट यानी एक किलोवाट-घंटा।
+mr: 2024-25 मध्ये बिहारमध्ये दरडोई विजेचा सरासरी वापर किती होता? | 374 युनिट | 134 युनिट | 203 युनिट | 874 युनिट | 2011-12 मध्ये तो फक्त 134 युनिट होता. एक युनिट म्हणजे एक किलोवॅट-तास.
+
+9012 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xl
+en: What was Bihar’s maternal mortality ratio (deaths per 1 lakh live births) in 2021-23? | 104 | 54 | 204 | 312 | It has come down from 312 in 2004-06.
+hi: 2021-23 में बिहार का मातृ मृत्यु अनुपात (प्रति 1 लाख जीवित जन्म पर मृत्यु) कितना था? | 104 | 54 | 204 | 312 | यह 2004-06 के 312 से घटकर इतना हुआ है।
+mr: 2021-23 मध्ये बिहारचे माता मृत्यू प्रमाण (दर 1 लाख जिवंत जन्मांमागे मृत्यू) किती होते? | 104 | 54 | 204 | 312 | 2004-06 मध्ये ते 312 होते, तेथून ते इतके कमी झाले आहे.
+
+9013 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 43; Bihar Economic Survey 2025-26, page xxxiii
+en: From which airport in Bihar did passenger flights begin in September 2025? | Purnia | Darbhanga | Gaya | Raxaul | It became Bihar’s fourth working airport, after Patna, Gaya and Darbhanga.
+hi: सितंबर 2025 में बिहार के किस हवाई अड्डे से यात्री उड़ानें शुरू हुईं? | पूर्णिया | दरभंगा | गया | रक्सौल | पटना, गया और दरभंगा के बाद यह बिहार का चौथा चालू हवाई अड्डा बना।
+mr: सप्टेंबर 2025 मध्ये बिहारमधील कोणत्या विमानतळावरून प्रवासी विमानसेवा सुरू झाली? | पूर्णिया | दरभंगा | गया | रक्सौल | पाटणा, गया आणि दरभंगा यांच्यानंतर हा बिहारचा चौथा सुरू असलेला विमानतळ ठरला.
+
+9014 @ bihar @ 2027-02-02 @ Bihar Economic Survey 2025-26, page xxxviii; budget speech 2026-27, page 17
+en: How long is the first phase of the Patna Metro planned to be? | 32.5 km | 12.5 km | 22.5 km | 62.5 km | It has two corridors and 24 stations. The first trains began running in October 2025.
+hi: पटना मेट्रो के पहले चरण की तय लंबाई कितनी है? | 32.5 किमी | 12.5 किमी | 22.5 किमी | 62.5 किमी | इसमें दो कॉरिडोर और 24 स्टेशन हैं। पहली ट्रेनें अक्टूबर 2025 में चलनी शुरू हुईं।
+mr: पाटणा मेट्रोच्या पहिल्या टप्प्याची नियोजित लांबी किती आहे? | 32.5 किमी | 12.5 किमी | 22.5 किमी | 62.5 किमी | त्यात दोन मार्गिका आणि 24 स्थानके आहेत. पहिल्या गाड्या ऑक्टोबर 2025 मध्ये धावू लागल्या.
+
+9015 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 1; Bihar cabinet decision of 16 December 2025 (ETV Bharat, ThePrint)
+en: What is the first resolve of Bihar’s Saat Nischay-3 programme? | Double jobs, double income | Strong industry, strong Bihar | Better education, bright future | Respect for all, easy living | Saat Nischay means seven resolves. The third programme runs from 2025 to 2030.
+hi: बिहार के सात निश्चय-3 का पहला निश्चय कौन-सा है? | दोगुना रोजगार-दोगुनी आय | समृद्ध उद्योग-सशक्त बिहार | उन्नत शिक्षा-उज्ज्वल भविष्य | सबका सम्मान-जीवन आसान | यह कार्यक्रम 2025 से 2030 तक का है। इसका लक्ष्य राज्य की प्रति व्यक्ति आय दोगुनी करना है।
+mr: बिहारच्या सात निश्चय-3 कार्यक्रमातील पहिला निश्चय कोणता आहे? | दुप्पट रोजगार, दुप्पट उत्पन्न | समृद्ध उद्योग, सशक्त बिहार | प्रगत शिक्षण, उज्ज्वल भविष्य | सर्वांचा सन्मान, सोपे जीवन | सात निश्चय म्हणजे सात संकल्प. हा तिसरा कार्यक्रम 2025 ते 2030 साठी आहे.
+
+9016 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 15; PIB, 26 September 2025
+en: How much does a woman first receive under Bihar’s Mukhyamantri Mahila Rojgar Yojana? | ₹10,000 | ₹2,000 | ₹5,000 | ₹50,000 | It is for one woman in each family, to start her own work. Up to ₹2 lakh more can follow.
+hi: बिहार की मुख्यमंत्री महिला रोजगार योजना में महिला को पहली बार कितनी राशि मिलती है? | ₹10,000 | ₹2,000 | ₹5,000 | ₹50,000 | यह हर परिवार की एक महिला को अपना काम शुरू करने के लिए मिलती है। आगे ₹2 लाख तक और मिल सकते हैं।
+mr: बिहारच्या मुख्यमंत्री महिला रोजगार योजनेत महिलेला सुरुवातीला किती रक्कम मिळते? | ₹10,000 | ₹2,000 | ₹5,000 | ₹50,000 | ही रक्कम प्रत्येक कुटुंबातील एका महिलेला स्वतःचे काम सुरू करण्यासाठी मिळते. पुढे ₹2 लाखांपर्यंत आणखी मदत मिळू शकते.
+
+9017 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 26; Prabhat Khabar, 25 December 2026
+en: How much is Bihar’s social security pension for old people, widows and disabled people each month? | ₹1,100 | ₹400 | ₹700 | ₹2,000 | It was raised from ₹400 in June 2025.
+hi: बिहार में वृद्धों, विधवाओं और दिव्यांगों की सामाजिक सुरक्षा पेंशन हर महीने कितनी है? | ₹1,100 | ₹400 | ₹700 | ₹2,000 | जून 2025 में इसे ₹400 से बढ़ाया गया।
+mr: बिहारमध्ये वृद्ध, विधवा आणि दिव्यांग यांना दरमहा किती सामाजिक सुरक्षा पेन्शन मिळते? | ₹1,100 | ₹400 | ₹700 | ₹2,000 | जून 2025 मध्ये ती ₹400 वरून वाढवण्यात आली.
+
+9018 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 39; news reports up to December 2026
+en: Up to how many units of electricity a month are free for homes in Bihar? | 125 units | 75 units | 200 units | 300 units | It began with the July 2025 bills, under the Mukhyamantri Vidyut Sahayata Yojana.
+hi: बिहार में घरों के लिए हर महीने कितनी यूनिट तक बिजली मुफ़्त है? | 125 यूनिट | 75 यूनिट | 200 यूनिट | 300 यूनिट | यह मुख्यमंत्री विद्युत सहायता योजना के तहत जुलाई 2025 के बिल से शुरू हुआ।
+mr: बिहारमध्ये घरांसाठी दरमहा किती युनिटपर्यंत वीज मोफत आहे? | 125 युनिट | 75 युनिट | 200 युनिट | 300 युनिट | मुख्यमंत्री विद्युत सहायता योजनेत जुलै 2025 च्या बिलापासून हे सुरू झाले.
+
+9019 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 23; Bodhi Wire, 29 August 2026 (limit restored)
+en: What is the largest loan a student can get under the Bihar Student Credit Card scheme? | ₹4 lakh | ₹1 lakh | ₹6 lakh | ₹10 lakh | It is an interest-free loan for study after Class 12. A cut to ₹2 lakh in August 2026 was withdrawn within days.
+hi: बिहार स्टूडेंट क्रेडिट कार्ड योजना में छात्र को अधिकतम कितना ऋण मिल सकता है? | ₹4 लाख | ₹1 लाख | ₹6 लाख | ₹10 लाख | यह 12वीं के बाद की पढ़ाई के लिए ब्याज रहित ऋण है। अगस्त 2026 में इसे ₹2 लाख किया गया था, पर कुछ ही दिनों में यह फ़ैसला वापस ले लिया गया।
+mr: बिहार स्टुडंट क्रेडिट कार्ड योजनेत विद्यार्थ्याला जास्तीत जास्त किती कर्ज मिळू शकते? | ₹4 लाख | ₹1 लाख | ₹6 लाख | ₹10 लाख | हे 12वी नंतरच्या शिक्षणासाठी बिनव्याजी कर्ज आहे. ऑगस्ट 2026 मध्ये मर्यादा ₹2 लाख केली होती, पण काही दिवसांतच तो निर्णय मागे घेतला.
+
+9020 @ bihar @ 2027-02-02 @ Budget speech 2026-27, page 8; PRS Legislative Research
+en: The Bihar Budget for 2026-27 announced the Jannayak Karpoori Thakur Kisan Samman Nidhi. How much will it give a farmer each year? | ₹3,000 | ₹1,000 | ₹6,000 | ₹12,000 | This is on top of the ₹6,000 a year from the Centre’s PM-Kisan, so the two add up to ₹9,000.
+hi: 2026-27 के बिहार बजट में जननायक कर्पूरी ठाकुर किसान सम्मान निधि की घोषणा हुई। इससे किसान को हर साल कितने रुपये मिलेंगे? | ₹3,000 | ₹1,000 | ₹6,000 | ₹12,000 | यह केंद्र की पीएम-किसान के सालाना ₹6,000 के अलावा है, यानी दोनों मिलाकर ₹9,000।
+mr: 2026-27 च्या बिहार अर्थसंकल्पात जननायक कर्पूरी ठाकूर किसान सन्मान निधीची घोषणा झाली. त्यातून शेतकऱ्याला दरवर्षी किती रुपये मिळतील? | ₹3,000 | ₹1,000 | ₹6,000 | ₹12,000 | हे केंद्राच्या पीएम-किसानच्या वार्षिक ₹6,000 व्यतिरिक्त आहे, म्हणजे दोन्ही मिळून ₹9,000.

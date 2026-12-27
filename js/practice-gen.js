@@ -345,7 +345,7 @@
   function make(id, lang) {
     var p = id.split(':'), x = R(rng(hash(id))), o, d;
     if (p[0] === 'b') { var b = BANK[+p[1]]; if (!b) return null; d = { q: b.q, a: b.o[0], w: b.o.slice(1), s: [b.e] }; o = x.sh(b.o); return { id: id, topic: b.t, sec: b.s, q: d.q, o: o, a: o.indexOf(d.a), s: d.s }; }
-    if (p[0] === 'c') { var c = CUR[p[1]]; if (!c) return null; var l = c[lang] || c.en, ix = x.sh([0, 1, 2, 3]); return { id: id, topic: 'current', sec: 'gk', q: l[0], o: ix.map(function (j) { return l[1 + j]; }), a: ix.indexOf(0), s: [l[5]], m: c.m }; }
+    if (p[0] === 'c') { var c = CUR[p[1]]; if (!c) return null; var l = c[lang] || c.en, ix = x.sh([0, 1, 2, 3]); return { id: id, topic: c.t || 'current', sec: c.t ? 'state' : 'gk', q: l[0], o: ix.map(function (j) { return l[1 + j]; }), a: ix.indexOf(0), s: [l[5]], m: c.m }; }
     var g = G[p[0]]; if (!g) return null; d = g[hash(id + 'v') % g.length](x);
     o = d.keep || x.sh([d.a].concat(d.w)); var T = TOPICS.filter(function (t) { return t.k === p[0]; })[0];
     return { id: id, topic: p[0], sec: T.sec, q: d.q, o: o, a: o.indexOf(d.a), s: d.s, v: hash(id + 'v') % g.length, meta: d.meta };

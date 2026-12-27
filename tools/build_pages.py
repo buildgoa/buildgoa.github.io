@@ -433,7 +433,7 @@ for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'm
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'Andhra Pradesh'), ('appsc-group-2', 'andhra', 'Andhra Pradesh'), ('mppsc-sse', 'mp', 'Madhya Pradesh')):
     PRAC[_x] = ('#topic=' + _k, f'Practise {_s} questions', f'40 questions on the history, rivers, people and culture of {_s}, each with a reason, in English, हिन्दी and मराठी. Maths, reasoning and general knowledge are there too. It does not cover the full syllabus of this exam.')
-PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
+PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
@@ -459,7 +459,7 @@ for x in EX['exams']:
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
 <p class="note">{E(x['chk']) if x.get('chk') else '✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
 {patt}
-{''.join(cta('../../practice/' + z[0], '✍️ ' + z[1], z[2]) for z in (PRAC.get(x['id']), PRAC2.get(x['id'])) if z)}
+{''.join(cta('../../practice/' + z[0], '✍️ ' + z[1], z[2]) for z in (PRAC.get(x['id']), PRAC2.get(x['id']), PRAC3.get(x['id'])) if z)}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -544,6 +544,31 @@ for l, w in PW.items():
 {cta('../#current', c['go'], c['sub'])}
 <p class="pn"><a href="../">{w['all']}</a></p></article>
 {CAJ}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}current-affairs/') for q in PW])
+# a state's budget, economic survey and schemes to read (content/state-now.txt)
+STN = {'en': {'n': 'Bihar budget and schemes', 'h1': 'Bihar Budget 2026-27, Economic Survey and schemes', 'title': 'Bihar Budget 2026-27 and Economic Survey: Questions with Answers for BPSC | Vidyavana', 'desc': '{n} questions with answers on the Bihar Budget 2026-27, the Economic Survey 2025-26 and state schemes, for BPSC and other Bihar exams. Free, in English, Hindi and Marathi.',
+              'lead': 'The figures exams ask about, in one place. Try to answer first, then tap to check.', 'go': '✍️ Practise these questions', 'sub': 'The ones you miss come back until you know them.', 'b': 'Budget 2026-27', 's': 'Economic Survey 2025-26', 'y': 'Projects and schemes', 'mock': '⏱ Take the full BPSC mock test', 'gk': 'Bihar general knowledge',
+              'none': 'These questions have ended, because a new Bihar budget is due. New ones will come once we have read it.', 'note': 'Checked on {d}. The figures are from the finance minister’s budget speech, the budget highlights book and the Economic Survey, on the Bihar government’s website. We take these questions out when a new budget comes. Found a mistake? Write to'},
+       'hi': {'n': 'बिहार का बजट और योजनाएँ', 'h1': 'बिहार बजट 2026-27, आर्थिक सर्वेक्षण और योजनाएँ', 'title': 'बिहार बजट 2026-27 और आर्थिक सर्वेक्षण: BPSC के लिए प्रश्न उत्तर सहित | विद्यावन', 'desc': 'BPSC और बिहार की दूसरी परीक्षाओं के लिए बिहार बजट 2026-27, आर्थिक सर्वेक्षण 2025-26 और राज्य की योजनाओं पर {n} प्रश्न, उत्तर और छोटे कारण सहित। हिन्दी में मुफ़्त।',
+              'lead': 'परीक्षा में पूछे जाने वाले आँकड़े एक जगह। पहले खुद उत्तर सोचें, फिर छूकर जाँचें।', 'go': '✍️ इन प्रश्नों का अभ्यास करें', 'sub': 'जो छूटते हैं, वे याद होने तक लौटते हैं।', 'b': 'बजट 2026-27', 's': 'आर्थिक सर्वेक्षण 2025-26', 'y': 'परियोजनाएँ और योजनाएँ', 'mock': '⏱ पूरा BPSC मॉक टेस्ट दें', 'gk': 'बिहार सामान्य ज्ञान',
+              'none': 'नया बिहार बजट आने वाला है, इसलिए ये प्रश्न हटा दिए गए हैं। नया बजट पढ़ने के बाद नए प्रश्न आएँगे।', 'note': '{d} को जाँचा गया। आँकड़े बिहार सरकार की वेबसाइट पर वित्त मंत्री के बजट भाषण, बजट की मुख्य बातों की पुस्तिका और आर्थिक सर्वेक्षण से हैं। नया बजट आने पर हम ये प्रश्न हटा देते हैं। गलती दिखे तो लिखें:'},
+       'mr': {'n': 'बिहारचे बजेट आणि योजना', 'h1': 'बिहार अर्थसंकल्प 2026-27, आर्थिक सर्वेक्षण आणि योजना', 'title': 'बिहार अर्थसंकल्प 2026-27 आणि आर्थिक सर्वेक्षण: BPSC साठी प्रश्न उत्तरांसह | विद्यावन', 'desc': 'BPSC आणि बिहारच्या इतर परीक्षांसाठी बिहार अर्थसंकल्प 2026-27, आर्थिक सर्वेक्षण 2025-26 आणि राज्याच्या योजनांवर {n} प्रश्न, उत्तर आणि थोडक्यात कारणासह. मराठीत मोफत.',
+              'lead': 'परीक्षेत विचारले जाणारे आकडे एकाच ठिकाणी. आधी स्वतः उत्तर द्या, मग स्पर्श करून तपासा.', 'go': '✍️ या प्रश्नांचा सराव करा', 'sub': 'चुकलेले प्रश्न लक्षात राहीपर्यंत पुन्हा येतात.', 'b': 'अर्थसंकल्प 2026-27', 's': 'आर्थिक सर्वेक्षण 2025-26', 'y': 'प्रकल्प आणि योजना', 'mock': '⏱ पूर्ण BPSC मॉक टेस्ट द्या', 'gk': 'बिहार सामान्य ज्ञान',
+              'none': 'बिहारचा नवा अर्थसंकल्प येणार आहे, म्हणून हे प्रश्न काढले आहेत. तो वाचल्यावर नवे प्रश्न येतील.', 'note': '{d} रोजी तपासले. आकडे बिहार सरकारच्या संकेतस्थळावरील अर्थमंत्र्यांचे अर्थसंकल्पीय भाषण, अर्थसंकल्पाची ठळक वैशिष्ट्ये आणि आर्थिक सर्वेक्षण यांतून घेतले आहेत. नवा अर्थसंकल्प आला की आम्ही हे प्रश्न काढून टाकतो. चूक दिसल्यास लिहा:'}}
+STQ = [q for q in CA['st'] if q['t'] == 'biharnow' and q['u'] >= str(TODAY)]
+def stpart(q): return 'b' if int(q['i']) <= 9007 else 's' if int(q['i']) <= 9012 else 'y'  # 9001-9007 budget, 9008-9012 survey, then projects and schemes
+for l, w in PW.items():
+    c = STN[l]; dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; n2 = '../' * (2 if l == 'en' else 3); slug = 'bihar-budget-schemes/'
+    sec = ''.join(f'<section data-g><h2>{c[g]}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in STQ if stpart(q) == g) + '</section>' for g in 'bsy' if any(stpart(q) == g for q in STQ))
+    page(f'{pbase(l)}{slug}', c['title'], clip(c['desc'].replace('{n}', str(len(STQ)))), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}{slug}')],
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=4"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
+{plangs(l, n2, slug)}
+<p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#topic=biharnow">{c['go']}</a></div>
+{sec}
+<p id="none" class="callout"{' hidden' if STQ else ''}>{c['none']}</p>
+<p class="note">{c['note'].replace('{d}', dd)} <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a></p>
+{cta('../#mock=bpsc', c['mock'], c['sub'])}
+<p class="pn"><a href="../bihar-gk/">← {c['gk']}</a> · <a href="../">{w['all']}</a></p></article>
+{CAJ.replace('})()</script>', ";document.querySelectorAll('[data-g]').forEach(function(e){if(!e.querySelector('[data-u]'))e.remove()});if(!document.querySelector('[data-u]'))document.getElementById('none').hidden=false})()</script>")}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}{slug}') for q in PW])
 for l, w in PW.items():
     up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=4'
     def tx(t): return t if l == 'en' else t['tr'][l]
@@ -559,6 +584,7 @@ for l, w in PW.items():
 <div class="rmb"><a class="btn" href="../#topic={t['k']}">{w['go']}</a></div>
 <h2>{w['worked']}</h2>{exs}
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
+{f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
 <p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW])
     tl2 = ''.join(f'<h3>{w["sec"][c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in w['sec'])
     up = '../' * (1 if l == 'en' else 2)
@@ -567,11 +593,11 @@ for l, w in PW.items():
 <p>{w['lead']}</p>{plangs(l, up)}
 <div id="pr"><p class="note">{w['js']}</p></div>
 <h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
-<p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a></p>
+<p class="note"><a href="current-affairs/">📰 {CAW[l]['h1']} →</a><br><a href="bihar-budget-schemes/">🏛 {STN[l]['h1']} →</a></p>
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=3" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=7" defer></script>'}<script src="{up}js/practice.js?v=8" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=8" defer></script>'}<script src="{up}js/practice.js?v=9" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

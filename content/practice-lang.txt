@@ -785,6 +785,7 @@ English | अंग्रेज़ी | इंग्रजी
 General knowledge | सामान्य ज्ञान | सामान्य ज्ञान
 State general knowledge | राज्य का सामान्य ज्ञान | राज्याचे सामान्य ज्ञान
 Bihar | बिहार | बिहार
+Bihar budget and schemes | बिहार का बजट और योजनाएँ | बिहारचे बजेट आणि योजना
 Andhra Pradesh | आंध्र प्रदेश | आंध्र प्रदेश
 Madhya Pradesh | मध्य प्रदेश | मध्य प्रदेश
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
@@ -1026,9 +1027,12 @@ m बरोबर उत्तर +{1}, चूक उत्तर {2}, पर्
 = E means “not attempted”. Mark E when you skip a question, because an empty row loses marks.
 h E का मतलब है “प्रयास नहीं किया”। प्रश्न छोड़ते समय E चुनें, क्योंकि खाली पंक्ति पर अंक कटते हैं।
 m E म्हणजे “प्रयत्न केला नाही”. प्रश्न सोडताना E निवडा, कारण रिकाम्या ओळीला गुण कापले जातात.
-= The time, the marks and choice E are from BPSC’s 72nd advertisement. The subject mix follows a published count of the 71st paper. The questions are Vidyavana’s own, not past papers, and Bihar’s budget and schemes are not covered yet.
-h समय, अंक और विकल्प E के नियम BPSC के 72वें विज्ञापन से हैं। विषयों का अनुपात 71वीं परीक्षा के पेपर की प्रकाशित गिनती के अनुसार है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं, और बिहार का बजट और योजनाएँ अभी शामिल नहीं हैं।
-m वेळ, गुण आणि पर्याय E चे नियम BPSC च्या 72व्या जाहिरातीतून घेतले आहेत. विषयांचे प्रमाण 71व्या परीक्षेच्या पेपरच्या प्रकाशित मोजणीनुसार आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत, आणि बिहारचे बजेट व योजना अजून यात नाहीत.
+= The time, the marks and choice E are from BPSC’s 72nd advertisement. The subject mix follows a published count of the 71st paper. The questions are Vidyavana’s own, not past papers, and Bihar’s own monthly news is not covered yet.
+h समय, अंक और विकल्प E के नियम BPSC के 72वें विज्ञापन से हैं। विषयों का अनुपात 71वीं परीक्षा के पेपर की प्रकाशित गिनती के अनुसार है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं, और बिहार की मासिक ख़बरें अभी शामिल नहीं हैं।
+m वेळ, गुण आणि पर्याय E चे नियम BPSC च्या 72व्या जाहिरातीतून घेतले आहेत. विषयांचे प्रमाण 71व्या परीक्षेच्या पेपरच्या प्रकाशित मोजणीनुसार आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत, आणि बिहारच्या मासिक बातम्या अजून यात नाहीत.
+= The figures are from the state’s own budget papers and economic survey. When a new budget comes, we take these questions out.
+h ये आँकड़े राज्य के अपने बजट दस्तावेज़ों और आर्थिक सर्वेक्षण से हैं। नया बजट आने पर हम ये प्रश्न हटा देते हैं।
+m हे आकडे राज्याच्या स्वतःच्या अर्थसंकल्पाच्या कागदपत्रांतून आणि आर्थिक सर्वेक्षणातून घेतले आहेत. नवा अर्थसंकल्प आला की आम्ही हे प्रश्न काढून टाकतो.
 = Not attempted
 h प्रयास नहीं किया
 m प्रयत्न केला नाही
