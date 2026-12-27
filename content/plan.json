@@ -17,6 +17,11 @@
   "langpap": ["the language paper", "भाषा का पेपर", "भाषेचा पेपर"],
   "innov": ["innovation and entrepreneurship", "नवाचार और उद्यमिता", "नवोपक्रम आणि उद्योजकता"],
   "ndam": ["the NDA maths paper", "NDA का गणित का पेपर", "NDA चा गणिताचा पेपर"],
+  "tetl2": ["the Marathi or Konkani paper", "मराठी या कोंकणी का पेपर", "मराठी किंवा कोंकणी पेपर"],
+  "tetpas": ["reading passages in English", "अंग्रेज़ी के पठित गद्यांश और कविता", "इंग्रजी उतारे आणि कविता"],
+  "tetevs": ["the facts part of Environmental Studies", "पर्यावरण अध्ययन का तथ्य वाला भाग", "परिसर अभ्यासाचा माहितीचा भाग"],
+  "tet2": ["Paper 2: teaching science and social studies", "पेपर 2: विज्ञान और सामाजिक अध्ययन पढ़ाना", "पेपर 2: विज्ञान आणि सामाजिक अभ्यास शिकवणे"],
+  "tetlang": ["the two language papers", "दोनों भाषाओं के पेपर", "दोन्ही भाषांचे पेपर"],
   "subj": ["the subject papers you choose", "आपके चुने हुए विषयों के पेपर", "तुम्ही निवडलेल्या विषयांचे पेपर"]
  },
  "exams": {
@@ -43,6 +48,8 @@
   "capf-ac": {"t": "maths reasoning gk*4 current", "g": "gsdeep essay"},
   "upsc-cse": {"t": "maths reasoning gk*4 current", "g": "gsdeep descr"},
   "cmat": {"t": "maths reasoning english gk current", "g": "innov"},
+  "gtet": {"t": "cddev*3 cdlearn*3 cdeval*2 cdincl pedlang*3 pedmath*3 pedevs*3 simplify numbers area grammar*2", "k": "tetped", "g": "tetl2 tetpas tetevs tet2", "days": true},
+  "ctet": {"t": "cddev*3 cdlearn*3 cdeval*2 cdincl*2 pedlang*3 pedmath*3 pedevs*3 simplify numbers area", "k": "tetcdp", "g": "tetlang tetevs tet2"},
   "cuet-ug": {"t": "maths reasoning gk current", "g": "subj"},
   "bpsc-72": {"t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current", "k": "bpsc", "g": "bihnews gsdeep"},
   "mppsc-sse": {"t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current", "g": "statebud gsdeep"},

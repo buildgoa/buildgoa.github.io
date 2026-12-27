@@ -784,6 +784,14 @@ Reasoning | तर्कशक्ति | बुद्धिमत्ता च�
 English | अंग्रेज़ी | इंग्रजी
 General knowledge | सामान्य ज्ञान | सामान्य ज्ञान
 State general knowledge | राज्य का सामान्य ज्ञान | राज्याचे सामान्य ज्ञान
+Teaching (TET) | शिक्षण (TET) | अध्यापन (TET)
+Child development | बाल विकास | बालविकास
+How children learn | बच्चे कैसे सीखते हैं | मुले कशी शिकतात
+Curriculum and evaluation | पाठ्यचर्या और मूल्यांकन | अभ्यासक्रम आणि मूल्यमापन
+Inclusive education | समावेशी शिक्षा | समावेशक शिक्षण
+Teaching English and languages | अंग्रेज़ी और भाषाएँ पढ़ाना | इंग्रजी आणि भाषा शिकवणे
+Teaching maths | गणित पढ़ाना | गणित शिकवणे
+Teaching Environmental Studies | पर्यावरण अध्ययन पढ़ाना | परिसर अभ्यास शिकवणे
 Bihar | बिहार | बिहार
 Bihar budget and schemes | बिहार का बजट और योजनाएँ | बिहारचे बजेट आणि योजना
 Andhra Pradesh | आंध्र प्रदेश | आंध्र प्रदेश
@@ -1009,6 +1017,21 @@ m वार दर 7 दिवसांनी पुन्हा येतो, �
 h लीप वर्ष में फ़रवरी 29 दिन की होती है।
 m लीप वर्षात फेब्रुवारीत 29 दिवस असतात.
 @ui
+= TET Paper 1: the teaching half
+h TET पेपर 1: शिक्षण वाला आधा भाग
+m TET पेपर 1: अध्यापनाचा अर्धा भाग
+= TET Child Development mock
+h TET बाल विकास मॉक
+m TET बालविकास मॉक
+= Child Development follows the split in Goa’s GTET syllabus: 10, 10, 7 and 3 questions. Teaching English, maths and Environmental Studies have 15 each, as in Paper 1. The second language, the reading passages and the subject questions are not in this mock. The questions are Vidyavana’s own, not past papers.
+h बाल विकास का बँटवारा गोवा के GTET पाठ्यक्रम जैसा है: 10, 10, 7 और 3 प्रश्न। अंग्रेज़ी, गणित और पर्यावरण अध्ययन पढ़ाने के 15-15 प्रश्न हैं, जैसे पेपर 1 में। दूसरी भाषा, गद्यांश और विषय के प्रश्न इस मॉक में नहीं हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m बालविकासाची विभागणी गोव्याच्या GTET अभ्यासक्रमाप्रमाणे आहे: 10, 10, 7 आणि 3 प्रश्न. इंग्रजी, गणित आणि परिसर अभ्यास शिकवण्याचे प्रत्येकी 15 प्रश्न आहेत, जसे पेपर 1 मध्ये. दुसरी भाषा, उतारे आणि विषयाचे प्रश्न या मॉकमध्ये नाहीत. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= Paper 1 and Paper 2 both have 30 questions on Child Development and Pedagogy. This mock follows the split in Goa’s GTET syllabus. The questions are Vidyavana’s own, not past papers.
+h पेपर 1 और पेपर 2 दोनों में बाल विकास और शिक्षण के 30 प्रश्न होते हैं। यह मॉक गोवा के GTET पाठ्यक्रम के बँटवारे पर है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m पेपर 1 आणि पेपर 2 दोन्हींमध्ये बालविकास आणि अध्यापनाचे 30 प्रश्न असतात. हा मॉक गोव्याच्या GTET अभ्यासक्रमातील विभागणीप्रमाणे आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= These questions are in English for now, like the GTET paper.
+h ये प्रश्न अभी अंग्रेज़ी में हैं, जैसे GTET का पेपर होता है।
+m हे प्रश्न सध्या इंग्रजीत आहेत, जसा GTET चा पेपर असतो.
 = ⚔️ Challenge a friend
 h ⚔️ दोस्त को चुनौती दें
 m ⚔️ मित्राला आव्हान द्या

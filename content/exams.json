@@ -1127,6 +1127,79 @@
    "v": false
   },
   {
+   "id": "gtet",
+   "n": "GTET January 2027 (Goa Teacher Eligibility Test)",
+   "by": "Goa Board of Secondary and Higher Secondary Education",
+   "cat": "teach",
+   "st": "Goa",
+   "for": "People who want to teach Classes 1 to 8 in Goa. The certificate is valid for life.",
+   "url": "https://www.gbshse.in/",
+   "src": "Goa Board circular 97 of 21 December 2026 (new dates), circular 95 of 17 December 2026 (last date) and the GTET January 2027 information bulletin",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply (extended)",
+     "d": "2026-12-31"
+    },
+    {
+     "k": "notice",
+     "t": "Fingerprint registration (biometric), on one of three days",
+     "ds": [
+      "2027-01-19",
+      "2027-01-20",
+      "2027-01-21"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Paper 1 (Classes 1 to 5)",
+     "d": "2027-01-23"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2 (Classes 6 to 8)",
+     "d": "2027-01-24"
+    }
+   ],
+   "note": "The exam was first set for 9 and 10 January and has been postponed. Ignore the older dates. You need the admit card and a photo ID on the fingerprint day and on the exam day.",
+   "pat": {
+    "h": "Paper 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "English",
+      30,
+      30
+     ],
+     [
+      "Marathi or Konkani",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "x": "To pass you need 60% (90 marks) in the general category, and 55% (83 marks) for SC, ST, OBC and differently abled candidates. In each subject of Paper 1 except Child Development, half the questions are about how to teach it. In Paper 2, Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.",
+    "ok": true,
+    "src": "GTET January 2027 information bulletin"
+   },
+   "v": true
+  },
+  {
    "id": "ctet",
    "n": "CTET 2027",
    "by": "Central Board of Secondary Education (CBSE)",

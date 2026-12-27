@@ -429,11 +429,12 @@ def ev_when(e):
 PRAC = {'rrb-ntpc-ug': ('#mock=rrb', 'Take a mock in this exam’s pattern', '100 questions in 90 minutes, with a report of your weak topics.'), 'ssc-gd': ('#mock=sscgd', 'Take a mock in this exam’s pattern', '80 questions in 60 minutes, with a report of your weak topics.')}
 for _x, _m, _n in (('ssc-cgl', 'ssctier', 60), ('ssc-chsl', 'ssctier', 60), ('sbi-clerk', 'bank', 60), ('ibps-clerk', 'bank', 60), ('rrb-group-d', 'groupd', 90)):
     PRAC[_x] = ('#mock=' + _m, 'Take a mock in this exam’s pattern', f'100 questions in {_n} minutes, with a report of your weak topics.')
-for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'maths, reasoning and English', 'nabard-grade-a': 'maths, reasoning and English', 'rbi-grade-a': 'maths, reasoning and English', 'rbi-grade-b': 'maths, reasoning and English', 'afcat-1': 'maths, reasoning, English and general knowledge', 'mppsc-sse': 'maths, reasoning and general knowledge', 'uppsc-pcs': 'maths, reasoning and general knowledge', 'mpsc-rajyaseva': 'maths, reasoning and general knowledge', 'wbcs': 'maths, reasoning and general knowledge', 'tnpsc-group-1': 'maths, reasoning and general knowledge', 'tnpsc-group-4': 'maths, reasoning and general knowledge', 'rpsc-ras': 'maths, reasoning and general knowledge', 'kpsc-kas': 'maths, reasoning and general knowledge', 'gpsc-class-1-2': 'maths, reasoning and general knowledge', 'appsc-group-1': 'maths, reasoning and general knowledge', 'appsc-group-2': 'maths, reasoning and general knowledge', 'opsc-ocs': 'maths, reasoning and general knowledge', 'tgpsc-group-1': 'maths, reasoning and general knowledge', 'upsc-cse': 'the maths and reasoning of the CSAT paper, and basic general knowledge', 'nda-cds-1': 'English and general knowledge', 'nda-cds-2': 'English and general knowledge', 'cmat': 'maths, reasoning, English and general knowledge', 'capf-ac': 'maths, reasoning and general knowledge', 'ssc-mts': 'maths, reasoning, English and general knowledge', 'ssc-cpo': 'maths, reasoning, English and general knowledge', 'sbi-po': 'maths, reasoning and English', 'ibps-po': 'maths, reasoning and English', 'rrb-alp': 'maths, reasoning, science and general knowledge', 'ctet': 'the maths part', 'cuet-ug': 'the general aptitude test', 'bpsc-72': 'general knowledge, maths and reasoning'}.items():
+for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'maths, reasoning and English', 'nabard-grade-a': 'maths, reasoning and English', 'rbi-grade-a': 'maths, reasoning and English', 'rbi-grade-b': 'maths, reasoning and English', 'afcat-1': 'maths, reasoning, English and general knowledge', 'mppsc-sse': 'maths, reasoning and general knowledge', 'uppsc-pcs': 'maths, reasoning and general knowledge', 'mpsc-rajyaseva': 'maths, reasoning and general knowledge', 'wbcs': 'maths, reasoning and general knowledge', 'tnpsc-group-1': 'maths, reasoning and general knowledge', 'tnpsc-group-4': 'maths, reasoning and general knowledge', 'rpsc-ras': 'maths, reasoning and general knowledge', 'kpsc-kas': 'maths, reasoning and general knowledge', 'gpsc-class-1-2': 'maths, reasoning and general knowledge', 'appsc-group-1': 'maths, reasoning and general knowledge', 'appsc-group-2': 'maths, reasoning and general knowledge', 'opsc-ocs': 'maths, reasoning and general knowledge', 'tgpsc-group-1': 'maths, reasoning and general knowledge', 'upsc-cse': 'the maths and reasoning of the CSAT paper, and basic general knowledge', 'nda-cds-1': 'English and general knowledge', 'nda-cds-2': 'English and general knowledge', 'cmat': 'maths, reasoning, English and general knowledge', 'capf-ac': 'maths, reasoning and general knowledge', 'ssc-mts': 'maths, reasoning, English and general knowledge', 'ssc-cpo': 'maths, reasoning, English and general knowledge', 'sbi-po': 'maths, reasoning and English', 'ibps-po': 'maths, reasoning and English', 'rrb-alp': 'maths, reasoning, science and general knowledge', 'cuet-ug': 'the general aptitude test', 'bpsc-72': 'general knowledge, maths and reasoning'}.items():
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'Andhra Pradesh'), ('appsc-group-2', 'andhra', 'Andhra Pradesh'), ('mppsc-sse', 'mp', 'Madhya Pradesh')):
     PRAC[_x] = ('#topic=' + _k, f'Practise {_s} questions', f'40 questions on the history, rivers, people and culture of {_s}, each with a reason, in English, हिन्दी and मराठी. Maths, reasoning and general knowledge are there too. It does not cover the full syllabus of this exam.')
-PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
+PRAC['gtet'] = ('#mock=tetped', 'Take the teaching-half mock', '75 questions in 75 minutes: Child Development, and how to teach English, maths and Environmental Studies. These make up a large part of Paper 1. Each answer comes with a reason.'); PRAC['ctet'] = ('#mock=tetcdp', 'Take a Child Development mock', '30 questions in 30 minutes, each with a reason. Practice on teaching languages, maths and Environmental Studies is there too. It does not cover the full syllabus of this exam.')
+PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC4 = [('#topic=cddev', 'Child development'), ('#topic=cdlearn', 'How children learn'), ('#topic=cdeval', 'Curriculum and evaluation'), ('#topic=cdincl', 'Inclusive education'), ('#topic=pedlang', 'Teaching English'), ('#topic=pedmath', 'Teaching maths'), ('#topic=pedevs', 'Teaching EVS')]; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
@@ -444,7 +445,7 @@ for x in EX['exams']:
     p = PLN0['exams'].get(x['id'])
     if not p: continue
     ee = [e for e in x['ev'] if e['k'] == 'exam' and (p.get('mains') or not re.search(r'mains|phase 2', e['t'], re.I))]
-    PLX.append({k: v for k, v in {'i': x['id'], 'n': x['n'], 'd': sorted(ev_first(e) for e in ee if (e.get('d') or e.get('ds')) and not e.get('w')), 's': next((ev_days(e) for e in ee if len(ev_days(e)) > 1), []), 'm': next((e['m'] for e in ee if e.get('m')), ''), 't': p['t'].split(), 'k': p.get('k', ''), 'g': p['g'].split()}.items() if v or k in 'dg'})
+    PLX.append({k: v for k, v in {'i': x['id'], 'n': x['n'], 'd': sorted(ev_first(e) for e in ee if (e.get('d') or e.get('ds')) and not e.get('w')), 's': next((ev_days(e) for e in ee if len(ev_days(e)) > 1), [e['d'] for e in ee] if p.get('days') else []), 'm': next((e['m'] for e in ee if e.get('m')), ''), 't': p['t'].split(), 'k': p.get('k', ''), 'g': p['g'].split()}.items() if v or k in 'dg'})
 assert len(PLX) == len(PLN0['exams']) and all(g in PLN0['gaps'] for x in PLX for g in x['g']), 'content/plan.json does not match exams.json'
 json.dump({'x': PLX, 'g': PLN0['gaps']}, open('data/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 PLI = {x['i'] for x in PLX}
@@ -472,6 +473,7 @@ for x in EX['exams']:
 {cta('../../practice/#plan=' + x['id'], '📅 What should I do today?', 'Get a short practice list for each day, based on the days left to this exam and your weak topics. It also tells you what we do not cover. Free, no sign-in.') if x['id'] in PLI else ''}
 {cta('../../practice/' + PRAC[x['id']][0], '✍️ ' + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
 {'<p><b>More practice for this exam:</b> ' + ' · '.join(f'<a href="../../practice/{z[0]}">{E(z[1])}</a>' for z in (PRAC2.get(x['id']), PRAC3.get(x['id'])) if z) + '</p>' if x['id'] in PRAC2 else ''}
+{'<p><b>Practise one part:</b> ' + ' · '.join(f'<a href="../../practice/{a}">{b}</a>' for a, b in PRAC4) + '</p>' if x['id'] in ('gtet', 'ctet') else ''}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -501,7 +503,7 @@ PP = json.load(open('data/practice-pages.json', encoding='utf-8'))
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
 # every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
 PW = {
- 'en': {'sec': {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge', 'state': 'State general knowledge'}, 'crumb': 'Exam practice', 'home': 'Home', 'ex': 'Example', 'show': 'Show the answer', 'ans': 'Answer', 'rem': 'Remember', 'go': '✍️ Practise this topic', 'worked': 'Worked examples', 'try': '✍️ Now try it yourself',
+ 'en': {'sec': {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge', 'state': 'State general knowledge', 'teach': 'Teaching (TET)'}, 'crumb': 'Exam practice', 'home': 'Home', 'ex': 'Example', 'show': 'Show the answer', 'ans': 'Answer', 'rem': 'Remember', 'go': '✍️ Practise this topic', 'worked': 'Worked examples', 'try': '✍️ Now try it yourself',
    'sub1': 'Unlimited new questions. The ones you miss come back later, until you have them.', 'sub2': 'The ones you miss come back later, until you have them.', 'all': 'All practice',
    'tt': lambda n: f'{n}: Practice Questions with Steps | Vidyavana', 'td': lambda n, made: f"Free {n.lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.'),
    'title': 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana', 'desc': 'Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.',
@@ -584,20 +586,21 @@ for l, w in PW.items():
 for l, w in PW.items():
     up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=5'
     def tx(t): return t if l == 'en' else t['tr'][l]
-    for i, t in enumerate(PP):
+    QP = PP if l == 'en' else [t for t in PP if t['sec'] != 'teach']  # the teaching questions are in English only for now
+    for i, t in enumerate(QP):
         made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
         exs = ''.join(f"""<div class="pq"><div class="pqh"><span>{w['ex']} {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>{w['show']}</summary><p>{w['ans']}: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(x['ex']))
-        pv, nx2 = PP[i - 1], PP[(i + 1) % len(PP)]
+        pv, nx2 = QP[i - 1], QP[(i + 1) % len(QP)]
         page(f"{pbase(l)}{t['slug']}/", w['tt'](n), clip(w['td'](n, made)),
              [(w['home'], ''), (w['crumb'], pbase(l)), (n, f"{pbase(l)}{t['slug']}/")],
              f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec'][t['sec']]}</p><h1>{E(n)}</h1>
-{plangs(l, up, t['slug'] + '/')}
+{plangs(l, up, t['slug'] + '/') if t['sec'] != 'teach' else ''}
 {f'<div class="callout"><p><b>{w["rem"]}</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in x['tips']) + '</ul></div>' if x['tips'] else ''}
 <div class="rmb"><a class="btn" href="../#topic={t['k']}">{w['go']}</a></div>
 <h2>{w['worked']}</h2>{exs}
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
 {f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
-<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW])
+<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW] if t['sec'] != 'teach' else None)
     tl2 = ''.join(f'<h3>{w["sec"][c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in w['sec'])
     up = '../' * (1 if l == 'en' else 2)
     page(pbase(l), w['title'], clip(w['desc']), [(w['home'], ''), (w['crumb'], pbase(l))],
@@ -609,7 +612,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=9" defer></script>'}<script src="{up}js/practice.js?v=10" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=11" defer></script>'}<script src="{up}js/practice.js?v=12" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
