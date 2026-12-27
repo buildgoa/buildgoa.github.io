@@ -22,3 +22,6 @@
 - [About us](https://vidyavanagurukul.in/about.html)
 - [For schools and colleges](https://vidyavanagurukul.in/institutions.html)
 - [Contact](https://vidyavanagurukul.in/contact.html)
+
+## Exam Desk
+- https://vidyavanagurukul.in/exams/ : free 2027 exam calendar (UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC, state exams) with last dates and exam dates checked against official notices, phone reminders and calendar files.

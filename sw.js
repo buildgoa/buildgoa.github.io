@@ -19,8 +19,11 @@ self.addEventListener('fetch', e => {
 
 // Phone reminders: the push carries no content; the phone asks Vidyavana what to show, then shows it.
 const VV_PUSH = 'https://vidya.vidyavana.workers.dev/push/msg';
+// this phone's id (the same hash the server uses), so an alert meant only for it (an exam it follows) can be found
+const myId = () => self.registration.pushManager.getSubscription().then(s => s ? crypto.subtle.digest('SHA-256', new TextEncoder().encode(s.endpoint)) : null)
+  .then(h => h ? [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 32) : '').catch(() => '');
 self.addEventListener('push', e => {
-  e.waitUntil(fetch(VV_PUSH, { cache: 'no-store' }).then(r => r.json()).catch(() => ({ title: 'Vidyavana', body: 'Something new is waiting for you on Vidyavana.', url: '/' }))
+  e.waitUntil(myId().then(id => fetch(VV_PUSH + (id ? '?id=' + id : ''), { cache: 'no-store' })).then(r => r.json()).catch(() => ({ title: 'Vidyavana', body: 'Something new is waiting for you on Vidyavana.', url: '/' }))
     .then(m => self.registration.showNotification(m.title || 'Vidyavana', { body: m.body || '', icon: '/img/icon-any-192.png?v=2', badge: '/img/badge-96.png', tag: m.tag || 'vv', data: { url: m.url || '/' } })));
 });
 self.addEventListener('notificationclick', e => {

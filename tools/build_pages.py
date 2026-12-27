@@ -2,7 +2,7 @@
 """Builds the public library pages (Gita, subjects, stories) from content/*.json
 so search engines can read every lesson and story. Run from the repo root:
     python3 tools/build_pages.py
-It rewrites /library, /gita, /subjects, /stories, /festivals and sitemap.xml.
+It rewrites /library, /gita, /subjects, /stories, /festivals, /exams and sitemap.xml.
 (Festival dates come from data/festivals.json: run node tools/festdates.js first, once a year.)"""
 import json, re, os, html, shutil, datetime
 from urllib.parse import quote
@@ -89,14 +89,14 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
-<link rel="stylesheet" href="{up}library/lib.css?v=4">
+<link rel="stylesheet" href="{up}library/lib.css?v=5">
 <link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=3" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}exams/">Exams</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
@@ -117,7 +117,7 @@ def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
 URLS = []
-for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi']:
+for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi', 'exams']:
     if os.path.isdir(d):
         for x in os.listdir(d):
             p = os.path.join(d, x)
@@ -345,7 +345,7 @@ for i, (k, v) in enumerate(upcoming):
 {EXTRA.get(k, "")}
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../#vina">Ask Vina, the free Vidyavana AI ✨</a></p>
-<script src="../../js/greet.js?v=5" defer></script><script src="../../js/remind.js?v=1" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}};VVRemind.mount(document.getElementById('remind'))}})</script>
+<script src="../../js/greet.js?v=5" defer></script><script src="../../js/remind.js?v=2" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}};VVRemind.mount(document.getElementById('remind'))}})</script>
 <p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)
@@ -401,6 +401,62 @@ page('tithi/', 'What Is a Tithi? All 16 Tithis Explained | Vidyavana',
 <h2>The tithis</h2><ul class="links">{tl}</ul>
 {cta("../#panchang-calendar", "📅 See today’s tithi", "The panchang calendar shows the tithi of every day, with its start and end time, for your own town.")}
 <p><a href="../festivals/">See all festival dates →</a></p></article>""", kind='CollectionPage')
+
+
+# ================= Exam Desk (content/exams.json; dates from official calendars and notices) =================
+EX = json.load(open('content/exams.json', encoding='utf-8'))
+EXCHK = datetime.date.fromisoformat(EX['checked'])
+def ev_days(e): return e.get('ds') or ([e['d']] if e.get('d') else [])
+def ev_first(e): return (ev_days(e) or [e['m'] + '-01'])[0]
+def mfmt(m): x = datetime.date.fromisoformat(m + '-01'); return x.strftime('%B %Y')
+def ev_when(e):
+    ds = ev_days(e)
+    if not ds: return 'Expected in ' + mfmt(e['m'])
+    if len(ds) == 1: return dfmt(ds[0])
+    a, b = datetime.date.fromisoformat(ds[0]), datetime.date.fromisoformat(ds[-1])
+    span = (b - a).days + 1 == len(ds)
+    if span and a.month == b.month: return f'{a.day} to {b.day} {b.strftime("%B %Y")}'
+    if a.month == b.month: return ', '.join(str(datetime.date.fromisoformat(d).day) for d in ds[:-1]) + ' and ' + str(b.day) + ' ' + b.strftime('%B %Y')
+    return f'{a.strftime("%d %b").lstrip("0")} to {b.strftime("%d %b %Y").lstrip("0")} ({len(ds)} days)'
+KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
+# compact copy for the reminder server and the pages' scripts
+json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev']]} for x in EX['exams']],
+          open('data/exams.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+EXJS = '<script src="../../js/exams.js?v=1" defer></script>'
+for x in EX['exams']:
+    rows = ''.join(f'<tr data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{KI[e["k"]]} {E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
+    first = x['ev'][0]
+    title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'
+    desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. Checked against the official source. {x["for"]}')
+    body = f"""<article class="lesson exam">
+<p class="eyebrow">Exam Desk · {E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}</p>
+<h1>{E(x['n'])}</h1>
+<p class="lead">{E(x['for'])}</p>
+<div class="callout"><p class="xnext" data-id="{x['id']}"><b>{KI[first['k']]} {E(first['t'])}: {E(ev_when(first))}</b></p>
+<div class="rmb"><a class="btn" href="{E(x['url'])}" target="_blank" rel="noopener">Official website ↗</a><div id="xremind" data-id="{x['id']}" data-name="{E(x['n'])}"></div></div></div>
+<h2>Important dates</h2>
+<div class="tw"><table class="xt"><thead><tr><th>What</th><th>When</th></tr></thead><tbody>{rows}</tbody></table></div>
+{f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
+<p class="note">Conducted by {E(x['by'])}. Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')} against: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
+{cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
+<p class="pn"><a href="../">← All exams</a></p>
+</article>{EXJS}"""
+    page(f'exams/{x["id"]}/', title, desc, [('Home', ''), ('Exam Desk', 'exams/'), (x['n'], f'exams/{x["id"]}/')], body)
+# the list, soonest first
+def nxt(x): return min(ev_first(e) for e in x['ev'])
+cards = ''.join(f"""<a class="xc" href="{x['id']}/" data-cat="{x['cat']}" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'>
+<span class="xcat">{E(EX['cats'][x['cat']])}{(' · ' + E(x['st'])) if x.get('st') else ''}</span><b>{E(x['n'])}</b><span class="xnx">{KI[x['ev'][0]['k']]} {E(x['ev'][0]['t'])}: {E(ev_when(x['ev'][0]))}</span></a>""" for x in sorted(EX['exams'], key=nxt))
+chips = '<button type="button" data-c="" aria-pressed="true">All</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{E(v)}</button>' for k, v in EX['cats'].items())
+page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana',
+     clip('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams. Checked against official notices, with phone reminders.'),
+     [('Home', ''), ('Exam Desk', 'exams/')],
+     f"""<article class="lesson exam"><p class="eyebrow">Exam Desk · free</p><h1>Exam calendar 2027</h1>
+<p class="lead">Last dates to apply and exam dates, checked against each exam body’s official calendar or notice. Tap an exam for every date, the official website and a reminder on your phone.</p>
+<div class="xchips" role="group" aria-label="Show">{chips}</div>
+<div class="xlist" id="xlist">{cards}</div>
+<p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
+{cta("../#vina", "✨ Make a study plan with Vina", "Vina, the free Vidyavana AI, plans your days to the exam, sets practice questions and solves doubts from a photo.")}
+</article>{EXJS.replace('../../', '../')}""", kind='CollectionPage')
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

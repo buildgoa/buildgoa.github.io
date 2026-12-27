@@ -11,13 +11,14 @@
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
   async function save(want) {
     if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
-    var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(), any = want.vrat || want.riddle || want.fest;
+    var ex = []; try { ex = JSON.parse(localStorage.getItem('vv2-exams')) || []; } catch (e) {}
+    var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(), any = want.vrat || want.riddle || want.fest || ex.length;
     if (any) {
       if (Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') throw new Error('perm');
       if (!sub) { var k = (await (await fetch(PUSH + 'key')).json()).key; sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64k(k) }); }
     }
     if (sub) {
-      var r = await fetch(PUSH + 'sub', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ endpoint: sub.endpoint }, want)) });
+      var r = await fetch(PUSH + 'sub', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ endpoint: sub.endpoint }, want, { exams: ex })) });
       if (!r.ok) throw new Error('save');
       if (!any) await sub.unsubscribe().catch(function () {});
     }

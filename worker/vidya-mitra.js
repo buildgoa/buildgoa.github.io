@@ -389,6 +389,8 @@ async function pushRoutes(path, req, env, h) {
   const g = { ...h, 'Access-Control-Allow-Origin': '*' };
   if (path === '/push/key') return json({ key: (await vapid(env)).pub }, 200, g);
   if (path === '/push/msg') { // what the phone shows when woken
+    const me = new URL(req.url).searchParams.get('id') || '';
+    if (/^[0-9a-f]{32}$/.test(me)) { const own = await env.VM.get('m:' + me, 'json'); if (own) { await env.VM.delete('m:' + me); return json(own, 200, g); } } // an exam alert meant for this phone only
     const m = await env.VM.get('push:msg', 'json');
     return json(m && Date.now() - m.at < 18 * 3600e3 ? m : { title: 'Vidyavana', body: 'Something new is waiting for you on Vidyavana.', url: '/' }, 200, g);
   }
@@ -398,17 +400,53 @@ async function pushRoutes(path, req, env, h) {
   const id = 's:' + hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ep))).slice(0, 32);
   if (path === '/push/unsub') { await env.VM.delete(id); return json({ ok: true }, 200, h); }
   if (path === '/push/sub') {
-    const p = (b.vrat ? 'v' : '') + (b.riddle ? 'r' : '') + (b.fest ? 'f' : '');
+    const x = (Array.isArray(b.exams) ? b.exams : []).map(String).filter(v => /^[a-z0-9-]{1,32}$/.test(v)).slice(0, 20).join(',');
+    const p = (b.vrat ? 'v' : '') + (b.riddle ? 'r' : '') + (b.fest ? 'f' : '') + (x ? 'x' : '');
     if (!p) { await env.VM.delete(id); return json({ ok: true, off: true }, 200, h); }
-    await env.VM.put(id, '1', { metadata: { e: ep, p } });
+    await env.VM.put(id, '1', { metadata: x ? { e: ep, p, x } : { e: ep, p } });
     return json({ ok: true }, 200, h);
   }
   return json({ error: 'Not found.' }, 404, h);
 }
 // The cron runs every 5 minutes in two windows. Each run sends to up to 40 phones and remembers where it stopped,
 // so the free plan's limit on outgoing requests is never crossed.
+// Exam alerts (Exam Desk): each phone gets its own message, kept at m:<id> until the phone reads it.
+// 3 days before and the evening before each last date to apply, and the evening before each exam day.
+async function examCron(env, dIST) {
+  const jk = `job:x:${dIST}`; let job = await env.VM.get(jk, 'json');
+  if (job && job.done) return;
+  if (!job) {
+    let ex = []; try { ex = await (await fetch(SITE + '/data/exams.json', { cf: { cacheTtl: 3600 } })).json(); } catch (e) {}
+    const add = n => new Date(Date.parse(dIST) + n * 86400e3).toISOString().slice(0, 10), t1 = add(1), t3 = add(3), al = {};
+    for (const x of ex) for (const e of x.ev || []) {
+      const ds = e.ds || (e.d ? [e.d] : []); if (!ds.length) continue;
+      const first = ds[0], apply = e.k === 'apply';
+      let title = '';
+      if (apply && first === t3) title = '📝 3 days left: ' + x.n;
+      else if (apply && first === t1) title = '📝 Tomorrow is the last date: ' + x.n;
+      else if (e.k === 'exam' && ds.includes(t1)) title = '✍️ Tomorrow: ' + x.n + (ds.length > 1 ? ' (' + e.t + ')' : '');
+      if (title && !al[x.id]) al[x.id] = { title, body: apply ? 'Apply on the official website before the last date. Tap for every date and the link.' : (ds.length > 1 ? 'If your exam day is tomorrow, keep your admit card and ID ready. All the best! 🙏' : 'Keep your admit card and ID ready. All the best! 🙏'), url: '/exams/' + x.id + '/', tag: 'exam-' + x.id };
+    }
+    if (!Object.keys(al).length) { await env.VM.put(jk, JSON.stringify({ done: true }), { expirationTtl: 3 * 86400 }); return; }
+    job = { al, cursor: null, sent: 0 };
+  }
+  const list = await env.VM.list({ prefix: 's:', cursor: job.cursor || undefined, limit: 30 });
+  const dead = [];
+  await Promise.all(list.keys.filter(k => k.metadata && k.metadata.x).map(async k => {
+    const hit = String(k.metadata.x).split(',').find(v => job.al[v]); if (!hit) return;
+    try {
+      await env.VM.put('m:' + k.name.slice(2), JSON.stringify(job.al[hit]), { expirationTtl: 86400 });
+      const r = await fetch(k.metadata.e, { method: 'POST', headers: { Authorization: await vapidAuth(env, k.metadata.e), TTL: '36000', Urgency: 'normal', 'Content-Length': '0' } });
+      if (r.status === 404 || r.status === 410) dead.push(k.name); else if (r.ok) job.sent++;
+    } catch (e) {}
+  }));
+  await Promise.all(dead.map(n => env.VM.delete(n)));
+  job.cursor = list.list_complete ? null : list.cursor; job.done = list.list_complete;
+  await env.VM.put(jk, JSON.stringify(job), { expirationTtl: 3 * 86400 });
+}
 async function pushCron(env) {
   const nowIST = new Date(Date.now() + 5.5 * 3600e3), hr = nowIST.getUTCHours(), dIST = nowIST.toISOString().slice(0, 10);
+  if (hr >= 18 && hr < 20) { const vj = await env.VM.get(`job:v:${dIST}`, 'json'); if (vj && vj.done) return examCron(env, dIST); } // after the evening key-day/festival run
   const slot = hr >= 7 && hr < 9 ? 'r' : hr >= 17 && hr < 20 ? 'v' : '';
   if (!slot) return;
   const jk = `job:${slot}:${dIST}`; let job = await env.VM.get(jk, 'json');
