@@ -522,3 +522,124 @@ static | Where were the first Asian Games held, in 1951? | New Delhi | Tokyo | M
 static | The Durand Cup is linked with which sport? | Football | Hockey | Cricket | Badminton | It is Asia’s oldest football tournament and began in 1888.
 static | The Thomas Cup is linked with which sport? | Badminton | Tennis | Table tennis | Golf | It is for men’s teams. The Uber Cup is for women’s teams.
 static | National Sports Day (29 August) marks the birthday of | Major Dhyan Chand | Milkha Singh | P. T. Usha | Sachin Tendulkar | He was a great hockey player.
+@state
+bihar | Kunwar Singh, who led the 1857 revolt in Bihar, was the zamindar of | Jagdishpur | Dumraon | Hathua | Tekari | Jagdishpur is now in Bhojpur district.
+bihar | Which farmer persuaded Gandhiji to come to Champaran? | Raj Kumar Shukla | Sahajanand Saraswati | Brajkishore Prasad | Yadunandan Sharma | He met Gandhiji at the Lucknow Congress of 1916.
+bihar | Under the tinkathia system in Champaran, how much land did a farmer have to give to indigo? | 3 kathas in every 20 | 3 kathas in every 10 | 5 kathas in every 20 | 10 kathas in every 20 | The Champaran Satyagraha of 1917 helped to end it.
+bihar | Who founded the Bihar Provincial Kisan Sabha in 1929? | Swami Sahajanand Saraswati | Jayaprakash Narayan | Karpoori Thakur | Raj Kumar Shukla | In 1936 he also became the first president of the All India Kisan Sabha.
+bihar | Which Buddhist council was held at Pataliputra in Ashoka’s time? | The third | The first | The second | The fourth | The first was at Rajgir and the second at Vaishali.
+bihar | Where was the first Buddhist council held? | Rajgir | Vaishali | Pataliputra | Bodh Gaya | It met soon after the Buddha’s death.
+bihar | Where did Lord Mahavira attain nirvana, according to tradition? | Pawapuri | Vaishali | Rajgir | Parasnath | The Jal Mandir stands there in a lotus tank.
+bihar | The founding of Nalanda Mahavihara is credited to which Gupta ruler? | Kumaragupta I | Samudragupta | Chandragupta I | Skandagupta | His name on seals found there is Shakraditya.
+bihar | Who founded Vikramashila Mahavihara? | Dharmapala | Harsha | Gopala | Kumaragupta I | He was a Pala king. Its ruins are in Bhagalpur district.
+bihar | Ashoka’s inscriptions say he gave some of the Barabar caves to which sect? | Ajivikas | Jains | Shaivas | Vaishnavas | They are the oldest surviving rock-cut caves in India.
+bihar | Where is the tomb of Sher Shah Suri? | Sasaram | Patna | Delhi | Rohtasgarh | It stands in the middle of a lake.
+bihar | Which Sikh Guru was born in Patna? | Guru Gobind Singh | Guru Nanak | Guru Arjan | Guru Tegh Bahadur | Takht Sri Patna Sahib marks the place.
+bihar | The Sufi saint Sharfuddin Yahya Maneri belonged to which order? | Firdausi | Chishti | Qadiri | Naqshbandi | His tomb is at Bihar Sharif.
+bihar | In which year was the province of Bihar and Orissa separated from Bengal? | 1912 | 1905 | 1920 | 1936 | Bihar Diwas on 22 March marks the event.
+bihar | In which year did Orissa become a province separate from Bihar? | 1936 | 1912 | 1947 | 1950 | Odisha Day is celebrated on 1 April.
+bihar | Who was the first Premier of Bihar province, in 1937? | Mohammad Yunus | Shri Krishna Sinha | Anugrah Narayan Sinha | Sachchidananda Sinha | He governed for about three months. Shri Krishna Sinha came after him.
+bihar | Who was the first Chief Minister of Bihar after independence? | Shri Krishna Sinha | Anugrah Narayan Sinha | Binodanand Jha | Karpoori Thakur | He held the office until his death in 1961.
+bihar | Who presided over the Congress session at Gaya in 1922? | C. R. Das | Motilal Nehru | Rajendra Prasad | Maulana Azad | Soon after it, he and Motilal Nehru formed the Swaraj Party.
+bihar | From which jail did Jayaprakash Narayan escape during the Quit India Movement? | Hazaribagh | Buxar | Bhagalpur | Gaya | He then helped to run the movement in secret.
+bihar | How many young men does the Martyrs’ Memorial in front of the Patna Secretariat honour? | Seven | Three | Five | Eleven | It remembers students who died in the Quit India Movement of 1942.
+bihar | Who wrote the poem “Sarfaroshi ki Tamanna”? | Bismil Azimabadi | Ram Prasad Bismil | Ramdhari Singh Dinkar | Muhammad Iqbal | He was from Patna. Ram Prasad Bismil made the poem famous.
+bihar | Which book won Ramdhari Singh Dinkar the Jnanpith Award? | Urvashi | Rashmirathi | Kurukshetra | Hunkar | He was born at Simaria in Begusarai district.
+bihar | Who wrote the novel “Maila Anchal”? | Phanishwar Nath Renu | Nagarjun | Premchand | Rahul Sankrityayan | It came out in 1954 and is about village life. Renu was born in the old Purnia district.
+bihar | The poet Vidyapati is best known for his songs in which language? | Maithili | Bhojpuri | Magahi | Awadhi | Many of them are about Radha and Krishna.
+bihar | Bhikhari Thakur, who created the play “Bidesiya”, wrote in | Bhojpuri | Maithili | Magahi | Angika | He is often called the Shakespeare of Bhojpuri.
+bihar | Why was the Golghar in Patna built, in 1786? | To store grain | To hold prisoners | To watch the stars | To keep weapons | It was meant to prevent famine. John Garstin designed it.
+bihar | Patna was once named Azimabad after which Mughal prince? | Azim-us-Shan | Shah Shuja | Dara Shikoh | Prince Parviz | He was a grandson of Aurangzeb.
+bihar | Where does the Karmanasa river rise? | Kaimur district | Gaya district | Nalanda district | Munger district | It forms part of the border with Uttar Pradesh and joins the Ganga.
+bihar | Which two streams join near Gaya to form the Falgu river? | Lilajan and Mohana | Son and Punpun | Kosi and Kamla | Gandak and Bagmati | Hindus offer pind daan on its banks at Gaya.
+bihar | The Sonpur cattle fair is held where the Ganga meets which river? | Gandak | Kosi | Son | Bagmati | It is held around Kartik Purnima in November.
+bihar | In which district is Kanwar Lake, Bihar’s first Ramsar site? | Begusarai | Darbhanga | Purnia | Vaishali | It became a Ramsar site in 2020.
+bihar | In which district is the Valmiki Tiger Reserve? | West Champaran | Kaimur | Jamui | Araria | It lies along the border with Nepal.
+bihar | The Vikramshila sanctuary on the Ganga in Bhagalpur protects which animal? | Gangetic dolphin | Gharial | Swamp deer | One-horned rhinoceros | It covers the river from Sultanganj to Kahalgaon.
+bihar | The Bhimbandh sanctuary, known for its hot springs, is in which district? | Munger | Rohtas | Gaya | Banka | It lies in the Kharagpur hills.
+bihar | Large deposits of gold ore have been reported in which district of Bihar? | Jamui | Gaya | Bhagalpur | Aurangabad | The district also has mica and iron ore.
+bihar | Which site in Bihar became a UNESCO World Heritage Site in 2016? | Nalanda Mahavihara | Mahabodhi Temple | Vikramashila | Rohtasgarh Fort | The Mahabodhi Temple at Bodh Gaya was listed in 2002.
+bihar | Manjusha art comes from which part of Bihar? | Bhagalpur | Darbhanga | Gaya | Champaran | It tells the folk story of Bihula and Bishahari.
+bihar | Dashrath Manjhi, the “Mountain Man”, cut a road through a hill in which district? | Gaya | Nawada | Rohtas | Munger | He worked alone for 22 years with a hammer and chisel.
+bihar | Bihar’s oil refinery was built with Soviet help at | Barauni | Hajipur | Gaya | Bhagalpur | It is in Begusarai district and opened in 1964.
+bihar | What was Sher Shah Suri’s name when he was a boy? | Farid | Salim | Khurram | Nasir | He got the title Sher Khan after he killed a tiger.
+andhra | The great Buddhist stupa of Amaravati stood near the bank of which river? | Krishna | Godavari | Penna | Tungabhadra | Many of its carved stones are now in museums in Chennai and London.
+andhra | The collection of Prakrit poems “Gatha Saptasati” is traditionally linked with which Satavahana king? | Hala | Simuka | Satakarni I | Yajna Sri Satakarni | Most of its short poems are about love and village life.
+andhra | The Nasik inscription of Gautami Balashri praises the deeds of her son, | Gautamiputra Satakarni | Simuka | Hala | Rudradaman | He was the best-known Satavahana king.
+andhra | Vijayapuri, near Nagarjunakonda, was the capital of the | Andhra Ikshvakus | Satavahanas | Eastern Chalukyas | Reddis | They ruled after the Satavahanas, in the 3rd and 4th centuries.
+andhra | Who founded the Eastern Chalukya kingdom of Vengi? | Kubja Vishnuvardhana | Pulakeshin II | Rajaraja Narendra | Vijayaditya III | He was the brother of Pulakeshin II.
+andhra | Who began the Telugu translation of the Mahabharata? | Nannaya | Tikkana | Yerrapragada | Srinatha | He worked at the court of Rajaraja Narendra. Tikkana and Yerrapragada finished it.
+andhra | Which poet of the Telugu Mahabharata translated the largest part of it? | Tikkana | Nannaya | Yerrapragada | Potana | He translated 15 of the 18 books.
+andhra | Kondavidu was the capital of which kingdom? | Reddi kingdom | Eastern Ganga kingdom | Ikshvaku kingdom | Pallava kingdom | Prolaya Vema Reddi had founded it with his capital at Addanki.
+andhra | Krishnadevaraya wrote “Amuktamalyada” in which language? | Telugu | Kannada | Sanskrit | Tamil | It tells the story of Goda Devi, also called Andal.
+andhra | Who was called “Andhra Kavita Pitamaha”, the grandfather of Telugu poetry? | Allasani Peddana | Tenali Ramakrishna | Nandi Thimmana | Dhurjati | He was one of the eight poets, the Ashtadiggajas, of Krishnadevaraya’s court.
+andhra | The Veerabhadra temple at Lepakshi, with its hanging pillar, was built under which empire? | Vijayanagara | Chola | Kakatiya | Pallava | A huge Nandi carved from one stone sits near it.
+andhra | Annamacharya wrote his songs in praise of | Lord Venkateswara | Lord Shiva | Lord Narasimha of Ahobilam | Goddess Durga | He was born at Tallapaka in the 15th century.
+andhra | Who ceded Rayalaseema, the “Ceded Districts”, to the British in 1800? | The Nizam of Hyderabad | Tipu Sultan | The Marathas | The Nawab of Arcot | The Nizam gave them up in a treaty with the East India Company.
+andhra | What is Sir Arthur Cotton remembered for in Andhra? | The Dowleswaram barrage on the Godavari | The first Telugu dictionary | The Rampa rebellion | The first Telugu novel | It turned the Godavari delta into rich farmland.
+andhra | Which Englishman is known for his Telugu dictionaries and for saving Vemana’s poems? | C. P. Brown | Arthur Cotton | Thomas Munro | Colin Mackenzie | He was an officer of the East India Company.
+andhra | Who led the Rampa rebellion of 1922 to 1924? | Alluri Sitarama Raju | Tanguturi Prakasam | Potti Sreeramulu | Duggirala Gopalakrishnayya | Forest people rose with him against the Madras Forest Act.
+andhra | Who led the Chirala-Perala movement? | Duggirala Gopalakrishnayya | Alluri Sitarama Raju | Konda Venkatappayya | Pattabhi Sitaramayya | People left the town rather than pay new municipal taxes.
+andhra | Which social reformer of Andhra worked for widow remarriage and wrote “Rajasekhara Charitramu”? | Kandukuri Veeresalingam | Gurajada Apparao | Gidugu Ramamurthy | Raghupathi Venkataratnam Naidu | The book is often called the first Telugu novel.
+andhra | Who wrote the play “Kanyasulkam”? | Gurajada Apparao | Kandukuri Veeresalingam | Chilakamarti Lakshmi Narasimham | Sri Sri | It attacks the custom of selling young girls in marriage.
+andhra | Telugu Language Day, 29 August, marks the birthday of | Gidugu Venkata Ramamurthy | Gurajada Apparao | C. P. Brown | Nannaya | He wanted Telugu books to use everyday language.
+andhra | Whose fast unto death in 1952 led to a separate Andhra State? | Potti Sreeramulu | Tanguturi Prakasam | Bulusu Sambamurti | N. G. Ranga | He died after 58 days.
+andhra | When was Andhra State formed out of Madras State? | 1 October 1953 | 1 November 1956 | 15 August 1947 | 26 January 1950 | It was joined with Telangana in 1956 to form Andhra Pradesh.
+andhra | What was the capital of Andhra State from 1953 to 1956? | Kurnool | Guntur | Vijayawada | Visakhapatnam | The High Court was at Guntur.
+andhra | Who was the first Chief Minister of Andhra State in 1953? | Tanguturi Prakasam | Neelam Sanjiva Reddy | Bezawada Gopala Reddy | Kasu Brahmananda Reddy | He is remembered as “Andhra Kesari”, the lion of Andhra.
+andhra | Who was the first Chief Minister of Andhra Pradesh in 1956? | Neelam Sanjiva Reddy | Tanguturi Prakasam | Damodaram Sanjivayya | N. T. Rama Rao | He later became President of India.
+andhra | The Sribagh Pact of 1937 was between leaders of coastal Andhra and | Rayalaseema | Telangana | Madras city | Odisha | It dealt with Rayalaseema’s fears about joining an Andhra province.
+andhra | Where does the Penna river rise? | Nandi Hills, Karnataka | Nallamala Hills | Trimbakeshwar | Mahabaleshwar | It reaches the Bay of Bengal near Nellore.
+andhra | Kolleru, a large freshwater lake, lies between the deltas of the | Krishna and Godavari | Krishna and Penna | Godavari and Vamsadhara | Penna and Palar | It is a bird sanctuary and a Ramsar site.
+andhra | Which island separates Pulicat Lake from the Bay of Bengal? | Sriharikota | Diviseema | Hope Island | Rameswaram | India’s main rocket launch centre is there.
+andhra | The gorge at Gandikota was cut by which river? | Penna | Krishna | Godavari | Tungabhadra | It is in the old Kadapa district and is called the Grand Canyon of India.
+andhra | The Srisailam dam and temple are in which hills? | Nallamala | Seshachalam | Palkonda | Horsley | The dam is on the Krishna river.
+andhra | The Polavaram project is on which river? | Godavari | Krishna | Penna | Vamsadhara | It is a national project.
+andhra | Mangampeta is known for its huge deposit of | Barytes | Bauxite | Gold | Manganese | Barytes is used in drilling for oil.
+andhra | Tummalapalle in the old Kadapa district is known for its mine of | Uranium | Diamond | Copper | Coal | India’s nuclear plants need this mineral.
+andhra | The Coringa Wildlife Sanctuary near Kakinada is known for its | Mangrove forest | Sal forest | Grassland | Pine forest | It lies in the Godavari delta.
+andhra | Red sanders, a costly tree, grows naturally in the | Seshachalam Hills | Aravalli Hills | Nilgiri Hills | Satpura Hills | It is found only in the south of the Eastern Ghats, and trade in it is controlled.
+andhra | In which style of kalamkari does the artist draw freehand with a pen? | Srikalahasti | Machilipatnam | Pochampally | Venkatagiri | The Machilipatnam style uses carved wooden blocks.
+andhra | Kondapalli in Andhra Pradesh is known for its | Wooden toys | Brass lamps | Silk saris | Leather puppets | They are carved from a soft wood called Tella Poniki.
+andhra | The Kohinoor diamond is thought to have come from which mine? | Kollur | Panna | Wajrakarur | Hutti | It was on the bank of the Krishna river.
+andhra | Who shaped Kuchipudi into a dance-drama form in the 17th century? | Siddhendra Yogi | Kshetrayya | Annamacharya | Tyagaraja | The dance is named after the village of Kuchipudi.
+mp | Which river, besides the Narmada, rises near Amarkantak? | Son | Tapti | Betwa | Chambal | The Son joins the Ganga. The Narmada flows west to the Arabian Sea.
+mp | What is the highest point in Madhya Pradesh? | Dhupgarh | Janapav | Amarkantak | Asirgarh | It is near Pachmarhi in the Satpura range.
+mp | The Dhuandhar Falls at Bhedaghat are on which river? | Narmada | Chambal | Son | Betwa | Bhedaghat, near Jabalpur, is also known for its marble rocks.
+mp | Where does the Tapti river rise? | Multai | Janapav | Amarkantak | Pachmarhi | Multai is in Betul district.
+mp | Ujjain stands on the bank of which river? | Shipra | Chambal | Betwa | Tapti | The Simhastha Kumbh is held there every 12 years.
+mp | The Chambal rises from which hill near Mhow? | Janapav | Dhupgarh | Amarkantak | Maikal | It joins the Yamuna in Uttar Pradesh.
+mp | On which river is the Gandhi Sagar dam? | Chambal | Narmada | Betwa | Son | It is in Mandsaur district.
+mp | On which river is the Bansagar dam? | Son | Narmada | Chambal | Tapti | It is in Shahdol district.
+mp | What is the state animal of Madhya Pradesh? | Barasingha (swamp deer) | Tiger | Chital | Blackbuck | Kanha National Park saved its hard-ground barasingha from dying out.
+mp | In which district is Bandhavgarh National Park? | Umaria | Mandla | Seoni | Panna | The park takes its name from an old fort.
+mp | Cheetahs from Namibia were released in 2022 in which national park? | Kuno | Kanha | Panna | Satpura | The cheetah had been declared extinct in India in 1952.
+mp | The National Chambal Sanctuary was set up mainly to protect the | Gharial | Tiger | Great Indian bustard | Black bear | It also shelters river dolphins and turtles.
+mp | Who discovered the Bhimbetka rock shelters in 1957? | V. S. Wakankar | John Marshall | Alexander Cunningham | R. D. Banerji | They are in Raisen district.
+mp | In which district is the Great Stupa of Sanchi? | Raisen | Vidisha | Bhopal | Sehore | Ashoka had it built in the 3rd century BCE.
+mp | The Heliodorus pillar at Besnagar honours which god? | Vasudeva | Shiva | Surya | Brahma | A Greek envoy put it up near Vidisha around 113 BCE.
+mp | The Udayagiri caves near Vidisha are known for a large carving of | Vishnu as Varaha | Buddha teaching | Mahavira standing | Shiva as Nataraja | They were cut in the Gupta period.
+mp | The ruins of the Bharhut stupa were found in which district? | Satna | Raisen | Sagar | Dhar | Many of its carvings are in the Indian Museum, Kolkata.
+mp | Eran in Sagar district has an early stone record of which custom? | Sati | Child marriage | Slavery | Dowry | The inscription is dated 510 CE.
+mp | Which was the capital of the Paramara king Bhoja? | Dhar | Mandu | Ujjain | Gwalior | He is also linked with the Shiva temple at Bhojpur.
+mp | The Jahaz Mahal, or Ship Palace, is at | Mandu | Orchha | Gwalior | Chanderi | Sultan Ghiyas-ud-din built it in the 15th century.
+mp | Who built the Man Mandir palace in Gwalior Fort? | Raja Man Singh Tomar | Raja Man Singh of Amber | Madho Rao Scindia | Raja Bhoja | He ruled Gwalior from 1486 to 1516.
+mp | Where is the tomb of the singer Tansen? | Gwalior | Agra | Fatehpur Sikri | Maihar | It is near the tomb of Muhammad Ghaus. A music festival is held there every December.
+mp | Rani Durgavati, who died fighting Akbar’s army in 1564, ruled | Gondwana (Garha) | Malwa | Jhansi | Indore | The Mughal general was Asaf Khan.
+mp | Rani Avantibai, who fought the British in 1857–58, was the queen of | Ramgarh | Jhansi | Orchha | Indore | Ramgarh is now in Dindori district.
+mp | From where did Ahilyabai Holkar rule her kingdom? | Maheshwar | Indore | Dewas | Ujjain | It stands on the Narmada and is known for Maheshwari saris.
+mp | Where did Rani Lakshmibai of Jhansi die in 1858? | Gwalior | Jhansi | Kalpi | Kanpur | She fell fighting British cavalry at Kotah-ki-Serai.
+mp | Tantya Bhil, called the “Robin Hood of India”, belonged to which region? | Nimar | Baghelkhand | Bundelkhand | Mahakoshal | He robbed the rich and helped the poor for many years.
+mp | The Flag (Jhanda) Satyagraha of 1923 took place in Nagpur and in which city of today’s Madhya Pradesh? | Jabalpur | Bhopal | Indore | Gwalior | People carried the national flag where the British had banned it.
+mp | Chandra Shekhar Azad was born at | Bhabhra | Mhow | Maihar | Ratlam | It is in Alirajpur district.
+mp | Dr B. R. Ambedkar was born in 1891 at | Mhow | Satara | Nagpur | Ratnagiri | The town is near Indore and is now called Dr Ambedkar Nagar.
+mp | Who was the first Chief Minister of Madhya Pradesh in 1956? | Ravishankar Shukla | Kailash Nath Katju | Dwarka Prasad Mishra | Bhagwantrao Mandloi | The state was formed on 1 November 1956.
+mp | The Bharia tribe lives in the deep valley of Patalkot in which district? | Chhindwara | Mandla | Jhabua | Balaghat | The valley is known for its medicinal plants.
+mp | The Bhagoria festival, held just before Holi, belongs mainly to the | Bhils | Gonds | Baigas | Korkus | It is held in the Jhabua and Alirajpur region.
+mp | Malanjkhand in Balaghat district is known for its mine of | Copper | Diamond | Coal | Bauxite | It is one of the largest copper mines in India.
+mp | Which district of Madhya Pradesh is known for its diamond mine? | Panna | Balaghat | Singrauli | Betul | It is run by the government company NMDC at Majhgawan.
+mp | Nepanagar is known for making | Newsprint | Cement | Bank notes | Railway coaches | Its mill opened in 1956.
+mp | In which town did Mumtaz Mahal die in 1631? | Burhanpur | Mandu | Gwalior | Agra | Her body was first buried there and later moved to the Taj Mahal.
+mp | Orchha, once the capital of the Bundela kings, is on which river? | Betwa | Narmada | Chambal | Shipra | Its Ram Raja Temple honours Rama as a king.
+mp | Bagh print, a block print on cloth, comes from which district? | Dhar | Bhopal | Rewa | Chhatarpur | It is named after the village of Bagh.
+mp | Which musician founded the Maihar gharana? | Allauddin Khan | Tansen | Bhimsen Joshi | Kumar Gandharva | Ravi Shankar was one of his pupils.

@@ -12,9 +12,10 @@
   document.querySelectorAll('.plangs a').forEach(function (a) { a.addEventListener('click', function () { pref(a.lang); }); });
   function make(id) { var q = G.make(id); return TR && !EN ? TR.q(q) : q; }
   function L(s) { return TR ? TR.ui(s) : s; }
-  var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20 };
-  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy', computer: 'Computers', 'static': 'Firsts, world bodies and sport', current: 'Current affairs' };
-  var TOP = G.topics.map(function (t) { return { k: t.k, s: t.sec, n: t.n, tips: t.tips }; }).concat(Object.keys(BT).map(function (k, i) { return { k: k, s: i < 6 ? 'english' : 'gk', n: BT[k] }; }));
+  var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge', state: 'State general knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20, state: 20 };
+  var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy', computer: 'Computers', 'static': 'Firsts, world bodies and sport', current: 'Current affairs' }, ST = { bihar: 'Bihar', andhra: 'Andhra Pradesh', mp: 'Madhya Pradesh' }; // state questions stay out of the mocks and Today’s 10
+  Object.keys(ST).forEach(function (k) { BT[k] = ST[k]; });
+  var TOP = G.topics.map(function (t) { return { k: t.k, s: t.sec, n: t.n, tips: t.tips }; }).concat(Object.keys(BT).map(function (k, i) { return { k: k, s: i < 6 ? 'english' : ST[k] ? 'state' : 'gk', n: BT[k] }; }));
   // subject mix of the general awareness part: average of published RRB NTPC CBT-1 (2025) shift reviews, scaled to 40
   var RMIX = { current: 10, science: 8, history: 5, polity: 5, geography: 4, computer: 4, 'static': 2, economy: 1, culture: 1 };
   var MOCK = {
@@ -57,7 +58,7 @@
   }
   function due() { var t = today(); return Object.keys(D.mis).filter(function (id) { return D.mis[id].due <= t && G.make(id); }); }
   function smartIds() { // due mistakes, then weak and new topics, mixed
-    var o = mix(due()).slice(0, 5), w = { weak: 4, 'new': 2, fair: 2, strong: 1 }, bag = []; TOP.forEach(function (t) { for (var i = 0; i < w[level(t.k)]; i++) bag.push(t.k); });
+    var o = mix(due()).slice(0, 5), w = { weak: 4, 'new': 2, fair: 2, strong: 1 }, bag = []; TOP.forEach(function (t) { if (t.s === 'state' && !D.top[t.k]) return; for (var i = 0; i < w[level(t.k)]; i++) bag.push(t.k); }); // a state only once they have practised it
     while (o.length < 10) { var id = topicIds(bag[rnd(bag.length)], 1)[0]; if (id && o.indexOf(id) < 0) o.push(id); } return mix(o);
   }
 
@@ -112,7 +113,7 @@
   /* ---------- practice: answer, then see why ---------- */
   function start(title, ids, mode, k) { run = { title: title, ids: ids, mode: mode, k: k, i: 0, log: [] }; stat('practice-' + mode); ask(); }
   function steps(q) { return q.s.map(function (s) { return '<li>' + s + '</li>'; }).join(''); }
-  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span>' + (q.m ? '<span class="nt">📰 ' + month(q.m, 1) + '</span>' : '<span>' + SEC[q.sec] + '</span>') + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
+  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span>' + (q.m ? '<span class="nt">📰 ' + month(q.m, 1) + '</span>' : '<span>' + (ST[q.topic] || SEC[q.sec]) + '</span>') + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
   function ask() {
     var q = make(run.ids[run.i]), t0 = Date.now(), n = run.ids.length, done = false;
     show('<div class="ptop"><button class="pback" data-x="1">✕ Stop</button><b>' + esc(run.title) + '</b></div><div class="pbar"><i style="width:' + run.i / n * 100 + '%"></i></div>' + qhtml(q, run.i, n, '<span class="pt" aria-hidden="true">0:00</span>') +
@@ -195,7 +196,7 @@
   function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
   app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
   function json(r) { if (!r.ok) throw 0; return r.json(); }
-  Promise.all([fetch('/data/practice-bank.json?v=2').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
+  Promise.all([fetch('/data/practice-bank.json?v=3').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
     var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
     BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); G.current(CUR); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
