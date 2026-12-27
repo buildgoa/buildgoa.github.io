@@ -222,7 +222,7 @@
     ['Pointing to a photo, {a} (a man) says, “She is the daughter of my grandfather’s only son.” {a}’s grandfather here is his father’s father.', 'How is the girl related to {a}?', 'Sister', ['Cousin', 'Daughter', 'Aunt'], 'His grandfather’s only son is his own father. His father’s daughter is his sister.']];
   G.relations = [function (x) {
     var t = x.p(REL), l = x.sh(['A', 'B', 'C', 'D', 'P', 'Q', 'R', 'S', 'M', 'N', 'K', 'L']), f = function (s) { return s.replace(/\{(\w)\}/g, function (_, c) { return l['abcd'.indexOf(c)]; }); };
-    return { q: f(t[0]) + '<br>' + f(t[1]), a: t[2], w: t[3], s: [f(t[4]), 'Answer: <b>' + t[2] + '</b>. Drawing a small family tree makes these quick.'] };
+    return { q: f(t[0]) + '<br>' + f(t[1]), a: t[2], w: t[3], s: [f(t[4]), 'Answer: <b>' + t[2] + '</b>. Drawing a small family tree makes these quick.'], meta: { r: REL.indexOf(t), l: l, o: [t[2]].concat(t[3]) } };
   }];
   var CP = ['North', 'East', 'South', 'West'];
   G.direction = [function (x) {
@@ -350,6 +350,6 @@
   }
   // "same kind, new numbers": the next seed that uses the same question pattern
   function similar(id) { var p = id.split(':'); if (p[0] === 'b') return id; var v = hash(id + 'v') % G[p[0]].length, s = +p[1] + 1; while (hash(p[0] + ':' + s + 'v') % G[p[0]].length !== v) s++; return p[0] + ':' + s; }
-  var api = { make: make, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, holds: holds };
+  var api = { make: make, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, src: function (i) { return BANK[i]; }, holds: holds };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VVGen = api;
 })(typeof window !== 'undefined' ? window : this);

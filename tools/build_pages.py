@@ -53,14 +53,14 @@ def clip(t, n=155):
     t = re.sub(r'\s+', ' ', t).strip()
     return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
-def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jpg?v=3', extra_ld=None):
+def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jpg?v=3', extra_ld=None, lang='en', alts=None):
     """Write one page. path like 'gita/chapter-2/' (directory, gets index.html)."""
     url = B + path
     depth = path.count('/')
     up = '../' * depth
     bl = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": B + p} for i, (n, p) in enumerate(crumbs)]}
-    main = {"@type": kind, "headline": title[:110], "name": title, "description": desc, "url": url, "inLanguage": "en",
+    main = {"@type": kind, "headline": title[:110], "name": title, "description": desc, "url": url, "inLanguage": lang,
             "image": B + image.split('?')[0], "dateModified": TODAY,
             "author": {"@type": "Organization", "name": "Vidyavana Online Gurukul", "url": B},
             "publisher": {"@type": "Organization", "name": "Vidyavana Online Gurukul", "url": B,
@@ -73,36 +73,41 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
     cr = ' <span aria-hidden="true">›</span> '.join(
         (f'<a href="{up}{p}">{E(n)}</a>' if i < len(crumbs) - 1 else f'<span aria-current="page">{E(n)}</span>')
         for i, (n, p) in enumerate(crumbs))
+    W = lambda w: NAVW.get(lang, {}).get(w, w)
+    alt = ''.join(f'<link rel="alternate" hreflang="{l}" href="{B}{a}">\n' for l, a in (alts or [])) + (f'<link rel="alternate" hreflang="x-default" href="{B}{alts[0][1]}">\n' if alts else '')
+    tiro = {'hi': 'Tiro Devanagari Hindi', 'mr': 'Tiro Devanagari Marathi'}.get(lang)
+    fam = f"&family={tiro.replace(' ', '+')}" if tiro else ''
+    sty = f'<style>h1,h2,h3,.brand{{font-family:"{tiro}",Marcellus,serif}}</style>\n' if tiro else ''
     doc = f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Vidyavana Online Gurukul">
+{alt}<meta property="og:type" content="article"><meta property="og:site_name" content="Vidyavana Online Gurukul">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{B}{image}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f2a22">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit{fam}&display=swap">
 <link rel="stylesheet" href="{up}library/lib.css?v=5">
-<link rel="stylesheet" href="{up}css/watermark.css?v=1">
+{sty}<link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=3" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
-<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">Library</a><a href="{up}gita/">Gita</a><a href="{up}subjects/">Subjects</a><a href="{up}stories/">Stories</a><a href="{up}festivals/">Festivals</a><a href="{up}tithi/">Tithis</a><a href="{up}exams/">Exams</a><a href="{up}practice/">Practice</a><a href="{up}#vina">✨ Ask Vina</a><a class="app" href="{up}">Open the app</a></nav></div></header>
+<header class="top"><div class="w"><a class="brand" href="{up}"><img src="{up}img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><nav aria-label="Main"><a href="{up}library/">{W("Library")}</a><a href="{up}gita/">{W("Gita")}</a><a href="{up}subjects/">{W("Subjects")}</a><a href="{up}stories/">{W("Stories")}</a><a href="{up}festivals/">{W("Festivals")}</a><a href="{up}tithi/">{W("Tithis")}</a><a href="{up}exams/">{W("Exams")}</a><a href="{up}practice/{"" if lang == "en" else lang + "/"}">{W("Practice")}</a><a href="{up}#vina">{W("✨ Ask Vina")}</a><a class="app" href="{up}">{W("Open the app")}</a></nav></div></header>
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
-<p class="share"><a class="wa" href="https://wa.me/?text={quote(title.split(' | ')[0] + chr(10) + url + '?utm_source=share')}" target="_blank" rel="noopener">Share on WhatsApp</a></p>
+<p class="share"><a class="wa" href="https://wa.me/?text={quote(title.split(' | ')[0] + chr(10) + url + '?utm_source=share')}" target="_blank" rel="noopener">{W("Share on WhatsApp")}</a></p>
 </main>
-<footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">Home</a><i class="d"> · </i><a href="{up}library/">Library</a><i class="d"> · </i><a href="{up}about.html">About us</a><i class="d"> · </i><a href="{up}institutions.html">For schools</a><i class="d"> · </i><a href="{up}privacy.html">Privacy notice</a><i class="d"> · </i><a href="{up}terms.html">Terms of use</a><i class="d"> · </i><a href="{up}refund.html">Refunds</a><i class="d"> · </i><a href="{up}contact.html">Contact us</a></p><p class="small">Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
+<footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">{W("Home")}</a><i class="d"> · </i><a href="{up}library/">{W("Library")}</a><i class="d"> · </i><a href="{up}about.html">{W("About us")}</a><i class="d"> · </i><a href="{up}institutions.html">{W("For schools")}</a><i class="d"> · </i><a href="{up}privacy.html">{W("Privacy notice")}</a><i class="d"> · </i><a href="{up}terms.html">{W("Terms of use")}</a><i class="d"> · </i><a href="{up}refund.html">{W("Refunds")}</a><i class="d"> · </i><a href="{up}contact.html">{W("Contact us")}</a></p><p class="small">Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p></div></footer>
 </body>
 </html>
 '''
@@ -116,6 +121,8 @@ def cta(href, text, sub=''):
 def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
+NAVW = {'hi': {'Library': 'पुस्तकालय', 'Gita': 'गीता', 'Subjects': 'विषय', 'Stories': 'कथाएँ', 'Festivals': 'त्योहार', 'Tithis': 'तिथि', 'Exams': 'परीक्षाएँ', 'Practice': 'अभ्यास', '✨ Ask Vina': '✨ वीणा से पूछें', 'Open the app': 'ऐप खोलें', 'Share on WhatsApp': 'WhatsApp पर भेजें', 'Home': 'मुखपृष्ठ', 'About us': 'हमारे बारे में', 'For schools': 'विद्यालयों के लिए', 'Privacy notice': 'निजता सूचना', 'Terms of use': 'उपयोग की शर्तें', 'Refunds': 'धन वापसी', 'Contact us': 'संपर्क करें'},
+        'mr': {'Library': 'ग्रंथालय', 'Gita': 'गीता', 'Subjects': 'विषय', 'Stories': 'कथा', 'Festivals': 'सण', 'Tithis': 'तिथी', 'Exams': 'परीक्षा', 'Practice': 'सराव', '✨ Ask Vina': '✨ वीणाला विचारा', 'Open the app': 'ॲप उघडा', 'Share on WhatsApp': 'WhatsApp वर पाठवा', 'Home': 'मुखपृष्ठ', 'About us': 'आमच्याविषयी', 'For schools': 'शाळांसाठी', 'Privacy notice': 'गोपनीयता सूचना', 'Terms of use': 'वापराच्या अटी', 'Refunds': 'परतावा', 'Contact us': 'संपर्क'}}
 URLS = []
 for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi', 'exams', 'practice']:
     if os.path.isdir(d):
@@ -460,40 +467,69 @@ page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEE
 <div class="xchips" role="group" aria-label="Show">{chips}</div>
 <div class="xlist" id="xlist">{cards}</div>
 <p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
-{cta("../practice/", "✍️ Free exam practice", "Maths, reasoning, English and general knowledge, with worked steps, mock tests and a report of your weak topics.")}
+{cta("../practice/", "✍️ Free exam practice", "In English, हिन्दी and मराठी: maths, reasoning, English and general knowledge, with worked steps, mock tests and a report of your weak topics.")}
 {cta("../#vina", "✨ Make a study plan with Vina", "Vina, the free Vidyavana AI, plans your days to the exam, sets practice questions and solves doubts from a photo.")}
 </article>{EXJS.replace('../../', '../')}""", kind='CollectionPage')
 
 
-# ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js and tools/practice-pages.js first) =================
+# ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
 PP = json.load(open('data/practice-pages.json', encoding='utf-8'))
-PSEC = {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge'}
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
-for i, t in enumerate(PP):
-    made = t['sec'] in ('maths', 'reasoning')
-    exs = ''.join(f"""<div class="pq"><div class="pqh"><span>Example {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>Show the answer</summary><p>Answer: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(t['ex']))
-    pv, nx2 = PP[i - 1], PP[(i + 1) % len(PP)]
-    page(f"practice/{t['slug']}/", f"{t['n']}: Practice Questions with Steps | Vidyavana",
-         clip(f"Free {t['n'].lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.')),
-         [('Home', ''), ('Exam practice', 'practice/'), (t['n'], f"practice/{t['slug']}/")],
-         f"""<link rel="stylesheet" href="../../css/practice.css?v=1"><article class="lesson"><p class="eyebrow">Exam practice · {PSEC[t['sec']]}</p><h1>{E(t['n'])}</h1>
-{'<div class="callout"><p><b>Remember</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in t['tips']) + '</ul></div>' if t['tips'] else ''}
-<div class="rmb"><a class="btn" href="../#topic={t['k']}">✍️ Practise this topic</a></div>
-<h2>Worked examples</h2>{exs}
-{cta(f"../#topic={t['k']}", "✍️ Now try it yourself", 'Unlimited new questions. The ones you miss come back later, until you have them.' if made else 'The ones you miss come back later, until you have them.')}
-<p class="pn"><a href="../{pv['slug']}/">← {E(pv['n'])}</a> · <a href="../">All practice</a> · <a href="../{nx2['slug']}/">{E(nx2['n'])} →</a></p></article>""", kind='LearningResource')
-tl2 = ''.join(f'<h3>{PSEC[c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(t["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in PSEC)
-page('practice/', 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana',
-     clip('Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.'),
-     [('Home', ''), ('Exam practice', 'practice/')],
-     f"""<link rel="stylesheet" href="../css/practice.css?v=1"><article class="lesson"><p class="eyebrow">Exam practice · free, no sign-in</p><h1>Practise a little every day</h1>
-<p>Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams.</p>
-<div id="pr"><p class="note">Practice needs JavaScript. You can still read the topics below.</p></div>
-<h2>Learn a topic first</h2><p>Short notes and worked examples.</p>{tl2}
-<h2>How it works</h2><p>Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us, and more will be added. Current affairs and full subject papers, such as JEE physics or NEET biology, are not covered yet.</p>
-<p>When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.</p>
-<p><a href="../exams/">📅 See exam dates and last dates →</a></p></article>
-<script src="../js/practice-gen.js?v=1" defer></script><script src="../js/practice.js?v=1" defer></script>""", kind='CollectionPage')
+# every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
+PW = {
+ 'en': {'sec': {'maths': 'Maths', 'reasoning': 'Reasoning', 'english': 'English', 'gk': 'General knowledge'}, 'crumb': 'Exam practice', 'home': 'Home', 'ex': 'Example', 'show': 'Show the answer', 'ans': 'Answer', 'rem': 'Remember', 'go': '✍️ Practise this topic', 'worked': 'Worked examples', 'try': '✍️ Now try it yourself',
+   'sub1': 'Unlimited new questions. The ones you miss come back later, until you have them.', 'sub2': 'The ones you miss come back later, until you have them.', 'all': 'All practice',
+   'tt': lambda n: f'{n}: Practice Questions with Steps | Vidyavana', 'td': lambda n, made: f"Free {n.lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.'),
+   'title': 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana', 'desc': 'Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.',
+   'eye': 'Exam practice · free, no sign-in', 'h1': 'Practise a little every day', 'lead': 'Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams.', 'js': 'Practice needs JavaScript. You can still read the topics below.', 'learn': 'Learn a topic first', 'learnp': 'Short notes and worked examples.', 'how': 'How it works',
+   'how1': f'Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us, and more will be added. Current affairs and full subject papers, such as JEE physics or NEET biology, are not covered yet.',
+   'how2': 'When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.', 'dates': '📅 See exam dates and last dates →'},
+ 'hi': {'sec': {'maths': 'गणित', 'reasoning': 'तर्कशक्ति (रीज़निंग)', 'english': 'अंग्रेज़ी', 'gk': 'सामान्य ज्ञान'}, 'crumb': 'परीक्षा अभ्यास', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर देखें', 'ans': 'उत्तर', 'rem': 'याद रखें', 'go': '✍️ इस विषय का अभ्यास करें', 'worked': 'हल किए हुए उदाहरण', 'try': '✍️ अब खुद हल करें',
+   'sub1': 'नए प्रश्न कभी खत्म नहीं होते। जो छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'sub2': 'जो प्रश्न छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'all': 'सारा अभ्यास',
+   'tt': lambda n: f'{n}: प्रश्न और हल सहित उत्तर | विद्यावन', 'td': lambda n, made: f'प्रतियोगी परीक्षाओं के लिए {n} के मुफ़्त प्रश्न, चरण-दर-चरण हल के साथ। ' + ('हर बार नई संख्याएँ, इसलिए प्रश्न कभी खत्म नहीं होते।' if made else 'हर उत्तर का छोटा और साफ़ कारण।'),
+   'title': 'मुफ़्त परीक्षा अभ्यास: गणित, रीज़निंग, अंग्रेज़ी, सामान्य ज्ञान और मॉक टेस्ट | विद्यावन', 'desc': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए हिन्दी में मुफ़्त अभ्यास। चरणों सहित हल, समयबद्ध मॉक टेस्ट, कमज़ोर विषयों की रिपोर्ट, और गलतियाँ जो सीखने तक लौटती रहती हैं।',
+   'eye': 'परीक्षा अभ्यास · मुफ़्त, साइन-इन की ज़रूरत नहीं', 'h1': 'रोज़ थोड़ा-थोड़ा अभ्यास', 'lead': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए गणित, रीज़निंग, अंग्रेज़ी और सामान्य ज्ञान।', 'js': 'अभ्यास के लिए JavaScript चाहिए। नीचे दिए विषय आप फिर भी पढ़ सकते हैं।', 'learn': 'पहले विषय समझें', 'learnp': 'छोटे नोट्स और हल किए हुए उदाहरण।', 'how': 'यह कैसे काम करता है',
+   'how1': f'गणित और रीज़निंग के प्रश्न हर बार नए बनते हैं और हर उत्तर गणना से निकलता है, इसलिए प्रश्न कभी खत्म नहीं होते। अंग्रेज़ी और सामान्य ज्ञान के {NB} प्रश्न हमने लिखे हैं, और आगे और जुड़ेंगे। अंग्रेज़ी के प्रश्न अंग्रेज़ी में ही हैं, जैसे परीक्षा में होते हैं, पर कारण हिन्दी में है। समसामयिकी और पूरे विषय के प्रश्नपत्र, जैसे JEE भौतिकी या NEET जीव विज्ञान, अभी शामिल नहीं हैं।',
+   'how2': 'जो प्रश्न छूटता है, वह 1, 3, 7 और 21 दिन बाद नई संख्याओं के साथ लौटता है। खुद को जाँचना और बीच-बीच में दोहराना याद रखने के सबसे परखे हुए तरीकों में से है।', 'dates': '📅 परीक्षा की तारीखें और अंतिम तिथियाँ देखें (अंग्रेज़ी में) →'},
+ 'mr': {'sec': {'maths': 'गणित', 'reasoning': 'बुद्धिमत्ता चाचणी (रीझनिंग)', 'english': 'इंग्रजी', 'gk': 'सामान्य ज्ञान'}, 'crumb': 'परीक्षा सराव', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर पाहा', 'ans': 'उत्तर', 'rem': 'लक्षात ठेवा', 'go': '✍️ या विषयाचा सराव करा', 'worked': 'सोडवलेली उदाहरणे', 'try': '✍️ आता स्वतः सोडवा',
+   'sub1': 'नवे प्रश्न कधीच संपत नाहीत. चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'sub2': 'चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'all': 'सर्व सराव',
+   'tt': lambda n: f'{n}: सराव प्रश्न आणि स्पष्टीकरणासह उत्तरे | विद्यावन', 'td': lambda n, made: f'स्पर्धा परीक्षांसाठी मोफत सराव प्रश्न: {n}. प्रत्येक उत्तर पायरी-पायरीने समजावलेले. ' + ('दरवेळी नव्या संख्या, म्हणून प्रश्न कधीच संपत नाहीत.' if made else 'प्रत्येक उत्तराचे थोडक्यात, स्पष्ट कारण.'),
+   'title': 'मोफत परीक्षा सराव: गणित, बुद्धिमत्ता, इंग्रजी, सामान्य ज्ञान आणि सराव परीक्षा | विद्यावन', 'desc': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी मराठीत मोफत सराव. पायऱ्यांसह उत्तरे, वेळ लावून सराव परीक्षा, कच्च्या विषयांचा अहवाल, आणि येईपर्यंत पुन्हा येणाऱ्या चुका.',
+   'eye': 'परीक्षा सराव · मोफत, साइन-इनची गरज नाही', 'h1': 'रोज थोडा थोडा सराव', 'lead': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी गणित, बुद्धिमत्ता, इंग्रजी आणि सामान्य ज्ञान.', 'js': 'सरावासाठी JavaScript लागते. खालचे विषय तुम्ही तरीही वाचू शकता.', 'learn': 'आधी विषय समजून घ्या', 'learnp': 'छोट्या नोंदी आणि सोडवलेली उदाहरणे.', 'how': 'हे कसे चालते',
+   'how1': f'गणित आणि बुद्धिमत्तेचे प्रश्न दरवेळी नवे तयार होतात आणि प्रत्येक उत्तर गणनेने काढले जाते, म्हणून प्रश्न कधीच संपत नाहीत. इंग्रजी आणि सामान्य ज्ञानाचे {NB} प्रश्न आम्ही लिहिले आहेत, आणि पुढे आणखी येतील. इंग्रजीचे प्रश्न परीक्षेप्रमाणे इंग्रजीतच आहेत, पण कारण मराठीत आहे. चालू घडामोडी आणि संपूर्ण विषयाच्या प्रश्नपत्रिका, जसे JEE भौतिकशास्त्र किंवा NEET जीवशास्त्र, अजून यात नाहीत.',
+   'how2': 'चुकलेला प्रश्न 1, 3, 7 आणि 21 दिवसांनी नव्या संख्यांसह परत येतो. स्वतःला तपासणे आणि अंतराने उजळणी करणे ही लक्षात ठेवण्याची सर्वांत अभ्यासलेली पद्धत आहे.', 'dates': '📅 परीक्षांच्या तारखा आणि शेवटच्या तारखा पाहा (इंग्रजीत) →'},
+}
+PLN = {'en': 'English', 'hi': 'हिन्दी', 'mr': 'मराठी'}
+def pbase(l): return 'practice/' if l == 'en' else f'practice/{l}/'
+def plangs(l, up, tail=''):
+    return '<nav class="plangs" aria-label="Language">' + ''.join(f'<a href="{up}{pbase(x)}{tail}" lang="{x}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{n}</a>' for x, n in PLN.items()) + '</nav>'
+for l, w in PW.items():
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=2'
+    def tx(t): return t if l == 'en' else t['tr'][l]
+    for i, t in enumerate(PP):
+        made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
+        exs = ''.join(f"""<div class="pq"><div class="pqh"><span>{w['ex']} {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>{w['show']}</summary><p>{w['ans']}: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(x['ex']))
+        pv, nx2 = PP[i - 1], PP[(i + 1) % len(PP)]
+        page(f"{pbase(l)}{t['slug']}/", w['tt'](n), clip(w['td'](n, made)),
+             [(w['home'], ''), (w['crumb'], pbase(l)), (n, f"{pbase(l)}{t['slug']}/")],
+             f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec'][t['sec']]}</p><h1>{E(n)}</h1>
+{plangs(l, up, t['slug'] + '/')}
+{f'<div class="callout"><p><b>{w["rem"]}</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in x['tips']) + '</ul></div>' if x['tips'] else ''}
+<div class="rmb"><a class="btn" href="../#topic={t['k']}">{w['go']}</a></div>
+<h2>{w['worked']}</h2>{exs}
+{cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
+<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW])
+    tl2 = ''.join(f'<h3>{w["sec"][c]}</h3><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul>' for c in w['sec'])
+    up = '../' * (1 if l == 'en' else 2)
+    page(pbase(l), w['title'], clip(w['desc']), [(w['home'], ''), (w['crumb'], pbase(l))],
+         f"""<link rel="stylesheet" href="{up}{css}"><article class="lesson"><p class="eyebrow">{w['eye']}</p><h1>{w['h1']}</h1>
+<p>{w['lead']}</p>{plangs(l, up)}
+<div id="pr"><p class="note">{w['js']}</p></div>
+<h2>{w['learn']}</h2><p>{w['learnp']}</p>{tl2}
+<h2>{w['how']}</h2><p>{w['how1']}</p>
+<p>{w['how2']}</p>
+<p><a href="{up}exams/">{w['dates']}</a></p></article>
+<script src="{up}js/practice-gen.js?v=2" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=1" defer></script><script src="{up}js/practice-{l}.js?v=1" defer></script>'}<script src="{up}js/practice.js?v=2" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

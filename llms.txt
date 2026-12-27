@@ -26,3 +26,4 @@
 ## Exam Desk
 - https://vidyavanagurukul.in/exams/ : free 2027 exam calendar (UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC, state exams) with last dates, exam dates, official links, phone reminders and calendar files; each exam says whether its dates were seen on the official website or are only reported.
 - https://vidyavanagurukul.in/practice/ : free exam practice in maths, reasoning, English and general knowledge: unlimited computed questions with worked steps, timed mock tests, weak-topic report, spaced return of mistakes. No sign-in.
+- https://vidyavanagurukul.in/practice/hi/ and https://vidyavanagurukul.in/practice/mr/ : the same exam practice in Hindi and Marathi.

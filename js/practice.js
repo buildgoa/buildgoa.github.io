@@ -5,6 +5,13 @@
   'use strict';
   var app = document.getElementById('pr'); if (!app) return;
   var G = window.VVGen, KEY = 'vv2-prac', BANK = [];
+  // language: /practice/ is English; /practice/hi/ and /practice/mr/ load js/practice-tr.js and a sentence table
+  var LANG = document.documentElement.lang, TR = window.VVL && window.VVTr ? window.VVTr(window.VVL, G) : null, EN = false, NAME = { hi: 'हिन्दी', mr: 'मराठी' }, LK = 'vv2-prac-lang';
+  function pref(v) { try { if (v) localStorage.setItem(LK, v); return localStorage.getItem(LK); } catch (e) { return null; } }
+  if (!TR && NAME[pref()] && /\/practice\/(index\.html)?$/.test(location.pathname)) { location.replace(pref() + '/' + location.search + location.hash); return; } // they chose Hindi or Marathi last time
+  document.querySelectorAll('.plangs a').forEach(function (a) { a.addEventListener('click', function () { pref(a.lang); }); });
+  function make(id) { var q = G.make(id); return TR && !EN ? TR.q(q) : q; }
+  function L(s) { return TR ? TR.ui(s) : s; }
   var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20 };
   var BT = { grammar: 'Grammar', synonym: 'Synonyms', antonym: 'Opposites', idiom: 'Idioms', oneword: 'One-word answers', spelling: 'Spelling', polity: 'Constitution and polity', history: 'History', geography: 'Geography', science: 'General science', culture: 'Arts and culture', economy: 'Economy' };
   var TOP = G.topics.map(function (t) { return { k: t.k, s: t.sec, n: t.n, tips: t.tips }; }).concat(Object.keys(BT).map(function (k, i) { return { k: k, s: i < 6 ? 'english' : 'gk', n: BT[k] }; }));
@@ -58,7 +65,7 @@
 
   /* ---------- screens ---------- */
   var timer = null, run = null;
-  function show(h, focus) { clearInterval(timer); timer = null; app.innerHTML = h; if (focus !== false) { var t = app.getBoundingClientRect().top; if (t < 0 || t > 200) window.scrollTo(0, window.scrollY + t - 70); } }
+  function show(h, focus) { clearInterval(timer); timer = null; app.innerHTML = h; if (TR) TR.dom(app); if (focus !== false) { var t = app.getBoundingClientRect().top; if (t < 0 || t > 200) window.scrollTo(0, window.scrollY + t - 70); } }
   function on(sel, f) { app.querySelectorAll(sel).forEach(function (b) { b.onclick = function (e) { f(b, e); }; }); }
   function home(focus) {
     run = null; var n = due().length, dn = D.daily[today()], any = Object.keys(D.top).length, h = '';
@@ -80,27 +87,31 @@
   }
   function topicIntro(k) {
     var t = top(k); if (!t) return home(); var have = BT[k] ? BANK.filter(function (q) { return q.t === k; }).length : 1e4;
-    show('<button class="pback" data-go="home">← All practice</button><h2>' + esc(t.n) + '</h2>' + (t.tips ? '<div class="pcard"><b>Remember</b><ul>' + t.tips.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '') + '<p><button class="btn" data-s="' + Math.min(10, have) + '">' + Math.min(10, have) + ' questions</button>' + (have > 10 ? ' <button class="btn ghost" data-s="' + Math.min(20, have) + '">' + Math.min(20, have) + ' questions</button>' : '') + '</p>');
+    show('<button class="pback" data-go="home">← All practice</button><h2>' + esc(t.n) + '</h2>' + (t.tips ? '<div class="pcard"><b>Remember</b><ul>' + t.tips.map(function (x) { return '<li class="nt">' + (TR ? TR.tip(x) : x) + '</li>'; }).join('') + '</ul></div>' : '') + '<p><button class="btn" data-s="' + Math.min(10, have) + '">' + Math.min(10, have) + ' questions</button>' + (have > 10 ? ' <button class="btn ghost" data-s="' + Math.min(20, have) + '">' + Math.min(20, have) + ' questions</button>' : '') + '</p>');
     on('[data-go]', function () { home(); }); on('[data-s]', function (b) { start(t.n, topicIds(k, +b.dataset.s), 'topic', k); });
   }
 
   /* ---------- practice: answer, then see why ---------- */
   function start(title, ids, mode, k) { run = { title: title, ids: ids, mode: mode, k: k, i: 0, log: [] }; stat('practice-' + mode); ask(); }
-  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span><span>' + SEC[q.sec] + '</span>' + (extra || '') + '</div><div class="pqt">' + q.q + '</div>'; }
+  function steps(q) { return q.s.map(function (s) { return '<li>' + s + '</li>'; }).join(''); }
+  function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span><span>' + SEC[q.sec] + '</span>' + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
   function ask() {
-    var q = G.make(run.ids[run.i]), t0 = Date.now(), n = run.ids.length, done = false;
+    var q = make(run.ids[run.i]), t0 = Date.now(), n = run.ids.length, done = false;
     show('<div class="ptop"><button class="pback" data-x="1">✕ Stop</button><b>' + esc(run.title) + '</b></div><div class="pbar"><i style="width:' + run.i / n * 100 + '%"></i></div>' + qhtml(q, run.i, n, '<span class="pt" aria-hidden="true">0:00</span>') +
-      '<div class="po">' + q.o.map(function (o, j) { return '<button data-o="' + j + '"><i>' + 'ABCD'[j] + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div><button class="pskip" data-skip="1">I don’t know, show me</button><div class="pwhy" aria-live="polite"></div></div>');
+      '<div class="po">' + q.o.map(function (o, j) { return '<button data-o="' + j + '"><i>' + 'ABCD'[j] + '</i><span class="nt">' + esc(o) + '</span></button>'; }).join('') + '</div><button class="pskip" data-skip="1">I don’t know, show me</button><div class="pwhy" aria-live="polite"></div></div>');
     var T = app.querySelector('.pt'); timer = setInterval(function () { var s = (Date.now() - t0) / 1000; T.textContent = mmss(s); if (s > PACE[q.sec]) T.classList.add('slow'); }, 500);
     function answer(j) {
       if (done) return; done = true; clearInterval(timer); var ms = Date.now() - t0, ok = j === q.a; record(q, ok, ms); run.log.push({ id: q.id, ok: ok, j: j, ms: ms });
       app.querySelectorAll('.po button').forEach(function (b, z) { b.disabled = true; if (z === q.a) b.classList.add('ok'); else if (z === j) b.classList.add('no'); }); var sk = app.querySelector('.pskip'); if (sk) sk.remove();
       var last = run.i === n - 1, w = app.querySelector('.pwhy');
-      w.innerHTML = '<p class="pv ' + (ok ? 'g' : 'r') + '">' + (ok ? '✓ Correct' : j < 0 ? 'Here is how' : '✗ Not this one') + ' <small>' + mmss(ms / 1000) + (ms / 1000 > PACE[q.sec] * 1.3 ? ' · aim for under ' + PACE[q.sec] + ' seconds' : '') + '</small></p><ol>' + q.s.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' + (ok ? '' : '<p class="note">🔁 Saved. It will come back tomorrow.</p>') +
-        '<p><button class="btn" data-n="1">' + (last ? 'See my result' : 'Next') + '</button>' + (q.id[0] !== 'b' && run.mode !== 'daily' ? ' <button class="btn ghost" data-like="1">One more like this</button>' : '') + '</p><p class="prep"><a href="mailto:contact@vidyavanagurukul.in?subject=' + encodeURIComponent('Practice question ' + q.id) + '">Something wrong with this question?</a></p>';
+      w.innerHTML = '<p class="pv ' + (ok ? 'g' : 'r') + '">' + (ok ? '✓ Correct' : j < 0 ? 'Here is how' : '✗ Not this one') + ' <small>' + mmss(ms / 1000) + (ms / 1000 > PACE[q.sec] * 1.3 ? ' · aim for under ' + PACE[q.sec] + ' seconds' : '') + '</small></p><ol class="nt">' + steps(q) + '</ol>' + (ok ? '' : '<p class="note">🔁 Saved. It will come back tomorrow.</p>') +
+        '<p><button class="btn" data-n="1">' + (last ? 'See my result' : 'Next') + '</button>' + (q.id[0] !== 'b' && run.mode !== 'daily' ? ' <button class="btn ghost" data-like="1">One more like this</button>' : '') + '</p><p class="prep"><a href="mailto:contact@vidyavanagurukul.in?subject=' + encodeURIComponent('Practice question ' + q.id) + '">Something wrong with this question?</a></p>'; if (TR) TR.dom(w);
       var nb = w.querySelector('[data-n]'); nb.onclick = function () { run.i++; if (run.i < run.ids.length) ask(); else result(); }; var lk = w.querySelector('[data-like]'); if (lk) lk.onclick = function () { run.ids.splice(run.i + 1, 0, G.similar(q.id)); run.i++; ask(); };
       nb.focus({ preventScroll: true }); if (nb.getBoundingClientRect().bottom > innerHeight - 10) w.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
+    on('[data-lg]', function (b) { // same question, other language; the numbers and the answer do not change
+      EN = !EN; q = make(q.id); b.textContent = EN ? NAME[LANG] : 'English'; app.querySelector('.pqt').innerHTML = q.q; app.querySelectorAll('.po span').forEach(function (e, j) { e.textContent = q.o[j]; }); var st = app.querySelector('.pwhy ol'); if (st) st.innerHTML = steps(q);
+    });
     run.key = answer; on('[data-o]', function (b) { answer(+b.dataset.o); }); on('[data-skip]', function () { answer(-1); }); on('[data-x]', function () { if (run.log.length) result(); else home(); });
   }
   document.addEventListener('keydown', function (e) { if (run && run.key && /^[1-4]$/.test(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName)) run.key(+e.key - 1); });
@@ -111,9 +122,9 @@
     show('<h2>' + esc(title) + '</h2><div class="pcard pscore"><b>' + c + ' / ' + n + '</b><p>' + msg + '</p></div>' + (D.day.n >= 80 ? '<div class="pcard"><b>🌿 ' + D.day.n + ' questions today.</b><p>That is a full day’s practice. Rest and sleep help it stay in your memory.</p></div>' : '') +
       '<p>' + (k ? '<button class="btn" data-again="1">Another round</button> ' : '') + (mode === 'daily' ? '<button class="btn" data-share="1">Share my score</button> ' : '') + '<button class="btn ghost" data-go="home">All practice</button></p>' + review(L.filter(function (x) { return !x.ok; })));
     on('[data-go]', function () { home(); }); on('[data-again]', function () { start(title, topicIds(k, 10), 'topic', k); });
-    on('[data-share]', function () { var t = 'I got ' + c + ' out of 10 in today’s Vidyavana exam practice. The same ten questions are waiting for you:', u = 'https://vidyavanagurukul.in/practice/?utm_source=share'; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ text: t, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + '\n' + u), '_blank', 'noopener'); });
+    on('[data-share]', function () { var t = L('I got ' + c + ' out of 10 in today’s Vidyavana exam practice. The same ten questions are waiting for you:'), u = 'https://vidyavanagurukul.in/practice/' + (TR ? LANG + '/' : '') + '?utm_source=share'; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ text: t, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + '\n' + u), '_blank', 'noopener'); });
   }
-  function review(l) { return !l.length ? '' : '<h3 class="psec">Go over these</h3>' + l.map(function (x) { var q = G.make(x.id); return '<details class="prv"><summary>' + (q.q.indexOf('<table') < 0 ? q.q.replace(/<br>/g, ' ').replace(/<\/?(ul|li|b)[^>]*>/g, ' ') : 'Table: ' + q.q.split('</table>')[1]) + '</summary><div>' + (q.q.indexOf('<table') < 0 ? '' : q.q.split('</table>')[0] + '</table>') + '<p>' + (x.j >= 0 ? 'You chose <b>' + esc(q.o[x.j]) + '</b>. ' : '') + 'Right answer: <b>' + esc(q.o[q.a]) + '</b></p><ol>' + q.s.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol></div></details>'; }).join(''); }
+  function review(l) { return !l.length ? '' : '<h3 class="psec">Go over these</h3>' + l.map(function (x) { var q = make(x.id); return '<details class="prv"><summary>' + (q.q.indexOf('<table') < 0 ? '' : 'Table: ') + '<span class="nt">' + (q.q.indexOf('<table') < 0 ? q.q.replace(/<br>/g, ' ').replace(/<\/?(ul|li|b)[^>]*>/g, ' ') : q.q.split('</table>')[1]) + '</span></summary><div>' + (q.q.indexOf('<table') < 0 ? '' : '<div class="nt">' + q.q.split('</table>')[0] + '</table></div>') + '<p>' + (x.j >= 0 ? 'You chose <b>' + esc(q.o[x.j]) + '</b>. ' : '') + 'Right answer: <b>' + esc(q.o[q.a]) + '</b></p><ol class="nt">' + steps(q) + '</ol></div></details>'; }).join(''); }
 
   /* ---------- mock tests ---------- */
   function mockIntro(k) {
@@ -122,17 +133,18 @@
     on('[data-go]', function () { home(); }); on('[data-b]', function () { var ids = []; Object.keys(m.sec).forEach(function (s) { ids = ids.concat(secIds(s, m.sec[s])); }); D.open = { k: k, ids: ids, a: ids.map(function () { return -1; }), f: [], v: [0], t: ids.map(function () { return 0; }), left: m.min * 60, i: 0 }; save(); stat('mock-' + k); mock(D.open); });
   }
   function mock(S) {
-    var m = MOCK[S.k], Q = S.ids.map(G.make), last = Date.now(), n = Q.length; run = {}; draw();
+    var m = MOCK[S.k], Q = S.ids.map(make), last = Date.now(), n = Q.length; run = {}; draw();
     function tick() { var now = Date.now(), d = (now - last) / 1000; last = now; if (d > 5) return; S.left -= d; S.t[S.i] += d; var c = app.querySelector('.pclock'); if (c) { c.textContent = mmss(S.left); c.classList.toggle('slow', S.left < 300); } if (S.left <= 0) return finish(true); if (Math.round(S.left) % 5 === 0) save(); }
     function draw() {
       var q = Q[S.i], secs = Object.keys(m.sec); if (S.v.indexOf(S.i) < 0) S.v.push(S.i);
       show('<div class="ptop"><b class="pclock">' + mmss(S.left) + '</b><button class="btn pfin" data-fin="1">Finish</button></div><div class="ptabs">' + secs.map(function (s) { var f = Q.map(function (z) { return z.sec; }).indexOf(s); return '<button data-j="' + f + '"' + (q.sec === s ? ' aria-current="true"' : '') + '>' + SEC[s] + '</button>'; }).join('') + '</div>' + qhtml(q, S.i, n) +
-        '<div class="po">' + q.o.map(function (o, j) { return '<button data-o="' + j + '" aria-pressed="' + (S.a[S.i] === j) + '"' + (S.a[S.i] === j ? ' class="sel"' : '') + '><i>' + 'ABCD'[j] + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div></div>' +
+        '<div class="po">' + q.o.map(function (o, j) { return '<button data-o="' + j + '" aria-pressed="' + (S.a[S.i] === j) + '"' + (S.a[S.i] === j ? ' class="sel"' : '') + '><i>' + 'ABCD'[j] + '</i><span class="nt">' + esc(o) + '</span></button>'; }).join('') + '</div></div>' +
         '<div class="pnav"><button class="btn ghost" data-j="' + (S.i - 1) + '"' + (S.i ? '' : ' disabled') + '>‹ Back</button><button class="btn ghost" data-f="1" aria-pressed="' + (S.f.indexOf(S.i) >= 0) + '">' + (S.f.indexOf(S.i) >= 0 ? '★ Marked' : '☆ Mark') + '</button><button class="btn" data-j="' + (S.i + 1) + '"' + (S.i < n - 1 ? '' : ' disabled') + '>Next ›</button></div>' +
         '<details class="ppal"><summary>All questions · ' + S.a.filter(function (z) { return z >= 0; }).length + ' of ' + n + ' answered</summary><div>' + Q.map(function (_, i) { return '<button data-j="' + i + '" class="' + (S.a[i] >= 0 ? 'an ' : S.v.indexOf(i) >= 0 ? 'vi ' : '') + (S.f.indexOf(i) >= 0 ? 'fl ' : '') + (i === S.i ? 'cu' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div><p class="note">Green: answered. Orange: seen, not answered. Star colour: marked.</p></details>', false);
       timer = setInterval(tick, 1000);
       on('[data-j]', function (b) { var j = +b.dataset.j; if (j < 0 || j >= n) return; tick(); S.i = j; save(); draw(); window.scrollTo(0, Math.max(0, window.scrollY + app.getBoundingClientRect().top - 70)); });
       on('[data-o]', function (b) { var j = +b.dataset.o; S.a[S.i] = S.a[S.i] === j ? -1 : j; save(); draw(); }); on('[data-f]', function () { var z = S.f.indexOf(S.i); if (z < 0) S.f.push(S.i); else S.f.splice(z, 1); save(); draw(); });
+      on('[data-lg]', function () { EN = !EN; Q = S.ids.map(make); draw(); });
       on('[data-fin]', function () { var bl = S.a.filter(function (z) { return z < 0; }).length; clearInterval(timer); show('<div class="pcard"><h2>Finish the test?</h2><p>' + (bl ? bl + ' questions are still blank. ' : 'You have answered everything. ') + mmss(S.left) + ' left.</p><p><button class="btn" data-y="1">Finish and see marks</button> <button class="btn ghost" data-no="1">Go back</button></p></div>'); on('[data-y]', function () { finish(); }); on('[data-no]', function () { last = Date.now(); draw(); }); });
     }
     function finish(up) {
@@ -158,12 +170,12 @@
     show('<button class="pback" data-go="home">← All practice</button><h2>My report</h2>' + (!T.length ? '<p>Answer a few questions first. Your strong and weak topics will show up here.</p><p><button class="btn" data-go="daily">Start today’s 10</button></p>' :
       '<p>' + tot + ' questions answered so far.</p>' + (next.length ? '<div class="pcard"><b>Work on these next</b><p>' + next.map(function (z) { return '<button class="btn ghost" data-topic="' + z.t.k + '">' + esc(z.t.n) + '</button>'; }).join(' ') + '</p></div>' : '') +
       '<h3 class="psec">Topics, weakest first</h3><p class="note">Based on your last 20 answers in each.</p>' + T.map(function (z) { var sl = z.a.t > PACE[z.t.s] * 1.3; return '<div class="prow2"><span><b>' + esc(z.t.n) + '</b><small>' + LV[z.l] + ' · ' + Math.round(z.a.t) + ' s a question' + (sl ? ' (aim for ' + PACE[z.t.s] + ')' : '') + '</small></span><span class="pmt l-' + z.l + '"><i style="width:' + z.a.p + '%"></i></span><b>' + z.a.p + '%</b></div>'; }).join('')) +
-      (M.length ? '<h3 class="psec">Mock tests</h3>' + M.map(function (x) { return '<div class="prow2"><span><b>' + MOCK[x.k].n + '</b><small>' + new Date(x.d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' · ' + x.c + ' right, ' + x.w + ' wrong</small></span><span class="pmt"><i style="width:' + Math.max(0, x.s / x.max * 100) + '%"></i></span><b>' + two(x.s) + '/' + x.max + '</b></div>'; }).join('') : ''));
+      (M.length ? '<h3 class="psec">Mock tests</h3>' + M.map(function (x) { return '<div class="prow2"><span><b>' + MOCK[x.k].n + '</b><small>' + new Date(x.d).toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'short' }) + ' · ' + x.c + ' right, ' + x.w + ' wrong</small></span><span class="pmt"><i style="width:' + Math.max(0, x.s / x.max * 100) + '%"></i></span><b>' + two(x.s) + '/' + x.max + '</b></div>'; }).join('') : ''));
     on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-topic]', function (b) { topicIntro(b.dataset.topic); });
   }
 
   function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
-  app.innerHTML = '<p class="note">Loading the questions…</p>';
-  fetch('/data/practice-bank.json?v=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { BANK = b; G.bank(b); route(); }).catch(function () { app.innerHTML = '<p>Could not load the questions. Please check your internet and reload the page.</p>'; });
+  app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
+  fetch('/data/practice-bank.json?v=1').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (b) { BANK = b; G.bank(b); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
 })();
