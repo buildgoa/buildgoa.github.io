@@ -1,0 +1,273 @@
+# Reading passages for teacher tests. All written for Vidyavana. A line "%%" starts a passage: id | topic | prose or poem | title. An empty line starts a new paragraph or verse.
+# The questions are in practice-bank.txt, with the topic written as topic:id, for example readen:e1. All questions of one passage stay together there.
+%% e1 | readen | prose | The Lamp Seller
+Every evening, old Ganpat sat at the corner of the market with twelve clay lamps on a cloth. He never brought thirteen, and he never went home with one. People said that the lamps were ordinary. What brought them back was the lighting of them.
+
+When a customer chose a lamp, Ganpat did not wrap it at once. He filled it with a little oil, lit it, and held it up. “See if it likes you,” he would say. The customer, feeling slightly foolish, would look into the small flame. For a moment the noise of the market seemed to step back.
+
+One day a young man in a hurry offered to buy all twelve. “I will pay double,” he said, “but do not waste time lighting them.” Ganpat folded his hands. “Then I have nothing to sell you,” he replied.
+
+The young man walked away, annoyed. A week later he was back, and this time he sat down on the ground. He chose one lamp. He watched it burn until the oil was gone. When he stood up, he asked the price for the first time.
+%% e2 | readen | prose | The Forest That Stands in the Sea
+Where a river meets the sea, the ground is soft, salty and short of air. Most trees would die there in a week. Mangroves make it their home.
+
+Their secret lies in their roots. Some mangroves send down curved roots from the trunk, like the legs of a table, and these hold the tree steady in the mud. Others push thin roots straight up out of the mud, like pencils stuck in clay. Through these the tree breathes when the tide is out. Many kinds can also get rid of salt through their leaves.
+
+For a long time people saw such places as useless swamps, fit only to be filled in and built upon. We now know better. Young fish, crabs and prawns grow up among the roots, safe from larger hunters. When a storm comes, the thick wall of trees slows the waves before they reach the villages behind it. Mangrove mud also stores a great deal of carbon, which would otherwise warm the air.
+
+A mangrove forest asks for very little. It needs the tide to come and go, and it needs us to leave it alone.
+%% e3 | readen | prose | In Praise of Being Bored
+We have become very good at not being bored. A bus is late, and out comes the phone. A child sighs at dinner, and someone hands her a screen. The empty minute, it seems, has become an enemy.
+
+Yet boredom has its uses. It is the mind’s way of saying that it is ready for something and has not been given it. If nothing arrives from outside, the mind begins to look inside. It wanders. It joins one half-forgotten thing to another. Many a game, a song and a clever idea began with a person who had nothing to do.
+
+This does not mean that children should be left alone for hours, or that lessons should be dull on purpose. A dull lesson fills the time and still feeds nobody. I am speaking of something smaller: a quarter of an hour, now and then, that belongs to nobody’s plan.
+
+So the next time a child says, “I’m bored,” we might try an unusual answer. We might say, “Good,” and wait. The first five minutes will be noisy. What comes after them is often worth hearing.
+%% e4 | readen | prose | The Man with the Bells
+Before there were trains, a letter in India often travelled on foot. The men who carried it were called dak runners. Each one ran a stretch of road, perhaps ten kilometres long, and then passed the bag to the next man, who was already waiting.
+
+The runner carried a stick with small bells tied to it. The bells told people ahead that the post was coming, and they made the wild animals along the forest path move away. At night, on some roads, a second man ran beside him with a burning torch.
+
+It was lonely and dangerous work. There were rivers to cross and robbers to fear. Still, the bag had to arrive, and mostly it did. A runner rarely knew what he was carrying. It might be an order from an officer, or a mother’s letter to her son. To him it was only weight, and a promise.
+
+Rail and road slowly ended his job. But his sign has not quite gone. In stories and songs, the sound of small bells in the dark still means that news is on its way.
+%% p1 | readen | poem | The Kite
+I made a kite of paper, blue
+as any thought the morning knew.
+I gave it string, I gave it sky,
+and asked it not to say goodbye.
+
+It pulled as children pull a hand
+that will not let them leave the land.
+“A little more,” it seemed to sing,
+“a little less of all this string.”
+
+I held it hard. I held it long.
+The wind grew sure, the wind grew strong,
+and something in me came to know
+that holding is a way to slow.
+
+So now I give it, turn by turn,
+the length it needs to climb and learn,
+and keep one end, and keep it light,
+and do not call that losing height.
+%% p2 | readen | poem | Rain at the School Gate
+The sky let go at half past three.
+The gate became a crowded tree,
+with children perched on every stair
+and drops like beads in all their hair.
+
+One shared a bag above two heads.
+One counted greens, one counted reds
+of all the umbrellas floating by
+like flowers that had learned to fly.
+
+A mother ran. A scooter coughed.
+The peon’s bell hung wet and soft.
+And Asha, who had none to wait,
+stepped out and danced beyond the gate.
+
+She came home soaked from braid to shoe
+and said, “I walked. The rain did too.”
+%% p3 | readen | poem | The Library Ladder
+There is a ladder, thin and old,
+that leans against the books of gold.
+Its lowest step is worn and brown
+by feet that would not wait around.
+
+From step the first, I reached a hare,
+a crooked house, a dancing bear.
+From step the third, a ship, a storm,
+a stranger’s kitchen, bright and warm.
+
+Now from the fifth, on tiptoe still,
+I touch the backs of books that will
+not open to my hand today.
+They do not mind. They stay. They stay.
+
+O ladder, you are four feet tall.
+How did you lift me past the wall?
+%% p4 | readen | poem | Two Neighbours
+The river said, “I never rest.
+I carry boats from east to west.
+I turn the wheel, I wet the grain.
+I leave, and do not come again.”
+
+The hill said, “I have never gone.
+I hold the snow, I hold the dawn.
+And every drop you proudly spend
+was mine to give you, little friend.”
+
+The river laughed, and ran along,
+but slowed, and hummed a softer song.
+And when the clouds went up that night,
+it sent the hill a gift of white.
+%% m1 | readmr | prose | पाटीवरचा पाहुणा
+शाळेच्या भिंतीवर एक जुनी पाटी टांगलेली होती. रोज सकाळी शिपाई दामूकाका तिच्यावर एक प्रश्न लिहीत. उत्तर कधीच लिहीत नसत. कुणी विचारलं तर ते म्हणत, “उत्तर तुमच्याकडे असतं. मी फक्त दार वाजवतो.”
+
+एकदा प्रश्न होता, “सावली संध्याकाळी लांब का होते?” मधल्या सुट्टीत मुलं मैदानात धावली. कुणी काठी रोवली, कुणी पावलं मोजली. नेहमी शेवटच्या बाकावर गप्प बसणारी राधा त्या दिवशी प्रथमच मोठ्यानं बोलली. “सूर्य खाली येतो, म्हणून सावली पळून लांब जाते!” सगळे हसले, पण कुणी तिला हसलं नाही. तिचं बोलणं खरंच होतं.
+
+काही वर्षांनी दामूकाका निवृत्त झाले. निरोपाच्या दिवशी मुलांनी त्यांना शाल दिली. त्यांनी पाटीकडे पाहिलं. पाटी रिकामी नव्हती. कुणीतरी त्यावर लिहिलं होतं, “उद्यापासून दार कोण वाजवणार?”
+
+खाली वेगवेगळ्या अक्षरांत सत्तावीस मुलांची नावं होती.
+%% m2 | readmr | prose | मधमाशीचा नाच
+फुलांचा नवा ताटवा सापडला, की मधमाशी एकटीच मध गोळा करत बसत नाही. ती पोळ्याकडे परत येते आणि नाचू लागते. हा नाच आनंदाचा नसतो, तर पत्त्याचा असतो.
+
+फुले जवळ असतील तर ती गोल गोल फिरते. फुले दूर असतील तर ती इंग्रजी आठच्या आकड्यासारखी फिरते आणि मधल्या रेषेवर शरीर हलवते. त्या रेषेची दिशा सांगते की सूर्याच्या कोणत्या बाजूला उडायचे. ती जितका जास्त वेळ शरीर हलवते, तितकी फुले दूर असतात. बाकीच्या माश्या तिच्या अंगाला स्पर्श करून हा संदेश समजून घेतात आणि नेमक्या ठिकाणी पोहोचतात.
+
+ऑस्ट्रियाचे शास्त्रज्ञ कार्ल फॉन फ्रिश यांनी अनेक वर्षे निरीक्षण करून या नाचाचा अर्थ शोधला. त्यासाठी त्यांना 1973 मध्ये नोबेल पारितोषिक मिळाले.
+
+मधमाश्या फक्त मध देत नाहीत. एका फुलावरून दुसऱ्या फुलावर जाताना त्या पराग वाहून नेतात. त्यामुळे अनेक फळे आणि भाज्या तयार होतात. एक छोटासा जीव आपले ताट भरत असतो.
+%% m3 | readmr | prose | चूक नावाची शिक्षिका
+आपण चुकीला फार घाबरतो. वहीत लाल रेघ दिसली की मूल ती झाकून टाकते. मोठी माणसेही आपली चूक मान्य करायला कचरतात. पण विचार केला तर चूक ही शत्रू नसून एक शिक्षिका आहे. तिची शिकवण्याची पद्धत फक्त थोडी वेगळी आहे.
+
+सायकल शिकताना आपण पडतो. पडल्यावर शरीराला कळते, की तोल कुठे गेला. हीच गोष्ट गणितातही घडते. एखादे उदाहरण चुकले, तर आपण कुठे घसरलो हे त्या चुकीतूनच कळते. बरोबर उत्तर “झाले” एवढेच सांगते. चूक मात्र “इथे पाहा” असे सांगते.
+
+म्हणून चांगला शिक्षक चुकीवर फुली मारून थांबत नाही. तो विचारतो, “तू हे कसे केलेस?” या प्रश्नाने मूल घाबरत नाही, तर स्वतःचा विचार तपासू लागते.
+
+याचा अर्थ मुद्दाम चुका कराव्यात असा नाही. तीच चूक पुन्हा पुन्हा होत असेल, तर आपण शिक्षिकेचे ऐकलेच नाही असे म्हणावे लागेल. चूक एकदा झाली तर अनुभव मिळतो, आणि त्यातून शिकलो तर शहाणपण मिळते.
+%% mp1 | readmr | poem | मातीचे घर
+पाऊस पडतो टप टप टप,
+कौलांवरती गप्पा खूप.
+माती म्हणते, “ये रे थेंबा,
+तुझ्याविना मी अगदी चूप.”
+
+बी झोपलेले कुशीत माझ्या,
+स्वप्न पाहते हिरवे-हिरवे.
+थेंब शिरला अलगद आणि
+जागे झाले इवले-इवले.
+
+दोन पानांचे हात जोडुनी
+रोप म्हणाले, “नमस्कार!”
+सूर्य हसला, वारा डुलला,
+माती झाली किती उदार!
+
+ज्याने तुडवले त्यालाही
+देते ती फुले आणि फळे.
+मातीसारखे मन असावे,
+हेच कवितेतून मज कळे.
+%% mp2 | readmr | poem | आजीचा चष्मा
+आजीचा चष्मा हरवला बाई,
+घरभर झाली शोधाची घाई.
+कपाटात नाही, खाटेवर नाही,
+देवघरातही दिसला नाही.
+
+दादा शोधतो टेबलाखाली,
+ताई म्हणते, “मांजरीने नेला!”
+बाबा म्हणती, “आणूया नवा,
+जुना कुठेतरी पडून गेला.”
+
+आजी मात्र हसते गाली,
+म्हणते, “चष्मा नाही मोठी गोष्ट.
+त्याच्यामुळे तर आज दुपारी
+सगळे जमलो, हीच खरी गोष्ट!”
+
+तेवढ्यात बाळ आले रांगत,
+आजीच्या डोक्याकडे दाखवत.
+केसांमध्ये चष्मा बसला,
+सगळ्यांना तो बघत हसला!
+%% mp3 | readmr | poem | वाट
+वाट म्हणाली, “चाल जरा,
+थांबू नको रे, हाच खरा
+मंत्र माझा जुना-जुना,
+पाऊल टाक तू पुन्हा-पुन्हा.
+
+काटे येतील, दगड येतील,
+सावल्याही कधी साथ सोडतील.
+तरी डोंगराच्या पलीकडे
+नदी उभी आहे, घेऊन घडे.
+
+कुणी पुढे, तर कुणी मागे,
+प्रत्येकाचे वेगळे धागे.
+दुसऱ्याचा वेग मोजू नको,
+आपली चाल तू सोडू नको.”
+
+मी विचारले, “कधी संपशील?”
+वाट हसली, म्हणाली, “बघशील!
+तू चालतोस तोवर मी आहे,
+तू थांबलास, तर मी थांबले.”
+%% h1 | readhi | prose | बीज का बैंक
+गाँव में सब उन्हें कमला चाची कहते थे। उनके घर के एक कोने में मिट्टी के छोटे-छोटे घड़े रखे थे। हर घड़े पर कोयले से एक नाम लिखा था। लोग पूछते, “चाची, इनमें सोना है क्या?” वे मुस्करातीं, “सोने से भी बड़ी चीज़ है।”
+
+उन घड़ों में बीज थे। ऐसे धान के बीज, जो सूखे में भी उग आते थे। ऐसी दाल के बीज, जिसे अब बाज़ार में कोई नहीं पहचानता था। चाची के यहाँ से कोई भी एक मुट्ठी बीज ले जा सकता था। शर्त बस इतनी थी कि फ़सल आने पर दो मुट्ठी लौटानी होगी।
+
+एक साल बारिश बहुत कम हुई। दुकान से लाए महँगे बीज सूख गए। तब लोग चाची के दरवाज़े पर आए। उस साल जिन खेतों में हरियाली दिखी, उनकी शुरुआत उन्हीं घड़ों से हुई थी।
+
+अगले मेले में किसी ने चाची से पूछा कि उन्होंने यह सब कहाँ से सीखा। वे बोलीं, “माँ से। वे कहती थीं, जो बीज बचाता है, वह कल बचाता है।”
+%% h2 | readhi | prose | रात का आसमान कहाँ गया
+पचास साल पहले किसी भी शहर की छत से हज़ारों तारे दिख जाते थे। आज उसी छत से गिनती के तारे दिखते हैं। तारे कहीं गए नहीं हैं। हमने उनके सामने रोशनी का परदा डाल दिया है।
+
+सड़कों, दुकानों और विज्ञापनों की बत्तियाँ जितनी रोशनी नीचे देती हैं, उतनी ही ऊपर भी फेंकती हैं। यह रोशनी हवा की धूल से टकराकर बिखर जाती है और आसमान धुँधला चमकने लगता है। इसे प्रकाश प्रदूषण कहते हैं।
+
+इसका नुकसान केवल तारे देखने वालों को नहीं होता। समुद्र तट पर अंडों से निकले कछुए के बच्चे पानी की चमक देखकर समुद्र की ओर जाते हैं। तेज़ बत्तियाँ उन्हें उलटी दिशा में ले जाती हैं। रात में उड़ने वाले पक्षी रास्ता भटक जाते हैं। देर रात तक तेज़ रोशनी में रहने से हमारी नींद भी बिगड़ती है।
+
+अच्छी बात यह है कि यह प्रदूषण एक बटन से कम हो सकता है। जहाँ ज़रूरत न हो, वहाँ बत्ती बुझा दें। बाहर की बत्ती पर ऐसा ढक्कन लगाएँ कि रोशनी नीचे ही गिरे। अँधेरा भी एक साझी संपत्ति है।
+%% h3 | readhi | prose | सुनना भी एक कला है
+हम बोलना सीखने में दो साल लगाते हैं, पर सुनना सीखने में कभी-कभी पूरी उम्र लग जाती है। अक्सर जब कोई बोल रहा होता है, हम सुनते नहीं, बस अपनी बारी का इंतज़ार करते हैं। मन में उत्तर बन रहा होता है और सामने वाले की आधी बात हवा में खो जाती है।
+
+सच्चा सुनना कानों से कम और धीरज से ज़्यादा होता है। जो व्यक्ति बीच में टोकता नहीं, जो “फिर क्या हुआ?” पूछता है, उसके सामने लोग अपना मन खोल देते हैं। कई बार दुखी आदमी को सलाह नहीं चाहिए होती। उसे बस इतना चाहिए कि कोई उसके पास बैठे।
+
+कक्षा में भी यही बात लागू होती है। जिस शिक्षक के पास बच्चों की बात सुनने का समय है, उसके बच्चे प्रश्न पूछने से नहीं डरते। और जहाँ प्रश्न होते हैं, वहीं सीखना शुरू होता है।
+
+सुनने में कोई खर्च नहीं आता। फिर भी यह ऐसा उपहार है, जो हम बहुत कम लोगों को देते हैं।
+%% hp1 | readhi | poem | नन्हा दीपक
+साँझ हुई, सूरज ने पूछा,
+“मेरे पीछे कौन जलेगा?
+इतनी लंबी रात अँधेरी,
+इसका दुख अब कौन हरेगा?”
+
+तारे चुप थे, चाँद नहीं था,
+बादल सोए चादर ताने।
+तभी कहीं मिट्टी का दीपक
+आया अपनी बात बताने।
+
+“मैं छोटा हूँ, तेज नहीं है,
+सारा जग न चमका पाऊँ।
+पर जिस कोने में रख दोगे,
+उस कोने का दुख सह जाऊँ।”
+
+सूरज ने सिर झुका लिया तब,
+बोला, “तू मुझसे भी न्यारा।
+मैं जलता हूँ अपने बल पर,
+तू जलता है बन कर सहारा।”
+%% hp2 | readhi | poem | स्कूल का पेड़
+घंटी के पास खड़ा नीम का पेड़,
+गिनता है रोज़ हमारे कदम।
+कौन समय पर, कौन है पीछे,
+किसका टिफ़िन आज है थोड़ा कम।
+
+छुट्टी में देता है ठंडी छाया,
+झगड़ों को सुनता है चुपचाप।
+डाल पर रखता है खोई पतंगें,
+जड़ में छिपाता है पैरों की थाप।
+
+बाबा कहते हैं, उनके समय में
+यह पेड़ था उनके कंधे जितना।
+अब मैं पूछूँ, “ओ नीम, बता दे,
+मुझको भी बढ़ना है कितना?”
+
+हवा चली और पत्ता गिरा,
+जैसे किसी ने कहा धीरे-से,
+“ऊँचा होना है तो पहले
+जुड़ना सीखो अपनी जड़ से।”
+%% hp3 | readhi | poem | नदी की चिट्ठी
+नदी ने लिक्खी चिट्ठी हमको,
+पानी पर, उजली स्याही में,
+“भूले तो नहीं न मुझको तुम
+नल की इस आवाजाही में?
+
+पहले तुम आते थे मिलने,
+लाते थे हँसियाँ, नाव, गीत।
+अब लाते हो बस थैली, कूड़ा,
+क्या यही रह गई अपनी प्रीत?
+
+मैं फिर भी आती हूँ हर दिन
+खेतों तक, प्यास तुम्हारी तक।
+पर थकने लगी है धार मेरी,
+सीमा है हर लाचारी तक।
+
+इतना कर दो, लौटा दो बस
+वह साफ़ किनारा, वह दर्पण।
+मैं फिर से गाऊँगी तुमको,
+लहरों का वही पुराना प्रण।”

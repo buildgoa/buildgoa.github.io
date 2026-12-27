@@ -1,6 +1,17 @@
 {
- "note": "Which exams get a daily plan in /practice/. t: what we can practise (gk = all general knowledge topics; *4 = comes up about four times as often, close to its share of the paper). k: full mock in that exam's pattern. g: what we do NOT cover, said plainly to the student. skip: exam events the plan is not for (written mains). Built into data/plan.json by tools/build_pages.py with the dates from exams.json.",
+ "note": "Which exams get a daily plan in /practice/. t: what we can practise (gk = all general knowledge topics; *4 = comes up about four times as often, close to its share of the paper). p: a teacher test, with the papers it has (topics in \"papers\"); pd: exam day of each paper; l2: other languages we have for it. k: full mock in that exam's pattern. g: what we do NOT cover, said plainly to the student. skip: exam events the plan is not for (written mains). Built into data/plan.json by tools/build_pages.py with the dates from exams.json.",
+ "papers": {
+  "1": {"k": "tet1", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*3 pedevs*3 evsfacts*3 simplify numbers area"},
+  "2m": {"k": "tet2m", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*2 science*4 edusci*2 simplify numbers algebra area ratio"},
+  "2s": {"k": "tet2s", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 history*4 geography*2 civic polity edusoc*4"}
+ },
  "gaps": {
+  "tetkon": ["the Konkani paper", "कोंकणी का पेपर", "कोंकणी पेपर"],
+  "tetlan": ["language papers other than English, Hindi and Marathi", "अंग्रेज़ी, हिन्दी और मराठी के अलावा दूसरी भाषाओं के पेपर", "इंग्रजी, हिंदी आणि मराठी सोडून इतर भाषांचे पेपर"],
+  "tetl1": ["the Language 1 paper in your own language", "आपकी अपनी भाषा का पेपर (भाषा 1)", "तुमच्या स्वतःच्या भाषेचा पेपर (भाषा 1)"],
+  "tetcur": ["current trends in education", "शिक्षा की वर्तमान प्रवृत्तियाँ", "शिक्षणातील सध्याचे प्रवाह"],
+  "tetsan": ["the Urdu and Sanskrit papers", "उर्दू और संस्कृत के पेपर", "उर्दू आणि संस्कृत पेपर"],
+  "teturd": ["papers in Urdu and other languages", "उर्दू और दूसरी भाषाओं के पेपर", "उर्दू आणि इतर भाषांचे पेपर"],
   "later": ["later stages, such as a second paper, typing or physical tests", "बाद के चरण, जैसे दूसरा पेपर, टाइपिंग या शारीरिक परीक्षा", "पुढचे टप्पे, जसे दुसरा पेपर, टायपिंग किंवा शारीरिक चाचणी"],
   "bankga": ["banking awareness", "बैंकिंग जागरूकता", "बँकिंग ज्ञान"],
   "descr": ["written answers and the interview", "लिखित उत्तर और इंटरव्यू", "लेखी उत्तरे आणि मुलाखत"],
@@ -17,11 +28,6 @@
   "langpap": ["the language paper", "भाषा का पेपर", "भाषेचा पेपर"],
   "innov": ["innovation and entrepreneurship", "नवाचार और उद्यमिता", "नवोपक्रम आणि उद्योजकता"],
   "ndam": ["the NDA maths paper", "NDA का गणित का पेपर", "NDA चा गणिताचा पेपर"],
-  "tetl2": ["the Marathi or Konkani paper", "मराठी या कोंकणी का पेपर", "मराठी किंवा कोंकणी पेपर"],
-  "tetpas": ["reading passages in English", "अंग्रेज़ी के पठित गद्यांश और कविता", "इंग्रजी उतारे आणि कविता"],
-  "tetevs": ["the facts part of Environmental Studies", "पर्यावरण अध्ययन का तथ्य वाला भाग", "परिसर अभ्यासाचा माहितीचा भाग"],
-  "tet2": ["Paper 2: teaching science and social studies", "पेपर 2: विज्ञान और सामाजिक अध्ययन पढ़ाना", "पेपर 2: विज्ञान आणि सामाजिक अभ्यास शिकवणे"],
-  "tetlang": ["the two language papers", "दोनों भाषाओं के पेपर", "दोन्ही भाषांचे पेपर"],
   "subj": ["the subject papers you choose", "आपके चुने हुए विषयों के पेपर", "तुम्ही निवडलेल्या विषयांचे पेपर"]
  },
  "exams": {
@@ -48,8 +54,13 @@
   "capf-ac": {"t": "maths reasoning gk*4 current", "g": "gsdeep essay"},
   "upsc-cse": {"t": "maths reasoning gk*4 current", "g": "gsdeep descr"},
   "cmat": {"t": "maths reasoning english gk current", "g": "innov"},
-  "gtet": {"t": "cddev*3 cdlearn*3 cdeval*2 cdincl pedlang*3 pedmath*3 pedevs*3 simplify numbers area grammar*2", "k": "tetped", "g": "tetl2 tetpas tetevs tet2", "days": true},
-  "ctet": {"t": "cddev*3 cdlearn*3 cdeval*2 cdincl*2 pedlang*3 pedmath*3 pedevs*3 simplify numbers area", "k": "tetcdp", "g": "tetlang tetevs tet2"},
+  "gtet": {"t": "", "p": "1 2m 2s", "pd": {"1": "2027-01-23", "2m": "2027-01-24", "2s": "2027-01-24"}, "l2": "mr no", "g": "tetkon"},
+  "ctet": {"t": "", "p": "1 2m 2s", "l2": "hi mr no", "g": "tetlan"},
+  "tgtet": {"t": "", "p": "1 2m 2s", "g": "tetl1"},
+  "otet": {"t": "", "p": "1 2m 2s", "g": "tetl1"},
+  "gujarat-tet-1": {"t": "", "p": "1", "g": "tetl1 tetcur"},
+  "uptet": {"t": "", "p": "1 2m 2s", "l2": "hi", "g": "tetsan"},
+  "mahatet": {"t": "", "p": "1 2m 2s", "l2": "mr", "g": "teturd"},
   "cuet-ug": {"t": "maths reasoning gk current", "g": "subj"},
   "bpsc-72": {"t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current", "k": "bpsc", "g": "bihnews gsdeep"},
   "mppsc-sse": {"t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current", "g": "statebud gsdeep"},

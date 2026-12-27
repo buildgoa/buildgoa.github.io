@@ -1,0 +1,185 @@
+# Short notes shown on the teacher-test topic pages (/practice/tet-.../). "== key" starts a topic, "## " a heading, "- " a point, "| a | b" a table row (first row is the heading). **bold** works.
+== cddev
+## The words to know
+- **Growth** is change in size, and you can measure it. **Development** also covers thinking, feeling and behaviour, and it goes on through life.
+- Development goes from head to feet (**cephalocaudal**) and from the centre of the body outwards (**proximodistal**). It goes from general to specific.
+- The order is much the same for all children. The speed is not.
+- A child is shaped by **heredity and environment** together.
+## Piaget: how thinking grows
+| Stage | About which ages | What to look for
+| Sensorimotor | 0 to 2 | Learns through senses and movement; object permanence
+| Preoperational | 2 to 7 | Pretend play, egocentrism, animism; no conservation yet
+| Concrete operational | 7 to 11 | Conservation, sorting, logic about real things
+| Formal operational | 11 and above | Abstract ideas, “what if” reasoning
+## Other names that papers ask about
+| Name | Idea
+| Kohlberg | Three levels of moral reasoning: pre-conventional, conventional, post-conventional
+| Gilligan | People also reason from care for others
+| Erikson | A conflict at each age. Primary school: industry or inferiority. Teenage: identity or role confusion
+| Vygotsky | We learn first with other people; private speech guides thinking
+| Gardner | Multiple intelligences
+| Spearman | One general ability (g) and many special ones (s)
+| Goleman | Made emotional intelligence widely known
+| Freud | Id, ego, superego; defence mechanisms such as regression and rationalisation
+## In the exam
+- Ratio IQ = mental age ÷ actual age × 100.
+- When a question describes a classroom, look for the answer that respects the child, starts from what she knows and lets her take part.
+- Doubt any choice with “always”, “never” or “only”.
+== cdlearn
+## Three big views
+| View | Who | Learning is
+| Behaviourism | Pavlov, Thorndike, Skinner, Watson | a change in behaviour, through practice and reward
+| Cognitive | Köhler, Bruner, Ausubel, Gagné | a change in how we think and organise ideas
+| Constructivism | Piaget, Vygotsky | building meaning from experience, often with others
+## Do not mix these up
+- **Positive reinforcement** adds something pleasant. **Negative reinforcement** takes away something unpleasant. Both make a behaviour more likely. **Punishment** makes it less likely.
+- **Assimilation** fits a new thing into an old idea. **Accommodation** changes the idea.
+- **Zone of proximal development** is the gap between what a child can do alone and with help. **Scaffolding** is that help, taken away bit by bit.
+- **Convergent** thinking looks for one right answer. **Divergent** thinking looks for many.
+## Useful facts
+- Thorndike’s laws: readiness, exercise and effect.
+- Bruner’s order: action, picture, symbol (enactive, iconic, symbolic).
+- Maslow: basic needs come first, then safety, belonging, esteem and self-actualisation.
+- Information goes from sensory memory to short-term memory to long-term memory. Grouping items (**chunking**) helps.
+- We forget most soon after learning, so revise early and then at longer gaps.
+- **Transfer** is positive when old learning helps, and negative when it gets in the way.
+== cdeval
+## Kinds of assessment
+| Kind | When and why
+| Formative | During teaching, to improve learning
+| Summative | At the end, to sum up learning
+| Diagnostic | When a pupil is stuck, to find where and why
+| Norm-referenced | Compares a pupil with the group
+| Criterion-referenced | Compares a pupil with a fixed standard
+- **Continuous and Comprehensive Evaluation:** continuous means regular. Comprehensive means scholastic and co-scholastic.
+- Diagnosis comes first, then **remedial teaching**.
+## A good test
+- **Valid:** it measures what it should. **Reliable:** it gives steady results. **Objective:** different examiners give the same marks.
+- A **blueprint** shows the weight for each topic, objective and type of question.
+- **Difficulty index** = pupils who got it right ÷ all pupils. A higher number means an easier item.
+- **Discrimination index** tells how well an item separates strong pupils from weak ones.
+## Curriculum
+- Types: subject-centred, child-centred, activity-centred, core, spiral and hidden.
+- **Tyler:** aims, experiences, organisation, evaluation. **Taba:** teachers should start the planning.
+- **Bloom, revised:** remember, understand, apply, analyse, evaluate, create.
+- **NCF 2005:** connect knowledge to life, move away from rote learning, go beyond textbooks, make exams more flexible.
+== cdincl
+## The main idea
+- **Inclusion:** the school changes to suit every child. **Integration:** the child has to fit the school as it is.
+- The Right to Education Act, 2009 covers children from 6 to 14 years. The Rights of Persons with Disabilities Act, 2016 lists 21 disabilities.
+## Learning difficulties
+| Name | Mainly affects
+| Dyslexia | Reading
+| Dysgraphia | Writing
+| Dyscalculia | Numbers
+| ADHD | Attention and sitting still
+- These have nothing to do with low intelligence. A teacher can notice signs, but only a specialist can confirm them.
+## What helps
+- **Low vision:** a front seat, large print, reading aloud what is on the board.
+- **Hard of hearing:** face the child, speak clearly, use pictures and captions.
+- **Slow learner:** small steps, real objects, more practice.
+- **Gifted child:** deeper and open problems, not more of the same.
+- **Autism:** a steady routine, a picture timetable, warning before a change.
+- Put the person first: “a child who uses a wheelchair”.
+== pedlang
+## Skills
+- Natural order: listening, speaking, reading, writing.
+- **Receptive:** listening and reading. **Productive:** speaking and writing.
+- **Skimming** is for the main idea, **scanning** for one detail, **intensive** reading for close study, **extensive** reading for pleasure.
+- **Acquisition** happens naturally. **Learning** is done on purpose.
+## Methods
+| Method | What happens
+| Grammar-translation | Rules and translation; little speaking
+| Direct | Only the new language; no translation
+| Audio-lingual | Drills and repeated patterns
+| Communicative | Real situations and real reasons to talk
+| Total Physical Response | Pupils act on commands
+| Inductive grammar | Examples first, then the rule
+| Deductive grammar | Rule first, then examples
+## Names
+- **Chomsky:** an inborn ability for language. **Skinner:** language as habit. **Krashen:** input a little above the pupil’s level (i + 1). **Vygotsky:** language grows through talk with others.
+## In the exam
+- Many languages in one class are a **resource**, not a problem.
+- Mistakes show how the child is thinking. Do not stop her each time.
+- For a poem, enjoyment comes before word meanings. For writing, ideas and drafts come before spelling.
+== pedmath
+## Teaching ideas
+- Go from real objects to pictures to symbols.
+- **NCF 2005:** the main goal is the mathematisation of the child’s thinking, not only sums.
+- Let children estimate, explain and find more than one way.
+## Methods
+| Method | Direction
+| Inductive | From examples to the rule
+| Deductive | From the rule to examples
+| Analytic | From what we must prove, back to what we know
+| Synthetic | From what we know, forward to the proof
+| Heuristic | The pupil finds out
+- **Concept Attainment Model:** show examples and non-examples, and let pupils find the idea.
+- **Van Hiele levels:** visualisation, analysis, informal deduction, deduction, rigour.
+## Finding the error
+| What the pupil wrote | Why
+| 32 − 17 = 25 | Took the smaller digit from the larger one
+| 23 × 12 = 69 | Did not move the tens line one step left
+| 1/2 + 1/3 = 2/5 | Added the tops and the bottoms
+| 0.35 is more than 0.5 | Read the decimals as whole numbers
+## Materials
+- Bundles of ten sticks for place value, a geoboard for shapes and area, paper strips for fractions, a tangram (7 pieces) for shapes.
+== pedevs
+## What EVS is
+- It joins science, social studies and environmental education, because children see the world as a whole.
+- Under NCF 2005, Classes 1 and 2 have no separate EVS book. It is taught through language and maths.
+- The NCERT themes for Classes 3 to 5: family and friends, food, shelter, water, travel, things we make and do.
+## Ways to teach it
+| Method | Good for
+| Observation | Watching living things and recording
+| Project | A real question studied over some time (Kilpatrick)
+| Field trip | A purpose before it, a talk after it
+| Role play | Seeing how others feel
+| Experiment | Testing an idea by hand
+| Storytelling | Linking facts to people’s lives
+- **5E model:** engage, explore, explain, elaborate, evaluate.
+- Start near and widen: home, neighbourhood, state, country.
+## Judging learning
+- Look at drawings, talk, notes and what children do, not only at written tests.
+- Good questions are open: “What could we do with old clothes?”
+- Use what is around: trees, markets, grandparents, the pupils’ own work and homes.
+== edusci
+## What science teaching is for
+- Curiosity, evidence and clear thinking, more than facts.
+- **Scientific attitude:** open to evidence, honest, ready to change one’s mind.
+- Three domains of aims: **cognitive** (thinking), **affective** (feelings and values), **psychomotor** (skills of the hand).
+## How an investigation goes
+- Question, hypothesis, test, observation, conclusion.
+- In a **fair test**, change one thing and keep the others the same.
+- An **observation** comes from the senses. An **inference** is worked out from it.
+## Methods
+| Method | Best when
+| Demonstration | The work is dangerous, costly or needs care
+| Laboratory | Pupils can safely do it themselves
+| Heuristic (Armstrong) | Pupils can find it out
+| Project | A real problem takes several days
+| Simulation or model | The real thing is too small, slow, hidden or dangerous
+- Find out pupils’ wrong ideas first, then let them test those ideas.
+- **Improvised apparatus** from local things is cheap, and pupils can make it themselves.
+== edusoc
+## What it is for
+- To understand how people live together, and to become a citizen who thinks and takes part.
+- It brings together history, geography, politics and economics. In Classes 6 to 8, NCERT teaches “Social and Political Life” in place of civics.
+## Sources
+- **Primary:** from the time itself, such as a letter, coin, inscription or building.
+- **Secondary:** written later, such as a textbook.
+- **Oral history:** people’s own memories.
+## Methods
+| Method | Good for
+| Storytelling | Making the past feel alive
+| Dramatisation | Understanding why people acted
+| Discussion, brainstorming | Many views; judge ideas only later
+| Source method | Working from evidence
+| Field trip | Local history and real places
+| Project | Finding out over several days
+## Tools
+- A **timeline** shows order. A **globe** shows true shape. A flat map always stretches something. A **relief model** shows hills and valleys.
+- Two newspaper reports of one event teach pupils to notice **bias**.
+## In the exam
+- Do not hide hard topics such as caste. Talk with respect, use the Constitution, and never single out a child.
+- “Why” questions test more thinking than “when” and “who”.

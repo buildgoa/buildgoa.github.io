@@ -1171,12 +1171,12 @@
       30
      ],
      [
-      "English",
+      "English (Language 1)",
       30,
       30
      ],
      [
-      "Marathi or Konkani",
+      "Marathi or Konkani (Language 2)",
       30,
       30
      ],
@@ -1197,6 +1197,255 @@
     "ok": true,
     "src": "GTET January 2027 information bulletin"
    },
+   "v": true
+  },
+  {
+   "id": "tgtet",
+   "n": "TG TET January 2027 (Telangana Teacher Eligibility Test)",
+   "by": "Department of School Education, Telangana",
+   "cat": "teach",
+   "st": "Telangana",
+   "for": "People who want to teach Classes 1 to 8 in Telangana. The certificate is valid for life.",
+   "url": "https://schooledu.telangana.gov.in/",
+   "src": "TG TET January 2027 information bulletin",
+   "ev": [
+    {
+     "k": "admit",
+     "t": "Hall ticket download starts",
+     "d": "2026-12-28"
+    },
+    {
+     "k": "exam",
+     "t": "Computer-based test, two sessions a day",
+     "ds": [
+      "2027-01-03",
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08",
+      "2027-01-09",
+      "2027-01-10",
+      "2027-01-11",
+      "2027-01-12",
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15"
+     ]
+    }
+   ],
+   "note": "Applications closed in December. Your own day and session are on your hall ticket.",
+   "pat": {
+    "h": "Paper 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "x": "Language 2 is English for everyone. To pass you need 60% in the general and EWS categories, 50% for BC, and 40% for SC, ST and differently abled candidates. In Paper 2 (Classes 6 to 8), Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.",
+    "ok": true,
+    "src": "TG TET January 2027 information bulletin"
+   },
+   "v": true
+  },
+  {
+   "id": "otet",
+   "n": "OTET 2027 (Odisha Teacher Eligibility Test)",
+   "by": "Board of Secondary Education, Odisha",
+   "cat": "teach",
+   "st": "Odisha",
+   "for": "People who want to teach Classes 1 to 8 in Odisha.",
+   "url": "https://www.bseodisha.ac.in/",
+   "src": "news sites quoting the board’s notice of 8 December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2026-12-28"
+    },
+    {
+     "k": "admit",
+     "t": "Admit card",
+     "d": "2027-01-22"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 1 (morning) and Paper 2 (afternoon)",
+     "d": "2027-01-31"
+    }
+   ],
+   "chk": "⚠️ The application page for OTET 2027 is open on the board’s website, where we saw it. The dates are as reported by news sites",
+   "note": "Reports give Paper 1 from 9:00 to 11:30 am and Paper 2 from 1:30 to 4:00 pm. Language 2 is English for everyone.",
+   "v": false
+  },
+  {
+   "id": "gujarat-tet-1",
+   "n": "Gujarat TET-I 2027 (Classes 1 to 5)",
+   "by": "State Examination Board, Gujarat",
+   "cat": "teach",
+   "st": "Gujarat",
+   "for": "People who want to teach Classes 1 to 5 in Gujarat’s government primary schools.",
+   "url": "https://www.sebexam.org/",
+   "src": "State Examination Board notification of 7 December 2026 and its circular of 24 December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply (extended)",
+     "d": "2026-12-28"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to pay the fee",
+     "d": "2026-12-29"
+    },
+    {
+     "k": "exam",
+     "t": "TET-I (date is tentative)",
+     "d": "2027-02-14"
+    }
+   ],
+   "note": "You sit the test in one medium only: Gujarati, English or Hindi. Gujarat also has TET-3 for physical education assistants: apply from 8 to 18 January 2027, with the exam expected on 28 February 2027.",
+   "pat": {
+    "h": "TET-I paper",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Gujarati (Language 1)",
+      30,
+      30
+     ],
+     [
+      "English (Language 2)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies, general knowledge and current trends in education",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "none, so answer every question",
+    "x": "You have 120 minutes for 150 questions, which is 30 minutes less than most other teacher tests. In the last part, 20 questions are on Environmental Studies, 5 on general knowledge and reasoning, and 5 on current trends in education.",
+    "ok": true,
+    "src": "TET-I 2027 notification"
+   },
+   "v": true
+  },
+  {
+   "id": "uptet",
+   "n": "UPTET 2026 (exam in February 2027)",
+   "by": "Uttar Pradesh Education Service Selection Commission (UPESSC)",
+   "cat": "teach",
+   "st": "Uttar Pradesh",
+   "for": "People who want to teach Classes 1 to 8 in Uttar Pradesh. The certificate is valid for life.",
+   "url": "https://upessc.up.gov.in/",
+   "src": "UPESSC advertisement 10/2026 of 24 November 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply (extended, as reported)",
+     "d": "2026-12-30"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 1 and Paper 2",
+     "ds": [
+      "2027-02-26",
+      "2027-02-27"
+     ]
+    }
+   ],
+   "note": "The advertisement gave 23 December as the last date. News sites report that it was extended to 30 December, with changes to the form until 3 January, but we could not open that notice ourselves. Check the official website today if you still have to apply. The advertisement says that the exam district is shown 10 days before the exam, and the admit card 3 days before.",
+   "pat": {
+    "h": "Primary level (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Hindi (Language 1)",
+      30,
+      30
+     ],
+     [
+      "English, Urdu or Sanskrit (Language 2)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "x": "To pass you need 90 of 150 in the general category, and 82 for SC, ST, OBC, EWS and the other reserved categories. In the upper primary paper (Classes 6 to 8), Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.",
+    "ok": true,
+    "src": "UPESSC advertisement 10/2026"
+   },
+   "v": true
+  },
+  {
+   "id": "mahatet",
+   "n": "MAHA TET (Maharashtra Teacher Eligibility Test)",
+   "by": "Maharashtra State Council of Examination, Pune",
+   "cat": "teach",
+   "st": "Maharashtra",
+   "for": "People who want to teach Classes 1 to 8 in Maharashtra.",
+   "url": "https://mahatet.in/",
+   "src": "MAHA TET website",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "New date for the postponed June 2026 exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read mahatet.in: it shows the notice that the June 2026 exam was postponed, and no new date",
+   "note": "The exam of 28 June 2026 was postponed the day before. Do not trust dates sent on social media. The council’s own website will carry the new date, and it also has the syllabus and earlier question sets.",
    "v": true
   },
   {

@@ -792,6 +792,15 @@ Inclusive education | समावेशी शिक्षा | समावे
 Teaching English and languages | अंग्रेज़ी और भाषाएँ पढ़ाना | इंग्रजी आणि भाषा शिकवणे
 Teaching maths | गणित पढ़ाना | गणित शिकवणे
 Teaching Environmental Studies | पर्यावरण अध्ययन पढ़ाना | परिसर अभ्यास शिकवणे
+Environmental Studies: facts | पर्यावरण अध्ययन: तथ्य | परिसर अभ्यास: माहिती
+Teaching science | विज्ञान पढ़ाना | विज्ञान शिकवणे
+Teaching social studies | सामाजिक अध्ययन पढ़ाना | सामाजिक अभ्यास शिकवणे
+Social and political life | सामाजिक और राजनीतिक जीवन | सामाजिक आणि राजकीय जीवन
+Reading: English | पठन: अंग्रेज़ी | वाचन: इंग्रजी
+Reading: Marathi | पठन: मराठी | वाचन: मराठी
+Teaching Marathi | मराठी पढ़ाना | मराठी शिकवणे
+Reading: Hindi | पठन: हिन्दी | वाचन: हिंदी
+Teaching Hindi | हिन्दी पढ़ाना | हिंदी शिकवणे
 Bihar | बिहार | बिहार
 Bihar budget and schemes | बिहार का बजट और योजनाएँ | बिहारचे बजेट आणि योजना
 Andhra Pradesh | आंध्र प्रदेश | आंध्र प्रदेश
@@ -1017,21 +1026,120 @@ m वार दर 7 दिवसांनी पुन्हा येतो, �
 h लीप वर्ष में फ़रवरी 29 दिन की होती है।
 m लीप वर्षात फेब्रुवारीत 29 दिवस असतात.
 @ui
-= TET Paper 1: the teaching half
-h TET पेपर 1: शिक्षण वाला आधा भाग
-m TET पेपर 1: अध्यापनाचा अर्धा भाग
+= Read the passage
+h गद्यांश पढ़ें
+m उतारा वाचा
+= Read the poem
+h कविता पढ़ें
+m कविता वाचा
+= Read it again
+h फिर से पढ़ें
+m पुन्हा वाचा
+= TET Paper 1 full mock (Classes 1 to 5)
+h TET पेपर 1 पूरा मॉक (कक्षा 1 से 5)
+m TET पेपर 1 पूर्ण मॉक (इयत्ता 1 ते 5)
+= TET Paper 2 full mock: Maths and Science (Classes 6 to 8)
+h TET पेपर 2 पूरा मॉक: गणित और विज्ञान (कक्षा 6 से 8)
+m TET पेपर 2 पूर्ण मॉक: गणित आणि विज्ञान (इयत्ता 6 ते 8)
+= TET Paper 2 full mock: Social Studies (Classes 6 to 8)
+h TET पेपर 2 पूरा मॉक: सामाजिक अध्ययन (कक्षा 6 से 8)
+m TET पेपर 2 पूर्ण मॉक: सामाजिक अभ्यास (इयत्ता 6 ते 8)
+= Paper 1 and Paper 2 both have 30 questions on Child Development and Pedagogy. The questions are Vidyavana’s own, not past papers.
+h पेपर 1 और पेपर 2 दोनों में बाल विकास और शिक्षण के 30 प्रश्न होते हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m पेपर 1 आणि पेपर 2 दोन्हींमध्ये बालविकास आणि अध्यापनाचे 30 प्रश्न असतात. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= These questions are in English for now.
+h ये प्रश्न अभी अंग्रेज़ी में हैं।
+m हे प्रश्न सध्या इंग्रजीत आहेत.
+= 📖 Read the short notes first
+h 📖 पहले छोटे नोट्स पढ़ें (अंग्रेज़ी में)
+m 📖 आधी थोडक्यात नोट्स वाचा (इंग्रजीत)
+= Teacher tests give one passage and one poem, with 15 questions on them.
+h शिक्षक पात्रता परीक्षा में एक गद्यांश और एक कविता आती है, और उन पर 15 प्रश्न।
+m शिक्षक पात्रता परीक्षेत एक उतारा आणि एक कविता असते, आणि त्यांवर 15 प्रश्न.
+= Start a passage and a poem
+h एक गद्यांश और एक कविता शुरू करें
+m एक उतारा आणि एक कविता सुरू करा
+= Or choose one
+h या कोई एक चुनें
+m किंवा एक निवडा
+= All passages and poems were written for Vidyavana.
+h सभी गद्यांश और कविताएँ विद्यावन के लिए लिखी गई हैं।
+m सर्व उतारे आणि कविता विद्यावनसाठी लिहिल्या आहेत.
+= Teacher tests (TET)
+h शिक्षक पात्रता परीक्षा (TET)
+m शिक्षक पात्रता परीक्षा (TET)
+= Everything for teacher tests in one place →
+h शिक्षक पात्रता परीक्षा का सब कुछ एक जगह (अंग्रेज़ी में) →
+m शिक्षक पात्रता परीक्षेचे सर्व काही एकाच ठिकाणी (इंग्रजीत) →
+= Your other language
+h आपकी दूसरी भाषा
+m तुमची दुसरी भाषा
+= English is one of the two languages in this mock. Choose the other one.
+h इस मॉक की दो भाषाओं में एक अंग्रेज़ी है। दूसरी भाषा चुनें।
+m या मॉकमधील दोन भाषांपैकी एक इंग्रजी आहे. दुसरी भाषा निवडा.
+= Marathi
+h मराठी
+m मराठी
+= Hindi
+h हिन्दी
+m हिंदी
+= Another language
+h कोई और भाषा
+m दुसरी कोणती तरी भाषा
+= We do not have papers in Konkani, Telugu, Odia, Gujarati, Urdu and other languages yet. This part is left out, so the test has 120 questions.
+h कोंकणी, तेलुगु, ओड़िया, गुजराती, उर्दू और दूसरी भाषाओं के पेपर अभी हमारे पास नहीं हैं। यह भाग छोड़ दिया गया है, इसलिए टेस्ट में 120 प्रश्न हैं।
+m कोंकणी, तेलुगू, ओडिया, गुजराती, उर्दू आणि इतर भाषांचे पेपर अजून आमच्याकडे नाहीत. हा भाग वगळला आहे, म्हणून चाचणीत 120 प्रश्न आहेत.
+= Child Development and Pedagogy
+h बाल विकास और शिक्षाशास्त्र
+m बालविकास आणि अध्यापनशास्त्र
+= Environmental Studies
+h पर्यावरण अध्ययन
+m परिसर अभ्यास
+= Science
+h विज्ञान
+m विज्ञान
+= Social Studies
+h सामाजिक अध्ययन
+m सामाजिक अभ्यास
+= Right answer +1, wrong answer no loss, so answer every question.
+h सही उत्तर +1, गलत पर कोई कटौती नहीं, इसलिए हर प्रश्न का उत्तर दें।
+m बरोबर उत्तर +1, चुकीच्या उत्तराला वजावट नाही, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या.
+= The parts follow the common teacher test pattern: CTET, GTET, UPTET and most states. Some states change a part, so check your official notice. The questions are Vidyavana’s own, not past papers.
+h भाग शिक्षक पात्रता परीक्षा के आम पैटर्न पर हैं: CTET, GTET, UPTET और ज़्यादातर राज्य। कुछ राज्य कोई भाग बदल देते हैं, इसलिए अपनी आधिकारिक सूचना देखें। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m भाग शिक्षक पात्रता परीक्षेच्या नेहमीच्या पॅटर्नप्रमाणे आहेत: CTET, GTET, UPTET आणि बहुतेक राज्ये. काही राज्ये एखादा भाग बदलतात, म्हणून तुमची अधिकृत सूचना पाहा. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= Which paper are you taking?
+h आप कौन-सा पेपर दे रहे हैं?
+m तुम्ही कोणता पेपर देत आहात?
+= Paper 1: Classes 1 to 5
+h पेपर 1: कक्षा 1 से 5
+m पेपर 1: इयत्ता 1 ते 5
+= Paper 2: Maths and Science
+h पेपर 2: गणित और विज्ञान
+m पेपर 2: गणित आणि विज्ञान
+= Paper 2: Social Studies
+h पेपर 2: सामाजिक अध्ययन
+m पेपर 2: सामाजिक अभ्यास
+= Pass marks are usually 60% in the general category, and lower for reserved categories. You got {n}%.
+h सामान्य वर्ग में पास होने के लिए आम तौर पर 60% अंक चाहिए, और आरक्षित वर्गों में कम। आपको {1}% मिले।
+m खुल्या प्रवर्गात उत्तीर्ण होण्यासाठी साधारणपणे 60% गुण लागतात, आणि राखीव प्रवर्गांना कमी. तुम्हाला {1}% मिळाले.
+= 150 questions · 2½ hours · no negative marking
+h 150 प्रश्न · 2½ घंटे · नेगेटिव मार्किंग नहीं
+m 150 प्रश्न · 2½ तास · निगेटिव्ह मार्किंग नाही
+= Passage · {n} questions
+h गद्यांश · {1} प्रश्न
+m उतारा · {1} प्रश्न
+= Poem · {n} questions
+h कविता · {1} प्रश्न
+m कविता · {1} प्रश्न
+= Passage · {n} questions · {n} seen
+h गद्यांश · {1} प्रश्न · {2} देखे
+m उतारा · {1} प्रश्न · {2} पाहिले
+= Poem · {n} questions · {n} seen
+h कविता · {1} प्रश्न · {2} देखे
+m कविता · {1} प्रश्न · {2} पाहिले
 = TET Child Development mock
 h TET बाल विकास मॉक
 m TET बालविकास मॉक
-= Child Development follows the split in Goa’s GTET syllabus: 10, 10, 7 and 3 questions. Teaching English, maths and Environmental Studies have 15 each, as in Paper 1. The second language, the reading passages and the subject questions are not in this mock. The questions are Vidyavana’s own, not past papers.
-h बाल विकास का बँटवारा गोवा के GTET पाठ्यक्रम जैसा है: 10, 10, 7 और 3 प्रश्न। अंग्रेज़ी, गणित और पर्यावरण अध्ययन पढ़ाने के 15-15 प्रश्न हैं, जैसे पेपर 1 में। दूसरी भाषा, गद्यांश और विषय के प्रश्न इस मॉक में नहीं हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
-m बालविकासाची विभागणी गोव्याच्या GTET अभ्यासक्रमाप्रमाणे आहे: 10, 10, 7 आणि 3 प्रश्न. इंग्रजी, गणित आणि परिसर अभ्यास शिकवण्याचे प्रत्येकी 15 प्रश्न आहेत, जसे पेपर 1 मध्ये. दुसरी भाषा, उतारे आणि विषयाचे प्रश्न या मॉकमध्ये नाहीत. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
-= Paper 1 and Paper 2 both have 30 questions on Child Development and Pedagogy. This mock follows the split in Goa’s GTET syllabus. The questions are Vidyavana’s own, not past papers.
-h पेपर 1 और पेपर 2 दोनों में बाल विकास और शिक्षण के 30 प्रश्न होते हैं। यह मॉक गोवा के GTET पाठ्यक्रम के बँटवारे पर है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
-m पेपर 1 आणि पेपर 2 दोन्हींमध्ये बालविकास आणि अध्यापनाचे 30 प्रश्न असतात. हा मॉक गोव्याच्या GTET अभ्यासक्रमातील विभागणीप्रमाणे आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
-= These questions are in English for now, like the GTET paper.
-h ये प्रश्न अभी अंग्रेज़ी में हैं, जैसे GTET का पेपर होता है।
-m हे प्रश्न सध्या इंग्रजीत आहेत, जसा GTET चा पेपर असतो.
 = ⚔️ Challenge a friend
 h ⚔️ दोस्त को चुनौती दें
 m ⚔️ मित्राला आव्हान द्या

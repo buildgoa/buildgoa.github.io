@@ -433,8 +433,9 @@ for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'm
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'Andhra Pradesh'), ('appsc-group-2', 'andhra', 'Andhra Pradesh'), ('mppsc-sse', 'mp', 'Madhya Pradesh')):
     PRAC[_x] = ('#topic=' + _k, f'Practise {_s} questions', f'40 questions on the history, rivers, people and culture of {_s}, each with a reason, in English, हिन्दी and मराठी. Maths, reasoning and general knowledge are there too. It does not cover the full syllabus of this exam.')
-PRAC['gtet'] = ('#mock=tetped', 'Take the teaching-half mock', '75 questions in 75 minutes: Child Development, and how to teach English, maths and Environmental Studies. These make up a large part of Paper 1. Each answer comes with a reason.'); PRAC['ctet'] = ('#mock=tetcdp', 'Take a Child Development mock', '30 questions in 30 minutes, each with a reason. Practice on teaching languages, maths and Environmental Studies is there too. It does not cover the full syllabus of this exam.')
-PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC4 = [('#topic=cddev', 'Child development'), ('#topic=cdlearn', 'How children learn'), ('#topic=cdeval', 'Curriculum and evaluation'), ('#topic=cdincl', 'Inclusive education'), ('#topic=pedlang', 'Teaching English'), ('#topic=pedmath', 'Teaching maths'), ('#topic=pedevs', 'Teaching EVS')]; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
+TETS = [x['id'] for x in EX['exams'] if x['cat'] == 'teach']
+for q in TETS: PRAC[q] = ('#mock=tet1', 'Take the full Paper 1 mock', '150 questions in the common teacher test pattern, with reasons for every answer. English, Marathi and Hindi language papers are in it. If your language is another one, leave that part out.')
+PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC4 = [('#topic=cddev', 'Child development'), ('#topic=cdlearn', 'How children learn'), ('#topic=cdeval', 'Curriculum and evaluation'), ('#topic=cdincl', 'Inclusive education'), ('#topic=pedlang', 'Teaching English'), ('#topic=pedmath', 'Teaching maths'), ('#topic=pedevs', 'Teaching EVS'), ('#topic=evsfacts', 'EVS facts'), ('#topic=readen', 'English passages'), ('#topic=readmr', 'Marathi passages'), ('#topic=readhi', 'Hindi passages'), ('#topic=edusci', 'Teaching science'), ('#topic=edusoc', 'Teaching social studies'), ('#mock=tet2m', 'Paper 2 mock: Maths and Science') , ('#mock=tet2s', 'Paper 2 mock: Social Studies')]; PRAC3 = {'bpsc-72': ('bihar-budget-schemes/', 'Read the Bihar budget and schemes', 'Budget 2026-27, the Economic Survey and the main state schemes, as questions with answers. The figures are from the Bihar government’s own papers.')}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
@@ -445,9 +446,10 @@ for x in EX['exams']:
     p = PLN0['exams'].get(x['id'])
     if not p: continue
     ee = [e for e in x['ev'] if e['k'] == 'exam' and (p.get('mains') or not re.search(r'mains|phase 2', e['t'], re.I))]
-    PLX.append({k: v for k, v in {'i': x['id'], 'n': x['n'], 'd': sorted(ev_first(e) for e in ee if (e.get('d') or e.get('ds')) and not e.get('w')), 's': next((ev_days(e) for e in ee if len(ev_days(e)) > 1), [e['d'] for e in ee] if p.get('days') else []), 'm': next((e['m'] for e in ee if e.get('m')), ''), 't': p['t'].split(), 'k': p.get('k', ''), 'g': p['g'].split()}.items() if v or k in 'dg'})
+    PLX.append({k: v for k, v in {'i': x['id'], 'n': x['n'], 'd': sorted(ev_first(e) for e in ee if (e.get('d') or e.get('ds')) and not e.get('w')), 's': next((ev_days(e) for e in ee if len(ev_days(e)) > 1), []), 'p': p.get('p', '').split(), 'pd': p.get('pd'), 'l2': p.get('l2', '').split(), 'm': next((e['m'] for e in ee if e.get('m')), ''), 't': p['t'].split(), 'k': p.get('k', ''), 'g': p['g'].split()}.items() if v or k in 'dg'})
 assert len(PLX) == len(PLN0['exams']) and all(g in PLN0['gaps'] for x in PLX for g in x['g']), 'content/plan.json does not match exams.json'
-json.dump({'x': PLX, 'g': PLN0['gaps']}, open('data/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+assert all(sorted(x['pd'].values()) and set(x['pd'].values()) == set(x['d']) for x in PLX if x.get('pd')), 'paper days in plan.json differ from exams.json'
+json.dump({'x': PLX, 'g': PLN0['gaps'], 'p': PLN0['papers']}, open('data/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 PLI = {x['i'] for x in PLX}
 EXJS = '<script src="../../js/exams.js?v=2" defer></script>'
 for x in EX['exams']:
@@ -473,7 +475,7 @@ for x in EX['exams']:
 {cta('../../practice/#plan=' + x['id'], '📅 What should I do today?', 'Get a short practice list for each day, based on the days left to this exam and your weak topics. It also tells you what we do not cover. Free, no sign-in.') if x['id'] in PLI else ''}
 {cta('../../practice/' + PRAC[x['id']][0], '✍️ ' + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
 {'<p><b>More practice for this exam:</b> ' + ' · '.join(f'<a href="../../practice/{z[0]}">{E(z[1])}</a>' for z in (PRAC2.get(x['id']), PRAC3.get(x['id'])) if z) + '</p>' if x['id'] in PRAC2 else ''}
-{'<p><b>Practise one part:</b> ' + ' · '.join(f'<a href="../../practice/{a}">{b}</a>' for a, b in PRAC4) + '</p>' if x['id'] in ('gtet', 'ctet') else ''}
+{'<p><b>Practise one part:</b> ' + ' · '.join(f'<a href="../../practice/{a}">{b}</a>' for a, b in PRAC4) + '</p><p><a href="../tet/">Everything for teacher tests in one place →</a></p>' if x['id'] in TETS else ''}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -491,6 +493,7 @@ page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEE
      f"""<article class="lesson exam"><p class="eyebrow">Exam Desk · free</p><h1>Exam calendar 2027</h1>
 <p class="lead">Last dates to apply and exam dates in one place. ✅ means we saw the dates on the official website; ⚠️ means they are reported, so please confirm. “Date awaited” means none is out yet. Tap an exam for every date and a reminder on your phone.</p>
 <div class="xchips" role="group" aria-label="Show">{chips}</div>
+<p><a href="tet/"><b>🍎 Teacher tests (TET): notes, mocks and dates in one place →</b></a></p>
 <div class="xlist" id="xlist">{cards}</div>
 <p class="note">Checked on {EXCHK.strftime('%d %B %Y').lstrip('0')}. Dates can change, so always confirm on the official website before you apply or travel. More state exams are being added. Want your state’s exams here? <a href="../contact.html">Tell us</a>.</p>
 {cta("../practice/", "✍️ Free exam practice", "In English, हिन्दी and मराठी: maths, reasoning, English and general knowledge, with worked steps, mock tests and a report of your weak topics.")}
@@ -500,6 +503,29 @@ page('exams/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEE
 
 # ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
 PP = json.load(open('data/practice-pages.json', encoding='utf-8'))
+PASS = json.load(open('data/passages.json', encoding='utf-8'))
+def tet_notes():
+    out, key, tab, ul = {}, None, [], []
+    def flush():
+        nonlocal tab, ul
+        if tab: out[key] += '<div class="tw"><table class="xt"><thead><tr>' + ''.join(f'<th>{c}</th>' for c in tab[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in tab[1:]) + '</tbody></table></div>'
+        if ul: out[key] += '<ul>' + ''.join(f'<li>{z}</li>' for z in ul) + '</ul>'
+        tab, ul = [], []
+    B2 = lambda z: re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(z.strip()))
+    for l in open('content/tet-notes.txt', encoding='utf-8'):
+        l = l.rstrip('\n')
+        if l.startswith('#') and not l.startswith('## '): continue
+        if l.startswith('== '): flush() if key else None; key = l[3:].strip(); out[key] = '<h2 id="notes">Short notes</h2>'
+        elif l.startswith('## '): flush(); out[key] += f'<h3>{B2(l[3:])}</h3>'
+        elif l.startswith('- '):
+            if tab: flush()
+            ul.append(B2(l[2:]))
+        elif l.startswith('| '):
+            if ul: flush()
+            tab.append([B2(c) for c in l[2:].split('|')]); assert len(tab[-1]) == len(tab[0]), l
+        elif l.strip(): raise ValueError(l)
+    flush(); return out
+TNOTE = tet_notes()
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
 # every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
 PW = {
@@ -507,21 +533,21 @@ PW = {
    'sub1': 'Unlimited new questions. The ones you miss come back later, until you have them.', 'sub2': 'The ones you miss come back later, until you have them.', 'all': 'All practice',
    'tt': lambda n: f'{n}: Practice Questions with Steps | Vidyavana', 'td': lambda n, made: f"Free {n.lower()} questions for competitive exams, with answers explained step by step. " + ('New numbers every time, so you never run out.' if made else 'Short, clear reasons for every answer.'),
    'title': 'Free Exam Practice: Maths, Reasoning, English and GK with Mock Tests | Vidyavana', 'desc': 'Free practice for SSC, railway, bank and state exams. Unlimited maths and reasoning questions with worked steps, timed mock tests, a report of your weak topics, and mistakes that come back until you know them.',
-   'eye': 'Exam practice · free, no sign-in', 'h1': 'Practise a little every day', 'lead': 'Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams.', 'js': 'Practice needs JavaScript. You can still read the topics below.', 'learn': 'Learn a topic first', 'learnp': 'Short notes and worked examples.', 'how': 'How it works',
+   'eye': 'Exam practice · free, no sign-in', 'h1': 'Practise a little every day', 'lead': 'Maths, reasoning, English and general knowledge for SSC, railway, bank and state exams, and full practice for teacher tests (TET).', 'js': 'Practice needs JavaScript. You can still read the topics below.', 'learn': 'Learn a topic first', 'learnp': 'Short notes and worked examples.', 'how': 'How it works',
    'how1': f'Maths and reasoning questions are made fresh each time, and each answer is worked out by calculation, so you never run out. The {NB} English and general knowledge questions are written by us. The general knowledge topics follow what recent railway and SSC papers asked. Current affairs questions are checked against official pages or at least two sources, and taken out when they go out of date. Full subject papers, such as JEE physics or NEET biology, are not covered yet.',
    'how2': 'When you miss a question, it comes back after 1, 3, 7 and 21 days with new numbers. Testing yourself and spacing it out is one of the best-studied ways to remember.', 'dates': '📅 See exam dates and last dates →'},
  'hi': {'sec': {'maths': 'गणित', 'reasoning': 'तर्कशक्ति (रीज़निंग)', 'english': 'अंग्रेज़ी', 'gk': 'सामान्य ज्ञान', 'state': 'राज्य का सामान्य ज्ञान'}, 'crumb': 'परीक्षा अभ्यास', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर देखें', 'ans': 'उत्तर', 'rem': 'याद रखें', 'go': '✍️ इस विषय का अभ्यास करें', 'worked': 'हल किए हुए उदाहरण', 'try': '✍️ अब खुद हल करें',
    'sub1': 'नए प्रश्न कभी खत्म नहीं होते। जो छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'sub2': 'जो प्रश्न छूटते हैं, वे बाद में फिर आते हैं, जब तक आप सीख न लें।', 'all': 'सारा अभ्यास',
    'tt': lambda n: f'{n}: प्रश्न और हल सहित उत्तर | विद्यावन', 'td': lambda n, made: f'प्रतियोगी परीक्षाओं के लिए {n} के मुफ़्त प्रश्न, चरण-दर-चरण हल के साथ। ' + ('हर बार नई संख्याएँ, इसलिए प्रश्न कभी खत्म नहीं होते।' if made else 'हर उत्तर का छोटा और साफ़ कारण।'),
    'title': 'मुफ़्त परीक्षा अभ्यास: गणित, रीज़निंग, अंग्रेज़ी, सामान्य ज्ञान और मॉक टेस्ट | विद्यावन', 'desc': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए हिन्दी में मुफ़्त अभ्यास। चरणों सहित हल, समयबद्ध मॉक टेस्ट, कमज़ोर विषयों की रिपोर्ट, और गलतियाँ जो सीखने तक लौटती रहती हैं।',
-   'eye': 'परीक्षा अभ्यास · मुफ़्त, साइन-इन की ज़रूरत नहीं', 'h1': 'रोज़ थोड़ा-थोड़ा अभ्यास', 'lead': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए गणित, रीज़निंग, अंग्रेज़ी और सामान्य ज्ञान।', 'js': 'अभ्यास के लिए JavaScript चाहिए। नीचे दिए विषय आप फिर भी पढ़ सकते हैं।', 'learn': 'पहले विषय समझें', 'learnp': 'छोटे नोट्स और हल किए हुए उदाहरण।', 'how': 'यह कैसे काम करता है',
+   'eye': 'परीक्षा अभ्यास · मुफ़्त, साइन-इन की ज़रूरत नहीं', 'h1': 'रोज़ थोड़ा-थोड़ा अभ्यास', 'lead': 'SSC, रेलवे, बैंक और राज्य परीक्षाओं के लिए गणित, रीज़निंग, अंग्रेज़ी और सामान्य ज्ञान, और शिक्षक पात्रता परीक्षा (TET) का पूरा अभ्यास।', 'js': 'अभ्यास के लिए JavaScript चाहिए। नीचे दिए विषय आप फिर भी पढ़ सकते हैं।', 'learn': 'पहले विषय समझें', 'learnp': 'छोटे नोट्स और हल किए हुए उदाहरण।', 'how': 'यह कैसे काम करता है',
    'how1': f'गणित और रीज़निंग के प्रश्न हर बार नए बनते हैं और हर उत्तर गणना से निकलता है, इसलिए प्रश्न कभी खत्म नहीं होते। अंग्रेज़ी और सामान्य ज्ञान के {NB} प्रश्न हमने लिखे हैं। सामान्य ज्ञान के विषय हाल के रेलवे और SSC प्रश्नपत्रों के अनुसार चुने गए हैं। अंग्रेज़ी के प्रश्न अंग्रेज़ी में ही हैं, जैसे परीक्षा में होते हैं, पर कारण हिन्दी में है। करेंट अफ़ेयर्स का हर प्रश्न आधिकारिक पेज या कम से कम दो स्रोतों से जाँचा जाता है और पुराना होने पर हटा दिया जाता है। पूरे विषय के प्रश्नपत्र, जैसे JEE भौतिकी या NEET जीव विज्ञान, अभी शामिल नहीं हैं।',
    'how2': 'जो प्रश्न छूटता है, वह 1, 3, 7 और 21 दिन बाद नई संख्याओं के साथ लौटता है। खुद को जाँचना और बीच-बीच में दोहराना याद रखने के सबसे परखे हुए तरीकों में से है।', 'dates': '📅 परीक्षा की तारीखें और अंतिम तिथियाँ देखें (अंग्रेज़ी में) →'},
  'mr': {'sec': {'maths': 'गणित', 'reasoning': 'बुद्धिमत्ता चाचणी (रीझनिंग)', 'english': 'इंग्रजी', 'gk': 'सामान्य ज्ञान', 'state': 'राज्याचे सामान्य ज्ञान'}, 'crumb': 'परीक्षा सराव', 'home': 'मुखपृष्ठ', 'ex': 'उदाहरण', 'show': 'उत्तर पाहा', 'ans': 'उत्तर', 'rem': 'लक्षात ठेवा', 'go': '✍️ या विषयाचा सराव करा', 'worked': 'सोडवलेली उदाहरणे', 'try': '✍️ आता स्वतः सोडवा',
    'sub1': 'नवे प्रश्न कधीच संपत नाहीत. चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'sub2': 'चुकलेले प्रश्न तुम्हाला येईपर्यंत पुन्हा येतात.', 'all': 'सर्व सराव',
    'tt': lambda n: f'{n}: सराव प्रश्न आणि स्पष्टीकरणासह उत्तरे | विद्यावन', 'td': lambda n, made: f'स्पर्धा परीक्षांसाठी मोफत सराव प्रश्न: {n}. प्रत्येक उत्तर पायरी-पायरीने समजावलेले. ' + ('दरवेळी नव्या संख्या, म्हणून प्रश्न कधीच संपत नाहीत.' if made else 'प्रत्येक उत्तराचे थोडक्यात, स्पष्ट कारण.'),
    'title': 'मोफत परीक्षा सराव: गणित, बुद्धिमत्ता, इंग्रजी, सामान्य ज्ञान आणि सराव परीक्षा | विद्यावन', 'desc': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी मराठीत मोफत सराव. पायऱ्यांसह उत्तरे, वेळ लावून सराव परीक्षा, कच्च्या विषयांचा अहवाल, आणि येईपर्यंत पुन्हा येणाऱ्या चुका.',
-   'eye': 'परीक्षा सराव · मोफत, साइन-इनची गरज नाही', 'h1': 'रोज थोडा थोडा सराव', 'lead': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी गणित, बुद्धिमत्ता, इंग्रजी आणि सामान्य ज्ञान.', 'js': 'सरावासाठी JavaScript लागते. खालचे विषय तुम्ही तरीही वाचू शकता.', 'learn': 'आधी विषय समजून घ्या', 'learnp': 'छोट्या नोंदी आणि सोडवलेली उदाहरणे.', 'how': 'हे कसे चालते',
+   'eye': 'परीक्षा सराव · मोफत, साइन-इनची गरज नाही', 'h1': 'रोज थोडा थोडा सराव', 'lead': 'SSC, रेल्वे, बँक आणि राज्य परीक्षांसाठी गणित, बुद्धिमत्ता, इंग्रजी आणि सामान्य ज्ञान, आणि शिक्षक पात्रता परीक्षेचा (TET) पूर्ण सराव.', 'js': 'सरावासाठी JavaScript लागते. खालचे विषय तुम्ही तरीही वाचू शकता.', 'learn': 'आधी विषय समजून घ्या', 'learnp': 'छोट्या नोंदी आणि सोडवलेली उदाहरणे.', 'how': 'हे कसे चालते',
    'how1': f'गणित आणि बुद्धिमत्तेचे प्रश्न दरवेळी नवे तयार होतात आणि प्रत्येक उत्तर गणनेने काढले जाते, म्हणून प्रश्न कधीच संपत नाहीत. इंग्रजी आणि सामान्य ज्ञानाचे {NB} प्रश्न आम्ही लिहिले आहेत. सामान्य ज्ञानाचे विषय अलीकडच्या रेल्वे आणि SSC प्रश्नपत्रिकांनुसार निवडले आहेत. इंग्रजीचे प्रश्न परीक्षेप्रमाणे इंग्रजीतच आहेत, पण कारण मराठीत आहे. चालू घडामोडींचा प्रत्येक प्रश्न अधिकृत पानावर किंवा किमान दोन स्रोतांत तपासला जातो आणि जुना झाला की काढला जातो. संपूर्ण विषयाच्या प्रश्नपत्रिका, जसे JEE भौतिकशास्त्र किंवा NEET जीवशास्त्र, अजून यात नाहीत.',
    'how2': 'चुकलेला प्रश्न 1, 3, 7 आणि 21 दिवसांनी नव्या संख्यांसह परत येतो. स्वतःला तपासणे आणि अंतराने उजळणी करणे ही लक्षात ठेवण्याची सर्वांत अभ्यासलेली पद्धत आहे.', 'dates': '📅 परीक्षांच्या तारखा आणि शेवटच्या तारखा पाहा (इंग्रजीत) →'},
 }
@@ -550,7 +576,7 @@ for l, w in PW.items():
     c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
     sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
     page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
-         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=5"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=6"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
 {plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
 {sec}
@@ -574,7 +600,7 @@ for l, w in PW.items():
     c = STN[l]; dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; n2 = '../' * (2 if l == 'en' else 3); slug = 'bihar-budget-schemes/'
     sec = ''.join(f'<section data-g><h2>{c[g]}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in STQ if stpart(q) == g) + '</section>' for g in 'bsy' if any(stpart(q) == g for q in STQ))
     page(f'{pbase(l)}{slug}', c['title'], clip(c['desc'].replace('{n}', str(len(STQ)))), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}{slug}')],
-         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=5"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=6"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
 {plangs(l, n2, slug)}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#topic=biharnow">{c['go']}</a></div>
 {sec}
@@ -584,12 +610,15 @@ for l, w in PW.items():
 <p class="pn"><a href="../bihar-gk/">← {c['gk']}</a> · <a href="../">{w['all']}</a></p></article>
 {CAJ.replace('})()</script>', ";document.querySelectorAll('[data-g]').forEach(function(e){if(!e.querySelector('[data-u]'))e.remove()});if(!document.querySelector('[data-u]'))document.getElementById('none').hidden=false})()</script>")}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}{slug}') for q in PW])
 for l, w in PW.items():
-    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=5'
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=6'
     def tx(t): return t if l == 'en' else t['tr'][l]
     QP = PP if l == 'en' else [t for t in PP if t['sec'] != 'teach']  # the teaching questions are in English only for now
     for i, t in enumerate(QP):
         made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
-        exs = ''.join(f"""<div class="pq"><div class="pqh"><span>{w['ex']} {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>{w['show']}</summary><p>{w['ans']}: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(x['ex']))
+        def pas(j): # the reading passage goes in front of its first question
+            e = x['ex'][j]; k = e.get('p'); z = PASS.get(k) if k and (not j or x['ex'][j - 1].get('p') != k) else None
+            return '' if not z else f'<div class="ppass" lang="{z["l"]}"><div{" class=poem" if z["k"] == "poem" else ""}><b>{E(z["n"])}</b>' + ''.join('<p>' + E(v).replace(chr(10), '<br>') + '</p>' for v in z['x'].split('\n\n')) + '</div></div>'
+        exs = ''.join(f"""{pas(j)}<div class="pq"><div class="pqh"><span>{w['ex']} {j + 1}</span></div><div class="pqt">{e['q']}</div><ol type="A">{''.join(f'<li>{E(o)}</li>' for o in e['o'])}</ol><details class="prv"><summary>{w['show']}</summary><p>{w['ans']}: <b>{'ABCD'[e['a']]}. {E(e['o'][e['a']])}</b></p><ol>{''.join(f'<li>{z}</li>' for z in e['s'])}</ol></details></div>""" for j, e in enumerate(x['ex']))
         pv, nx2 = QP[i - 1], QP[(i + 1) % len(QP)]
         page(f"{pbase(l)}{t['slug']}/", w['tt'](n), clip(w['td'](n, made)),
              [(w['home'], ''), (w['crumb'], pbase(l)), (n, f"{pbase(l)}{t['slug']}/")],
@@ -597,6 +626,7 @@ for l, w in PW.items():
 {plangs(l, up, t['slug'] + '/') if t['sec'] != 'teach' else ''}
 {f'<div class="callout"><p><b>{w["rem"]}</b></p><ul>' + ''.join(f'<li>{z}</li>' for z in x['tips']) + '</ul></div>' if x['tips'] else ''}
 <div class="rmb"><a class="btn" href="../#topic={t['k']}">{w['go']}</a></div>
+{TNOTE.get(t['k'], '')}
 <h2>{w['worked']}</h2>{exs}
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
 {f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
@@ -612,7 +642,40 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=11" defer></script>'}<script src="{up}js/practice.js?v=12" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=12" defer></script>'}<script src="{up}js/practice.js?v=13" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+
+# ================= Teacher tests in one place: exams/tet/ =================
+TX = [x for x in EX['exams'] if x['cat'] == 'teach']
+def tq(k): return sum(1 for q in json.load(open('data/practice-bank.json', encoding='utf-8')) if q['t'] == k)
+TSL = {t['k']: t['slug'] for t in PP}
+def tl(k, n): return f'<a href="../../practice/#topic={k}">{n}</a>'
+def tn(*ks): return ''.join(f'<a class="nte" href="../../practice/{TSL[k]}/#notes">📖 {n}</a>' for k, n in ks)
+CDPC = ('Child Development and Pedagogy', 30, [tl('cddev', 'Child development'), tl('cdlearn', 'How children learn'), tl('cdeval', 'Curriculum and evaluation'), tl('cdincl', 'Inclusive education')], tn(('cddev', 'Development'), ('cdlearn', 'Learning'), ('cdeval', 'Evaluation'), ('cdincl', 'Inclusion')))
+LANC = ('Two languages', '30 + 30', [tl('readen', 'English passages'), tl('pedlang', 'Teaching English'), tl('readmr', 'मराठी उतारे'), tl('pedmr', 'मराठी अध्यापन'), tl('readhi', 'हिन्दी गद्यांश'), tl('pedhi', 'हिन्दी शिक्षण')], tn(('pedlang', 'Language teaching')))
+r1 = [CDPC, LANC, ('Mathematics', 30, [tl('simplify', 'Simplification'), tl('numbers', 'Numbers'), tl('area', 'Area and volume'), tl('data', 'Data'), tl('pedmath', 'Teaching maths')], tn(('pedmath', 'Teaching maths'))), ('Environmental Studies', 30, [tl('evsfacts', 'EVS facts'), tl('pedevs', 'Teaching EVS')], tn(('pedevs', 'Teaching EVS')))]
+r2 = [('Maths and Science', 60, [tl('algebra', 'Algebra'), tl('ratio', 'Ratio'), tl('area', 'Area and volume'), tl('science', 'General science'), tl('pedmath', 'Teaching maths'), tl('edusci', 'Teaching science')], tn(('pedmath', 'Teaching maths'), ('edusci', 'Teaching science'))), ('or Social Studies', 60, [tl('history', 'History'), tl('geography', 'Geography'), tl('polity', 'Constitution'), tl('civic', 'Social and political life'), tl('edusoc', 'Teaching social studies')], tn(('edusoc', 'Teaching social studies')))]
+def ttab(r): return ''.join(f'<div class="pcard tcard"><b>{a}</b> <small>{b} questions</small><p class="tch">{"".join(c)}</p><p class="tch">{d}</p></div>' for a, b, c, d in r)
+NTQ = sum(1 for q in json.load(open('data/practice-bank.json', encoding='utf-8')) if q['s'] == 'teach')
+FAQ = [('Which paper should I take?', 'Paper 1 is for teaching Classes 1 to 5. Paper 2 is for Classes 6 to 8. If you want to teach both, take both papers.'),
+       ('Is there negative marking?', 'Not in CTET, GTET, TG TET, UPTET or Gujarat TET-I, whose official papers we read. So answer every question, even when you are not sure.'),
+       ('What are the pass marks?', 'Usually 60%, which is 90 out of 150, in the general category. Reserved categories need less, and the figure differs from state to state. Your exam’s page here gives it where we have read it.'),
+       ('How long is the certificate valid?', 'For life in CTET, GTET, TG TET and UPTET. Passing makes you eligible to apply for a teaching post. It is not a job offer.'),
+       ('Are these past papers?', 'No. We wrote the questions, passages and poems ourselves, on the topics in the official syllabus. For past papers, look on the website of your exam board.')]
+page('exams/tet/', 'TET 2027: Free Mock Tests, Notes and Dates for CTET, GTET, UPTET and State Teacher Tests | Vidyavana',
+     clip(f'Free preparation for teacher eligibility tests: full Paper 1 and Paper 2 mocks, {NTQ} questions with reasons, English, Marathi and Hindi passages, short notes, a daily plan and exam dates. No sign-in.'),
+     [('Home', ''), ('Exam Desk', 'exams/'), ('Teacher tests (TET)', 'exams/tet/')],
+     f"""<link rel="stylesheet" href="../../css/practice.css?v=6"><article class="lesson exam"><p class="eyebrow">Exam Desk · Teaching · free</p><h1>Teacher tests (TET)</h1>
+<p class="lead">Dates, notes, practice, full mocks and a daily plan for teacher eligibility tests across India. Free, no sign-in.</p>
+<h2>Pick your exam</h2><div class="xlist" id="xlist">{''.join(f"""<a class="xc" href="../{x['id']}/" data-ev='{E(json.dumps([[e['k'], e['t'], ev_days(e) or [], e.get('m', '')] for e in x['ev']], ensure_ascii=False))}'><span class="xcat">{E(x.get('st') or 'All India')}{' · date awaited' if not dated(x) else ' · ✅' if x['v'] else ' · ⚠️ confirm'}</span><b>{E(x['n'])}</b><span class="xnx">{KI[head(x)['k']]} {E(head(x)['t'])}: {E(ev_when(head(x)))}</span></a>""" for x in sorted(TX, key=nxt))}</div>
+<p class="note">Your state is not here? The papers of most states follow the same pattern, so the practice below still helps. <a href="../../contact.html">Tell us which one to add</a>.</p>
+<h2>Full mock tests</h2><div class="plist">{''.join(f'<a class="prow" style="text-decoration:none;display:flex;padding:10px 14px" href="../../practice/#mock={k}"><span><b>{n}</b><small>{d}</small></span><i>›</i></a>' for k, n, d in [('tet1', 'Paper 1: Classes 1 to 5', '150 questions · 2½ hours'), ('tet2m', 'Paper 2: Maths and Science', '150 questions · 2½ hours'), ('tet2s', 'Paper 2: Social Studies', '150 questions · 2½ hours'), ('tetcdp', 'Child Development only', '30 questions · 30 minutes')])}</div>
+<h2>Paper 1, part by part</h2><p>Tap a topic to practise. 📖 opens the short notes.</p>{ttab(r1)}
+<h2>Paper 2, part by part</h2><p>Child Development and the two languages are as in Paper 1. The rest is one of these two.</p>{ttab(r2)}
+{cta('../../practice/#plan', '📅 What should I do today?', 'Choose your exam and paper, and get a short list for each day until the exam. Your weak topics come more often.')}
+<h2>What we do not have yet</h2><ul><li>Language papers in Konkani, Telugu, Odia, Gujarati, Urdu, Sanskrit and other languages.</li><li>The Child Development and teaching questions in Hindi and Marathi. For now they are in English.</li><li>State-specific parts, such as current trends in education in Gujarat.</li></ul>
+<h2>Common questions</h2>{''.join(f'<details class="prv"><summary>{a}</summary><p>{b}</p></details>' for a, b in FAQ)}
+<p class="note">{NTQ} teacher-test questions, all written by Vidyavana. Found a mistake? Write to <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a>.</p>
+<p class="pn"><a href="../">← All exams</a> · <a href="../../practice/">All practice</a></p></article><script src="../../js/exams.js?v=2" defer></script>""", kind='CollectionPage')
 
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
