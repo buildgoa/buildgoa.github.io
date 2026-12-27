@@ -1243,7 +1243,7 @@
      "w": "Not announced yet"
     }
    ],
-   "note": "Every question now has a fifth choice, E, for “not attempted”. Mark E when you skip a question: a row left fully blank is reported to lose ⅓ mark, like a wrong answer.",
+   "note": "Every question now has a fifth choice, E, for “not attempted”. Mark E when you skip a question: a row with nothing marked loses ⅓ mark, like a wrong answer.",
    "pat": {
     "h": "Prelims paper",
     "r": [
@@ -1255,7 +1255,9 @@
     ],
     "t": "2 hours",
     "neg": "⅓ mark for a wrong answer",
-    "ok": false
+    "x": "The 150 marks are in the notice. Past papers had 150 questions of 1 mark each.",
+    "ok": true,
+    "src": "72nd advertisement of 5 May 2026"
    },
    "v": true
   },

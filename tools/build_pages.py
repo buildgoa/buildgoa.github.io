@@ -433,6 +433,7 @@ for _x, _t in {'gssc-group-c': 'maths, reasoning and English', 'ibps-rrb-oa': 'm
     PRAC[_x] = ('', 'Practise free', f'For the basics of {_t}. It does not cover the full syllabus of this exam.')
 for _x, _k, _s in (('bpsc-72', 'bihar', 'Bihar'), ('appsc-group-1', 'andhra', 'Andhra Pradesh'), ('appsc-group-2', 'andhra', 'Andhra Pradesh'), ('mppsc-sse', 'mp', 'Madhya Pradesh')):
     PRAC[_x] = ('#topic=' + _k, f'Practise {_s} questions', f'40 questions on the history, rivers, people and culture of {_s}, each with a reason, in English, हिन्दी and मराठी. Maths, reasoning and general knowledge are there too. It does not cover the full syllabus of this exam.')
+PRAC2 = {'bpsc-72': PRAC['bpsc-72']}; PRAC['bpsc-72'] = ('#mock=bpsc', 'Take a full BPSC mock test', '150 questions in 2 hours, with choice E and the real marking, in English, हिन्दी and मराठी. You get your marks for each subject. The questions are our own, not past papers.')
 KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'result': '🏁'}
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
@@ -458,7 +459,7 @@ for x in EX['exams']:
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
 <p class="note">{E(x['chk']) if x.get('chk') else '✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
 {patt}
-{cta("../../practice/" + PRAC[x['id']][0], "✍️ " + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
+{''.join(cta('../../practice/' + z[0], '✍️ ' + z[1], z[2]) for z in (PRAC.get(x['id']), PRAC2.get(x['id'])) if z)}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -535,7 +536,7 @@ for l, w in PW.items():
     c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
     sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
     page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
-         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=3"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=4"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
 {plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
 {sec}
@@ -544,7 +545,7 @@ for l, w in PW.items():
 <p class="pn"><a href="../">{w['all']}</a></p></article>
 {CAJ}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}current-affairs/') for q in PW])
 for l, w in PW.items():
-    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=3'
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=4'
     def tx(t): return t if l == 'en' else t['tr'][l]
     for i, t in enumerate(PP):
         made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
@@ -570,7 +571,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=3" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=6" defer></script>'}<script src="{up}js/practice.js?v=7" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=3" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=7" defer></script>'}<script src="{up}js/practice.js?v=8" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]

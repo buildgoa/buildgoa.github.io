@@ -1014,6 +1014,39 @@ m छोटी सराव परीक्षा
 = RRB NTPC pattern (CBT-1)
 h RRB NTPC पैटर्न (CBT-1)
 m RRB NTPC पॅटर्न (CBT-1)
+= BPSC prelims pattern
+h BPSC प्रीलिम्स पैटर्न
+m BPSC पूर्व परीक्षा पॅटर्न
+= choice E to skip
+h छोड़ने के लिए विकल्प E
+m सोडण्यासाठी पर्याय E
+= Right answer +{}, wrong answer {}, choice E 0, nothing marked −⅓.
+h सही उत्तर +{1}, गलत उत्तर {2}, विकल्प E पर 0, कुछ भी न भरने पर −⅓।
+m बरोबर उत्तर +{1}, चूक उत्तर {2}, पर्याय E ला 0, काहीच न भरल्यास −⅓.
+= E means “not attempted”. Mark E when you skip a question, because an empty row loses marks.
+h E का मतलब है “प्रयास नहीं किया”। प्रश्न छोड़ते समय E चुनें, क्योंकि खाली पंक्ति पर अंक कटते हैं।
+m E म्हणजे “प्रयत्न केला नाही”. प्रश्न सोडताना E निवडा, कारण रिकाम्या ओळीला गुण कापले जातात.
+= The time, the marks and choice E are from BPSC’s 72nd advertisement. The subject mix follows a published count of the 71st paper. The questions are Vidyavana’s own, not past papers, and Bihar’s budget and schemes are not covered yet.
+h समय, अंक और विकल्प E के नियम BPSC के 72वें विज्ञापन से हैं। विषयों का अनुपात 71वीं परीक्षा के पेपर की प्रकाशित गिनती के अनुसार है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं, और बिहार का बजट और योजनाएँ अभी शामिल नहीं हैं।
+m वेळ, गुण आणि पर्याय E चे नियम BPSC च्या 72व्या जाहिरातीतून घेतले आहेत. विषयांचे प्रमाण 71व्या परीक्षेच्या पेपरच्या प्रकाशित मोजणीनुसार आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत, आणि बिहारचे बजेट व योजना अजून यात नाहीत.
+= Not attempted
+h प्रयास नहीं किया
+m प्रयत्न केला नाही
+= {n} of {n} marked
+h {2} में से {1} भरे
+m {2} पैकी {1} भरले
+= Green: answered. Grey: marked E. Orange: seen, nothing marked. Star colour: to come back to.
+h हरा: उत्तर दिया। स्लेटी: E चुना। नारंगी: देखा, कुछ नहीं भरा। सुनहरा घेरा: बाद में देखना है।
+m हिरवा: सोडवला. राखाडी: E निवडला. केशरी: पाहिला, काहीच भरले नाही. सोनेरी कडा: नंतर पाहायचा.
+= Each blank loses ⅓ mark. Go back and mark E for the ones you are skipping.
+h हर खाली प्रश्न पर ⅓ अंक कटता है। वापस जाएँ और जो छोड़ रहे हैं, उन पर E चुनें।
+m प्रत्येक रिकाम्या प्रश्नाला ⅓ गुण कापला जातो. परत जा आणि जे सोडत आहात त्यांना E निवडा.
+= <b>{n}</b> rows had nothing marked. That cost you <b>{} marks</b>. Mark E for every question you skip.
+h <b>{1}</b> प्रश्नों में कुछ नहीं भरा गया। इससे आपके <b>{2} अंक</b> कटे। छोड़े जाने वाले हर प्रश्न पर E चुनें।
+m <b>{1}</b> प्रश्नांत काहीच भरले नाही. त्यामुळे तुमचे <b>{2} गुण</b> गेले. सोडलेल्या प्रत्येक प्रश्नाला E निवडा.
+= {n} marked E
+h {1} पर E
+m {1} ला E
 = Railway GK mock
 h रेलवे GK मॉक टेस्ट
 m रेल्वे GK सराव परीक्षा
@@ -1281,6 +1314,9 @@ m खऱ्या परीक्षेत प्रत्येक भागा
 = It follows the pattern reported for this exam’s latest cycle. The questions are Vidyavana’s own, not past papers, and current affairs are not included. Check the official notice for your exam.
 h यह इस परीक्षा के नवीनतम बताए गए पैटर्न पर है। प्रश्न विद्यावन के अपने हैं, पुराने प्रश्नपत्र नहीं, और समसामयिकी शामिल नहीं है। अपनी परीक्षा की आधिकारिक सूचना ज़रूर देखें।
 m ही या परीक्षेच्या ताज्या सांगितलेल्या पॅटर्नवर आधारित आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या प्रश्नपत्रिकांतील नाहीत, आणि चालू घडामोडी यात नाहीत. तुमच्या परीक्षेची अधिकृत सूचना नक्की पाहा.
+= Start a new one
+h नया टेस्ट शुरू करें
+m नवीन परीक्षा सुरू करा
 = Start the test
 h टेस्ट शुरू करें
 m परीक्षा सुरू करा
