@@ -1009,6 +1009,246 @@ m वार दर 7 दिवसांनी पुन्हा येतो, �
 h लीप वर्ष में फ़रवरी 29 दिन की होती है।
 m लीप वर्षात फेब्रुवारीत 29 दिवस असतात.
 @ui
+= ⚔️ Challenge a friend
+h ⚔️ दोस्त को चुनौती दें
+m ⚔️ मित्राला आव्हान द्या
+= Answer 10 questions, then send your friend the same 10. See who gets more right.
+h 10 प्रश्न हल करें, फिर वही 10 अपने दोस्त को भेजें। देखें किसके ज़्यादा सही होते हैं।
+m 10 प्रश्न सोडवा, मग तेच 10 मित्राला पाठवा. कोणाचे जास्त बरोबर येतात ते पाहा.
+= Answer 10 questions.
+h 10 प्रश्न हल करें।
+m 10 प्रश्न सोडवा.
+= Send the link on WhatsApp.
+h WhatsApp पर लिंक भेजें।
+m WhatsApp वर लिंक पाठवा.
+= Your friend gets the same 10, and sees both scores.
+h दोस्त को वही 10 प्रश्न मिलते हैं, और दोनों के अंक दिखते हैं।
+m मित्राला तेच 10 प्रश्न मिळतात, आणि दोघांचे गुण दिसतात.
+= They can send their score back to you.
+h वे अपना स्कोर आपको वापस भेज सकते हैं।
+m तो आपला स्कोअर तुम्हाला परत पाठवू शकतो.
+= Start with a mixed 10
+h मिले-जुले 10 से शुरू करें
+m मिश्र 10 ने सुरुवात करा
+= Or pick a topic
+h या कोई विषय चुनें
+m किंवा विषय निवडा
+= Mixed 10
+h मिले-जुले 10
+m मिश्र 10
+= Challenge
+h चुनौती
+m आव्हान
+= This challenge has ended
+h यह चुनौती समाप्त हो गई है
+m हे आव्हान संपले आहे
+= The link is incomplete, or its questions are out of date. You can start a new one.
+h लिंक अधूरा है या उसके प्रश्न पुराने हो गए हैं। आप नई चुनौती शुरू कर सकते हैं।
+m लिंक अपूर्ण आहे किंवा त्यातील प्रश्न जुने झाले आहेत. तुम्ही नवे आव्हान सुरू करू शकता.
+= Start a new challenge
+h नई चुनौती शुरू करें
+m नवे आव्हान सुरू करा
+= This is the challenge you sent
+h यह चुनौती आपने भेजी थी
+m हे आव्हान तुम्ही पाठवले होते
+= A friend challenged you
+h एक दोस्त ने आपको चुनौती दी है
+m एका मित्राने तुम्हाला आव्हान दिले आहे
+= Send the link to a friend. When they finish, they can send their score back.
+h लिंक किसी दोस्त को भेजें। पूरा करने पर वे अपना स्कोर वापस भेज सकते हैं।
+m लिंक मित्राला पाठवा. पूर्ण झाल्यावर तो आपला स्कोअर परत पाठवू शकतो.
+= They got <b>{n} of {n}</b> in {}. You get the same {n} questions.
+h उन्हें <b>{2} में से {1}</b> मिले, समय {3}। आपको वही {4} प्रश्न मिलेंगे।
+m त्यांना <b>{2} पैकी {1}</b> मिळाले, वेळ {3}. तुम्हाला तेच {4} प्रश्न मिळतील.
+= Send it again
+h फिर से भेजें
+m पुन्हा पाठवा
+= Accept the challenge
+h चुनौती स्वीकार करें
+m आव्हान स्वीकारा
+= Right answers count first. Time only decides a tie.
+h पहले सही उत्तर गिने जाते हैं। समय केवल बराबरी होने पर देखा जाता है।
+m आधी बरोबर उत्तरे मोजली जातात. वेळ फक्त बरोबरी झाल्यास पाहिली जाते.
+= The challenger won
+h चुनौती देने वाला जीता
+m आव्हान देणारा जिंकला
+= The friend won
+h दोस्त जीता
+m मित्र जिंकला
+= It is a draw
+h मुकाबला बराबर रहा
+m बरोबरी झाली
+= 🏆 You won
+h 🏆 आप जीते
+m 🏆 तुम्ही जिंकलात
+= Your friend won this one
+h इस बार दोस्त जीता
+m या वेळी मित्र जिंकला
+= You
+h आप
+m तुम्ही
+= Friend
+h दोस्त
+m मित्र
+= Challenger
+h चुनौती देने वाला
+m आव्हान देणारा
+= Same score, so the quicker one wins.
+h अंक बराबर हैं, इसलिए कम समय लेने वाला जीता।
+m गुण सारखे आहेत, म्हणून कमी वेळ घेणारा जिंकला.
+= Some questions went out of date, so they were left out for both.
+h कुछ प्रश्न पुराने हो गए, इसलिए दोनों के लिए हटा दिए गए।
+m काही प्रश्न जुने झाले, म्हणून दोघांसाठीही वगळले आहेत.
+= Send my score back
+h मेरा स्कोर वापस भेजें
+m माझा स्कोअर परत पाठवा
+= New challenge
+h नई चुनौती
+m नवे आव्हान
+= Start my own challenge
+h अपनी चुनौती शुरू करें
+m माझे आव्हान सुरू करा
+= Finish to see who won
+h कौन जीता, यह देखने के लिए पूरा करें
+m कोण जिंकले ते पाहण्यासाठी पूर्ण करा
+= {n} questions are left.
+h {1} प्रश्न बाकी हैं।
+m {1} प्रश्न बाकी आहेत.
+= ⚔️ I got {n} out of {n} in Vidyavana exam practice. Can you beat me? Same questions, no sign-in:
+h ⚔️ विद्यावन परीक्षा अभ्यास में मुझे {2} में से {1} मिले। क्या आप मुझे हरा सकते हैं? वही प्रश्न, साइन-इन की ज़रूरत नहीं:
+m ⚔️ विद्यावन परीक्षा सरावात मला {2} पैकी {1} मिळाले. मला हरवू शकाल का? तेच प्रश्न, साइन-इनची गरज नाही:
+= ⚔️ Challenge done: I got {n}, you got {n}. See both scores:
+h ⚔️ चुनौती पूरी: मेरे {1}, आपके {2}। दोनों के अंक देखें:
+m ⚔️ आव्हान पूर्ण: माझे {1}, तुमचे {2}. दोघांचे गुण पाहा:
+= 📅 What should I do today?
+h 📅 आज क्या पढ़ूँ?
+m 📅 आज काय करू?
+= Choose your exam and get a short list for each day, based on the days left and your weak topics.
+h अपनी परीक्षा चुनें और हर दिन की छोटी सूची पाएँ, जो बचे दिनों और आपके कमज़ोर विषयों के अनुसार बनती है।
+m तुमची परीक्षा निवडा आणि रोजची छोटी यादी मिळवा. ती उरलेले दिवस आणि तुमचे कच्चे विषय पाहून बनते.
+= Choose my exam
+h मेरी परीक्षा चुनें
+m माझी परीक्षा निवडा
+= Open today’s list
+h आज की सूची खोलें
+m आजची यादी उघडा
+= {n} of {n} done today
+h आज {2} में से {1} पूरे
+m आज {2} पैकी {1} पूर्ण
+= {n} days left
+h {1} दिन बाकी
+m {1} दिवस बाकी
+= The exam is tomorrow
+h परीक्षा कल है
+m परीक्षा उद्या आहे
+= The exam is today
+h परीक्षा आज है
+m परीक्षा आज आहे
+= The exam date has passed
+h परीक्षा की तारीख निकल चुकी है
+m परीक्षेची तारीख होऊन गेली आहे
+= Date not out yet
+h तारीख अभी नहीं आई है
+m तारीख अजून आलेली नाही
+= Expected in {}
+h {1} में होने की संभावना
+m {1} मध्ये होण्याची शक्यता
+= We hope it went well. Choose your next exam when you are ready.
+h आशा है परीक्षा अच्छी रही। तैयार हों तो अगली परीक्षा चुनें।
+m परीक्षा चांगली गेली असेल अशी आशा आहे. तयार झालात की पुढची परीक्षा निवडा.
+= Choose an exam
+h परीक्षा चुनें
+m परीक्षा निवडा
+= Good luck today 🌿
+h आज के लिए शुभकामनाएँ 🌿
+m आजसाठी शुभेच्छा 🌿
+= No new study now. Check your admit card, photo and ID, reach early, and read each question twice.
+h अब कुछ नया न पढ़ें। प्रवेश पत्र, फोटो और पहचान पत्र जाँच लें, समय से पहले पहुँचें, और हर प्रश्न दो बार पढ़ें।
+m आता नवीन काही वाचू नका. प्रवेशपत्र, फोटो आणि ओळखपत्र तपासा, लवकर पोहोचा, आणि प्रत्येक प्रश्न दोनदा वाचा.
+= Which day is your exam?
+h आपकी परीक्षा किस दिन है?
+m तुमची परीक्षा कोणत्या दिवशी आहे?
+= It is on your admit card. We count from the first day until you choose.
+h यह आपके प्रवेश पत्र पर लिखा है। चुनने तक हम पहले दिन से गिनते हैं।
+m तो तुमच्या प्रवेशपत्रावर असतो. तुम्ही निवडेपर्यंत आम्ही पहिल्या दिवसापासून मोजतो.
+= A light day before the exam
+h परीक्षा से पहले हल्का दिन
+m परीक्षेआधीचा हलका दिवस
+= Your list for today
+h आज की आपकी सूची
+m तुमची आजची यादी
+= Only a quick look back. Pack your admit card and ID, and sleep on time.
+h बस एक बार जल्दी से दोहरा लें। प्रवेश पत्र और पहचान पत्र रख लें, और समय पर सोएँ।
+m फक्त एकदा झटपट उजळणी करा. प्रवेशपत्र आणि ओळखपत्र भरून ठेवा, आणि वेळेवर झोपा.
+= Full test · {n} minutes
+h पूरा टेस्ट · {1} मिनट
+m पूर्ण परीक्षा · {1} मिनिटे
+= {n} questions · about {n} minutes
+h {1} प्रश्न · लगभग {2} मिनट
+m {1} प्रश्न · सुमारे {2} मिनिटे
+= Done
+h पूरा हुआ
+m पूर्ण झाले
+= Today is a full test day. Pick a time when nobody will disturb you.
+h आज पूरे टेस्ट का दिन है। ऐसा समय चुनें जब कोई बीच में न रोके।
+m आज पूर्ण परीक्षेचा दिवस आहे. कोणी व्यत्यय आणणार नाही अशी वेळ निवडा.
+= Not today, give me a short list
+h आज नहीं, मुझे छोटी सूची दें
+m आज नको, मला छोटी यादी द्या
+= Today’s list is done 🌿
+h आज की सूची पूरी हुई 🌿
+m आजची यादी पूर्ण झाली 🌿
+= Rest well. A new list will be ready tomorrow.
+h अच्छे से आराम करें। कल नई सूची तैयार मिलेगी।
+m छान विश्रांती घ्या. उद्या नवी यादी तयार असेल.
+= Next on the list
+h सूची में अगला
+m यादीतील पुढचे
+= Time you have each day
+h हर दिन आपके पास कितना समय है
+m रोज तुमच्याकडे किती वेळ आहे
+= Not covered here
+h यह यहाँ नहीं मिलेगा
+m हे इथे मिळणार नाही
+= Use your books and the official syllabus for these.
+h इनके लिए अपनी किताबें और आधिकारिक पाठ्यक्रम देखें।
+m यांसाठी तुमची पुस्तके आणि अधिकृत अभ्यासक्रम वापरा.
+= Exam dates and pattern
+h परीक्षा की तारीखें और पैटर्न (अंग्रेज़ी में)
+m परीक्षेच्या तारखा आणि पॅटर्न (इंग्रजीत)
+= Change exam
+h परीक्षा बदलें
+m परीक्षा बदला
+= Your weaker topics come more often. The list is kept only on this phone.
+h कमज़ोर विषय ज़्यादा बार आते हैं। यह सूची केवल इसी फ़ोन पर रहती है।
+m कच्चे विषय जास्त वेळा येतात. ही यादी फक्त याच फोनवर राहते.
+= 📅 Which exam is yours?
+h 📅 आपकी परीक्षा कौन-सी है?
+m 📅 तुमची परीक्षा कोणती?
+= You get a short list for each day, based on the days left and your weak topics.
+h आपको हर दिन की छोटी सूची मिलेगी, जो बचे दिनों और कमज़ोर विषयों के अनुसार बनती है।
+m तुम्हाला रोजची छोटी यादी मिळेल. ती उरलेले दिवस आणि कच्चे विषय पाहून बनते.
+= JEE, NEET, GATE and a few others are missing because we do not have their subjects yet.
+h JEE, NEET, GATE और कुछ अन्य परीक्षाएँ इसमें नहीं हैं, क्योंकि उनके विषय अभी हमारे पास नहीं हैं।
+m JEE, NEET, GATE आणि काही इतर परीक्षा यात नाहीत, कारण त्यांचे विषय अजून आमच्याकडे नाहीत.
+= Change your exam?
+h परीक्षा बदलें?
+m परीक्षा बदलायची का?
+= Your plan now is for:
+h अभी आपकी योजना इसके लिए है:
+m सध्या तुमची योजना यासाठी आहे:
+= Change it to:
+h इसे बदलकर यह करें:
+m ती बदलून ही करा:
+= Change
+h बदलें
+m बदला
+= Keep it
+h वही रहने दें
+m तीच राहू द्या
+= Back to today’s list
+h आज की सूची पर वापस
+m आजच्या यादीकडे परत
 = Quick mock
 h छोटा मॉक टेस्ट
 m छोटी सराव परीक्षा
@@ -1258,9 +1498,6 @@ m हा पूर्ण दिवसाचा सराव झाला. वि
 = Another round
 h एक और दौर
 m आणखी एक फेरी
-= Share my score
-h मेरा स्कोर साझा करें
-m माझे गुण शेअर करा
 = Go over these
 h इन्हें दोहराएँ
 m हे पुन्हा पाहा
@@ -1450,9 +1687,6 @@ m प्रश्न येत आहेत…
 = Could not load the questions. Please check your internet and reload the page.
 h प्रश्न लोड नहीं हो पाए। कृपया इंटरनेट जाँचें और पेज फिर से खोलें।
 m प्रश्न लोड झाले नाहीत. कृपया इंटरनेट तपासा आणि पान पुन्हा उघडा.
-= I got {n} out of 10 in today’s Vidyavana exam practice. The same ten questions are waiting for you:
-h आज के विद्यावन परीक्षा अभ्यास में मुझे 10 में से {1} मिले। वही दस प्रश्न आपका इंतज़ार कर रहे हैं:
-m आजच्या विद्यावन परीक्षा सरावात मला 10 पैकी {1} मिळाले. तेच दहा प्रश्न तुमची वाट पाहत आहेत:
 = {}: {n}
 h {1}: {2}
 m {1}: {2}

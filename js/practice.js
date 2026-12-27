@@ -1,6 +1,6 @@
 /* Vidyavana exam practice app (/practice/). Free, no sign-in, no AI: questions come from practice-gen.js and data/practice-bank.json.
    Progress stays on this phone (localStorage vv2-prac). Built around three things that help memory:
-   testing yourself, bringing mistakes back after 1, 3, 7 and 21 days, and mixing topics. No streak pressure, no guilt messages. */
+   testing yourself, bringing mistakes back after 1, 3, 7 and 21 days, and mixing topics. A challenge link carries its questions and scores inside the link; we store nothing. No streak pressure, no guilt messages. */
 (function () {
   'use strict';
   var app = document.getElementById('pr'); if (!app) return;
@@ -9,7 +9,7 @@
   var LANG = document.documentElement.lang, TR = window.VVL && window.VVTr ? window.VVTr(window.VVL, G) : null, EN = false, NAME = { hi: 'हिन्दी', mr: 'मराठी' }, LK = 'vv2-prac-lang';
   function pref(v) { try { if (v) localStorage.setItem(LK, v); return localStorage.getItem(LK); } catch (e) { return null; } }
   if (!TR && NAME[pref()] && /\/practice\/(index\.html)?$/.test(location.pathname)) { location.replace(pref() + '/' + location.search + location.hash); return; } // they chose Hindi or Marathi last time
-  document.querySelectorAll('.plangs a').forEach(function (a) { a.addEventListener('click', function () { pref(a.lang); }); });
+  document.querySelectorAll('.plangs a').forEach(function (a) { a.addEventListener('click', function () { pref(a.lang); if (/^#(vs|plan)/.test(location.hash)) a.href = a.href.split('#')[0] + location.hash; }); });
   function make(id) { var q = G.make(id); return TR && !EN ? TR.q(q) : q; }
   function L(s) { return TR ? TR.ui(s) : s; }
   var SEC = { maths: 'Maths', reasoning: 'Reasoning', english: 'English', gk: 'General knowledge', state: 'State general knowledge' }, PACE = { maths: 60, reasoning: 50, english: 25, gk: 20, state: 20 };
@@ -79,15 +79,16 @@
 
   /* ---------- screens ---------- */
   var timer = null, run = null;
-  function show(h, focus) { clearInterval(timer); timer = null; app.innerHTML = h; if (TR) TR.dom(app); if (focus !== false) { var t = app.getBoundingClientRect().top; if (t < 0 || t > 200) window.scrollTo(0, window.scrollY + t - 70); } }
+  function show(h, focus) { clearInterval(timer); timer = null; app.innerHTML = h; if (TR) TR.dom(app); if (focus !== false) { var t = app.getBoundingClientRect().top; if (t < 60 || t > 200) window.scrollTo(0, window.scrollY + t - 70); } }
   function on(sel, f) { app.querySelectorAll(sel).forEach(function (b) { b.onclick = function (e) { f(b, e); }; }); }
   function home(focus) {
     run = null; var n = due().length, dn = D.daily[today()], any = Object.keys(D.top).length, h = '';
     if (D.open) h += '<div class="pcard pgo"><b>⏸ You have a mock test in progress</b><p>' + MOCK[D.open.k].n + ' · ' + mmss(D.open.left) + ' left</p><button class="btn" data-go="resume">Continue</button> <button class="btn ghost" data-go="drop">Throw it away</button></div>';
-    h += '<div class="pgrid2"><div class="pcard pgo"><b>☀️ Today’s 10</b><p>' + (dn != null ? 'Done: ' + dn + ' out of 10.' : 'Ten mixed questions, the same for everyone today. About 8 minutes.') + '</p><button class="btn" data-go="daily">' + (dn != null ? 'See them again' : 'Start') + '</button></div>' +
+    if (PL.x.length) { var px = D.plan && pexam(D.plan.x), py = px && pday(); h += '<div class="pcard pgo"><b>📅 What should I do today?</b><p>' + (px ? '<span class="nt">' + esc(px.n) + '</span><br><span>' + pwhen(px) + '</span>' + (py.l.length ? ' · <span>' + py.l.filter(function (z) { return z.ok; }).length + ' of ' + py.l.length + ' done today</span>' : '') : 'Choose your exam and get a short list for each day, based on the days left and your weak topics.') + '</p><button class="btn" data-go="plan">' + (px ? 'Open today’s list' : 'Choose my exam') + '</button></div>'; }
+    h += '<div class="pgrid2"><div class="pcard"><b>☀️ Today’s 10</b><p>' + (dn != null ? 'Done: ' + dn + ' out of 10.' : 'Ten mixed questions, the same for everyone today. About 8 minutes.') + '</p><button class="btn" data-go="daily">' + (dn != null ? 'See them again' : 'Start') + '</button></div>' +
       '<div class="pcard"><b>🔁 My mistakes</b><p>' + (n ? n + ' ready to try again today.' : Object.keys(D.mis).length ? 'Nothing to redo today. ' + Object.keys(D.mis).length + ' will come back on the right day.' : 'Questions you get wrong come back after 1, 3, 7 and 21 days, with new numbers.') + '</p><button class="btn' + (n ? '' : ' ghost') + '" data-go="mist"' + (n ? '' : ' disabled') + '>Try again</button></div>' +
       '<div class="pcard"><b>🎯 For me</b><p>' + (any ? 'Ten questions picked from your weaker topics.' : 'Picks your weaker topics once you have answered a few.') + '</p><button class="btn ghost" data-go="smart">Start</button></div>' +
-      '<div class="pcard"><b>📊 My report</b><p>' + (any ? 'Strong and weak topics, speed and mock scores.' : 'See which topics cost you marks.') + '</p><button class="btn ghost" data-go="report">Open</button></div></div>';
+      '<div class="pcard"><b>📊 My report</b><p>' + (any ? 'Strong and weak topics, speed and mock scores.' : 'See which topics cost you marks.') + '</p><button class="btn ghost" data-go="report">Open</button></div></div><div class="pcard" style="margin-top:12px"><b>⚔️ Challenge a friend</b><p>Answer 10 questions, then send your friend the same 10. See who gets more right.</p><button class="btn ghost" data-go="vs">Start</button></div>';
     if (CUR.length) { var fresh = CUR.filter(function (c) { return D.cs.indexOf(c.i) < 0; }).length; h += '<div class="pcard" style="margin-top:12px"><b>📰 Current affairs</b><p>' + CUR.length + ' questions on the news that exams ask about. ' + (fresh ? fresh + ' you have not seen yet.' : 'You have seen them all. New ones are added regularly.') + '</p><button class="btn" data-go="cur">Start 15 questions</button> <button class="btn ghost" data-go="months">Choose a month</button></div>'; }
     h += '<h2 id="mocks">⏱ Mock tests</h2><div class="plist">' + Object.keys(MOCK).map(function (k) { var b = D.mocks.filter(function (m) { return m.k === k; }); b = b.length ? ' · best ' + two(Math.max.apply(null, b.map(function (m) { return m.s; }))) + '/' + b[0].max : ''; return '<button class="prow" data-mock="' + k + '"><span><b>' + MOCK[k].n + '</b><small>' + MOCK[k].d + b + '</small></span><i>›</i></button>'; }).join('') + '</div>';
     h += '<h2 id="topics">📚 Practise a topic</h2>' + Object.keys(SEC).map(function (s) {
@@ -99,7 +100,7 @@
   function go(w) {
     if (w === 'daily') start('Today’s 10', dailyIds(), 'daily'); else if (w === 'mist') start('My mistakes', mix(due()).slice(0, 15), 'mist'); else if (w === 'smart') start('For me', smartIds(), 'smart');
     else if (w === 'cur') start('Current affairs', curIds(15), 'cur', 'current'); else if (w === 'months') months();
-    else if (w === 'report') report(); else if (w === 'resume') { D.open.ids = D.open.ids.map(function (i) { return G.make(i) ? i : bankIds(function (q) { return q.s === 'gk'; }).filter(function (z) { return D.open.ids.indexOf(z) < 0; })[0]; }); mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
+    else if (w === 'report') report(); else if (w === 'vs') vsHome(); else if (w === 'plan') plan(); else if (w === 'pick') planPick(); else if (w === 'resume') { D.open.ids = D.open.ids.map(function (i) { return G.make(i) ? i : bankIds(function (q) { return q.s === 'gk'; }).filter(function (z) { return D.open.ids.indexOf(z) < 0; })[0]; }); mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
   }
   function months() {
     var ms = []; CUR.forEach(function (c) { if (ms.indexOf(c.m) < 0) ms.push(c.m); });
@@ -114,7 +115,7 @@
   }
 
   /* ---------- practice: answer, then see why ---------- */
-  function start(title, ids, mode, k) { run = { title: title, ids: ids, mode: mode, k: k, i: 0, log: [] }; stat('practice-' + mode); ask(); }
+  function start(title, ids, mode, k) { if (!ids.length) return home(); run = { title: title, ids: ids, mode: mode, k: k, i: 0, log: [] }; stat('practice-' + mode); ask(); }
   function steps(q) { return q.s.map(function (s) { return '<li>' + s + '</li>'; }).join(''); }
   function qhtml(q, i, n, extra) { return '<div class="pq"><div class="pqh"><span>' + (i + 1) + ' of ' + n + '</span>' + (q.m ? '<span class="nt">📰 ' + month(q.m, 1) + '</span>' : '<span>' + (ST[q.topic] ? ST[q.topic.replace(/now$/, '')] : SEC[q.sec]) + '</span>') + (extra || '') + (TR && G.make(q.id).q !== TR.q(G.make(q.id)).q ? '<button class="plang nt" data-lg="1">' + (EN ? NAME[LANG] : 'English') + '</button>' : '') + '</div><div class="pqt nt">' + q.q + '</div>'; }
   function ask() {
@@ -138,13 +139,16 @@
   }
   document.addEventListener('keydown', function (e) { if (run && run.key && /^[1-4]$/.test(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName)) run.key(+e.key - 1); });
   function result() {
-    var L = run.log, c = L.filter(function (x) { return x.ok; }).length, n = L.length, mode = run.mode, title = run.title, k = run.k;
+    var L = run.log, c = L.filter(function (x) { return x.ok; }).length, n = L.length, mode = run.mode, title = run.title, k = run.k, V = run.vs, task = run.task;
+    if (V && n < run.ids.length) { show('<div class="pcard"><h2>Finish to see who won</h2><p>' + (run.ids.length - n) + ' questions are left.</p><p><button class="btn" data-c="1">Continue</button> <button class="btn ghost" data-go="home">All practice</button></p></div>'); on('[data-c]', function () { ask(); }); on('[data-go]', function () { home(); }); return; }
+    if (V) { V.b = { r: L.map(function (x) { return x.ok ? 1 : 0; }), s: Math.round(sum(L.map(function (x) { return Math.min(x.ms, 6e5); })) / 1000) }; D.vs = D.vs || {}; D.vs[key2(V)] = V.b; var vk = Object.keys(D.vs); if (vk.length > 30) delete D.vs[vk[0]]; save(); return compare(V, 'b', L); }
+    if (task != null && n >= run.ids.length * .8) pdone(task);
     if (mode === 'daily' && n === 10 && D.daily[today()] == null) { D.daily[today()] = c; Object.keys(D.daily).forEach(function (d) { if (d < today() - 60) delete D.daily[d]; }); save(); }
     var p = c / n, msg = p === 1 ? 'Every one right. Try a harder mix or a mock test next.' : p >= .7 ? 'Good work. Read the ones you missed once more below.' : p >= .4 ? 'You are building it. Going over the misses below is where marks come from.' : 'This is new ground, and that is fine. Read the steps below slowly, then try a few more.';
     show('<h2>' + esc(title) + '</h2><div class="pcard pscore"><b>' + c + ' / ' + n + '</b><p>' + msg + '</p></div>' + (D.day.n >= 80 ? '<div class="pcard"><b>🌿 ' + D.day.n + ' questions today.</b><p>That is a full day’s practice. Rest and sleep help it stay in your memory.</p></div>' : '') +
-      '<p>' + (k ? '<button class="btn" data-again="1">Another round</button> ' : '') + (mode === 'daily' ? '<button class="btn" data-share="1">Share my score</button> ' : '') + '<button class="btn ghost" data-go="home">All practice</button></p>' + review(L.filter(function (x) { return !x.ok; })));
-    on('[data-go]', function () { home(); }); on('[data-again]', function () { start(title, topicIds(k, 10), 'topic', k); });
-    on('[data-share]', function () { var t = L('I got ' + c + ' out of 10 in today’s Vidyavana exam practice. The same ten questions are waiting for you:'), u = 'https://vidyavanagurukul.in/practice/' + (TR ? LANG + '/' : '') + '?utm_source=share'; if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ text: t, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(t + '\n' + u), '_blank', 'noopener'); });
+      '<p>' + (task != null ? '<button class="btn" data-go="plan">Back to today’s list</button> ' : '') + (k ? '<button class="btn' + (task != null ? ' ghost' : '') + '" data-again="1">Another round</button> ' : '') + (n > 4 && n < 21 && mode !== 'mist' ? '<button class="btn' + (k || task != null ? ' ghost' : '') + '" data-vs="1">⚔️ Challenge a friend</button> ' : '') + '<button class="btn ghost" data-go="home">All practice</button></p>' + review(L.filter(function (x) { return !x.ok; })));
+    on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-again]', function () { start(title, topicIds(k, 10), 'topic', k); });
+    on('[data-vs]', function () { vsSend(L, k); });
   }
   function review(l) { return !l.length ? '' : '<h3 class="psec">Go over these</h3>' + l.map(function (x) { var q = make(x.id); return '<details class="prv"><summary>' + (q.q.indexOf('<table') < 0 ? '' : 'Table: ') + '<span class="nt">' + (q.q.indexOf('<table') < 0 ? q.q.replace(/<br>/g, ' ').replace(/<\/?(ul|li|b)[^>]*>/g, ' ') : q.q.split('</table>')[1]) + '</span></summary><div>' + (q.q.indexOf('<table') < 0 ? '' : '<div class="nt">' + q.q.split('</table>')[0] + '</table></div>') + '<p>' + (x.j >= 0 ? 'You chose <b>' + esc(q.o[x.j]) + '</b>. ' : '') + 'Right answer: <b>' + esc(q.o[q.a]) + '</b></p><ol class="nt">' + steps(q) + '</ol></div></details>'; }).join(''); }
 
@@ -172,7 +176,7 @@
     function finish(up) {
       clearInterval(timer); var c = 0, w = 0, em = 0, bySec = {}, log = [], slow = 0, max = n * m.plus;
       Q.forEach(function (q, i) { var a = S.a[i], g = m.sub && BT[q.topic] ? q.topic : q.sec, b = bySec[g] = bySec[g] || { c: 0, w: 0, n: 0, t: 0 }; b.n++; b.t += S.t[i]; if (a === 4) em++; if (a >= 0 && a < 4) { var ok = a === q.a; ok ? (c++, b.c++) : (w++, b.w++); record(q, ok, S.t[i] * 1000); log.push({ id: q.id, ok: ok, j: a }); if (!ok && S.t[i] > PACE[q.sec] * 2) slow++; } else log.push({ id: q.id, ok: false, j: -1 }); });
-      var bl = n - c - w - em, s = c * m.plus - (w + (m.e ? bl : 0)) * m.minus, prev = D.mocks.filter(function (z) { return z.k === S.k; }).slice(-1)[0]; D.mocks.push({ k: S.k, d: Date.now(), s: Math.round(s * 100) / 100, max: max, c: c, w: w, n: n }); if (D.mocks.length > 60) D.mocks.shift(); delete D.open; save(); run = null;
+      var bl = n - c - w - em, s = c * m.plus - (w + (m.e ? bl : 0)) * m.minus, prev = D.mocks.filter(function (z) { return z.k === S.k; }).slice(-1)[0]; D.mocks.push({ k: S.k, d: Date.now(), s: Math.round(s * 100) / 100, max: max, c: c, w: w, n: n }); if (D.mocks.length > 60) D.mocks.shift(); delete D.open; save(); run = null; if (D.plan && D.plan.day && D.plan.day.d === today()) D.plan.day.l.forEach(function (z, i) { if (z.mock === S.k && c + w + em >= n * .5) pdone(i); });
       var tips = [], ws = Object.keys(bySec).filter(function (z) { return bySec[z].n > 4; }).sort(function (x, y) { return bySec[x].c / bySec[x].n - bySec[y].c / bySec[y].n; })[0];
       var gain = m.plus / 4 - m.minus * 3 / 4; // what a blind guess among four options is worth on average
       if (m.e && bl) tips.push('<b>' + bl + '</b> rows had nothing marked. That cost you <b>' + two(bl * m.minus) + ' marks</b>. Mark E for every question you skip.');
@@ -181,7 +185,7 @@
       if (slow) tips.push('<b>' + slow + '</b> wrong ' + (slow > 1 ? 'answers' : 'answer') + ' took more than double the usual time. Mark such questions and come back at the end.');
       if (bySec[ws].c / bySec[ws].n < .8) tips.push('<b>' + (SEC[ws] || BT[ws]) + '</b> was your weakest part: ' + bySec[ws].c + ' of ' + bySec[ws].n + '. Practise it before the next mock.');
       show('<h2>' + (up ? 'Time is up. ' : '') + 'Your marks</h2><div class="pcard pscore"><b>' + two(s) + ' / ' + max + '</b><p>' + c + ' right · ' + w + ' wrong · ' + (m.e ? em + ' marked E · ' : '') + bl + ' blank' + (prev ? ' · last time ' + two(prev.s) : '') + '</p></div><div class="tw"><table class="xt"><thead><tr><th>' + (m.sub ? 'Subject' : 'Section') + '</th><th>Right</th><th>Wrong</th><th>Time</th></tr></thead><tbody>' + Object.keys(bySec).map(function (z) { var b = bySec[z]; return '<tr><td>' + (SEC[z] || BT[z]) + '</td><td style="white-space:nowrap">' + b.c + ' of ' + b.n + '</td><td>' + b.w + '</td><td>' + mmss(b.t) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        (tips.length ? '<div class="pcard"><b>What would raise your marks</b><ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '<p><button class="btn" data-go="report">My report</button> <button class="btn ghost" data-go="home">All practice</button></p>' + (n > 30 ? '<p class="note">Take a short break before you go over the answers.</p>' : '') + review(log.filter(function (x) { return !x.ok; })));
+        (tips.length ? '<div class="pcard"><b>What would raise your marks</b><ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '<p>' + (D.plan && D.plan.day && D.plan.day.l.some(function (z) { return z.mock === S.k; }) ? '<button class="btn" data-go="plan">Back to today’s list</button> ' : '') + '<button class="btn ghost" data-go="report">My report</button> <button class="btn ghost" data-go="home">All practice</button></p>' + (n > 30 ? '<p class="note">Take a short break before you go over the answers.</p>' : '') + review(log.filter(function (x) { return !x.ok; })));
       on('[data-go]', function (b) { go(b.dataset.go); });
     }
   }
@@ -197,11 +201,106 @@
     on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-topic]', function (b) { topicIntro(b.dataset.topic); });
   }
 
-  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report)$/.test(h[0])) go(h[0]); else home(false); }
+  /* ---------- challenge a friend: the link itself carries the questions and the score, so nothing is stored by us ---------- */
+  function enc(id) { var p = id.split(':'); return p[0] === 'b' || p[0] === 'c' ? p[0] + p[1] : p[0] + '-' + (+p[1]).toString(36); }
+  function dec(s) { var m = /^([bc])(\d{1,6})$/.exec(s); if (m) return m[1] + ':' + m[2]; m = /^([a-z]{2,12})-([0-9a-z]{1,7})$/.exec(s); return m ? m[1] + ':' + parseInt(m[2], 36) : ''; }
+  function bits(l) { return parseInt('1' + l.map(function (x) { return x ? 1 : 0; }).join(''), 2).toString(36); }
+  function unbits(s, n) { var b = /^[0-9a-z]{1,6}$/.test(s) ? parseInt(s, 36).toString(2).slice(1) : ''; return b.length === n ? b.split('').map(Number) : null; }
+  function pack(v) { return v.b ? ['2', v.ids.map(enc), bits(v.a.r), v.a.s, v.t, bits(v.b.r), v.b.s].join('/') : ['1', v.ids.map(enc), bits(v.a.r), v.a.s, v.t].join('/'); }
+  function unpack(s) {
+    try { s = decodeURIComponent(s); } catch (e) {} var p = s.split('/'), ids = (p[1] || '').split(',').map(dec), n = ids.length, a = unbits(p[2] || '', n), b = p[0] === '2' ? unbits(p[5] || '', n) : null;
+    if (!/^[12]$/.test(p[0]) || n < 3 || n > 20 || !a || (p[0] === '2' && !b)) return null;
+    var ok = ids.map(function (i) { try { return !!(i && G.make(i)); } catch (e) { return false; } }), keep = function (l) { return l.filter(function (_, i) { return ok[i]; }); }; // a news question past its last day drops out for both
+    var v = { ids: keep(ids), a: { r: keep(a), s: Math.min(+p[3] || 0, 35999) }, t: top(p[4]) ? p[4] : 'mix', lost: n - keep(ids).length }; if (b) v.b = { r: keep(b), s: Math.min(+p[6] || 0, 35999) }; return v.ids.length < 3 ? null : v;
+  }
+  function sum(l) { return l.reduce(function (p, x) { return p + x; }, 0); }
+  function key2(v) { return v.ids.map(enc).join() + '/' + bits(v.a.r); }
+  function mixed10() { var ks = function (s) { return mix(G.topics.filter(function (t) { return t.sec === s; })).slice(0, 3).map(function (t) { return t.k + ':' + (1 + rnd(9e8)); }); }; return mix(ks('maths').concat(ks('reasoning'), secIds('english', 2), secIds('gk', 2))); }
+  function vsNew(t) { if (t && t !== 'mix' && top(t)) start(top(t).n, topicIds(t, 10), 'topic', t); else start('Mixed 10', mixed10(), 'mixed'); }
+  function send(text, v) { var u = location.origin + '/practice/' + (TR ? LANG + '/' : '') + 'challenge/#' + pack(v); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ text: text, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + u), '_blank', 'noopener'); }
+  function vsSend(l, t) { // l: the answers just given
+    var v = { ids: l.map(function (x) { return x.id; }), a: { r: l.map(function (x) { return x.ok ? 1 : 0; }), s: Math.round(sum(l.map(function (x) { return Math.min(x.ms, 6e5); })) / 1000) }, t: t || 'mix' }, k = key2(v);
+    D.sent = (D.sent || []).filter(function (x) { return x !== k; }).concat(k).slice(-20); save(); stat('vs-send'); send(L('⚔️ I got ' + sum(v.a.r) + ' out of ' + v.ids.length + ' in Vidyavana exam practice. Can you beat me? Same questions, no sign-in:'), v);
+  }
+  function vsHome() {
+    show('<button class="pback" data-go="home">← All practice</button><h2>⚔️ Challenge a friend</h2><div class="pcard"><ol class="pol"><li>Answer 10 questions.</li><li>Send the link on WhatsApp.</li><li>Your friend gets the same 10, and sees both scores.</li><li>They can send their score back to you.</li></ol><p><button class="btn" data-v="mix">Start with a mixed 10</button></p></div><h3 class="psec">Or pick a topic</h3><div class="ptopics">' + TOP.filter(function (t) { return topicIds(t.k, 5).length > 4; }).map(function (t) { return '<button data-v="' + t.k + '"><b>' + esc(t.n) + '</b><small>' + SEC[t.s] + '</small></button>'; }).join('') + '</div>');
+    on('[data-go]', function () { home(); }); on('[data-v]', function (b) { vsNew(b.dataset.v); });
+  }
+  function vsOpen(s) {
+    var v = unpack(s); if (!v) { show('<div class="pcard"><h2>This challenge has ended</h2><p>The link is incomplete, or its questions are out of date. You can start a new one.</p><p><button class="btn" data-go="vs">Start a new challenge</button> <button class="btn ghost" data-go="home">All practice</button></p></div>'); return on('[data-go]', function (b) { go(b.dataset.go); }); }
+    var n = v.ids.length, k = key2(v), mine = (D.sent || []).indexOf(k) >= 0, old = (D.vs || {})[k];
+    if (v.b) return compare(v, mine ? 'a' : old ? 'b' : ''); if (old && old.r.length === n) { v.b = old; return compare(v, 'b'); }
+    show('<div class="pcard pscore"><b>⚔️</b><h2>' + (mine ? 'This is the challenge you sent' : 'A friend challenged you') + '</h2><p>' + (mine ? 'Send the link to a friend. When they finish, they can send their score back.' : 'They got <b>' + sum(v.a.r) + ' of ' + n + '</b> in ' + mmss(v.a.s) + '. You get the same ' + n + ' questions.') + '</p>' + (v.t === 'mix' ? '' : '<p><span>' + esc(top(v.t).n) + '</span></p>') + '<p>' + (mine ? '<button class="btn" data-re="1">Send it again</button>' : '<button class="btn" data-y="1">Accept the challenge</button>') + '</p><p class="note">Right answers count first. Time only decides a tie.</p></div>');
+    on('[data-re]', function () { send(L('⚔️ I got ' + sum(v.a.r) + ' out of ' + n + ' in Vidyavana exam practice. Can you beat me? Same questions, no sign-in:'), v); });
+    on('[data-y]', function () { start('Challenge', v.ids.slice(), 'vs'); run.vs = v; });
+  }
+  function compare(v, me, log) { // me: 'a' sent it, 'b' answered it, '' only looking
+    var n = v.ids.length, A = sum(v.a.r), B = sum(v.b.r), d = A - B || v.b.s - v.a.s, w = d > 0 ? 'a' : d < 0 ? 'b' : '', tie = A === B, my = me === 'a' ? v.a : v.b, fr = me === 'a' ? v.b : v.a;
+    var h = !me ? (w ? (w === 'a' ? 'The challenger won' : 'The friend won') : 'It is a draw') : !w ? 'It is a draw' : w === me ? '🏆 You won' : 'Your friend won this one', row = function (n2, x) { return '<p class="pvl">' + n2 + '</p><div class="pvm" role="img" aria-label="' + sum(x.r) + ' / ' + n + '">' + x.r.map(function (r) { return '<i class="' + (r ? 'y' : 'n') + '">' + (r ? '✓' : '✗') + '</i>'; }).join('') + '</div>'; };
+    show('<div class="pcard pscore"><h2>' + h + '</h2><div class="pvs"><div><small>' + (me ? 'You' : 'Challenger') + '</small><b>' + sum((me ? my : v.a).r) + '</b><small>' + mmss((me ? my : v.a).s) + '</small></div><i>:</i><div><small>Friend</small><b>' + sum((me ? fr : v.b).r) + '</b><small>' + mmss((me ? fr : v.b).s) + '</small></div></div>' + (tie && w ? '<p>Same score, so the quicker one wins.</p>' : '') +
+      row(me ? 'You' : 'Challenger', me ? my : v.a) + row('Friend', me ? fr : v.b) + (v.lost ? '<p class="note">Some questions went out of date, so they were left out for both.</p>' : '') + '</div><p>' + (me === 'b' ? '<button class="btn" data-s="1">Send my score back</button> ' : '') + '<button class="btn' + (me === 'b' ? ' ghost' : '') + '" data-n="1">' + (me ? 'New challenge' : 'Start my own challenge') + '</button> <button class="btn ghost" data-go="home">All practice</button></p>' + (log ? review(log.filter(function (x) { return !x.ok; })) : ''));
+    on('[data-go]', function () { home(); }); on('[data-n]', function () { vsNew(v.t); }); on('[data-s]', function () { stat('vs-reply'); send(L('⚔️ Challenge done: I got ' + B + ', you got ' + A + '. See both scores:'), v); });
+  }
+
+  /* ---------- what should I do today? ---------- */
+  var PL = { x: [], g: {} }, TALL = 'polity history geography science culture economy computer static'.split(' ');
+  function pexam(i) { return PL.x.filter(function (x) { return x.i === i; })[0]; }
+  function pleft(x) { var t = today(), P = D.plan, own = x.s && P && P.x === x.i && x.s.indexOf(P.on) >= 0, l = (own ? [P.on] : x.d).map(function (d) { return Date.parse(d) / 864e5 - t; }); l = l.filter(function (z) { return z >= 0; }); return l.length ? l[0] : x.d.length ? -1 : null; } // days to the next exam day, -1 when it has passed, null when no date is out
+  function pwhen(x) { var l = pleft(x); return l === null ? (x.m && x.m >= new Date().toISOString().slice(0, 7) ? 'Expected in ' + month(x.m) : 'Date not out yet') : l < 0 ? 'The exam date has passed' : l === 0 ? 'The exam is today' : l === 1 ? 'The exam is tomorrow' : l + ' days left'; }
+  function pdate(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
+  function ptopics(x) { // [topic, group, weight of the group in this exam]
+    var o = []; x.t.forEach(function (s) { var p = s.split('*'), k = p[0], l = k === 'gk' ? TALL : BT[k] ? [k] : TOP.filter(function (t) { return t.s === k; }).map(function (t) { return t.k; }); l = l.filter(function (z) { return topicIds(z, 1).length; }); l.forEach(function (z) { o.push([z, k, (+p[1] || 1) / l.length]); }); }); return o;
+  }
+  function pmin(k, n) { return Math.max(3, Math.round(n * PACE[top(k).s] * 1.4 / 60)); } // answering plus reading the reason
+  function makeDay() {
+    var P = D.plan, x = pexam(P.x), l = pleft(x), t = today(), T = [], left = P.m, r = G.rng(t * 7919 + G.hash(P.x)), nd = Math.min(15, due().length);
+    if (l === 0 || l < 0 && l !== null) return { d: t, x: P.x, m: P.m, l: [] };
+    if (l === 1) { T.push(nd ? { k: 'mist', n: Math.min(10, nd) } : { k: ptopics(x)[0][0], n: 5 }); return { d: t, x: P.x, m: P.m, l: T, easy: 1 }; }
+    if (x.k && P.no !== t && (l !== null && l <= 30 ? l % 5 === 2 : new Date().getDay() === 0)) T.push({ k: 'mock', mock: x.k }); // a full test every fifth day in the last month, else on Sundays
+    else {
+      if (nd > 2) { nd = Math.min(nd, P.m < 30 ? 6 : 15); T.push({ k: 'mist', n: nd }); left -= Math.round(nd * .8); }
+      var tp = ptopics(x), W = { weak: 5, 'new': 3, fair: 2, strong: 1 }, used = {};
+      if (tp.some(function (z) { return z[0] === 'current'; }) && (P.m >= 40 || t % 2)) { T.push({ k: 'current', n: 10 }); left -= 5; } tp = tp.filter(function (z) { return z[0] !== 'current'; });
+      while (tp.length && left > 3 && T.length < 7) { // by the subject’s share of the paper and by how weak they are in it; a group picked once today counts a third
+        var f = tp.map(function (z) { return z[2] * W[level(z[0])] / Math.pow(3, used[z[1]] || 0) * (pmin(z[0], 10) > left + 6 ? 0 : 1); }), tot = f.reduce(function (p, z) { return p + z; }, 0); if (!tot) break; tot *= r(); var i = 0; while (i < f.length - 1 && (tot -= f[i]) > 0) i++;
+        var pk = tp.splice(i, 1)[0]; used[pk[1]] = (used[pk[1]] || 0) + 1; var nq = P.m > 50 && PACE[top(pk[0]).s] < 30 ? topicIds(pk[0], 20).length : 10; T.push({ k: pk[0], n: nq }); left -= pmin(pk[0], nq); // quick subjects get 20 on a long day
+      }
+    }
+    return { d: t, x: P.x, m: P.m, l: T };
+  }
+  function pday() { var P = D.plan, y = P.day; if (!y || y.d !== today() || y.x !== P.x || y.m !== P.m) { P.day = makeDay(); save(); } return P.day; }
+  function pdone(i) { var y = D.plan && D.plan.day; if (!y || !y.l[i]) return; y.l[i].ok = 1; if (y.l.every(function (z) { return z.ok; })) { D.plan.log = (D.plan.log || []).filter(function (z) { return z > today() - 30 && z !== today(); }).concat(today()); stat('plan-done'); } save(); }
+  function plan() {
+    var P = D.plan, x = P && pexam(P.x); if (!x) return planPick(); var y = pday(), l = pleft(x), dn = y.l.filter(function (z) { return z.ok; }).length, all = y.l.length && dn === y.l.length, nx = y.l.map(function (z) { return !z.ok; }).indexOf(true), h = '<button class="pback" data-go="home">← All practice</button><div class="pcard pscore"><p class="nt pxn">' + esc(x.n) + '</p><b class="pdl">' + pwhen(x) + '</b></div>';
+    if (x.s) h += '<div class="pcard"><b>Which day is your exam?</b><p>It is on your admit card. We count from the first day until you choose.</p><p class="pch">' + x.s.map(function (d) { return '<button class="nt" data-on="' + d + '" aria-pressed="' + (P.on === d) + '">' + pdate(d) + '</button>'; }).join('') + '</p></div>';
+    if (l !== null && l < 0) h += '<div class="pcard"><p>We hope it went well. Choose your next exam when you are ready.</p><p><button class="btn" data-go="pick">Choose an exam</button></p></div>';
+    else if (l === 0) h += '<div class="pcard"><h3 class="psec">Good luck today 🌿</h3><p>No new study now. Check your admit card, photo and ID, reach early, and read each question twice.</p></div>';
+    else {
+      h += '<h3 class="psec">' + (y.easy ? 'A light day before the exam' : 'Your list for today') + '</h3>' + (y.easy ? '<p>Only a quick look back. Pack your admit card and ID, and sleep on time.</p>' : '') + '<div class="plist">' + y.l.map(function (z, i) { var mk = z.k === 'mock', nm = mk ? MOCK[z.mock].n : z.k === 'mist' ? 'My mistakes' : top(z.k).n; return '<button class="prow' + (z.ok ? ' pok' : '') + '" data-t="' + i + '"><span><b>' + nm + '</b><small>' + (z.ok ? 'Done' : mk ? 'Full test · ' + MOCK[z.mock].min + ' minutes' : z.n + ' questions · about ' + (z.k === 'mist' ? Math.max(3, Math.round(z.n * .8)) : pmin(z.k, z.n)) + ' minutes') + '</small></span><i>' + (z.ok ? '✓' : '›') + '</i></button>'; }).join('') + '</div>';
+      if (y.l.some(function (z) { return z.k === 'mock' && !z.ok; })) h += '<p class="note">Today is a full test day. Pick a time when nobody will disturb you.</p><p><button class="btn ghost" data-nomock="1">Not today, give me a short list</button></p>';
+      if (all) h += '<div class="pcard pgo"><b>Today’s list is done 🌿</b><p>Rest well. A new list will be ready tomorrow.</p></div>'; else if (nx >= 0 && !y.l.some(function (z) { return z.k === 'mock'; })) h += '<p><button class="btn" data-t="' + nx + '">' + (dn ? 'Next on the list' : 'Start') + '</button></p>';
+      h += '<div class="pcard"><b>Time you have each day</b><p class="pch">' + [20, 40, 60].map(function (m) { return '<button data-m="' + m + '" aria-pressed="' + (P.m === m) + '">' + m + ' minutes</button>'; }).join('') + '</p></div>';
+    }
+    h += '<div class="pcard"><b>Not covered here</b><ul>' + x.g.map(function (g) { return '<li class="nt">' + esc(PL.g[g][TR ? (LANG === 'hi' ? 1 : 2) : 0]) + '</li>'; }).join('') + '</ul><p>Use your books and the official syllabus for these.</p></div><p><a class="btn ghost" href="/exams/' + x.i + '/">Exam dates and pattern</a> <button class="btn ghost" data-go="pick">Change exam</button></p><p class="note">Your weaker topics come more often. The list is kept only on this phone.</p>';
+    show(h); on('[data-on]', function (b) { P.on = b.dataset.on; P.day = null; save(); plan(); }); on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-m]', function (b) { P.m = +b.dataset.m; save(); plan(); }); on('[data-nomock]', function () { P.no = today(); P.day = null; save(); plan(); });
+    on('[data-t]', function (b) { var i = +b.dataset.t, z = y.l[i]; if (z.k === 'mock') return mockIntro(z.mock); var ids = z.k === 'mist' ? mix(due()).slice(0, z.n) : topicIds(z.k, z.n); if (!ids.length) { pdone(i); return plan(); } start(z.k === 'mist' ? 'My mistakes' : top(z.k).n, ids, 'plan', z.k === 'mist' ? '' : z.k); run.task = i; });
+  }
+  function planPick() {
+    var l = PL.x.map(function (x) { return { x: x, l: pleft(x) }; }).filter(function (z) { return z.l === null || z.l > 0; }).sort(function (a, b) { return (a.l === null ? a.x.m ? 900 : 999 : a.l) - (b.l === null ? b.x.m ? 900 : 999 : b.l); });
+    show('<button class="pback" data-go="home">← All practice</button><h2>📅 Which exam is yours?</h2><p>You get a short list for each day, based on the days left and your weak topics.</p><div class="plist">' + l.map(function (z) { return '<button class="prow" data-x="' + z.x.i + '"><span><b class="nt">' + esc(z.x.n) + '</b><small>' + pwhen(z.x) + '</small></span><i>›</i></button>'; }).join('') + '</div><p class="note">JEE, NEET, GATE and a few others are missing because we do not have their subjects yet.</p>');
+    on('[data-go]', function () { home(); }); on('[data-x]', function (b) { planSet(b.dataset.x); });
+  }
+  function planSet(i) { D.plan = { x: i, on: '', m: D.plan ? D.plan.m : 40, log: D.plan ? D.plan.log : [] }; save(); stat('plan-start'); plan(); }
+  function planLink(i) { // from an exam page
+    var P = D.plan, x = pexam(i); if (!x) return plan(); if (!P || !pexam(P.x) || P.x === i || pleft(pexam(P.x)) === -1) return P && P.x === i ? plan() : planSet(i);
+    show('<div class="pcard"><h2>Change your exam?</h2><p>Your plan now is for:</p><p><b class="nt">' + esc(pexam(P.x).n) + '</b></p><p>Change it to:</p><p><b class="nt">' + esc(x.n) + '</b></p><p><button class="btn" data-y="1">Change</button> <button class="btn ghost" data-no="1">Keep it</button></p></div>'); on('[data-y]', function () { planSet(i); }); on('[data-no]', plan);
+  }
+
+  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'vs' && h[1]) vsOpen(h[1]); else if (h[0] === 'plan' && PL.x.length) { if (h[1]) planLink(h[1]); else plan(); } else if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report|vs)$/.test(h[0])) go(h[0]); else home(false); }
   app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
   function json(r) { if (!r.ok) throw 0; return r.json(); }
-  Promise.all([fetch('/data/practice-bank.json?v=3').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
+  Promise.all([fetch('/data/practice-bank.json?v=3').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; }), fetch('/data/plan.json', { cache: 'no-cache' }).then(json).catch(function () { return PL; })]).then(function (z) {
     var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); SCUR = (z[1].st || []).filter(function (c) { return c.u >= t; }); G.current(CUR.concat(SCUR)); route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
+    BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); SCUR = (z[1].st || []).filter(function (c) { return c.u >= t; }); G.current(CUR.concat(SCUR)); PL = z[2]; route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
 })();

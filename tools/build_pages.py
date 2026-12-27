@@ -438,6 +438,16 @@ KI = {'apply': '📝', 'exam': '✍️', 'notice': '📢', 'admit': '🎫', 'res
 # compact copy for the reminder server and the pages' scripts
 json.dump([{'id': x['id'], 'n': x['n'], 'ev': [{k: e[k] for k in ('k', 't', 'd', 'ds', 'm') if k in e} for e in x['ev'] if not e.get('w')]} for x in EX['exams']],
           open('data/exams.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# daily plan for the practice page: dates from exams.json, topics and gaps from content/plan.json
+PLN0 = json.load(open('content/plan.json', encoding='utf-8')); PLX = []
+for x in EX['exams']:
+    p = PLN0['exams'].get(x['id'])
+    if not p: continue
+    ee = [e for e in x['ev'] if e['k'] == 'exam' and (p.get('mains') or not re.search(r'mains|phase 2', e['t'], re.I))]
+    PLX.append({k: v for k, v in {'i': x['id'], 'n': x['n'], 'd': sorted(ev_first(e) for e in ee if (e.get('d') or e.get('ds')) and not e.get('w')), 's': next((ev_days(e) for e in ee if len(ev_days(e)) > 1), []), 'm': next((e['m'] for e in ee if e.get('m')), ''), 't': p['t'].split(), 'k': p.get('k', ''), 'g': p['g'].split()}.items() if v or k in 'dg'})
+assert len(PLX) == len(PLN0['exams']) and all(g in PLN0['gaps'] for x in PLX for g in x['g']), 'content/plan.json does not match exams.json'
+json.dump({'x': PLX, 'g': PLN0['gaps']}, open('data/plan.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+PLI = {x['i'] for x in PLX}
 EXJS = '<script src="../../js/exams.js?v=2" defer></script>'
 for x in EX['exams']:
     rows = ''.join(f'<tr data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"><td>{KI[e["k"]]} {E(e["t"])}</td><td><b>{E(ev_when(e))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
@@ -459,7 +469,9 @@ for x in EX['exams']:
 {f'<p class="note">ℹ️ {E(x["note"])}</p>' if x.get('note') else ''}
 <p class="note">{E(x['chk']) if x.get('chk') else '✅ Seen on the official website' if x['v'] else '⚠️ Reported by news and coaching sites; we have not yet seen it on the official website'} (checked {EXCHK.strftime('%d %B %Y').lstrip('0')}). Conducted by {E(x['by'])}. Source: {E(x['src'])}. Exam bodies sometimes change dates, so always confirm on the <a href="{E(x['url'])}" target="_blank" rel="noopener">official website</a> before you apply or travel.</p>
 {patt}
-{''.join(cta('../../practice/' + z[0], '✍️ ' + z[1], z[2]) for z in (PRAC.get(x['id']), PRAC2.get(x['id']), PRAC3.get(x['id'])) if z)}
+{cta('../../practice/#plan=' + x['id'], '📅 What should I do today?', 'Get a short practice list for each day, based on the days left to this exam and your weak topics. It also tells you what we do not cover. Free, no sign-in.') if x['id'] in PLI else ''}
+{cta('../../practice/' + PRAC[x['id']][0], '✍️ ' + PRAC[x['id']][1], PRAC[x['id']][2]) if x['id'] in PRAC else ''}
+{'<p><b>More practice for this exam:</b> ' + ' · '.join(f'<a href="../../practice/{z[0]}">{E(z[1])}</a>' for z in (PRAC2.get(x['id']), PRAC3.get(x['id'])) if z) + '</p>' if x['id'] in PRAC2 else ''}
 {cta("../../#vina", "✨ Make a study plan with Vina", "Tell Vina your exam and date: she makes a day-by-day plan to the exam, sets practice questions and explains any doubt, even from a photo of your book.")}
 <p class="pn"><a href="../">← All exams</a></p>
 </article>{EXJS}"""
@@ -536,7 +548,7 @@ for l, w in PW.items():
     c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
     sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
     page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
-         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=4"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=5"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
 {plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
 {sec}
@@ -560,7 +572,7 @@ for l, w in PW.items():
     c = STN[l]; dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; n2 = '../' * (2 if l == 'en' else 3); slug = 'bihar-budget-schemes/'
     sec = ''.join(f'<section data-g><h2>{c[g]}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in STQ if stpart(q) == g) + '</section>' for g in 'bsy' if any(stpart(q) == g for q in STQ))
     page(f'{pbase(l)}{slug}', c['title'], clip(c['desc'].replace('{n}', str(len(STQ)))), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}{slug}')],
-         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=4"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=5"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
 {plangs(l, n2, slug)}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#topic=biharnow">{c['go']}</a></div>
 {sec}
@@ -570,7 +582,7 @@ for l, w in PW.items():
 <p class="pn"><a href="../bihar-gk/">← {c['gk']}</a> · <a href="../">{w['all']}</a></p></article>
 {CAJ.replace('})()</script>', ";document.querySelectorAll('[data-g]').forEach(function(e){if(!e.querySelector('[data-u]'))e.remove()});if(!document.querySelector('[data-u]'))document.getElementById('none').hidden=false})()</script>")}""", kind='LearningResource', lang=l, alts=[(q, f'{pbase(q)}{slug}') for q in PW])
 for l, w in PW.items():
-    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=4'
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=5'
     def tx(t): return t if l == 'en' else t['tr'][l]
     for i, t in enumerate(PP):
         made = t['sec'] in ('maths', 'reasoning'); x = tx(t); n = x['n']
@@ -597,7 +609,18 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}exams/">{w['dates']}</a></p></article>
-<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=8" defer></script>'}<script src="{up}js/practice.js?v=9" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=4" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=9" defer></script>'}<script src="{up}js/practice.js?v=10" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+
+# challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
+for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
+    p = pbase(l) + 'challenge/'; os.makedirs(p, exist_ok=True); im = f'{B}img/challenge-{l}.jpg'
+    open(p + 'index.html', 'w', encoding='utf-8').write(f"""<!DOCTYPE html>
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{t} | Vidyavana</title><meta name="description" content="{d}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Vidyavana"><meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{B}{p}"><meta property="og:image" content="{im}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>location.replace('../'+(location.hash.length>1?'#vs='+location.hash.slice(1):'#vs'))</script></head>
+<body style="font:18px system-ui,sans-serif;padding:24px;background:#faf7ef;color:#13221c"><p>{t}</p><p><a href="../">Vidyavana</a></p></body></html>
+""")
 
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
