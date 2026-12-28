@@ -1729,7 +1729,7 @@ body.askinview .vmfab{opacity:0;pointer-events:none;transform:translateY(12px)}.
   const l=docs.map(([key,d])=>Object.assign({key},d)).filter(d=>d.who===me&&Array.isArray(d.msgs)).sort((a,b)=>(b.at||0)-(a.at||0));
   l.slice(KEEP).forEach(d=>{try{db.collection(CH).doc(d.key).del().catch(()=>{})}catch(e){}});return l.slice(0,KEEP)}
  async function past(){if(busy)return;micStop();
-  inn.innerHTML=head()+`<div class="vmhist"><div class="vmhh"><button type="button" class="ghost sm" id="vmBk">← Back</button><h3>Recent chats</h3></div><div id="vmHL"><p class="note">Loading…</p></div></div>`;
+  inn.innerHTML=head()+`<div class="vmhist"><div class="vmhh"><button type="button" class="ghost sm" id="vmBk">← Back</button><h3>Chat history</h3></div><div id="vmHL"><p class="note">Loading…</p></div></div>`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmBk').onclick=()=>chat();
   const box=inn.querySelector('#vmHL');let l;try{l=await chats()}catch(e){if(box.isConnected)box.innerHTML='<p class="note">Could not load your saved chats. Check your internet and try again.</p>';return}
   if(!box.isConnected)return;
@@ -1790,7 +1790,7 @@ const autoClass=raw=>{try{if(grpNow()==='a')return;const g=k=>{const m=String(ra
   localStorage.setItem('vv2-prof',JSON.stringify(Object.assign(p,nx)));if(window.VV_ACCOUNT&&VV_ACCOUNT.setClass)VV_ACCOUNT.setClass(nx).catch(()=>{})}catch(e){}};
 const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
  function head(chat){return `<div class="vmh">${ICON}<div class="vmt1"><b>${esc(NM)}</b><small>Vidyavana AI</small></div>${chat?'<div class="vmh2">'+(()=>{const M=[['ask','💬','General','Ask anything, get direct answers'],['learn','📚','Student','Step-by-step teaching with practice'],...(grpNow()==='a'?[['teach','🧑‍🏫','Teacher','Papers, worksheets and lesson plans']]:[])],c=M.find(x=>x[0]===curMode())||M[0];
-  return `<div class="vmmd"><button type="button" id="vmMd" aria-haspopup="true" aria-expanded="false" aria-label="Mode: ${c[2]}. Change mode">${c[1]} ${c[2]}<i aria-hidden="true"></i></button><div class="vmmdm" id="vmMdM" role="menu" hidden>${M.map(([k,i,t,d])=>`<button type="button" role="menuitemradio" aria-checked="${curMode()===k}" data-md="${k}" class="${curMode()===k?'on':''}"><b>${i} ${t}</b><small>${d}</small></button>`).join('')}</div></div>`})():''}${chat?(canKeep()?'<button class="vhb" type="button" id="vmHi">Recent chats</button>':'')+'<button class="vhb" type="button" id="vmNew">New chat</button></div>':''}<button class="vhx" type="button" id="vmX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}
+  return `<div class="vmmd"><button type="button" id="vmMd" aria-haspopup="true" aria-expanded="false" aria-label="Mode: ${c[2]}. Change mode">${c[1]} ${c[2]}<i aria-hidden="true"></i></button><div class="vmmdm" id="vmMdM" role="menu" hidden>${M.map(([k,i,t,d])=>`<button type="button" role="menuitemradio" aria-checked="${curMode()===k}" data-md="${k}" class="${curMode()===k?'on':''}"><b>${i} ${t}</b><small>${d}</small></button>`).join('')}</div></div>`})():''}${chat?(canKeep()?'<button class="vhb" type="button" id="vmHi">Chat history</button>':'')+'<button class="vhb" type="button" id="vmNew">New chat</button></div>':''}<button class="vhx" type="button" id="vmX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`}
  function close(){micStop();sh.hidden=true;document.body.style.overflow='';const t=back&&!/^(INPUT|TEXTAREA)$/.test(back.tagName)&&back.isConnected?back:null;if(t&&t.focus)t.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
  sh.addEventListener('click',e=>{if(e.target===sh)close()});sh.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
  // sign in from inside Vina: remember the chat and the unsent question, and come back to them after the page reloads
@@ -2207,7 +2207,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=129;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=130;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
