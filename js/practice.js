@@ -1,5 +1,5 @@
-/* Vidyavana exam practice app (/practice/). Free, no sign-in, no AI: questions come from practice-gen.js and data/practice-bank.json.
-   Progress stays on this phone (localStorage vv2-prac). Built around three things that help memory:
+/* Vidyavana exam practice app (/practice/). Free, no sign-in needed, no AI: questions come from practice-gen.js and data/practice-bank.json.
+   Progress stays on this phone (localStorage vv2-prac), and in the student’s account if they choose “Save my progress” (js/exam-save.js). Built around three things that help memory:
    testing yourself, bringing mistakes back after 1, 3, 7 and 21 days, and mixing topics. A challenge link carries its questions and scores inside the link; we store nothing. No streak pressure, no guilt messages. */
 (function () {
   'use strict';
@@ -81,7 +81,13 @@
   };
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var D = load(); D.top = D.top || {}; D.mis = D.mis || {}; D.mocks = D.mocks || []; D.daily = D.daily || {}; D.seen = D.seen || []; D.day = D.day || {}; D.cs = D.cs || [];
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} if (SAVE) SAVE.touch(); }
+  // "Save my progress" (js/exam-save.js) is fetched only for students who use it
+  var SAVE = null; function kept() { try { return JSON.parse(localStorage.getItem('vv2-sv')); } catch (e) { return null; } }
+  function saver(f) { return import('/js/exam-save.js?v=1').then(function (m) { SAVE = m; return f && f(m); }).catch(function () { if (f) show('<button class="pback" data-go="home">← All practice</button><p>This needs the internet. Please check your connection and try again.</p>'), on('[data-go]', function () { nav(''); }); }); }
+  function saveCard(why) { // only after something worth keeping, and quiet for two weeks once they say no
+    if (kept() || !Object.keys(D.top).length || (D.sno || 0) > today()) return ''; return '<div class="pcard psave"><b>' + why + '</b><p>Sign in free, once. You will not lose your scores and mistakes if you change your phone or clear the browser.</p><p><button class="btn" data-go="save">Save my progress</button> <button class="btn ghost" data-nosave="1">Not now</button></p></div>'; }
+  function noSave() { on('[data-nosave]', function (b) { D.sno = today() + 14; save(); var c = b.closest('.psave'); if (c) c.remove(); }); }
   function today() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function top(k) { return TOP.filter(function (t) { return t.k === k; })[0]; }
@@ -89,7 +95,7 @@
   function mix(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = rnd(i + 1), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function two(x) { return String(Math.round(x * 100) / 100).replace('-', '−'); }
-  function stat(e) { try { var c = {}; c[e] = 1; navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} } // only a count, nothing about the person
+  function stat(e, n) { try { if (localStorage.getItem('vv2-staff') || !/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)) return; var c = {}; c[e] = Math.min(20, n || 1); navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} } // only a count, nothing about the person
   // recent form: accuracy over the last 20 answers in a topic
   function acc(k) { var t = D.top[k]; if (!t || !t.r) return null; var n = t.r.length, c = t.r.split('1').length - 1; return { n: n, p: Math.round(c / n * 100), t: t.n ? t.t / t.n / 1000 : 0, all: t.n }; }
   function level(k) { var a = acc(k); return !a || a.n < 6 ? 'new' : a.p >= 80 ? 'strong' : a.p >= 60 ? 'fair' : 'weak'; }
@@ -134,6 +140,7 @@
   }
 
   /* ---------- keeping score ---------- */
+  var ANS = 0; function flushAns() { if (ANS) stat('ex-ans', ANS); ANS = 0; } addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushAns(); }); // how many questions were answered today, by everyone together
   function record(q, ok, ms) {
     var t = D.top[q.topic] = D.top[q.topic] || { n: 0, c: 0, t: 0, r: '' }; t.n++; if (ok) t.c++; t.t += Math.min(ms, 3e5); t.r = (t.r + (ok ? 1 : 0)).slice(-20);
     saw(q.id);
@@ -142,7 +149,7 @@
     if (!ok) D.mis[q.id] = { lv: 0, due: d + 1 };
     else if (m && m.due <= d) { delete D.mis[q.id]; if (m.lv < 3) D.mis[G.similar(q.id)] = { lv: m.lv + 1, due: d + GAP[m.lv + 1] }; } // next time: same kind, new numbers
     var ks = Object.keys(D.mis); if (ks.length > 300) delete D.mis[ks[0]];
-    if (D.day.d !== d) D.day = { d: d, n: 0 }; D.day.n++; save();
+    if (D.day.d !== d) D.day = { d: d, n: 0 }; D.day.n++; if (++ANS >= 20) flushAns(); save();
   }
 
   /* ---------- screens ---------- */
@@ -166,17 +173,17 @@
     h += '<h2 id="topics">📚 Practise a topic</h2><div class="pfold">' + secs.map(function (s) {
       var l = TOP.filter(function (t) { return t.s === s && (!/now$/.test(t.k) || topicIds(t.k, 1).length); }), op = !opened && want.indexOf(s) >= 0; if (op) opened = true;
       return '<details class="psecd"' + (op ? ' open' : '') + '><summary>' + SEC[s] + '<span class="nt">' + l.length + '</span></summary><div class="ptopics">' + l.map(function (t) { var a = acc(t.k), l = level(t.k); return '<button data-topic="' + t.k + '" class="l-' + l + '"><b>' + esc(t.n) + '</b><small>' + (a && a.n > 5 ? a.p + '% · ' + LV[l] : 'Start') + '</small></button>'; }).join('') + '</div></details>'; }).join('') + '</div>';
-    h += '<p class="note">Your progress is kept only on this phone. Clearing the browser’s data will erase it.</p>';
+    h += '<p class="note">' + (kept() ? 'Your progress is saved in your account.' : 'Your progress is kept only on this phone. Clearing the browser’s data will erase it.') + '</p><p><button class="btn ghost" data-go="save">' + (kept() ? 'My saved progress' : 'Save my progress') + '</button></p>';
     show(h, 'home'); if (HS) { window.scrollTo(0, HS); HS = 0; }
     on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-mock]', function (b) { nav('mock=' + b.dataset.mock); }); on('[data-topic]', function (b) { nav('topic=' + b.dataset.topic); });
   }
   var HS = 0, atHome = false; // where the start screen was scrolled to
   function nav(h) { if (atHome) HS = window.scrollY; if (location.hash.slice(1) === h) route(); else location.hash = h; }
   function go(w) {
-    if (/^(daily|mist|smart|report|vs|plan)$/.test(w) && location.hash.slice(1) !== w) return nav(w); if (w === 'home') return nav(''); if (w === 'months') return location.hash === '#current' ? months() : nav('current');
+    if (/^(daily|mist|smart|report|vs|plan|save)$/.test(w) && location.hash.slice(1) !== w) return nav(w); if (w === 'home') return nav(''); if (w === 'months') return location.hash === '#current' ? months() : nav('current');
     if (w === 'daily') start('Today’s 10', dailyIds(), 'daily'); else if (w === 'mist') start('My mistakes', mix(due()).slice(0, 15), 'mist'); else if (w === 'smart') start('For me', smartIds(), 'smart');
     else if (w === 'cur') start('Current affairs', curIds(15), 'cur', 'current'); else if (w === 'months') months();
-    else if (w === 'report') report(); else if (w === 'vs') vsHome(); else if (w === 'plan') plan(); else if (w === 'pick') planPick(); else if (w === 'resume') { D.open.ids = D.open.ids.map(function (i) { return G.make(i) ? i : bankIds(function (q) { return q.s === 'gk'; }).filter(function (z) { return D.open.ids.indexOf(z) < 0; })[0]; }); mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
+    else if (w === 'save') { show('<p class="note">Loading…</p>'); saver(function (m) { m.view(); }); } else if (w === 'report') report(); else if (w === 'vs') vsHome(); else if (w === 'plan') plan(); else if (w === 'pick') planPick(); else if (w === 'resume') { D.open.ids = D.open.ids.map(function (i) { return G.make(i) ? i : bankIds(function (q) { return q.s === 'gk'; }).filter(function (z) { return D.open.ids.indexOf(z) < 0; })[0]; }); mock(D.open); } else if (w === 'drop') { delete D.open; save(); home(); } else home();
   }
   function months() {
     var ms = []; CUR.forEach(function (c) { if (ms.indexOf(c.m) < 0) ms.push(c.m); });
@@ -301,7 +308,7 @@
     function finish(up) {
       clearInterval(timer); var c = 0, w = 0, em = 0, bySec = {}, log = [], slow = 0, pp = function (i) { return m.pm ? m.pm[part(i)] : m.plus; }, max = Q.reduce(function (p, _, i) { return p + pp(i); }, 0), got = 0, lost = 0, some = 0, cutAt = function (q, i) { return m.free && q.nat != null ? 0 : m.mm ? m.mm[part(i)] : m.minus; };
       Q.forEach(function (q, i) { var a = S.a[i], g = PT ? PT[part(i)][0] : m.sub && BT[q.topic] ? q.topic : q.sec, b = bySec[g] = bySec[g] || { c: 0, w: 0, n: 0, t: 0 }; b.n++; b.t += S.t[i]; if (blank(a) || a === 4) saw(q.id); if (a === 4) em++; if (!blank(a) && a !== 4) { var ok = right(q, a), sm = m.some && partly(q, a); ok ? (c++, b.c++, got += pp(i)) : sm ? (some++, got += sm) : (w++, b.w++, lost += cutAt(q, i)); record(q, ok, S.t[i] * 1000); log.push({ id: q.id, ok: ok, j: a }); if (!ok && S.t[i] > pace(q) * 2) slow++; } else log.push({ id: q.id, ok: false, j: -1 }); });
-      var bl = n - c - w - em - some, s = got - (m.mm || m.free ? lost : (w + (m.e ? bl : 0)) * m.minus), prev = D.mocks.filter(function (z) { return z.k === S.k; }).slice(-1)[0]; D.mocks.push({ k: S.k, d: Date.now(), s: Math.round(s * 100) / 100, max: max, c: c, w: w, n: n }); if (D.mocks.length > 60) D.mocks.shift(); delete D.open; save(); run = null; if (D.plan && D.plan.day && D.plan.day.d === today()) D.plan.day.l.forEach(function (z, i) { if (z.mock === S.k && c + w + em >= n * .5) pdone(i); });
+      var bl = n - c - w - em - some, s = got - (m.mm || m.free ? lost : (w + (m.e ? bl : 0)) * m.minus), prev = D.mocks.filter(function (z) { return z.k === S.k; }).slice(-1)[0]; D.mocks.push({ k: S.k, d: Date.now(), s: Math.round(s * 100) / 100, max: max, c: c, w: w, n: n }); if (D.mocks.length > 60) D.mocks.shift(); delete D.open; save(); run = null; if (c + w + em >= n * .5) stat('ex-mdone'); if (D.plan && D.plan.day && D.plan.day.d === today()) D.plan.day.l.forEach(function (z, i) { if (z.mock === S.k && c + w + em >= n * .5) pdone(i); });
       var tips = [], ws = Object.keys(bySec).filter(function (z) { return bySec[z].n > 4; }).sort(function (x, y) { return bySec[x].c / bySec[x].n - bySec[y].c / bySec[y].n; })[0];
       var gain = m.plus / 4 - m.minus * 3 / 4; // what a blind guess among four options is worth on average
       if (m.e && bl) tips.push('<b>' + bl + '</b> rows had nothing marked. That cost you <b>' + two(bl * m.minus) + ' marks</b>. Mark E for every question you skip.');
@@ -310,8 +317,8 @@
       if (slow) tips.push('<b>' + slow + '</b> wrong ' + (slow > 1 ? 'answers' : 'answer') + ' took more than double the usual time. Mark such questions and come back at the end.');
       if (bySec[ws].c / bySec[ws].n < .8) tips.push('<b>' + (SEC[ws] || BT[ws] || ws) + '</b> was your weakest part: ' + bySec[ws].c + ' of ' + bySec[ws].n + '. Practise it before the next mock.');
       show('<h2>' + (up ? 'Time is up. ' : '') + 'Your marks</h2><div class="pcard pscore"><b>' + two(s) + ' / ' + max + '</b><p>' + c + ' right · ' + w + ' wrong · ' + (some ? some + ' partly right · ' : '') + (m.e ? em + ' marked E · ' : '') + bl + ' blank' + (prev ? ' · last time ' + two(prev.s) : '') + '</p></div><div class="tw"><table class="xt"><thead><tr><th>' + (PT || m.sub ? 'Subject' : 'Section') + '</th><th>Right</th><th>Wrong</th><th>Time</th></tr></thead><tbody>' + Object.keys(bySec).map(function (z) { var b = bySec[z]; return '<tr><td>' + (SEC[z] || BT[z] || z) + '</td><td style="white-space:nowrap">' + b.c + ' of ' + b.n + '</td><td>' + b.w + '</td><td>' + mmss(b.t) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-        (m.tet ? '<p class="note">Pass marks are usually 60% in the general category, and lower for reserved categories. You got ' + Math.round(s / max * 100) + '%.</p>' : '') + (tips.length ? '<div class="pcard"><b>What would raise your marks</b><ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '<p>' + (D.plan && D.plan.day && D.plan.day.l.some(function (z) { return z.mock === S.k; }) ? '<button class="btn" data-go="plan">Back to today’s list</button> ' : '') + '<button class="btn ghost" data-go="report">My report</button> <button class="btn ghost" data-go="home">All practice</button></p>' + (n > 30 ? '<p class="note">Take a short break before you go over the answers.</p>' : '') + review(log.filter(function (x) { return !x.ok; })));
-      on('[data-go]', function (b) { go(b.dataset.go); });
+        (m.tet ? '<p class="note">Pass marks are usually 60% in the general category, and lower for reserved categories. You got ' + Math.round(s / max * 100) + '%.</p>' : '') + (tips.length ? '<div class="pcard"><b>What would raise your marks</b><ul>' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div>' : '') + '<p>' + (D.plan && D.plan.day && D.plan.day.l.some(function (z) { return z.mock === S.k; }) ? '<button class="btn" data-go="plan">Back to today’s list</button> ' : '') + '<button class="btn ghost" data-go="report">My report</button> <button class="btn ghost" data-go="home">All practice</button></p>' + saveCard('Keep this score') + (n > 30 ? '<p class="note">Take a short break before you go over the answers.</p>' : '') + review(log.filter(function (x) { return !x.ok; })));
+      on('[data-go]', function (b) { go(b.dataset.go); }); noSave();
     }
   }
 
@@ -322,8 +329,8 @@
     show('<button class="pback" data-go="home">← All practice</button><h2>My report</h2>' + (!T.length ? '<p>Answer a few questions first. Your strong and weak topics will show up here.</p><p><button class="btn" data-go="daily">Start today’s 10</button></p>' :
       '<p>' + tot + ' questions answered so far.</p>' + (next.length ? '<div class="pcard"><b>Work on these next</b><p>' + next.map(function (z) { return '<button class="btn ghost" data-topic="' + z.t.k + '">' + esc(z.t.n) + '</button>'; }).join(' ') + '</p></div>' : '') +
       '<h3 class="psec">Topics, weakest first</h3><p class="note">Based on your last 20 answers in each.</p>' + T.map(function (z) { var sl = !/^read/.test(z.t.k) && z.a.t > PACE[z.t.s] * 1.3; return '<div class="prow2"><span><b>' + esc(z.t.n) + '</b><small>' + LV[z.l] + ' · ' + Math.round(z.a.t) + ' s a question' + (sl ? ' (aim for ' + PACE[z.t.s] + ')' : '') + '</small></span><span class="pmt l-' + z.l + '"><i style="width:' + z.a.p + '%"></i></span><b>' + z.a.p + '%</b></div>'; }).join('')) +
-      (M.length ? '<h3 class="psec">Mock tests</h3>' + M.map(function (x) { return '<div class="prow2"><span><b>' + MOCK[x.k].n + '</b><small>' + new Date(x.d).toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'short' }) + ' · ' + x.c + ' right, ' + x.w + ' wrong</small></span><span class="pmt"><i style="width:' + Math.max(0, x.s / x.max * 100) + '%"></i></span><b>' + two(x.s) + '/' + x.max + '</b></div>'; }).join('') : ''));
-    on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-topic]', function (b) { topicIntro(b.dataset.topic); });
+      (M.length ? '<h3 class="psec">Mock tests</h3>' + M.map(function (x) { return '<div class="prow2"><span><b>' + MOCK[x.k].n + '</b><small>' + new Date(x.d).toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'short' }) + ' · ' + x.c + ' right, ' + x.w + ' wrong</small></span><span class="pmt"><i style="width:' + Math.max(0, x.s / x.max * 100) + '%"></i></span><b>' + two(x.s) + '/' + x.max + '</b></div>'; }).join('') : '') + saveCard('Keep this report safe'));
+    on('[data-go]', function (b) { go(b.dataset.go); }); noSave(); on('[data-topic]', function (b) { topicIntro(b.dataset.topic); });
   }
 
   /* ---------- challenge a friend: the link itself carries the questions and the score, so nothing is stored by us ---------- */
@@ -409,7 +416,7 @@
       if (all) h += '<div class="pcard pgo"><b>Today’s list is done 🌿</b><p>Rest well. A new list will be ready tomorrow.</p></div>'; else if (nx >= 0 && !y.l.some(function (z) { return z.k === 'mock'; })) h += '<p><button class="btn" data-t="' + nx + '">' + (dn ? 'Next on the list' : 'Start') + '</button></p>';
       h += '<div class="pcard"><b>Time you have each day</b><p class="pch">' + [20, 40, 60].map(function (m) { return '<button data-m="' + m + '" aria-pressed="' + (P.m === m) + '">' + m + ' minutes</button>'; }).join('') + '</p></div>';
     }
-    h += '<div class="pcard"><b>Not covered here</b><ul>' + x.g.map(function (g) { return '<li class="nt">' + esc(PL.g[g][TR ? (LANG === 'hi' ? 1 : 2) : 0]) + '</li>'; }).join('') + '</ul><p>Use your books and the official syllabus for these.</p></div><p><a class="btn ghost" href="/exams/' + (TR ? LANG + '/' : '') + x.i + '/">Exam dates and pattern</a> <button class="btn ghost" data-go="pick">Change exam</button></p><p class="note">Your weaker topics come more often. The list is kept only on this phone.</p>';
+    h += '<div class="pcard"><b>Not covered here</b><ul>' + x.g.map(function (g) { return '<li class="nt">' + esc(PL.g[g][TR ? (LANG === 'hi' ? 1 : 2) : 0]) + '</li>'; }).join('') + '</ul><p>Use your books and the official syllabus for these.</p></div><p><a class="btn ghost" href="/exams/' + (TR ? LANG + '/' : '') + x.i + '/">Exam dates and pattern</a> <button class="btn ghost" data-go="pick">Change exam</button></p><p class="note">Your weaker topics come more often. Changing your exam keeps your scores.</p>';
     show(h); on('[data-on]', function (b) { P.on = b.dataset.on; P.day = null; save(); plan(); }); on('[data-pa]', function (b) { P.pa = b.dataset.pa; P.day = null; save(); plan(); }); on('[data-l2]', function (b) { D.l2 = b.dataset.l2; P.day = null; save(); plan(); }); on('[data-go]', function (b) { go(b.dataset.go); }); on('[data-m]', function (b) { P.m = +b.dataset.m; save(); plan(); }); on('[data-nomock]', function () { P.no = today(); P.day = null; save(); plan(); });
     on('[data-t]', function (b) { var i = +b.dataset.t, z = y.l[i]; if (z.k === 'mock') return mockIntro(z.mock); var ids = z.k === 'mist' ? mix(due()).slice(0, z.n) : topicIds(z.k, z.n); if (!ids.length) { pdone(i); return plan(); } start(z.k === 'mist' ? 'My mistakes' : top(z.k).n, ids, 'plan', z.k === 'mist' ? '' : z.k); run.task = i; });
   }
@@ -424,11 +431,16 @@
     show('<div class="pcard"><h2>Change your exam?</h2><p>Your plan now is for:</p><p><b class="nt">' + esc(pexam(P.x).n) + '</b></p><p>Change it to:</p><p><b class="nt">' + esc(x.n) + '</b></p><p><button class="btn" data-y="1">Change</button> <button class="btn ghost" data-no="1">Keep it</button></p></div>'); on('[data-y]', function () { planSet(i); }); on('[data-no]', plan);
   }
 
-  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'vs' && h[1]) vsOpen(h[1]); else if (h[0] === 'plan' && PL.x.length) { if (h[1]) planLink(h[1]); else plan(); } else if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report|vs)$/.test(h[0])) go(h[0]); else if (h[0] === 'resume' && D.open) go('resume'); else { home(false); if (/^(mocks|topics|tet)$/.test(h[0])) { var e = document.getElementById(h[0] === 'tet' ? 'mocks' : h[0]); if (e) e.scrollIntoView(); } } }
+  function route() { var h = location.hash.slice(1).split('='); if (h[0] === 'vs' && h[1]) vsOpen(h[1]); else if (h[0] === 'plan' && PL.x.length) { if (h[1]) planLink(h[1]); else plan(); } else if (h[0] === 'topic' && top(h[1])) topicIntro(h[1]); else if (h[0] === 'mock' && MOCK[h[1]]) mockIntro(h[1]); else if (h[0] === 'current' && CUR.length) months(); else if (/^(daily|mist|smart|report|vs|save)$/.test(h[0])) go(h[0]); else if (h[0] === 'resume' && D.open) go('resume'); else { home(false); if (/^(mocks|topics|tet)$/.test(h[0])) { var e = document.getElementById(h[0] === 'tet' ? 'mocks' : h[0]); if (e) e.scrollIntoView(); } } }
   app.innerHTML = '<p class="note">' + L('Loading the questions…') + '</p>';
   function json(r) { if (!r.ok) throw 0; return r.json(); }
   Promise.all([fetch('/data/practice-bank.json?v=17').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; }), fetch('/data/plan.json', { cache: 'no-cache' }).then(json).catch(function () { return PL; }), fetch('/data/passages.json?v=6').then(json)]).then(function (z) {
     var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-    BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); SCUR = (z[1].st || []).filter(function (c) { return c.u >= t; }); G.current(CUR.concat(SCUR)); PL = z[2]; PASS = z[3]; route(); }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
+    BANK = z[0]; G.bank(BANK); CUR = z[1].q.filter(function (c) { return c.u >= t; }).sort(function (a, b) { return a.m < b.m ? 1 : a.m > b.m ? -1 : 0; }); SCUR = (z[1].st || []).filter(function (c) { return c.u >= t; }); G.current(CUR.concat(SCUR)); PL = z[2]; PASS = z[3];
+    window.VVPrac = { lang: LANG, L: L, esc: esc, show: show, on: on, stat: stat, go: function (w) { if (w === 'home' && !location.hash) home(); else go(w); }, get: function () { return D; },
+      put: function (o) { Object.keys(o).forEach(function (k) { D[k] = o[k]; }); try { localStorage.setItem(KEY, JSON.stringify(D)); if (D.plan && !localStorage.getItem('vv2-exam')) localStorage.setItem('vv2-exam', JSON.stringify(D.plan.x)); } catch (e) {} },
+      wipe: function () { D = { top: {}, mis: {}, mocks: [], daily: {}, seen: [], day: {}, cs: [] }; try { localStorage.removeItem(KEY); localStorage.removeItem('vv2-exam'); } catch (e) {} } };
+    if (/[?&]oobCode=/.test(location.search) && /[?&]mode=signIn/.test(location.search) || localStorage.getItem('vv2-sv-r')) saver(function (m) { m.link(); });
+    else { route(); var k0 = kept(); if (k0 && location.hash !== '#save') (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(function () { saver().then(function () { if (SAVE && (k0.dirty || Date.now() - (k0.at || 0) > 3e5)) SAVE.sync().then(function (r) { if (r === 'ok' && atHome) home('keep'); }).catch(function () {}); }); }); } }).catch(function () { app.innerHTML = '<p>' + L('Could not load the questions. Please check your internet and reload the page.') + '</p>'; });
   addEventListener('hashchange', route);
 })();

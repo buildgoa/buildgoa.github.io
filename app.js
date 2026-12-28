@@ -3,7 +3,7 @@
 /* ---- Anonymous interest counters (DPDP s.9(3): no tracking of individuals) ----
    Only day totals such as "ep-watch-ramayana: 12" are stored: no user id, no device id, no cookies.
    Staff visits are not counted. Rules in firestore.rules accept only the keys listed here, +1..+20 at a time. */
-const VV_KEYS=['visit','visit-new','visit-m','visit-d','visit-signed','src-google','src-whatsapp','src-facebook','src-instagram','src-youtube','src-direct','src-other',
+const VV_KEYS=['pp-day','pp-new','pp-back','pp-wk','pp-mo','visit','visit-new','visit-m','visit-d','visit-signed','src-google','src-whatsapp','src-facebook','src-instagram','src-youtube','src-direct','src-other',
  'tab-aaj','tab-pariksha','tab-foundation','tab-sadhana','tab-recite','tab-guru',
  'sub-veda','sub-sanskrit','sub-jyotisha','sub-ganita','sub-ayurveda','sub-yoga','sub-dhanurveda','sub-artha','sub-dharma','sub-itihasa','sub-darshana','sub-kavya','sub-sangeeta','sub-natya','sub-vastu','sub-vrikshayurveda','sub-rasashastra','sub-chitrakala','sub-pakashastra','sub-nauka','quiz-done',
  'ep-read-ramayana','ep-read-mahabharata','ep-read-panchatantra','ep-watch-ramayana','ep-watch-mahabharata','ep-watch-panchatantra','ep-listen-ramayana','ep-listen-mahabharata','ep-listen-panchatantra','ep-done',
@@ -24,6 +24,9 @@ function vvFlush(){clearTimeout(vvT);vvT=null;const ks=Object.keys(vvQ);if(!ks.l
  const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;const url=U.replace(/\/+$/,'')+'/stat',body=JSON.stringify({c:q});
  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(url,new Blob([body],{type:'text/plain'}))))fetch(url,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body}).catch(()=>{})}catch(e){}}
 addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')vvFlush()});addEventListener('pagehide',vvFlush);
+// how many people: once a day, week and month for each browser; the browser remembers it, we get only a +1 (same rule as js/vc.js)
+(()=>{try{const d=new Date(Date.now()+5.5*36e5),day=d.toISOString().slice(0,10),wk=new Date(d-((d.getUTCDay()+6)%7)*864e5).toISOString().slice(0,10),mo=day.slice(0,7),s=JSON.parse(localStorage.getItem('vv2-c-pp')||'{}');if(s.d===day)return;
+ vvStat('pp-day');vvStat(s.d?'pp-back':'pp-new');if(s.w!==wk)vvStat('pp-wk');if(s.m!==mo)vvStat('pp-mo');localStorage.setItem('vv2-c-pp',JSON.stringify({d:day,w:wk,m:mo}))}catch(e){}})();
 (()=>{let s=null;try{s=sessionStorage.getItem('vv2-v')}catch(e){}if(s)return;try{sessionStorage.setItem('vv2-v','1')}catch(e){}
  vvStat('visit');vvStat(matchMedia('(max-width:760px)').matches?'visit-m':'visit-d');
  try{if(!localStorage.getItem('vv2-seen')){vvStat('visit-new');localStorage.setItem('vv2-seen','1')}if(localStorage.getItem('vv-auth'))vvStat('visit-signed')}catch(e){}
@@ -658,6 +661,12 @@ function deskInt(){intListen();
  const days=[];for(let i=intDays-1;i>=0;i--)days.push(new Date(Date.now()+5.5*3600e3-i*864e5).toISOString().slice(0,10));const dmax=Math.max(1,...days.map(d=>D[d]||0));
  const V=n('visit');
  let h=`<div class="chips">${[[7,'Last 7 days'],[30,'Last 30 days']].map(([v,t])=>`<button class="ghost${intDays===v?' on':''}" data-id="${v}">${t}</button>`).join('')}</div>`;
+ // people, not visits
+ {const P={};intDocs.forEach(r=>{if(r)P[r.d+' '+r.k]=(P[r.d+' '+r.k]||0)+(r.n||0)});const dd=i=>new Date(Date.now()+5.5*3600e3-i*864e5).toISOString().slice(0,10),t0=dd(0),wd=(new Date(Date.now()+5.5*3600e3).getUTCDay()+6)%7,mdy=+t0.slice(8)-1,sm=(k,a,b)=>{let s=0;for(let i=a;i<=b;i++)s+=P[dd(i)+' '+k]||0;return s};
+ const C=[['Today',0,0,'day'],['Yesterday',1,1,'day'],['This week',0,wd,'wk'],['This month',0,mdy,'mo']],row=(t,f)=>`<tr><th>${t}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`,ppl=a=>c=>`<b>${sm(a+'-'+c[3],c[1],c[2])}</b>`,all=k=>c=>sm(k,c[1],c[2]),mk=c=>Object.keys(P).reduce((s,x)=>{const [d,k]=x.split(' ');return /^mock-/.test(k)&&d>=dd(c[2])&&d<=dd(c[1])?s+P[x]:s},0);
+ h=`<h4 class="dsub">How many people</h4><div class="iscroll"><table class="itab"><thead><tr><th></th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${row('Whole website',ppl('pp'))}${row('First time here',all('pp-new'))}${row('Came back',all('pp-back'))}</tbody></table></div>
+ <h4 class="dsub">Exam section</h4><div class="iscroll"><table class="itab"><thead><tr><th></th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${row('Students',ppl('ex'))}${row('First time here',all('ex-new'))}${row('Came back',all('ex-back'))}${row('Questions answered',all('ex-ans'))}${row('Mock tests started',mk)}${row('Mock tests finished',all('ex-mdone'))}${row('Chose their exam',all('plan-start'))}${row('Friends challenged',all('vs-send'))}${row('Started saving progress',all('save-on'))}</tbody></table></div>
+ <p class="note">One phone or browser counts as one person. “Came back” counts a person once for each later day. People counting began on 28 December 2026. Your own visits are not counted once you have opened this desk on that phone.</p>`+h}
  if(!V&&!Object.keys(T).length)return h+'<p class="note">No visits counted yet for this period. Counting starts once the new database rules are published, and visits by you and your gurus are not counted.</p>';
  h+=`<div class="istat"><div><b>${V}</b><span>visits</span></div><div><b>${n('visit-new')}</b><span>first-time visitors</span></div><div><b>${av(n('mins'),V)}</b><span>active minutes per visit</span></div><div><b>${pc(n('stay-10'),V)}</b><span>stayed 10+ minutes</span></div></div>
  <h4 class="dsub">Visits per day</h4><div class="idays">${days.map(d=>`<span title="${d}: ${D[d]||0} visits"><i style="height:${Math.round((D[d]||0)/dmax*100)}%"></i><small>${+d.slice(8)}</small></span>`).join('')}</div>
@@ -678,7 +687,7 @@ function deskInt(){intListen();
  if(isAdmin)h+=ciAdmin();
  return h}
 function drawDesk(force){const el=document.getElementById('desk');if(!el)return;if(!cloudMode||!(isAdmin||guru)){el.innerHTML='';return}
- const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons'],['shl','Shlokas'+(isAdmin&&shlAll.some(d=>d.status!=='approved')?' ('+shlAll.filter(d=>d.status!=='approved').length+')':'')]].concat(isAdmin?[['gur','Gurus'],['int','Interest']]:[]);
+ const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons'],['shl','Shlokas'+(isAdmin&&shlAll.some(d=>d.status!=='approved')?' ('+shlAll.filter(d=>d.status!=='approved').length+')':'')]].concat(isAdmin?[['gur','Gurus'],['int','Visitors']]:[]);
  const af=document.activeElement;if(!force&&af&&af.closest&&af.closest('#desk form')&&(af.value||'').length)return;
  if(!force&&deskOpen==='shl'&&(recSt.rec||recSt.blob||[...el.querySelectorAll('#shF input[type=text],#shF input:not([type]),#shF textarea')].some(x=>x.value.trim())))return;
  let h=`<h3>${isAdmin?'Teaching desk':'Your teaching desk'}</h3><div class="chips">${tabs.map(([k,t])=>`<button class="ghost${deskOpen===k?' on':''}" data-dt="${k}">${t}</button>`).join('')}</div>`;

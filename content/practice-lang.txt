@@ -2828,9 +2828,9 @@ m परीक्षेच्या तारखा आणि पॅटर्न
 = Change exam
 h परीक्षा बदलें
 m परीक्षा बदला
-= Your weaker topics come more often. The list is kept only on this phone.
-h कमज़ोर विषय ज़्यादा बार आते हैं। यह सूची केवल इसी फ़ोन पर रहती है।
-m कच्चे विषय जास्त वेळा येतात. ही यादी फक्त याच फोनवर राहते.
+= Your weaker topics come more often. Changing your exam keeps your scores.
+h कमज़ोर विषय ज़्यादा बार आते हैं। परीक्षा बदलने पर भी आपके अंक बने रहते हैं।
+m कच्चे विषय जास्त वेळा येतात. परीक्षा बदलली तरी तुमचे गुण तसेच राहतात.
 = 📅 Which exam is yours?
 h 📅 आपकी परीक्षा कौन-सी है?
 m 📅 तुमची परीक्षा कोणती?
@@ -3389,3 +3389,162 @@ m विभाग B फक्त B.F.Tech चे विद्यार्थी 
 = Read the case once quickly and once slowly. Then use only what it says, and work out the numbers on paper.
 h केस को एक बार जल्दी और एक बार धीरे पढ़ें। फिर केवल उसमें लिखी बातों का उपयोग करें और हिसाब काग़ज़ पर करें।
 m केस एकदा पटकन आणि एकदा सावकाश वाचा. मग फक्त त्यात लिहिलेल्या गोष्टी वापरा आणि हिशेब कागदावर करा.
+= Save my progress
+h मेरी प्रगति सहेजें
+m माझी प्रगती जतन करा
+= My saved progress
+h मेरी सहेजी हुई प्रगति
+m माझी जतन केलेली प्रगती
+= Not now
+h अभी नहीं
+m आत्ता नको
+= Keep this score
+h यह अंक सहेज कर रखें
+m हे गुण जपून ठेवा
+= Keep this report safe
+h यह रिपोर्ट सहेज कर रखें
+m हा अहवाल जपून ठेवा
+= Sign in free, once. You will not lose your scores and mistakes if you change your phone or clear the browser.
+h एक बार मुफ़्त साइन इन करें। फ़ोन बदलने या ब्राउज़र साफ़ करने पर भी आपके अंक और ग़लतियाँ नहीं खोएँगी।
+m एकदा मोफत साइन इन करा. फोन बदलला किंवा ब्राउझर साफ केला तरी तुमचे गुण आणि चुका हरवणार नाहीत.
+= Your progress is saved in your account.
+h आपकी प्रगति आपके खाते में सहेजी हुई है।
+m तुमची प्रगती तुमच्या खात्यात जतन आहे.
+= This needs the internet. Please check your connection and try again.
+h इसके लिए इंटरनेट चाहिए। कनेक्शन देखकर फिर कोशिश करें।
+m यासाठी इंटरनेट हवे. कनेक्शन तपासून पुन्हा प्रयत्न करा.
+= Sign in once, free. Your scores, mistakes and plan are then safe, and you can open them on any phone or computer.
+h एक बार मुफ़्त साइन इन करें। फिर आपके अंक, ग़लतियाँ और योजना सुरक्षित रहेंगे, और आप उन्हें किसी भी फ़ोन या कंप्यूटर पर खोल सकेंगे।
+m एकदा मोफत साइन इन करा. मग तुमचे गुण, चुका आणि योजना सुरक्षित राहतील, आणि त्या कोणत्याही फोनवर किंवा संगणकावर उघडता येतील.
+= Google sign-in does not work inside this app. Open the page in Chrome first, or use the email link below.
+h इस ऐप के अंदर Google साइन इन नहीं चलता। पहले पेज को Chrome में खोलें, या नीचे ईमेल लिंक का उपयोग करें।
+m या ॲपच्या आत Google साइन इन चालत नाही. आधी पान Chrome मध्ये उघडा, किंवा खालील ईमेल लिंक वापरा.
+= Open in Chrome
+h Chrome में खोलें
+m Chrome मध्ये उघडा
+= Who is signing in?
+h साइन इन कौन कर रहा है?
+m साइन इन कोण करत आहे?
+= The student, 18 or older
+h छात्र, जिसकी उम्र 18 या अधिक है
+m विद्यार्थी, वय 18 किंवा जास्त
+= A parent or guardian of the student
+h छात्र के माता-पिता या अभिभावक
+m विद्यार्थ्याचे पालक
+= Under 18? Ask a parent to sign in for you with their own account.
+h उम्र 18 से कम है? माता-पिता से कहें कि वे अपने खाते से आपके लिए साइन इन करें।
+m वय 18 पेक्षा कमी आहे? पालकांना त्यांच्या खात्याने तुमच्यासाठी साइन इन करायला सांगा.
+= Continue with Google
+h Google से जारी रखें
+m Google ने पुढे जा
+= Use an email link instead
+h इसकी जगह ईमेल लिंक का उपयोग करें
+m त्याऐवजी ईमेल लिंक वापरा
+= Email
+h ईमेल
+m ईमेल
+= Send me the link
+h मुझे लिंक भेजें
+m मला लिंक पाठवा
+= We save your topic scores, mistakes, mock marks, chosen exam and sign-in email. No advertising, and we never sell data. You can delete it at any time.
+h हम आपके विषयों के अंक, ग़लतियाँ, मॉक के अंक, चुनी हुई परीक्षा और साइन इन ईमेल सहेजते हैं। कोई विज्ञापन नहीं, और हम डेटा कभी नहीं बेचते। आप इसे कभी भी हटा सकते हैं।
+m आम्ही तुमचे विषयांचे गुण, चुका, मॉकचे गुण, निवडलेली परीक्षा आणि साइन इनचा ईमेल जतन करतो. जाहिराती नाहीत, आणि आम्ही माहिती कधीही विकत नाही. तुम्ही ती केव्हाही काढून टाकू शकता.
+= Privacy notice
+h निजता सूचना
+m गोपनीयता सूचना
+= Terms of use
+h उपयोग की शर्तें
+m वापराच्या अटी
+= First choose who is signing in.
+h पहले चुनें कि साइन इन कौन कर रहा है।
+m आधी साइन इन कोण करत आहे ते निवडा.
+= Opening Google…
+h Google खुल रहा है…
+m Google उघडत आहे…
+= Sending the link…
+h लिंक भेजा जा रहा है…
+m लिंक पाठवत आहे…
+= Link sent. Open the email on this phone and tap the link. Check spam if you do not see it.
+h लिंक भेज दिया है। इसी फ़ोन पर ईमेल खोलकर लिंक दबाएँ। न दिखे तो स्पैम देखें।
+m लिंक पाठवली आहे. याच फोनवर ईमेल उघडून लिंक दाबा. दिसली नाही तर स्पॅम पाहा.
+= Saving…
+h सहेजा जा रहा है…
+m जतन होत आहे…
+= Saved.
+h सहेज लिया।
+m जतन झाले.
+= Saved. From now on it saves by itself.
+h सहेज लिया। अब से यह अपने आप सहेजा जाएगा।
+m जतन झाले. आतापासून ते आपोआप जतन होईल.
+= Signing you in…
+h साइन इन हो रहा है…
+m साइन इन होत आहे…
+= The email address the link came to
+h वह ईमेल पता जिस पर लिंक आया
+m ज्या ईमेलवर लिंक आली तो पत्ता
+= That link is old or was already used. Please ask for a new one.
+h यह लिंक पुराना है या पहले उपयोग हो चुका है। नया लिंक मँगाएँ।
+m ही लिंक जुनी आहे किंवा आधीच वापरली आहे. नवी लिंक मागवा.
+= Saved
+h सहेजी हुई
+m जतन आहे
+= Not saved yet
+h अभी सहेजी नहीं गई
+m अजून जतन नाही
+= Last saved
+h आख़िरी बार सहेजा
+m शेवटचे जतन
+= Save now
+h अभी सहेजें
+m आत्ता जतन करा
+= To see it on another phone or computer, open this page there and sign in with the same account.
+h दूसरे फ़ोन या कंप्यूटर पर देखने के लिए वहाँ यही पेज खोलें और इसी खाते से साइन इन करें।
+m दुसऱ्या फोनवर किंवा संगणकावर पाहण्यासाठी तिथे हेच पान उघडा आणि याच खात्याने साइन इन करा.
+= Sign out on this phone
+h इस फ़ोन से साइन आउट करें
+m या फोनवरून साइन आउट करा
+= Delete my saved progress
+h मेरी सहेजी हुई प्रगति हटाएँ
+m माझी जतन केलेली प्रगती काढून टाका
+= This removes your saved progress from our server and from this phone. It cannot be undone.
+h इससे आपकी सहेजी हुई प्रगति हमारे सर्वर और इस फ़ोन से हट जाएगी। इसे वापस नहीं लाया जा सकता।
+m यामुळे तुमची जतन केलेली प्रगती आमच्या सर्व्हरवरून आणि या फोनवरून निघून जाईल. ती परत आणता येणार नाही.
+= Yes, delete it
+h हाँ, हटा दें
+m होय, काढून टाका
+= Deleting…
+h हटाया जा रहा है…
+m काढून टाकत आहे…
+= Your saved progress was deleted on another phone.
+h आपकी सहेजी हुई प्रगति दूसरे फ़ोन से हटा दी गई थी।
+m तुमची जतन केलेली प्रगती दुसऱ्या फोनवरून काढून टाकली गेली.
+= We could not save first, so you are still signed in. Please check your internet.
+h पहले सहेज नहीं पाए, इसलिए आप अभी साइन इन हैं। अपना इंटरनेट देखें।
+m आधी जतन करता आले नाही, म्हणून तुम्ही अजून साइन इन आहात. तुमचे इंटरनेट तपासा.
+= You were signed out. Please sign in again to keep saving.
+h आप साइन आउट हो गए थे। सहेजते रहने के लिए फिर साइन इन करें।
+m तुम्ही साइन आउट झाला होता. जतन सुरू ठेवण्यासाठी पुन्हा साइन इन करा.
+= Sign-in was cancelled.
+h साइन इन रद्द हो गया।
+m साइन इन रद्द झाले.
+= No internet connection. Please try again.
+h इंटरनेट नहीं है। फिर कोशिश करें।
+m इंटरनेट नाही. पुन्हा प्रयत्न करा.
+= That email address does not look right.
+h यह ईमेल पता सही नहीं लगता।
+m हा ईमेल पत्ता बरोबर वाटत नाही.
+= Too many tries. Please wait a few minutes.
+h बहुत बार कोशिश हुई। कुछ मिनट रुकें।
+m खूप वेळा प्रयत्न झाले. काही मिनिटे थांबा.
+= Something went wrong. Please try again.
+h कुछ गड़बड़ हुई। फिर कोशिश करें।
+m काहीतरी चुकले. पुन्हा प्रयत्न करा.
+= Loading…
+h खुल रहा है…
+m उघडत आहे…
+= {n} questions answered
+h {1} प्रश्नों के उत्तर दिए
+m {1} प्रश्न सोडवले
+= {n} mock tests
+h {1} मॉक टेस्ट
+m {1} मॉक टेस्ट

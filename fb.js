@@ -197,6 +197,7 @@ async function boot() {
         for (const c of kids()) { const k = user.uid + '_' + c.id, one = { learner: c };
           for (const col of ['shishyas', 'progress', 'notes']) { try { const s = await F.getDoc(F.doc(fs, col, k)); one[col === 'shishyas' ? 'pathFinderResult' : col === 'notes' ? 'guruFeedback' : 'progress'] = s.exists() ? s.data() : null; } catch (e) {} }
           out.learners.push(one); }
+        try { const s = await F.getDoc(F.doc(fs, 'examSave', user.uid)); if (s.exists()) out.examProgress = JSON.parse(s.data().d); } catch (e) {}
         const blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }), a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = 'vidyavana-my-data.json'; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg('Downloaded vidyavana-my-data.json.'); }
@@ -216,6 +217,7 @@ async function boot() {
     $('aDy').onclick = async () => { msg('Deleting…');
       try { for (const c of kids()) { const k = user.uid + '_' + c.id; for (const col of ['shishyas', 'progress', 'notes']) { try { await F.deleteDoc(F.doc(fs, col, k)); } catch (e) {} } }
         try { const s = await F.getDocs(F.query(F.collection(fs, 'vmChats'), F.where('parent', '==', user.uid))); for (const d of s.docs) { try { await F.deleteDoc(d.ref); } catch (e) {} } } catch (e) {}
+        try { await F.deleteDoc(F.doc(fs, 'examSave', user.uid)); } catch (e) {} ['vv2-sv', 'vv2-sv-b'].forEach(LS.del);
         await F.deleteDoc(F.doc(fs, 'parents', user.uid));
         try { await A.deleteUser(user); } catch (e) { if (/requires-recent-login/.test(e.code || '')) { msg('Your data is deleted. To remove the login itself, sign in again and repeat this step.', 1); await out(); return; } throw e; }
         clearLocal(); LS.del('vv-active'); location.reload(); }
@@ -265,7 +267,7 @@ async function boot() {
     if (u.email && u.emailVerified !== false) { try { const g = await F.getDoc(F.doc(fs, 'gurus', u.email.toLowerCase())); if (g.exists() && g.data().active !== false) guru = g.data(); } catch (e) {} }
     setBtn(); authKnown();
     const consented = parent && parent.consent && parent.consent.version === CONSENT_VERSION;
-    if (!consented && !isAdmin() && !guru) { settle(null); consentView(); return; }
+    if (!consented && !isAdmin() && !guru) { settle(null); if (!parent && LS.get('vv2-sv')) return; consentView(); return; } // signed in only to save exam progress: no pop-up here
     const cur = active();
     if (!cur) {
       if ((isAdmin() || guru) && !kids().length) { settle(adapter(u.uid + (isAdmin() ? '_acharya' : '_guru'))); return; }

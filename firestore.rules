@@ -70,6 +70,16 @@ service cloud.firestore {
         && request.resource.data.title is string && request.resource.data.title.size() <= 100;
     }
 
+    // Saved exam progress: private to the account; nobody else, not even the Acharya, can read it
+    match /examSave/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['parent', 'v', 'at', 'd', 'who', 'consent'])
+        && request.resource.data.parent == uid
+        && request.resource.data.d is string && request.resource.data.d.size() < 300000
+        && request.resource.data.who in ['self', 'guardian'];
+    }
+
     // Batch guru, class time and class link
     match /batches/{b} {
       allow read: if true;
