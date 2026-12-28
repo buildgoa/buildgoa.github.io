@@ -355,6 +355,15 @@
   }, function (x) {
     var k = x.i(2, 5), d = x.i(1, 6), v = x.i(1, 8), a = v * k * k;
     return out('Water flows at ' + v + ' m/s in a pipe ' + d * k + ' cm wide. The pipe then narrows to ' + d + ' cm. What is the speed there?', num(x, a, [v * k, v * k * 2, a / 2], un('m/s')), ['A₁v₁ = A₂v₂, and the area goes as the square of the width.', 'v₂ = ' + v + ' × (' + d * k + ' ÷ ' + d + ')² = ' + v + ' × ' + k * k + ' = <b>' + a + ' m/s</b>']);
+  }, function (x) {
+    var n = x.i(1, 3), k = x.i(1, 12), W = k * 36 * (n === 3 ? 4 : 1), a = W / ((n + 1) * (n + 1));
+    return out('A body weighs ' + W + ' N on the surface of the Earth. How much does it weigh at a height of ' + n + 'R above the surface? (R is the radius of the Earth)', num(x, a, [W / (n + 1), n > 1 ? W / (n * n) : W / 2, W], un('N')), ['Weight goes as 1/r², and here r = R + ' + n + 'R = ' + (n + 1) + 'R.', W + ' ÷ ' + (n + 1) + '² = <b>' + a + ' N</b>']);
+  }, function (x) {
+    var k = x.i(1, 10) * 200, c = x.p([2, 4, 5, 10, 20]), a = k * c * c / 20000;
+    return out('A spring of spring constant ' + N(k) + ' N/m is stretched by ' + c + ' cm. How much energy is stored in it?', num(x, a, [a * 2, a / 2, a * 4], un('J'), a % 1 ? .1 : 1), ['Energy = ½kx², with x in metres.', '½ × ' + N(k) + ' × ' + c / 100 + '² = <b>' + N(a) + ' J</b>']);
+  }, function (x) {
+    var a = x.i(1, 4), b = x.i(1, 4), v = a + 3 * b;
+    return out('The mass of a cube is measured with an error of ' + a + '%, and its side with an error of ' + b + '%. What is the greatest error in its density?', num(x, v, [a + b, 3 * a + b, 3 * b], un('%'), 1), ['Density = mass ÷ side³, so the errors add up as mass + 3 × side.', a + ' + 3 × ' + b + ' = <b>' + v + '%</b>']);
   }];
   G.npheat = [function (x) {
     var c = x.i(5, 9) * 50, e, h; do { h = c + x.i(1, 12) * 50; e = 100 * (h - c) / h; } while (e !== Math.round(e)); 
@@ -381,6 +390,9 @@
   }, function (x) {
     var z = x.p([[34, 10, 9], [68, 5, 4], [40, 17, 15], [20, 17, 16]]), k = x.i(12, 40) * 2, f = z[2] * k, a = z[1] * k;
     return out('A car moves towards you at ' + z[0] + ' m/s and sounds a horn of ' + f + ' Hz. What frequency do you hear? (speed of sound = 340 m/s)', num(x, a, [f, 2 * f - a, a + k], un('Hz'), 10), ['f′ = f × v ÷ (v − v_s), as the car is coming closer.'.replace('v_s', 'u'), 'f′ = ' + f + ' × 340 ÷ ' + (340 - z[0]) + ' = <b>' + N(a) + ' Hz</b>']);
+  }, function (x) {
+    var m = x.i(1, 20) * 10, T = x.i(1, 10) * 10, a = m * 80 + m * T;
+    return out('How much heat changes ' + m + ' g of ice at 0 °C into water at ' + T + ' °C? (latent heat of ice = 80 cal/g; specific heat of water = 1 cal/g °C)', num(x, a, [m * 80, m * T, a + m * 20], un('cal')), ['First melt the ice: ' + m + ' × 80 = ' + N(m * 80) + ' cal.', 'Then warm the water: ' + m + ' × ' + T + ' = ' + N(m * T) + ' cal.', 'Total = <b>' + N(a) + ' cal</b>']);
   }];
   G.npelec = [function (x) {
     var p = x.i(1, 9), q = x.i(1, 9), r = x.p([10, 30]), a = 90 * p * q / (r * r);
@@ -413,6 +425,9 @@
   }, function (x) {
     var l = x.p([20, 25, 40, 50, 60, 75, 80]), R = x.i(1, 10) * 6, a = R * (100 - l) / l;
     return out('In a metre bridge, ' + R + ' Ω is in the left gap, and the balance point is ' + l + ' cm from the left end. What is the resistance in the right gap?', num(x, a, [R * l / (100 - l), 100 - l, a * 2], un('Ω')), ['R ÷ S = l ÷ (100 − l).', 'S = ' + R + ' × ' + (100 - l) + ' ÷ ' + l + ' = <b>' + N(a) + ' Ω</b>']);
+  }, function (x) {
+    var n = x.i(2, 4), V = n === 3 ? 240 : x.p([200, 220, 240]), k = x.i(1, 10), P = k * n * n * (n === 2 ? 10 : 5), a = P / (n * n);
+    return out('A heater is marked ' + P + ' W, ' + V + ' V. What power does it take when it is joined to ' + V / n + ' V?', num(x, a, [P / n, P, a * 2], un('W')), ['The resistance stays the same, and P = V² ÷ R. So P goes as V².', 'The voltage is 1/' + n + ' of the marked one: ' + P + ' ÷ ' + n * n + ' = <b>' + a + ' W</b>']);
   }];
   G.npmod = [function (x) {
     var u, f, v; do { f = x.i(2, 12) * 5; u = f + x.i(1, 20) * 5; v = u * f / (u - f); } while (v !== Math.round(v) || v > 300);
@@ -438,6 +453,12 @@
   }, function (x) {
     var n = x.i(3, 9), a = n * (n - 1) / 2;
     return out('Electrons of many hydrogen atoms are in the state n = ' + n + '. How many different spectral lines can be given out as they fall to the ground state?', num(x, a, [n, n - 1, n * (n - 1)], N, 1), ['Each pair of levels gives one line: n(n − 1) ÷ 2.', n + ' × ' + (n - 1) + ' ÷ 2 = <b>' + a + '</b>']);
+  }, function (x) {
+    var k = x.i(1, 60), a = Math.round(k * 9.31 * 100) / 100;
+    return out('The mass defect of a nucleus is ' + k / 100 + ' u. What is its binding energy? (1 u = 931 MeV)', num(x, a, [931, a * 2, a * 10], un('MeV'), 1), ['Binding energy = mass defect × 931 MeV.', k / 100 + ' × 931 = <b>' + N(a) + ' MeV</b>']);
+  }, function (x) {
+    var u, f, v; do { f = x.i(2, 12) * 5; u = f + x.i(1, 20) * 5; v = u * f / (u - f); } while (v !== Math.round(v) || v > 300 || v === u);
+    return out('An object is ' + u + ' cm in front of a concave mirror of focal length ' + f + ' cm. How far from the mirror is the image?', num(x, v, [u * f / (u + f), u - f, 2 * f], un('cm'), 5), ['1/v + 1/u = 1/f, with u = −' + u + ' cm and f = −' + f + ' cm.', 'v = −' + v + ' cm, so the image is <b>' + N(v) + ' cm</b> in front of the mirror.']);
   }];
   var MM = [['water (H₂O, molar mass 18 g/mol)', 18], ['carbon dioxide (CO₂, molar mass 44 g/mol)', 44], ['methane (CH₄, molar mass 16 g/mol)', 16], ['ammonia (NH₃, molar mass 17 g/mol)', 17], ['sodium hydroxide (NaOH, molar mass 40 g/mol)', 40], ['calcium carbonate (CaCO₃, molar mass 100 g/mol)', 100], ['glucose (C₆H₁₂O₆, molar mass 180 g/mol)', 180], ['sulphuric acid (H₂SO₄, molar mass 98 g/mol)', 98], ['oxygen (O₂, molar mass 32 g/mol)', 32], ['nitrogen (N₂, molar mass 28 g/mol)', 28]];
   G.nchem = [function (x) {
@@ -479,6 +500,9 @@
   }, function (x) {
     var h = x.i(1, 8), o = x.i(1, 6), a = Math.min(h / 2, o) * 36; while (h === 2 * o) { h = x.i(1, 8); a = Math.min(h / 2, o) * 36; }
     return out(2 * h + ' g of hydrogen is burnt with ' + 32 * o + ' g of oxygen. How much water is formed? (2H₂ + O₂ → 2H₂O)', num(x, a, [Math.max(h / 2, o) * 36, 2 * h + 32 * o, a / 2], un('g'), 18), ['Hydrogen: ' + h + ' mol. Oxygen: ' + o + ' mol. They react as 2 : 1.', (h / 2 < o ? 'Hydrogen' : 'Oxygen') + ' runs out first, so ' + a / 18 + ' mol of water is formed.', a / 18 + ' × 18 = <b>' + a + ' g</b>']);
+  }, function (x) {
+    var z = x.p([['calcium', 'CaCO₃', 40, 100], ['sulphur', 'SO₃', 32, 80], ['sulphur', 'SO₂', 32, 64], ['magnesium', 'MgO', 24, 40], ['iron', 'Fe₂O₃', 112, 160], ['nitrogen', 'NH₄NO₃', 28, 80], ['copper', 'CuO', 64, 80], ['carbon', 'CH₄', 12, 16], ['sodium', 'NaOH', 23, 40], ['carbon', 'C₆H₁₂O₆', 72, 180]]), a = 100 * z[2] / z[3];
+    return out('What percentage of ' + z[1] + ' is ' + z[0] + ', by mass? (molar mass of ' + z[1] + ' = ' + z[3] + ' g/mol; ' + z[0] + ' in one mole = ' + z[2] + ' g)', num(x, a, [100 - a, a / 2, a + 10], un('%'), 5), ['Percentage = mass of the element in one mole ÷ molar mass × 100.', z[2] + ' ÷ ' + z[3] + ' × 100 = <b>' + N(a) + '%</b>']);
   }];
   G.hmalg = [function (x) {
     var p = x.i(3, 12), q = x.i(1, Math.floor(p * p / 4)), a = p * p - 2 * q;
@@ -505,6 +529,16 @@
   }, function (x) {
     var n = x.i(2, 3), k = x.i(2, 5), d = x.i(2, 9), a = Math.pow(k, n) * d;
     return out('A is a ' + n + ' × ' + n + ' matrix with determinant ' + d + '. What is the determinant of ' + k + 'A?', num(x, a, [k * d, Math.pow(k, 5 - n) * d, Math.pow(d, n) * k]), ['Each of the ' + n + ' rows is multiplied by ' + k + '.', k + (n === 2 ? '²' : '³') + ' × ' + d + ' = <b>' + N(a) + '</b>']);
+  }, function (x) {
+    var c = x.i(5, 20), a = c + x.i(5, 30), b = c + x.i(5, 30), v = x.i(3, 25), t = a + b - c + v;
+    return out('In a group of ' + t + ' people, ' + a + ' like tea, ' + b + ' like coffee and ' + c + ' like both. How many like neither?', num(x, v, [Math.abs(t - a - b), v + c, t - a], N, 1), ['Tea or coffee = ' + a + ' + ' + b + ' − ' + c + ' = ' + (a + b - c) + '.', t + ' − ' + (a + b - c) + ' = <b>' + v + '</b>']);
+  }, function (x) {
+    var a = x.i(2, 6), b = x.i(1, 9), c = x.i(1, 5), k = x.i(1, 4), g = k * k + c, v = a * g + b, w = (a * k + b) * (a * k + b) + c;
+    return out('f(x) = ' + a + 'x + ' + b + ' and g(x) = x² + ' + c + '. What is f(g(' + k + '))?', num(x, v, [w, g * (a * k + b), v + a]), ['Work from the inside: g(' + k + ') = ' + k * k + ' + ' + c + ' = ' + g + '.', 'f(' + g + ') = ' + a + ' × ' + g + ' + ' + b + ' = <b>' + N(v) + '</b>']);
+  }, function (x) {
+    var W = x.p(['LEVEL', 'BANANA', 'APPLE', 'SCHOOL', 'BOOK', 'TOMATO', 'COFFEE', 'ASSESS', 'INDIA', 'KERALA', 'ODISHA', 'SUCCESS', 'LETTER', 'PEPPER']), c = {}, F = function (n) { return n < 2 ? 1 : n * F(n - 1); }; W.split('').forEach(function (l) { c[l] = (c[l] || 0) + 1; });
+    var r = Object.keys(c).filter(function (l) { return c[l] > 1; }), v = r.reduce(function (p, l) { return p / F(c[l]); }, F(W.length)), t = F(W.length);
+    return { q: 'In how many different ways can the letters of the word ' + W + ' be arranged?', a: N(v), w: (function () { var o = [], s = {}; s[N(v)] = 1; [t, v * 2, v / 2, v * 3, v + 60].forEach(function (z) { if (o.length < 3 && z === Math.round(z) && !s[N(z)]) { s[N(z)] = 1; o.push(N(z)); } }); return o; })(), s: ['There are ' + W.length + ' letters. ' + (r.length ? 'Divide by the factorial of each letter that repeats: ' + r.map(function (l) { return l + ' (' + c[l] + ')'; }).join(', ') + '.' : 'No letter repeats.'), W.length + '!' + r.map(function (l) { return ' ÷ ' + c[l] + '!'; }).join('') + ' = <b>' + N(v) + '</b>'] };
   }];
   G.hmcalc = [function (x) {
     var a = x.i(1, 5), b = x.i(-5, 6) || 2, c = x.i(1, 9), k = x.i(1, 4), v = 3 * a * k * k + 2 * b * k + c; while (v < 1) { b = x.i(1, 6); v = 3 * a * k * k + 2 * b * k + c; }
@@ -531,6 +565,12 @@
     var a = x.i(2, 9), b = x.i(2, 9); while (gcd(a, b) > 1) { a = x.i(2, 9); b = x.i(2, 9); }
     var s = x.b();
     return frq(x, 'What is the limit of ' + (s ? 'sin ' + a + 'x ÷ ' + b + 'x' : '(e' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[a] + 'ˣ − 1) ÷ ' + b + 'x') + ' as x goes to 0?', a, b, [[b, a], [1, b], [a, 1]], [s ? 'sin θ ÷ θ goes to 1 as θ goes to 0.' : '(e<sup>θ</sup> − 1) ÷ θ goes to 1 as θ goes to 0.', 'Here θ = ' + a + 'x, so the limit is <b>' + fr(a, b) + '</b>']);
+  }, function (x) {
+    var a = x.i(1, 6), b = x.i(1, 9), k = x.i(2, 5), v = a * k * k + b;
+    return out('dy/dx = ' + 2 * a + 'x, and y = ' + b + ' when x = 0. What is y when x = ' + k + '?', num(x, v, [a * k * k, 2 * a * k + b, 2 * a * k * k + b]), ['Integrate: y = ' + co(a, 'x²') + ' + C, and C = ' + b + '.', 'y = ' + a * k * k + ' + ' + b + ' = <b>' + v + '</b>']);
+  }, function (x) {
+    var a = x.i(1, 3), b = x.i(1, 6), t = x.i(1, 4), v = 6 * a * t + 2 * b;
+    return out('A particle moves so that s = ' + co(a, 't³') + ' + ' + co(b, 't²') + ' (s in metres, t in seconds). What is its acceleration at t = ' + t + ' s?', num(x, v, [3 * a * t * t + 2 * b * t, 6 * a * t, a * t * t * t + b * t * t], un('m/s²'), 2), ['Speed = ds/dt = ' + co(3 * a, 't²') + ' + ' + co(2 * b, 't') + '.', 'Acceleration = ' + 6 * a + 't + ' + 2 * b + ' = <b>' + v + ' m/s²</b> at t = ' + t + '.']);
   }];
   G.hmcoord = [function (x) {
     var t = x.p([[3, 4, 5], [4, 3, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15]]), a = x.i(-5, 5), b = x.i(-5, 5), s = x.b() ? 1 : -1;
@@ -558,6 +598,13 @@
   }, function (x) {
     var n = x.p([[1, 2, 2, 3], [2, 1, 2, 3], [2, 3, 6, 7], [3, 6, 2, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11]]), k = x.i(1, 9), s = x.b(), d = n[3] * k;
     return out('How far is the origin from the plane ' + co(n[0], 'x') + (s ? ' + ' : ' − ') + (n[1] === 1 ? '' : n[1]) + 'y + ' + n[2] + 'z = ' + d + '?', num(x, k, [d, k + 1, k * 2], N, 1), ['Distance = |d| ÷ √(a² + b² + c²).', d + ' ÷ √' + n[3] * n[3] + ' = ' + d + ' ÷ ' + n[3] + ' = <b>' + k + '</b>']);
+  }, function (x) {
+    var a = x.i(2, 12), b = x.i(2, 12), v = a * b / 2;
+    return out('What is the area of the triangle that the line x/' + a + ' + y/' + b + ' = 1 makes with the two axes?', num(x, v, [a * b, a + b, v / 2], N, 1), ['The line cuts the axes at (' + a + ', 0) and (0, ' + b + ').', 'Area = ½ × ' + a + ' × ' + b + ' = <b>' + N(v) + '</b>']);
+  }, function (x) {
+    var m = x.i(1, 4), n = x.i(1, 4), a, b, d, e; while (m === n) n = x.i(1, 4); a = x.i(-5, 5); b = x.i(-5, 5); do { d = x.i(-3, 3); e = x.i(-3, 3); } while (!d || !e || Math.abs(d) === Math.abs(e));
+    var P = function (p, q) { return '(' + sg(p) + ', ' + sg(q) + ')'; }, X = a + d * m, Y = b + e * m;
+    return { q: 'Which point divides the line from ' + P(a, b) + ' to ' + P(a + d * (m + n), b + e * (m + n)) + ' in the ratio ' + m + ' : ' + n + '?', a: P(X, Y), w: [P(a + d * n, b + e * n), P(X + d, Y), P(X, Y - e)], s: ['Go ' + m + '/' + (m + n) + ' of the way along the line.', 'x = ' + sg(a) + pl(d * m) + ' and y = ' + sg(b) + pl(e * m) + ', so the point is <b>' + P(X, Y) + '</b>'] };
   }];
   G.hmtrig = [function (x) {
     var t = x.p([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [8, 15, 17], [7, 24, 25]]), F = [['cos θ', t[1], t[2]], ['tan θ', t[0], t[1]], ['sec θ', t[2], t[1]], ['sin 2θ', 2 * t[0] * t[1], t[2] * t[2]], ['cosec θ', t[2], t[0]]], f = x.p(F);
@@ -584,6 +631,12 @@
   }, function (x) {
     var z = x.p([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5]]), k = x.i(1, 6), n = z[1] * z[1] * k, m = n * z[0] / z[1], v = m * (z[1] - z[0]) / z[1];
     return out('A binomial distribution has mean ' + m + ' and variance ' + v + '. What is n?', num(x, n, [m + v, m * v, n / z[1]], N, z[1]), ['Mean = np and variance = npq, so q = ' + v + ' ÷ ' + m + ' = ' + fr(v, m) + ' and p = ' + fr(z[0], z[1]) + '.', 'n = ' + m + ' ÷ ' + fr(z[0], z[1]) + ' = <b>' + n + '</b>']);
+  }, function (x) {
+    var p = x.i(2, 9), q = x.i(2, 9), A = x.i(4, 12), B = x.i(4, 12), c = x.i(1, 3), d = x.i(1, 3), X = A - c, Y = B - d, z = [p * A, p * X + q * Y, q * B], v = Math.max.apply(null, z);
+    return out('The corners of a feasible region are (0, 0), (' + A + ', 0), (' + X + ', ' + Y + ') and (0, ' + B + '). What is the greatest value of Z = ' + p + 'x + ' + q + 'y?', num(x, v, z.concat(p * A + q * B)), ['The greatest value is at a corner. Try each one.', 'Z = 0, ' + z.join(', ') + '. The greatest is <b>' + v + '</b>']);
+  }, function (x) {
+    var th = x.p([30, 60]), k = x.i(1, 9) * (th === 30 ? 3 : 1) * 5, a = th === 30 ? k / 3 : k, r = function (n) { return n + '√3 m'; };
+    return { q: 'From a point ' + k + ' m away from the foot of a tower, its top is seen at an angle of ' + th + '°. How tall is the tower?', a: r(a), w: th === 30 ? [r(k), k + ' m', r(k / 3 * 2)] : [k + ' m', r(k * 2), r(k * 3)], s: ['tan ' + th + '° = height ÷ distance, and tan ' + th + '° = ' + (th === 30 ? '1/√3' : '√3') + '.', 'Height = ' + k + (th === 30 ? ' ÷ √3' : ' × √3') + ' = <b>' + r(a) + '</b>'] };
   }];
 
   var TOPICS = [

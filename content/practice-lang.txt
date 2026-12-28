@@ -6,6 +6,135 @@
 # The first rule that fits wins, so keep the more exact sentence above the more general one.
 @q
 # Class 11–12 physics, chemistry and maths
+= There are {n} letters. No letter repeats.
+h {1} अक्षर हैं। कोई अक्षर दोहराया नहीं गया।
+m {1} अक्षरे आहेत. एकही अक्षर पुन्हा आलेले नाही.
+= A body weighs {n} N on the surface of the Earth. How much does it weigh at a height of {n}R above the surface? (R is the radius of the Earth)
+h पृथ्वी की सतह पर एक पिंड का भार {1} N है। सतह से {2}R की ऊँचाई पर उसका भार कितना होगा? (R पृथ्वी की त्रिज्या है)
+m पृथ्वीच्या पृष्ठभागावर एका वस्तूचे वजन {1} N आहे. पृष्ठभागापासून {2}R उंचीवर तिचे वजन किती असेल? (R ही पृथ्वीची त्रिज्या आहे)
+= Weight goes as 1/r², and here r = {}.
+h भार 1/r² के अनुसार बदलता है, और यहाँ r = {1}।
+m वजन 1/r² प्रमाणे बदलते, आणि इथे r = {1}.
+= A spring of spring constant {n} N/m is stretched by {n} cm. How much energy is stored in it?
+h {1} N/m स्प्रिंग नियतांक वाली स्प्रिंग {2} cm खींची जाती है। उसमें कितनी ऊर्जा जमा है?
+m {1} N/m स्प्रिंग स्थिरांक असलेली स्प्रिंग {2} cm ताणली. तिच्यात किती ऊर्जा साठली आहे?
+= Energy = ½kx², with x in metres.
+h ऊर्जा = ½kx², जहाँ x मीटर में है।
+m ऊर्जा = ½kx², येथे x मीटरमध्ये आहे.
+= The mass of a cube is measured with an error of {n}%, and its side with an error of {n}%. What is the greatest error in its density?
+h घन का द्रव्यमान {1}% त्रुटि से और उसकी भुजा {2}% त्रुटि से मापी जाती है। घनत्व में अधिकतम त्रुटि कितनी है?
+m घनाचे वस्तुमान {1}% त्रुटीने आणि त्याची बाजू {2}% त्रुटीने मोजली जाते. घनतेतील कमाल त्रुटी किती?
+= Density = mass ÷ side³, so the errors add up as mass + 3 × side.
+h घनत्व = द्रव्यमान ÷ भुजा³, इसलिए त्रुटियाँ द्रव्यमान + 3 × भुजा के रूप में जुड़ती हैं।
+m घनता = वस्तुमान ÷ बाजू³, म्हणून त्रुटींची बेरीज वस्तुमान + 3 × बाजू अशी होते.
+= How much heat changes {n} g of ice at 0 °C into water at {n} °C? (latent heat of ice = 80 cal/g; specific heat of water = 1 cal/g °C)
+h 0 °C की {1} g बर्फ़ को {2} °C के पानी में बदलने के लिए कितनी ऊष्मा चाहिए? (बर्फ़ की गुप्त ऊष्मा = 80 cal/g; पानी की विशिष्ट ऊष्मा = 1 cal/g °C)
+m 0 °C च्या {1} g बर्फाचे {2} °C च्या पाण्यात रूपांतर करायला किती उष्णता लागते? (बर्फाची अप्रकट उष्णता = 80 cal/g; पाण्याची विशिष्ट उष्णता = 1 cal/g °C)
+= First melt the ice: {}.
+h पहले बर्फ़ पिघलाएँ: {1}।
+m आधी बर्फ वितळवा: {1}.
+= Then warm the water: {}.
+h फिर पानी गरम करें: {1}।
+m मग पाणी तापवा: {1}.
+= Total = <b>{n} cal</b>
+h कुल = <b>{1} cal</b>
+m एकूण = <b>{1} cal</b>
+= A heater is marked {n} W, {n} V. What power does it take when it is joined to {n} V?
+h एक हीटर पर {1} W, {2} V लिखा है। {3} V से जोड़ने पर वह कितनी शक्ति लेगा?
+m एका हीटरवर {1} W, {2} V लिहिले आहे. {3} V ला जोडल्यास तो किती शक्ती घेईल?
+= The resistance stays the same, and P = V² ÷ R. So P goes as V².
+h प्रतिरोध वही रहता है और P = V² ÷ R। इसलिए P, V² के अनुसार बदलता है।
+m रोध तोच राहतो आणि P = V² ÷ R. म्हणून P हा V² प्रमाणे बदलतो.
+= The voltage is {} of the marked one: {}
+h वोल्टता लिखी हुई वोल्टता की {1} है: {2}
+m व्होल्टता लिहिलेल्या व्होल्टतेच्या {1} आहे: {2}
+= The mass defect of a nucleus is {n} u. What is its binding energy? (1 u = 931 MeV)
+h एक नाभिक की द्रव्यमान क्षति {1} u है। उसकी बंधन ऊर्जा कितनी है? (1 u = 931 MeV)
+m एका केंद्रकाची वस्तुमान तूट {1} u आहे. त्याची बंधनऊर्जा किती? (1 u = 931 MeV)
+= Binding energy = mass defect × 931 MeV.
+h बंधन ऊर्जा = द्रव्यमान क्षति × 931 MeV।
+m बंधनऊर्जा = वस्तुमान तूट × 931 MeV.
+= An object is {n} cm in front of a concave mirror of focal length {n} cm. How far from the mirror is the image?
+h एक वस्तु {2} cm फ़ोकस दूरी के अवतल दर्पण के सामने {1} cm दूर है। प्रतिबिंब दर्पण से कितनी दूर बनेगा?
+m एक वस्तू {2} cm नाभीय अंतराच्या अंतर्वक्र आरशासमोर {1} cm अंतरावर आहे. प्रतिमा आरशापासून किती अंतरावर असेल?
+= 1/v + 1/u = 1/f, with u = {} cm and f = {} cm.
+h 1/v + 1/u = 1/f, जहाँ u = {1} cm और f = {2} cm।
+m 1/v + 1/u = 1/f, येथे u = {1} cm आणि f = {2} cm.
+= v = {} cm, so the image is <b>{n} cm</b> in front of the mirror.
+h v = {1} cm, यानी प्रतिबिंब दर्पण के सामने <b>{2} cm</b> पर है।
+m v = {1} cm, म्हणजे प्रतिमा आरशासमोर <b>{2} cm</b> वर आहे.
+= What percentage of {} is {}, by mass? (molar mass of {} = {n} g/mol; {} in one mole = {n} g)
+h द्रव्यमान के हिसाब से {1} में {2} कितने प्रतिशत है? ({3} का मोलर द्रव्यमान = {4} g/mol; एक मोल में {5} = {6} g)
+m वस्तुमानानुसार {1} मध्ये {2} किती टक्के आहे? ({3} चे मोलर वस्तुमान = {4} g/mol; एका मोलमध्ये {5} = {6} g)
+= Percentage = mass of the element in one mole ÷ molar mass × 100.
+h प्रतिशत = एक मोल में तत्व का द्रव्यमान ÷ मोलर द्रव्यमान × 100।
+m टक्केवारी = एका मोलमधील मूलद्रव्याचे वस्तुमान ÷ मोलर वस्तुमान × 100.
+= In a group of {n} people, {n} like tea, {n} like coffee and {n} like both. How many like neither?
+h {1} लोगों के समूह में {2} को चाय, {3} को कॉफ़ी और {4} को दोनों पसंद हैं। कितनों को दोनों में से कुछ पसंद नहीं?
+m {1} लोकांच्या गटात {2} जणांना चहा, {3} जणांना कॉफी आणि {4} जणांना दोन्ही आवडतात. किती जणांना दोन्हींपैकी काहीच आवडत नाही?
+= Tea or coffee = {}.
+h चाय या कॉफ़ी = {1}।
+m चहा किंवा कॉफी = {1}.
+= f(x) = {} and g(x) = {}. What is f(g({n}))?
+h f(x) = {1} और g(x) = {2}। f(g({3})) कितना है?
+m f(x) = {1} आणि g(x) = {2}. f(g({3})) किती?
+= Work from the inside: {}.
+h अंदर से शुरू करें: {1}।
+m आतून सुरुवात करा: {1}.
+= In how many different ways can the letters of the word {} be arranged?
+h {1} शब्द के अक्षरों को कितने अलग-अलग तरीकों से सजाया जा सकता है?
+m {1} या शब्दातील अक्षरे किती वेगवेगळ्या प्रकारे मांडता येतील?
+= There are {n} letters. Divide by the factorial of each letter that repeats: {}.
+h {1} अक्षर हैं। दोहराए गए हर अक्षर के फ़ैक्टोरियल से भाग दें: {2}।
+m {1} अक्षरे आहेत. पुन्हा येणाऱ्या प्रत्येक अक्षराच्या क्रमगुणिताने भागा: {2}.
+= dy/dx = {}, and y = {n} when x = 0. What is y when x = {n}?
+h dy/dx = {1}, और x = 0 पर y = {2}। x = {3} पर y कितना है?
+m dy/dx = {1}, आणि x = 0 असताना y = {2}. x = {3} असताना y किती?
+= Integrate: y = {} + C, and C = {n}.
+h समाकलन करें: y = {1} + C, और C = {2}।
+m संकलन करा: y = {1} + C, आणि C = {2}.
+= A particle moves so that s = {} (s in metres, t in seconds). What is its acceleration at t = {n} s?
+h एक कण s = {1} के अनुसार चलता है (s मीटर में, t सेकंड में)। t = {2} s पर उसका त्वरण कितना है?
+m एक कण s = {1} प्रमाणे जातो (s मीटरमध्ये, t सेकंदांत). t = {2} s ला त्याचे त्वरण किती?
+= Speed = ds/dt = {}.
+h चाल = ds/dt = {1}।
+m चाल = ds/dt = {1}.
+= Acceleration = {} at t = {n}.
+h t = {2} पर त्वरण = {1}।
+m t = {2} ला त्वरण = {1}.
+= What is the area of the triangle that the line {} = 1 makes with the two axes?
+h रेखा {1} = 1 दोनों अक्षों के साथ जो त्रिभुज बनाती है, उसका क्षेत्रफल कितना है?
+m रेषा {1} = 1 दोन्ही अक्षांसोबत जो त्रिकोण बनवते, त्याचे क्षेत्रफळ किती?
+= The line cuts the axes at {} and {}.
+h रेखा अक्षों को {1} और {2} पर काटती है।
+m रेषा अक्षांना {1} आणि {2} येथे छेदते.
+= Which point divides the line from {} to {} in the ratio {}?
+h {1} से {2} तक की रेखा को कौन-सा बिंदु {3} के अनुपात में बाँटता है?
+m {1} पासून {2} पर्यंतच्या रेषेला कोणता बिंदू {3} या गुणोत्तरात विभागतो?
+= Go {} of the way along the line.
+h रेखा पर {1} दूरी चलें।
+m रेषेवर {1} अंतर जा.
+= x = {} and y = {}, so the point is {}
+h x = {1} और y = {2}, इसलिए बिंदु है {3}
+m x = {1} आणि y = {2}, म्हणून बिंदू आहे {3}
+= The corners of a feasible region are {} and {}. What is the greatest value of Z = {}?
+h सुसंगत क्षेत्र के कोने {1} और {2} हैं। Z = {3} का अधिकतम मान कितना है?
+m सुसंगत क्षेत्राचे कोपरे {1} आणि {2} आहेत. Z = {3} चे कमाल मूल्य किती?
+= The greatest value is at a corner. Try each one.
+h अधिकतम मान किसी कोने पर होता है। हर कोने पर जाँचें।
+m कमाल मूल्य एखाद्या कोपऱ्यावर असते. प्रत्येक कोपरा तपासा.
+= Z = {}. The greatest is {}
+h Z = {1}। सबसे बड़ा है {2}
+m Z = {1}. सर्वांत मोठे आहे {2}
+= From a point {n} m away from the foot of a tower, its top is seen at an angle of {n}°. How tall is the tower?
+h मीनार के पाद से {1} m दूर एक बिंदु से उसकी चोटी {2}° के कोण पर दिखती है। मीनार कितनी ऊँची है?
+m मनोऱ्याच्या पायथ्यापासून {1} m अंतरावरील बिंदूवरून त्याचा माथा {2}° कोनात दिसतो. मनोरा किती उंच आहे?
+= tan {n}° = height ÷ distance, and tan {n}° = {}.
+h tan {1}° = ऊँचाई ÷ दूरी, और tan {2}° = {3}।
+m tan {1}° = उंची ÷ अंतर, आणि tan {2}° = {3}.
+= Height = {}
+h ऊँचाई = {1}
+m उंची = {1}
 = α and β are the roots of {} = 0. What is α² + β²?
 h α और β, {1} = 0 के मूल हैं। α² + β² कितना है?
 m α आणि β ही {1} = 0 ची मुळे आहेत. α² + β² किती?
@@ -1473,6 +1602,12 @@ Computers | कंप्यूटर ज्ञान | संगणक ज्ञ
 Computer awareness | कंप्यूटर ज्ञान | संगणक ज्ञान
 Firsts, world bodies and sport | प्रथम, विश्व संस्थाएँ और खेल | पहिले, जागतिक संस्था आणि खेळ
 Static GK: firsts, world bodies and sport | स्टैटिक जीके: प्रथम, विश्व संस्थाएँ और खेल | स्टॅटिक जीके: पहिले, जागतिक संस्था आणि खेळ
+calcium | कैल्सियम | कॅल्शियम
+sulphur | सल्फ़र | सल्फर
+magnesium | मैग्नीशियम | मॅग्नेशियम
+iron | लोहा | लोह
+carbon | कार्बन | कार्बन
+sodium | सोडियम | सोडियम
 water | पानी | पाणी
 glass | काँच | काच
 carbon dioxide | कार्बन डाइऑक्साइड | कार्बन डायऑक्साइड
