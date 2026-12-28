@@ -639,6 +639,144 @@
     return { q: 'From a point ' + k + ' m away from the foot of a tower, its top is seen at an angle of ' + th + '°. How tall is the tower?', a: r(a), w: th === 30 ? [r(k), k + ' m', r(k / 3 * 2)] : [k + ' m', r(k * 2), r(k * 3)], s: ['tan ' + th + '° = height ÷ distance, and tan ' + th + '° = ' + (th === 30 ? '1/√3' : '√3') + '.', 'Height = ' + k + (th === 30 ? ' ÷ √3' : ' × √3') + ' = <b>' + r(a) + '</b>'] };
   }];
 
+  /* ---------- JEE level: more than one step, and questions with a drawing ---------- */
+  function fig(w, h, label, inner) { return '<svg class="fg" viewBox="0 0 ' + w + ' ' + h + '" role="img" lang="en" aria-label="' + label + '">' + inner + '</svg>'; }
+  function ln(a, b, c, d, k) { // k 'ar' = with an arrowhead
+    if (k !== 'ar') return '<path d="M' + a + ' ' + b + 'L' + c + ' ' + d + '"' + (k ? ' class="' + k + '"' : '') + '/>';
+    var l = Math.hypot(c - a, d - b), u = (c - a) / l * 8, v = (d - b) / l * 8, R = function (n) { return Math.round(n * 10) / 10; };
+    return '<path d="M' + a + ' ' + b + 'L' + c + ' ' + d + 'M' + R(c - u + v / 2) + ' ' + R(d - v - u / 2) + 'L' + c + ' ' + d + 'L' + R(c - u - v / 2) + ' ' + R(d - v + u / 2) + '"/>';
+  }
+  function tx(x, y, t) { return '<text x="' + x + '" y="' + y + '">' + t + '</text>'; }
+  function res(x, y, t, up) { return '<path class="w" d="M' + x + ' ' + y + 'h8l3-6 6 12 6-12 6 12 6-12 6 12 3-6h8"/>' + tx(x + 26, up ? y + 24 : y - 12, t); } // 52 wide
+  function axes(xl, yl) { return ln(40, 150, 250, 150, 'ar') + ln(40, 150, 40, 14, 'ar') + tx(254, 141, xl) + tx(40, 8, yl); }
+  G.jfig = [function (x) { // v-t graph
+    var a = x.i(1, 5), b = a + x.i(2, 8), c = b + x.i(1, 5), V = x.i(2, 9) * 4, v = V * ((b - a) + c) / 2, X = function (t) { return 40 + t * 190 / c; };
+    return out(fig(270, 176, 'Speed-time graph: from 0 up to ' + V + ' m/s at ' + a + ' s, level until ' + b + ' s, back to 0 at ' + c + ' s', axes('t (s)', 'v (m/s)') + '<path class="b" d="M40 150L' + X(a) + ' 50L' + X(b) + ' 50L' + X(c) + ' 150"/>' + ln(X(a), 50, X(a), 150, 'd') + ln(X(b), 50, X(b), 150, 'd') + ln(40, 50, X(a), 50, 'd') + tx(22, 54, V) + tx(X(a), 168, a) + tx(X(b), 168, b) + tx(X(c) - 4, 168, c)) + 'The graph shows the speed of a car. How far does it go in ' + c + ' s?',
+      num(x, v, [V * c, V * (b - a), V * c / 2], un('m')), ['Distance = area under the graph. Here it is a trapezium.', '½ × (' + c + ' + ' + (b - a) + ') × ' + V + ' = <b>' + N(v) + ' m</b>']);
+  }, function (x) { // R1 || R2, in series with R3
+    var a, b; do { a = x.i(2, 24); b = x.i(2, 24); } while ((a * b) % (a + b)); var p = a * b / (a + b), c = x.i(1, 15), v = p + c;
+    return out(fig(270, 120, a + ' ohm and ' + b + ' ohm in parallel, then ' + c + ' ohm in series, between A and B', ln(20, 60, 50, 60) + '<path d="M50 60V30h25M50 60v30h25M127 30h23v60h-23M150 60h30M232 60h18"/>' + res(75, 30, a + ' Ω') + res(75, 90, b + ' Ω', 1) + res(180, 60, c + ' Ω') + tx(12, 52, 'A') + tx(258, 52, 'B')) + 'What is the resistance between A and B?',
+      num(x, v, [a + b + c, p, a + b], un('Ω'), 1), ['The two in parallel: ' + a + ' × ' + b + ' ÷ ' + (a + b) + ' = ' + p + ' Ω.', 'Then in series: ' + p + ' + ' + c + ' = <b>' + v + ' Ω</b>']);
+  }, function (x) { // blocks pulled on a smooth floor
+    var m = x.i(1, 8), M = x.i(1, 8), a = x.i(1, 6), F = (m + M) * a, T = m * a; while (m === M) { M = x.i(1, 8); F = (m + M) * a; }
+    return out(fig(270, 110, 'Block of ' + m + ' kg tied by a string to a block of ' + M + ' kg, which is pulled by ' + F + ' N', ln(10, 90, 260, 90) + '<rect x="30" y="50" width="50" height="40"/><rect x="130" y="50" width="50" height="40"/>' + ln(80, 70, 130, 70) + ln(180, 70, 235, 70, 'ar') + tx(55, 75, m + ' kg') + tx(155, 75, M + ' kg') + tx(105, 62, 'T') + tx(215, 60, F + ' N')) + 'The floor is smooth. What is the tension T in the string?',
+      num(x, T, [F, M * a, F / 2], un('N'), 1), ['Both move together: a = ' + F + ' ÷ ' + (m + M) + ' = ' + a + ' m/s².', 'Only the string pulls the ' + m + ' kg block: T = ' + m + ' × ' + a + ' = <b>' + T + ' N</b>']);
+  }, function (x) { // P-V cycle
+    var P = x.i(1, 4), Q = P + x.i(1, 5), V = x.i(1, 4), W = V + x.i(1, 5), v = (Q - P) * (W - V) * 100;
+    return out(fig(270, 176, 'P-V diagram: a rectangle from ' + V + ' to ' + W + ' litre and from ' + P + ' to ' + Q + ' times 10 to the 5 pascal', axes('V (L)', 'P (10⁵ Pa)') + '<path class="b" d="M90 120V50H200V120Z"/>' + ln(40, 50, 90, 50, 'd') + ln(40, 120, 90, 120, 'd') + ln(90, 120, 90, 150, 'd') + ln(200, 120, 200, 150, 'd') + '<path class="b" d="M140 43l10 7-10 7"/>' + tx(26, 54, Q) + tx(26, 124, P) + tx(90, 168, V) + tx(200, 168, W)) + 'A gas goes once round this cycle, clockwise. How much work does it do?',
+      num(x, v, [v / 10, Q * W * 100, v * 2], un('J')), ['Work in a cycle = area inside the loop.', '(' + Q + ' − ' + P + ') × 10⁵ × (' + W + ' − ' + V + ') × 10⁻³ = <b>' + N(v) + ' J</b>']);
+  }, function (x) { // Atwood machine
+    var a = x.p([2, 2.5, 5, 6, 4, 1]), r = { 2: [3, 2], 2.5: [5, 3], 5: [3, 1], 6: [4, 1], 4: [7, 3], 1: [11, 9] }[a], k = x.i(1, a === 1 ? 2 : 4), M = r[0] * k, m = r[1] * k;
+    return out(fig(270, 170, 'A pulley with ' + M + ' kg hanging on one side and ' + m + ' kg on the other', ln(80, 14, 190, 14) + ln(135, 14, 135, 40) + '<circle cx="135" cy="52" r="24"/>' + ln(111, 52, 111, 110) + ln(159, 52, 159, 90) + '<rect x="88" y="110" width="46" height="34"/><rect x="138" y="90" width="42" height="28"/>' + tx(111, 132, M + ' kg') + tx(159, 109, m + ' kg')) + 'The pulley and the string are light and smooth. What is the acceleration of the blocks? (g = 10 m/s²)',
+      num(x, a, [10, 10 * m / M, a * 2, a + 1, a / 2], un('m/s²'), 1), ['a = (M − m)g ÷ (M + m).', '(' + M + ' − ' + m + ') × 10 ÷ ' + (M + m) + ' = <b>' + a + ' m/s²</b>']);
+  }, function (x) { // force-displacement graph
+    var d = x.i(2, 10), e = d + x.i(2, 10), F = x.i(1, 12) * 2, v = F * d + F * (e - d) / 2, X = function (t) { return 40 + t * 190 / e; };
+    return out(fig(270, 176, 'Force-displacement graph: ' + F + ' N up to ' + d + ' m, then falling to 0 at ' + e + ' m', axes('s (m)', 'F (N)') + '<path class="b" d="M40 50H' + X(d) + 'L' + X(e) + ' 150"/>' + ln(X(d), 50, X(d), 150, 'd') + tx(24, 54, F) + tx(X(d), 168, d) + tx(X(e) - 4, 168, e)) + 'The graph shows the force on a box as it moves. How much work is done in ' + e + ' m?',
+      num(x, v, [F * e, F * d, F * e / 2], un('J')), ['Work = area under the graph: a rectangle and a triangle.', F + ' × ' + d + ' + ½ × ' + (e - d) + ' × ' + F + ' = <b>' + N(v) + ' J</b>']);
+  }, function (x) { // Wheatstone bridge
+    var p = x.i(1, 6), q = x.i(1, 6), k = x.i(2, 6), R, v; while (p === q) q = x.i(1, 6); R = p * k; v = q * k; p *= 2; q *= 2;
+    return out(fig(270, 180, 'Wheatstone bridge: arms ' + p + ' and ' + q + ' ohm on top, ' + R + ' ohm and X below; the galvanometer shows zero', '<path d="M30 90L135 20L240 90L135 160Z"/>' + ln(135, 20, 135, 74) + ln(135, 106, 135, 160) + '<circle cx="135" cy="90" r="16" class="f"/>' + tx(135, 95, 'G') + tx(66, 46, p + ' Ω') + tx(206, 46, q + ' Ω') + tx(66, 144, R + ' Ω') + tx(206, 144, 'X')) + 'The galvanometer G shows no current. What is X?',
+      num(x, v, [R, p * R / q, v * 2], un('Ω'), 1), ['Balanced bridge: ' + p + ' ÷ ' + q + ' = ' + R + ' ÷ X.', 'X = ' + R + ' × ' + q + ' ÷ ' + p + ' = <b>' + v + ' Ω</b>']);
+  }, function (x) { // smooth incline
+    var m = x.i(2, 20), th = x.p([30, 37, 53]), s = { 30: .5, 37: .6, 53: .8 }[th], v = Math.round(m * 10 * s * 10) / 10;
+    return out(fig(270, 150, 'A block of ' + m + ' kg on a smooth slope of ' + th + ' degrees, held by a rope along the slope', '<path d="M20 130H250L250 40Z"/><g transform="translate(140 83) rotate(-21)"><rect x="-25" y="-36" width="50" height="34"/>' + ln(25, -19, 78, -19, 'ar') + '</g>' + tx(134, 70, m + ' kg') + tx(62, 126, th + '°') + tx(200, 34, 'F')) + 'The slope is smooth. What force F along the slope just holds the block? (g = 10 m/s²' + (th === 30 ? '' : ', sin ' + th + '° = ' + s) + ')',
+      num(x, v, [m * 10, Math.round(m * 10 * (s === .5 ? .8 : 1.4 - s) * 10) / 10, v / 2], un('N'), 5), ['F = mg sin θ.', m + ' × 10 × ' + s + ' = <b>' + N(v) + ' N</b>']);
+  }, function (x) { // capacitors: series pair in parallel with one
+    var a, b; do { a = x.i(2, 24); b = x.i(2, 24); } while ((a * b) % (a + b)); var p = a * b / (a + b), c = x.i(1, 12), v = p + c, cap = function (X, y, t) { return ln(X - 4, y - 11, X - 4, y + 11, 'w') + ln(X + 4, y - 11, X + 4, y + 11, 'w') + tx(X, y - 17, t); };
+    return out(fig(270, 150, a + ' and ' + b + ' microfarad in series; this pair is in parallel with ' + c + ' microfarad', '<path d="M15 80H45V45H91M99 45H171M179 45H225V80H255M45 80V120H131M139 120H225V80"/>' + cap(95, 45, a + ' μF') + cap(175, 45, b + ' μF') + cap(135, 120, c + ' μF') + tx(12, 72, 'A') + tx(258, 72, 'B')) + 'What is the capacitance between A and B?',
+      num(x, v, [a + b + c, p, Math.abs(a + b - c)], un('μF'), 1), ['The two in series: ' + a + ' × ' + b + ' ÷ ' + (a + b) + ' = ' + p + ' μF.', 'Then in parallel: ' + p + ' + ' + c + ' = <b>' + v + ' μF</b>']);
+  }];
+  G.jphy = [function (x) { // ballistic block
+    var m = x.p([10, 20, 25, 40, 50]), V = x.p([1, 2, 3, 4, 5]), M = x.p([.99, 1.98, 2.975, 1.96, 1.95]), t = m / 1000 + M, u = V * t / (m / 1000), k = 0; while ((u !== Math.round(u) || u > 1000) && k++ < 300) { m = x.p([10, 20, 25, 40, 50]); M = x.p([1000, 2000, 3000]) - m; M = M / 1000; t = m / 1000 + M; u = Math.round(V * t / (m / 1000) * 1e6) / 1e6; V = x.p([1, 2, 3, 4, 5]); }
+    u = Math.round(V * t / (m / 1000)); M = Math.round((t - m / 1000) * 1000) / 1000; var h = V * V / 20 * 100;
+    return out('A bullet of ' + m + ' g moving at ' + N(u) + ' m/s sticks in a hanging block of ' + M + ' kg. How high does the block rise? (g = 10 m/s²)', num(x, h, [h * 2, h / 2, V * 10], un('cm')), ['Momentum: ' + m / 1000 + ' × ' + N(u) + ' = ' + N(t) + ' × V, so V = ' + V + ' m/s.', 'Energy after the hit: h = V² ÷ 2g = ' + V * V + ' ÷ 20 m = <b>' + N(h) + ' cm</b>']);
+  }, function (x) { // rough incline
+    var z = x.p([[.25, 4, 2], [.5, 2, 1]]), k = x.i(1, 6), s = z[2] * k * k, v = z[1] === 4 ? 4 * k : 2 * k;
+    return out('A block slides from rest down a slope of 37°. The coefficient of friction is ' + z[0] + '. What is its speed after ' + s + ' m? (g = 10 m/s², sin 37° = 0.6, cos 37° = 0.8)', num(x, v, [v * 2, v / 2, v + 3], un('m/s'), 1), ['a = g(sin θ − μ cos θ) = 10 × (0.6 − ' + z[0] + ' × 0.8) = ' + z[1] + ' m/s².', 'v² = 2as = 2 × ' + z[1] + ' × ' + s + ' = ' + v * v + ', so v = <b>' + v + ' m/s</b>']);
+  }, function (x) { // table and hanging block with friction
+    var M, m, u, a, T, k = 0; do { M = x.i(1, 9); m = x.i(1, 9); u = x.p([.1, .2, .3, .4, .5]); a = 10 * (m - u * M) / (m + M); } while ((a < .5 || Math.abs(a * 2 - Math.round(a * 2)) > 1e-9) && k++ < 900); if (k > 899) { M = 4; m = 6; u = .5; } a = Math.round(20 * (m - u * M) / (m + M)) / 2; T = Math.round(m * (10 - a) * 10) / 10;
+    return out('A block of ' + M + ' kg on a table (coefficient of friction ' + u + ') is joined by a string over a smooth pulley to a hanging block of ' + m + ' kg. What is the tension in the string? (g = 10 m/s²)', num(x, T, [m * 10, Math.round(M * a * 10) / 10, Math.round(u * M * 10 * 10) / 10, T + 5], un('N'), 2), ['a = (mg − μMg) ÷ (M + m) = (' + m * 10 + ' − ' + Math.round(u * M * 100) / 10 + ') ÷ ' + (M + m) + ' = ' + a + ' m/s².', 'For the hanging block: T = ' + m + ' × (10 − ' + a + ') = <b>' + N(T) + ' N</b>']);
+  }, function (x) { // sharing of charge: heat lost
+    var a = x.i(1, 6), b = x.i(1, 6), k = x.i(1, 4), V, h; while (gcd(a, b) > 1) b = x.i(1, 6); V = 20 * k; var A = a * (a + b), B = b * (a + b); h = A * B / (A + B) * V * V / 2 / 1000;
+    return out('A capacitor of ' + A + ' μF is charged to ' + V + ' V. It is then taken off the battery and joined to an uncharged capacitor of ' + B + ' μF. How much energy is lost as heat?', num(x, h, [A * V * V / 2000, h * 2, h / 2], un('mJ'), h % 1 ? .1 : 1), ['Energy lost = ½ × C₁C₂ ÷ (C₁ + C₂) × V².', '½ × ' + a * b * (a + b) + ' × 10⁻⁶ × ' + N(V * V) + ' J = <b>' + N(h) + ' mJ</b>']);
+  }, function (x) { // adiabatic
+    var mono = x.b(), k = x.i(1, 9), r = mono ? x.p([8, 27]) : 32, d = mono ? Math.round(Math.pow(r, 2 / 3)) : 4, T = 100 * k * d, v = 100 * k;
+    return out('A ' + (mono ? 'monatomic (γ = 5/3)' : 'diatomic (γ = 7/5)') + ' ideal gas at ' + N(T) + ' K expands adiabatically to ' + r + ' times its volume. What is its temperature now?', num(x, v, [T / r, T, T / 2], un('K')), ['TV^(γ − 1) is constant, and γ − 1 = ' + (mono ? '2/3' : '2/5') + '.', r + '^(' + (mono ? '2/3' : '2/5') + ') = ' + d + ', so T = ' + N(T) + ' ÷ ' + d + ' = <b>' + N(v) + ' K</b>']);
+  }, function (x) { // two cells in parallel
+    var a, b, E, F, v; do { a = x.i(1, 4); b = x.i(1, 4); E = x.i(2, 12); F = x.i(2, 12); v = (E * b + F * a) / (a + b); } while (v !== Math.round(v) || E === F);
+    return out('A cell of ' + E + ' V with internal resistance ' + a + ' Ω and a cell of ' + F + ' V with internal resistance ' + b + ' Ω are joined in parallel, positive ends together. What is the EMF of the pair?', num(x, v, [E + F, Math.abs(E - F), (E + F) / 2], un('V'), 1), ['E = (E₁r₂ + E₂r₁) ÷ (r₁ + r₂).', '(' + E * b + ' + ' + F * a + ') ÷ ' + (a + b) + ' = <b>' + v + ' V</b>']);
+  }, function (x) { // rolling sphere
+    var n = x.i(2, 20), h = Math.round(7 * n * n) / 100;
+    return out('A solid sphere rolls down from a height of ' + h + ' m without slipping, starting from rest. What is its speed at the bottom? (g = 10 m/s²)', num(x, n, [Math.round(n * 1.18), n * 2, n / 2], un('m/s'), 1), ['mgh = ½mv² + ½Iω² = (7/10)mv², because I = (2/5)mr².', 'v² = 10gh ÷ 7 = ' + n * n + ', so v = <b>' + n + ' m/s</b>']);
+  }, function (x) { // nuclear: energy per reaction in terms of BE per nucleon
+    var A = x.p([200, 220, 236, 240]), a = x.p([7.5, 7.6, 7.4]), b = x.p([8.4, 8.5, 8.6]), v = Math.round(A * (b - a) * 10) / 10;
+    return out('A nucleus of mass number ' + A + ' has a binding energy of ' + a + ' MeV per nucleon. It splits into two nuclei with ' + b + ' MeV per nucleon. How much energy comes out?', num(x, v, [Math.round((b - a) * 10) / 10, v / 2, Math.round(A * a)], un('MeV'), 10), ['Energy = increase in the total binding energy.', A + ' × (' + b + ' − ' + a + ') = <b>' + N(v) + ' MeV</b>']);
+  }];
+  var SUPN = function (n) { return String(n).split('').map(function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]; }).join(''); };
+  G.jche = [function (x) { // Nernst
+    var n = 2, E = x.p([['Zn', 'Cu', 1.1], ['Ni', 'Cu', .59], ['Fe', 'Cu', .78], ['Zn', 'Ni', .51], ['Zn', 'Fe', .32]]), k = x.i(1, 3), up = x.b(), v = Math.round((E[2] - (up ? 1 : -1) * .03 * k) * 100) / 100;
+    var c = up ? ['1', String(Math.pow(10, -k).toFixed(k))] : [String(Math.pow(10, -k).toFixed(k)), '1'];
+    return out('The cell ' + E[0] + ' | ' + E[0] + '²⁺ (' + c[0] + ' M) || ' + E[1] + '²⁺ (' + c[1] + ' M) | ' + E[1] + ' has E° = ' + E[2] + ' V. What is its EMF? (2.303RT/F = 0.06 V)', num(x, v, [E[2], Math.round((2 * E[2] - v) * 100) / 100, Math.round((E[2] - (up ? 1 : -1) * .06 * k) * 100) / 100], un('V'), .02), ['E = E° − (0.06 ÷ 2) log ([' + E[0] + '²⁺] ÷ [' + E[1] + '²⁺]).', E[2] + (up ? ' − ' : ' + ') + '0.03 × ' + k + ' = <b>' + N(v) + ' V</b>']);
+  }, function (x) { // mixing acid and base
+    var p = x.i(1, 2), ac = x.b(), V = x.p([50, 100, 200, 250]), M = x.p([.1, .2, .3, .4, .5]), d = 2 * Math.pow(10, -p), a = Math.round((M + d) * 1000) / 1000, v = ac ? p : 14 - p;
+    return out('Equal volumes of ' + (ac ? a : M) + ' M HCl and ' + (ac ? M : a) + ' M NaOH are mixed. What is the pH of the mixture at 25 °C?', num(x, v, [14 - v, 7, v + (ac ? 2 : -2)], N, 1), ['Left over: (' + a + ' − ' + M + ') ÷ 2 = ' + Math.pow(10, -p).toFixed(p) + ' M of ' + (ac ? 'H⁺' : 'OH⁻') + '.', (ac ? 'pH = −log [H⁺]' : 'pOH = ' + p + ', and pH = 14 − ' + p) + ' = <b>' + v + '</b>']);
+  }, function (x) { // weak acid
+    var a = x.i(4, 9), c = x.i(1, 3), v = (a + c) / 2;
+    return out('A weak acid has K<sub>a</sub> = 1 × 10⁻' + SUPN(a) + '. What is the pH of its ' + Math.pow(10, -c).toFixed(c) + ' M solution?', num(x, v, [a + c, a, c, Math.abs(a - c) / 2, v + 1], N, .5), ['[H⁺] = √(K<sub>a</sub> × c) = √(10⁻' + SUPN(a) + ' × 10⁻' + SUPN(c) + ').', 'pH = (' + a + ' + ' + c + ') ÷ 2 = <b>' + v + '</b>']);
+  }, function (x) { // common ion
+    var z = x.p([['AgCl', 10, 'NaCl'], ['AgBr', 13, 'KBr'], ['AgI', 16, 'KI'], ['BaSO₄', 10, 'Na₂SO₄']]), c = x.i(1, 3), e = z[1] - c, f = function (n) { return '10⁻' + SUPN(n) + ' M'; };
+    return { q: 'K<sub>sp</sub> of ' + z[0] + ' is 1 × 10⁻' + SUPN(z[1]) + '. What is its solubility in ' + Math.pow(10, -c).toFixed(c) + ' M ' + z[2] + '?', a: f(e), w: [f(z[1]), f(z[1] + c), f(e - 2)], s: ['The common ion is already ' + Math.pow(10, -c).toFixed(c) + ' M.', 's = K<sub>sp</sub> ÷ 10⁻' + SUPN(c) + ' = <b>' + f(e) + '</b>'] };
+  }, function (x) { // enthalpy of combustion
+    var z = x.p([['methane, CH₄', -75, 1, 2], ['ethane, C₂H₆', -85, 2, 3], ['ethene, C₂H₄', 52, 2, 2], ['ethyne, C₂H₂', 227, 2, 1], ['propane, C₃H₈', -104, 3, 4], ['benzene, C₆H₆', 49, 6, 3], ['methanol, CH₃OH', -239, 1, 2], ['ethanol, C₂H₅OH', -278, 2, 3]]), v = 393 * z[2] + 286 * z[3] + z[1];
+    return out('ΔH<sub>f</sub> of CO₂ is −393 kJ/mol, of H₂O (liquid) is −286 kJ/mol and of ' + z[0] + ' is ' + (z[1] > 0 ? '+' : '−') + Math.abs(z[1]) + ' kJ/mol. How much heat is given out when 1 mole of it burns completely?', num(x, v, [393 * z[2] + 286 * z[3], v - 2 * z[1], 393 + 286], un('kJ'), 50), ['One mole gives ' + z[2] + ' CO₂ and ' + z[3] + ' H₂O.', 'ΔH = products − reactants, so the heat given out is ' + z[2] + ' × 393 + ' + z[3] + ' × 286' + (z[1] > 0 ? ' + ' : ' − ') + Math.abs(z[1]) + ' = <b>' + N(v) + ' kJ</b>']);
+  }, function (x) { // van 't Hoff
+    var z = x.p([['NaCl', 2], ['KCl', 2], ['CaCl₂', 3], ['K₂SO₄', 3], ['AlCl₃', 4]]), m = x.p([.1, .2, .25, .5, 1]), v = Math.round(z[1] * 1.86 * m * 1000) / 1000, k = 0; while (Math.abs(v * 100 - Math.round(v * 100)) > 1e-9 && k++ < 50) { m = x.p([.5, 1]); v = Math.round(z[1] * 1.86 * m * 1000) / 1000; }
+    return out('A ' + m + ' molal solution of ' + z[0] + ' in water breaks up fully into ions. By how much does its freezing point fall? (K<sub>f</sub> = 1.86 K kg/mol)', num(x, v, [1.86 * m, v * 2, v / 2, v + 1.86], un('K'), .1), ['Each unit of ' + z[0] + ' gives i = ' + z[1] + ' ions.', 'Fall = i × K<sub>f</sub> × m = ' + z[1] + ' × 1.86 × ' + m + ' = <b>' + N(v) + ' K</b>']);
+  }, function (x) { // current and time
+    var z = x.p([['silver', 'Ag⁺', 108, 1], ['copper', 'Cu²⁺', 64, 2], ['aluminium', 'Al³⁺', 27, 3], ['gold', 'Au³⁺', 197, 3]]), I = x.p([9.65, 19.3, 4.825, 1.93]), f = x.p([.1, .2, .3, .5, .6]), t = Math.round(f * 96500 / I), v = Math.round(z[2] * f / z[3] * 100) / 100;
+    return out('A current of ' + I + ' A is passed for ' + N(t) + ' s through a solution of ' + z[1] + '. How many grams of ' + z[0] + ' are deposited? (atomic mass ' + z[2] + ')', num(x, v, [Math.round(z[2] * f * 100) / 100, v * 2, v / 2, v + 3, v + 5], un('g'), v % 1 ? .1 : 1), ['Charge = ' + I + ' × ' + N(t) + ' = ' + N(f * 96500) + ' C = ' + f + ' faraday.', 'Mass = ' + z[2] + ' ÷ ' + z[3] + ' × ' + f + ' = <b>' + N(v) + ' g</b>']);
+  }, function (x) { // Kc of HI
+    var z = x.p([[1, 2, 4], [4, 5, 64], [3, 5, 9], [3, 4, 36], [2, 3, 16]]), a = z[1] * x.i(1, 5), h = 2 * a * z[0] / z[1];
+    return out(a + ' mol of H₂ and ' + a + ' mol of I₂ are heated in a closed vessel. At equilibrium there are ' + h + ' mol of HI. What is K<sub>c</sub> for H₂ + I₂ ⇌ 2HI?', num(x, z[2], [Math.sqrt(z[2]), z[2] * 2, z[2] + 1], N, 1), ['HI: ' + h + ', so H₂ and I₂ left: ' + a + ' − ' + h / 2 + ' = ' + (a - h / 2) + ' mol each.', 'K<sub>c</sub> = [HI]² ÷ ([H₂][I₂]) = ' + h + '² ÷ ' + (a - h / 2) + '² = <b>' + z[2] + '</b>']);
+  }, function (x) { // doubling rate
+    var n = x.i(2, 7), t = x.i(1, 4) * 10, v = Math.pow(2, n);
+    return out('The rate of a reaction doubles for every rise of 10 °C. How many times as fast is it at ' + (t + 10 * n) + ' °C as at ' + t + ' °C?', num(x, v, [2 * n, v / 2, v * 2]), ['The rise is ' + 10 * n + ' °C, which is ' + n + ' steps of 10 °C.', '2' + SUPN(n) + ' = <b>' + v + '</b>']);
+  }];
+  G.jmat = [function (x) { // Cayley-Hamilton
+    var a = x.i(1, 7), b = x.i(1, 6), c = x.i(1, 6), d = x.i(1, 7), t = a + d, D = a * d - b * c, k = 0; while (t - D < 1 && k++ < 99) { a = x.i(1, 7); b = x.i(1, 6); c = x.i(1, 6); d = x.i(1, 7); t = a + d; D = a * d - b * c; } var v = t - D;
+    return out('A is the matrix with rows (' + a + ', ' + b + ') and (' + c + ', ' + d + '), and A² = pA + qI. What is p + q?', num(x, v, [t + D, t, Math.abs(D)], N, 1), ['Every 2 × 2 matrix satisfies A² − (trace)A + (determinant)I = 0.', 'p = ' + t + ' and q = ' + sg(-D) + ', so p + q = <b>' + v + '</b>']);
+  }, function (x) { // sum r(r+1)
+    var n = x.i(4, 30), v = n * (n + 1) * (n + 2) / 3;
+    return out('What is 1·2 + 2·3 + 3·4 + … + ' + n + '·' + (n + 1) + '?', num(x, v, [v * 3, n * (n + 1) / 2, n * (n + 1) * (2 * n + 1) / 6]), ['The sum of r(r + 1) from 1 to n is n(n + 1)(n + 2) ÷ 3.', n + ' × ' + (n + 1) + ' × ' + (n + 2) + ' ÷ 3 = <b>' + N(v) + '</b>']);
+  }, function (x) { // no two women together
+    var m = x.i(3, 5), w = x.i(2, 3), F = function (n) { return n < 2 ? 1 : n * F(n - 1); }, P = F(m + 1) / F(m + 1 - w), v = F(m) * P;
+    return out('In how many ways can ' + m + ' men and ' + w + ' women stand in a row so that no two women are together?', num(x, v, [F(m + w), F(m) * F(w), v / 2]), ['First the men: ' + m + '! = ' + F(m) + ' ways. They leave ' + (m + 1) + ' gaps.', 'The women take ' + w + ' of the gaps in order: ' + P + ' ways. ' + F(m) + ' × ' + P + ' = <b>' + N(v) + '</b>']);
+  }, function (x) { // greatest integer
+    var n = x.i(3, 20), v = n * (n - 1) / 2;
+    return out('[x] is the greatest integer not more than x. What is the integral of [x] from x = 0 to x = ' + n + '?', num(x, v, [n * n / 2, n * (n + 1) / 2, v + n * 2], N, 1), ['Between r and r + 1, [x] = r. So the integral is 0 + 1 + 2 + … + ' + (n - 1) + '.', n - 1 + ' × ' + n + ' ÷ 2 = <b>' + v + '</b>']);
+  }, function (x) { // |x - a|
+    var a = x.i(1, 8), b = a + x.i(1, 8), v = (a * a + (b - a) * (b - a)) / 2;
+    return out('What is the integral of |x − ' + a + '| from x = 0 to x = ' + b + '?', num(x, v, [Math.abs(b * b / 2 - a * b), a * a + (b - a) * (b - a), b * b / 2], N, 1), ['The graph makes two triangles with the x-axis, of base ' + a + ' and ' + (b - a) + '.', '½ × ' + a + '² + ½ × ' + (b - a) + '² = <b>' + N(v) + '</b>']);
+  }, function (x) { // chord
+    var t = x.p([[3, 4, 5], [4, 3, 5], [5, 12, 13], [12, 5, 13], [6, 8, 10], [8, 6, 10], [8, 15, 17]]), l = x.p([[3, 4, 5], [4, 3, 5]]), c = t[0] * l[2], v = 2 * t[1];
+    return out('How long is the chord that the circle x² + y² = ' + t[2] * t[2] + ' cuts on the line ' + l[0] + 'x + ' + l[1] + 'y = ' + c + '?', num(x, v, [t[1], 2 * t[0], 2 * t[2]], N, 2), ['The line is ' + c + ' ÷ 5 = ' + t[0] + ' from the centre, and the radius is ' + t[2] + '.', 'Chord = 2√(' + t[2] + '² − ' + t[0] + '²) = <b>' + v + '</b>']);
+  }, function (x) { // box product
+    var m, d; do { m = [0, 1, 2].map(function () { return [x.i(-3, 4) || 1, x.i(-3, 4) || 2, x.i(-3, 4) || 1]; }); d = m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); } while (Math.abs(d) < 3 || Math.abs(d) > 60); var v = Math.abs(d), s = function (l) { return co(l[0], 'i') + pl(l[1], 'j') + pl(l[2], 'k'); };
+    return out('What is the volume of the parallelepiped whose sides are ' + s(m[0]) + ', ' + s(m[1]) + ' and ' + s(m[2]) + '?', num(x, v, [v * 2, v + 2, v / 2], N, 1), ['Volume = |a · (b × c)|, which is the determinant of the three rows.', 'The determinant is ' + sg(d) + ', so the volume is <b>' + v + '</b>']);
+  }, function (x) { // binomial probability
+    var n = x.i(3, 7), k = x.i(1, n - 1), c = C(n, k);
+    return frq(x, 'A fair coin is tossed ' + n + ' times. What is the probability of exactly ' + k + (k === 1 ? ' head?' : ' heads?'), c, Math.pow(2, n), [[k, n], [1, Math.pow(2, n)], [c, 2 * n], [1, 2]], ['There are 2' + SUPN(n) + ' = ' + Math.pow(2, n) + ' equally likely results, and C(' + n + ', ' + k + ') = ' + c + ' of them fit.', c + ' ÷ ' + Math.pow(2, n) + ' = <b>' + fr(c, Math.pow(2, n)) + '</b>']);
+  }, function (x) { // rectangle in ellipse
+    var a = x.i(3, 12), b = x.i(2, a - 1), v = 2 * a * b;
+    return out('What is the largest area of a rectangle that fits inside the ellipse x²/' + a * a + ' + y²/' + b * b + ' = 1?', num(x, v, [a * b, 4 * a * b, a * a + b * b], N, 2), ['Take a corner at (' + a + ' cos θ, ' + b + ' sin θ). The area is 4 × ' + a + ' × ' + b + ' sin θ cos θ = ' + v + ' sin 2θ.', 'sin 2θ is at most 1, so the largest area is <b>' + v + '</b>']);
+  }, function (x) { // a sin + b cos + c
+    var t = x.p([[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [7, 24, 25], [9, 12, 15]]), c = x.i(1, 12), v = t[2] + c;
+    return out('What is the greatest value of ' + t[0] + ' sin x + ' + t[1] + ' cos x + ' + c + '?', num(x, v, [t[0] + t[1] + c, t[2], t[1] + c], N, 1), ['a sin x + b cos x is at most √(a² + b²) = √(' + t[0] + '² + ' + t[1] + '²) = ' + t[2] + '.', t[2] + ' + ' + c + ' = <b>' + v + '</b>']);
+  }, function (x) { // tangent to a parabola
+    var m = x.i(1, 5), c = x.i(1, 8), a = m * c;
+    return out('The line y = ' + co(m, 'x') + ' + c touches the parabola y² = ' + 4 * a + 'x. What is c?', num(x, c, [a, a * m, c + m], N, 1), ['For y² = 4ax, the line y = mx + c is a tangent when c = a ÷ m.', 'a = ' + a + ', so c = ' + a + ' ÷ ' + m + ' = <b>' + c + '</b>']);
+  }];
+
   var TOPICS = [
     ['percent', 'maths', 'Percentage', ['x% of n = x × n ÷ 100. To do it fast: 10% is the number with one zero less, 5% is half of that.', '% change = change ÷ <b>old value</b> × 100.', 'A rise of a% and then b% is a + b + ab/100 (use minus for a fall).']],
     ['profit', 'maths', 'Profit, loss and discount', ['Profit % and loss % are always on the <b>cost price</b>. Discount % is on the <b>marked price</b>.', 'Selling price = cost × (100 + profit%) ÷ 100.', 'Cost = selling price × 100 ÷ (100 + profit%).']],
@@ -670,7 +808,11 @@
     ['hmalg', 'sci', 'Higher maths: algebra', ['For x² − px + q = 0, the roots add up to p and multiply to q.', 'Order matters: permutations. Order does not matter: combinations.', 'det(kA) = kⁿ det A for an n × n matrix.']],
     ['hmcalc', 'sci', 'Higher maths: calculus', ['The derivative is the slope. It is 0 at a maximum or a minimum.', 'Area between two curves = integral of (upper − lower).', 'sin θ ÷ θ goes to 1 as θ goes to 0.']],
     ['hmcoord', 'sci', 'Higher maths: coordinates and vectors', ['Distance of a point from a line = |ax + by + c| ÷ √(a² + b²).', 'a · b = |a||b| cos θ and |a × b| = |a||b| sin θ.', 'Ellipse: c² = a² − b². Hyperbola: c² = a² + b².']],
-    ['hmtrig', 'sci', 'Higher maths: trigonometry and probability', ['sin²θ + cos²θ = 1, and sec²θ − tan²θ = 1.', 'For independent events, P(A and B) = P(A) × P(B).', 'Bayes: take 10,000 cases and count. It is quicker than the formula.']]
+    ['hmtrig', 'sci', 'Higher maths: trigonometry and probability', ['sin²θ + cos²θ = 1, and sec²θ − tan²θ = 1.', 'For independent events, P(A and B) = P(A) × P(B).', 'Bayes: take 10,000 cases and count. It is quicker than the formula.']],
+    ['jphy', 'sci', 'JEE level: physics', ['Split the problem into steps: first momentum or force, then energy.', 'Momentum is conserved while things stick together. Energy is conserved after that.', 'Draw the forces before you write any equation.']],
+    ['jche', 'sci', 'JEE level: chemistry', ['Nernst: E = E° − (0.06/n) log (products ÷ reactants) at 25 °C.', 'Weak acid: [H⁺] = √(K<sub>a</sub> × c).', 'For salts, multiply by i, the number of ions.']],
+    ['jmat', 'sci', 'JEE level: maths', ['A² − (trace)A + (determinant)I = 0 for every 2 × 2 matrix.', 'y = mx + c touches y² = 4ax when c = a/m.', 'a sin x + b cos x lies between −√(a² + b²) and √(a² + b²).']],
+    ['jfig', 'sci', 'Questions with diagrams and graphs', ['Area under a speed-time graph = distance.', 'Area under a force-displacement graph = work.', 'In a circuit, find the pairs that are plainly in series or in parallel first.']]
   ].map(function (t) { return { k: t[0], sec: t[1], n: t[2], tips: t[3] }; });
 
   // ids: "<topic>:<seed>" for made questions, "b:<n>" for the written bank (set with VVGen.bank)

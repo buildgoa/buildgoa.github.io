@@ -6,6 +6,234 @@
 # The first rule that fits wins, so keep the more exact sentence above the more general one.
 @q
 # Class 11–12 physics, chemistry and maths
+= The graph shows the speed of a car. How far does it go in {n} s?
+h ग्राफ़ में एक कार की चाल दिखाई गई है। वह {1} s में कितनी दूर जाती है?
+m आलेखात एका कारचा वेग दाखवला आहे. ती {1} s मध्ये किती अंतर जाते?
+= Distance = area under the graph. Here it is a trapezium.
+h दूरी = ग्राफ़ के नीचे का क्षेत्रफल। यहाँ यह समलंब है।
+m अंतर = आलेखाखालचे क्षेत्रफळ. इथे तो समलंब आहे.
+= What is the resistance between A and B?
+h A और B के बीच प्रतिरोध कितना है?
+m A आणि B मधला रोध किती आहे?
+= The two in parallel: {} = {n} Ω.
+h समांतर क्रम वाले दोनों: {1} = {2} Ω।
+m समांतर जोडणीतले दोन्ही: {1} = {2} Ω.
+= The floor is smooth. What is the tension T in the string?
+h फ़र्श चिकना है। डोरी में तनाव T कितना है?
+m फरशी गुळगुळीत आहे. दोरीतला ताण T किती आहे?
+= Both move together: {}
+h दोनों साथ चलते हैं: {1}
+m दोन्ही एकत्र सरकतात: {1}
+= Only the string pulls the {n} kg block: T = {}
+h {1} kg के गुटके को केवल डोरी खींचती है: T = {2}
+m {1} kg च्या ठोकळ्याला फक्त दोरी ओढते: T = {2}
+= A gas goes once round this cycle, clockwise. How much work does it do?
+h एक गैस इस चक्र को घड़ी की दिशा में एक बार पूरा करती है। वह कितना कार्य करती है?
+m एक वायू हे चक्र घड्याळाच्या दिशेने एकदा पूर्ण करतो. तो किती कार्य करतो?
+= Work in a cycle = area inside the loop.
+h चक्र में किया गया कार्य = घेरे के अंदर का क्षेत्रफल।
+m चक्रातले कार्य = वेढ्याच्या आतले क्षेत्रफळ.
+= The pulley and the string are light and smooth. What is the acceleration of the blocks? (g = 10 m/s²)
+h घिरनी और डोरी हल्की और चिकनी हैं। गुटकों का त्वरण कितना है? (g = 10 m/s²)
+m कप्पी आणि दोरी हलक्या आणि गुळगुळीत आहेत. ठोकळ्यांचे त्वरण किती आहे? (g = 10 m/s²)
+= The graph shows the force on a box as it moves. How much work is done in {n} m?
+h ग्राफ़ में चलते हुए डिब्बे पर लगने वाला बल दिखाया गया है। {1} m में कितना कार्य होता है?
+m आलेखात सरकणाऱ्या खोक्यावरचे बल दाखवले आहे. {1} m मध्ये किती कार्य होते?
+= The galvanometer G shows no current. What is X?
+h गैल्वेनोमीटर G में कोई धारा नहीं दिखती। X कितना है?
+m गॅल्व्हॅनोमीटर G मध्ये प्रवाह दिसत नाही. X किती आहे?
+= Balanced bridge: {}
+h संतुलित सेतु: {1}
+m संतुलित सेतू: {1}
+= The slope is smooth. What force F along the slope just holds the block? (g = 10 m/s²{})
+h ढाल चिकनी है। ढाल की दिशा में कितना बल F गुटके को बस रोके रखेगा? (g = 10 m/s²{1})
+m उतार गुळगुळीत आहे. उताराच्या दिशेने किती बल F ठोकळ्याला फक्त धरून ठेवेल? (g = 10 m/s²{1})
+= The slope is smooth. What force F along the slope just holds the block? (g = 10 m/s²)
+h ढाल चिकनी है। ढाल की दिशा में कितना बल F गुटके को बस रोके रखेगा? (g = 10 m/s²)
+m उतार गुळगुळीत आहे. उताराच्या दिशेने किती बल F ठोकळ्याला फक्त धरून ठेवेल? (g = 10 m/s²)
+= What is the capacitance between A and B?
+h A और B के बीच धारिता कितनी है?
+m A आणि B मधली धारिता किती आहे?
+= The two in series: {} = {n} μF.
+h श्रेणी क्रम वाले दोनों: {1} = {2} μF।
+m एकसर जोडणीतले दोन्ही: {1} = {2} μF.
+= A bullet of {n} g moving at {n} m/s sticks in a hanging block of {n} kg. How high does the block rise? (g = 10 m/s²)
+h {1} g की गोली {2} m/s से चलकर {3} kg के लटके हुए गुटके में धँस जाती है। गुटका कितना ऊपर उठता है? (g = 10 m/s²)
+m {1} g ची गोळी {2} m/s वेगाने येऊन {3} kg च्या लटकत्या ठोकळ्यात रुतते. ठोकळा किती वर जातो? (g = 10 m/s²)
+= Momentum: {} = {} × V, so V = {n} m/s.
+h संवेग: {1} = {2} × V, इसलिए V = {3} m/s।
+m संवेग: {1} = {2} × V, म्हणून V = {3} m/s.
+= Energy after the hit: {}
+h टक्कर के बाद की ऊर्जा: {1}
+m टक्करीनंतरची ऊर्जा: {1}
+= A block slides from rest down a slope of 37°. The coefficient of friction is {n}. What is its speed after {n} m? (g = 10 m/s², sin 37° = 0.6, cos 37° = 0.8)
+h एक गुटका विराम से 37° की ढाल पर नीचे फिसलता है। घर्षण गुणांक {1} है। {2} m के बाद उसकी चाल कितनी है? (g = 10 m/s², sin 37° = 0.6, cos 37° = 0.8)
+m एक ठोकळा स्थिर स्थितीतून 37° च्या उतारावरून खाली घसरतो. घर्षण गुणांक {1} आहे. {2} m नंतर त्याचा वेग किती आहे? (g = 10 m/s², sin 37° = 0.6, cos 37° = 0.8)
+= A block of {n} kg on a table (coefficient of friction {n}) is joined by a string over a smooth pulley to a hanging block of {n} kg. What is the tension in the string? (g = 10 m/s²)
+h मेज़ पर रखा {1} kg का गुटका (घर्षण गुणांक {2}) चिकनी घिरनी से गुज़रती डोरी से {3} kg के लटके हुए गुटके से जुड़ा है। डोरी में तनाव कितना है? (g = 10 m/s²)
+m टेबलावरचा {1} kg चा ठोकळा (घर्षण गुणांक {2}) गुळगुळीत कप्पीवरून जाणाऱ्या दोरीने {3} kg च्या लटकत्या ठोकळ्याला जोडला आहे. दोरीतला ताण किती आहे? (g = 10 m/s²)
+= For the hanging block: {}
+h लटके हुए गुटके के लिए: {1}
+m लटकत्या ठोकळ्यासाठी: {1}
+= A capacitor of {n} μF is charged to {n} V. It is then taken off the battery and joined to an uncharged capacitor of {n} μF. How much energy is lost as heat?
+h {1} μF का संधारित्र {2} V तक आवेशित किया जाता है। फिर उसे बैटरी से हटाकर {3} μF के अनावेशित संधारित्र से जोड़ा जाता है। कितनी ऊर्जा ऊष्मा के रूप में खोती है?
+m {1} μF चा धारित्र {2} V पर्यंत प्रभारित केला. मग तो बॅटरीपासून काढून {3} μF च्या अप्रभारित धारित्राला जोडला. किती ऊर्जा उष्णतेच्या रूपात जाते?
+= A monatomic (γ = 5/3) ideal gas at {n} K expands adiabatically to {n} times its volume. What is its temperature now?
+h एक एकपरमाणुक (γ = 5/3) आदर्श गैस {1} K पर है और रुद्धोष्म प्रसार से अपने आयतन की {2} गुनी हो जाती है। अब उसका ताप कितना है?
+m एक एकअणुक (γ = 5/3) आदर्श वायू {1} K वर आहे आणि उष्मारोधी प्रसरणाने त्याचे आकारमान {2} पट होते. आता त्याचे तापमान किती आहे?
+= A diatomic (γ = 7/5) ideal gas at {n} K expands adiabatically to {n} times its volume. What is its temperature now?
+h एक द्विपरमाणुक (γ = 7/5) आदर्श गैस {1} K पर है और रुद्धोष्म प्रसार से अपने आयतन की {2} गुनी हो जाती है। अब उसका ताप कितना है?
+m एक द्विअणुक (γ = 7/5) आदर्श वायू {1} K वर आहे आणि उष्मारोधी प्रसरणाने त्याचे आकारमान {2} पट होते. आता त्याचे तापमान किती आहे?
+= TV^(γ − 1) is constant, and {}
+h TV^(γ − 1) अचर है, और {1}
+m TV^(γ − 1) स्थिर असते, आणि {1}
+= A cell of {n} V with internal resistance {n} Ω and a cell of {n} V with internal resistance {n} Ω are joined in parallel, positive ends together. What is the EMF of the pair?
+h {1} V का सेल (आंतरिक प्रतिरोध {2} Ω) और {3} V का सेल (आंतरिक प्रतिरोध {4} Ω) समांतर क्रम में जुड़े हैं, धन सिरे एक साथ। इस जोड़े का EMF कितना है?
+m {1} V चा घट (अंतर्गत रोध {2} Ω) आणि {3} V चा घट (अंतर्गत रोध {4} Ω) समांतर जोडले आहेत, धन टोके एकत्र. या जोडीचे EMF किती आहे?
+= A solid sphere rolls down from a height of {n} m without slipping, starting from rest. What is its speed at the bottom? (g = 10 m/s²)
+h एक ठोस गोला विराम से चलकर {1} m की ऊँचाई से बिना फिसले लुढ़कता है। नीचे पहुँचने पर उसकी चाल कितनी है? (g = 10 m/s²)
+m एक भरीव गोल स्थिर स्थितीतून {1} m उंचीवरून न घसरता गडगडत येतो. तळाशी त्याचा वेग किती आहे? (g = 10 m/s²)
+= mgh = ½mv² + ½Iω² = (7/10)mv², because I = (2/5)mr².
+h mgh = ½mv² + ½Iω² = (7/10)mv², क्योंकि I = (2/5)mr²।
+m mgh = ½mv² + ½Iω² = (7/10)mv², कारण I = (2/5)mr².
+= A nucleus of mass number {n} has a binding energy of {n} MeV per nucleon. It splits into two nuclei with {n} MeV per nucleon. How much energy comes out?
+h द्रव्यमान संख्या {1} वाले नाभिक की बंधन ऊर्जा {2} MeV प्रति न्यूक्लियॉन है। वह टूटकर ऐसे दो नाभिक बनाता है जिनकी बंधन ऊर्जा {3} MeV प्रति न्यूक्लियॉन है। कितनी ऊर्जा निकलती है?
+m वस्तुमानांक {1} असलेल्या केंद्रकाची बंधन ऊर्जा दर न्यूक्लिऑन {2} MeV आहे. ते फुटून दोन केंद्रके होतात, ज्यांची बंधन ऊर्जा दर न्यूक्लिऑन {3} MeV आहे. किती ऊर्जा बाहेर पडते?
+= Energy = increase in the total binding energy.
+h ऊर्जा = कुल बंधन ऊर्जा में बढ़ोतरी।
+m ऊर्जा = एकूण बंधन ऊर्जेतली वाढ.
+= The cell {} has E° = {n} V. What is its EMF? (2.303RT/F = 0.06 V)
+h सेल {1} का E° = {2} V है। इसका EMF कितना है? (2.303RT/F = 0.06 V)
+m घट {1} चा E° = {2} V आहे. त्याचे EMF किती आहे? (2.303RT/F = 0.06 V)
+= Equal volumes of {n} M HCl and {n} M NaOH are mixed. What is the pH of the mixture at 25 °C?
+h {1} M HCl और {2} M NaOH के बराबर आयतन मिलाए जाते हैं। 25 °C पर मिश्रण का pH कितना है?
+m {1} M HCl आणि {2} M NaOH यांची समान आकारमाने मिसळली. 25 °C ला मिश्रणाचा pH किती आहे?
+= Left over: {} of H⁺.
+h बचा हुआ H⁺: {1}।
+m उरलेले H⁺: {1}.
+= Left over: {} of OH⁻.
+h बचा हुआ OH⁻: {1}।
+m उरलेले OH⁻: {1}.
+= pOH = {n}, and pH = {}
+h pOH = {1}, और pH = {2}
+m pOH = {1}, आणि pH = {2}
+= A weak acid has K<sub>a</sub> = {}. What is the pH of its {n} M solution?
+h एक दुर्बल अम्ल का K<sub>a</sub> = {1} है। उसके {2} M विलयन का pH कितना है?
+m एका सौम्य आम्लाचा K<sub>a</sub> = {1} आहे. त्याच्या {2} M द्रावणाचा pH किती आहे?
+= K<sub>sp</sub> of {} is {}. What is its solubility in {n} M {}?
+h {1} का K<sub>sp</sub> {2} है। {3} M {4} में उसकी विलेयता कितनी है?
+m {1} चा K<sub>sp</sub> {2} आहे. {3} M {4} मध्ये त्याची विद्राव्यता किती आहे?
+= The common ion is already {n} M.
+h सम आयन पहले से {1} M है।
+m समान आयन आधीच {1} M आहे.
+= ΔH<sub>f</sub> of CO₂ is {} kJ/mol, of H₂O (liquid) is {} kJ/mol and of {}, {} is {} kJ/mol. How much heat is given out when 1 mole of it burns completely?
+h CO₂ का ΔH<sub>f</sub> {1} kJ/mol, H₂O (द्रव) का {2} kJ/mol और {3} ({4}) का {5} kJ/mol है। इसका 1 मोल पूरा जलने पर कितनी ऊष्मा निकलती है?
+m CO₂ चा ΔH<sub>f</sub> {1} kJ/mol, H₂O (द्रव) चा {2} kJ/mol आणि {3} ({4}) चा {5} kJ/mol आहे. त्याचा 1 मोल पूर्ण जळल्यावर किती उष्णता बाहेर पडते?
+= One mole gives {n} CO₂ and {n} H₂O.
+h एक मोल से {1} CO₂ और {2} H₂O बनते हैं।
+m एका मोलपासून {1} CO₂ आणि {2} H₂O तयार होतात.
+= ΔH = products − reactants, so the heat given out is {}
+h ΔH = उत्पाद − अभिकारक, इसलिए निकली ऊष्मा = {1}
+m ΔH = उत्पादिते − अभिक्रियाकारके, म्हणून बाहेर पडलेली उष्णता = {1}
+= A {n} molal solution of {} in water breaks up fully into ions. By how much does its freezing point fall? (K<sub>f</sub> = 1.86 K kg/mol)
+h {2} का पानी में {1} मोलल विलयन पूरी तरह आयनों में टूट जाता है। उसका हिमांक कितना घटता है? (K<sub>f</sub> = 1.86 K kg/mol)
+m {2} चे पाण्यातले {1} मोलल द्रावण पूर्णपणे आयनांत विभागते. त्याचा गोठणबिंदू किती कमी होतो? (K<sub>f</sub> = 1.86 K kg/mol)
+= Each unit of {} gives i = {n} ions.
+h {1} की हर इकाई से i = {2} आयन मिलते हैं।
+m {1} च्या प्रत्येक एककापासून i = {2} आयन मिळतात.
+= A current of {n} A is passed for {n} s through a solution of {}. How many grams of {} are deposited? (atomic mass {n})
+h {3} के विलयन में {1} A की धारा {2} s तक बहाई जाती है। कितने ग्राम {4} जमा होता है? (परमाणु द्रव्यमान {5})
+m {3} च्या द्रावणातून {1} A चा प्रवाह {2} s सोडला. किती ग्रॅम {4} जमा होते? (अणुवस्तुमान {5})
+= Charge = {} C = {n} faraday.
+h आवेश = {1} C = {2} फैराडे।
+m प्रभार = {1} C = {2} फॅराडे.
+= {n} mol of H₂ and {n} mol of I₂ are heated in a closed vessel. At equilibrium there are {n} mol of HI. What is K<sub>c</sub> for H₂ + I₂ ⇌ 2HI?
+h एक बंद पात्र में {1} mol H₂ और {2} mol I₂ गरम किए जाते हैं। साम्य पर {3} mol HI है। H₂ + I₂ ⇌ 2HI के लिए K<sub>c</sub> कितना है?
+m एका बंद भांड्यात {1} mol H₂ आणि {2} mol I₂ तापवले. समतोलाला {3} mol HI आहे. H₂ + I₂ ⇌ 2HI साठी K<sub>c</sub> किती आहे?
+= HI: {n}, so H₂ and I₂ left: {} mol each.
+h HI: {1}, इसलिए बचे H₂ और I₂: {2} mol प्रत्येक।
+m HI: {1}, म्हणून उरलेले H₂ आणि I₂: प्रत्येकी {2} mol.
+= The rate of a reaction doubles for every rise of 10 °C. How many times as fast is it at {n} °C as at {n} °C?
+h एक अभिक्रिया की दर हर 10 °C बढ़ने पर दुगुनी हो जाती है। {2} °C की तुलना में {1} °C पर वह कितने गुना तेज़ है?
+m एका अभिक्रियेचा दर दर 10 °C वाढीला दुप्पट होतो. {2} °C च्या तुलनेत {1} °C ला ती किती पट वेगवान आहे?
+= The rise is {n} °C, which is {n} steps of 10 °C.
+h बढ़ोतरी {1} °C है, यानी 10 °C के {2} चरण।
+m वाढ {1} °C आहे, म्हणजे 10 °C चे {2} टप्पे.
+= [x] is the greatest integer not more than x. What is the integral of [x] from x = 0 to x = {n}?
+h [x] वह सबसे बड़ा पूर्णांक है जो x से ज़्यादा नहीं है। x = 0 से x = {1} तक [x] का समाकलन कितना है?
+m [x] म्हणजे x पेक्षा जास्त नसलेला सर्वांत मोठा पूर्णांक. x = 0 ते x = {1} पर्यंत [x] चे संकलन किती आहे?
+= Between r and r + 1, [x] = r. So the integral is {}
+h r और r + 1 के बीच [x] = r है। इसलिए समाकलन = {1}
+m r आणि r + 1 च्या मध्ये [x] = r. म्हणून संकलन = {1}
+= What is the greatest value of {n} sin x + {n} cos x + {n}?
+h {1} sin x + {2} cos x + {3} का सबसे बड़ा मान कितना है?
+m {1} sin x + {2} cos x + {3} ची सर्वांत मोठी किंमत किती आहे?
+= a sin x + b cos x is at most {}
+h a sin x + b cos x ज़्यादा से ज़्यादा {1}
+m a sin x + b cos x जास्तीत जास्त {1}
+= In how many ways can {n} men and {n} women stand in a row so that no two women are together?
+h {1} पुरुष और {2} महिलाएँ एक पंक्ति में कितने तरीकों से खड़े हो सकते हैं ताकि कोई भी दो महिलाएँ साथ न हों?
+m {1} पुरुष आणि {2} स्त्रिया एका रांगेत किती प्रकारे उभे राहू शकतात, म्हणजे कोणत्याही दोन स्त्रिया शेजारी नसतील?
+= First the men: {n}! = {n} ways. They leave {n} gaps.
+h पहले पुरुष: {1}! = {2} तरीके। उनसे {3} खाली जगहें बनती हैं।
+m आधी पुरुष: {1}! = {2} प्रकार. त्यांच्यामुळे {3} मोकळ्या जागा होतात.
+= The women take {n} of the gaps in order: {n} ways. {}
+h महिलाएँ इनमें से {1} जगहें क्रम से लेती हैं: {2} तरीके। {3}
+m स्त्रिया यांतल्या {1} जागा क्रमाने घेतात: {2} प्रकार. {3}
+= What is the largest area of a rectangle that fits inside the ellipse {}?
+h दीर्घवृत्त {1} के अंदर समाने वाले आयत का सबसे बड़ा क्षेत्रफल कितना है?
+m लंबवर्तुळ {1} च्या आत बसणाऱ्या आयताचे सर्वांत मोठे क्षेत्रफळ किती आहे?
+= Take a corner at ({}). The area is {}
+h एक कोना ({1}) पर लें। क्षेत्रफल = {2}
+m एक कोपरा ({1}) येथे घ्या. क्षेत्रफळ = {2}
+= sin 2θ is at most 1, so the largest area is {}
+h sin 2θ ज़्यादा से ज़्यादा 1 है, इसलिए सबसे बड़ा क्षेत्रफल = {1}
+m sin 2θ जास्तीत जास्त 1 असते, म्हणून सर्वांत मोठे क्षेत्रफळ = {1}
+= A fair coin is tossed {n} times. What is the probability of exactly {n} head{s}?
+h एक निष्पक्ष सिक्का {1} बार उछाला जाता है। ठीक {2} चित आने की प्रायिकता कितनी है?
+m एक निःपक्ष नाणे {1} वेळा उडवले. नेमके {2} छाप येण्याची संभाव्यता किती आहे?
+= There are {} = {n} equally likely results, and C({}) = {n} of them fit.
+h कुल {1} = {2} समान संभावना वाले नतीजे हैं, और उनमें से C({3}) = {4} सही बैठते हैं।
+m एकूण {1} = {2} समान शक्यतेचे निकाल आहेत, आणि त्यांतले C({3}) = {4} जुळतात.
+= What is the integral of |x − {n}| from x = 0 to x = {n}?
+h x = 0 से x = {2} तक |x − {1}| का समाकलन कितना है?
+m x = 0 ते x = {2} पर्यंत |x − {1}| चे संकलन किती आहे?
+= The graph makes two triangles with the x-axis, of base {n} and {n}.
+h ग्राफ़ x-अक्ष के साथ दो त्रिभुज बनाता है, जिनके आधार {1} और {2} हैं।
+m आलेख x-अक्षासोबत दोन त्रिकोण करतो, त्यांचे पाये {1} आणि {2} आहेत.
+= A is the matrix with rows ({}) and ({}), and A² = pA + qI. What is p + q?
+h A वह आव्यूह है जिसकी पंक्तियाँ ({1}) और ({2}) हैं, और A² = pA + qI। p + q कितना है?
+m A ही सारणी आहे, जिच्या ओळी ({1}) आणि ({2}) आहेत, आणि A² = pA + qI. p + q किती आहे?
+= Every 2 × 2 matrix satisfies A² − (trace)A + (determinant)I = 0.
+h हर 2 × 2 आव्यूह के लिए A² − (अनुरेख)A + (सारणिक)I = 0 होता है।
+m प्रत्येक 2 × 2 सारणीसाठी A² − (विकर्णाची बेरीज)A + (निश्चयक)I = 0 असते.
+= p = {n} and q = {}, so p + q = {}
+h p = {1} और q = {2}, इसलिए p + q = {3}
+m p = {1} आणि q = {2}, म्हणून p + q = {3}
+= What is the volume of the parallelepiped whose sides are {}, {} and {}?
+h उस समांतर षट्फलक का आयतन कितना है जिसकी भुजाएँ {1}, {2} और {3} हैं?
+m {1}, {2} आणि {3} या बाजू असलेल्या समांतर षट्फलकाचे घनफळ किती आहे?
+= Volume = |a · (b × c)|, which is the determinant of the three rows.
+h आयतन = |a · (b × c)|, यानी तीनों पंक्तियों का सारणिक।
+m घनफळ = |a · (b × c)|, म्हणजे तिन्ही ओळींचा निश्चयक.
+= The determinant is {}, so the volume is {}
+h सारणिक {1} है, इसलिए आयतन = {2}
+m निश्चयक {1} आहे, म्हणून घनफळ = {2}
+= How long is the chord that the circle {} cuts on the line {}?
+h वृत्त {1} रेखा {2} पर जो जीवा काटता है, वह कितनी लंबी है?
+m वर्तुळ {1} रेषा {2} वर जी जीवा कापते, ती किती लांब आहे?
+= The line is {} from the centre, and the radius is {n}.
+h रेखा केंद्र से {1} दूर है, और त्रिज्या {2} है।
+m रेषा केंद्रापासून {1} अंतरावर आहे, आणि त्रिज्या {2} आहे.
+= For y² = 4ax, the line y = mx + c is a tangent when c = a ÷ m.
+h y² = 4ax के लिए रेखा y = mx + c स्पर्शरेखा होती है जब c = a ÷ m।
+m y² = 4ax साठी रेषा y = mx + c स्पर्शिका असते, जेव्हा c = a ÷ m.
+= What is {}·{} + {}·{} + {}·{} + … + {}·{}?
+h {1}·{2} + {3}·{4} + {5}·{6} + … + {7}·{8} कितना है?
+m {1}·{2} + {3}·{4} + {5}·{6} + … + {7}·{8} किती आहे?
+= The sum of r(r + 1) from 1 to n is n(n + 1)(n + 2) ÷ 3.
+h 1 से n तक r(r + 1) का योग n(n + 1)(n + 2) ÷ 3 होता है।
+m 1 ते n पर्यंत r(r + 1) ची बेरीज n(n + 1)(n + 2) ÷ 3 असते.
 = There are {n} letters. No letter repeats.
 h {1} अक्षर हैं। कोई अक्षर दोहराया नहीं गया।
 m {1} अक्षरे आहेत. एकही अक्षर पुन्हा आलेले नाही.
@@ -1340,6 +1568,39 @@ m एकूण = {1}.
 h {1} = <b>{2} मिनट</b>
 m {1} = <b>{2} मिनिटे</b>
 
+= Then in series: {}
+h फिर श्रेणी क्रम में: {1}
+m मग एकसर जोडणीत: {1}
+= Work = area under the graph: a rectangle and a triangle.
+h कार्य = ग्राफ़ के नीचे का क्षेत्रफल: एक आयत और एक त्रिभुज।
+m कार्य = आलेखाखालचे क्षेत्रफळ: एक आयत आणि एक त्रिकोण.
+= Then in parallel: {}
+h फिर समांतर क्रम में: {1}
+m मग समांतर जोडणीत: {1}
+= v² = {}, so v = {}
+h v² = {1}, इसलिए v = {2}
+m v² = {1}, म्हणून v = {2}
+= Energy lost = {}
+h खोई हुई ऊर्जा = {1}
+m गेलेली ऊर्जा = {1}
+= {}^(2/{n}) = {n}, so T = {}
+h {1}^(2/{2}) = {3}, इसलिए T = {4}
+m {1}^(2/{2}) = {3}, म्हणून T = {4}
+= Fall = {}
+h कमी = {1}
+m घट = {1}
+= Chord = {}
+h जीवा = {1}
+m जीवा = {1}
+= The line {} touches the parabola {}. What is c?
+h रेखा {1} परवलय {2} को छूती है। c कितना है?
+m रेषा {1} परवलय {2} ला स्पर्श करते. c किती आहे?
+= a = {n}, so c = {}
+h a = {1}, इसलिए c = {2}
+m a = {1}, म्हणून c = {2}
+= Mass = {}
+h द्रव्यमान = {1}
+m वस्तुमान = {1}
 @w
 # word | Hindi | Marathi
 Asha | आशा | आशा
@@ -1584,6 +1845,7 @@ Madhya Pradesh general knowledge | मध्य प्रदेश सामा�
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:
+Diagram: | चित्र: | आकृती:
 Grammar | अंग्रेज़ी व्याकरण | इंग्रजी व्याकरण
 English grammar | अंग्रेज़ी व्याकरण | इंग्रजी व्याकरण
 Synonyms | समानार्थी शब्द (Synonyms) | समानार्थी शब्द (Synonyms)
@@ -1627,7 +1889,19 @@ silver | चाँदी | चांदी
 copper | ताँबा | तांबे
 aluminium | ऐलुमिनियम | ॲल्युमिनियम
 zinc | ज़िंक | जस्त
-
+ethane | एथेन | इथेन
+ethene | एथीन | इथिन
+ethyne | एथाइन | इथाइन
+propane | प्रोपेन | प्रोपेन
+benzene | बेंज़ीन | बेंझिन
+methanol | मेथेनॉल | मिथेनॉल
+ethanol | एथेनॉल | इथेनॉल
+gold | सोना | सोने
+aluminium | ऐलुमिनियम | ॲल्युमिनियम
+JEE level: physics | JEE स्तर: भौतिकी | JEE स्तर: भौतिकशास्त्र
+JEE level: chemistry | JEE स्तर: रसायन | JEE स्तर: रसायनशास्त्र
+JEE level: maths | JEE स्तर: गणित | JEE स्तर: गणित
+Questions with diagrams and graphs | चित्र और ग्राफ़ वाले प्रश्न | आकृती आणि आलेखांचे प्रश्न
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -1902,6 +2176,42 @@ m वार दर 7 दिवसांनी पुन्हा येतो, �
 = A leap year has 29 days in February.
 h लीप वर्ष में फ़रवरी 29 दिन की होती है।
 m लीप वर्षात फेब्रुवारीत 29 दिवस असतात.
+= Split the problem into steps: first momentum or force, then energy.
+h सवाल को चरणों में बाँटें: पहले संवेग या बल, फिर ऊर्जा।
+m उदाहरण टप्प्यांत विभागा: आधी संवेग किंवा बल, मग ऊर्जा.
+= Momentum is conserved while things stick together. Energy is conserved after that.
+h चिपकते समय संवेग सुरक्षित रहता है। उसके बाद ऊर्जा सुरक्षित रहती है।
+m चिकटताना संवेग कायम राहतो. त्यानंतर ऊर्जा कायम राहते.
+= Draw the forces before you write any equation.
+h कोई भी समीकरण लिखने से पहले बलों का चित्र बनाएँ।
+m कोणतेही समीकरण लिहिण्याआधी बलांची आकृती काढा.
+= Nernst: E = E° − (0.06/n) log (products ÷ reactants) at 25 °C.
+h नर्न्स्ट: 25 °C पर E = E° − (0.06/n) log (उत्पाद ÷ अभिकारक)।
+m नर्न्स्ट: 25 °C ला E = E° − (0.06/n) log (उत्पादिते ÷ अभिक्रियाकारके).
+= Weak acid: [H⁺] = √(K<sub>a</sub> × c).
+h दुर्बल अम्ल: [H⁺] = √(K<sub>a</sub> × c)।
+m सौम्य आम्ल: [H⁺] = √(K<sub>a</sub> × c).
+= For salts, multiply by i, the number of ions.
+h लवणों के लिए i से गुणा करें, यानी आयनों की संख्या से।
+m क्षारांसाठी i ने गुणा, म्हणजे आयनांच्या संख्येने.
+= A² − (trace)A + (determinant)I = 0 for every 2 × 2 matrix.
+h हर 2 × 2 आव्यूह के लिए A² − (अनुरेख)A + (सारणिक)I = 0।
+m प्रत्येक 2 × 2 सारणीसाठी A² − (विकर्णाची बेरीज)A + (निश्चयक)I = 0.
+= y = mx + c touches y² = 4ax when c = a/m.
+h y = mx + c, y² = 4ax को तब छूती है जब c = a/m।
+m c = a/m असेल तेव्हा y = mx + c ही रेषा y² = 4ax ला स्पर्श करते.
+= a sin x + b cos x lies between −√(a² + b²) and √(a² + b²).
+h a sin x + b cos x का मान −√(a² + b²) और √(a² + b²) के बीच रहता है।
+m a sin x + b cos x ची किंमत −√(a² + b²) आणि √(a² + b²) यांच्या मध्ये असते.
+= Area under a speed-time graph = distance.
+h चाल-समय ग्राफ़ के नीचे का क्षेत्रफल = दूरी।
+m वेग-काल आलेखाखालचे क्षेत्रफळ = अंतर.
+= Area under a force-displacement graph = work.
+h बल-विस्थापन ग्राफ़ के नीचे का क्षेत्रफल = कार्य।
+m बल-विस्थापन आलेखाखालचे क्षेत्रफळ = कार्य.
+= In a circuit, find the pairs that are plainly in series or in parallel first.
+h परिपथ में पहले वे जोड़े खोजें जो साफ़ तौर पर श्रेणी या समांतर क्रम में हों।
+m परिपथात आधी अशा जोड्या शोधा ज्या स्पष्टपणे एकसर किंवा समांतर जोडणीत आहेत.
 @ui
 = Read the passage
 h गद्यांश पढ़ें

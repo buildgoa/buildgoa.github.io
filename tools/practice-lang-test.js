@@ -4,9 +4,9 @@
 const G = require('../js/practice-gen.js'), make = require('../js/practice-tr.js'), fs = require('fs');
 const B = JSON.parse(fs.readFileSync(__dirname + '/../data/practice-bank.json', 'utf8')); G.bank(B);
 const N = +process.argv[2] || 1500, ORD = { 'पहला': 1, 'दूसरा': 2, 'तीसरा': 3, 'चौथा': 4, 'छठा': 6, 'पहिला': 1, 'दुसरा': 2, 'तिसरा': 3 };
-const strip = s => s.replace(/<sup>/g, '^').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ');
+const strip = s => s.replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<sup>/g, '^').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ');
 const nums = (s, plain) => { s = strip(s); if (!plain) Object.keys(ORD).forEach(k => { s = s.split(k + ' ').join(ORD[k] + ' ').replace(new RegExp(k + '$'), ORD[k]); }); return (s.match(/\d[\d,]*(\.\d+)?/g) || []).map(x => x.replace(/,$/, '')).sort().join(' '); };
-const okLatin = /^([A-Z]{1,5}|[a-z]|ab|pH|pOH|Au|Ag|Go|Gd|HCF|LCM|cm|mm|nm|kg|mol|atm|kJ|mL|eV|rad|Hz|mJ|hc|Wb|sin|cos|tan|sec|cosec|det|log|ut|at|mg|mgh|np|npq|mv|dA|dt|dr|gx|fy|ax|by|na|HCl|NaOH|Na|CO|Zn|Ni|Cu|Fe|Al|XL|XC|kx|cal|MeV|dy|dx|SO|MgO|CuO|FeO|O|LEVEL|BANANA|APPLE|SCHOOL|TOMATO|COFFEE|ASSESS|KERALA|ODISHA|SUCCESS|LETTER|PEPPER|CaCO|Ca|CH|combination|impedance|EMF|IR|gh|bi|ds|αβ)$/;
+const okLatin = /^(Mg|as|mr|sp|AgCl|AgBr|AgI|KBr|KCl|NaCl|AlCl|CaCl|BaSO|mx|pA|qI|trace|cot|MeV|[A-Z]{1,5}|[a-z]|ab|pH|pOH|Au|Ag|Go|Gd|HCF|LCM|cm|mm|nm|kg|mol|atm|kJ|mL|eV|rad|Hz|mJ|hc|Wb|sin|cos|tan|sec|cosec|det|log|ut|at|mg|mgh|np|npq|mv|dA|dt|dr|gx|fy|ax|by|na|HCl|NaOH|Na|CO|Zn|Ni|Cu|Fe|Al|XL|XC|kx|cal|MeV|dy|dx|SO|MgO|CuO|FeO|O|LEVEL|BANANA|APPLE|SCHOOL|TOMATO|COFFEE|ASSESS|KERALA|ODISHA|SUCCESS|LETTER|PEPPER|CaCO|Ca|CH|combination|impedance|EMF|IR|gh|bi|ds|αβ)$/;
 const ENT = /ENTL = '([^']*)'/.exec(fs.readFileSync(__dirname + '/../js/practice.js', 'utf8'))[1], SCI = /SCIL = '([^']*)'/.exec(fs.readFileSync(__dirname + '/../js/practice.js', 'utf8'))[1]; // languages the science section is ready in
 let bad = 0, total = 0; const seen = {};
 for (const L of ['hi', 'mr']) {

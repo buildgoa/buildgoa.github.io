@@ -131,9 +131,9 @@
    "तुम्ही निवडलेल्या विषयांचे पेपर"
   ],
   "scideep": [
-   "the longer and harder problems of the real paper",
-   "असली पेपर के लंबे और कठिन सवाल",
-   "खऱ्या पेपरमधील लांब आणि कठीण उदाहरणे"
+   "the hardest problems of the real paper: we have some, not all kinds",
+   "असली पेपर के सबसे कठिन सवाल: कुछ हैं, हर तरह के नहीं",
+   "खऱ्या पेपरमधली सर्वांत कठीण उदाहरणे: काही आहेत, सर्व प्रकारची नाहीत"
   ],
   "sciall": [
    "every chapter of the syllabus: we cover the most common ones",
@@ -390,59 +390,59 @@
    "g": "stategk gsdeep ownlang"
   },
   "jee-main": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
    "k": "jee",
-   "g": "scideep sciall figq"
+   "g": "sciall scideep"
   },
   "jee-advanced": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
-   "g": "scideep sciall figq"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall scideep"
   },
   "neet-ug": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2 jfig*2",
    "k": "neet",
-   "g": "sciall figq"
+   "g": "sciall"
   },
   "mht-cet": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
    "k": "cetm",
-   "g": "sciall figq"
+   "g": "sciall"
   },
   "kcet": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
-   "g": "sciall figq"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall"
   },
   "comedk": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
    "k": "comedk",
-   "g": "sciall figq"
+   "g": "sciall"
   },
   "bitsat": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english reasoning",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english reasoning jphy*2 jche*2 jmat*3 jfig*2",
    "k": "bitsat",
-   "g": "scideep sciall figq"
+   "g": "sciall scideep"
   },
   "viteee": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english",
-   "g": "sciall figq"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall"
   },
   "gujcet": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
-   "g": "sciall figq"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jfig*2",
+   "g": "sciall"
   },
   "wbjee": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
-   "g": "scideep sciall figq"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall scideep"
   },
   "ap-eapcet": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
    "k": "eapcet",
-   "g": "sciall figq"
+   "g": "sciall"
   },
   "tg-eapcet": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jfig*2",
    "k": "eapcet",
-   "g": "sciall figq"
+   "g": "sciall"
   },
   "cat": {
    "t": "maths*3 reasoning*2 english",
