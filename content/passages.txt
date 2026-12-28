@@ -343,3 +343,33 @@ An employer must pay for a wrong done by an employee in the course of the employ
 The employer is not liable when the employee goes off on a journey of his own that has nothing to do with the work. A small turn from the usual road, such as stopping for tea, does not count as a journey of his own.
 
 For an independent contractor the rule is different. If I hire a taxi to go to the station, I tell the driver where to go but not how to drive. He is not my employee, and I do not pay for his mistakes. The test is control: who has the right to say not only what is to be done, but also how?
+%% g1 | readlog | prose | Helmets and accidents
+A town made helmets compulsory for people on two-wheelers. In the next year, the number of head injuries treated at the town’s hospital fell by a third. The mayor said that the rule had saved lives and asked nearby towns to copy it.
+
+A doctor at the same hospital was more careful. She pointed out that a new flyover had opened in the same year, and that most trucks now stayed out of the town. The total number of accidents, with and without helmets, had also come down. “Helmets do protect the head,” she said. “That has been shown in many places. But if you ask how much of our fall came from the helmets, I cannot tell you from these numbers alone.”
+
+The mayor replied that people wanted clear answers. The doctor said that a clear answer to the wrong question was not of much use to the next town.
+%% g2 | readlog | prose | The library that closed on Sunday
+The city library is open from Monday to Saturday. A group of readers has asked for it to stay open on Sunday too. Their reason is simple. Those who work or study all week can come only on a Sunday. Today, they say, the library serves best those who need it least: people who are free on weekdays.
+
+The library board does not agree. It has counted the visitors on Saturday, the day when most working people are free, and found that Saturday is not busier than Wednesday. If working people wanted the library, the board says, they would already fill it on Saturday. Opening on Sunday would cost more and bring in nobody new.
+
+The readers answer that Saturday is a working day for shop staff, drivers and many students in coaching classes.
+%% g3 | readlog | prose | Should homework go?
+Some schools have stopped giving homework to children below the age of ten. They point to studies which found that, at this age, children who do more homework do not score higher than those who do less. The hours saved, they say, can go to play, sleep and stories, and each of these is known to help a child learn.
+
+Those who want to keep homework do not question the studies. They say that marks are not the only purpose of homework. A small daily task teaches a child to sit down, begin and finish without being told. That habit may not show in this year’s marks. It shows at fifteen.
+
+What is missing, as both sides admit, is a study that follows the same children from eight to fifteen.
+%% g4 | readlog | prose | The price of a free bus
+When a city made its buses free, the number of passengers doubled in six months. Supporters called it a success, since the aim had been to take cars off the road.
+
+A survey told a more mixed story. Of the new passengers, only one in ten had earlier travelled by car. Most had earlier walked or cycled. The roads carried nearly as many cars as before. The buses, however, were now so full in the morning that some people with cars, who had tried the bus in the first month, had gone back to driving.
+
+The planners drew a lesson. People do not leave their cars because a bus is cheap. They leave them when the bus is quick, regular and not too full. The money spent on free tickets, they now say, would have done more if it had been spent on more buses.
+%% g5 | readlog | prose | Old seeds, new seeds
+In a dry district, a new variety of millet was given to a hundred farmers. In that year the new seed gave a third more grain than the old one. The seed company advised every farmer in the district to change.
+
+An old farmer named Savitri kept half her field under the old seed. She was not against the new one. The year of the trial, she said, had been a year of good rain. The old seed was never the best in a good year. Its merit was that it gave something even in a bad one. “My children eat every year,” she said, “not in an average year.”
+
+The company had not claimed that the new seed would do well without rain. It had simply not been asked.

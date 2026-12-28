@@ -180,10 +180,10 @@
    "ड्रॉइंग, सिचुएशन टेस्ट और डिज़ाइन के प्रश्न",
    "चित्रकला, सिच्युएशन टेस्ट आणि डिझाइनचे प्रश्न"
   ],
-  "logpas": [
-   "logical reasoning passages",
-   "तार्किक तर्क के गद्यांश",
-   "तार्किक युक्तिवादाचे उतारे"
+  "scilong": [
+   "passages as long as in the real paper",
+   "असली पेपर जितने लंबे गद्यांश",
+   "खऱ्या पेपरइतके लांब उतारे"
   ]
  },
  "exams": {
@@ -461,9 +461,9 @@
    "g": "varc scideep"
   },
   "clat": {
-   "t": "readlaw*3 current*2 gk english*2 reasoning maths",
-   "k": "law",
-   "g": "logpas varc"
+   "t": "readlaw*3 readlog*2 readen current*2 gk maths",
+   "k": "clat",
+   "g": "scilong"
   },
   "ugc-net": {
    "t": "ntteach*2 ntres*2 readnet*2 ntcomm*2 ntlog*2 data*2 ntict*2 ntenv*2 nthe*2 series ratio percent",

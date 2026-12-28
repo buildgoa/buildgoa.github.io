@@ -1520,6 +1520,9 @@ Computers and the internet (ICT) | कंप्यूटर और इंटर�
 People, development and environment | लोग, विकास और पर्यावरण | लोक, विकास आणि पर्यावरण
 Higher education system | उच्च शिक्षा प्रणाली | उच्च शिक्षण व्यवस्था
 Reading: UGC NET | पठन: UGC NET | वाचन: UGC NET
+Logical reasoning passages | तार्किक तर्क के गद्यांश | तार्किक युक्तिवादाचे उतारे
+CLAT: logical reasoning passages | CLAT: तार्किक तर्क के गद्यांश | CLAT: तार्किक युक्तिवादाचे उतारे
+Logical reasoning | तार्किक तर्क | तार्किक युक्तिवाद
 Legal reasoning passages | कानूनी तर्क के गद्यांश | कायदेविषयक तर्काचे उतारे
 UGC NET: teaching aptitude | UGC NET: शिक्षण अभिवृत्ति | UGC NET: अध्यापन अभियोग्यता
 UGC NET: research aptitude | UGC NET: शोध अभिवृत्ति | UGC NET: संशोधन अभियोग्यता
@@ -2002,6 +2005,15 @@ m CUET जीवशास्त्र पॅटर्न
 = UGC NET Paper 1 pattern
 h UGC NET पेपर 1 पैटर्न
 m UGC NET पेपर 1 पॅटर्न
+= CLAT UG pattern
+h CLAT UG पैटर्न
+m CLAT UG पॅटर्न
+= {n} questions · 2 hours · +1 and −0.25
+h {1} प्रश्न · 2 घंटे · +1 और −0.25
+m {1} प्रश्न · 2 तास · +1 आणि −0.25
+= In the real paper, current affairs and maths questions also come from passages. Here they are single questions.
+h असली पेपर में करेंट अफ़ेयर्स और गणित के प्रश्न भी गद्यांशों से आते हैं। यहाँ वे अलग-अलग प्रश्न हैं।
+m खऱ्या पेपरमध्ये चालू घडामोडी आणि गणिताचे प्रश्नही उताऱ्यांवर असतात. इथे ते स्वतंत्र प्रश्न आहेत.
 = CLAT legal reasoning paper
 h CLAT कानूनी तर्क का पेपर
 m CLAT कायदेविषयक तर्काचा पेपर
