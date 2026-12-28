@@ -506,6 +506,17 @@ def ex_topics(i):
     if G.get('teach') == ['readen']: del G['teach']; G.setdefault('english', []).append('readen')  # only the passages: that is English, not teaching
     return sorted(G.items(), key=lambda z: ('teach', 'mba', 'pg', 'multi', 'ent', 'sci', 'state', 'gk', 'maths', 'reasoning', 'english').index(z[0]))
 CHEV = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; XI2 = {'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', 'list': '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.8-2M4 12l1 1 1.8-2M4 18l1 1 1.8-2"/>', 'book': '<path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2zM12 6.4v13.2"/>', 'cal': XIC['all'], 'chat': '<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z"/>'}
+SMP = json.load(open('data/exam-samples.json', encoding='utf-8')); PSG = json.load(open('data/passages.json', encoding='utf-8'))
+def ex_samples(i, L, T, more): # five questions with answers, readable without any script; made by tools/exam-samples.js
+    if i not in SMP: return ''
+    Q, h = SMP[i][L], ''
+    for j, e in enumerate(Q):
+        k = e.get('p'); z = PSG.get(k) if k and (not j or Q[j - 1].get('p') != k) else None
+        if z: h += f'<div class="ppass" lang="{z["l"]}"><div><b>{E(z["n"])}</b>' + ''.join(ptab(v) if v[0] == '|' else '<p>' + E(v).replace(chr(10), '<br>') + '</p>' for v in z['x'].split('\n\n')) + '</div></div>'
+        en = L != 'en' and (e['sec'] in ('english', 'mba', 'pg', 'multi') or bool(k)); la = ' lang="en"' if en else ''
+        h += f'<div class="pq"><div class="pqh"><span>{T("Question")} {j + 1}</span></div><div class="pqt"{la}>{e["q"]}</div><ol type="A"{la}>{"".join(f"<li>{EO(o)}</li>" for o in e["o"])}</ol><details class="prv"><summary>{T("Show the answer")}</summary><p>{T("Answer")}: <b{la}>{"; ".join("ABCD"[n] + ". " + EO(e["o"][n]) for n in (e.get("r") or [e["a"]]))}</b></p>{"".join(f"<p>{y}</p>" for y in e["s"])}</details></div>'
+    md = any(e['sec'] == 'pg' and e['t'].startswith('md') for e in Q)
+    return f'<section id="samples"><h2>{T("Five sample questions")}</h2><p>{T("Written by Vidyavana in the style of this exam, as a warm-up. The real paper also has harder ones.")}{(" " + T("Some questions are in English, as in the exam.")) if L != "en" and any(e["sec"] in ("mba", "pg", "multi", "english") or e.get("p") for e in Q) else ""}</p>{h}{("<p class=note>" + T("For exam practice only, not medical advice.") + "</p>") if md else ""}<p>{more}</p></section>'
 def nm2(n):
     m = re.match(r'(.*) \(([^()]+)\)$', n); return (m[1], m[2]) if m else (n, '')
 def xrow(href, ic, b, sm=''): return f'<li><a href="{href}"><svg viewBox="0 0 24 24" aria-hidden="true">{XI2[ic]}</svg><span><b>{E(b)}</b>{f"<small>{E(sm)}</small>" if sm else ""}</span>{CHEV}</a></li>'
@@ -572,6 +583,7 @@ def exam_pages(L):
         if nts: prac += f'<h3>{T("Short notes")}</h3><ul class="tps">' + ''.join(f'<li><a href="{note(k)}">{tn_(k)}</a></li>' for k in nts) + '</ul>'
         if pq and pq['g']: prac += f'<h3>{T("Not covered here")}</h3><ul>' + ''.join(f'<li>{ET(PLN0["gaps"][g][0])}</li>' for g in pq['g']) + f'</ul><p class="note">{T("Use your books and the official syllabus for these.")}</p>'
         prac += '</section>'
+        smp = ex_samples(i, L, T, f'<a class="btn" href="{pl}#mock={mk[0][0]}">{T("Take the full mock test")}</a>' if mk else f'<a class="btn" href="{pl}{"#plan=" + i if pq else ""}">{T("More free practice")}</a>')
         body = f"""{lnav(L, up, i + '/')}<article class="lesson exam">
 <div class="tk"><h1 class="tkn" data-t="{E(x['n'])}">{E(nm2(x['n'])[0])}</h1>{f'<p class="tkf">{E(long(x))}</p>' if long(x) else ''}<p class="tkp">{ET(EX['cats'][x['cat']])}{(', ' + ET(x['st'])) if x.get('st') else ''}</p>
 <p class="xnext" data-id="{i}"><b>{ET(first['t'])}: {E(when(first, L))}</b></p>
@@ -583,6 +595,7 @@ def exam_pages(L):
 <div class="rmb"><div id="xremind" data-id="{i}" data-name="{E(x['n'])}"></div></div>
 {f'<p>{ET(x["note"])}</p>' if x.get('note') else ''}
 <p class="note">{ET(EMO.sub('', x['chk']).strip()) if x.get('chk') else T('Seen on the official website') if x['v'] else T('Reported by news and coaching sites; we have not yet seen it on the official website')} ({T('checked {n}', dl(x.get('ck', EXCHK), L))}). {T('Source:')} {E(x['src'])}. {T('Exam bodies sometimes change dates, so always confirm before you apply or travel:')} <a href="{E(x['url'])}" target="_blank" rel="noopener">{T('official website')}</a></p></section>
+{smp}
 {patt}
 <section id="about"><h2>{T('About')}</h2><p>{ET(x['for'])}</p><p>{ET('Conducted by {n}.').replace('{n}', ET(x['by']))}</p><ul class="xr">{xrow(up + '#vina', 'chat', T('Ask Vina about this exam'), T('She plans, explains and solves doubts, also from a photo'))}{xrow('../tet/', 'book', T('Everything for teacher tests'), T('All papers, notes and mocks in one place')) if i in TETS else ''}{xrow('../all/', 'cal', T('All exams'), T('Dates for every exam we follow'))}</ul></section>
 </article>{exjs}"""
@@ -778,7 +791,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=10" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=31" defer></script>'}<script src="{up}js/practice.js?v=35" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=31" defer></script>'}<script src="{up}js/practice.js?v=35" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']

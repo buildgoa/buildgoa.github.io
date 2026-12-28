@@ -1,0 +1,29 @@
+// five sample questions for every exam page -> data/exam-samples.json (used only by tools/build_pages.py; run after practice-lang.js)
+// A written question is never used on two exam pages. Current affairs are left out, because those answers grow old.
+const G = require('../js/practice-gen.js'), fs = require('fs'), D = __dirname + '/../', J = f => JSON.parse(fs.readFileSync(D + f, 'utf8')), B = J('data/practice-bank.json'), PL = J('content/plan.json'), PASS = J('data/passages.json'), EX = J('content/exams.json').exams; G.bank(B);
+const TR = {}; ['hi', 'mr'].forEach(l => { TR[l] = require('../js/practice-tr.js')(require('../js/practice-' + l + '.js').VVL, G); });
+const hash = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const SEC = s => G.topics.filter(t => t.sec === s).map(t => t.k), P = ['jphy', 'npmech', 'npelec', 'npheat', 'npmod', 'phmech', 'phelec', 'phmod'], C = ['nchem', 'jche', 'chphy', 'chino', 'chorg'], M = ['jmat', 'hmcalc', 'hmalg', 'hmcoord', 'hmtrig'];
+const POOL = { maths: SEC('maths').filter(k => k !== 'data'), reasoning: SEC('reasoning'), english: ['grammar', 'synonym', 'antonym', 'idiom', 'oneword', 'spelling'], gk: ['polity', 'history', 'geography', 'science', 'culture', 'economy', 'computer', 'static'], P, C, M, B: ['bicell', 'biplant', 'bihum', 'bigen', 'bieco'] };
+// what the exam really asks, where the plan’s list is too long or too special for five questions; "readlaw:3" = a passage with three questions
+const TET = 'cddev cdlearn pedmath evsfacts pedlang', JEE = 'P C M P M', OWN = {
+  gtet: 'cddev cdlearn evsfacts pedmath pedlang', tgtet: 'cddev pedevs cdlearn pedmath evsfacts', otet: 'cdlearn cddev evsfacts cdeval pedmath', 'gujarat-tet-1': 'cddev evsfacts pedmath cdincl gk', uptet: 'cdlearn cddev pedevs pedmath evsfacts', mahatet: 'cddev cdeval evsfacts pedmath cdlearn', ctet: 'cddev cdincl pedmath evsfacts pedlang',
+  'jee-main': JEE, 'mht-cet': JEE, kcet: JEE, comedk: JEE, viteee: 'P C M M english', gujcet: 'P C M C P', wbjee: 'M P C M P', 'ap-eapcet': 'M P C M P', 'tg-eapcet': 'M P C M C', bitsat: 'P C M english reasoning', 'jee-advanced': 'msphy jphy mschem jmat msmath', 'neet-ug': 'B P C B B',
+  gate: 'gatev catq vizfig reasoning gatev', 'cuet-pg': 'english catq reasoning maths data', cmat: 'catq reasoning english innov gk', nift: 'textile english maths reasoning textile', xat: 'readdm:2 catv catq gk', cat: 'readset:2 catq catv hmalg', 'mah-mba-cet': 'reasoning absfig catq catv maths', ipmat: 'catq hmalg catv hmtrig english',
+  'uceed-ceed': 'vizfig absfig dsgn msdsgn dsgn', 'iit-jam': 'jamm jamp jamc jamn msjam', clat: 'readlaw:3 gk maths', 'ugc-net': 'ntteach ntres ntcomm ntlog ntict', 'cuet-ug': 'gk reasoning maths gk reasoning', 'neet-pg': 'mdpre mdpara mdclin mdpara mdclin',
+  'upsc-ese': 'reasoning maths ntict ntenv reasoning', 'upsc-geo': 'geography science gk ntenv gk', 'upsc-cms': 'mdclin mdpre mdpara mdclin mdclin', 'bsf-si-ldce': 'gk reasoning maths english gk', 'gssc-fso-va': 'english reasoning maths english reasoning', 'kpsc-kas': 'history polity geography science reasoning', 'bpsc-72': 'bihar science history bihar geography', 'mppsc-sse': 'mp history polity mp science', 'appsc-group-1': 'andhra history polity andhra reasoning', 'appsc-group-2': 'andhra geography economy andhra reasoning' };
+const NONE = ['upsc-ies-iss']; // a written-answer paper: choice questions would mislead
+function auto(t) { const w = t.split(' ').map(z => z.split('*')).filter(z => !/^current$|now$|^read/.test(z[0])).map(z => [z[0], +z[1] || 1]), s = w.reduce((a, z) => a + z[1], 0); // five places shared by the weight of each subject
+  w.forEach(z => { z[2] = z[1] / s * 5; z[3] = Math.floor(z[2]); }); let left = 5 - w.reduce((a, z) => a + z[3], 0); w.slice().sort((a, b) => (b[2] - b[3]) - (a[2] - a[3])).slice(0, left).forEach(z => z[3]++); while (w.reduce((a, z) => a + z[3], 0) < 5) w[0][3]++;
+  const o = []; for (let r = 0; r < 5; r++) w.forEach(z => { if (z[3] > r) o.push(z[0]); }); return o.slice(0, 5).join(' '); }
+const used = new Set(), out = {}, seenV = {};
+EX.forEach(x => { if (NONE.includes(x.id)) return; const p = PL.exams[x.id], toks = (OWN[x.id] || auto(p.t)).split(' '), ids = [], had = new Set();
+  toks.forEach((tk, n) => { const [t0, many] = tk.split(':'), h = hash(x.id + '/' + n);
+    if (many) { const ps = Object.keys(PASS).filter(k => PASS[k].t === t0 && !/^[a-z]1$/.test(k)), pk = ps[h % ps.length]; B.map((b, i) => b.p === pk ? i : -1).filter(i => i >= 0).slice(0, +many).forEach(i => { ids.push(['b:' + i, pk]); used.add(i); }); return; }
+    let l = POOL[t0] ? POOL[t0].filter(k => !had.has(k)) : [t0]; if (!l.length) l = POOL[t0]; const k = l[h % l.length]; had.add(k);
+    if (G.topics.some(t => t.k === k)) { let best = null; for (let j = 0; j < 24; j++) { const id = k + ':' + (1e6 + (h + j * 7919) % 8e6), v = k + '/' + G.make(id).v, c = seenV[v] || 0; if (!best || c < best.c) best = { id, v, c }; } seenV[best.v] = best.c + 1; ids.push([best.id]); return; } // the kind of sum shown least so far
+    const c = B.map((b, i) => i).filter(i => B[i].t === k && !B[i].p && !used.has(i)); if (!c.length) throw new Error('no question left: ' + x.id + ' ' + k); const i = c[h % c.length]; used.add(i); ids.push(['b:' + i]); });
+  const pack = (z, p) => ({ q: z.q, o: z.o, a: z.a, r: z.r, s: z.s, p, t: z.topic, sec: z.sec });
+  out[x.id] = { en: ids.map(([i, p]) => pack(G.make(i), p)), hi: ids.map(([i, p]) => pack(TR.hi.q(G.make(i)), p)), mr: ids.map(([i, p]) => pack(TR.mr.q(G.make(i)), p)), ids: ids.map(z => z[0]) };
+  if (ids.length !== 5) throw new Error(x.id + ' has ' + ids.length); });
+fs.writeFileSync(D + 'data/exam-samples.json', JSON.stringify(out)); console.log(Object.keys(out).length, 'exams with five sample questions,', used.size, 'written questions used once');

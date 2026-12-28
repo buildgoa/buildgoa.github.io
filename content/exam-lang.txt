@@ -3083,3 +3083,39 @@ Free {n} mock test online, no sign-in needed.
 {n}: free practice and exam date
 {n}: मुफ़्त अभ्यास और परीक्षा तिथि
 {n}: मोफत सराव आणि परीक्षेची तारीख
+
+Answer
+उत्तर
+उत्तर
+
+Five sample questions
+पाँच नमूना प्रश्न
+पाच नमुना प्रश्न
+
+For exam practice only, not medical advice.
+केवल परीक्षा के अभ्यास के लिए, चिकित्सकीय सलाह नहीं।
+फक्त परीक्षेच्या सरावासाठी, वैद्यकीय सल्ला नाही.
+
+More free practice
+और मुफ़्त अभ्यास
+आणखी मोफत सराव
+
+Question
+प्रश्न
+प्रश्न
+
+Show the answer
+उत्तर देखें
+उत्तर पाहा
+
+Some questions are in English, as in the exam.
+कुछ प्रश्न अंग्रेज़ी में हैं, जैसे परीक्षा में होते हैं।
+काही प्रश्न इंग्रजीत आहेत, जसे परीक्षेत असतात.
+
+Take the full mock test
+पूरा मॉक टेस्ट दें
+पूर्ण मॉक टेस्ट द्या
+
+Written by Vidyavana in the style of this exam, as a warm-up. The real paper also has harder ones.
+परीक्षा जैसे ये प्रश्न विद्यावन ने शुरुआती अभ्यास के लिए लिखे हैं। असली पेपर में इनसे कठिन प्रश्न भी आते हैं।
+परीक्षेसारखे हे प्रश्न विद्यावनने सुरुवातीच्या सरावासाठी लिहिले आहेत. खऱ्या पेपरमध्ये यापेक्षा कठीण प्रश्नही येतात.

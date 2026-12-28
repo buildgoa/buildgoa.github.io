@@ -746,7 +746,7 @@
     var a = x.i(1, 7), b = x.i(1, 6), c = x.i(1, 6), d = x.i(1, 7), t = a + d, D = a * d - b * c, k = 0; while (t - D < 1 && k++ < 99) { a = x.i(1, 7); b = x.i(1, 6); c = x.i(1, 6); d = x.i(1, 7); t = a + d; D = a * d - b * c; } var v = t - D;
     return out('A is the matrix with rows (' + a + ', ' + b + ') and (' + c + ', ' + d + '), and A² = pA + qI. What is p + q?', num(x, v, [t + D, t, Math.abs(D)], N, 1), ['Every 2 × 2 matrix satisfies A² − (trace)A + (determinant)I = 0.', 'p = ' + t + ' and q = ' + sg(-D) + ', so p + q = <b>' + v + '</b>']);
   }, function (x) { // sum r(r+1)
-    var n = x.i(4, 30), v = n * (n + 1) * (n + 2) / 3;
+    var n = x.i(6, 30), v = n * (n + 1) * (n + 2) / 3;
     return out('What is 1·2 + 2·3 + 3·4 + … + ' + n + '·' + (n + 1) + '?', num(x, v, [v * 3, n * (n + 1) / 2, n * (n + 1) * (2 * n + 1) / 6]), ['The sum of r(r + 1) from 1 to n is n(n + 1)(n + 2) ÷ 3.', n + ' × ' + (n + 1) + ' × ' + (n + 2) + ' ÷ 3 = <b>' + N(v) + '</b>']);
   }, function (x) { // no two women together
     var m = x.i(3, 5), w = x.i(2, 3), F = function (n) { return n < 2 ? 1 : n * F(n - 1); }, P = F(m + 1) / F(m + 1 - w), v = F(m) * P;
