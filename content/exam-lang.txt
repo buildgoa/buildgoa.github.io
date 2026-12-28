@@ -3187,3 +3187,15 @@ Wrong answers now lose marks: +3 for a right answer, −1 for a wrong one, 0 for
 You need at least 40% in each paper, or 30% for SC, ST, OBC, EWS and disabled candidates. For the State Service, Paper 2 only has to be passed. For the Forest Service, both papers count for the merit list.
 हर पेपर में कम से कम 40% अंक चाहिए, और SC, ST, OBC, EWS तथा दिव्यांग उम्मीदवारों को 30%। राज्य सेवा के लिए पेपर 2 में केवल पास होना ज़रूरी है। वन सेवा की मेरिट सूची में दोनों पेपर गिने जाते हैं।
 प्रत्येक पेपरमध्ये किमान 40% गुण हवेत, आणि SC, ST, OBC, EWS व दिव्यांग उमेदवारांना 30%. राज्य सेवेसाठी पेपर 2 मध्ये फक्त उत्तीर्ण व्हावे लागते. वन सेवेच्या गुणवत्ता यादीत दोन्ही पेपर मोजले जातात.
+
+Another state
+दूसरा राज्य
+दुसरे राज्य
+
+Choose
+चुनें
+निवडा
+
+Exams in {n}
+{n} की परीक्षाएँ
+परीक्षा: {n}

@@ -130,10 +130,23 @@
   /* ---------- all exams, by month ---------- */
   var all = $('#xall');
   if (all) index().then(function (IX) {
+    // first, the exams of the visitor's own state: the state they chose, or a guess that they can correct (vv2-st, shared with js/home.js; the guess comes from /place)
+    var sb = $('#xst'), SC = IX.st || {}, same = { TS: 'TG', OR: 'OD' }, sel = document.createElement('select'), day = new Date(NOW).toISOString().slice(0, 10), Q0 = get('vv2-st', null);
+    sel.innerHTML = '<option value="">' + _('Choose') + '</option>' + Object.keys(SC).sort().map(function (n) { return '<option value="' + SC[n] + '">' + esc(_(n)) + '</option>'; }).join('') + '<option value="-">' + _('Another state') + '</option>'; sel.id = 'xsel';
+    sb.innerHTML = '<div class="sth"><h2></h2><label>' + _('Your state') + ' </label></div><div class="stl"></div>'; $('label', sb).appendChild(sel);
+    function mineSt(c) {
+      c = same[c] || c || ''; var n = Object.keys(SC).filter(function (k) { return SC[k] === c; })[0], l = IX.x.filter(function (x) { return n && x.s === n; }).map(function (x) { return { x: x, n: next(x) }; }), A = l.filter(function (z) { return z.n; }).sort(function (a, b) { return a.n.d < b.n.d ? -1 : 1; }), B = l.filter(function (z) { return !z.n; });
+      sel.value = n ? c : c ? '-' : ''; $('h2', sb).textContent = n ? _('Exams in {n}', _(n)) : ''; $('h2', sb).hidden = !n; $('.stl', sb).innerHTML = (A.length ? dates(A) : '') + (B.length ? plain(B) : '');
+    }
+    function keepSt(o) { Q0 = o; put('vv2-st', o); mineSt(o.s); }
+    function plain(l) { return '<ul class="xr">' + l.map(function (z) { var e = z.x.e.filter(function (e) { return e[3]; })[0]; return row(EXB + z.x.i + '/', 'cal', esc(two(z.x.n)[0]), (two(z.x.n)[1] ? esc(_(two(z.x.n)[1])) + '<br>' : '') + (e ? _('Expected in {n}', MON[+e[3].slice(5, 7) - 1] + ' ' + e[3].slice(0, 4)) : _('Date not announced yet'))); }).join('') + '</ul>'; }
+    sel.onchange = function () { keepSt({ s: sel.value, me: 1 }); }; mineSt(Q0 && Q0.s);
+    if (!Q0 || !Q0.me && Q0.d !== day) fetch('/place', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (o) { if (o && !(Q0 && Q0.me)) keepSt({ s: o.s, d: day }); }).catch(function () {});
     var cat = '', OV = _('Over for this cycle'), q = $('#xq'), draw = function () {
       var ids = q.value.trim() ? search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q.value).map(function (s) { return s[4].split('/')[2]; }) : null, l = IX.x.filter(function (x) { return (!cat || x.c === cat) && (!ids || ids.indexOf(x.i) >= 0); }), G = {}, O = [];
       l.map(function (x) { return { x: x, n: next(x) }; }).sort(function (a, b) { return (a.n ? a.n.d : '9') < (b.n ? b.n.d : '9') ? -1 : 1; }).forEach(function (z) { var over = !z.n && z.x.e.length && z.x.e.every(function (e) { return e[2] && e[2].length; }), g = z.n ? (left(z.n.d) < 8 ? _('In the next 7 days') : MON[+z.n.d.slice(5, 7) - 1] + ' ' + z.n.d.slice(0, 4)) : over ? OV : _('Date not announced yet'); if (!G[g]) { G[g] = []; O.push(g); } G[g].push(z); });
       O.sort(function (a, b) { return (a === OV) - (b === OV); });
+      sb.hidden = !!(cat || q.value.trim());
       all.innerHTML = O.map(function (g) { return '<h2>' + g + '</h2>' + (G[g][0].n ? dates(G[g]) : '<ul class="xr">' + G[g].map(function (z) { var e = z.x.e.filter(function (e) { return e[3]; })[0]; return row(EXB + z.x.i + '/', 'cal', esc(two(z.x.n)[0]), (two(z.x.n)[1] ? esc(_(two(z.x.n)[1])) + '<br>' : '') + (e ? _('Expected in {n}', MON[+e[3].slice(5, 7) - 1] + ' ' + e[3].slice(0, 4)) : esc(_(z.x.s || IX.c[z.x.c])))); }).join('') + '</ul>'); }).join('') || '<p>' + _('No exam matches. Try another word.') + ' <a href="/contact.html">' + _('Ask us to add it') + '</a></p>';
     };
     q.addEventListener('input', draw); $$('.xchips button').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $$('.xchips button').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); draw(); }; }); draw();

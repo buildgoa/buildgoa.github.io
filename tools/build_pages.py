@@ -54,7 +54,7 @@ def clip(t, n=155):
     return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
-XV = '17'  # version of css/exam.css and js/exam-app.js
+XV = '18'  # version of css/exam.css and js/exam-app.js
 XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
 XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ']}
 EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
@@ -554,6 +554,7 @@ def xb(L): return 'exams/' + ('' if L == 'en' else L + '/')
 def nxt(x): return min(ev_first(e) or '9998' for e in x['ev'])
 def dated(x): return any(not e.get('w') for e in x['ev'])
 def head(x): return next((e for e in x['ev'] if not e.get('w')), x['ev'][0])
+STCODE = {'Goa': 'GA', 'Madhya Pradesh': 'MP', 'Telangana': 'TG', 'Odisha': 'OD', 'Gujarat': 'GJ', 'Uttar Pradesh': 'UP', 'Maharashtra': 'MH', 'Bihar': 'BR', 'West Bengal': 'WB', 'Tamil Nadu': 'TN', 'Rajasthan': 'RJ', 'Karnataka': 'KA', 'Andhra Pradesh': 'AP'}
 SXS = sorted(EX['exams'], key=nxt); CORD = ['teach', 'ssc', 'bank', 'rail', 'state', 'civil', 'defence', 'engg', 'med', 'mba', 'entrance']; assert set(CORD) == set(EX['cats'])
 SOON = [x for x in SXS if any(e['k'] == 'apply' and ev_first(e) >= str(TODAY) for e in x['ev'])][:5]
 NOMR = set()  # notes that are not in Marathi yet (none now)
@@ -631,6 +632,7 @@ def exam_pages(L):
 <p class="lead">{T('Last dates to apply and exam dates, soonest first. “Please confirm” means that a date is reported by news sites and we have not yet seen it on the official website.')}</p>
 <label class="xf">{xsvg('find')}<input id="xq" type="search" autocomplete="off" spellcheck="false" placeholder="{T('Exam or state')}" aria-label="{T('Find an exam or a state')}"></label>
 <div class="xchips" role="group" aria-label="{T('Show')}">{chips2}</div>
+<section id="xst" hidden></section>
 <div id="xall"><ul class="xr">{''.join(lrow(x, '../') for x in SXS)}</ul></div>
 <p class="note">{T('Checked on {n}.', dl(EXCHK, L))} {T('Dates can change, so always confirm on the official website before you apply or travel. Want your state’s exams here?')} <a href="{up}contact.html">{T('Tell us')}</a></p></article>{lj.replace(u1, up)}""", kind='CollectionPage', lang=L, alts=lalts('all/'))
 def mock_page(L): # every mock test on one page that can be read without any script
@@ -663,7 +665,7 @@ for l in list(open('content/tet-notes.txt', encoding='utf-8')) + list(open('cont
     elif not l.startswith('#'): _c.update(re.findall(r'\b[A-Z][a-zö]{4,}', l)); _c.update(w for b in re.findall(r'\*\*(.+?)\*\*', l) for w in re.findall(r'[A-Za-z]{5,}', b))
 SI += [sr('notes', tname(k), f'/practice/{PPK[k]["slug"]}/', 'notes read learn examples ' + ' '.join(sorted(_nt.get(k, ()))) + ' ' + PPK[k]['slug'].replace('-', ' '), '', XTR['hi'].get(k, ''), XTR['mr'].get(k, '')) for k in PPK]
 XEV = lambda x: [[e['k'], e['t'], ev_days(e), e.get('m', '')] for e in x['ev']]
-json.dump({'x': [{k: v for k, v in {'i': x['id'], 'n': x['n'], 's': x.get('st', ''), 'c': x['cat'], 'v': int(x['v']), 'e': XEV(x), 'p': int(any(z['i'] == x['id'] for z in PLX)), 'k': ex_mocks(x['id']), 'pp': next((z.get('p') for z in PLX if z['i'] == x['id']), None), 'pd': next((z.get('pd') for z in PLX if z['i'] == x['id']), None)}.items() if v or k in 'ev'} for x in EX['exams']], 'c': EX['cats'], 't': {k: tname(k) for k in list(PPK) + ['current', 'biharnow']}, 's': SI, 'nm': sorted(PPK[k]['slug'] for k in NOMR)}, open('data/exam-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'st': STCODE, 'x': [{k: v for k, v in {'i': x['id'], 'n': x['n'], 's': x.get('st', ''), 'c': x['cat'], 'v': int(x['v']), 'e': XEV(x), 'p': int(any(z['i'] == x['id'] for z in PLX)), 'k': ex_mocks(x['id']), 'pp': next((z.get('p') for z in PLX if z['i'] == x['id']), None), 'pd': next((z.get('pd') for z in PLX if z['i'] == x['id']), None)}.items() if v or k in 'ev'} for x in EX['exams']], 'c': EX['cats'], 't': {k: tname(k) for k in list(PPK) + ['current', 'biharnow']}, 's': SI, 'nm': sorted(PPK[k]['slug'] for k in NOMR)}, open('data/exam-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
 # ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
@@ -820,7 +822,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=32" defer></script>'}<script src="{up}js/practice.js?v=39" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=33" defer></script>'}<script src="{up}js/practice.js?v=39" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -875,7 +877,7 @@ for l, w in PW.items():
 <div id="pm"><p class="note">{c['js']}</p></div>
 <h2>{c['h']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in c['p'])}</ul>
 <p class="pn"><a href="../">{w['all']}</a></p></article>
-<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=6', 'lang': {x: f'/js/practice-{x}.js?v=32' for x in ('hi', 'mr')}})}</script>
+<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=6', 'lang': {x: f'/js/practice-{x}.js?v=33' for x in ('hi', 'mr')}})}</script>
 <script src="{n2}js/practice-gen.js?v=11" defer></script><script src="{n2}js/paper.js?v=2" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
 # what Vina can do and what is free (the same numbers as worker/vidya-mitra.js; checked below)
 VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
@@ -928,7 +930,6 @@ items = core + sorted(set(URLS), key=lambda u: u[0])
 # exam names on the home page: big exams of the whole country, and the exams of each state. js/home.js shows the nearest ones, with the days left, and one of the visitor's own state.
 HOMEX = {'rrb-ntpc-ug': 'RRB NTPC', 'xat': 'XAT', 'nift': 'NIFT', 'uceed-ceed': 'UCEED', 'rbi-grade-a': 'RBI Gr A', 'afcat-1': 'AFCAT', 'upsc-ese': 'UPSC ESE', 'gate': 'GATE', 'cmat': 'CMAT', 'iit-jam': 'IIT JAM', 'cuet-pg': 'CUET PG', 'nda-cds-1': 'NDA', 'nda-cds-2': 'NDA', 'ipmat': 'IPMAT', 'neet-ug': 'NEET', 'cuet-ug': 'CUET', 'upsc-cse': 'UPSC', 'ugc-net': 'UGC NET', 'capf-ac': 'CAPF', 'upsc-cms': 'UPSC CMS', 'cat': 'CAT', 'clat': 'CLAT'}
 HOMEST = {'gtet': 'GTET', 'gssc-group-c': 'Goa SSC', 'gssc-fso-va': 'Goa SSC', 'mppsc-sse': 'MPPSC', 'tgtet': 'TG TET', 'tgpsc-group-1': 'TGPSC', 'tg-eapcet': 'TG EAPCET', 'otet': 'OTET', 'opsc-ocs': 'OPSC', 'gujarat-tet-1': 'Gujarat TET', 'gpsc-class-1-2': 'GPSC', 'gujcet': 'GUJCET', 'uptet': 'UPTET', 'uppsc-pcs': 'UPPSC', 'mahatet': 'MAHA TET', 'mpsc-rajyaseva': 'MPSC', 'mht-cet': 'MHT CET', 'mah-mba-cet': 'MBA CET', 'bpsc-72': 'BPSC', 'wbcs': 'WBCS', 'wbjee': 'WBJEE', 'tnpsc-group-1': 'TNPSC', 'tnpsc-group-4': 'TNPSC 4', 'rpsc-ras': 'RPSC', 'kpsc-kas': 'KPSC', 'kcet': 'KCET', 'comedk': 'COMEDK', 'appsc-group-1': 'APPSC', 'appsc-group-2': 'APPSC', 'ap-eapcet': 'AP EAPCET'}
-STCODE = {'Goa': 'GA', 'Madhya Pradesh': 'MP', 'Telangana': 'TG', 'Odisha': 'OD', 'Gujarat': 'GJ', 'Uttar Pradesh': 'UP', 'Maharashtra': 'MH', 'Bihar': 'BR', 'West Bengal': 'WB', 'Tamil Nadu': 'TN', 'Rajasthan': 'RJ', 'Karnataka': 'KA', 'Andhra Pradesh': 'AP'}
 def home_exams():
     B = {x['id']: x for x in EX['exams']}; miss = [i for i in list(HOMEX) + list(HOMEST) + ['jee-main', 'jee-advanced', 'ssc-cgl'] if i not in B]; assert not miss, ('home page exams', miss)
     # [first day, last day] of every exam date; a date with only a month stays a month (2027-05)
