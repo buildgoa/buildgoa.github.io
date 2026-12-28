@@ -75,7 +75,7 @@ def exam_shell(doc, path, crumbs, up, lang):
     a, b = doc.index('<main'), doc.index('</main>'); mid = EMO.sub('', doc[a:b]).replace(' →</', '</'); doc = doc[:a] + mid + doc[b:]
     doc = doc.replace('<main class="w">', '<main class="w" id="main">').replace('<body>', f'<body class="x" data-tab="{tab}" data-kind="{kind}"' + (' data-norec="1"' if path in ('exams/', 'exams/all/') else '') + '>', 1)
     doc = doc.replace('</footer>\n</body>', f'</footer>\n<nav class="xn" aria-label="{w[5]}">{nav(1)}</nav>\n<script src="{up}js/exam-app.js?v={XV}" defer></script>\n<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/exams/*"}},{{"not":{{"href_matches":"/*\\\\?*"}}}}]}},"eagerness":"moderate"}}]}}</script>\n</body>')
-    doc = doc.replace(f'<link rel="stylesheet" href="{up}css/watermark.css?v=1">', f'<link rel="stylesheet" href="{up}css/practice.css?v=8"><link rel="stylesheet" href="{up}css/exam.css?v={XV}">')
+    doc = doc.replace(f'<link rel="stylesheet" href="{up}css/watermark.css?v=1">', f'<link rel="stylesheet" href="{up}css/practice.css?v=9"><link rel="stylesheet" href="{up}css/exam.css?v={XV}">')
     doc = re.sub(r'<link rel="stylesheet" href="[./]*css/practice\.css\?v=7">', '', doc)
     doc = re.sub(r'<link rel="preconnect"[^\n]*\n<link rel="stylesheet" href="https://fonts[^\n]*\n(<style>.*?</style>\n)?', '', doc) if 0 else re.sub(r'<link rel="preconnect"[^\n]*\n<link rel="stylesheet" href="https://fonts[^\n]*\n', '', doc); doc = re.sub(r'<style>h1,h2,h3,\.brand\{[^<]*</style>\n', '', doc)
     doc = doc.replace('href="/manifest.webmanifest"', 'href="/exams.webmanifest"').replace(f'{up}img/apple-touch-icon.png?v=4"', '/img/icon-exam-180.png"><meta name="apple-mobile-web-app-title" content="Vidyavana Exams"').replace('<link rel="stylesheet" href="' + up + 'library/lib.css', f'<link rel="preload" href="{up}css/fonts/{"anek-latin" if lang == "en" else "mukta-devanagari-400"}.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="' + up + 'library/lib.css', 1)
@@ -772,7 +772,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=5" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=3" defer></script><script src="{up}js/practice-{l}.js?v=17" defer></script>'}<script src="{up}js/practice.js?v=20" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=5" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=4" defer></script><script src="{up}js/practice-{l}.js?v=18" defer></script>'}<script src="{up}js/practice.js?v=21" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']

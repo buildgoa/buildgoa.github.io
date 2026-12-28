@@ -5,6 +5,563 @@
 #    {2~} = ordinal; {2#k} = the word's other form (from "word#k")
 # The first rule that fits wins, so keep the more exact sentence above the more general one.
 @q
+# Class 11–12 physics, chemistry and maths
+= α and β are the roots of {} = 0. What is α² + β²?
+h α और β, {1} = 0 के मूल हैं। α² + β² कितना है?
+m α आणि β ही {1} = 0 ची मुळे आहेत. α² + β² किती?
+= α + β = {n} and αβ = {n}.
+h α + β = {1} और αβ = {2}।
+m α + β = {1} आणि αβ = {2}.
+= What is the sum of the first {n} terms of the AP {}?
+h समांतर श्रेणी (AP) {2} के पहले {1} पदों का योग कितना है?
+m अंकगणिती श्रेणी (AP) {2} च्या पहिल्या {1} पदांची बेरीज किती?
+= What is the sum of the endless GP {}?
+h अनंत गुणोत्तर श्रेणी (GP) {1} का योग कितना है?
+m अनंत भूमिती श्रेणी (GP) {1} ची बेरीज किती?
+= The ratio is r = {}, which is less than 1.
+h अनुपात r = {1} है, जो 1 से कम है।
+m गुणोत्तर r = {1} आहे, जे 1 पेक्षा कमी आहे.
+= Sum = a ÷ (1 − r) = {}
+h योग = a ÷ (1 − r) = {1}
+m बेरीज = a ÷ (1 − r) = {1}
+= What is the determinant of the matrix with rows ({}), ({}) and ({})?
+h ({1}), ({2}) और ({3}) पंक्तियों वाले आव्यूह का सारणिक कितना है?
+m ({1}), ({2}) आणि ({3}) या ओळी असलेल्या सारणीचा निश्चयक किती?
+= Open along the first row, with signs +, −, +.
+h पहली पंक्ति से खोलें, चिह्न +, −, + लगाएँ।
+m पहिल्या ओळीने उलगडा, चिन्हे +, −, + घ्या.
+= If i² = −1, what is the modulus of {}?
+h यदि i² = −1, तो {1} का मापांक कितना है?
+m जर i² = −1, तर {1} चा मापांक किती?
+= The modulus of a product is the product of the moduli.
+h गुणनफल का मापांक, मापांकों का गुणनफल होता है।
+m गुणाकाराचा मापांक हा मापांकांचा गुणाकार असतो.
+= √({}) = {n} and √({}) = {n}.
+h √({1}) = {2} और √({3}) = {4}।
+m √({1}) = {2} आणि √({3}) = {4}.
+= In how many ways can {n} men and {n} woman be chosen from {n} men and {n} women?
+h {3} पुरुषों और {4} स्त्रियों में से {1} पुरुष और {2} स्त्री कितने तरीकों से चुने जा सकते हैं?
+m {3} पुरुष आणि {4} स्त्रियांतून {1} पुरुष आणि {2} स्त्री किती प्रकारे निवडता येतील?
+= In how many ways can {n} men and {n} women be chosen from {n} men and {n} women?
+h {3} पुरुषों और {4} स्त्रियों में से {1} पुरुष और {2} स्त्रियाँ कितने तरीकों से चुने जा सकते हैं?
+m {3} पुरुष आणि {4} स्त्रियांतून {1} पुरुष आणि {2} स्त्रिया किती प्रकारे निवडता येतील?
+= The order does not matter, so use combinations.
+h क्रम का महत्व नहीं है, इसलिए संचय (combination) लें।
+m क्रमाला महत्त्व नाही, म्हणून संयोग (combination) वापरा.
+= What is the coefficient of {} in {}?
+h {2} में {1} का गुणांक कितना है?
+m {2} मध्ये {1} चा सहगुणक किती?
+= The term is {}.
+h पद है {1}।
+m पद आहे {1}.
+= A is a {n} × {n} matrix with determinant {n}. What is the determinant of {n}A?
+h A एक {1} × {2} आव्यूह है, जिसका सारणिक {3} है। {4}A का सारणिक कितना है?
+m A ही {1} × {2} सारणी आहे आणि तिचा निश्चयक {3} आहे. {4}A चा निश्चयक किती?
+= Each of the {n} rows is multiplied by {n}.
+h {1} में से हर पंक्ति {2} से गुणा होती है।
+m {1} पैकी प्रत्येक ओळ {2} ने गुणली जाते.
+= f(x) = {}. What is f′({n})?
+h f(x) = {1}। f′({2}) कितना है?
+m f(x) = {1}. f′({2}) किती?
+= Put x = {n}: {}
+h x = {1} रखें: {2}
+m x = {1} ठेवा: {2}
+= What is the limit of {} as x goes to {n}?
+h x → {2} होने पर {1} की सीमा कितनी है?
+m x → {2} असताना {1} ची सीमा किती?
+= The limit of (xⁿ − aⁿ) ÷ (x − a) is naⁿ⁻¹.
+h (xⁿ − aⁿ) ÷ (x − a) की सीमा naⁿ⁻¹ है।
+m (xⁿ − aⁿ) ÷ (x − a) ची सीमा naⁿ⁻¹ आहे.
+= What is the integral of {} from x = 0 to x = {n}?
+h x = 0 से x = {2} तक {1} का समाकलन कितना है?
+m x = 0 पासून x = {2} पर्यंत {1} चे संकलन किती?
+= The integral is {}.
+h समाकलन है {1}।
+m संकलन आहे {1}.
+= What is the area between the parabola {} and the line {}?
+h परवलय {1} और रेखा {2} के बीच का क्षेत्रफल कितना है?
+m परवलय {1} आणि रेषा {2} यांमधील क्षेत्रफळ किती?
+= They meet at x = 0 and x = {n}.
+h वे x = 0 और x = {1} पर मिलते हैं।
+m ते x = 0 आणि x = {1} येथे भेटतात.
+= Area = integral of ({}) between them = {}
+h क्षेत्रफल = इनके बीच ({1}) का समाकलन = {2}
+m क्षेत्रफळ = त्यांमधील ({1}) चे संकलन = {2}
+= What is the greatest value of {}?
+h {1} का अधिकतम मान कितना है?
+m {1} चे कमाल मूल्य किती?
+= The derivative is {}, which is 0 at x = {n}. The second derivative is −2, so it is a maximum.
+h अवकलज {1} है, जो x = {2} पर 0 है। द्वितीय अवकलज −2 है, इसलिए यह अधिकतम है।
+m विकलज {1} आहे, जे x = {2} येथे 0 आहे. द्वितीय विकलज −2 आहे, म्हणून हे कमाल आहे.
+= The radius of a circle grows at {n} cm/s. How fast is its area growing when the radius is {n} cm?
+h एक वृत्त की त्रिज्या {1} cm/s से बढ़ती है। त्रिज्या {2} cm होने पर क्षेत्रफल किस दर से बढ़ रहा है?
+m एका वर्तुळाची त्रिज्या {1} cm/s ने वाढते. त्रिज्या {2} cm असताना क्षेत्रफळ किती वेगाने वाढत आहे?
+= A = πr², so dA/dt = 2πr × dr/dt.
+h A = πr², इसलिए dA/dt = 2πr × dr/dt।
+m A = πr², म्हणून dA/dt = 2πr × dr/dt.
+= For x > 0, what is the smallest value of {}?
+h x > 0 के लिए {1} का न्यूनतम मान कितना है?
+m x > 0 साठी {1} चे किमान मूल्य किती?
+= The derivative {} is 0 at x = {n}.
+h अवकलज {1}, x = {2} पर 0 है।
+m विकलज {1} हे x = {2} येथे 0 आहे.
+= {} goes to 1 as θ goes to 0.
+h θ → 0 होने पर {1} का मान 1 की ओर जाता है।
+m θ → 0 असताना {1} ची किंमत 1 कडे जाते.
+= Here θ = {}, so the limit is {}
+h यहाँ θ = {1}, इसलिए सीमा है {2}
+m इथे θ = {1}, म्हणून सीमा आहे {2}
+= What is the distance between the points {} and {}?
+h बिंदुओं {1} और {2} के बीच की दूरी कितनी है?
+m {1} आणि {2} या बिंदूंमधील अंतर किती?
+= Distance = {}.
+h दूरी = {1}।
+m अंतर = {1}.
+= How far is the point {} from the line {} = 0?
+h बिंदु {1}, रेखा {2} = 0 से कितनी दूर है?
+m बिंदू {1} हा {2} = 0 या रेषेपासून किती दूर आहे?
+= What is the radius of the circle {} = 0?
+h वृत्त {1} = 0 की त्रिज्या कितनी है?
+m वर्तुळ {1} = 0 ची त्रिज्या किती?
+= Compare with x² + y² + 2gx + 2fy + c = 0. Radius = √(g² + f² − c).
+h x² + y² + 2gx + 2fy + c = 0 से तुलना करें। त्रिज्या = √(g² + f² − c)।
+m x² + y² + 2gx + 2fy + c = 0 शी तुलना करा. त्रिज्या = √(g² + f² − c).
+= What is the distance between the two foci of the ellipse {} = 1?
+h दीर्घवृत्त {1} = 1 की दोनों नाभियों के बीच की दूरी कितनी है?
+m लंबवर्तुळ {1} = 1 च्या दोन नाभींमधील अंतर किती?
+= a² = {n} and b² = {n}, so c = √(a² − b²) = {n}.
+h a² = {1} और b² = {2}, इसलिए c = √(a² − b²) = {3}।
+m a² = {1} आणि b² = {2}, म्हणून c = √(a² − b²) = {3}.
+= The foci are 2c = {} apart.
+h नाभियों के बीच की दूरी 2c = {1} है।
+m नाभींमधील अंतर 2c = {1} आहे.
+= a = {} and b = {}. What is a · b?
+h a = {1} और b = {2}। a · b कितना है?
+m a = {1} आणि b = {2}. a · b किती?
+= Multiply the i, j and k parts and add.
+h i, j और k वाले भागों को गुणा करके जोड़ें।
+m i, j आणि k चे भाग गुणून बेरीज करा.
+= |a| = {n}, |b| = {n} and a · b = {n}. What is |a × b|?
+h |a| = {1}, |b| = {2} और a · b = {3}। |a × b| कितना है?
+m |a| = {1}, |b| = {2} आणि a · b = {3}. |a × b| किती?
+= What is the area of the triangle with corners {} and {}?
+h {1} और {2} शीर्षों वाले त्रिभुज का क्षेत्रफल कितना है?
+m {1} आणि {2} हे शिरोबिंदू असलेल्या त्रिकोणाचे क्षेत्रफळ किती?
+= Area = ½ {}.
+h क्षेत्रफल = ½ {1}।
+m क्षेत्रफळ = ½ {1}.
+= How far is the origin from the plane {}?
+h मूल बिंदु समतल {1} से कितनी दूर है?
+m आरंभबिंदू {1} या प्रतलापासून किती दूर आहे?
+= θ is an acute angle and sin θ = {}. What is {}?
+h θ एक न्यून कोण है और sin θ = {1}। {2} कितना है?
+m θ हा लघुकोन आहे आणि sin θ = {1}. {2} किती?
+= The three sides are {n}, {n} and {n}. So cos θ = {}.
+h तीनों भुजाएँ {1}, {2} और {3} हैं। इसलिए cos θ = {4}।
+m तीन बाजू {1}, {2} आणि {3} आहेत. म्हणून cos θ = {4}.
+= cos θ = side next to θ ÷ hypotenuse = {}
+h cos θ = θ के पास की भुजा ÷ कर्ण = {1}
+m cos θ = θ जवळची बाजू ÷ कर्ण = {1}
+= tan A = {} and tan B = {}. What is tan (A + B)?
+h tan A = {1} और tan B = {2}। tan (A + B) कितना है?
+m tan A = {1} आणि tan B = {2}. tan (A + B) किती?
+= What is the variance of {}?
+h {1} का प्रसरण कितना है?
+m {1} चे प्रचरण किती?
+= The mean is {n}.
+h माध्य {1} है।
+m मध्य {1} आहे.
+= Squares of the differences add up to {n}. Divide by 5: {}
+h अंतरों के वर्गों का योग {1} है। 5 से भाग दें: {2}
+m फरकांच्या वर्गांची बेरीज {1} आहे. 5 ने भागा: {2}
+= Two dice are thrown. What is the probability that the total is {n}?
+h दो पासे फेंके जाते हैं। योग {1} आने की प्रायिकता कितनी है?
+m दोन फासे टाकले जातात. बेरीज {1} येण्याची संभाव्यता किती?
+= There are 6 × 6 = 36 equally likely results.
+h 6 × 6 = 36 बराबर संभावना वाले परिणाम हैं।
+m 6 × 6 = 36 समान शक्यतेचे निकाल आहेत.
+= {n} of them give {n}, so the probability is {}
+h इनमें से {1} में योग {2} आता है, इसलिए प्रायिकता है {3}
+m त्यांपैकी {1} मध्ये बेरीज {2} येते, म्हणून संभाव्यता आहे {3}
+= A bag has {n} red and {n} blue balls. Two are taken out together. What is the probability that both are red?
+h एक थैले में {1} लाल और {2} नीली गेंदें हैं। दो गेंदें एक साथ निकाली जाती हैं। दोनों के लाल होने की प्रायिकता कितनी है?
+m एका पिशवीत {1} लाल आणि {2} निळे चेंडू आहेत. दोन चेंडू एकत्र काढले जातात. दोन्ही लाल असण्याची संभाव्यता किती?
+= First red: {}. Then red again: {}.
+h पहली लाल: {1}। फिर लाल: {2}।
+m आधी लाल: {1}. पुन्हा लाल: {2}.
+= A and B are independent events. P(A) = {n} and P(B) = {n}. What is P(A or B)?
+h A और B स्वतंत्र घटनाएँ हैं। P(A) = {1} और P(B) = {2}। P(A या B) कितना है?
+m A आणि B या स्वतंत्र घटना आहेत. P(A) = {1} आणि P(B) = {2}. P(A किंवा B) किती?
+= P(A and B) = {}.
+h P(A और B) = {1}।
+m P(A आणि B) = {1}.
+= P(A or B) = {}
+h P(A या B) = {1}
+m P(A किंवा B) = {1}
+= Machine A makes {n}% of the bolts, and {n}% of its bolts are bad. Machine B makes the rest, and {n}% of its bolts are bad. A bolt is found to be bad. What is the probability that A made it?
+h मशीन A {1}% बोल्ट बनाती है और उसके {2}% बोल्ट ख़राब होते हैं। बाकी मशीन B बनाती है और उसके {3}% बोल्ट ख़राब होते हैं। एक बोल्ट ख़राब निकला। उसे A ने बनाया, इसकी प्रायिकता कितनी है?
+m मशीन A {1}% बोल्ट बनवते आणि तिचे {2}% बोल्ट खराब असतात. बाकीचे मशीन B बनवते आणि तिचे {3}% बोल्ट खराब असतात. एक बोल्ट खराब निघाला. तो A ने बनवला असण्याची संभाव्यता किती?
+= Out of 10,000 bolts, bad ones from A: {}. Bad ones from B: {}.
+h 10,000 बोल्ट में A के ख़राब: {1}। B के ख़राब: {2}।
+m 10,000 बोल्टपैकी A चे खराब: {1}. B चे खराब: {2}.
+= A binomial distribution has mean {n} and variance {n}. What is n?
+h द्विपद बंटन का माध्य {1} और प्रसरण {2} है। n कितना है?
+m द्विपद वितरणाचा मध्य {1} आणि प्रचरण {2} आहे. n किती?
+= Mean = np and variance = npq, so q = {} and p = {}.
+h माध्य = np और प्रसरण = npq, इसलिए q = {1} और p = {2}।
+m मध्य = np आणि प्रचरण = npq, म्हणून q = {1} आणि p = {2}.
+= How many moles are there in {n} g of {} ({}, molar mass {n} g/mol)?
+h {1} g {2} ({3}, मोलर द्रव्यमान {4} g/mol) में कितने मोल हैं?
+m {1} g {2} ({3}, मोलर वस्तुमान {4} g/mol) मध्ये किती मोल आहेत?
+= Moles = mass ÷ molar mass.
+h मोल = द्रव्यमान ÷ मोलर द्रव्यमान।
+m मोल = वस्तुमान ÷ मोलर वस्तुमान.
+= What volume does {n} g of {} ({}, molar mass {n} g/mol) fill at 0 °C and 1 atm? (1 mole of gas fills 22.4 L there)
+h 0 °C और 1 atm पर {1} g {2} ({3}, मोलर द्रव्यमान {4} g/mol) का आयतन कितना होगा? (वहाँ गैस का 1 मोल 22.4 L घेरता है)
+m 0 °C आणि 1 atm ला {1} g {2} ({3}, मोलर वस्तुमान {4} g/mol) चे आकारमान किती असेल? (तेथे वायूचा 1 मोल 22.4 L जागा व्यापतो)
+= {n} g of {} (molar mass {n} g/mol) is dissolved to make {n} mL of solution. What is its molarity?
+h {1} g {2} (मोलर द्रव्यमान {3} g/mol) घोलकर {4} mL विलयन बनाया जाता है। उसकी मोलरता कितनी है?
+m {1} g {2} (मोलर वस्तुमान {3} g/mol) विरघळवून {4} mL द्रावण बनवले. त्याची मोलरता किती?
+= Molarity = moles ÷ litres = {}
+h मोलरता = मोल ÷ लीटर = {1}
+m मोलरता = मोल ÷ लिटर = {1}
+= Moles = {}.
+h मोल = {1}।
+m मोल = {1}.
+= {n} mL of {n} M HCl is to be made {n} M. What must the final volume be?
+h {1} mL {2} M HCl को {3} M बनाना है। अंतिम आयतन कितना होना चाहिए?
+m {1} mL {2} M HCl चे {3} M करायचे आहे. अंतिम आकारमान किती असावे?
+= So {n} mL of water is added.
+h यानी {1} mL पानी मिलाना है।
+m म्हणजे {1} mL पाणी घालायचे.
+= What is the pH of {n} M {} at {n} °C?
+h {3} °C पर {1} M {2} का pH कितना है?
+m {3} °C ला {1} M {2} चा pH किती?
+= HCl is a strong acid, so [H⁺] = {n} M.
+h HCl प्रबल अम्ल है, इसलिए [H⁺] = {1} M।
+m HCl हे तीव्र आम्ल आहे, म्हणून [H⁺] = {1} M.
+= [OH⁻] = {n} M, so pOH = {n}.
+h [OH⁻] = {1} M, इसलिए pOH = {2}।
+m [OH⁻] = {1} M, म्हणून pOH = {2}.
+= The half-life of a first-order reaction is {n} minutes. How long does it take for {n}% of the reaction to finish?
+h प्रथम कोटि की अभिक्रिया की अर्धायु {1} मिनट है। {2}% अभिक्रिया पूरी होने में कितना समय लगेगा?
+m प्रथम कोटीच्या अभिक्रियेचा अर्धायुकाल {1} मिनिटे आहे. {2}% अभिक्रिया पूर्ण व्हायला किती वेळ लागेल?
+= After each half-life, half of what is left remains. So {n}% takes {n} half-lives.
+h हर अर्धायु के बाद बचे हुए का आधा रह जाता है। इसलिए {1}% में {2} अर्धायु लगती हैं।
+m प्रत्येक अर्धायुकालानंतर उरलेल्याचा अर्धा भाग राहतो. म्हणून {1}% साठी {2} अर्धायुकाल लागतात.
+= <b>{n} minutes</b>
+h <b>{1} मिनट</b>
+m <b>{1} मिनिटे</b>
+= A reaction has rate = {}. [A] is made {n} times as large, and [B] {n} times as large. How many times as fast is the reaction now?
+h एक अभिक्रिया का वेग = {1}। [A] को {2} गुना और [B] को {3} गुना किया जाता है। अभिक्रिया अब कितनी गुनी तेज़ है?
+m एका अभिक्रियेचा वेग = {1}. [A] {2} पट आणि [B] {3} पट केले जाते. अभिक्रिया आता किती पट वेगवान आहे?
+= Each concentration change is raised to its own power.
+h हर सांद्रता का बदलाव अपनी घात तक बढ़ाया जाता है।
+m प्रत्येक संहतीतील बदल त्याच्या घातापर्यंत वाढवला जातो.
+= For A ⇌ 2B, the amounts at equilibrium are [A] = {n} M and [B] = {n} M. What is K<sub>c</sub>?
+h A ⇌ 2B के लिए साम्य पर [A] = {1} M और [B] = {2} M है। K<sub>c</sub> कितना है?
+m A ⇌ 2B साठी समतोलाला [A] = {1} M आणि [B] = {2} M आहे. K<sub>c</sub> किती?
+= {n} g of {} (molar mass {n} g/mol) is dissolved in {n} g of water. By how much does the boiling point rise? (K<sub>b</sub> = 0.52 K kg/mol)
+h {4} g पानी में {1} g {2} (मोलर द्रव्यमान {3} g/mol) घोला जाता है। क्वथनांक कितना बढ़ेगा? (K<sub>b</sub> = 0.52 K kg/mol)
+m {4} g पाण्यात {1} g {2} (मोलर वस्तुमान {3} g/mol) विरघळवले. उत्कलनबिंदू किती वाढेल? (K<sub>b</sub> = 0.52 K kg/mol)
+= Molality = {}.
+h मोललता = {1}।
+m मोललता = {1}.
+= Rise = K<sub>b</sub> × m = {}
+h वृद्धि = K<sub>b</sub> × m = {1}
+m वाढ = K<sub>b</sub> × m = {1}
+= A reaction has ΔH = +{n} kJ/mol and ΔS = +{n} J/K per mol. Above what temperature does it go by itself?
+h एक अभिक्रिया के लिए ΔH = +{1} kJ/mol और ΔS = +{2} J/K प्रति mol है। किस ताप से ऊपर वह अपने आप होगी?
+m एका अभिक्रियेसाठी ΔH = +{1} kJ/mol आणि ΔS = +{2} J/K प्रति mol आहे. कोणत्या तापमानाच्या वर ती आपोआप होईल?
+= ΔG = ΔH − TΔS must be negative, so T must be more than ΔH ÷ ΔS.
+h ΔG = ΔH − TΔS ऋणात्मक होना चाहिए, इसलिए T, ΔH ÷ ΔS से अधिक होना चाहिए।
+m ΔG = ΔH − TΔS ऋण असायला हवे, म्हणून T हे ΔH ÷ ΔS पेक्षा जास्त हवे.
+= How many grams of {} are deposited when {n} faraday of charge passes through a solution of {}? (atomic mass {n})
+h {3} के विलयन से {2} फ़ैराडे आवेश गुज़रने पर कितने ग्राम {1} जमा होगा? (परमाणु द्रव्यमान {4})
+m {3} च्या द्रावणातून {2} फॅरडे प्रभार गेल्यास किती ग्रॅम {1} साचेल? (अणुवस्तुमान {4})
+= One mole of {} needs {n} moles of electrons, which is {n} faraday.
+h {1} के एक मोल को {2} मोल इलेक्ट्रॉन चाहिए, यानी {3} फ़ैराडे।
+m {1} च्या एका मोलला {2} मोल इलेक्ट्रॉन लागतात, म्हणजे {3} फॅरडे.
+= One mole of {} needs {n} mole of electrons, which is {n} faraday.
+h {1} के एक मोल को {2} मोल इलेक्ट्रॉन चाहिए, यानी {3} फ़ैराडे।
+m {1} च्या एका मोलला {2} मोल इलेक्ट्रॉन लागतात, म्हणजे {3} फॅरडे.
+= E° of {} is {} V and E° of {} is {} V. What is the E° of the cell made from them?
+h {1} का E° {2} V और {3} का E° {4} V है। इनसे बने सेल का E° कितना है?
+m {1} चा E° {2} V आणि {3} चा E° {4} V आहे. यांपासून बनलेल्या घटाचा E° किती?
+= The one with the higher E° is the cathode: {}.
+h जिसका E° अधिक है, वह कैथोड है: {1}।
+m ज्याचा E° जास्त तो कॅथोड: {1}.
+= E° of cell = cathode − anode = {}
+h सेल का E° = कैथोड − ऐनोड = {1}
+m घटाचा E° = कॅथोड − ॲनोड = {1}
+= {n} g of hydrogen is burnt with {n} g of oxygen. How much water is formed? (2H₂ + O₂ → 2H₂O)
+h {1} g हाइड्रोजन {2} g ऑक्सीजन के साथ जलाई जाती है। कितना पानी बनेगा? (2H₂ + O₂ → 2H₂O)
+m {1} g हायड्रोजन {2} g ऑक्सिजनसोबत जाळला जातो. किती पाणी तयार होईल? (2H₂ + O₂ → 2H₂O)
+= Hydrogen: {n} mol. Oxygen: {n} mol. They react as 2 : 1.
+h हाइड्रोजन: {1} mol। ऑक्सीजन: {2} mol। वे 2 : 1 में अभिक्रिया करती हैं।
+m हायड्रोजन: {1} mol. ऑक्सिजन: {2} mol. ते 2 : 1 प्रमाणात अभिक्रिया करतात.
+= Hydrogen runs out first, so {n} mol of water is formed.
+h हाइड्रोजन पहले ख़त्म होती है, इसलिए {1} mol पानी बनता है।
+m हायड्रोजन आधी संपतो, म्हणून {1} mol पाणी तयार होते.
+= Oxygen runs out first, so {n} mol of water is formed.
+h ऑक्सीजन पहले ख़त्म होती है, इसलिए {1} mol पानी बनता है।
+m ऑक्सिजन आधी संपतो, म्हणून {1} mol पाणी तयार होते.
+= Two charges of {n} μC and {n} μC are {n} cm apart in air. What is the force between them? (1/4πε₀ = 9 × 10⁹ N m²/C²)
+h {1} μC और {2} μC के दो आवेश हवा में {3} cm दूर हैं। उनके बीच कितना बल है? (1/4πε₀ = 9 × 10⁹ N m²/C²)
+m {1} μC आणि {2} μC चे दोन प्रभार हवेत {3} cm अंतरावर आहेत. त्यांमधील बल किती? (1/4πε₀ = 9 × 10⁹ N m²/C²)
+= F = 9 × 10⁹ × q₁q₂ ÷ r², with charges in coulomb and r in metres.
+h F = 9 × 10⁹ × q₁q₂ ÷ r², जहाँ आवेश कूलॉम में और r मीटर में है।
+m F = 9 × 10⁹ × q₁q₂ ÷ r², येथे प्रभार कूलोममध्ये आणि r मीटरमध्ये आहे.
+= Capacitors of {n} μF and {n} μF are joined in parallel. What is their total capacitance?
+h {1} μF और {2} μF के संधारित्र समांतर क्रम में जोड़े जाते हैं। कुल धारिता कितनी है?
+m {1} μF आणि {2} μF चे धारित्र समांतर जोडले आहेत. एकूण धारकता किती?
+= Capacitors of {n} μF and {n} μF are joined in series. What is their total capacitance?
+h {1} μF और {2} μF के संधारित्र श्रेणी क्रम में जोड़े जाते हैं। कुल धारिता कितनी है?
+m {1} μF आणि {2} μF चे धारित्र एकसरीत जोडले आहेत. एकूण धारकता किती?
+= In parallel, C = C₁ + C₂. This is the opposite of resistors.
+h समांतर क्रम में C = C₁ + C₂। यह प्रतिरोधों से उलटा है।
+m समांतर जोडणीत C = C₁ + C₂. हे रोधांच्या उलट आहे.
+= In series, 1/C = 1/C₁ + 1/C₂, so C = C₁C₂ ÷ (C₁ + C₂).
+h श्रेणी क्रम में 1/C = 1/C₁ + 1/C₂, इसलिए C = C₁C₂ ÷ (C₁ + C₂)।
+m एकसर जोडणीत 1/C = 1/C₁ + 1/C₂, म्हणून C = C₁C₂ ÷ (C₁ + C₂).
+= A capacitor of {n} μF is charged to {n} V. How much energy is stored in it?
+h {1} μF का संधारित्र {2} V तक आवेशित किया जाता है। उसमें कितनी ऊर्जा जमा है?
+m {1} μF चा धारित्र {2} V पर्यंत प्रभारित केला. त्यात किती ऊर्जा साठली आहे?
+= Energy = ½CV².
+h ऊर्जा = ½CV²।
+m ऊर्जा = ½CV².
+= Resistors of {n} Ω and {n} Ω are in parallel, and {n} Ω is in series with them. The battery is {n} V. What current does it give?
+h {1} Ω और {2} Ω के प्रतिरोध समांतर क्रम में हैं, और {3} Ω उनके साथ श्रेणी में है। बैटरी {4} V की है। वह कितनी धारा देती है?
+m {1} Ω आणि {2} Ω चे रोध समांतर आहेत, आणि {3} Ω त्यांच्यासोबत एकसरीत आहे. बॅटरी {4} V ची आहे. ती किती विद्युतधारा देते?
+= Parallel part: {}.
+h समांतर भाग: {1}।
+m समांतर भाग: {1}.
+= A cell of EMF {n} V and internal resistance {n} Ω is joined to a resistor of {n} Ω. What is the voltage across the resistor?
+h {1} V विद्युत वाहक बल और {2} Ω आंतरिक प्रतिरोध वाला सेल {3} Ω के प्रतिरोध से जोड़ा जाता है। प्रतिरोध के सिरों पर वोल्टता कितनी है?
+m {1} V विद्युतचालक बल आणि {2} Ω अंतर्गत रोध असलेला घट {3} Ω च्या रोधाला जोडला आहे. रोधाच्या टोकांमधील व्होल्टता किती?
+= A long straight wire carries {n} A. What is the magnetic field {n} cm from it? (μ₀ = 4π × 10⁻⁷ T m/A)
+h एक लंबे सीधे तार में {1} A धारा है। उससे {2} cm दूर चुंबकीय क्षेत्र कितना है? (μ₀ = 4π × 10⁻⁷ T m/A)
+m एका लांब सरळ तारेतून {1} A धारा वाहते. तिच्यापासून {2} cm अंतरावर चुंबकीय क्षेत्र किती? (μ₀ = 4π × 10⁻⁷ T m/A)
+= The magnetic flux through a coil of {n} turns changes from {n} Wb to {n} Wb in {n} s. What EMF is induced?
+h {1} फेरों की कुंडली से गुज़रने वाला चुंबकीय फ्लक्स {4} s में {2} Wb से {3} Wb हो जाता है। प्रेरित विद्युत वाहक बल (EMF) कितना है?
+m {1} वेढ्यांच्या कुंडलीतील चुंबकीय अभिवाह {4} s मध्ये {2} Wb वरून {3} Wb होतो. प्रवर्तित विद्युतचालक बल (EMF) किती?
+= EMF = N × change in flux ÷ time.
+h EMF = N × फ्लक्स में बदलाव ÷ समय।
+m EMF = N × अभिवाहातील बदल ÷ वेळ.
+= A transformer has {n} turns in the primary and {n} in the secondary. The input is {n} V AC. What is the output voltage?
+h ट्रांसफ़ॉर्मर की प्राथमिक कुंडली में {1} और द्वितीयक में {2} फेरे हैं। निवेश {3} V AC है। निर्गत वोल्टता कितनी है?
+m ट्रान्सफॉर्मरच्या प्राथमिक कुंडलीत {1} आणि दुय्यम कुंडलीत {2} वेढे आहेत. आदान {3} V AC आहे. प्रदान व्होल्टता किती?
+= In a series LCR circuit, R = {n} Ω, X<sub>L</sub> = {n} Ω and X<sub>C</sub> = {n} Ω. What is the impedance?
+h श्रेणी LCR परिपथ में R = {1} Ω, X<sub>L</sub> = {2} Ω और X<sub>C</sub> = {3} Ω है। प्रतिबाधा कितनी है?
+m एकसर LCR परिपथात R = {1} Ω, X<sub>L</sub> = {2} Ω आणि X<sub>C</sub> = {3} Ω आहे. प्रतिरोध (impedance) किती?
+= In a metre bridge, {n} Ω is in the left gap, and the balance point is {n} cm from the left end. What is the resistance in the right gap?
+h मीटर सेतु में बाएँ अंतराल में {1} Ω है और संतुलन बिंदु बाएँ सिरे से {2} cm पर है। दाएँ अंतराल में प्रतिरोध कितना है?
+m मीटर सेतूच्या डाव्या फटीत {1} Ω आहे आणि संतुलन बिंदू डाव्या टोकापासून {2} cm वर आहे. उजव्या फटीतील रोध किती?
+= A Carnot engine works between {n} K and {n} K. What is its efficiency?
+h एक कार्नो इंजन {1} K और {2} K के बीच काम करता है। उसकी दक्षता कितनी है?
+m एक कार्नो इंजिन {1} K आणि {2} K यांमध्ये चालते. त्याची कार्यक्षमता किती?
+= Efficiency = 1 − T₂ ÷ T₁, with both in kelvin.
+h दक्षता = 1 − T₂ ÷ T₁, दोनों केल्विन में।
+m कार्यक्षमता = 1 − T₂ ÷ T₁, दोन्ही केल्विनमध्ये.
+= A gas is given {n} J of heat and does {n} J of work. By how much does its internal energy increase?
+h एक गैस को {1} J ऊष्मा दी जाती है और वह {2} J कार्य करती है। उसकी आंतरिक ऊर्जा कितनी बढ़ती है?
+m एका वायूला {1} J उष्णता दिली आणि त्याने {2} J कार्य केले. त्याची अंतर्गत ऊर्जा किती वाढते?
+= First law: ΔQ = ΔU + ΔW.
+h प्रथम नियम: ΔQ = ΔU + ΔW।
+m प्रथम नियम: ΔQ = ΔU + ΔW.
+= A gas fills {n} L at {n} °C. It is heated to {n} °C at the same pressure. What is its volume now?
+h एक गैस {2} °C पर {1} L जगह घेरती है। उसे उसी दाब पर {3} °C तक गरम किया जाता है। अब उसका आयतन कितना है?
+m एक वायू {2} °C ला {1} L जागा व्यापतो. त्याला त्याच दाबावर {3} °C पर्यंत तापवले. आता त्याचे आकारमान किती?
+= Change to kelvin first: {n} K and {n} K.
+h पहले केल्विन में बदलें: {1} K और {2} K।
+m आधी केल्विनमध्ये रूपांतर करा: {1} K आणि {2} K.
+= {n} kg of water at {n} °C is mixed with {n} kg of water at {n} °C. What is the final temperature, if no heat is lost?
+h {2} °C का {1} kg पानी, {4} °C के {3} kg पानी में मिलाया जाता है। ऊष्मा की हानि न हो, तो अंतिम ताप कितना होगा?
+m {2} °C चे {1} kg पाणी {4} °C च्या {3} kg पाण्यात मिसळले. उष्णता वाया गेली नाही, तर अंतिम तापमान किती?
+= Heat lost by hot water = heat gained by cold water.
+h गरम पानी की दी ऊष्मा = ठंडे पानी की ली ऊष्मा।
+m गरम पाण्याने दिलेली उष्णता = थंड पाण्याने घेतलेली उष्णता.
+= A particle moves as x = {} (x in cm, t in s). What is its greatest speed?
+h एक कण x = {1} के अनुसार चलता है (x cm में, t s में)। उसकी अधिकतम चाल कितनी है?
+m एक कण x = {1} प्रमाणे हलतो (x cm मध्ये, t s मध्ये). त्याची कमाल चाल किती?
+= A particle moves as x = {} (x in cm, t in s). What is its greatest acceleration?
+h एक कण x = {1} के अनुसार चलता है (x cm में, t s में)। उसका अधिकतम त्वरण कितना है?
+m एक कण x = {1} प्रमाणे हलतो (x cm मध्ये, t s मध्ये). त्याचे कमाल त्वरण किती?
+= Compare with x = A sin ωt: A = {n} and ω = {n}.
+h x = A sin ωt से तुलना करें: A = {1} और ω = {2}।
+m x = A sin ωt शी तुलना करा: A = {1} आणि ω = {2}.
+= Greatest speed = {}
+h अधिकतम चाल = {1}
+m कमाल चाल = {1}
+= Greatest acceleration = {}
+h अधिकतम त्वरण = {1}
+m कमाल त्वरण = {1}
+= A wave is {}, with x in metres and t in seconds. What is its speed?
+h एक तरंग {1} है, जहाँ x मीटर में और t सेकंड में है। उसकी चाल कितनी है?
+m एक तरंग {1} आहे, x मीटरमध्ये आणि t सेकंदांत आहे. तिची चाल किती?
+= Compare with {}.
+h {1} से तुलना करें।
+m {1} शी तुलना करा.
+= Speed = ω ÷ k = {}
+h चाल = ω ÷ k = {1}
+m चाल = ω ÷ k = {1}
+= An organ pipe {n} cm long is open at both ends. What is its lowest frequency? (speed of sound = 340 m/s)
+h {1} cm लंबा ऑर्गन पाइप दोनों सिरों पर खुला है। उसकी सबसे कम आवृत्ति कितनी है? (ध्वनि की चाल = 340 m/s)
+m {1} cm लांब ऑर्गन पाइप दोन्ही टोकांना उघडा आहे. त्याची सर्वांत कमी वारंवारता किती? (ध्वनीची चाल = 340 m/s)
+= An organ pipe {n} cm long is closed at one end. What is its lowest frequency? (speed of sound = 340 m/s)
+h {1} cm लंबा ऑर्गन पाइप एक सिरे पर बंद है। उसकी सबसे कम आवृत्ति कितनी है? (ध्वनि की चाल = 340 m/s)
+m {1} cm लांब ऑर्गन पाइप एका टोकाला बंद आहे. त्याची सर्वांत कमी वारंवारता किती? (ध्वनीची चाल = 340 m/s)
+= The longest wave has length {}.
+h सबसे लंबी तरंग की लंबाई है {1}।
+m सर्वांत लांब तरंगाची लांबी आहे {1}.
+= A car moves towards you at {n} m/s and sounds a horn of {n} Hz. What frequency do you hear? (speed of sound = 340 m/s)
+h एक कार {1} m/s से आपकी ओर आ रही है और {2} Hz का हॉर्न बजाती है। आपको कौन-सी आवृत्ति सुनाई देगी? (ध्वनि की चाल = 340 m/s)
+m एक कार {1} m/s ने तुमच्याकडे येत आहे आणि {2} Hz चा हॉर्न वाजवते. तुम्हाला कोणती वारंवारता ऐकू येईल? (ध्वनीची चाल = 340 m/s)
+= f′ = f × v ÷ (v − u), as the car is coming closer.
+h f′ = f × v ÷ (v − u), क्योंकि कार पास आ रही है।
+m f′ = f × v ÷ (v − u), कारण कार जवळ येत आहे.
+= A car starts from rest and speeds up at {n} m/s². How far does it go in {n} s?
+h एक कार विराम से चलकर {1} m/s² से त्वरित होती है। {2} s में वह कितनी दूर जाएगी?
+m एक कार विरामापासून {1} m/s² त्वरणाने वेग घेते. {2} s मध्ये ती किती अंतर जाईल?
+= s = ut + ½at², and u = 0.
+h s = ut + ½at², और u = 0।
+m s = ut + ½at², आणि u = 0.
+= A ball is thrown straight up at {n} m/s. After how many seconds does it come back to the hand? (g = 10 m/s²)
+h एक गेंद {1} m/s से सीधे ऊपर फेंकी जाती है। कितने सेकंड बाद वह हाथ में लौटेगी? (g = 10 m/s²)
+m एक चेंडू {1} m/s ने सरळ वर फेकला. किती सेकंदांनी तो हातात परत येईल? (g = 10 m/s²)
+= A ball is thrown straight up at {n} m/s. How high does it go? (g = 10 m/s²)
+h एक गेंद {1} m/s से सीधे ऊपर फेंकी जाती है। वह कितनी ऊँची जाएगी? (g = 10 m/s²)
+m एक चेंडू {1} m/s ने सरळ वर फेकला. तो किती उंच जाईल? (g = 10 m/s²)
+= Time to go up = {}.
+h ऊपर जाने का समय = {1}।
+m वर जाण्याचा वेळ = {1}.
+= At the top v = 0, so h = u² ÷ 2g.
+h सबसे ऊपर v = 0, इसलिए h = u² ÷ 2g।
+m सर्वांत वर v = 0, म्हणून h = u² ÷ 2g.
+= It takes the same time to come down, so the total is {}
+h नीचे आने में भी उतना ही समय लगता है, इसलिए कुल है {1}
+m खाली यायलाही तेवढाच वेळ लागतो, म्हणून एकूण आहे {1}
+= A ball is thrown at {n} m/s, at {n}° to the ground. What is its greatest height? (g = 10 m/s²)
+h एक गेंद {1} m/s से, ज़मीन से {2}° पर फेंकी जाती है। वह अधिकतम कितनी ऊँची जाएगी? (g = 10 m/s²)
+m एक चेंडू {1} m/s ने, जमिनीशी {2}° कोनात फेकला. त्याची कमाल उंची किती? (g = 10 m/s²)
+= A ball is thrown at {n} m/s, at {n}° to the ground. How far away does it land? (g = 10 m/s²)
+h एक गेंद {1} m/s से, ज़मीन से {2}° पर फेंकी जाती है। वह कितनी दूर गिरेगी? (g = 10 m/s²)
+m एक चेंडू {1} m/s ने, जमिनीशी {2}° कोनात फेकला. तो किती दूर पडेल? (g = 10 m/s²)
+= Greatest height = {}.
+h अधिकतम ऊँचाई = {1}।
+m कमाल उंची = {1}.
+= Range = {}.
+h परास = {1}।
+m पल्ला = {1}.
+= {}, so the height = {}
+h {1}, इसलिए ऊँचाई = {2}
+m {1}, म्हणून उंची = {2}
+= {}, so the range = {}
+h {1}, इसलिए परास = {2}
+m {1}, म्हणून पल्ला = {2}
+= A trolley of {n} kg moving at {n} m/s hits a trolley of {n} kg at rest, and they stick together. What is their speed after that?
+h {2} m/s से चलती {1} kg की ट्रॉली, रुकी हुई {3} kg की ट्रॉली से टकराती है और दोनों चिपक जाती हैं। उसके बाद उनकी चाल कितनी है?
+m {2} m/s ने जाणारी {1} kg ची ट्रॉली, थांबलेल्या {3} kg च्या ट्रॉलीवर आदळते आणि दोन्ही चिकटतात. त्यानंतर त्यांची चाल किती?
+= Momentum before = momentum after.
+h पहले का संवेग = बाद का संवेग।
+m आधीचा संवेग = नंतरचा संवेग.
+= A box of {n} kg is pushed along a floor with a force of {n} N. The coefficient of friction is {n}. What is its acceleration? (g = 10 m/s²)
+h {1} kg के बक्से को फ़र्श पर {2} N बल से धकेला जाता है। घर्षण गुणांक {3} है। उसका त्वरण कितना है? (g = 10 m/s²)
+m {1} kg ची पेटी जमिनीवर {2} N बलाने ढकलली जाते. घर्षण गुणांक {3} आहे. तिचे त्वरण किती? (g = 10 m/s²)
+= Friction = μmg = {}.
+h घर्षण = μmg = {1}।
+m घर्षण = μmg = {1}.
+= Net force = {}.
+h कुल बल = {1}।
+m निव्वळ बल = {1}.
+= The speed of a {n} kg body goes up from {n} m/s to {n} m/s. How much work was done on it?
+h {1} kg के पिंड की चाल {2} m/s से बढ़कर {3} m/s हो जाती है। उस पर कितना कार्य किया गया?
+m {1} kg च्या वस्तूची चाल {2} m/s वरून {3} m/s होते. तिच्यावर किती कार्य केले गेले?
+= Work done = change in kinetic energy.
+h किया गया कार्य = गतिज ऊर्जा में बदलाव।
+m केलेले कार्य = गतिज ऊर्जेतील बदल.
+= A pump lifts {n} kg of water through {n} m in {n} s. What is its power? (g = 10 m/s²)
+h एक पंप {3} s में {1} kg पानी को {2} m ऊपर उठाता है। उसकी शक्ति कितनी है? (g = 10 m/s²)
+m एक पंप {3} s मध्ये {1} kg पाणी {2} m वर उचलतो. त्याची शक्ती किती? (g = 10 m/s²)
+= Power = mgh ÷ t.
+h शक्ति = mgh ÷ t।
+m शक्ती = mgh ÷ t.
+= A stone of {n} kg moves in a circle of radius {n} m at {n} m/s. What is the centripetal force?
+h {1} kg का पत्थर {2} m त्रिज्या के वृत्त में {3} m/s से घूमता है। अभिकेंद्र बल कितना है?
+m {1} kg चा दगड {2} m त्रिज्येच्या वर्तुळात {3} m/s ने फिरतो. अभिकेंद्री बल किती?
+= A torque of {n} N m acts on a wheel at rest. Its moment of inertia is {n} kg m². What is its angular speed after {n} s?
+h रुके हुए पहिए पर {1} N m का बल आघूर्ण लगता है। उसका जड़त्व आघूर्ण {2} kg m² है। {3} s बाद उसकी कोणीय चाल कितनी है?
+m थांबलेल्या चाकावर {1} N m बलआघूर्ण लागतो. त्याचा जडत्व आघूर्ण {2} kg m² आहे. {3} s नंतर त्याची कोनीय चाल किती?
+= α = torque ÷ I = {}.
+h α = बल आघूर्ण ÷ I = {1}।
+m α = बलआघूर्ण ÷ I = {1}.
+= Water flows at {n} m/s in a pipe {n} cm wide. The pipe then narrows to {n} cm. What is the speed there?
+h {2} cm चौड़े पाइप में पानी {1} m/s से बहता है। आगे पाइप {3} cm का हो जाता है। वहाँ चाल कितनी है?
+m {2} cm रुंद पाइपमधून पाणी {1} m/s ने वाहते. पुढे पाइप {3} cm चा होतो. तेथे चाल किती?
+= A₁v₁ = A₂v₂, and the area goes as the square of the width.
+h A₁v₁ = A₂v₂, और क्षेत्रफल चौड़ाई के वर्ग के अनुसार बदलता है।
+m A₁v₁ = A₂v₂, आणि क्षेत्रफळ रुंदीच्या वर्गानुसार बदलते.
+= An object is {n} cm from a convex lens of focal length {n} cm. How far from the lens is the image?
+h एक वस्तु {2} cm फ़ोकस दूरी के उत्तल लेंस से {1} cm दूर है। प्रतिबिंब लेंस से कितनी दूर बनेगा?
+m एक वस्तू {2} cm नाभीय अंतराच्या बहिर्वक्र भिंगापासून {1} cm अंतरावर आहे. प्रतिमा भिंगापासून किती अंतरावर असेल?
+= 1/v − 1/u = 1/f, with u = {} cm.
+h 1/v − 1/u = 1/f, जहाँ u = {1} cm।
+m 1/v − 1/u = 1/f, येथे u = {1} cm.
+= 1/v = {}, so v = {}
+h 1/v = {1}, इसलिए v = {2}
+m 1/v = {1}, म्हणून v = {2}
+= A convex lens of focal length {n} cm is kept touching a concave lens of focal length {n} cm. What is the power of the pair?
+h {1} cm फ़ोकस दूरी का उत्तल लेंस, {2} cm फ़ोकस दूरी के अवतल लेंस से सटाकर रखा है। दोनों की कुल क्षमता कितनी है?
+m {1} cm नाभीय अंतराचे बहिर्वक्र भिंग, {2} cm नाभीय अंतराच्या अंतर्वक्र भिंगाला चिकटवून ठेवले आहे. जोडीची एकूण शक्ती किती?
+= A convex lens of focal length {n} cm is kept touching a convex lens of focal length {n} cm. What is the power of the pair?
+h {1} cm फ़ोकस दूरी का उत्तल लेंस, {2} cm फ़ोकस दूरी के उत्तल लेंस से सटाकर रखा है। दोनों की कुल क्षमता कितनी है?
+m {1} cm नाभीय अंतराचे बहिर्वक्र भिंग, {2} cm नाभीय अंतराच्या बहिर्वक्र भिंगाला चिकटवून ठेवले आहे. जोडीची एकूण शक्ती किती?
+= Power = 100 ÷ focal length in cm. It is negative for a concave lens.
+h क्षमता = 100 ÷ cm में फ़ोकस दूरी। अवतल लेंस के लिए यह ऋणात्मक है।
+m शक्ती = 100 ÷ cm मधील नाभीय अंतर. अंतर्वक्र भिंगासाठी ती ऋण असते.
+= In Young’s experiment, light of {n} nm falls on slits {n} mm apart. The screen is {n} m away. What is the fringe width?
+h यंग के प्रयोग में {1} nm का प्रकाश {2} mm दूर की झिरियों पर पड़ता है। परदा {3} m दूर है। फ्रिंज की चौड़ाई कितनी है?
+m यंगच्या प्रयोगात {1} nm चा प्रकाश {2} mm अंतरावरील फटींवर पडतो. पडदा {3} m दूर आहे. पट्ट्याची रुंदी किती?
+= Light of {n} nm falls on a metal whose work function is {n} eV. What is the greatest kinetic energy of the electrons? (hc = 1240 eV nm)
+h {1} nm का प्रकाश {2} eV कार्य फलन वाली धातु पर पड़ता है। इलेक्ट्रॉनों की अधिकतम गतिज ऊर्जा कितनी है? (hc = 1240 eV nm)
+m {1} nm चा प्रकाश {2} eV कार्यफलन असलेल्या धातूवर पडतो. इलेक्ट्रॉनांची कमाल गतिज ऊर्जा किती? (hc = 1240 eV nm)
+= Photon energy = {}.
+h फ़ोटॉन की ऊर्जा = {1}।
+m फोटॉनची ऊर्जा = {1}.
+= How much energy must a hydrogen atom take in for its electron to go from n = {n} to n = {n}? (Eₙ = −13.6/n² eV)
+h इलेक्ट्रॉन को n = {1} से n = {2} में जाने के लिए हाइड्रोजन परमाणु को कितनी ऊर्जा लेनी होगी? (Eₙ = −13.6/n² eV)
+m इलेक्ट्रॉन n = {1} मधून n = {2} मध्ये जाण्यासाठी हायड्रोजन अणूला किती ऊर्जा घ्यावी लागेल? (Eₙ = −13.6/n² eV)
+= How much energy does a hydrogen atom give out when its electron falls from n = {n} to n = {n}? (Eₙ = −13.6/n² eV)
+h इलेक्ट्रॉन n = {1} से n = {2} में गिरने पर हाइड्रोजन परमाणु कितनी ऊर्जा छोड़ता है? (Eₙ = −13.6/n² eV)
+m इलेक्ट्रॉन n = {1} मधून n = {2} मध्ये येताना हायड्रोजन अणू किती ऊर्जा बाहेर टाकतो? (Eₙ = −13.6/n² eV)
+= Energy = 13.6 × {}.
+h ऊर्जा = 13.6 × {1}।
+m ऊर्जा = 13.6 × {1}.
+= A radioactive sample of {n} g has a half-life of {n} days. How much of it is left after {n} days?
+h {1} g के एक रेडियोऐक्टिव नमूने की अर्धायु {2} दिन है। {3} दिन बाद कितना बचेगा?
+m {1} g च्या किरणोत्सारी नमुन्याचा अर्धायुकाल {2} दिवस आहे. {3} दिवसांनंतर किती उरेल?
+= {n} days = {n} half-lives.
+h {1} दिन = {2} अर्धायु।
+m {1} दिवस = {2} अर्धायुकाल.
+= It becomes half {n} times: {}
+h यह {1} बार आधा होता है: {2}
+m ते {1} वेळा अर्धे होते: {2}
+= A coin lies under {n} cm of {}, whose refractive index is {}. Seen from straight above, how deep does it look?
+h एक सिक्का {1} cm {2} के नीचे है, जिसका अपवर्तनांक {3} है। सीधे ऊपर से देखने पर वह कितना गहरा दिखेगा?
+m एक नाणे {1} cm {2} खाली आहे, ज्याचा अपवर्तनांक {3} आहे. सरळ वरून पाहिल्यास ते किती खोल दिसेल?
+= Apparent depth = real depth ÷ refractive index.
+h आभासी गहराई = वास्तविक गहराई ÷ अपवर्तनांक।
+m आभासी खोली = खरी खोली ÷ अपवर्तनांक.
+= Electrons of many hydrogen atoms are in the state n = {n}. How many different spectral lines can be given out as they fall to the ground state?
+h बहुत-से हाइड्रोजन परमाणुओं के इलेक्ट्रॉन n = {1} अवस्था में हैं। मूल अवस्था तक गिरने में कितनी अलग-अलग स्पेक्ट्रमी रेखाएँ निकल सकती हैं?
+m अनेक हायड्रोजन अणूंचे इलेक्ट्रॉन n = {1} अवस्थेत आहेत. मूळ अवस्थेपर्यंत येताना किती वेगवेगळ्या वर्णपट रेषा निघू शकतात?
+= Each pair of levels gives one line: n(n − 1) ÷ 2.
+h स्तरों का हर जोड़ा एक रेखा देता है: n(n − 1) ÷ 2।
+m पातळ्यांची प्रत्येक जोडी एक रेषा देते: n(n − 1) ÷ 2.
+= {n} minutes
+h {1} मिनट
+m {1} मिनिटे
+# maths and reasoning
 = What is {n}% of {n}?
 h {2} का {1}% कितना है?
 m {2} चे {1}% किती?
@@ -647,6 +1204,13 @@ m {1} सेमी
 = {n} m
 h {1} मी
 m {1} मी
+= Total = {}.
+h कुल = {1}।
+m एकूण = {1}.
+= {} = <b>{n} minutes</b>
+h {1} = <b>{2} मिनट</b>
+m {1} = <b>{2} मिनिटे</b>
+
 @w
 # word | Hindi | Marathi
 Asha | आशा | आशा
@@ -909,6 +1473,23 @@ Computers | कंप्यूटर ज्ञान | संगणक ज्ञ
 Computer awareness | कंप्यूटर ज्ञान | संगणक ज्ञान
 Firsts, world bodies and sport | प्रथम, विश्व संस्थाएँ और खेल | पहिले, जागतिक संस्था आणि खेळ
 Static GK: firsts, world bodies and sport | स्टैटिक जीके: प्रथम, विश्व संस्थाएँ और खेल | स्टॅटिक जीके: पहिले, जागतिक संस्था आणि खेळ
+water | पानी | पाणी
+glass | काँच | काच
+carbon dioxide | कार्बन डाइऑक्साइड | कार्बन डायऑक्साइड
+methane | मेथेन | मिथेन
+ammonia | अमोनिया | अमोनिया
+sodium hydroxide | सोडियम हाइड्रॉक्साइड | सोडियम हायड्रॉक्साइड
+calcium carbonate | कैल्सियम कार्बोनेट | कॅल्शियम कार्बोनेट
+glucose | ग्लूकोज़ | ग्लुकोज
+sulphuric acid | सल्फ़्यूरिक अम्ल | सल्फ्युरिक आम्ल
+oxygen | ऑक्सीजन | ऑक्सिजन
+nitrogen | नाइट्रोजन | नायट्रोजन
+urea | यूरिया | युरिया
+silver | चाँदी | चांदी
+copper | ताँबा | तांबे
+aluminium | ऐलुमिनियम | ॲल्युमिनियम
+zinc | ज़िंक | जस्त
+
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -937,6 +1518,87 @@ m एका मुलाकडे बोट दाखवून {a} (एक प�
 h एक तस्वीर की ओर इशारा करके {a} (एक पुरुष) कहता है, “वह मेरे दादाजी के इकलौते बेटे की बेटी है।” ^ उस लड़की का {a} से क्या संबंध है? ^ बहन ^ चचेरी बहन; बेटी; बुआ ^ दादाजी का इकलौता बेटा {a} के अपने पिता हैं। पिता की बेटी बहन होती है।
 m एका फोटोकडे बोट दाखवून {a} (एक पुरुष) म्हणतो, “ती माझ्या आजोबांच्या (वडिलांच्या वडिलांच्या) एकुलत्या एका मुलाची मुलगी आहे.” ^ त्या मुलीचे {a} शी नाते काय? ^ बहीण ^ चुलत बहीण; मुलगी; आत्या ^ आजोबांचा एकुलता एक मुलगा म्हणजे {a} चे वडील. वडिलांची मुलगी म्हणजे बहीण.
 @tips
+= v = u + at; s = ut + ½at²; v² = u² + 2as.
+h v = u + at; s = ut + ½at²; v² = u² + 2as.
+m v = u + at; s = ut + ½at²; v² = u² + 2as.
+= Range = u² sin 2θ ÷ g. Greatest height = u² sin²θ ÷ 2g.
+h परास = u² sin 2θ ÷ g। अधिकतम ऊँचाई = u² sin²θ ÷ 2g।
+m पल्ला = u² sin 2θ ÷ g. कमाल उंची = u² sin²θ ÷ 2g.
+= Write the units first. They often tell you the formula.
+h पहले मात्रक लिखें। अक्सर वही सूत्र बता देते हैं।
+m आधी एकके लिहा. बहुतेक वेळा तीच सूत्र सांगतात.
+= Gas laws and engines need kelvin: add 273 to °C.
+h गैस के नियमों और इंजनों में केल्विन चाहिए: °C में 273 जोड़ें।
+m वायूचे नियम आणि इंजिनांसाठी केल्विन लागते: °C मध्ये 273 मिळवा.
+= For x = A sin ωt: greatest speed Aω, greatest acceleration Aω².
+h x = A sin ωt के लिए: अधिकतम चाल Aω, अधिकतम त्वरण Aω²।
+m x = A sin ωt साठी: कमाल चाल Aω, कमाल त्वरण Aω².
+= Open pipe: f = v ÷ 2L. Closed at one end: f = v ÷ 4L.
+h खुला पाइप: f = v ÷ 2L। एक सिरे पर बंद: f = v ÷ 4L।
+m उघडा पाइप: f = v ÷ 2L. एका टोकाला बंद: f = v ÷ 4L.
+= Capacitors add in parallel. Resistors add in series.
+h संधारित्र समांतर क्रम में जुड़ते हैं। प्रतिरोध श्रेणी क्रम में जुड़ते हैं।
+m धारित्रांची बेरीज समांतर जोडणीत होते. रोधांची बेरीज एकसर जोडणीत होते.
+= Energy in a capacitor = ½CV².
+h संधारित्र में ऊर्जा = ½CV²।
+m धारित्रातील ऊर्जा = ½CV².
+= Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²).
+h Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)।
+m Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²).
+= Lens: 1/v − 1/u = 1/f, with signs.
+h लेंस: 1/v − 1/u = 1/f, चिह्नों के साथ।
+m भिंग: 1/v − 1/u = 1/f, चिन्हांसह.
+= Photon energy in eV = 1240 ÷ wavelength in nm.
+h eV में फ़ोटॉन की ऊर्जा = 1240 ÷ nm में तरंगदैर्घ्य।
+m eV मध्ये फोटॉनची ऊर्जा = 1240 ÷ nm मधील तरंगलांबी.
+= After n half-lives, 1/2ⁿ of the sample is left.
+h n अर्धायु के बाद नमूने का 1/2ⁿ भाग बचता है।
+m n अर्धायुकालांनंतर नमुन्याचा 1/2ⁿ भाग उरतो.
+= Change everything to moles first.
+h पहले सब कुछ मोल में बदलें।
+m आधी सर्व काही मोलमध्ये रूपांतरित करा.
+= pH + pOH = 14 at 25 °C.
+h 25 °C पर pH + pOH = 14।
+m 25 °C ला pH + pOH = 14.
+= E° of a cell = cathode − anode.
+h सेल का E° = कैथोड − ऐनोड।
+m घटाचा E° = कॅथोड − ॲनोड.
+= For x² − px + q = 0, the roots add up to p and multiply to q.
+h x² − px + q = 0 में मूलों का योग p और गुणनफल q होता है।
+m x² − px + q = 0 मध्ये मुळांची बेरीज p आणि गुणाकार q असतो.
+= Order matters: permutations. Order does not matter: combinations.
+h क्रम मायने रखे: क्रमचय। क्रम मायने न रखे: संचय।
+m क्रम महत्त्वाचा: क्रमयोग. क्रम महत्त्वाचा नाही: संयोग.
+= det(kA) = kⁿ det A for an n × n matrix.
+h n × n आव्यूह के लिए det(kA) = kⁿ det A।
+m n × n सारणीसाठी det(kA) = kⁿ det A.
+= The derivative is the slope. It is 0 at a maximum or a minimum.
+h अवकलज ढाल है। अधिकतम या न्यूनतम पर वह 0 होता है।
+m विकलज म्हणजे चढ. कमाल किंवा किमान ठिकाणी तो 0 असतो.
+= Area between two curves = integral of (upper − lower).
+h दो वक्रों के बीच का क्षेत्रफल = (ऊपर वाला − नीचे वाला) का समाकलन।
+m दोन वक्रांमधील क्षेत्रफळ = (वरचा − खालचा) चे संकलन.
+= sin θ ÷ θ goes to 1 as θ goes to 0.
+h θ → 0 होने पर sin θ ÷ θ का मान 1 की ओर जाता है।
+m θ → 0 असताना sin θ ÷ θ ची किंमत 1 कडे जाते.
+= Distance of a point from a line = |ax + by + c| ÷ √(a² + b²).
+h रेखा से बिंदु की दूरी = |ax + by + c| ÷ √(a² + b²)।
+m रेषेपासून बिंदूचे अंतर = |ax + by + c| ÷ √(a² + b²).
+= a · b = |a||b| cos θ and |a × b| = |a||b| sin θ.
+h a · b = |a||b| cos θ और |a × b| = |a||b| sin θ।
+m a · b = |a||b| cos θ आणि |a × b| = |a||b| sin θ.
+= Ellipse: c² = a² − b². Hyperbola: c² = a² + b².
+h दीर्घवृत्त: c² = a² − b²। अतिपरवलय: c² = a² + b²।
+m लंबवर्तुळ: c² = a² − b². अपास्त: c² = a² + b².
+= sin²θ + cos²θ = 1, and sec²θ − tan²θ = 1.
+h sin²θ + cos²θ = 1, और sec²θ − tan²θ = 1।
+m sin²θ + cos²θ = 1, आणि sec²θ − tan²θ = 1.
+= For independent events, P(A and B) = P(A) × P(B).
+h स्वतंत्र घटनाओं के लिए P(A और B) = P(A) × P(B)।
+m स्वतंत्र घटनांसाठी P(A आणि B) = P(A) × P(B).
+= Bayes: take 10,000 cases and count. It is quicker than the formula.
+h बेज़: 10,000 मामले लेकर गिनें। यह सूत्र से जल्दी होता है।
+m बेझ: 10,000 प्रकरणे घेऊन मोजा. हे सूत्रापेक्षा लवकर होते.
 = x% of n = x × n ÷ 100. To do it fast: 10% is the number with one zero less, 5% is half of that.
 h n का x% = x × n ÷ 100। जल्दी करने के लिए: 10% निकालने के लिए संख्या को 10 से भाग दें, 5% उसका आधा है।
 m n चे x% = x × n ÷ 100. पटकन काढण्यासाठी: 10% म्हणजे संख्येला 10 ने भागा, 5% म्हणजे त्याचे अर्धे.

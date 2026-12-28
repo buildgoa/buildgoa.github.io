@@ -6,7 +6,7 @@ const B = JSON.parse(fs.readFileSync(__dirname + '/../data/practice-bank.json', 
 const N = +process.argv[2] || 1500, ORD = { 'पहला': 1, 'दूसरा': 2, 'तीसरा': 3, 'चौथा': 4, 'छठा': 6, 'पहिला': 1, 'दुसरा': 2, 'तिसरा': 3 };
 const strip = s => s.replace(/<sup>/g, '^').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ');
 const nums = (s, plain) => { s = strip(s); if (!plain) Object.keys(ORD).forEach(k => { s = s.split(k + ' ').join(ORD[k] + ' ').replace(new RegExp(k + '$'), ORD[k]); }); return (s.match(/\d[\d,]*(\.\d+)?/g) || []).map(x => x.replace(/,$/, '')).sort().join(' '); };
-const okLatin = /^([A-Z]{1,5}|[abkxrh]|ab|pH|Au|Ag|Go|Gd|HCF|LCM)$/;
+const okLatin = /^([A-Z]{1,5}|[a-z]|ab|pH|pOH|Au|Ag|Go|Gd|HCF|LCM|cm|mm|nm|kg|mol|atm|kJ|mL|eV|rad|Hz|mJ|hc|Wb|sin|cos|tan|sec|cosec|det|log|ut|at|mg|mgh|np|npq|mv|dA|dt|dr|gx|fy|ax|by|na|HCl|NaOH|Na|CO|Zn|Ni|Cu|Fe|Al|XL|XC|kx|CaCO|Ca|CH|combination|impedance|EMF|IR|gh|bi|ds|αβ)$/;
 const SCI = /SCIL = '([^']*)'/.exec(fs.readFileSync(__dirname + '/../js/practice.js', 'utf8'))[1]; // languages the science section is ready in
 let bad = 0, total = 0; const seen = {};
 for (const L of ['hi', 'mr']) {
