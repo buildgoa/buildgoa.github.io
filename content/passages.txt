@@ -271,3 +271,75 @@ it sent the hill a gift of white.
 वह साफ़ किनारा, वह दर्पण।
 मैं फिर से गाऊँगी तुमको,
 लहरों का वही पुराना प्रण।”
+%% n1 | readnet | prose | What a Footnote Is For
+A footnote looks like the least important thing on a page. It is small, it sits at the bottom, and most readers pass over it. Yet a careful reader knows that the footnote is where a writer keeps a promise.
+
+When a historian says that a town was burnt in a certain year, she is asking for our trust. The footnote tells us how to take that trust back. It says: here is the letter, the tax record or the inscription on which I have relied. Go and look. If I have misread it, you will be able to show that I am wrong. A claim without a source may still be true, but it cannot be checked, and a claim that cannot be checked has no place to grow.
+
+There is also a quieter use. A footnote is a way of saying thank you. No study begins from nothing. Behind every new idea stand a hundred people who measured, copied, translated or made useful mistakes. To name them is not only good manners. It is an honest map of how the idea came to be.
+
+This is why copying without credit is more than a theft of words. It rubs out a part of the map, and the next traveller loses her way.
+%% n2 | readnet | prose | Two Kinds of Forecast
+A weather office and a fortune-teller both speak about tomorrow. The difference between them is not that one is always right. The weather office is wrong quite often. The difference lies in what each does after being wrong.
+
+The weather office says that there is a seventy per cent chance of rain. This sounds less brave than “It will rain”, but it says more. It tells us how sure the forecaster is. Over a hundred such days, rain should fall on about seventy. If it falls on only forty, the office knows that its method needs repair, and the record is there for all to see.
+
+The fortune-teller says, “A change is coming.” Nothing that happens tomorrow can prove this false, and so nothing can improve it. A statement that fits every possible day tells us about none of them.
+
+We often admire people who speak with total certainty, and we grow impatient with those who say “probably”. It should be the other way round. The word “probably”, used with care and followed by a number, is one of the most honest words we have.
+%% n3 | readnet | prose | The Lecture That Would Not Die
+Every few years somebody announces the end of the lecture. The printing press was expected to finish it, for why listen to a man reading when you can read the book yourself? Radio was expected to finish it, then television, then the recorded video. The lecture hall is still there.
+
+Those who attack the lecture have good reasons. Listeners forget most of what they hear within days. An hour is too long for steady attention. A speaker cannot see, in a hall of two hundred, who has lost the thread. Studies of science classes have found that students who solve problems in class usually do better than those who only listen.
+
+Those who defend it answer that a good lecture was never a way of carrying facts. It shows a mind at work. The student watches someone meet a difficulty, turn it over, try a wrong path and come back. This is hard to put in a book.
+
+Perhaps both are right, and the quarrel is about two different things with one name. The lecture that only reads out what is already in print deserves to die. The one that thinks aloud, stops, and asks the hall to think too, may well outlive the video.
+%% l1 | readlaw | prose | A promise and a price
+Take the rules in this passage as true, even if you have learnt something different.
+
+An agreement becomes a contract only when each side gives, or promises to give, something of value. The law calls this consideration. A bare promise to make a gift is kind, but nobody can be forced by a court to keep it. The value need not be fair. A person may sell a car for one hundred rupees if she really wishes to, and a court will not ask whether the price was wise.
+
+The thing given must come at the wish of the person who makes the promise. If you do something for me without being asked, and I later say that I will pay you, my promise is still only a promise, unless you had done the thing expecting payment and I knew it.
+
+There is one exception. When a promise is in writing, is registered, and is made out of natural love between close relatives, it binds the person who made it even if nothing was given in return.
+%% l2 | readlaw | prose | The careful neighbour
+Take the rules in this passage as true, even if you have learnt something different.
+
+A person is negligent when three things are shown. First, he owed a duty of care to the one who was hurt. Such a duty exists towards anyone whom a sensible person would expect to be harmed by his act. Second, he broke that duty by being less careful than a sensible person would have been. Third, the harm came from that breach, and was of a kind that could have been expected.
+
+If the injured person was also careless, the money awarded is cut down by his share of the blame, but the claim does not fail altogether.
+
+A person who knows of a risk and freely agrees to run it cannot complain when that very risk comes true. But knowing is not the same as agreeing. A worker who must use an unsafe ladder or lose her job knows of the danger, and yet she has not freely agreed to it.
+%% l3 | readlaw | prose | Entering another’s land
+Take the rules in this passage as true, even if you have learnt something different.
+
+Trespass to land means going on to land that is in another person’s possession, without permission or lawful reason. It does not matter that no harm was done, or that the person believed the land was his own. Throwing or placing a thing on the land is enough. The one who can complain is the one in possession, such as a tenant, even if somebody else owns the land.
+
+A person who enters with permission becomes a trespasser if he stays after the permission has ended and he has had a fair time to leave. He also becomes one if he goes into a part that he was not allowed to enter.
+
+Entry is lawful when it is needed to save life or to stop a serious danger, such as a fire. It must be no more than the danger calls for.
+%% l4 | readlaw | prose | The right to defend yourself
+Take the rules in this passage as true, even if you have learnt something different.
+
+Every person may use force to defend her own body, or the body of another, against an attack. The right begins when there is a real and present danger, and it ends when the danger ends. It does not cover revenge. The force must be in some proportion to the attack, but the law does not ask a frightened person to measure it as if on a scale.
+
+The right does not exist when there is enough time to go to the police. Nor can it be used by someone who started the fight in order to have an excuse to hurt the other.
+
+If, while defending herself against an attack that threatens her life, a person cannot avoid the risk of harming someone who is innocent, she may still run that risk.
+%% l5 | readlaw | prose | Equal treatment
+Take the rules in this passage as true, even if you have learnt something different.
+
+The rule of equality does not say that everyone must be treated in the same way in all matters. It says that people who are alike in the matter at hand must be treated alike. The State may therefore sort people into groups, if it meets two tests. The groups must be marked off by a real difference, and that difference must have a sensible link with the purpose of the law.
+
+A law that gives free bus travel to school students in uniform treats them differently from office workers. Its purpose is to keep children in school, and being a student is linked to that purpose, so the law stands. A law that gave free travel only to students whose names begin with the letter A would fall, because the letter has nothing to do with the purpose.
+
+Even a good group can fail in another way. If the State acts by whim, without any reason that it can state, the act is arbitrary, and what is arbitrary is unequal.
+%% l6 | readlaw | prose | The master and the driver
+Take the rules in this passage as true, even if you have learnt something different.
+
+An employer must pay for a wrong done by an employee in the course of the employment. An act is in the course of employment if the employer has allowed it, or if it is a wrong or careless way of doing the work that the employer has allowed. It remains so even when the employer had forbidden that way of doing it.
+
+The employer is not liable when the employee goes off on a journey of his own that has nothing to do with the work. A small turn from the usual road, such as stopping for tea, does not count as a journey of his own.
+
+For an independent contractor the rule is different. If I hire a taxi to go to the station, I tell the driver where to go but not how to drive. He is not my employee, and I do not pay for his mistakes. The test is control: who has the right to say not only what is to be done, but also how?

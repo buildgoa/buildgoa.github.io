@@ -155,11 +155,6 @@
    "लंबे पहेली और डेटा सेट",
    "लांब कोडी आणि माहिती संच"
   ],
-  "legal": [
-   "legal reasoning passages",
-   "कानूनी तर्क के गद्यांश",
-   "कायदेविषयक तर्काचे उतारे"
-  ],
   "decis": [
    "decision making and essay",
    "निर्णय क्षमता और निबंध",
@@ -169,6 +164,26 @@
    "abstract reasoning with figures",
    "चित्रों वाली अमूर्त तर्कशक्ति",
    "आकृत्यांची अमूर्त तर्कक्षमता"
+  ],
+  "netp2": [
+   "Paper 2, your own subject (100 of the 150 questions)",
+   "पेपर 2, आपका अपना विषय (150 में से 100 प्रश्न)",
+   "पेपर 2, तुमचा स्वतःचा विषय (150 पैकी 100 प्रश्न)"
+  ],
+  "gatesub": [
+   "your subject paper, which carries 85 of the 100 marks",
+   "आपके विषय का पेपर, जिसके 100 में से 85 अंक हैं",
+   "तुमच्या विषयाचा पेपर, ज्याला 100 पैकी 85 गुण आहेत"
+  ],
+  "draw": [
+   "drawing, the situation test and design questions",
+   "ड्रॉइंग, सिचुएशन टेस्ट और डिज़ाइन के प्रश्न",
+   "चित्रकला, सिच्युएशन टेस्ट आणि डिझाइनचे प्रश्न"
+  ],
+  "logpas": [
+   "logical reasoning passages",
+   "तार्किक तर्क के गद्यांश",
+   "तार्किक युक्तिवादाचे उतारे"
   ]
  },
  "exams": {
@@ -318,7 +333,8 @@
   },
   "cuet-ug": {
    "t": "maths reasoning gk current",
-   "g": "subj"
+   "g": "subj",
+   "k": "cuet"
   },
   "bpsc-72": {
    "t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current",
@@ -445,8 +461,22 @@
    "g": "varc scideep"
   },
   "clat": {
-   "t": "gk*2 current english reasoning maths",
-   "g": "legal varc"
+   "t": "readlaw*3 current*2 gk english*2 reasoning maths",
+   "k": "law",
+   "g": "logpas varc"
+  },
+  "ugc-net": {
+   "t": "ntteach*2 ntres*2 readnet*2 ntcomm*2 ntlog*2 data*2 ntict*2 ntenv*2 nthe*2 series ratio percent",
+   "k": "net",
+   "g": "netp2"
+  },
+  "gate": {
+   "t": "english maths*2 reasoning*2",
+   "g": "gatesub figq"
+  },
+  "nift": {
+   "t": "maths english reasoning gk current",
+   "g": "draw"
   }
  }
 }

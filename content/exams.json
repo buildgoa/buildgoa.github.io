@@ -2703,7 +2703,41 @@
    "v": false,
    "note": "The result of CLAT 2027 came on 18 December 2026, as reported. If you took it, watch the website for counselling dates.",
    "chk": "⚠️ No official dates for the next CLAT yet. December is our estimate from earlier years",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "The UG paper of 6 December 2026",
+    "r": [
+     [
+      "English",
+      24,
+      24
+     ],
+     [
+      "Current affairs and general knowledge",
+      28,
+      28
+     ],
+     [
+      "Legal reasoning",
+      32,
+      32
+     ],
+     [
+      "Logical reasoning",
+      24,
+      24
+     ],
+     [
+      "Maths",
+      12,
+      12
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "0.25 mark for a wrong answer",
+    "x": "All questions come from short passages. An expert panel has suggested changes for later years, so read the next notice carefully.",
+    "ok": false
+   }
   },
   {
    "id": "ugc-net",
@@ -2727,7 +2761,25 @@
    ],
    "v": false,
    "chk": "⚠️ No official 2027 dates yet. June is our estimate from earlier years",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "Both papers together (2026)",
+    "r": [
+     [
+      "Paper 1: teaching and research aptitude",
+      50,
+      100
+     ],
+     [
+      "Paper 2: your subject",
+      100,
+      200
+     ]
+    ],
+    "t": "3 hours for both",
+    "neg": "none, so answer every question",
+    "ok": false
+   }
   }
  ]
 }

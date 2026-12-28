@@ -374,3 +374,117 @@
 | Probability | P(A or B) = P(A) + P(B) − P(A and B)
 | Binomial | Mean np; variance npq
 - When the question says “at least one”, find 1 − P(none).
+== ntteach
+## Three levels of teaching
+| Level | The learner | Linked with
+| Memory | Recalls facts | Herbart
+| Understanding | Sees meaning and relations | Morrison
+| Reflective | Solves problems and thinks critically | Hunt
+## Evaluation
+| Type | When or why
+| Formative | During teaching, to improve it
+| Summative | At the end, to give a grade
+| Diagnostic | To find the cause of a difficulty
+| Norm-referenced | Compares with the group
+| Criterion-referenced | Compares with a fixed standard
+- Learner-centred: project, discussion, problem solving, tutorial. Teacher-centred: lecture, demonstration.
+- Bloom, revised: remember, understand, apply, analyse, evaluate, create.
+== ntres
+## Kinds of research
+| Kind | What it does
+| Fundamental | Adds to theory
+| Applied | Solves a practical problem
+| Action | Improves one’s own practice
+| Ex post facto | Looks for causes after the event
+| Ethnographic | Studies a culture from inside
+## Scales and errors
+| Scale | Has | Example
+| Nominal | Names only | Jersey numbers
+| Ordinal | Order | Ranks
+| Interval | Order and equal gaps | °C
+| Ratio | All of these and a true zero | Weight
+- Type I error: rejecting a true null hypothesis. Type II: keeping a false one.
+- Probability sampling: simple random, stratified, systematic, cluster. Non-probability: convenience, quota, purposive, snowball.
+- Reliable = the same result each time. Valid = measures what it should.
+- Plagiarism, fabrication and falsification are the three main kinds of misconduct.
+== ntcomm
+## Models to know
+| Model | In short
+| Aristotle | Speaker, speech, audience
+| Lasswell | Who says what, in which channel, to whom, with what effect
+| Shannon and Weaver | Added noise and the channel
+| Berlo | SMCR: source, message, channel, receiver
+| Schramm | Shared field of experience, and feedback
+- Barriers: physical, semantic, psychological, cultural, physiological.
+- Non-verbal: kinesics (body), proxemics (distance), haptics (touch), oculesics (eyes), paralanguage (voice), chronemics (time).
+== ntict
+## Short forms
+| Short form | Full form
+| HTTP | HyperText Transfer Protocol
+| URL | Uniform Resource Locator
+| LAN, WAN | Local Area Network, Wide Area Network
+| ISP | Internet Service Provider
+| PDF | Portable Document Format
+| MOOC | Massive Open Online Course
+| OER | Open Educational Resources
+## Government of India platforms
+| Platform | For
+| SWAYAM | Online courses
+| SWAYAM PRABHA | Educational TV channels
+| National Digital Library of India | Books and papers
+| Shodhganga | Indian theses
+| ShodhShuddhi | Software to check plagiarism
+| e-PG Pathshala | Postgraduate study material
+- 1 byte = 8 bits. Then KB, MB, GB, TB, PB, each 1,024 times the last.
+== ntenv
+## Agreements by year
+| Year | What
+| 1972 | Stockholm conference
+| 1987 | Montreal Protocol (ozone); Brundtland Report
+| 1992 | Rio Earth Summit
+| 1997 | Kyoto Protocol
+| 2015 | Paris Agreement; 17 Sustainable Development Goals
+## Laws of India
+| Year | Act
+| 1972 | Wild Life (Protection) Act
+| 1974 | Water (Prevention and Control of Pollution) Act
+| 1981 | Air (Prevention and Control of Pollution) Act
+| 1986 | Environment (Protection) Act
+| 2002 | Biological Diversity Act
+| 2010 | National Green Tribunal Act
+- BOD is high when water has a lot of organic waste.
+- Renewable: sun, wind, water, biomass, geothermal, tides. Not renewable: coal, oil, gas, uranium.
+== nthe
+## Commissions and policies
+| Year | What | Led by
+| 1948–49 | University Education Commission | S. Radhakrishnan
+| 1952–53 | Secondary Education Commission | A. L. Mudaliar
+| 1964–66 | Education Commission | D. S. Kothari
+| 1986 | National Policy on Education | –
+| 2020 | National Education Policy | K. Kasturirangan’s committee drafted it
+## Bodies
+| Body | Work
+| UGC | Funds and sets standards for universities
+| AICTE | Technical education
+| NCTE | Teacher education
+| NAAC | Assesses and accredits institutions
+| INFLIBNET | Links libraries
+- NEP 2020: leave after 1 year with a certificate, 2 with a diploma, 3 with a degree, 4 with a degree with honours.
+- A Bill to replace UGC, AICTE and NCTE with one body was before Parliament in December 2026. Watch the news on it.
+== ntlog
+## Square of opposition
+| Pair | Rule
+| Contradictory (A and O, E and I) | Exactly one is true
+| Contrary (A and E) | Not both true; both can be false
+| Sub-contrary (I and O) | Not both false; both can be true
+| Subaltern (A to I, E to O) | If the first is true, so is the second
+- A: All S are P. E: No S are P. I: Some S are P. O: Some S are not P.
+## Six means of knowledge in Indian logic
+| Name | Meaning
+| Pratyaksha | Perception
+| Anumana | Inference
+| Upamana | Comparison
+| Shabda | Words of a reliable person
+| Arthapatti | Supposing what explains the facts
+| Anupalabdhi | Knowing that something is not there
+- Charvaka accepts 1 of these, Buddhists and Vaisheshika 2, Sankhya 3, Nyaya 4, Prabhakara Mimamsa 5, Bhatta Mimamsa and Advaita Vedanta all 6.

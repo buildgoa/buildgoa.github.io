@@ -818,6 +818,33 @@ Biology: plants | जीव विज्ञान: वनस्पतिया�
 Biology: animals and the human body | जीव विज्ञान: जंतु और मानव शरीर | जीवशास्त्र: प्राणी आणि मानवी शरीर
 Biology: genetics and evolution | जीव विज्ञान: आनुवंशिकी और विकास | जीवशास्त्र: आनुवंशिकी आणि उत्क्रांती
 Biology: health, biotechnology and ecology | जीव विज्ञान: स्वास्थ्य, जैव प्रौद्योगिकी और पारिस्थितिकी | जीवशास्त्र: आरोग्य, जैवतंत्रज्ञान आणि परिसंस्था
+UGC NET Paper 1 and CLAT | UGC NET पेपर 1 और CLAT | UGC NET पेपर 1 आणि CLAT
+Teaching aptitude | शिक्षण अभिवृत्ति | अध्यापन अभियोग्यता
+Research aptitude | शोध अभिवृत्ति | संशोधन अभियोग्यता
+Communication | संप्रेषण | संप्रेषण
+Logic and Indian logic | तर्क और भारतीय तर्कशास्त्र | तर्क आणि भारतीय तर्कशास्त्र
+Computers and the internet (ICT) | कंप्यूटर और इंटरनेट (ICT) | संगणक आणि इंटरनेट (ICT)
+People, development and environment | लोग, विकास और पर्यावरण | लोक, विकास आणि पर्यावरण
+Higher education system | उच्च शिक्षा प्रणाली | उच्च शिक्षण व्यवस्था
+Reading: UGC NET | पठन: UGC NET | वाचन: UGC NET
+Legal reasoning passages | कानूनी तर्क के गद्यांश | कायदेविषयक तर्काचे उतारे
+UGC NET: teaching aptitude | UGC NET: शिक्षण अभिवृत्ति | UGC NET: अध्यापन अभियोग्यता
+UGC NET: research aptitude | UGC NET: शोध अभिवृत्ति | UGC NET: संशोधन अभियोग्यता
+UGC NET: communication | UGC NET: संप्रेषण | UGC NET: संप्रेषण
+UGC NET: logical reasoning and Indian logic | UGC NET: तार्किक तर्क और भारतीय तर्कशास्त्र | UGC NET: तार्किक युक्तिवाद आणि भारतीय तर्कशास्त्र
+UGC NET: computers and the internet (ICT) | UGC NET: कंप्यूटर और इंटरनेट (ICT) | UGC NET: संगणक आणि इंटरनेट (ICT)
+UGC NET: people, development and environment | UGC NET: लोग, विकास और पर्यावरण | UGC NET: लोक, विकास आणि पर्यावरण
+UGC NET: higher education system | UGC NET: उच्च शिक्षा प्रणाली | UGC NET: उच्च शिक्षण व्यवस्था
+UGC NET: comprehension passages | UGC NET: पठन के गद्यांश | UGC NET: वाचनाचे उतारे
+CLAT: legal reasoning passages | CLAT: कानूनी तर्क के गद्यांश | CLAT: कायदेविषयक तर्काचे उतारे
+Comprehension | पठन बोध | वाचन आकलन
+Maths and series | गणित और श्रेणी | गणित आणि मालिका
+Logic | तर्क | तर्क
+Reading tables | तालिका पढ़ना | तक्ते वाचणे
+ICT | ICT | ICT
+Environment | पर्यावरण | पर्यावरण
+Higher education | उच्च शिक्षा | उच्च शिक्षण
+Legal reasoning | कानूनी तर्क | कायदेविषयक तर्क
 Teaching (TET) | शिक्षण (TET) | अध्यापन (TET)
 Child development | बाल विकास | बालविकास
 How children learn | बच्चे कैसे सीखते हैं | मुले कशी शिकतात
@@ -1148,6 +1175,54 @@ m गणिताचा पेपर (KCET पॅटर्न)
 = Biology paper (KCET pattern)
 h जीव विज्ञान का पेपर (KCET पैटर्न)
 m जीवशास्त्राचा पेपर (KCET पॅटर्न)
+= CUET, UGC NET and CLAT
+h CUET, UGC NET और CLAT
+m CUET, UGC NET आणि CLAT
+= {n} questions · 60 minutes · +5 and −1
+h {1} प्रश्न · 60 मिनट · +5 और −1
+m {1} प्रश्न · 60 मिनिटे · +5 आणि −1
+= {n} questions · 60 minutes · +2, no negative marking
+h {1} प्रश्न · 60 मिनट · +2, गलत उत्तर पर कटौती नहीं
+m {1} प्रश्न · 60 मिनिटे · +2, चुकीच्या उत्तराला वजावट नाही
+= {n} questions · 35 minutes · +1 and −0.25
+h {1} प्रश्न · 35 मिनट · +1 और −0.25
+m {1} प्रश्न · 35 मिनिटे · +1 आणि −0.25
+= CUET General Test pattern
+h CUET सामान्य परीक्षा पैटर्न
+m CUET सामान्य चाचणी पॅटर्न
+= CUET Physics pattern
+h CUET भौतिकी पैटर्न
+m CUET भौतिकशास्त्र पॅटर्न
+= CUET Chemistry pattern
+h CUET रसायन पैटर्न
+m CUET रसायनशास्त्र पॅटर्न
+= CUET Maths pattern
+h CUET गणित पैटर्न
+m CUET गणित पॅटर्न
+= CUET Biology pattern
+h CUET जीव विज्ञान पैटर्न
+m CUET जीवशास्त्र पॅटर्न
+= UGC NET Paper 1 pattern
+h UGC NET पेपर 1 पैटर्न
+m UGC NET पेपर 1 पॅटर्न
+= CLAT legal reasoning paper
+h CLAT कानूनी तर्क का पेपर
+m CLAT कायदेविषयक तर्काचा पेपर
+= In the real exam, Paper 1 and Paper 2 come together in 3 hours. One hour for Paper 1 is a good target.
+h असली परीक्षा में पेपर 1 और पेपर 2 एक साथ 3 घंटे में होते हैं। पेपर 1 के लिए एक घंटा अच्छा लक्ष्य है।
+m खऱ्या परीक्षेत पेपर 1 आणि पेपर 2 एकत्र 3 तासांत होतात. पेपर 1 साठी एक तास हे चांगले लक्ष्य आहे.
+= CLAT also has English, current affairs, logical reasoning and maths. This mock is only for the legal reasoning part.
+h CLAT में अंग्रेज़ी, करेंट अफ़ेयर्स, तार्किक तर्क और गणित भी होते हैं। यह मॉक केवल कानूनी तर्क वाले भाग के लिए है।
+m CLAT मध्ये इंग्रजी, चालू घडामोडी, तार्किक युक्तिवाद आणि गणितही असते. ही चाचणी फक्त कायदेविषयक तर्काच्या भागासाठी आहे.
+= Read the rule, then use it on each case. You do not need to know any law.
+h नियम पढ़ें, फिर उसे हर मामले पर लगाएँ। आपको कोई कानून पहले से जानने की ज़रूरत नहीं है।
+m नियम वाचा, मग तो प्रत्येक प्रकरणाला लावा. तुम्हाला कोणताही कायदा आधी माहीत असण्याची गरज नाही.
+= Read the passage, then answer five questions on it.
+h गद्यांश पढ़ें, फिर उस पर पाँच प्रश्नों के उत्तर दें।
+m उतारा वाचा, मग त्यावरील पाच प्रश्नांची उत्तरे द्या.
+= Start two passages
+h दो गद्यांश शुरू करें
+m दोन उतारे सुरू करा
 = TET Paper 1 full mock (Classes 1 to 5)
 h TET पेपर 1 पूरा मॉक (कक्षा 1 से 5)
 m TET पेपर 1 पूर्ण मॉक (इयत्ता 1 ते 5)
