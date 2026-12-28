@@ -911,6 +911,27 @@ URLS.pop(); _p = 'exams/offline/index.html'; _d = open(_p, encoding='utf-8').rea
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
 items = core + sorted(set(URLS), key=lambda u: u[0])
 # the date in the sitemap changes only when the words on that page change, so Google can trust it
+# exam names on the home page: big exams of the whole country, and the exams of each state. js/home.js shows the nearest ones, with the days left, and one of the visitor's own state.
+HOMEX = {'rrb-ntpc-ug': 'RRB NTPC', 'xat': 'XAT', 'nift': 'NIFT', 'uceed-ceed': 'UCEED', 'rbi-grade-a': 'RBI Gr A', 'afcat-1': 'AFCAT', 'upsc-ese': 'UPSC ESE', 'gate': 'GATE', 'cmat': 'CMAT', 'iit-jam': 'IIT JAM', 'cuet-pg': 'CUET PG', 'nda-cds-1': 'NDA', 'nda-cds-2': 'NDA', 'ipmat': 'IPMAT', 'neet-ug': 'NEET', 'cuet-ug': 'CUET', 'upsc-cse': 'UPSC', 'ugc-net': 'UGC NET', 'capf-ac': 'CAPF', 'upsc-cms': 'UPSC CMS', 'cat': 'CAT', 'clat': 'CLAT'}
+HOMEST = {'gtet': 'GTET', 'gssc-group-c': 'Goa SSC', 'gssc-fso-va': 'Goa SSC', 'mppsc-sse': 'MPPSC', 'tgtet': 'TG TET', 'tgpsc-group-1': 'TGPSC', 'tg-eapcet': 'TG EAPCET', 'otet': 'OTET', 'opsc-ocs': 'OPSC', 'gujarat-tet-1': 'Gujarat TET', 'gpsc-class-1-2': 'GPSC', 'gujcet': 'GUJCET', 'uptet': 'UPTET', 'uppsc-pcs': 'UPPSC', 'mahatet': 'MAHA TET', 'mpsc-rajyaseva': 'MPSC', 'mht-cet': 'MHT CET', 'mah-mba-cet': 'MBA CET', 'bpsc-72': 'BPSC', 'wbcs': 'WBCS', 'wbjee': 'WBJEE', 'tnpsc-group-1': 'TNPSC', 'tnpsc-group-4': 'TNPSC 4', 'rpsc-ras': 'RPSC', 'kpsc-kas': 'KPSC', 'kcet': 'KCET', 'comedk': 'COMEDK', 'appsc-group-1': 'APPSC', 'appsc-group-2': 'APPSC', 'ap-eapcet': 'AP EAPCET'}
+STCODE = {'Goa': 'GA', 'Madhya Pradesh': 'MP', 'Telangana': 'TG', 'Odisha': 'OD', 'Gujarat': 'GJ', 'Uttar Pradesh': 'UP', 'Maharashtra': 'MH', 'Bihar': 'BR', 'West Bengal': 'WB', 'Tamil Nadu': 'TN', 'Rajasthan': 'RJ', 'Karnataka': 'KA', 'Andhra Pradesh': 'AP'}
+def home_exams():
+    B = {x['id']: x for x in EX['exams']}; miss = [i for i in list(HOMEX) + list(HOMEST) + ['jee-main', 'jee-advanced', 'ssc-cgl'] if i not in B]; assert not miss, ('home page exams', miss)
+    # [first day, last day] of every exam date; a date with only a month stays a month (2027-05)
+    D = lambda i: [[d[0], d[-1]] if d[0] != d[-1] else [d[0]] for e in B[i]['ev'] if e['k'] == 'exam' and not e.get('w') for d in [sorted(e.get('ds') or [e.get('d') or e['m']])]]
+    X = [[i, n, D(i)] for i, n in HOMEX.items()]; J = [['jee-main', 'JEE', D('jee-main')], ['jee-advanced', 'JEE', D('jee-advanced')]]; now = TODAY
+    key = lambda d: d[0] if len(d[0]) > 7 else d[0] + '-28'; MONS = 'January February March April May June July August September October November December'.split(); say = lambda d: (str(int(d[0][8:])) + ' ' if len(d[0]) > 7 else '') + MONS[int(d[0][5:7]) - 1][:3 if len(d[0]) > 7 else 9]
+    up = lambda L: sorted((min(k), x) for x in L for k in [[(key(d), say(d)) for d in x[2] if key(d) >= now]] if k)
+    a = lambda i, n, w: f'<a href="exams/{i}/"><b>{n}</b><small>{w}</small></a>'; N, Jn = up(X), up(J); assert len(N) >= 6, 'home page: fewer than 6 coming exams, add dates in content/exams.json'
+    S = {}; new = [x['id'] for x in EX['exams'] if x.get('st') and (x['id'] not in HOMEST or x['st'] not in STCODE)]; assert not new, ('home page: add the short name (HOMEST) and state code (STCODE)', new)
+    for x in EX['exams']:
+        if x.get('st'): S.setdefault(STCODE[x['st']], []).append([x['id'], HOMEST[x['id']], D(x['id'])])
+    ssc = sum(x['id'].startswith('ssc-') for x in EX['exams'])
+    row = ''.join(a(x[0], x[1], k[1]) for k, x in N[:3]) + (a(Jn[0][1][0], 'JEE', Jn[0][0][1]) if Jn else a('jee-main', 'JEE', 'dates soon')) + f'<a href="exams/#find=SSC"><b>SSC</b><small>{ssc} exams</small></a><a href="exams/all/"><b>All</b><small><span data-n="exams">{len(EX["exams"])}</span> exams</small></a>'
+    out = '<!--dx--><p class="dch">' + row + '</p><script type="application/json" id="dxD">' + json.dumps({'x': X, 'j': J, 's': S}, separators=(',', ':')) + '</script><!--/dx-->'
+    h = open('index.html', encoding='utf-8').read(); n, c = re.subn(r'<!--dx-->.*?<!--/dx-->', lambda m: out, h, flags=re.S); assert c == 1
+    if n != h: open('index.html', 'w', encoding='utf-8').write(n)
+home_exams()
 def site_numbers(): # counted from the site's own data, never typed by hand
     a = open('app.js', encoding='utf-8').read(); subj = len(re.findall(r'\w+:8', re.search(r'MAXP=\{([^}]*)\}', a).group(1)))
     v = re.search(r'LESSON_VIDS\s*=\s*(\{.*?\});', a, re.S) or re.search(r'LESSON_VIDS\s*=\s*(\{.*?\});', open('config.js', encoding='utf-8').read(), re.S)

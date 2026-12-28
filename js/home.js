@@ -1,5 +1,6 @@
 /* Vidyavana home page: the exam door. Finds an exam while you type, and remembers the exam you chose in Vidyavana Exams.
-   Reads what the exam pages keep on this phone (vv2-exam, vv2-prac). Nothing is sent anywhere. */
+   Reads what the exam pages keep on this phone (vv2-exam, vv2-prac). Nothing is sent anywhere.
+   /place (functions/place.js) tells this browser the visitor's state, to show one exam of that state. It is kept on this phone only (vv2-st). */
 (function () {
   'use strict';
   var box = document.getElementById('doorX'), F = document.getElementById('dxF'); if (!box || !F) return;
@@ -37,6 +38,31 @@
   });
   document.addEventListener('pointerdown', function (e) { if (!F.contains(e.target)) R.innerHTML = ''; });
   F.addEventListener('submit', function (e) { e.preventDefault(); var q = Q.value.trim(), a = R.querySelector('a.on') || R.querySelector('a'); location.href = a ? a.href : q ? all(q) : 'exams/'; });
+
+  // the exam names: the three nearest big exams, then JEE, with the days left. The list and the dates are put into the page by tools/build_pages.py
+  try {
+    var D = JSON.parse(document.getElementById('dxD').textContent), row0 = box.querySelector('.dch').children, day = function (s) { return Date.parse(s + 'T00:00:00Z'); };
+    var near = function (L) { // [sort day, words] of the first exam date that is not over
+      var b = null; L.forEach(function (d) {
+        var a = d[0], z = d[1] || a, t, end, w, n;
+        if (a.length < 8) { t = Date.UTC(+a.slice(0, 4), +a.slice(5, 7) - 1, 28); end = Date.UTC(+a.slice(0, 4), +a.slice(5, 7), 0); w = MON[+a.slice(5, 7) - 1]; }
+        else { t = day(a); end = day(z); n = Math.round((t - NOW) / 864e5); w = n > 1 ? n + ' days' : n === 1 ? 'tomorrow' : end > t ? 'on now' : 'today'; }
+        if (end >= NOW && (!b || t < b[0])) b = [t, w];
+      }); return b;
+    };
+    var up = function (L) { return L.map(function (x) { return { i: x[0], n: x[1], b: near(x[2]) }; }).filter(function (x) { return x.b; }).sort(function (a, b) { return a.b[0] - b.b[0]; }); };
+    var put = function (a, x) { a.href = 'exams/' + x.i + '/'; a.firstElementChild.textContent = x.n; a.lastElementChild.textContent = x.b[1]; };
+    var on = 0, N = up(D.x).filter(function (x) { return x.b[1] !== 'on now' || !on++; }), same = { TS: 'TG', OR: 'OD' };
+    D.x.forEach(function (x) { if (!near(x[2])) N.push({ i: x[0], n: x[1], b: [0, 'dates soon'] }); }); // only when too few dates are left
+    // the third place goes to the nearest exam of the visitor's own state, when we know the state
+    var show = function (st) {
+      var S = D.s[same[st] || st], a = S && (up(S)[0] || { i: S[0][0], n: S[0][1], b: [0, 'dates soon'] });
+      N.slice(0, 3).forEach(function (x, i) { put(row0[i], x); }); if (a) put(row0[2], a);
+    };
+    var P0 = get('vv2-st'), today = new Date(NOW).toISOString().slice(0, 10); show(P0 && P0.s);
+    if (!P0 || P0.d !== today) fetch('/place', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (o) { if (!o) return; try { localStorage.setItem('vv2-st', JSON.stringify({ s: o.s, d: today })); } catch (e) {} show(o.s); }).catch(function () {});
+    var j = up(D.j)[0]; if (j) put(row0[3], j); else row0[3].lastElementChild.textContent = 'dates soon';
+  } catch (e) {}
 
   // someone who has already chosen an exam sees it here, with the days left
   var pr = get('vv2-prac'), id = get('vv2-exam') || pr && pr.plan && pr.plan.x; if (!id) return;

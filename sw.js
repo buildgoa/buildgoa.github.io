@@ -12,7 +12,7 @@ let weak = 0;
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || r.headers.has('range')) return;
-  if (/\.(mp4|webm|mp3|m4a|ogg|wav)$/i.test(u.pathname) || u.pathname.endsWith('/sw.js')) return; // audio and video stream straight from the internet
+  if (/\.(mp4|webm|mp3|m4a|ogg|wav)$/i.test(u.pathname) || u.pathname.endsWith('/sw.js') || u.pathname === '/place') return; // audio and video stream straight from the internet
   const fresh = /\.(png|jpe?g|webp|gif|svg|ico|woff2?)$/i.test(u.pathname);
   if (fresh) { // pictures and fonts: from the phone if kept, else download and keep
     e.respondWith(keptCopy(r).then(hit => hit || fetch(r).then(res => { store(r, res); return res; })));
