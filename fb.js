@@ -50,7 +50,7 @@ async function boot() {
   function inApp() { const u = navigator.userAgent || ''; return /WhatsApp/i.test(u) ? 'WhatsApp' : /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /; wv\)/.test(u) ? 'an app' : ''; }
   function signInView() {
     const forVina = window.VV_SIGNIN_FOR === 'vina';
-    open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google, an email link or a mobile OTP: up to 80 questions a day (20 on your first day), saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
+    open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google, an email link or a mobile OTP: 10 answers a day, 5 best answers a month, saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
       ${inApp() ? `<div class="ainapp" style="background:#fbf1cf;border:1px solid #d6ae5c;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5"><b>Opened inside ${inApp()}?</b> Google sign-in does not work in this built-in browser. ${/Android/i.test(navigator.userAgent) ? '<button type="button" class="abtn2" id="aCh">Open in Chrome</button>' : 'Tap the ••• or share button and choose <b>Open in Safari</b> (or Chrome).'} Or sign in below with your <b>mobile number</b>, which works here too.</div>` : ''}
       <button class="abtn" id="aG"><span class="gmark">G</span> Continue with Google</button>
       <div class="aor"><span>or</span></div>
