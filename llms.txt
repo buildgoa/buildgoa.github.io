@@ -31,3 +31,6 @@
 - [Practice by topic](https://vidyavanagurukul.in/practice/): maths and reasoning questions made fresh each time with worked steps, and 2,292 written questions with reasons. Also in [Hindi](https://vidyavanagurukul.in/practice/hi/) and [Marathi](https://vidyavanagurukul.in/practice/mr/).
 - [Question paper maker](https://vidyavanagurukul.in/practice/paper/): teachers and parents can print a test paper with an answer key, Set A and Set B and an OMR sheet, in English, Hindi and Marathi, and add their own questions. Free, no sign-in.
 - The questions are written by Vidyavana; they are not past papers.
+
+## Vina, the Vidyavana AI
+- [What Vina can do, and what is free](https://vidyavanagurukul.in/vina/): homework, letters, question papers and everyday questions in many languages. Three kinds of answers (Quick, Careful, Best), with free daily and monthly limits. Also in [Hindi](https://vidyavanagurukul.in/vina/hi/) and [Marathi](https://vidyavanagurukul.in/vina/mr/).

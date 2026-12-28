@@ -877,6 +877,20 @@ for l, w in PW.items():
 <p class="pn"><a href="../">{w['all']}</a></p></article>
 <script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=6', 'lang': {x: f'/js/practice-{x}.js?v=32' for x in ('hi', 'mr')}})}</script>
 <script src="{n2}js/practice-gen.js?v=11" defer></script><script src="{n2}js/paper.js?v=2" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
+# what Vina can do and what is free (the same numbers as worker/vidya-mitra.js; checked below)
+VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
+VN = {'g': _wn('GUEST_DAILY'), 'd': _wn('DAILY'), 'b': _wn('BEST_MONTH'), 'm': _wn('BEST_A_DAY')}; assert VN == {'g': 2, 'd': 10, 'b': 5, 'm': 2}, 'Vina limits changed: change app.js and content/vina-page.json too'
+for l, v in VW.items():
+    u2 = '../' if l == 'en' else '../../'; vb = lambda x: 'vina/' if x == 'en' else f'vina/{x}/'
+    f = lambda t: E(t).replace('{g}', str(VN['g'])).replace('{d}', str(VN['d'])).replace('{b}', str(VN['b'])).replace('{m}', str(VN['m']))
+    tb = lambda rows: '<div class="vk">' + ''.join(f'<section{" class=bst" if i == 3 and rows is v["kt"] else ""}><h3>{f(r[0])}</h3><p>{f(r[1])}</p><p class="u">{f(r[2])}</p></section>' for i, r in enumerate(rows) if i) + '</div>'
+    page(vb(l), v['title'], clip(f(v['desc'])), [(v['home'], ''), ('Vina', vb(l))], f"""<style>.vk{{display:grid;gap:12px;margin:12px 0 16px}}.vk section{{border:1px solid rgba(140,120,70,.35);border-radius:16px;padding:14px 18px;background:var(--card,#fff)}}.vk .bst{{border:2px solid #d6ae5c}}.vk h3{{margin:0 0 4px}}.vk p{{margin:0}}.vk .u{{font-weight:600;margin-top:6px}}.vlg a{{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}}.vlg [aria-current]{{font-weight:700;text-decoration:none}}@media(min-width:760px){{.vk{{grid-template-columns:repeat(3,1fr)}}}}</style><article class="lesson"><h1>{f(v['h1'])}</h1><p class="lead">{f(v['lead'])}</p>
+<nav class="vlg" aria-label="Language">{''.join(f'<a href="{u2}{vb(x)}" lang="{x}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{n}</a>' for x, n in PLN.items())}</nav>
+<p><a class="btn" href="{u2}#vina">{f(v['ask'])}</a></p>
+<h2>{f(v['can'])}</h2><ul>{''.join(f'<li>{f(x)}</li>' for x in v['cans'])}</ul>
+<h2>{f(v['kinds'])}</h2>{tb(v['kt'])}<p>{f(v['auto'])}</p>
+<h2>{f(v['cost'])}</h2>{tb(v['ct'])}<p>{f(v['why'])}</p>
+<h2>{f(v['care'])}</h2><ul>{''.join(f'<li>{f(x)}</li>' for x in v['cares'])}</ul></article>""", lang=l, alts=[(x, vb(x)) for x in VW])
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
     p = pbase(l) + 'challenge/'; os.makedirs(p, exist_ok=True); im = f'{B}img/challenge-{l}.jpg'

@@ -1,0 +1,215 @@
+{
+ "en": {
+  "home": "Home",
+  "title": "Vina, the Vidyavana AI: what she can do and what is free",
+  "desc": "Vina is a free AI helper for homework, letters, question papers and everyday questions, in English, Hindi, Marathi and Konkani. See the three kinds of answers and the free limits.",
+  "h1": "What Vina can do, and what is free",
+  "lead": "Vina is the Vidyavana AI. Ask her in your own words, in your own language.",
+  "ask": "Ask Vina",
+  "can": "What you can ask",
+  "cans": [
+   "Homework in every subject, even from a photo of the page",
+   "Letters, applications, speeches and translations",
+   "Question papers with answer keys, lesson plans and worksheets for teachers",
+   "Drawings, diagrams, maps and matchstick puzzles",
+   "Current information, looked up on the web, with links to the sources",
+   "The Gita, the epics and the 20 subjects of Vidyavana"
+  ],
+  "kinds": "Three kinds of answers",
+  "kt": [
+   [
+    "Kind",
+    "Good for",
+    "Uses"
+   ],
+   [
+    "Quick",
+    "Everyday questions, meanings, short letters",
+    "1 of the day’s {d} answers"
+   ],
+   [
+    "Careful",
+    "Sums, science and step-by-step work. Vina thinks longer",
+    "2 of the day’s {d} answers"
+   ],
+   [
+    "Best",
+    "Hard problems, photos of difficult pages, long PDFs, question papers and drawings. The strongest AI",
+    "1 of the month’s {b} best answers, at most {m} in a day"
+   ]
+  ],
+  "auto": "You can choose the kind next to the question box, or leave it on Auto and Vina chooses.",
+  "cost": "What it costs you",
+  "ct": [
+   [
+    "How you use it",
+    "What you get",
+    "Price"
+   ],
+   [
+    "Without signing in",
+    "{g} answers a day",
+    "Free"
+   ],
+   [
+    "With a free sign-in",
+    "{d} answers a day and {b} best answers a month",
+    "Free"
+   ],
+   [
+    "Vina Plus",
+    "More best answers every month, for families and teachers who need them",
+    "Not open yet. The price will be shown here first"
+   ]
+  ],
+  "why": "Every answer costs Vidyavana money, and a best answer costs about 20 times a quick one. That is why there are limits. On a very busy day Vina may rest until the next morning. Lessons, the library and exam practice stay free, without these limits.",
+  "care": "Please remember",
+  "cares": [
+   "Vina is an AI and can make mistakes in all three kinds of answers. Check anything important.",
+   "For health, money and legal matters, ask a doctor or another qualified person.",
+   "Do not share your address, phone number, passwords or bank details with her."
+  ]
+ },
+ "hi": {
+  "home": "मुखपृष्ठ",
+  "title": "विना, विद्यावन की AI: क्या कर सकती है और क्या मुफ़्त है",
+  "desc": "विना एक मुफ़्त AI सहायक है: होमवर्क, पत्र, प्रश्नपत्र और रोज़ के सवाल, हिन्दी, मराठी, कोंकणी और अंग्रेज़ी में। तीन तरह के उत्तर और मुफ़्त सीमा यहाँ देखें।",
+  "h1": "विना क्या कर सकती है, और क्या मुफ़्त है",
+  "lead": "विना विद्यावन की AI है। अपने शब्दों में, अपनी भाषा में पूछें।",
+  "ask": "विना से पूछें",
+  "can": "आप क्या पूछ सकते हैं",
+  "cans": [
+   "हर विषय का होमवर्क, पन्ने की फ़ोटो से भी",
+   "पत्र, आवेदन, भाषण और अनुवाद",
+   "शिक्षकों के लिए उत्तर कुंजी सहित प्रश्नपत्र, पाठ योजना और वर्कशीट",
+   "चित्र, आरेख, नक्शे और माचिस की तीली की पहेलियाँ",
+   "वेब पर खोजी हुई ताज़ा जानकारी, स्रोतों के लिंक के साथ",
+   "गीता, महाकाव्य और विद्यावन के 20 विषय"
+  ],
+  "kinds": "तीन तरह के उत्तर",
+  "kt": [
+   [
+    "तरह",
+    "किसके लिए अच्छा",
+    "क्या लगता है"
+   ],
+   [
+    "Quick (झटपट)",
+    "रोज़ के सवाल, शब्दों के अर्थ, छोटे पत्र",
+    "दिन के {d} उत्तरों में से 1"
+   ],
+   [
+    "Careful (ध्यान से)",
+    "गणित, विज्ञान और चरण-दर-चरण काम। विना ज़्यादा सोचती है",
+    "दिन के {d} उत्तरों में से 2"
+   ],
+   [
+    "Best (सबसे अच्छा)",
+    "कठिन सवाल, मुश्किल पन्नों की फ़ोटो, लंबी PDF, प्रश्नपत्र और चित्र। सबसे सक्षम AI",
+    "महीने के {b} सबसे अच्छे उत्तरों में से 1, एक दिन में अधिकतम {m}"
+   ]
+  ],
+  "auto": "प्रश्न लिखने की जगह के पास आप तरह चुन सकते हैं, या Auto पर छोड़ दें और विना खुद चुनेगी।",
+  "cost": "आपको कितना खर्च आएगा",
+  "ct": [
+   [
+    "कैसे इस्तेमाल करें",
+    "क्या मिलेगा",
+    "कीमत"
+   ],
+   [
+    "बिना साइन इन",
+    "दिन में {g} उत्तर",
+    "मुफ़्त"
+   ],
+   [
+    "मुफ़्त साइन इन के साथ",
+    "दिन में {d} उत्तर और महीने में {b} सबसे अच्छे उत्तर",
+    "मुफ़्त"
+   ],
+   [
+    "Vina Plus",
+    "हर महीने ज़्यादा सबसे अच्छे उत्तर, उन परिवारों और शिक्षकों के लिए जिन्हें ज़रूरत है",
+    "अभी शुरू नहीं हुआ। कीमत पहले यहीं दिखाई जाएगी"
+   ]
+  ],
+  "why": "हर उत्तर पर विद्यावन का पैसा खर्च होता है, और सबसे अच्छे उत्तर पर झटपट उत्तर से लगभग 20 गुना। इसलिए सीमा रखी गई है। बहुत व्यस्त दिन पर विना अगली सुबह तक आराम कर सकती है। पाठ, पुस्तकालय और परीक्षा का अभ्यास इस सीमा के बिना मुफ़्त रहेंगे।",
+  "care": "कृपया ध्यान रखें",
+  "cares": [
+   "विना एक AI है और तीनों तरह के उत्तरों में गलती कर सकती है। ज़रूरी बात जाँच लें।",
+   "सेहत, पैसे और कानून की बातों में डॉक्टर या दूसरे जानकार व्यक्ति से पूछें।",
+   "अपना पता, फ़ोन नंबर, पासवर्ड या बैंक की जानकारी उसे न दें।"
+  ]
+ },
+ "mr": {
+  "home": "मुखपृष्ठ",
+  "title": "विना, विद्यावनची AI: काय करू शकते आणि काय मोफत आहे",
+  "desc": "विना ही मोफत AI मदतनीस आहे: गृहपाठ, पत्रे, प्रश्नपत्रिका आणि रोजचे प्रश्न, मराठी, हिंदी, कोंकणी आणि इंग्रजीत. तीन प्रकारची उत्तरे आणि मोफत मर्यादा इथे पाहा.",
+  "h1": "विना काय करू शकते, आणि काय मोफत आहे",
+  "lead": "विना ही विद्यावनची AI आहे. तुमच्या शब्दांत, तुमच्या भाषेत विचारा.",
+  "ask": "विनाला विचारा",
+  "can": "तुम्ही काय विचारू शकता",
+  "cans": [
+   "प्रत्येक विषयाचा गृहपाठ, पानाच्या फोटोवरूनही",
+   "पत्रे, अर्ज, भाषणे आणि भाषांतर",
+   "शिक्षकांसाठी उत्तरसूचीसह प्रश्नपत्रिका, पाठ नियोजन आणि वर्कशीट",
+   "चित्रे, आकृत्या, नकाशे आणि आगकाडीची कोडी",
+   "वेबवर शोधलेली ताजी माहिती, स्रोतांच्या लिंकसह",
+   "गीता, महाकाव्ये आणि विद्यावनचे 20 विषय"
+  ],
+  "kinds": "तीन प्रकारची उत्तरे",
+  "kt": [
+   [
+    "प्रकार",
+    "कशासाठी चांगले",
+    "किती वापरले जाते"
+   ],
+   [
+    "Quick (झटपट)",
+    "रोजचे प्रश्न, शब्दांचे अर्थ, छोटी पत्रे",
+    "दिवसाच्या {d} उत्तरांपैकी 1"
+   ],
+   [
+    "Careful (काळजीपूर्वक)",
+    "गणित, विज्ञान आणि पायरी-पायरीने काम. विना जास्त विचार करते",
+    "दिवसाच्या {d} उत्तरांपैकी 2"
+   ],
+   [
+    "Best (सर्वोत्तम)",
+    "अवघड प्रश्न, कठीण पानांचे फोटो, मोठ्या PDF, प्रश्नपत्रिका आणि चित्रे. सर्वांत सक्षम AI",
+    "महिन्याच्या {b} सर्वोत्तम उत्तरांपैकी 1, एका दिवसात जास्तीत जास्त {m}"
+   ]
+  ],
+  "auto": "प्रश्न लिहिण्याच्या जागेजवळ तुम्ही प्रकार निवडू शकता, किंवा Auto वर ठेवा आणि विना स्वतः निवडेल.",
+  "cost": "तुम्हाला किती खर्च येईल",
+  "ct": [
+   [
+    "कसे वापराल",
+    "काय मिळेल",
+    "किंमत"
+   ],
+   [
+    "साइन इन न करता",
+    "दिवसाला {g} उत्तरे",
+    "मोफत"
+   ],
+   [
+    "मोफत साइन इन करून",
+    "दिवसाला {d} उत्तरे आणि महिन्याला {b} सर्वोत्तम उत्तरे",
+    "मोफत"
+   ],
+   [
+    "Vina Plus",
+    "दर महिन्याला जास्त सर्वोत्तम उत्तरे, ज्या कुटुंबांना आणि शिक्षकांना गरज आहे त्यांच्यासाठी",
+    "अजून सुरू नाही. किंमत आधी इथेच दाखवली जाईल"
+   ]
+  ],
+  "why": "प्रत्येक उत्तरासाठी विद्यावनचे पैसे खर्च होतात, आणि सर्वोत्तम उत्तराला झटपट उत्तराच्या सुमारे 20 पट. म्हणून मर्यादा आहेत. खूप गर्दीच्या दिवशी विना दुसऱ्या सकाळपर्यंत विश्रांती घेऊ शकते. पाठ, ग्रंथालय आणि परीक्षेचा सराव या मर्यादेशिवाय मोफत राहतील.",
+  "care": "कृपया लक्षात ठेवा",
+  "cares": [
+   "विना ही AI आहे आणि तिन्ही प्रकारच्या उत्तरांत चूक करू शकते. महत्त्वाची गोष्ट तपासून घ्या.",
+   "आरोग्य, पैसे आणि कायद्याच्या बाबतीत डॉक्टर किंवा इतर जाणकार व्यक्तीला विचारा.",
+   "तुमचा पत्ता, फोन नंबर, पासवर्ड किंवा बँकेची माहिती तिला देऊ नका."
+  ]
+ }
+}
