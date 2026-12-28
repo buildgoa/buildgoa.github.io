@@ -151,9 +151,9 @@
    "लांब उतारे आणि वाक्यक्रमाचे प्रश्न"
   ],
   "dilr": [
-   "the long puzzle and data sets",
-   "लंबे पहेली और डेटा सेट",
-   "लांब कोडी आणि माहिती संच"
+   "as many puzzle and data sets as you will want: we have eight",
+   "पहेली और डेटा के बहुत सारे सेट: अभी आठ हैं",
+   "कोडी आणि माहितीचे भरपूर संच: सध्या आठ आहेत"
   ],
   "decis": [
    "decision making and essay",
@@ -161,9 +161,9 @@
    "निर्णयक्षमता आणि निबंध"
   ],
   "abstr": [
-   "abstract reasoning with figures",
-   "चित्रों वाली अमूर्त तर्कशक्ति",
-   "आकृत्यांची अमूर्त तर्कक्षमता"
+   "every kind of figure question: we have figure series",
+   "हर तरह के चित्र प्रश्न: हमारे पास चित्र शृंखला है",
+   "सर्व प्रकारचे आकृती प्रश्न: आमच्याकडे आकृती मालिका आहे"
   ],
   "netp2": [
    "Paper 2, your own subject (100 of the 150 questions)",
@@ -184,6 +184,11 @@
    "passages as long as in the real paper",
    "असली पेपर जितने लंबे गद्यांश",
    "खऱ्या पेपरइतके लांब उतारे"
+  ],
+  "essay2": [
+   "very long problems and the interview round",
+   "बहुत लंबे सवाल और इंटरव्यू",
+   "खूप लांब उदाहरणे आणि मुलाखत"
   ]
  },
  "exams": {
@@ -284,8 +289,9 @@
    "g": "gsdeep descr"
   },
   "cmat": {
-   "t": "maths reasoning english gk current",
-   "g": "innov"
+   "t": "catq*2 data maths reasoning*2 readset english catv gk current innov*3",
+   "k": "cmt",
+   "g": "rest"
   },
   "gtet": {
    "t": "",
@@ -445,20 +451,24 @@
    "g": "sciall"
   },
   "cat": {
-   "t": "maths*3 reasoning*2 english",
-   "g": "varc dilr"
+   "t": "readcat*3 catv*2 readset*4 catq*5 hmalg",
+   "k": "cat",
+   "g": "dilr scideep"
   },
   "xat": {
-   "t": "maths*3 reasoning*2 english gk current",
-   "g": "varc decis"
+   "t": "readcat*2 catv*2 readdm*3 catq*3 readset*2 gk current",
+   "k": "xat",
+   "g": "essay2"
   },
   "mah-mba-cet": {
-   "t": "reasoning*4 maths*2 english*2",
-   "g": "abstr varc"
+   "t": "reasoning*4 readset*2 absfig*2 catq maths*2 readcat catv english",
+   "k": "mba",
+   "g": "abstr"
   },
   "ipmat": {
-   "t": "maths*2 hmalg hmtrig english*2",
-   "g": "varc scideep"
+   "t": "catq*3 maths hmalg*2 hmtrig readcat*2 catv*3 english",
+   "k": "ipm",
+   "g": "scideep"
   },
   "clat": {
    "t": "readlaw*3 readlog*2 readen current*2 gk maths",

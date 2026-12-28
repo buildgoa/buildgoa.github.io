@@ -373,3 +373,144 @@ In a dry district, a new variety of millet was given to a hundred farmers. In th
 An old farmer named Savitri kept half her field under the old seed. She was not against the new one. The year of the trial, she said, had been a year of good rain. The old seed was never the best in a good year. Its merit was that it gave something even in a bad one. “My children eat every year,” she said, “not in an average year.”
 
 The company had not claimed that the new seed would do well without rain. It had simply not been asked.
+%% c1 | readcat | prose | The average man
+In the 1830s the Belgian astronomer Adolphe Quetelet carried a method out of his observatory and applied it to people. Astronomers had long known that repeated measurements of the same star never quite agree, and that the errors gather around a middle value in a regular way. Quetelet found that the chest sizes of thousands of soldiers gathered around a middle value in the same way. From this he drew a bold conclusion. If the scattered readings of a star were imperfect attempts to record one true position, then the scattered sizes of soldiers must be nature’s imperfect attempts to produce one true man. The average was not a summary of real people. It was the original, and real people were the errors.
+
+Few would defend that view now, yet it survives in the way we design things. For much of the last century, seats, desks and dosages were made for a middle person, on the sensible-looking ground that what suits the middle will suit most. In 1950 the United States Air Force measured over four thousand pilots on ten dimensions and asked how many were close to average on all ten. The answer was none. A cockpit built for the average pilot had been built for nobody.
+
+The usual lesson is that people vary. That is true, but it was never in doubt. The sharper lesson is about combination. On any single dimension many pilots did sit near the middle; it was the meeting of all ten in one body that never happened. An average taken one trait at a time tells us something real about each trait and nothing about the person in whom the traits must live together. The Air Force did not respond by looking for a better average. It asked for seats and pedals that could be moved.
+%% c2 | readcat | prose | Maps that lie usefully
+Every flat map of the world is wrong, and not through carelessness. The surface of a ball cannot be spread on a table without stretching or tearing, so a map-maker must choose what to spoil. Mercator, in 1569, chose to keep angles true. A sailor could draw a straight line from port to port, read off a compass bearing and follow it. The price was size: lands far from the equator swell, so that Greenland looks as large as Africa, which is in fact about fourteen times larger.
+
+In the twentieth century this swelling became a moral charge. A map that hung in classrooms across the world, critics said, taught children that Europe was large and Africa small. Other projections were offered that kept areas true. They did so by pulling the continents into long, drooping shapes that no one had seen before, and their supporters sometimes spoke as if the truth had at last been restored.
+
+The critics were right about the classroom and careless about the map. Mercator’s chart was made for a ship’s table. It did not become misleading when it was drawn; it became misleading when it was hung on a wall for people who had no intention of sailing. The equal-area map, in turn, is honest about size and useless for steering. To ask which of the two is true is like asking which is the true picture of a house, the photograph or the plan.
+
+What a reader needs, then, is not a map without distortion, since there is none, but the habit of asking what a map was made to do. That habit is harder to hang on a wall than a new map, which may be why the argument has so often been about projections and so seldom about teaching.
+%% c3 | readcat | prose | The untouched forest
+When European travellers wrote of the Amazon as an untouched wilderness, they were describing something they had, in a sense, helped to make. In the century after 1492, diseases brought from Europe killed a very large part of the people of the Americas. Fields were left, and trees grew over them. A traveller arriving two hundred years later saw a dark, unbroken forest and took it to be the beginning of the world. It was, in many places, closer to an overgrown garden.
+
+The evidence has come slowly. In parts of the basin the soil is dark and rich, full of charcoal, broken pots and kitchen waste, in a region where the natural soil is poor. Such patches are the work of people over many generations. Useful trees, among them the Brazil nut and several palms, stand near old settlements far more thickly than chance would allow. From the air, and lately by laser, straight ditches and raised roads have appeared beneath the leaves.
+
+Some conservationists worry about where this leads. If the forest was always managed, they fear, a mining company may argue that there is nothing pure to protect. But the argument needs a premise that nobody has supplied: that only what is pure deserves protection. We do not refuse to protect an old temple because human hands made it. If anything, the new picture gives a further reason for care, for it suggests that people lived in this forest for thousands of years and left it rich, a thing that few modern users of land can claim.
+
+What it does take away is a certain story, in which nature is whole until people arrive and is saved when they are kept out. Many of the communities asked to leave parks in the name of that story are descended from those who made the forest worth fencing.
+%% c4 | readcat | prose | Who owns a repair?
+A farmer buys a tractor and it stops in the week of the harvest. The fault is small, a sensor worth a few hundred rupees. He can fit it himself, but the tractor will not start until a technician sent by the maker has connected a computer and entered a code. The machine is his; the permission to mend it is not.
+
+Makers defend such locks on three grounds. A badly repaired machine can be dangerous. The software inside it is their own work, sold with a licence and not given away. And the price of the machine is lower than it would be if they could not expect to earn from service later. Each argument has some weight. None of them quite explains why the lock should be secret, why an independent mechanic who has passed a test should not be given the code, or why the buyer is told of the later cost only when he meets it.
+
+The third ground is the most interesting, because it concedes the most. If a low price today is paid for by a captive customer tomorrow, then the price on the tag is not the price. Economists do not object to this in itself: printers are sold cheaply and ink dearly, and buyers who print little do well out of it. The trouble begins when buyers cannot see the second price at the time of paying the first. Competition works on what can be compared.
+
+It follows that the case for a right to repair does not depend on any dislike of companies, or on nostalgia for a time when things could be opened with a screwdriver. It rests on something that companies themselves usually praise, which is a market where the customer knows what he is buying.
+%% c5 | readcat | prose | A word for blue
+In 1858 William Gladstone, later a British prime minister, published a long study of Homer and noticed something odd. The sea in the poems is “wine-dark”. Honey is green, and so are the faces of frightened men. The sky is starry, broad or iron, but it is never called blue. Gladstone suspected that the Greeks saw colour less fully than we do, and that the eye of the race had been trained since.
+
+He was wrong about eyes. A few centuries are nothing in the life of a species, and the Greeks could tell a sapphire from a ruby as we can. But he had noticed a real pattern. When linguists compared many languages, they found that words for colours tend to appear in a certain order. Dark and light come first, then red, then green or yellow, and blue only later. Plenty of languages have managed without a separate word for blue, and their speakers do not complain of missing anything.
+
+A tempting explanation is that words follow things. Red is the colour of blood and ripe fruit, and it is among the earliest dyes that people learned to make. Blue things that can be picked up are rare, and blue dye is hard to make. A colour that belongs to nothing in particular except the sky does not often need a name. People name the colours of things that they must choose between.
+
+If this is right, the order tells us less about seeing than about trading, dyeing and choosing. It also offers a small warning about reading the past. The gap in Homer’s vocabulary was real. The mistake lay in moving straight from what a people did not say to what they could not see.
+%% c6 | readcat | prose | The long queue
+There are two ways to share something scarce without fighting over it. One is to raise the price until the number of buyers matches the number of seats. The other is to let people wait. Economists have usually preferred the first. A queue, they point out, destroys something. The hour that each person spends standing is lost to everybody, while money that is paid by one person is at least received by another.
+
+The reasoning is sound, and yet people go on defending queues with a passion that they rarely spend on economics. Part of the reason is plain. An hour is handed out to rich and poor in the same measure, and money is not. A hospital that treated patients in the order of what they could pay would waste no one’s morning, and most of us would find it hateful.
+
+But equality of hours is not as equal as it looks. A daily-wage worker who queues loses a day’s pay; a salaried clerk may lose nothing; a rich man sends his driver. Where waiting is long enough, a trade in waiting appears, and places are sold by those whose time is cheap to those whose time is dear. The queue then turns quietly into a price, with the difference that the money goes to the middleman and not to the hospital.
+
+This does not show that prices are better after all. It shows that a queue is fair only under certain conditions: when it is short, when places cannot be passed on, and when standing in it costs people roughly the same. A token that lets a patient go home and return at a fixed hour keeps what is good in the queue and drops much of what is wasteful. It is worth asking, before we quarrel about principles, how many of our quarrels are really about bad arrangements.
+%% c7 | readcat | prose | The use of a rival theory
+A good teacher of science, it is often said, should present what is known and leave out what has been thrown away. There is not much time, and the abandoned theories are many. Why should a student who must learn about oxygen spend an hour on phlogiston, the substance that things were once believed to give off when they burned?
+
+One answer is that the student already half believes in it. Ask a class where the wood goes when a log burns, and many will say that it goes into the fire, or that it turns into heat. A pile of ash weighs less than the log, so something must have left. That is the phlogiston theory in all but name, and it was not held by fools. It explained why things stop burning in a closed jar: the air had taken up all that it could hold. A student who is simply told that burning is a joining with oxygen will repeat the sentence and go on thinking in the old way.
+
+What broke the theory was the balance. Lavoisier burned things in sealed vessels and weighed everything, the gases included. Metals grew heavier as they burned. Defenders replied that phlogiston might have a negative weight, and at that point the theory did not so much fail as stop being worth the trouble.
+
+That last step is the most instructive, and it is the one that textbooks leave out. Theories are seldom killed by one awkward fact, because a determined defender can always add another clause. They are given up when the clauses cost more than the theory earns. A student who has watched this happen once, with a theory that he found natural, has learned something about oxygen. He has also learned what it is like to change his mind for a reason.
+%% c8 | readcat | prose | Doing nothing on purpose
+In football, a goalkeeper facing a penalty has less time than the ball needs to reach him, so he must guess. A study of professional matches found that keepers jump to the left or the right about nineteen times in twenty. Yet the kicks were spread fairly evenly across the goal, and a keeper who stayed in the centre would have stopped more of them. Why do men whose living depends on it choose the worse plan?
+
+The authors’ answer was that the two kinds of failure do not feel the same. A keeper who dives and misses has tried. A keeper who stands still and watches the ball enter the corner looks as if he had not bothered. Since blame falls more heavily on the one who did nothing, doing something is a kind of insurance, and it is paid for in goals.
+
+It is easy to find the same insurance elsewhere. An investor who trades often usually earns less than one who sits still, but he can always point to his activity. A minister who announces a new scheme after a disaster is praised for firmness before anyone has asked whether the old scheme failed for lack of law or for lack of staff. A doctor may write a prescription for a cold that will pass by itself, because a patient who leaves empty-handed feels unheard.
+
+None of this is an argument for laziness. Standing still is a poor plan when standing still is what one always does. The point is narrower. Where action is visible and restraint is not, we shall get more action than we need, and those who judge others carry part of the blame. If we want fewer pointless dives, we must learn to ask not “What did you do?” but “What would have happened if you had not?”
+%% s1 | readset | prose | Four shops
+The table shows the sales of four shops in one year, in thousand rupees.
+
+| Shop | Jan–Mar | Apr–Jun | Jul–Sep | Oct–Dec |
+| Asha | 120 | 150 | 90 | 240 |
+| Bina | 200 | 160 | 180 | 160 |
+| Chand | 80 | 140 | 160 | 120 |
+| Dhruv | 100 | 150 | 170 | 280 |
+%% s2 | readset | prose | Six friends in a row
+Six friends, P, Q, R, S, T and U, sit in a row of six chairs. All of them face north, so the first chair from the left is at the west end.
+
+1. Q sits in the third chair from the left.
+2. R sits in the chair just to the right of Q.
+3. Exactly two people sit between T and S, and T is to the left of S.
+4. U sits somewhere to the right of R.
+%% s3 | readset | prose | Seven talks
+A college has one talk each day from Monday to Sunday. The speakers are A, B, C, D, E, F and G.
+
+1. B speaks on Thursday.
+2. A speaks on the day just before F.
+3. D speaks on the day just after G.
+4. C speaks before A.
+5. E speaks after D.
+6. G speaks after F.
+%% s4 | readset | prose | The small league
+Four teams, K, L, M and N, played a league. Each team played each of the others once. A win gave 3 points, a draw 1 point to each team, and a loss 0. The newspaper printed only this table.
+
+| Team | Matches | Points |
+| K | 3 | 7 |
+| L | 3 | 6 |
+| M | 3 | 4 |
+| N | 3 | 0 |
+%% s5 | readset | prose | Three clubs
+A school asked 120 students which of its three clubs they belong to. Some belong to none. In the table, “Music and Drama” counts everyone who is in both, including those who are in all three.
+
+| Club | Students |
+| Music | 60 |
+| Drama | 50 |
+| Art | 40 |
+| Music and Drama | 20 |
+| Drama and Art | 15 |
+| Music and Art | 18 |
+| All three | 8 |
+%% s6 | readset | prose | Roads between six towns
+The table gives every road between six towns, A to F, and its length in kilometres. All roads can be used in both directions.
+
+| Road | km | Road | km | Road | km |
+| A–B | 4 | B–D | 5 | D–E | 2 |
+| A–C | 2 | C–D | 8 | D–F | 6 |
+| B–C | 1 | C–E | 10 | E–F | 3 |
+%% s7 | readset | prose | Choosing a committee
+A school must choose a committee of four: exactly two teachers from A, B, C and D, and exactly two parents from P, Q and R. The following rules must be kept.
+
+1. A and P cannot both be on the committee.
+2. If B is chosen, Q must be chosen too.
+3. C and D cannot both be on the committee.
+%% s8 | readset | prose | Five towns
+The table shows the number of people in five towns, the share of them who can read, and the share who are children.
+
+| Town | People (thousand) | Can read | Children |
+| Amba | 80 | 75% | 30% |
+| Beli | 50 | 90% | 20% |
+| Chora | 120 | 60% | 35% |
+| Dula | 60 | 80% | 25% |
+| Eka | 40 | 85% | 30% |
+%% d1 | readdm | prose | The canteen contract
+Meera manages the canteen of a college with 2,000 students. Her supplier for eight years, a small local firm, has always delivered on time. A large company now offers the same food at 12% less if the college signs for three years. The college rule says that contracts above a certain size must be given through open bids, and this contract is above that size. Until now nobody had noticed that the rule applied. Two of Meera’s colleagues tell her to say nothing, renew the old contract, and avoid trouble. The head of the student council has heard about the cheaper offer and is asking questions.
+%% d2 | readdm | prose | The best salesman
+Rohit brings in a third of the sales of a team of nine. Over the last six months, three colleagues have told their manager, Farida, that he takes credit for their work and is rude to juniors in front of customers. One good junior has already left and gave this as the reason. Rohit says that the others are jealous. Farida has seen one such incident herself. The yearly review is in two weeks, and the sales target for the quarter is not yet met.
+%% d3 | readdm | prose | The delayed bridge
+An engineer, Imran, is in charge of a small bridge that is due to open on the first of the month. A minister will attend. Ten days before the date, tests show that two of the forty concrete blocks are weaker than the design asks for. The bridge would probably carry light traffic safely. Replacing the blocks would take four weeks. The contractor offers to limit the bridge to light vehicles “for now” and to replace the blocks quietly after the opening.
+%% d4 | readdm | prose | Work from home
+A company of 60 people let everyone work from home for a year. Output stayed the same. Now the head of design says that new employees are not learning, because nobody sits near them. The head of accounts says that her team is happier and makes fewer mistakes at home. The owner wants one rule for all, “so that nobody can call it unfair”. A survey shows that 45 of the 60 want at least two days at home each week, and that the 9 people who joined this year want more days in the office.
+%% d5 | readdm | prose | The village well
+A charity has money for one deep well. Village X has 900 people, who now walk two kilometres for water. Village Y has 300 people, whose only well has turned salty and is making children ill. A survey says that a well in X is sure to give water, and that a well in Y has a 60% chance. The charity’s main donor comes from X. Water tankers could serve Y for six months at a tenth of the cost of a well, but they could not serve X, where the road is bad.
+%% d6 | readdm | prose | The wrong price
+Late at night an online shop listed a ₹24,000 phone at ₹2,400 by mistake. In forty minutes, 310 orders came in and were paid for. The terms on the website say that the shop may cancel an order if the price is wrong. Filling all the orders would cost about as much as the shop’s profit for three months. Some buyers have already posted their order pages on social media, and a few of them ordered ten phones each.
+%% d7 | readdm | prose | The family business
+Lakshmi started a spice company thirty years ago and wants to retire. Her son works in the company and expects to lead it, but he has twice bought stock that could not be sold. Her niece runs the export side, which has doubled in four years, and has had an offer from a rival. The other senior managers respect the niece. Lakshmi has told no one what she plans. The son has begun to tell customers that he will take over in April.

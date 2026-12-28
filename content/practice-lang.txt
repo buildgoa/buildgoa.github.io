@@ -1902,6 +1902,31 @@ JEE level: physics | JEE स्तर: भौतिकी | JEE स्तर: �
 JEE level: chemistry | JEE स्तर: रसायन | JEE स्तर: रसायनशास्त्र
 JEE level: maths | JEE स्तर: गणित | JEE स्तर: गणित
 Questions with diagrams and graphs | चित्र और ग्राफ़ वाले प्रश्न | आकृती आणि आलेखांचे प्रश्न
+MBA entrance: CAT, XAT, CMAT and CET | MBA प्रवेश: CAT, XAT, CMAT और CET | MBA प्रवेश: CAT, XAT, CMAT आणि CET
+MBA entrance: verbal | MBA प्रवेश: अंग्रेज़ी (वर्बल) | MBA प्रवेश: इंग्रजी (व्हर्बल)
+MBA entrance: verbal ability | MBA प्रवेश: अंग्रेज़ी (वर्बल) | MBA प्रवेश: इंग्रजी (व्हर्बल)
+MBA entrance: quant | MBA प्रवेश: गणित (क्वांट) | MBA प्रवेश: गणित (क्वांट)
+Figure series (abstract reasoning) | चित्र शृंखला (अमूर्त तर्कशक्ति) | आकृती मालिका (अमूर्त तर्कक्षमता)
+Innovation and entrepreneurship | नवाचार और उद्यमिता | नवोपक्रम आणि उद्योजकता
+Innovation and entrepreneurship for CMAT | CMAT के लिए नवाचार और उद्यमिता | CMAT साठी नवोपक्रम आणि उद्योजकता
+Reading: CAT level | गद्यांश: CAT स्तर | उतारे: CAT स्तर
+CAT: reading comprehension passages | CAT: पढ़कर समझने के गद्यांश | CAT: वाचन आकलनाचे उतारे
+Data and logic sets | डेटा और तर्क के सेट | माहिती आणि तर्काचे संच
+Data and logic sets for CAT and XAT | CAT और XAT के लिए डेटा और तर्क के सेट | CAT आणि XAT साठी माहिती आणि तर्काचे संच
+Decision making | निर्णय क्षमता | निर्णयक्षमता
+XAT: decision making cases | XAT: निर्णय क्षमता के मामले | XAT: निर्णयक्षमतेची प्रकरणे
+MBA entrance exams | MBA प्रवेश परीक्षाएँ | MBA प्रवेश परीक्षा
+Verbal and reading | अंग्रेज़ी और गद्यांश | इंग्रजी आणि उतारे
+Data and logic | डेटा और तर्क | माहिती आणि तर्क
+Quant | गणित | गणित
+Verbal and logic | अंग्रेज़ी और तर्क | इंग्रजी आणि तर्क
+Quant and data | गणित और डेटा | गणित आणि माहिती
+Innovation | नवाचार | नवोपक्रम
+Abstract reasoning | अमूर्त तर्कशक्ति | अमूर्त तर्कक्षमता
+Quant: short answer | गणित: छोटे उत्तर | गणित: छोटी उत्तरे
+Quant: choices | गणित: विकल्प वाले | गणित: पर्यायी
+Verbal | अंग्रेज़ी | इंग्रजी
+No marks cut here | यहाँ अंक नहीं कटते | इथे गुण कापले जात नाहीत
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2212,6 +2237,24 @@ m बल-विस्थापन आलेखाखालचे क्षेत
 = In a circuit, find the pairs that are plainly in series or in parallel first.
 h परिपथ में पहले वे जोड़े खोजें जो साफ़ तौर पर श्रेणी या समांतर क्रम में हों।
 m परिपथात आधी अशा जोड्या शोधा ज्या स्पष्टपणे एकसर किंवा समांतर जोडणीत आहेत.
+= Two changes of a% and b% multiply. They do not add.
+h a% और b% के दो बदलाव गुणा होते हैं, जुड़ते नहीं।
+m a% आणि b% चे दोन बदल गुणले जातात, त्यांची बेरीज होत नाही.
+= For remainders of big powers, find how often the remainders repeat.
+h बड़ी घातों के शेषफल के लिए देखें कि शेषफल कितने-कितने बाद दोहराते हैं।
+m मोठ्या घातांच्या बाकीसाठी बाकी किती अंतराने पुन्हा येते ते शोधा.
+= If one option fits the condition, checking it is often faster than solving.
+h कोई विकल्प शर्त में बैठता हो तो उसे जाँचना हल करने से अक्सर तेज़ होता है।
+m एखादा पर्याय अटीत बसत असेल तर तो तपासणे हे सोडवण्यापेक्षा अनेकदा जलद असते.
+= Follow one thing at a time: turning, counting, shading or place.
+h एक बार में एक ही चीज़ देखें: घूमना, गिनती, रंग भरना या जगह।
+m एका वेळी एकच गोष्ट पाहा: फिरणे, संख्या, छटा किंवा जागा.
+= Say the rule aloud, then use it once more.
+h नियम बोलकर कहें, फिर उसे एक बार और लगाएँ।
+m नियम मोठ्याने म्हणा, मग तो आणखी एकदा लावा.
+= Use one rule to drop two options, and the other rule to choose.
+h एक नियम से दो विकल्प हटाएँ, और दूसरे नियम से चुनें।
+m एका नियमाने दोन पर्याय काढून टाका, आणि दुसऱ्या नियमाने निवडा.
 @ui
 = Read the passage
 h गद्यांश पढ़ें
@@ -3137,3 +3180,24 @@ m प्रश्न लोड झाले नाहीत. कृपया इ
 = {}: {n}
 h {1}: {2}
 m {1}: {2}
+= Draw your own small table on paper first. Then the questions go quickly.
+h पहले काग़ज़ पर अपनी छोटी तालिका बनाएँ। फिर प्रश्न जल्दी हल होते हैं।
+m आधी कागदावर तुमचा छोटा तक्ता काढा. मग प्रश्न पटकन सुटतात.
+= Choose what is fair, honest and practical for everyone in the case, not only for one side.
+h वही चुनें जो मामले में सबके लिए उचित, ईमानदार और व्यावहारिक हो, केवल एक पक्ष के लिए नहीं।
+m प्रकरणातल्या सर्वांसाठी जे योग्य, प्रामाणिक आणि व्यवहार्य आहे ते निवडा, फक्त एका बाजूसाठी नाही.
+= Read the passage, then answer the questions on it.
+h गद्यांश पढ़ें, फिर उस पर आधारित प्रश्नों के उत्तर दें।
+m उतारा वाचा, मग त्यावरच्या प्रश्नांची उत्तरे द्या.
+= In the real exam each section is locked to 40 minutes, and some answers are typed in with no marks cut. Here you have one clock and four choices everywhere, so try to keep to 40 minutes a section.
+h असली परीक्षा में हर भाग 40 मिनट में बंद हो जाता है, और कुछ उत्तर टाइप करने होते हैं जिनमें अंक नहीं कटते। यहाँ एक ही घड़ी है और हर जगह चार विकल्प हैं, इसलिए हर भाग में 40 मिनट का ही समय रखें।
+m खऱ्या परीक्षेत प्रत्येक विभागाला 40 मिनिटे ठरलेली असतात, आणि काही उत्तरे टाइप करायची असतात ज्यांत गुण कापत नाहीत. इथे एकच घड्याळ आणि सगळीकडे चार पर्याय आहेत, म्हणून प्रत्येक विभागाला 40 मिनिटेच द्या.
+= In the real exam every question has five choices, General Knowledge has its own 10 minutes, and marks are also cut when you leave too many questions blank. Here there are four choices and no cut for blanks.
+h असली परीक्षा में हर प्रश्न के पाँच विकल्प होते हैं, सामान्य ज्ञान के लिए अलग 10 मिनट होते हैं, और बहुत सारे प्रश्न ख़ाली छोड़ने पर भी अंक कटते हैं। यहाँ चार विकल्प हैं और ख़ाली छोड़ने पर अंक नहीं कटते।
+m खऱ्या परीक्षेत प्रत्येक प्रश्नाला पाच पर्याय असतात, सामान्य ज्ञानासाठी वेगळी 10 मिनिटे असतात, आणि खूप प्रश्न रिकामे सोडल्यास गुण कापतात. इथे चार पर्याय आहेत आणि रिकामे सोडल्यास गुण कापत नाहीत.
+= This is the pattern reported after the change of November 2026: 150 questions in 120 minutes. The real paper gives five choices.
+h यह नवंबर 2026 के बदलाव के बाद बताया गया पैटर्न है: 120 मिनट में 150 प्रश्न। असली पेपर में पाँच विकल्प होते हैं।
+m नोव्हेंबर 2026 च्या बदलानंतर सांगितलेला हा पॅटर्न आहे: 120 मिनिटांत 150 प्रश्न. खऱ्या पेपरमध्ये पाच पर्याय असतात.
+= In the real exam each section is locked to 40 minutes, and the 15 short answers are typed in with no marks cut. Here they have four choices.
+h असली परीक्षा में हर भाग 40 मिनट में बंद हो जाता है, और 15 छोटे उत्तर टाइप करने होते हैं जिनमें अंक नहीं कटते। यहाँ उनके चार विकल्प हैं।
+m खऱ्या परीक्षेत प्रत्येक विभागाला 40 मिनिटे ठरलेली असतात, आणि 15 छोटी उत्तरे टाइप करायची असतात ज्यांत गुण कापत नाहीत. इथे त्यांना चार पर्याय आहेत.

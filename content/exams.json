@@ -222,7 +222,41 @@
     }
    ],
    "v": true,
-   "note": "NTA's earlier exam calendar said 7 February; the CMAT bulletin says 11 February. Late applications close on 28 December 2026, as reported from NTA's extension notice."
+   "note": "NTA's earlier exam calendar said 7 February; the CMAT bulletin says 11 February. Late applications close on 28 December 2026, as reported from NTA's extension notice.",
+   "pat": {
+    "h": "CMAT 2027, as reported",
+    "r": [
+     [
+      "Quantitative Techniques and Data Interpretation",
+      20,
+      80
+     ],
+     [
+      "Logical Reasoning",
+      20,
+      80
+     ],
+     [
+      "Language Comprehension",
+      20,
+      80
+     ],
+     [
+      "General Awareness",
+      20,
+      80
+     ],
+     [
+      "Innovation and Entrepreneurship",
+      20,
+      80
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer",
+    "x": "",
+    "ok": false
+   }
   },
   {
    "id": "nift",
@@ -2565,7 +2599,36 @@
    ],
    "v": true,
    "note": "Your fingerprints or photo will be taken at the centre. New this year: you can leave up to 12 questions blank in Part 1 without losing marks (it was 8).",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "XAT 2027, as reported",
+    "r": [
+     [
+      "Verbal and Logical Ability",
+      26,
+      26
+     ],
+     [
+      "Decision Making",
+      21,
+      21
+     ],
+     [
+      "Quantitative Ability and Data Interpretation",
+      28,
+      28
+     ],
+     [
+      "General Knowledge",
+      20,
+      20
+     ]
+    ],
+    "t": "3 hours: 170 minutes for the first three parts and 10 minutes for General Knowledge",
+    "neg": "0.25 mark for a wrong answer, and 0.10 for each blank after the first 12. No marks are cut in General Knowledge",
+    "x": "Each question has five choices. General Knowledge is not counted for the percentile.",
+    "ok": false
+   }
   },
   {
    "id": "mah-mba-cet",
@@ -2598,7 +2661,36 @@
    "v": true,
    "st": "Maharashtra",
    "note": "The first attempt is only weeks away. We could not see the last date to apply, so check the official website today.",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "MAH MBA/MMS CET 2027, as reported after the change of November 2026",
+    "r": [
+     [
+      "Logical Reasoning",
+      60,
+      60
+     ],
+     [
+      "Abstract Reasoning",
+      10,
+      10
+     ],
+     [
+      "Quantitative Aptitude",
+      40,
+      40
+     ],
+     [
+      "Verbal Ability and Reading Comprehension",
+      40,
+      40
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "No marks are cut for a wrong answer",
+    "x": "The paper had 200 questions earlier. Each question has five choices.",
+    "ok": false
+   }
   },
   {
    "id": "ipmat",
@@ -2616,7 +2708,31 @@
     }
    ],
    "v": false,
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "IPMAT Indore 2027, as reported",
+    "r": [
+     [
+      "Quantitative Ability: short answer",
+      15,
+      60
+     ],
+     [
+      "Quantitative Ability: choices",
+      30,
+      120
+     ],
+     [
+      "Verbal Ability: choices",
+      45,
+      180
+     ]
+    ],
+    "t": "2 hours, with 40 minutes locked to each section",
+    "neg": "1 mark for a wrong choice. No marks are cut in the short answer section",
+    "x": "IIM Rohtak holds its own test with a different pattern.",
+    "ok": false
+   }
   },
   {
    "id": "cat",
@@ -2640,7 +2756,31 @@
    ],
    "v": false,
    "chk": "⚠️ No official 2027 dates yet. November is our estimate from last year",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "CAT 2026, as reported after the exam",
+    "r": [
+     [
+      "Verbal Ability and Reading Comprehension",
+      24,
+      72
+     ],
+     [
+      "Data Interpretation and Logical Reasoning",
+      22,
+      66
+     ],
+     [
+      "Quantitative Ability",
+      22,
+      66
+     ]
+    ],
+    "t": "2 hours, with 40 minutes locked to each section",
+    "neg": "+3 for a right answer, −1 for a wrong choice. No marks are cut on answers that you type in",
+    "x": "The number of questions changes a little from year to year. Read the next notice carefully.",
+    "ok": false
+   }
   },
   {
    "id": "uceed-ceed",

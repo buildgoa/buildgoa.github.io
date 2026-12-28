@@ -777,6 +777,101 @@
     return out('The line y = ' + co(m, 'x') + ' + c touches the parabola y² = ' + 4 * a + 'x. What is c?', num(x, c, [a, a * m, c + m], N, 1), ['For y² = 4ax, the line y = mx + c is a tangent when c = a ÷ m.', 'a = ' + a + ', so c = ' + a + ' ÷ ' + m + ' = <b>' + c + '</b>']);
   }];
 
+  /* ---------- MBA entrance level: quant with two or three ideas in one problem ---------- */
+  var FACT = function (n) { return n < 2 ? 1 : n * FACT(n - 1); };
+  G.catq = [function (x) { // mark up, two discounts
+    var m = x.p([20, 25, 40, 50, 60, 75, 80]), a = x.p([10, 20, 25]), b = x.p([5, 10, 20]), v = Math.round(((100 + m) * (100 - a) * (100 - b) / 1e4 - 100) * 100) / 100, k = 0; while ((v < 2) && k++ < 99) { m = x.p([40, 50, 60, 75, 80, 100]); a = x.p([10, 20]); b = x.p([5, 10]); v = Math.round(((100 + m) * (100 - a) * (100 - b) / 1e4 - 100) * 100) / 100; }
+    return out('A trader marks his goods ' + m + '% above cost. He gives a discount of ' + a + '% and then a further ' + b + '% for cash. What is his profit?', num(x, v, [m - a - b, m - a, v + 5, v + 10], function (n) { return N(n) + '%'; }, 1), ['Take the cost as 100. The marked price is ' + (100 + m) + '.', (100 + m) + ' × ' + (100 - a) / 100 + ' × ' + (100 - b) / 100 + ' = ' + (100 + v) + ', so the profit is <b>' + N(v) + '%</b>']);
+  }, function (x) { // replacement twice
+    var z = x.p([[10, 100], [5, 25], [4, 16], [10, 50], [5, 50], [4, 32], [10, 200], [5, 75]]), n = z[0], V = z[1], t = V / n, v = V * (n - 1) * (n - 1) / n / n;
+    return out('A vessel holds ' + V + ' litres of milk. ' + t + ' litres are taken out and replaced with water, and this is done once more. How much milk is left?', num(x, v, [V - 2 * t, V - t, V * (n - 1) / n - 1], un('litres'), 1), ['Each time, ' + (n - 1) + '/' + n + ' of the milk stays.', V + ' × ' + (n - 1) + '/' + n + ' × ' + (n - 1) + '/' + n + ' = <b>' + N(v) + ' litres</b>']);
+  }, function (x) { // three workers, one leaves
+    var a, b, c, d, v, k = 0; do { a = x.p([10, 12, 15, 18, 20, 24, 30]); b = x.p([12, 15, 20, 24, 30, 36, 40]); d = x.i(2, 6); v = (1 - d * (1 / a + 1 / b)) * b; } while ((a === b || v < 2 || Math.abs(v - Math.round(v)) > 1e-9) && k++ < 2000); if (k > 1999) { a = 20; b = 30; d = 6; v = 15; } v = Math.round(v);
+    return out('A can finish a job in ' + a + ' days and B in ' + b + ' days. They start together, but A leaves after ' + d + ' days. How many more days does B need to finish?', num(x, v, [v + d, b - d, Math.round(a * b / (a + b))], un('days')), ['In ' + d + ' days they do ' + d + ' × (1/' + a + ' + 1/' + b + ') = ' + fr(d * (a + b), a * b) + ' of the job.', 'B does the other ' + fr(a * b - d * (a + b), a * b) + ' at 1/' + b + ' a day: <b>' + v + ' days</b>']);
+  }, function (x) { // boat
+    var u = x.i(6, 20), w = x.i(1, 5), k = x.i(1, 4), D = (u * u - w * w) * k / x.p([1, 1, 1]), t = D / (u + w) + D / (u - w);
+    return out('A boat goes ' + N(D) + ' km down a river and comes back in ' + N(t) + ' hours in all. The river flows at ' + w + ' km/h. What is the speed of the boat in still water?', num(x, u, [u + w, u - w, Math.round(2 * D / t) + 2], un('km/h')), ['If the speed is v, then ' + N(D) + '/(v + ' + w + ') + ' + N(D) + '/(v − ' + w + ') = ' + N(t) + '.', 'v = ' + u + ' fits: ' + N(D / (u + w)) + ' + ' + N(D / (u - w)) + ' = ' + N(t) + ', so the speed is <b>' + u + ' km/h</b>']);
+  }, function (x) { // number of factors
+    var a = x.i(2, 6), b = x.i(1, 4), c = x.i(1, 2), n = Math.pow(2, a) * Math.pow(3, b) * Math.pow(5, c), v = a * (b + 1) * (c + 1);
+    return out('How many factors of ' + N(n) + ' are even?', num(x, v, [(a + 1) * (b + 1) * (c + 1), (b + 1) * (c + 1), v + 2]), [N(n) + ' = 2' + SUPN(a) + ' × 3' + SUPN(b) + ' × 5' + SUPN(c) + '.', 'An even factor needs at least one 2: ' + a + ' × ' + (b + 1) + ' × ' + (c + 1) + ' = <b>' + v + '</b>']);
+  }, function (x) { // trailing zeros
+    var n = x.i(30, 320), v = 0, p = 5, s = []; while (p <= n) { s.push(Math.floor(n / p)); v += Math.floor(n / p); p *= 5; }
+    return out('How many zeros are there at the end of ' + n + '! (' + n + ' factorial)?', num(x, v, [Math.floor(n / 5), Math.floor(n / 10), v + 1]), ['Each zero needs a 5, and there are more than enough 2s.', 'Count the multiples of 5, 25, 125 and so on: ' + s.join(' + ') + ' = <b>' + v + '</b>']);
+  }, function (x) { // remainder of a power
+    var m = x.p([7, 9, 11, 13]), a = x.i(2, m - 1), e = x.i(20, 200), v = 1, o = 1, t; while (m === 9 && a % 3 === 0) a = x.i(2, 8); t = a; while (t !== 1) { t = t * a % m; o++; } for (var i = 0; i < e; i++) v = v * a % m; var r = e % o;
+    return { q: 'What is the remainder when ' + a + '^' + e + ' (' + a + ' to the power ' + e + ') is divided by ' + m + '?', a: String(v), w: x.sh(Array.apply(null, Array(m)).map(function (_, i) { return i; }).filter(function (i) { return i !== v; })).slice(0, 3).map(String), s: ['The powers of ' + a + ' leave remainders that repeat every ' + o + ', because ' + a + '^' + o + ' leaves 1.', e + ' = ' + o + ' × ' + (e - r) / o + ' + ' + r + ', so the answer is the remainder of ' + a + '^' + r + ', which is <b>' + v + '</b>'] };
+  }, function (x) { // logs
+    var b = x.p([2, 3, 5]), a = x.i(1, 3), k = x.i(1, b === 2 ? 4 : 2), X = Math.pow(b, a) + 0, d = X * (Math.pow(b, k) - 1), P = X * (X + d), n = Math.round(Math.log(P) / Math.log(b));
+    return out('If log<sub>' + b + '</sub> x + log<sub>' + b + '</sub> (x + ' + d + ') = ' + n + ', what is x?', num(x, X, [X + d, X * b, n, X + 1]), ['Add the logs: x(x + ' + d + ') = ' + b + '^' + n + ' = ' + N(P) + '.', X + ' × ' + (X + d) + ' = ' + N(P) + ', and x must be positive, so x = <b>' + X + '</b>']);
+  }, function (x) { // sum of integers divisible by one not other
+    var a = x.p([3, 4, 6, 7, 8, 9]), n = x.p([100, 200, 300, 500]), k = Math.floor(n / a), b = x.p([2, 5]); while (gcd(a, b) > 1) { a = x.p([3, 7, 9]); k = Math.floor(n / a); } var j = Math.floor(n / (a * b)), v = k - j;
+    return out('How many whole numbers from 1 to ' + n + ' are divisible by ' + a + ' but not by ' + b + '?', num(x, v, [k, j, v + j + 1, v - 3]), ['Divisible by ' + a + ': ' + k + '. Divisible by both ' + a + ' and ' + b + ', so by ' + a * b + ': ' + j + '.', k + ' − ' + j + ' = <b>' + v + '</b>']);
+  }, function (x) { // inradius of right triangle
+    var t = x.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]]), k = x.i(1, 4), a = t[0] * k, b = t[1] * k, c = t[2] * k, v = (a + b - c) / 2;
+    return out('The two shorter sides of a right-angled triangle are ' + a + ' cm and ' + b + ' cm. What is the radius of the circle that touches all three sides?', num(x, v, [c / 2, v * 2, v + 1], un('cm'), 1), ['The longest side is √(' + a + '² + ' + b + '²) = ' + c + ' cm.', 'Radius = (' + a + ' + ' + b + ' − ' + c + ') ÷ 2 = <b>' + v + ' cm</b>']);
+  }, function (x) { // common tangent
+    var t = x.p([[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10], [7, 24, 25], [4, 3, 5], [9, 12, 15]]), r = x.i(1, 6), R1 = r + t[0], v = t[1];
+    return out('Two circles have radii ' + R1 + ' cm and ' + r + ' cm. Their centres are ' + t[2] + ' cm apart. How long is a direct common tangent?', num(x, v, [t[2], R1 + r, v + 2], un('cm')), ['Length² = (distance between centres)² − (difference of radii)².', '√(' + t[2] + '² − ' + t[0] + '²) = <b>' + v + ' cm</b>']);
+  }, function (x) { // digits
+    var d = x.i(5, 7), e = x.i(3, 4), odd = Math.ceil(d / 2), v = odd; for (var i = 1; i < e; i++) v *= d - i;
+    return out('How many ' + e + '-digit odd numbers can be made from the digits 1 to ' + d + ', with no digit used twice?', num(x, v, [v * 2, FACT(d) / FACT(d - e), v / odd * (d - odd)]), ['The last digit must be odd: ' + odd + ' choices.', 'Fill the other places from the ' + (d - 1) + ' digits left: ' + odd + ' × ' + Array.apply(null, Array(e - 1)).map(function (_, i) { return d - 1 - i; }).join(' × ') + ' = <b>' + N(v) + '</b>']);
+  }, function (x) { // alligation
+    var a = x.i(30, 60), d1 = x.i(2, 8), d2 = x.i(2, 8), m = a + d1, b = m + d2, g = gcd(d1, d2), k = x.i(2, 6), q1 = d2 / g * k, q2 = d1 / g * k;
+    return out('Tea at ₹' + a + ' a kg is mixed with tea at ₹' + b + ' a kg, and the mixture costs ₹' + m + ' a kg. How many kg of the cheaper tea go with ' + q2 + ' kg of the dearer tea?', num(x, q1, [q1 + q2, q2 === q1 ? q1 * 3 : q2, q1 + 1], un('kg')), ['Cheaper : dearer = (' + b + ' − ' + m + ') : (' + m + ' − ' + a + ') = ' + d2 / g + ' : ' + d1 / g + '.', q2 + ' ÷ ' + d1 / g + ' × ' + d2 / g + ' = <b>' + q1 + ' kg</b>']);
+  }, function (x) { // compound interest doubling-type
+    var r = x.p([5, 10, 20, 25]), P = x.i(2, 20) * 400 * (r === 5 ? 1 : 1), v = Math.round(P * r / 100 * r / 100 * (1) * 100) / 100, a = P * r / 100, b = a * (1 + r / 100);
+    return out('A sum at compound interest earns ₹' + N(a) + ' in the first year and ₹' + N(b) + ' in the second year. What is the sum?', num(x, P, [P * 2, Math.round(a * 100 / (r + 5)), P + a], function (n) { return '₹' + N(n); }, 100), ['The extra ₹' + N(Math.round((b - a) * 100) / 100) + ' is one year’s interest on ₹' + N(a) + ', so the rate is ' + r + '%.', N(a) + ' ÷ ' + r / 100 + ' = <b>₹' + N(P) + '</b>']);
+  }, function (x) { // integer solutions
+    var n = x.i(6, 20), v = (n - 1) * (n - 2) / 2;
+    return out('In how many ways can ' + n + ' identical sweets be given to three children so that each child gets at least one?', num(x, v, [(n + 1) * (n + 2) / 2, n * (n - 1) / 2, 3 * n]), ['Put the ' + n + ' sweets in a row and cut it at 2 of the ' + (n - 1) + ' gaps.', 'C(' + (n - 1) + ', 2) = <b>' + v + '</b>']);
+  }, function (x) { // venn
+    var T = x.i(10, 40) * 10, n = x.i(2, 8) * 5, a, b, k = 0; do { a = x.i(8, 16) * 5; b = x.i(6, 14) * 5; } while ((a + b + n - 100 < 10 || a + b + n - 100 >= Math.min(a, b)) && k++ < 500); if (k > 499) { a = 60; b = 50; n = 20; } var o = a + b + n - 100, v = T * o / 100;
+    return out('In a group of ' + T + ' people, ' + a + '% speak Hindi, ' + b + '% speak English and ' + n + '% speak neither. How many speak both?', num(x, v, [T * n / 100, T * (a - o) / 100, T * (b - o) / 100, v * 2], N, .5), [100 - n + '% speak at least one. Both = ' + a + ' + ' + b + ' − ' + (100 - n) + ' = ' + o + '%.', o + '% of ' + T + ' = <b>' + N(v) + '</b>']);
+  }, function (x) { // race
+    var L = x.p([100, 200, 400, 500, 1000]), a = x.i(2, 6) * 5, b = x.i(2, 6) * 5, v = L - L * (100 - a) / 100 * (100 - b) / 100;
+    return out('In a ' + N(L) + ' m race, A beats B by ' + N(L * a / 100) + ' m, and B beats C by ' + N(L * b / 100) + ' m. By how much does A beat C in the same race?', num(x, v, [L * (a + b) / 100, L * a / 100, L * Math.abs(a - b) / 100 || v * 2], un('m'), 1), ['When A runs ' + N(L) + ' m, B runs ' + N(L * (100 - a) / 100) + ' m. In that time C runs ' + N(L * (100 - a) / 100) + ' × ' + (100 - b) / 100 + ' = ' + N(L - v) + ' m.', N(L) + ' − ' + N(L - v) + ' = <b>' + N(v) + ' m</b>']);
+  }, function (x) { // quadratic roots condition
+    var p = x.i(2, 9), q = p + x.i(1, 6), s = p + q, v = p * p * p + q * q * q;
+    return out('The roots of x² − ' + s + 'x + ' + p * q + ' = 0 are a and b. What is a³ + b³?', num(x, v, [s * s * s, v - p * q, s * s - 2 * p * q]), ['a + b = ' + s + ' and ab = ' + p * q + '.', 'a³ + b³ = ' + s + '³ − 3 × ' + p * q + ' × ' + s + ' = <b>' + N(v) + '</b>']);
+  }];
+  /* ---------- figure series: the picture is drawn from a code, so the test can check the rule ---------- */
+  // code: turn (0-7) , sides (0 = none, 3-8), dots, filled (0/1), cell (0-3, corner of the small square)
+  function cellFig(c, ox, oy, s) {
+    var o = '<rect x="' + ox + '" y="' + oy + '" width="' + s + '" height="' + s + '" rx="4" class="d2"/>', m = s / 2, X = ox + m, Y = oy + m, i, P = [], r1 = function (n) { return Math.round(n * 10) / 10; };
+    if (c.k === 'arrow') { var a = c.t * Math.PI / 4, dx = Math.sin(a), dy = -Math.cos(a), l = s * .32, hx = X + dx * l, hy = Y + dy * l; o += '<path class="w" d="M' + r1(X - dx * l) + ' ' + r1(Y - dy * l) + 'L' + r1(hx) + ' ' + r1(hy) + 'M' + r1(hx - 9 * dx + 6 * dy) + ' ' + r1(hy - 9 * dy - 6 * dx) + 'L' + r1(hx) + ' ' + r1(hy) + 'L' + r1(hx - 9 * dx - 6 * dy) + ' ' + r1(hy - 9 * dy + 6 * dx) + '"/><circle cx="' + r1(X - dx * l) + '" cy="' + r1(Y - dy * l) + '" r="4"' + (c.f ? ' class="s"' : '') + '/>'; }
+    if (c.k === 'poly') { for (i = 0; i < c.n; i++) P.push(r1(X + s * .4 * Math.sin(i * 2 * Math.PI / c.n)) + ' ' + r1(Y + 2 - s * .4 * Math.cos(i * 2 * Math.PI / c.n))); o += '<path d="M' + P.join('L') + 'Z"' + (c.f ? ' class="h"' : '') + '/>'; for (i = 0; i < c.d; i++) { var tp = c.d > 4 ? Math.ceil(c.d / 2) : c.d, lo = i >= tp, m2 = lo ? c.d - tp : tp; o += '<circle class="s" cx="' + r1(X + ((lo ? i - tp : i) - (m2 - 1) / 2) * 7) + '" cy="' + r1(Y + (c.d > 4 ? (lo ? 7 : 0) : 3)) + '" r="2.4"/>'; } }
+    if (c.k === 'grid') { o += '<path d="M' + X + ' ' + oy + 'v' + s + 'M' + ox + ' ' + Y + 'h' + s + '"/>'; var q = function (n) { return [[0, 0], [1, 0], [1, 1], [0, 1]][n]; }, A = q(c.p), B = q(c.r); o += '<rect class="h" x="' + (ox + A[0] * m) + '" y="' + (oy + A[1] * m) + '" width="' + m + '" height="' + m + '"/><circle class="s" cx="' + (ox + B[0] * m + m / 2) + '" cy="' + (oy + B[1] * m + m / 2) + '" r="5"/>'; }
+    if (c.k === 'clock') { var h1 = c.t * Math.PI / 6, h2 = c.u * Math.PI / 6; o += '<circle cx="' + X + '" cy="' + Y + '" r="' + s * .38 + '"/><path class="w" d="M' + X + ' ' + Y + 'L' + r1(X + s * .32 * Math.sin(h1)) + ' ' + r1(Y - s * .32 * Math.cos(h1)) + 'M' + X + ' ' + Y + 'L' + r1(X + s * .2 * Math.sin(h2)) + ' ' + r1(Y - s * .2 * Math.cos(h2)) + '"/>'; }
+    return o;
+  }
+  function figSeries(x, l, right, wrong, why, ask) {
+    var S = 58, code = function (c) { return Object.keys(c).filter(function (k) { return k !== 'k'; }).map(function (k) { return k + c[k]; }).join('.'); }, op = x.sh([right].concat(wrong)), at = op.indexOf(right), o = '', w = l.length + 1;
+    l.forEach(function (c, i) { o += cellFig(c, 2 + i * 66, 4, S); }); o += '<rect x="' + (2 + (w - 1) * 66) + '" y="4" width="' + S + '" height="' + S + '" rx="4" class="d2"/>' + tx(2 + (w - 1) * 66 + 29, 39, '?');
+    op.forEach(function (c, i) { o += cellFig(c, 20 + i * 78, 92, S) + tx(49 + i * 78, 168, i + 1); });
+    return { q: fig(332, 174, 'Four figures in a row and a question mark, then four choices numbered 1 to 4', o).replace('<svg', '<svg data-k="' + right.k + '" data-l="' + l.map(code).join(' ') + '" data-o="' + op.map(code).join(' ') + '"') + (ask || 'Which figure comes next?'), a: 'Figure ' + (at + 1), w: [], keep: ['Figure 1', 'Figure 2', 'Figure 3', 'Figure 4'], s: why.concat(['So the answer is <b>Figure ' + (at + 1) + '</b>.']) };
+  }
+  var mod = function (a, n) { return (a % n + n) % n; };
+  G.absfig = [function (x) { // arrow turns by a fixed step
+    var t = x.i(0, 7), d = x.p([1, 2, 3, 5, 6, 7]), C = function (i, f) { return { k: 'arrow', t: mod(t + d * i, 8), f: f || 0 }; }, r = C(4), w = x.sh([1, 2, 3, 4, 5, 6, 7]).slice(0, 3).map(function (z) { return { k: 'arrow', t: mod(r.t + z, 8), f: 0 }; });
+    return figSeries(x, [0, 1, 2, 3].map(function (i) { return C(i); }), r, w, ['The arrow turns by the same amount each time: ' + (d > 4 ? (8 - d) * 45 + '° anticlockwise.' : d * 45 + '° clockwise.')]);
+  }, function (x) { // arrow turns, end dot fills in turn
+    var t = x.i(0, 7), d = x.p([1, 2, 3, 5, 6, 7]), f = x.i(0, 1), C = function (i) { return { k: 'arrow', t: mod(t + d * i, 8), f: (f + i) % 2 }; }, r = C(4), w = [{ k: 'arrow', t: r.t, f: 1 - r.f }, { k: 'arrow', t: mod(r.t + 4, 8), f: r.f }, { k: 'arrow', t: mod(r.t - d, 8), f: 1 - r.f }];
+    return figSeries(x, [0, 1, 2, 3].map(C), r, w, ['The arrow turns ' + (d > 4 ? (8 - d) * 45 + '° anticlockwise' : d * 45 + '° clockwise') + ' each time.', 'The dot at its end is filled in every other figure.']);
+  }, function (x) { // sides and dots
+    var n = 3, e = x.i(1, 3), s = x.p([1, -1]), D = s > 0 ? e : e + 4, C = function (i) { return { k: 'poly', n: n + i, d: D + s * i, f: 0 }; }, r = C(4), g = function (a, b) { return { k: 'poly', n: r.n + a, d: r.d + b, f: 0 }; };
+    return figSeries(x, [0, 1, 2, 3].map(C), r, [g(0, -s), g(-1, 0), g(-1, -s)], ['The shape gains one side each time: ' + [0, 1, 2, 3, 4].map(function (i) { return n + i; }).join(', ') + '.', 'The number of dots goes ' + (s > 0 ? 'up' : 'down') + ' by one each time: ' + [0, 1, 2, 3, 4].map(function (i) { return D + s * i; }).join(', ') + '.']);
+  }, function (x) { // shaded corner and dot go round
+    var p = x.i(0, 3), r0 = mod(p + x.i(1, 3), 4), a = x.p([1, 3]), b = x.p([1, 2, 3]), C = function (i) { return { k: 'grid', p: mod(p + a * i, 4), r: mod(r0 + b * i, 4) }; }, r = C(4), w = [], i, j; for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) if (i !== r.p || j !== r.r) w.push({ k: 'grid', p: i, r: j });
+    var nm = function (z) { return z === 1 ? 'one step clockwise' : z === 3 ? 'one step anticlockwise' : 'to the opposite corner'; };
+    return figSeries(x, [0, 1, 2, 3].map(C), r, x.sh(w).slice(0, 3), ['The shaded corner moves ' + nm(a) + ' each time.', 'The dot moves ' + nm(b) + ' each time.']);
+  }, function (x) { // two hands
+    var t = x.i(0, 11), u = x.i(0, 11), a = x.p([1, 2, 3, 4]), b = x.p([-1, -2, -3, 2, 3]), C = function (i) { return { k: 'clock', t: mod(t + a * i, 12), u: mod(u + b * i, 12) }; }, r = C(4), g = function (c, d) { return { k: 'clock', t: mod(r.t + c, 12), u: mod(r.u + d, 12) }; };
+    return figSeries(x, [0, 1, 2, 3].map(C), r, [g(0, -b), g(a, 0), g(-a, b)], ['The long hand turns ' + a * 30 + '° clockwise each time.', 'The short hand turns ' + Math.abs(b) * 30 + '° ' + (b < 0 ? 'anticlockwise' : 'clockwise') + ' each time.']);
+  }, function (x) { // alternate two rules: sides +1, shading alternates
+    var n = 3, f = x.i(0, 1), d = x.i(0, 4), C = function (i) { return { k: 'poly', n: n + i, d: d, f: (f + i) % 2 }; }, r = C(4);
+    return figSeries(x, [0, 1, 2, 3].map(C), r, [{ k: 'poly', n: r.n, d: d, f: 1 - r.f }, { k: 'poly', n: r.n - 1, d: d, f: r.f }, { k: 'poly', n: r.n - 1, d: d, f: 1 - r.f }], ['The shape gains one side each time.', 'Every other shape is shaded.']);
+  }];
+
   var TOPICS = [
     ['percent', 'maths', 'Percentage', ['x% of n = x × n ÷ 100. To do it fast: 10% is the number with one zero less, 5% is half of that.', '% change = change ÷ <b>old value</b> × 100.', 'A rise of a% and then b% is a + b + ab/100 (use minus for a fall).']],
     ['profit', 'maths', 'Profit, loss and discount', ['Profit % and loss % are always on the <b>cost price</b>. Discount % is on the <b>marked price</b>.', 'Selling price = cost × (100 + profit%) ÷ 100.', 'Cost = selling price × 100 ÷ (100 + profit%).']],
@@ -812,7 +907,9 @@
     ['jphy', 'sci', 'JEE level: physics', ['Split the problem into steps: first momentum or force, then energy.', 'Momentum is conserved while things stick together. Energy is conserved after that.', 'Draw the forces before you write any equation.']],
     ['jche', 'sci', 'JEE level: chemistry', ['Nernst: E = E° − (0.06/n) log (products ÷ reactants) at 25 °C.', 'Weak acid: [H⁺] = √(K<sub>a</sub> × c).', 'For salts, multiply by i, the number of ions.']],
     ['jmat', 'sci', 'JEE level: maths', ['A² − (trace)A + (determinant)I = 0 for every 2 × 2 matrix.', 'y = mx + c touches y² = 4ax when c = a/m.', 'a sin x + b cos x lies between −√(a² + b²) and √(a² + b²).']],
-    ['jfig', 'sci', 'Questions with diagrams and graphs', ['Area under a speed-time graph = distance.', 'Area under a force-displacement graph = work.', 'In a circuit, find the pairs that are plainly in series or in parallel first.']]
+    ['jfig', 'sci', 'Questions with diagrams and graphs', ['Area under a speed-time graph = distance.', 'Area under a force-displacement graph = work.', 'In a circuit, find the pairs that are plainly in series or in parallel first.']],
+    ['catq', 'mba', 'MBA entrance: quant', ['Two changes of a% and b% multiply. They do not add.', 'For remainders of big powers, find how often the remainders repeat.', 'If one option fits the condition, checking it is often faster than solving.']],
+    ['absfig', 'mba', 'Figure series (abstract reasoning)', ['Follow one thing at a time: turning, counting, shading or place.', 'Say the rule aloud, then use it once more.', 'Use one rule to drop two options, and the other rule to choose.']]
   ].map(function (t) { return { k: t[0], sec: t[1], n: t[2], tips: t[3] }; });
 
   // ids: "<topic>:<seed>" for made questions, "b:<n>" for the written bank (set with VVGen.bank)
