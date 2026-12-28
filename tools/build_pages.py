@@ -653,8 +653,8 @@ def tet_notes(f, h):
 TNOTE = tet_notes('content/tet-notes.txt', 'Short notes'); TNOTEH = tet_notes('content/tet-notes.hi.txt', 'छोटे नोट्स'); TNOTEM = tet_notes('content/tet-notes.mr.txt', 'छोट्या नोट्स'); assert list(TNOTE) == list(TNOTEH) == list(TNOTEM); TNL = {'en': TNOTE, 'hi': TNOTEH, 'mr': TNOTEM}
 _sn = {'en': tet_notes('content/sci-notes.txt', 'Short notes')}  # science notes: Hindi and Marathi when their files are there, else English with a line saying so
 for _l, _h, _w in (('hi', 'छोटे नोट्स', 'ये नोट्स और प्रश्न अभी अंग्रेज़ी में हैं।'), ('mr', 'छोट्या नोट्स', 'या नोट्स आणि प्रश्न सध्या इंग्रजीत आहेत.')):
-    if os.path.exists(f'content/sci-notes.{_l}.txt'): _sn[_l] = tet_notes(f'content/sci-notes.{_l}.txt', _h); assert list(_sn[_l]) == list(_sn['en'])
-    else: _sn[_l] = {k: v.replace('>Short notes</h2>', f'>{_h}</h2><p class="note">{_w}</p>', 1).replace('<h3>', '<h3 lang="en">').replace('<table class="xt">', '<table class="xt" lang="en">').replace('<ul>', '<ul lang="en">') for k, v in _sn['en'].items()}
+    _own = tet_notes(f'content/sci-notes.{_l}.txt', _h) if os.path.exists(f'content/sci-notes.{_l}.txt') else {}; assert set(_own) <= set(_sn['en'])
+    _sn[_l] = {k: _own.get(k) or v.replace('>Short notes</h2>', f'>{_h}</h2><p class="note">{_w}</p>', 1).replace('<h3>', '<h3 lang="en">').replace('<table class="xt">', '<table class="xt" lang="en">').replace('<ul>', '<ul lang="en">') for k, v in _sn['en'].items()}
 for _l in TNL: TNL[_l].update(_sn[_l])
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
 # every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
@@ -772,7 +772,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=5" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=4" defer></script><script src="{up}js/practice-{l}.js?v=18" defer></script>'}<script src="{up}js/practice.js?v=21" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=5" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=4" defer></script><script src="{up}js/practice-{l}.js?v=19" defer></script>'}<script src="{up}js/practice.js?v=22" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
