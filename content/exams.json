@@ -199,7 +199,21 @@
     }
    ],
    "v": true,
-   "note": "Late applications, with a ₹500 late fee, are open from 12 to 15 January 2027."
+   "note": "Late applications, with a ₹500 late fee, are open from 12 to 15 January 2027.",
+   "pat": {
+    "h": "CUET PG 2027, based on the latest pattern reported",
+    "r": [
+     [
+      "Each paper",
+      75,
+      300
+     ]
+    ],
+    "t": "90 minutes",
+    "neg": "1 mark for a wrong answer",
+    "x": "You can choose up to four papers. The General Paper for MBA (COQP12) has English, maths, data and reasoning.",
+    "ok": false
+   }
   },
   {
    "id": "cmat",
@@ -2575,7 +2589,21 @@
    "v": false,
    "note": "Reports name different months, from June to August 2027. Do not plan your study around any of them until NBEMS gives a date.",
    "chk": "⚠️ News sites said on 22 and 23 December 2026 that NBEMS had not announced a date",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "NEET PG 2026, as reported after the change",
+    "r": [
+     [
+      "Five sections of 36 questions each",
+      180,
+      720
+     ]
+    ],
+    "t": "3 hours 30 minutes, with 42 minutes locked to each section",
+    "neg": "1 mark for a wrong answer",
+    "x": "The paper had 200 questions until 2025. You cannot go back to a finished section.",
+    "ok": false
+   }
   },
   {
    "id": "xat",
@@ -2804,7 +2832,31 @@
    ],
    "v": true,
    "note": "The admit card comes out at 1 pm on 1 January. If anything in it is wrong, ask for the correction by 5 pm on 8 January.",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "UCEED 2027 Part A, as reported",
+    "r": [
+     [
+      "Number answers",
+      14,
+      56
+     ],
+     [
+      "One or more right choices",
+      15,
+      60
+     ],
+     [
+      "One right choice",
+      28,
+      84
+     ]
+    ],
+    "t": "2 hours for Part A and 1 hour for the drawing test, Part B (100 marks)",
+    "neg": "1 mark in the second part and 0.71 in the third",
+    "x": "CEED Part A has 44 questions for 150 marks in one hour, and its Part B has five questions.",
+    "ok": false
+   }
   },
   {
    "id": "iit-jam",
@@ -2823,7 +2875,31 @@
    ],
    "v": true,
    "note": "Morning: Chemistry, Geology, Mathematics. Afternoon: Biotechnology, Economics, Mathematical Statistics, Physics.",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "pat": {
+    "h": "JAM 2027, as reported",
+    "r": [
+     [
+      "Section A: one right choice",
+      30,
+      50
+     ],
+     [
+      "Section B: one or more right choices",
+      10,
+      20
+     ],
+     [
+      "Section C: type a number",
+      20,
+      30
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "⅓ mark for a 1-mark question and ⅔ for a 2-mark question, in Section A only",
+    "x": "There are seven papers, and you can take one or two.",
+    "ok": false
+   }
   },
   {
    "id": "clat",

@@ -872,6 +872,108 @@
     return figSeries(x, [0, 1, 2, 3].map(C), r, [{ k: 'poly', n: r.n, d: d, f: 1 - r.f }, { k: 'poly', n: r.n - 1, d: d, f: r.f }, { k: 'poly', n: r.n - 1, d: d, f: 1 - r.f }], ['The shape gains one side each time.', 'Every other shape is shaded.']);
   }];
 
+  /* ---------- PG entrance: IIT JAM level, in English like the exam ---------- */
+  G.jamm = [function (x) { // larger eigenvalue
+    var p, q, a, d, b, c, k = 0, m; do { p = x.i(-3, 9); q = x.i(-3, 9); a = x.i(-2, 8); d = p + q - a; m = a * d - p * q; b = x.p([1, 2, 3, 4]); c = m / b; } while ((p === q || m === 0 || c !== Math.round(c) || Math.abs(c) > 20 || Math.max(p, q) < 1) && k++ < 5000); var v = Math.max(p, q);
+    return out('What is the larger eigenvalue of the matrix with rows (' + sg(a) + ', ' + b + ') and (' + sg(c) + ', ' + sg(d) + ')?', num(x, v, [Math.abs(p + q), Math.abs(p * q), v + 1, v + 3]), ['Trace = ' + sg(p + q) + ' and determinant = ' + sg(p * q) + ', so t² − (' + sg(p + q) + ')t + (' + sg(p * q) + ') = 0.', 'The roots are ' + sg(p) + ' and ' + sg(q) + '. The larger is <b>' + v + '</b>']);
+  }, function (x) { // telescoping
+    var k = x.i(2, 5), n = 0, d = 1, i; for (i = 1; i <= k; i++) { n = n * i + d; d *= i; } d *= k;
+    return frq(x, 'What is the sum of the infinite series 1/(1 × ' + (1 + k) + ') + 1/(2 × ' + (2 + k) + ') + 1/(3 × ' + (3 + k) + ') + …?', n, d, [[1, k], [n * k, d], [1, k + 1], [n, d * 2]], ['1/(n(n + ' + k + ')) = (1/' + k + ')(1/n − 1/(n + ' + k + ')), so almost everything cancels.', 'What stays is (1/' + k + ')(' + Array.apply(null, Array(k)).map(function (_, j) { return j ? '1/' + (j + 1) : '1'; }).join(' + ') + ') = <b>' + fr(n, d) + '</b>']);
+  }, function (x) { // limit e
+    var a = x.i(2, 6), b = x.i(2, 6), f = function (n) { return 'e' + SUPN(n); };
+    return { q: 'What is the limit of (1 + ' + a + '/n)^(' + b + 'n) as n goes to infinity?', a: f(a * b), w: [f(a + b === a * b ? a * b + 2 : a + b), f(a * b + 1), '1'], s: ['(1 + a/n)^n goes to e^a.', 'Here a = ' + a + ', and the whole is raised to the power ' + b + ': ' + a + ' × ' + b + ' = ' + a * b + ', so the limit is <b>' + f(a * b) + '</b>'] };
+  }, function (x) { // radius of convergence
+    var a = x.i(2, 9), b = x.i(2, 9); while (a === b) b = x.i(2, 9); var m = Math.max(a, b), l = Math.min(a, b);
+    return frq(x, 'What is the radius of convergence of the power series Σ (' + a + '^n + ' + b + '^n) x^n?', 1, m, [[1, l], [1, a + b], [1, a * b], [l, m]], ['For large n the bigger power decides: the nth root of ' + a + '^n + ' + b + '^n goes to ' + m + '.', 'So the radius is <b>1/' + m + '</b>']);
+  }, function (x) { // double integral
+    var a = x.i(1, 4), b = x.i(1, 4), p = x.i(1, 6), q = x.i(1, 6), v = (p * a * a * b + q * a * b * b) / 2;
+    return out('What is the double integral of (' + co(p, 'x') + ' + ' + co(q, 'y') + ') over the rectangle 0 ≤ x ≤ ' + a + ', 0 ≤ y ≤ ' + b + '?', num(x, v, [v * 2, (p * a + q * b) * a * b / 1 + 1, p * a + q * b, v + 1.5], N, .5), ['The average of x is ' + a / 2 + ' and of y is ' + b / 2 + ', and the area is ' + a * b + '.', '(' + p + ' × ' + a / 2 + ' + ' + q + ' × ' + b / 2 + ') × ' + a * b + ' = <b>' + N(v) + '</b>']);
+  }, function (x) { // ODE
+    var r = x.i(1, 4), s = r + x.i(1, 4), A = x.i(1, 6), B = x.i(1, 6), y0 = A + B, y1 = A * r + B * s;
+    return out('y″ − ' + (r + s) + 'y′ + ' + r * s + 'y = 0, with y(0) = ' + y0 + ' and y′(0) = ' + y1 + '. In the solution, what is the coefficient of e^(' + s + 't)?', num(x, B, [A === B ? A + 3 : A, y0, y1, B + 2]), ['The roots of m² − ' + (r + s) + 'm + ' + r * s + ' = 0 are ' + r + ' and ' + s + ', so y = A e^' + (r === 1 ? 't' : '(' + r + 't)') + ' + B e^(' + s + 't).', 'A + B = ' + y0 + ' and ' + co(r, 'A') + ' + ' + s + 'B = ' + y1 + ', so B = <b>' + B + '</b>']);
+  }, function (x) { // homomorphisms
+    var g = x.i(2, 9), a = g * x.i(2, 6), b = g * x.i(2, 6), v = gcd(a, b);
+    return out('How many group homomorphisms are there from Z<sub>' + a + '</sub> to Z<sub>' + b + '</sub>?', num(x, v, [Math.min(a, b), a * b / v, 1, v + 1]), ['The generator can go to any element whose order divides ' + a + '.', 'There are gcd(' + a + ', ' + b + ') = <b>' + v + '</b>']);
+  }, function (x) { // generators
+    var n = x.p([8, 9, 10, 12, 14, 15, 16, 18, 20, 21, 24, 25, 28, 30, 36, 40, 45, 48, 60]), v = 0, d = 0, i; for (i = 1; i <= n; i++) { if (gcd(i, n) === 1) v++; if (n % i === 0) d++; }
+    return out('How many generators does a cyclic group of order ' + n + ' have?', num(x, v, [d, n - v, n - 1, v + 2]), ['a^k is a generator only when k and ' + n + ' have no common factor.', 'The count of such k from 1 to ' + n + ' is φ(' + n + ') = <b>' + v + '</b>']);
+  }, function (x) { // order of permutation
+    var l = x.p([[2, 3], [3, 4], [2, 5], [3, 5], [4, 6], [2, 7], [4, 5], [3, 6], [2, 4], [2, 3, 5], [2, 3, 4], [5, 6], [6, 9], [4, 10]]), v = l.reduce(function (p, c) { return p * c / gcd(p, c); }), s = l.reduce(function (p, c) { return p + c; }), m = l.reduce(function (p, c) { return p * c; });
+    return out('A permutation is a product of disjoint cycles of lengths ' + l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] + '. What is its order?', num(x, v, [m === v ? m * 2 : m, s, l[l.length - 1], v + 1]), ['The order is the smallest number of steps after which every cycle comes back.', 'LCM of ' + l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] + ' = <b>' + v + '</b>']);
+  }, function (x) { // directional derivative
+    var a = x.i(1, 4), b = x.i(1, 4), p = x.i(1, 5), q = x.i(1, 5), k = 0; while ((6 * a * p + 8 * b * q) % 5 && k++ < 500) { p = x.i(1, 5); q = x.i(1, 5); a = x.i(1, 4); b = x.i(1, 4); } var v = (6 * a * p + 8 * b * q) / 5;
+    return out('What is the rate of change of f(x, y) = ' + co(a, 'x²') + ' + ' + co(b, 'y²') + ' at the point (' + p + ', ' + q + ') in the direction of the vector 3i + 4j?', num(x, v, [6 * a * p + 8 * b * q, 2 * a * p + 2 * b * q, v / 2, v + 2], N, .5), ['The gradient at the point is ' + 2 * a * p + 'i + ' + 2 * b * q + 'j, and the unit vector is (3i + 4j)/5.', '(' + 2 * a * p + ' × 3 + ' + 2 * b * q + ' × 4) ÷ 5 = <b>' + N(v) + '</b>']);
+  }, function (x) { // Green
+    var a = x.i(1, 6), b = x.i(1, 6), r = x.i(1, 5), v = (a + b) * r * r, f = function (n) { return (n === 1 ? '' : n) + 'π'; }, w = [Math.abs(b - a) * r * r, 2 * (a + b) * r * r, (a + b) * r, v + 1, v + 2, v + 3], o = [], i; for (i = 0; i < w.length && o.length < 3; i++) if (w[i] > 0 && w[i] !== v && o.indexOf(f(w[i])) < 0) o.push(f(w[i]));
+    return { q: 'What is the line integral of −' + co(a, 'y') + ' dx + ' + co(b, 'x') + ' dy once anticlockwise round the circle x² + y² = ' + r * r + '?', a: f(v), w: o, s: ['Green’s theorem: the integral is (' + b + ' + ' + a + ') × the area inside.', (a + b) + ' × π × ' + r * r + ' = <b>' + f(v) + '</b>'] };
+  }, function (x) { // k for no unique solution
+    var a = x.i(1, 6), b = x.i(1, 6), m = x.i(2, 6);
+    return out('For which value of k do the equations ' + co(a, 'x') + ' + ' + co(b, 'y') + ' = 1 and ' + a * m + 'x + ky = 7 have no solution?', num(x, b * m, [b, m, b * m + a, b + m]), ['The two left sides must be in proportion while the right sides are not.', a * m + ' ÷ ' + a + ' = ' + m + ', so k = ' + m + ' × ' + b + ' = <b>' + b * m + '</b>. The right sides, 1 and 7, are not in that proportion.']);
+  }];
+  G.jamn = [function (x) { // box
+    var n = x.i(1, 4), m = n + x.i(1, 3), E = x.i(1, 9), v = (m * m - n * n) * E;
+    return out('A particle in a one-dimensional box has a ground state energy of ' + E + ' eV. How much energy takes it from the level n = ' + n + ' to the level n = ' + m + '?', num(x, v, [m * m * E, (m - n) * E, v + E], un('eV')), ['The energy of level n is n² times that of the ground state.', '(' + m + '² − ' + n + '²) × ' + E + ' = <b>' + v + ' eV</b>']);
+  }, function (x) { // time dilation
+    var z = x.p([[.6, 1.25], [.8, 5 / 3], [.96, 25 / 7], [.28, 25 / 24]]), t = x.i(1, 9) * (z[0] === .6 ? 4 : z[0] === .8 ? 3 : z[0] === .96 ? 7 : 24), v = Math.round(t * z[1]);
+    return out('An unstable particle lives for ' + t + ' μs in its own frame. How long does it live for an observer who sees it move at ' + z[0] + 'c?', num(x, v, [t, Math.round(t / z[1] * 10) / 10, v * 2, v + 3], un('μs')), ['t = t₀ ÷ √(1 − v²/c²) = ' + t + ' ÷ √(1 − ' + z[0] + '²).', t + ' ÷ ' + Math.round(1 / z[1] * 100) / 100 + ' = <b>' + v + ' μs</b>']);
+  }, function (x) { // length contraction
+    var z = x.p([[.6, .8], [.8, .6], [.96, .28]]), L = x.i(1, 9) * (z[0] === .96 ? 25 : 10), v = Math.round(L * z[1] * 100) / 100;
+    return out('A rod is ' + L + ' m long at rest. How long is it for an observer who sees it move along its own length at ' + z[0] + 'c?', num(x, v, [L, Math.round(L * z[0] * 10) / 10, v / 2], un('m'), 1), ['L = L₀ × √(1 − v²/c²) = ' + L + ' × √(1 − ' + z[0] + '²).', L + ' × ' + z[1] + ' = <b>' + N(v) + ' m</b>']);
+  }, function (x) { // Miller
+    var h = x.p([[1, 2, 2, 3], [2, 3, 6, 7], [2, 2, 1, 3], [4, 4, 2, 6], [1, 4, 8, 9], [2, 0, 0, 2], [3, 0, 4, 5]]), d = x.i(2, 9) / 10, a = Math.round(d * h[3] * 10) / 10;
+    return out('A cubic crystal has a lattice constant of ' + a + ' nm. What is the distance between its (' + h.slice(0, 3).join(' ') + ') planes?', num(x, d, [a, Math.round(a / (h[0] + h[1] + h[2] + 1) * 100) / 100, d * 2], un('nm'), .1), ['d = a ÷ √(h² + k² + l²), and √(' + h[0] + '² + ' + h[1] + '² + ' + h[2] + '²) = ' + h[3] + '.', a + ' ÷ ' + h[3] + ' = <b>' + N(d) + ' nm</b>']);
+  }, function (x) { // entropy
+    var c = x.p([200, 250, 300, 400]), h = x.p([500, 600, 800, 1000]), k = x.i(1, 6), Q = k * c * h / 100, v = Q / c - Q / h;
+    return out(N(Q) + ' J of heat flows from a large body at ' + N(h) + ' K to a large body at ' + c + ' K. By how much does the total entropy rise?', num(x, v, [Q / c, Q / h, Q / c + Q / h], un('J/K'), 1), ['The cold body gains Q/T and the hot body loses Q/T.', N(Q) + '/' + c + ' − ' + N(Q) + '/' + N(h) + ' = ' + N(Q / c) + ' − ' + N(Q / h) + ' = <b>' + N(v) + ' J/K</b>']);
+  }, function (x) { // magnetic moment
+    var z = x.p([['Ti³⁺', 1, 'd¹'], ['V³⁺', 2, 'd²'], ['Cr³⁺', 3, 'd³'], ['Mn²⁺', 5, 'd⁵'], ['Fe²⁺', 4, 'd⁶'], ['Co²⁺', 3, 'd⁷'], ['Ni²⁺', 2, 'd⁸'], ['Cu²⁺', 1, 'd⁹'], ['Fe³⁺', 5, 'd⁵']]), f = function (n) { return (Math.round(Math.sqrt(n * (n + 2)) * 100) / 100).toFixed(2) + ' BM'; };
+    return { q: 'What is the spin-only magnetic moment of a high-spin ' + z[0] + ' ion?', a: f(z[1]), w: x.sh([1, 2, 3, 4, 5].filter(function (n) { return n !== z[1]; })).slice(0, 3).map(f), s: [z[0] + ' is ' + z[2] + ' and has ' + z[1] + ' unpaired electron' + (z[1] > 1 ? 's' : '') + ' in the high-spin state.', '√(' + z[1] + ' × ' + (z[1] + 2) + ') = <b>' + f(z[1]) + '</b>'] };
+  }, function (x) { // Beer-Lambert
+    var e = x.p([100, 200, 500, 1000, 2000, 5000]), l = x.p([1, 2]), A = x.p([.1, .2, .4, .5, .8, 1]), c = A / e / l * 1e6, v = Math.round(c * 100) / 100;
+    return out('A solution has an absorbance of ' + A + ' in a ' + l + ' cm cell. Its molar absorptivity is ' + N(e) + ' L mol⁻¹ cm⁻¹. What is its concentration?', num(x, v, [v * l * 2, v / 2, v * 10], un('μM'), 10), ['A = εcl, so c = A ÷ (ε × l).', A + ' ÷ (' + N(e) + ' × ' + l + ') M = <b>' + N(v) + ' μM</b>']);
+  }, function (x) { // Michaelis
+    var V = x.i(2, 20) * 6, k = x.i(1, 9), r = x.p([[1, 2], [2, 3], [5, 6]]), S = k * r[0] / (r[1] - r[0]), v = V * r[0] / r[1];
+    return out('An enzyme has V<sub>max</sub> = ' + V + ' μM/s and K<sub>m</sub> = ' + k + ' mM. How fast is the reaction when the substrate is ' + S + ' mM?', num(x, v, [V, V - v === v ? v * 1.5 : V - v, v / 2], un('μM/s')), ['v = V<sub>max</sub> × S ÷ (K<sub>m</sub> + S).', V + ' × ' + S + ' ÷ ' + (k + S) + ' = <b>' + N(v) + ' μM/s</b>']);
+  }, function (x) { // Compton / photon energy? de Broglie ratio
+    var a = x.p([4, 9, 16, 25, 36, 49]), l = x.i(1, 9) * 12 * (a === 49 ? 7 : a === 25 ? 5 : 1), v = l / Math.sqrt(a);
+    return out('Electrons sped up from rest through V volts have a de Broglie wavelength of ' + l + ' pm. What is the wavelength when the voltage is ' + a + 'V? (No relativity is needed.)', num(x, v, [l / a, l * Math.sqrt(a), l, v + 2], un('pm'), 1), ['λ = h ÷ √(2meV), so it goes as 1/√V.', l + ' ÷ √' + a + ' = <b>' + N(v) + ' pm</b>']);
+  }];
+  G.jamk = G.jamn.splice(5, 3); // the chemistry ones are a topic of their own
+  /* ---------- design entrance: seeing shapes in space ---------- */
+  function iso(h) { // a stack of cubes; h[row][col], row 0 at the back
+    var o = '', R = h.length, C0 = h[0].length, s = 21, W = 150, T = 72, r, c, z, q = function (a, b, e) { return [Math.round((W + (b - a) * s * .866) * 10) / 10, Math.round((T + (a + b) * s * .5 - e * s) * 10) / 10]; }, P = function (l, k) { return '<path d="M' + l.map(function (t) { return t.join(' '); }).join('L') + 'Z" class="' + k + '"/>'; };
+    for (r = 0; r < R; r++) for (c = 0; c < C0; c++) for (z = 0; z < h[r][c]; z++) o += P([q(r + 1, c, z), q(r + 1, c + 1, z), q(r + 1, c + 1, z + 1), q(r + 1, c, z + 1)], 'c1') + P([q(r, c + 1, z), q(r + 1, c + 1, z), q(r + 1, c + 1, z + 1), q(r, c + 1, z + 1)], 'c2') + P([q(r, c, z + 1), q(r, c + 1, z + 1), q(r + 1, c + 1, z + 1), q(r + 1, c, z + 1)], 'c3');
+    return o;
+  }
+  G.vizfig = [function (x) { // stack of cubes
+    var R = x.i(2, 3), K = x.i(2, 3), h = [], r, c, v = 0; for (r = 0; r < R; r++) { h.push([]); for (c = 0; c < K; c++) { var m = Math.min(r ? h[r - 1][c] : 4, c ? h[r][c - 1] : 4); h[r].push(!r && !c ? x.i(3, 4) : x.i(m > 1 ? 1 : 1, m)); v += h[r][c]; } }
+    var seen = R * K, tall = h[0][0];
+    return out(fig(300, 146, 'A stack of small cubes against a corner', iso(h)).replace('<svg', '<svg data-h="' + h.map(function (l) { return l.join('.'); }).join(' ') + '"') + 'Small cubes are stacked in a corner, with none missing under the ones you see. How many cubes are there?', num(x, v, [v - 1, v + 1, v - tall + 1 > 0 && v - tall + 1 !== v - 1 ? v - tall + 1 : v + 2, v + 2]), ['Count each column from the top and write its height.', h.map(function (l) { return l.join(' + '); }).join(' + ') + ' = <b>' + v + '</b>']);
+  }, function (x) { // painted cube
+    var n = x.i(3, 7), k = x.i(0, 2), v = k === 0 ? Math.pow(n - 2, 3) : k === 1 ? 6 * (n - 2) * (n - 2) : 12 * (n - 2), all = [Math.pow(n - 2, 3), 6 * (n - 2) * (n - 2), 12 * (n - 2), 8, n * n * n];
+    return out('A wooden cube is painted on all its faces and then cut into ' + n * n * n + ' equal small cubes. How many of the small cubes have ' + ['no', 'exactly one', 'exactly two'][k] + ' painted face' + (k === 1 ? '' : 's') + '?', num(x, v, all.filter(function (z) { return z !== v; })), ['Each edge has ' + n + ' small cubes, and ' + (n - 2) + ' of them are not at a corner.', (k === 0 ? 'Those inside: ' + (n - 2) + '³' : k === 1 ? 'Those in the middle of the 6 faces: 6 × ' + (n - 2) + '²' : 'Those on the 12 edges, without the corners: 12 × ' + (n - 2)) + ' = <b>' + v + '</b>']);
+  }, function (x) { // folding
+    var f = x.i(1, 4), h = x.i(1, 3), v = h * Math.pow(2, f), w = f > 1 ? 45 : 90, t = f > 0 ? (f > 2 ? 45 : 90) : 90, d = '', i; if (f > 3) w = 24; for (i = 0; i < h; i++) d += '<circle cx="' + (200 + w * (i + 1) / (h + 1)) + '" cy="' + (20 + t * (i % 2 ? .35 : .65)) + '" r="' + (f > 3 ? 2.6 : 4) + '"/>';
+    return out(fig(300, 120, 'A square sheet, then the small folded packet with ' + h + ' hole' + (h > 1 ? 's' : ''), '<rect x="20" y="20" width="90" height="90"/>' + ln(125, 65, 180, 65, 'ar') + tx(152, 54, 'fold × ' + f) + '<rect class="h" x="200" y="20" width="' + w + '" height="' + t + '"/>' + d) + 'A square sheet is folded in half ' + ['once', 'twice', 'three times', 'four times'][f - 1] + '. Then ' + h + ' hole' + (h > 1 ? 's are' : ' is') + ' punched through all the layers, away from the folds. How many holes are there when it is opened?', num(x, v, [h * f === v ? v + 1 : h * f, h * Math.pow(2, f + 1), h + f, v + 2]), ['Each fold doubles the layers: ' + Math.pow(2, f) + ' layers.', h + ' × ' + Math.pow(2, f) + ' = <b>' + v + '</b>']);
+  }, function (x) { // gears
+    var t = [x.p([12, 16, 20, 24, 30, 36, 40, 48]), x.p([10, 12, 15, 18, 24, 32]), x.p([8, 10, 12, 16, 20, 24, 30])], n = x.i(1, 12) * 5, k = 0; while ((t[0] * n % t[2] || t[0] === t[2]) && k++ < 900) { t[0] = x.p([12, 16, 20, 24, 30, 36, 40, 48]); t[2] = x.p([8, 10, 12, 16, 20, 24, 30]); } var v = t[0] * n / t[2], X = 20, g = ''; t.forEach(function (z, i) { var r = 14 + z * .72; X += r; g += '<circle cx="' + Math.round(X) + '" cy="62" r="' + Math.round(r * 10) / 10 + '" style="stroke-dasharray:4 3;stroke-width:3"/><circle cx="' + Math.round(X) + '" cy="62" r="2.5" class="s"/>' + tx(Math.round(X), 54, 'ABC'[i]) + tx(Math.round(X), 80, z); X += r + 1; });
+    return out(fig(300, 126, 'Three gears in a row: A with ' + t[0] + ' teeth, B with ' + t[1] + ', C with ' + t[2], g) + 'Three gears A, B and C touch in a row. The number on each is its number of teeth. A turns ' + n + ' times a minute. How many times a minute does C turn?', num(x, v, [n, t[0] * n / t[1], Math.round(t[2] * n / t[0]) || 1, v * 2]), ['Each tooth of A moves one tooth of B and one of C, so the middle gear changes nothing.', t[0] + ' × ' + n + ' ÷ ' + t[2] + ' = <b>' + N(v) + '</b>. C turns the same way as A.']);
+  }, function (x) { // rectangles in a grid
+    var m = x.i(2, 4), n = x.i(1, 3), v = m * (m + 1) / 2 * n * (n + 1) / 2, o = '<rect x="60" y="14" width="' + m * 40 + '" height="' + n * 32 + '"/>', i; for (i = 1; i < m; i++) o += ln(60 + i * 40, 14, 60 + i * 40, 14 + n * 32); for (i = 1; i < n; i++) o += ln(60, 14 + i * 32, 60 + m * 40, 14 + i * 32);
+    return out(fig(300, 28 + n * 32, 'A grid of ' + m + ' by ' + n + ' boxes', o) + 'How many rectangles of every size are there in this figure? Squares count too.', num(x, v, [m * n, m * n + 1, v - 1, v + m]), ['A rectangle needs 2 of the ' + (m + 1) + ' upright lines and 2 of the ' + (n + 1) + ' flat lines.', m * (m + 1) / 2 + ' × ' + n * (n + 1) / 2 + ' = <b>' + v + '</b>']);
+  }, function (x) { // triangles
+    var k = x.i(1, 4), h = x.i(0, 2), L = k + 2, v = (h + 1) * L * (L - 1) / 2, o = '<path d="M150 10L40 130H260Z"/>', i; for (i = 1; i <= k; i++) o += ln(150, 10, Math.round(40 + 220 * i / (k + 1)), 130); for (i = 1; i <= h; i++) { var y = 10 + 120 * i / (h + 1), g = 110 * i / (h + 1); o += ln(Math.round(150 - g), Math.round(y), Math.round(150 + g), Math.round(y)); }
+    return out(fig(300, 138, 'A triangle with ' + k + ' lines from the top corner to the base and ' + h + ' lines across', o).replace('<svg', '<svg data-t="' + k + ' ' + h + '"') + 'How many triangles are there in this figure?', num(x, v, [(h + 1) * (k + 1), L * (L - 1) / 2 + h, v + 1, v - 1]), ['Any 2 of the ' + L + ' lines from the top corner make a triangle with a line across: ' + L * (L - 1) / 2 + '.', 'There are ' + (h + 1) + ' lines across, counting the base: ' + L * (L - 1) / 2 + ' × ' + (h + 1) + ' = <b>' + v + '</b>']);
+  }, function (x) { // mirror clock
+    var H = x.i(1, 11), M = x.i(1, 11) * 5, T = H * 60 + M, S = 720 - T, f = function (t) { t = mod(t, 720); return (Math.floor(t / 60) || 12) + ':' + ('0' + t % 60).slice(-2); }, a = S / 720 * 2 * Math.PI, b = S % 60 / 60 * 2 * Math.PI, o = '<circle cx="150" cy="64" r="54"/>', i, r1 = function (n) { return Math.round(n * 10) / 10; }; for (i = 0; i < 12; i++) o += ln(r1(150 + 48 * Math.sin(i * Math.PI / 6)), r1(64 - 48 * Math.cos(i * Math.PI / 6)), r1(150 + 54 * Math.sin(i * Math.PI / 6)), r1(64 - 54 * Math.cos(i * Math.PI / 6)));
+    o += '<path class="w" d="M150 64L' + r1(150 + 28 * Math.sin(a)) + ' ' + r1(64 - 28 * Math.cos(a)) + '"/>' + ln(150, 64, r1(150 + 43 * Math.sin(b)), r1(64 - 43 * Math.cos(b)));
+    var w = [f(S), f(T + 360), f(T + 60), f(T - 60), f(S + 60)].filter(function (z, i, l) { return z !== f(T) && l.indexOf(z) === i; }).slice(0, 3);
+    return { q: fig(300, 126, 'A clock face without numbers, as seen in a mirror', o).replace('<svg', '<svg data-s="' + f(S) + '"') + 'You see this clock in a mirror. The short, thick hand is the hour hand. What is the real time?', a: f(T), w: w, s: ['In the mirror, the clock seems to show ' + f(S) + '.', 'The real time and the mirror time add up to 12 hours: 12:00 − ' + f(S) + ' = <b>' + f(T) + '</b>'] };
+  }, function (x) { // net of a cube
+    var n = x.sh([1, 2, 3, 4, 5, 6]), at = [[1, 0], [0, 1], [1, 1], [2, 1], [3, 1], [1, 2]], op = { 0: 5, 5: 0, 1: 3, 3: 1, 2: 4, 4: 2 }, k = x.i(0, 5), o = ''; at.forEach(function (p, i) { o += '<rect x="' + (80 + p[0] * 36) + '" y="' + (8 + p[1] * 36) + '" width="36" height="36"/>' + tx(98 + p[0] * 36, 31 + p[1] * 36, n[i]); });
+    return out(fig(300, 124, 'The six faces of a cube laid flat in a cross, with a number on each', o) + 'This sheet is folded to make a cube. Which number is on the face opposite ' + n[k] + '?', { a: String(n[op[k]]), w: x.sh(n.filter(function (z) { return z !== n[k] && z !== n[op[k]]; })).slice(0, 3).map(String) }, ['In a straight row, faces that are two apart end up opposite each other.', 'So the face opposite ' + n[k] + ' is <b>' + n[op[k]] + '</b>']);
+  }];
+
   var TOPICS = [
     ['percent', 'maths', 'Percentage', ['x% of n = x × n ÷ 100. To do it fast: 10% is the number with one zero less, 5% is half of that.', '% change = change ÷ <b>old value</b> × 100.', 'A rise of a% and then b% is a + b + ab/100 (use minus for a fall).']],
     ['profit', 'maths', 'Profit, loss and discount', ['Profit % and loss % are always on the <b>cost price</b>. Discount % is on the <b>marked price</b>.', 'Selling price = cost × (100 + profit%) ÷ 100.', 'Cost = selling price × 100 ÷ (100 + profit%).']],
@@ -909,7 +1011,11 @@
     ['jmat', 'sci', 'JEE level: maths', ['A² − (trace)A + (determinant)I = 0 for every 2 × 2 matrix.', 'y = mx + c touches y² = 4ax when c = a/m.', 'a sin x + b cos x lies between −√(a² + b²) and √(a² + b²).']],
     ['jfig', 'sci', 'Questions with diagrams and graphs', ['Area under a speed-time graph = distance.', 'Area under a force-displacement graph = work.', 'In a circuit, find the pairs that are plainly in series or in parallel first.']],
     ['catq', 'mba', 'MBA entrance: quant', ['Two changes of a% and b% multiply. They do not add.', 'For remainders of big powers, find how often the remainders repeat.', 'If one option fits the condition, checking it is often faster than solving.']],
-    ['absfig', 'mba', 'Figure series (abstract reasoning)', ['Follow one thing at a time: turning, counting, shading or place.', 'Say the rule aloud, then use it once more.', 'Use one rule to drop two options, and the other rule to choose.']]
+    ['absfig', 'mba', 'Figure series (abstract reasoning)', ['Follow one thing at a time: turning, counting, shading or place.', 'Say the rule aloud, then use it once more.', 'Use one rule to drop two options, and the other rule to choose.']],
+    ['jamm', 'pg', 'IIT JAM: maths', ['The sum of the eigenvalues is the trace, and their product is the determinant.', 'A cyclic group of order n has φ(n) generators.', 'Green’s theorem turns a closed line integral into an area.']],
+    ['jamn', 'pg', 'IIT JAM: physics problems', ['At 0.6c, √(1 − v²/c²) is 0.8. At 0.8c it is 0.6.', 'Box levels go as n², hydrogen levels as 1/n².', 'When heat goes from hot to cold, the total entropy always rises.']],
+    ['jamk', 'pg', 'IIT JAM: chemistry problems', ['Spin-only moment = √(n(n + 2)) BM.', 'Beer–Lambert: A = εcl.', 'When [S] = K<sub>m</sub>, the rate is half of V<sub>max</sub>.']],
+    ['vizfig', 'pg', 'Seeing shapes in space', ['Count in layers or columns, not one by one.', 'Each fold doubles the number of layers.', 'In a row of a cube’s net, faces two apart are opposite.']]
   ].map(function (t) { return { k: t[0], sec: t[1], n: t[2], tips: t[3] }; });
 
   // ids: "<topic>:<seed>" for made questions, "b:<n>" for the written bank (set with VVGen.bank)

@@ -1927,6 +1927,36 @@ Quant: short answer | गणित: छोटे उत्तर | गणित:
 Quant: choices | गणित: विकल्प वाले | गणित: पर्यायी
 Verbal | अंग्रेज़ी | इंग्रजी
 No marks cut here | यहाँ अंक नहीं कटते | इथे गुण कापले जात नाहीत
+IIT JAM, NEET PG and design entrance | IIT JAM, NEET PG और डिज़ाइन प्रवेश | IIT JAM, NEET PG आणि डिझाइन प्रवेश
+IIT JAM: physics | IIT JAM: भौतिकी | IIT JAM: भौतिकशास्त्र
+IIT JAM: chemistry | IIT JAM: रसायन | IIT JAM: रसायनशास्त्र
+IIT JAM: maths | IIT JAM: गणित | IIT JAM: गणित
+IIT JAM: physics problems | IIT JAM: भौतिकी के सवाल | IIT JAM: भौतिकशास्त्राची उदाहरणे
+IIT JAM: chemistry problems | IIT JAM: रसायन के सवाल | IIT JAM: रसायनशास्त्राची उदाहरणे
+Medicine: pre-clinical | चिकित्सा: प्री-क्लिनिकल | वैद्यक: प्री-क्लिनिकल
+Medicine: para-clinical | चिकित्सा: पैरा-क्लिनिकल | वैद्यक: पॅरा-क्लिनिकल
+Medicine: clinical | चिकित्सा: क्लिनिकल | वैद्यक: क्लिनिकल
+NEET PG: pre-clinical subjects | NEET PG: प्री-क्लिनिकल विषय | NEET PG: प्री-क्लिनिकल विषय
+NEET PG: para-clinical subjects | NEET PG: पैरा-क्लिनिकल विषय | NEET PG: पॅरा-क्लिनिकल विषय
+NEET PG: clinical subjects | NEET PG: क्लिनिकल विषय | NEET PG: क्लिनिकल विषय
+Design and observation | डिज़ाइन और अवलोकन | डिझाइन आणि निरीक्षण
+Design and observation for UCEED and CEED | UCEED और CEED के लिए डिज़ाइन और अवलोकन | UCEED आणि CEED साठी डिझाइन आणि निरीक्षण
+Seeing shapes in space | आकृतियों को मन में देखना | आकार मनात पाहणे
+CUET PG, IIT JAM, NEET PG and design | CUET PG, IIT JAM, NEET PG और डिज़ाइन | CUET PG, IIT JAM, NEET PG आणि डिझाइन
+Section A, 1 mark | भाग A, 1 अंक | विभाग A, 1 गुण
+Section A, 2 marks | भाग A, 2 अंक | विभाग A, 2 गुण
+Section B | भाग B | विभाग B
+Section C, 1 mark | भाग C, 1 अंक | विभाग C, 1 गुण
+Section C, 2 marks | भाग C, 2 अंक | विभाग C, 2 गुण
+Pre-clinical | प्री-क्लिनिकल | प्री-क्लिनिकल
+Para-clinical | पैरा-क्लिनिकल | पॅरा-क्लिनिकल
+Clinical | क्लिनिकल | क्लिनिकल
+Number answers | संख्या वाले उत्तर | संख्येची उत्तरे
+Section 2 | भाग 2 | विभाग 2
+Section 3 | भाग 3 | विभाग 3
+Mathematics (MA) | गणित (MA) | गणित (MA)
+Physics (PH) | भौतिकी (PH) | भौतिकशास्त्र (PH)
+Chemistry (CY) | रसायन (CY) | रसायनशास्त्र (CY)
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2255,6 +2285,42 @@ m नियम मोठ्याने म्हणा, मग तो आणख
 = Use one rule to drop two options, and the other rule to choose.
 h एक नियम से दो विकल्प हटाएँ, और दूसरे नियम से चुनें।
 m एका नियमाने दोन पर्याय काढून टाका, आणि दुसऱ्या नियमाने निवडा.
+= The sum of the eigenvalues is the trace, and their product is the determinant.
+h आइगेन मानों का योग अनुरेख होता है, और उनका गुणनफल सारणिक।
+m आयगेन मूल्यांची बेरीज म्हणजे विकर्णाची बेरीज, आणि त्यांचा गुणाकार म्हणजे निश्चयक.
+= A cyclic group of order n has φ(n) generators.
+h n कोटि के चक्रीय समूह के φ(n) जनक होते हैं।
+m n कोटीच्या चक्रीय गटाला φ(n) जनक असतात.
+= Green’s theorem turns a closed line integral into an area.
+h ग्रीन का प्रमेय बंद रेखा समाकलन को क्षेत्रफल में बदल देता है।
+m ग्रीनचे प्रमेय बंद रेषीय संकलनाचे क्षेत्रफळात रूपांतर करते.
+= At 0.6c, √(1 − v²/c²) is 0.8. At 0.8c it is 0.6.
+h 0.6c पर √(1 − v²/c²) = 0.8 होता है। 0.8c पर वह 0.6 होता है।
+m 0.6c ला √(1 − v²/c²) = 0.8 असते. 0.8c ला ते 0.6 असते.
+= Box levels go as n², hydrogen levels as 1/n².
+h बॉक्स के ऊर्जा स्तर n² के अनुसार चलते हैं, हाइड्रोजन के 1/n² के अनुसार।
+m पेटीतल्या ऊर्जा पातळ्या n² प्रमाणे असतात, हायड्रोजनच्या 1/n² प्रमाणे.
+= When heat goes from hot to cold, the total entropy always rises.
+h ऊष्मा जब गरम से ठंडे की ओर जाती है, तो कुल एन्ट्रॉपी हमेशा बढ़ती है।
+m उष्णता गरमाकडून थंडाकडे जाते तेव्हा एकूण एन्ट्रॉपी नेहमी वाढते.
+= Spin-only moment = √(n(n + 2)) BM.
+h केवल स्पिन वाला आघूर्ण = √(n(n + 2)) BM।
+m फक्त स्पिनचा आघूर्ण = √(n(n + 2)) BM.
+= Beer–Lambert: A = εcl.
+h बीयर–लैम्बर्ट: A = εcl।
+m बीयर–लँबर्ट: A = εcl.
+= When [S] = K<sub>m</sub>, the rate is half of V<sub>max</sub>.
+h जब [S] = K<sub>m</sub> हो, तो दर V<sub>max</sub> की आधी होती है।
+m [S] = K<sub>m</sub> असेल तेव्हा दर V<sub>max</sub> च्या निम्मा असतो.
+= Count in layers or columns, not one by one.
+h एक-एक करके नहीं, परतों या स्तंभों में गिनें।
+m एकेक करून नाही, थरांत किंवा स्तंभांत मोजा.
+= Each fold doubles the number of layers.
+h हर मोड़ परतों की संख्या दुगुनी कर देता है।
+m प्रत्येक घडी थरांची संख्या दुप्पट करते.
+= In a row of a cube’s net, faces two apart are opposite.
+h घन के जाल की पंक्ति में दो स्थान दूर वाले फलक आमने-सामने होते हैं।
+m घनाच्या जाळीच्या ओळीत दोन जागा दूर असलेले पृष्ठभाग समोरासमोर येतात.
 @ui
 = Read the passage
 h गद्यांश पढ़ें
@@ -3201,3 +3267,24 @@ m नोव्हेंबर 2026 च्या बदलानंतर सा�
 = In the real exam each section is locked to 40 minutes, and the 15 short answers are typed in with no marks cut. Here they have four choices.
 h असली परीक्षा में हर भाग 40 मिनट में बंद हो जाता है, और 15 छोटे उत्तर टाइप करने होते हैं जिनमें अंक नहीं कटते। यहाँ उनके चार विकल्प हैं।
 m खऱ्या परीक्षेत प्रत्येक विभागाला 40 मिनिटे ठरलेली असतात, आणि 15 छोटी उत्तरे टाइप करायची असतात ज्यांत गुण कापत नाहीत. इथे त्यांना चार पर्याय आहेत.
+= Wrong answer −{}
+h ग़लत उत्तर −{1}
+m चुकीचे उत्तर −{1}
+= A question left blank gets 0. Each part above shows what a wrong answer costs.
+h ख़ाली छोड़े प्रश्न के 0 अंक हैं। ग़लत उत्तर पर कितना कटता है, यह ऊपर हर भाग में लिखा है।
+m रिकाम्या प्रश्नाला 0 गुण आहेत. चुकीच्या उत्तराला किती कापतात ते वर प्रत्येक विभागात लिहिले आहे.
+= This is the paper for MBA and similar courses (COQP12). NTA does not give the number of questions from each part, so the split follows a published count of the 2024 paper.
+h यह MBA और ऐसे कोर्सों का पेपर है (COQP12)। NTA हर भाग के प्रश्नों की संख्या नहीं बताता, इसलिए यह बँटवारा 2024 के पेपर की छपी हुई गिनती पर है।
+m हा MBA आणि तशा अभ्यासक्रमांचा पेपर आहे (COQP12). NTA प्रत्येक विभागाच्या प्रश्नांची संख्या देत नाही, म्हणून ही विभागणी 2024 च्या पेपरच्या प्रकाशित मोजणीप्रमाणे आहे.
+= In the real paper, Section B can have more than one right choice and Section C needs a number typed in. Here every question has one right choice out of four. The real paper is harder and also asks for proofs of ideas.
+h असली पेपर में भाग B में एक से ज़्यादा विकल्प सही हो सकते हैं और भाग C में संख्या टाइप करनी होती है। यहाँ हर प्रश्न के चार में से एक ही विकल्प सही है। असली पेपर ज़्यादा कठिन है और उसमें सिद्धांतों की गहरी समझ भी जाँची जाती है।
+m खऱ्या पेपरमध्ये विभाग B मध्ये एकापेक्षा जास्त पर्याय बरोबर असू शकतात आणि विभाग C मध्ये संख्या टाइप करायची असते. इथे प्रत्येक प्रश्नाला चारांपैकी एकच पर्याय बरोबर आहे. खरा पेपर जास्त कठीण असतो आणि त्यात संकल्पनांची खोल समजही तपासतात.
+= In the real paper, Section B can have more than one right choice and Section C needs a number typed in. Here every question has one right choice out of four. The real paper is harder.
+h असली पेपर में भाग B में एक से ज़्यादा विकल्प सही हो सकते हैं और भाग C में संख्या टाइप करनी होती है। यहाँ हर प्रश्न के चार में से एक ही विकल्प सही है। असली पेपर ज़्यादा कठिन है।
+m खऱ्या पेपरमध्ये विभाग B मध्ये एकापेक्षा जास्त पर्याय बरोबर असू शकतात आणि विभाग C मध्ये संख्या टाइप करायची असते. इथे प्रत्येक प्रश्नाला चारांपैकी एकच पर्याय बरोबर आहे. खरा पेपर जास्त कठीण असतो.
+= The real paper has five sections like this one, 180 questions in all, and you cannot go back to a finished section. These questions are for revision and are not medical advice.
+h असली पेपर में ऐसे पाँच भाग होते हैं, कुल 180 प्रश्न, और पूरे हो चुके भाग में वापस नहीं जा सकते। ये प्रश्न दोहराने के लिए हैं, चिकित्सा सलाह नहीं।
+m खऱ्या पेपरमध्ये असे पाच विभाग असतात, एकूण 180 प्रश्न, आणि पूर्ण झालेल्या विभागात परत जाता येत नाही. हे प्रश्न उजळणीसाठी आहेत, वैद्यकीय सल्ला नाही.
+= In the real paper, the first part needs a number typed in and the second can have more than one right choice. Here every question has one right choice out of four. Part B, the drawing test, is not here.
+h असली पेपर के शुरू के भाग में संख्या टाइप करनी होती है और उसके बाद वाले भाग में एक से ज़्यादा विकल्प सही हो सकते हैं। यहाँ हर प्रश्न के चार में से एक ही विकल्प सही है। भाग B, यानी ड्रॉइंग की परीक्षा, यहाँ नहीं है।
+m खऱ्या पेपरच्या सुरुवातीच्या विभागात संख्या टाइप करायची असते आणि त्यानंतरच्या विभागात एकापेक्षा जास्त पर्याय बरोबर असू शकतात. इथे प्रत्येक प्रश्नाला चारांपैकी एकच पर्याय बरोबर आहे. भाग B, म्हणजे चित्रकलेची चाचणी, इथे नाही.

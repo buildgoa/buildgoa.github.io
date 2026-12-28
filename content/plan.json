@@ -12,6 +12,18 @@
   "2s": {
    "k": "tet2s",
    "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 history*4 geography*2 civic polity edusoc*4"
+  },
+  "jm": {
+   "k": "jmm",
+   "t": "jamm*5 jmat*2 hmcalc*2 hmalg hmcoord"
+  },
+  "jp": {
+   "k": "jmp",
+   "t": "jamp*3 jamn*3 jphy*2 jfig npheat npelec npmod"
+  },
+  "jc": {
+   "k": "jmc",
+   "t": "jamc*3 jamk*3 jche*2 chphy chino chorg nchem"
   }
  },
  "gaps": {
@@ -189,6 +201,21 @@
    "very long problems and the interview round",
    "बहुत लंबे सवाल और इंटरव्यू",
    "खूप लांब उदाहरणे आणि मुलाखत"
+  ],
+  "jamr": [
+   "Biotechnology, Geology, Economics and Statistics papers, and questions with more than one right choice",
+   "बायोटेक्नोलॉजी, भूविज्ञान, अर्थशास्त्र और सांख्यिकी के पेपर, और एक से ज़्यादा सही विकल्प वाले प्रश्न",
+   "बायोटेक्नॉलॉजी, भूविज्ञान, अर्थशास्त्र आणि संख्याशास्त्राचे पेपर, आणि एकापेक्षा जास्त योग्य पर्यायांचे प्रश्न"
+  ],
+  "cupgs": [
+   "the subject papers of other courses: this is the General Paper for MBA and similar courses",
+   "दूसरे कोर्सों के विषय पेपर: यह MBA जैसे कोर्सों का सामान्य पेपर है",
+   "इतर अभ्यासक्रमांचे विषय पेपर: हा MBA सारख्या अभ्यासक्रमांचा सामान्य पेपर आहे"
+  ],
+  "npgs": [
+   "the full range of the MBBS syllabus and questions with pictures: we have 64 questions for quick revision, not yet read by a doctor",
+   "MBBS का पूरा पाठ्यक्रम और चित्र वाले प्रश्न: जल्दी दोहराने के लिए 64 प्रश्न हैं, जिन्हें अभी किसी डॉक्टर ने नहीं पढ़ा है",
+   "MBBS चा संपूर्ण अभ्यासक्रम आणि चित्रांचे प्रश्न: पटकन उजळणीसाठी 64 प्रश्न आहेत, ते अजून कोणत्याही डॉक्टरांनी वाचलेले नाहीत"
   ]
  },
  "exams": {
@@ -486,6 +513,26 @@
   },
   "nift": {
    "t": "maths english reasoning gk current",
+   "g": "draw"
+  },
+  "iit-jam": {
+   "t": "",
+   "p": "jm jp jc",
+   "g": "jamr scideep"
+  },
+  "cuet-pg": {
+   "t": "english*2 catv catq*2 maths*3 reasoning*3 data readset",
+   "k": "cupg",
+   "g": "cupgs"
+  },
+  "neet-pg": {
+   "t": "mdpre*2 mdpara*2 mdclin*3",
+   "k": "npg",
+   "g": "npgs"
+  },
+  "uceed-ceed": {
+   "t": "vizfig*4 absfig*3 dsgn*3 series odd",
+   "k": "ucd",
    "g": "draw"
   }
  }
