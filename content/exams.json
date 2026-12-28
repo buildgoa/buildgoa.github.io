@@ -335,7 +335,11 @@
     "neg": "0.25 mark for each wrong answer",
     "x": "B.Des students also draw for 3 hours (CAT) and take the Situation Test later. B.F.Tech students answer 50 more questions in one more hour: 15 maths, 15 reasoning and 20 on case studies.",
     "ok": false
-   }
+   },
+   "aka": [
+    "NIFTEE",
+    "NIFT GAT"
+   ]
   },
   {
    "id": "upsc-cse",
@@ -367,7 +371,10 @@
      "d": "2027-08-20"
     }
    ],
-   "v": true
+   "v": true,
+   "aka": [
+    "IAS exam"
+   ]
   },
   {
    "id": "upsc-ese",
@@ -465,7 +472,10 @@
      "d": "2027-07-18"
     }
    ],
-   "v": true
+   "v": true,
+   "aka": [
+    "UPSC CMS"
+   ]
   },
   {
    "id": "nda-cds-1",
@@ -537,7 +547,10 @@
      "d": "2027-07-04"
     }
    ],
-   "v": true
+   "v": true,
+   "aka": [
+    "UPSC CAPF"
+   ]
   },
   {
    "id": "afcat-1",
@@ -594,7 +607,10 @@
      "d": "2027-01-30"
     }
    ],
-   "v": false
+   "v": false,
+   "aka": [
+    "IBPS RRB Clerk"
+   ]
   },
   {
    "id": "nabard-grade-a",
@@ -874,7 +890,10 @@
     "ok": true,
     "src": "CHSL 2026 notice"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "SSC 10+2 exam"
+   ]
   },
   {
    "id": "ssc-mts",
@@ -979,7 +998,11 @@
     "ok": true,
     "src": "Sub-Inspector 2026 notice"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "SSC SI",
+    "Delhi Police SI exam"
+   ]
   },
   {
    "id": "sbi-po",
@@ -1273,7 +1296,10 @@
     "neg": "⅓ mark for a wrong answer",
     "ok": false
    },
-   "v": false
+   "v": false,
+   "aka": [
+    "Railway loco pilot exam"
+   ]
   },
   {
    "id": "gtet",
@@ -1346,7 +1372,10 @@
     "ok": true,
     "src": "GTET January 2027 information bulletin"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "Goa TET"
+   ]
   },
   {
    "id": "tgtet",
@@ -1419,7 +1448,11 @@
     "ok": true,
     "src": "TG TET January 2027 information bulletin"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "TS TET",
+    "Telangana TET"
+   ]
   },
   {
    "id": "otet",
@@ -1449,7 +1482,10 @@
    ],
    "chk": "⚠️ The application page for OTET 2027 is open on the board’s website, where we saw it. The dates are as reported by news sites",
    "note": "Reports give Paper 1 from 9:00 to 11:30 am and Paper 2 from 1:30 to 4:00 pm. Language 2 is English for everyone.",
-   "v": false
+   "v": false,
+   "aka": [
+    "Odisha TET"
+   ]
   },
   {
    "id": "gujarat-tet-1",
@@ -1513,7 +1549,10 @@
     "ok": true,
     "src": "TET-I 2027 notification"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "Gujarat TET 1"
+   ]
   },
   {
    "id": "uptet",
@@ -1575,7 +1614,10 @@
     "ok": true,
     "src": "UPESSC advertisement 10/2026"
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "UP TET"
+   ]
   },
   {
    "id": "mahatet",
@@ -1595,7 +1637,10 @@
    ],
    "chk": "✅ We read mahatet.in: it shows the notice that the June 2026 exam was postponed, and no new date",
    "note": "The exam of 28 June 2026 was postponed the day before. Do not trust dates sent on social media. The council’s own website will carry the new date, and it also has the syllabus and earlier question sets.",
-   "v": true
+   "v": true,
+   "aka": [
+    "Maharashtra TET"
+   ]
   },
   {
    "id": "ctet",
@@ -1823,7 +1868,10 @@
     "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "MPSC State Services"
+   ]
   },
   {
    "id": "wbcs",
@@ -1862,7 +1910,10 @@
     "x": "The subjects are English, general science, current events, history, geography, polity and economy, the national movement, and mental ability.",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "West Bengal Civil Service exam"
+   ]
   },
   {
    "id": "tnpsc-group-1",
@@ -1992,7 +2043,10 @@
     "neg": "⅓ of the marks for a wrong answer",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "Rajasthan RAS exam"
+   ]
   },
   {
    "id": "kpsc-kas",
@@ -2189,7 +2243,10 @@
     "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "aka": [
+    "OPSC OCS"
+   ]
   },
   {
    "id": "tgpsc-group-1",
@@ -2340,7 +2397,10 @@
     "x": "The CET Cell’s own 2027 syllabus says: no negative marking, about 80% from Class 12 and 20% from Class 11. The PCB group has Biology (100 questions) in place of Mathematics.",
     "ok": false
    },
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "Maharashtra CET"
+   ]
   },
   {
    "id": "kcet",
@@ -2395,7 +2455,10 @@
     "neg": "none, so answer every question",
     "ok": false
    },
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "Karnataka CET"
+   ]
   },
   {
    "id": "comedk",
@@ -2557,7 +2620,10 @@
    "st": "Gujarat",
    "note": "The fee is ₹350. Pay it first: the form opens only after the payment.",
    "chk": "⚠️ We read the last date to apply in the board’s own press note. The exam date is reported by news sites and we have not seen it on the official website yet",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "Gujarat CET"
+   ]
   },
   {
    "id": "wbjee",
@@ -2577,7 +2643,10 @@
    "v": false,
    "st": "West Bengal",
    "chk": "⚠️ We read the board’s website on 28 December 2026: nothing on 2027 yet. May is our estimate from last year",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "West Bengal JEE"
+   ]
   },
   {
    "id": "ap-eapcet",
@@ -2597,7 +2666,10 @@
    "v": false,
    "st": "Andhra Pradesh",
    "chk": "⚠️ No official 2027 dates yet. May is our estimate from last year",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "AP EAMCET"
+   ]
   },
   {
    "id": "tg-eapcet",
@@ -2617,7 +2689,11 @@
    "v": false,
    "st": "Telangana",
    "chk": "⚠️ No official 2027 dates yet. May is our estimate from last year",
-   "ck": "2026-12-28"
+   "ck": "2026-12-28",
+   "aka": [
+    "TS EAMCET",
+    "TG EAMCET"
+   ]
   },
   {
    "id": "neet-pg",
@@ -2766,7 +2842,10 @@
     "neg": "No marks are cut for a wrong answer",
     "x": "The paper had 200 questions earlier. Each question has five choices.",
     "ok": false
-   }
+   },
+   "aka": [
+    "MBA CET Maharashtra"
+   ]
   },
   {
    "id": "ipmat",
@@ -2808,7 +2887,10 @@
     "neg": "1 mark for a wrong choice. No marks are cut in the short answer section",
     "x": "IIM Rohtak holds its own test with a different pattern.",
     "ok": false
-   }
+   },
+   "aka": [
+    "IIM Indore IPM entrance"
+   ]
   },
   {
    "id": "cat",
@@ -2947,7 +3029,10 @@
     "neg": "⅓ mark for a 1-mark question and ⅔ for a 2-mark question, in Section A only",
     "x": "There are seven papers, and you can take one or two.",
     "ok": false
-   }
+   },
+   "aka": [
+    "JAM"
+   ]
   },
   {
    "id": "clat",
