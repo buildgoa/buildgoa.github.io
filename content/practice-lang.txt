@@ -784,6 +784,40 @@ Reasoning | तर्कशक्ति | बुद्धिमत्ता च�
 English | अंग्रेज़ी | इंग्रजी
 General knowledge | सामान्य ज्ञान | सामान्य ज्ञान
 State general knowledge | राज्य का सामान्य ज्ञान | राज्याचे सामान्य ज्ञान
+Science and maths, Class 11–12 | विज्ञान और गणित, कक्षा 11–12 | विज्ञान आणि गणित, इयत्ता 11–12
+Mechanics | यांत्रिकी | यांत्रिकी
+Heat, oscillations and waves | ऊष्मा, दोलन और तरंगें | उष्णता, दोलने आणि तरंग
+Electricity and magnetism | विद्युत और चुंबकत्व | विद्युत आणि चुंबकत्व
+Optics and modern physics | प्रकाशिकी और आधुनिक भौतिकी | प्रकाशशास्त्र आणि आधुनिक भौतिकी
+Physical chemistry | भौतिक रसायन | भौतिक रसायनशास्त्र
+Inorganic chemistry | अकार्बनिक रसायन | असेंद्रिय रसायनशास्त्र
+Organic chemistry | कार्बनिक रसायन | सेंद्रिय रसायनशास्त्र
+Cell and biomolecules | कोशिका और जैव अणु | पेशी आणि जैवरेणू
+Plants | वनस्पतियाँ | वनस्पती
+Animals and the human body | जंतु और मानव शरीर | प्राणी आणि मानवी शरीर
+Genetics and evolution | आनुवंशिकी और विकास | आनुवंशिकी आणि उत्क्रांती
+Health, biotechnology and ecology | स्वास्थ्य, जैव प्रौद्योगिकी और पारिस्थितिकी | आरोग्य, जैवतंत्रज्ञान आणि परिसंस्था
+Physics problems: motion and force | भौतिकी के सवाल: गति और बल | भौतिकशास्त्राची उदाहरणे: गती आणि बल
+Physics problems: heat, SHM and waves | भौतिकी के सवाल: ऊष्मा, सरल आवर्त गति और तरंगें | भौतिकशास्त्राची उदाहरणे: उष्णता, सरल आवर्त गती आणि तरंग
+Physics problems: electricity and magnetism | भौतिकी के सवाल: विद्युत और चुंबकत्व | भौतिकशास्त्राची उदाहरणे: विद्युत आणि चुंबकत्व
+Physics problems: light, atoms and nuclei | भौतिकी के सवाल: प्रकाश, परमाणु और नाभिक | भौतिकशास्त्राची उदाहरणे: प्रकाश, अणू आणि अणुकेंद्र
+Chemistry problems | रसायन के सवाल | रसायनशास्त्राची उदाहरणे
+Higher maths: algebra | उच्च गणित: बीजगणित | उच्च गणित: बीजगणित
+Higher maths: calculus | उच्च गणित: कलन | उच्च गणित: कलनशास्त्र
+Higher maths: coordinates and vectors | उच्च गणित: निर्देशांक और सदिश | उच्च गणित: निर्देशक आणि सदिश
+Higher maths: trigonometry and probability | उच्च गणित: त्रिकोणमिति और प्रायिकता | उच्च गणित: त्रिकोणमिती आणि संभाव्यता
+Physics | भौतिकी | भौतिकशास्त्र
+Chemistry | रसायन विज्ञान | रसायनशास्त्र
+Biology | जीव विज्ञान | जीवशास्त्र
+Physics: mechanics | भौतिकी: यांत्रिकी | भौतिकशास्त्र: यांत्रिकी
+Physics: heat, oscillations and waves | भौतिकी: ऊष्मा, दोलन और तरंगें | भौतिकशास्त्र: उष्णता, दोलने आणि तरंग
+Physics: electricity and magnetism | भौतिकी: विद्युत और चुंबकत्व | भौतिकशास्त्र: विद्युत आणि चुंबकत्व
+Physics: optics and modern physics | भौतिकी: प्रकाशिकी और आधुनिक भौतिकी | भौतिकशास्त्र: प्रकाशशास्त्र आणि आधुनिक भौतिकी
+Biology: cell and biomolecules | जीव विज्ञान: कोशिका और जैव अणु | जीवशास्त्र: पेशी आणि जैवरेणू
+Biology: plants | जीव विज्ञान: वनस्पतियाँ | जीवशास्त्र: वनस्पती
+Biology: animals and the human body | जीव विज्ञान: जंतु और मानव शरीर | जीवशास्त्र: प्राणी आणि मानवी शरीर
+Biology: genetics and evolution | जीव विज्ञान: आनुवंशिकी और विकास | जीवशास्त्र: आनुवंशिकी आणि उत्क्रांती
+Biology: health, biotechnology and ecology | जीव विज्ञान: स्वास्थ्य, जैव प्रौद्योगिकी और पारिस्थितिकी | जीवशास्त्र: आरोग्य, जैवतंत्रज्ञान आणि परिसंस्था
 Teaching (TET) | शिक्षण (TET) | अध्यापन (TET)
 Child development | बाल विकास | बालविकास
 How children learn | बच्चे कैसे सीखते हैं | मुले कशी शिकतात
@@ -1051,6 +1085,69 @@ m कविता वाचा
 = Read it again
 h फिर से पढ़ें
 m पुन्हा वाचा
+= {n} questions, {n} marks
+h {1} प्रश्न, {2} अंक
+m {1} प्रश्न, {2} गुण
+= Engineering and medical entrance exams
+h इंजीनियरिंग और मेडिकल प्रवेश परीक्षाएँ
+m अभियांत्रिकी आणि वैद्यकीय प्रवेश परीक्षा
+= No marks are cut for a wrong answer, so answer every question.
+h गलत उत्तर पर अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दें।
+m चुकीच्या उत्तराला गुण कापले जात नाहीत, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या.
+= The pattern is as reported for this exam’s latest cycle, so check your official notice. The questions are Vidyavana’s own, not past papers. Real papers also ask longer and harder problems.
+h पैटर्न इस परीक्षा के पिछले चक्र के लिए बताया गया है, इसलिए अपनी आधिकारिक सूचना ज़रूर देखें। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं। असली पेपर में इससे लंबे और कठिन सवाल भी आते हैं।
+m पॅटर्न या परीक्षेच्या मागील सत्रासाठी सांगितलेला आहे, म्हणून तुमची अधिकृत सूचना नक्की पाहा. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत. खऱ्या पेपरमध्ये यापेक्षा लांब आणि कठीण उदाहरणेही येतात.
+= In the real paper, 5 questions in each subject need a number typed in. Here all questions have four choices.
+h असली पेपर में हर विषय के 5 प्रश्नों में संख्या टाइप करनी होती है। यहाँ सभी प्रश्नों में चार विकल्प हैं।
+m खऱ्या पेपरमध्ये प्रत्येक विषयातील 5 प्रश्नांत संख्या टाइप करावी लागते. इथे सर्व प्रश्नांना चार पर्याय आहेत.
+= In the real exam, Physics and Chemistry are locked to the first 90 minutes and Maths to the next 90. Here you have one clock, so try to keep to that yourself.
+h असली परीक्षा में पहले 90 मिनट भौतिकी और रसायन के लिए और अगले 90 मिनट गणित के लिए तय होते हैं। यहाँ एक ही घड़ी है, इसलिए यह बँटवारा खुद निभाने की कोशिश करें।
+m खऱ्या परीक्षेत पहिली 90 मिनिटे भौतिकशास्त्र आणि रसायनशास्त्रासाठी आणि पुढची 90 मिनिटे गणितासाठी असतात. इथे एकच घड्याळ आहे, म्हणून ही विभागणी स्वतः पाळण्याचा प्रयत्न करा.
+= In the real exam, Physics and Chemistry are locked to the first 90 minutes and Biology to the next 90. Here you have one clock, so try to keep to that yourself.
+h असली परीक्षा में पहले 90 मिनट भौतिकी और रसायन के लिए और अगले 90 मिनट जीव विज्ञान के लिए तय होते हैं। यहाँ एक ही घड़ी है, इसलिए यह बँटवारा खुद निभाने की कोशिश करें।
+m खऱ्या परीक्षेत पहिली 90 मिनिटे भौतिकशास्त्र आणि रसायनशास्त्रासाठी आणि पुढची 90 मिनिटे जीवशास्त्रासाठी असतात. इथे एकच घड्याळ आहे, म्हणून ही विभागणी स्वतः पाळण्याचा प्रयत्न करा.
+= {n} questions · 3 hours · {} and −1
+h {1} प्रश्न · 3 घंटे · {2} और −1
+m {1} प्रश्न · 3 तास · {2} आणि −1
+= {n} questions · 3 hours · no negative marking
+h {1} प्रश्न · 3 घंटे · गलत उत्तर पर कटौती नहीं
+m {1} प्रश्न · 3 तास · चुकीच्या उत्तराला वजावट नाही
+= {n} questions · 80 minutes · no negative marking
+h {1} प्रश्न · 80 मिनट · गलत उत्तर पर कटौती नहीं
+m {1} प्रश्न · 80 मिनिटे · चुकीच्या उत्तराला वजावट नाही
+= NEET pattern
+h NEET पैटर्न
+m NEET पॅटर्न
+= JEE Main pattern
+h JEE Main पैटर्न
+m JEE Main पॅटर्न
+= MHT CET pattern: PCM group
+h MHT CET पैटर्न: PCM ग्रुप
+m MHT CET पॅटर्न: PCM गट
+= MHT CET pattern: PCB group
+h MHT CET पैटर्न: PCB ग्रुप
+m MHT CET पॅटर्न: PCB गट
+= EAPCET engineering pattern
+h EAPCET इंजीनियरिंग पैटर्न
+m EAPCET अभियांत्रिकी पॅटर्न
+= COMEDK pattern
+h COMEDK पैटर्न
+m COMEDK पॅटर्न
+= BITSAT pattern
+h BITSAT पैटर्न
+m BITSAT पॅटर्न
+= Physics paper (KCET pattern)
+h भौतिकी का पेपर (KCET पैटर्न)
+m भौतिकशास्त्राचा पेपर (KCET पॅटर्न)
+= Chemistry paper (KCET pattern)
+h रसायन का पेपर (KCET पैटर्न)
+m रसायनशास्त्राचा पेपर (KCET पॅटर्न)
+= Maths paper (KCET pattern)
+h गणित का पेपर (KCET पैटर्न)
+m गणिताचा पेपर (KCET पॅटर्न)
+= Biology paper (KCET pattern)
+h जीव विज्ञान का पेपर (KCET पैटर्न)
+m जीवशास्त्राचा पेपर (KCET पॅटर्न)
 = TET Paper 1 full mock (Classes 1 to 5)
 h TET पेपर 1 पूरा मॉक (कक्षा 1 से 5)
 m TET पेपर 1 पूर्ण मॉक (इयत्ता 1 ते 5)

@@ -1,0 +1,376 @@
+# Short notes for the Class 11–12 science and maths topics (/practice/physics-.../ and so on). Same format as tet-notes.txt.
+== phmech
+## The ideas to hold on to
+- Slope of a displacement-time graph = velocity. Slope of a velocity-time graph = acceleration, and the area under it = displacement.
+- A projectile has a steady horizontal velocity and a vertical acceleration g. The two do not affect each other.
+- **Newton’s third law**: the two forces act on two different bodies, so they never cancel.
+- A centripetal force does no work, because it is always at 90° to the motion.
+- Momentum is conserved in every collision when no force acts from outside. Kinetic energy is conserved only in an elastic one.
+## Moment of inertia
+| Body (about its own axis) | I | k²/R²
+| Ring | MR² | 1
+| Disc | ½MR² | ½
+| Hollow sphere | ⅔MR² | ⅔
+| Solid sphere | ⅖MR² | ⅖
+## Gravity
+- g falls as you go up and also as you go down. At the centre of the Earth it is 0.
+- T² ∝ r³ for all satellites of the same planet (Kepler’s third law).
+- Escape speed = √2 × speed in a near orbit, and it is about 11.2 km/s for the Earth. It does not depend on the mass of the body.
+## In the exam
+- Draw the body alone with every force on it. Most mistakes start with a missing force.
+- Check the units of the choices first. Two wrong choices often go at once.
+== phheat
+## Four processes of a gas
+| Process | What stays the same | Remember
+| Isothermal | Temperature | ΔU = 0, so Q = W
+| Adiabatic | No heat goes in or out | PVᵞ is constant
+| Isobaric | Pressure | W = PΔV
+| Isochoric | Volume | W = 0, so Q = ΔU
+## Gases
+- PV = nRT, with T in kelvin.
+- rms speed = √(3RT/M). A lighter gas moves faster at the same temperature.
+- Cp − Cv = R. γ is 5/3 for a monatomic gas and 7/5 for a diatomic gas.
+## Oscillations and waves
+- In SHM the speed is greatest at the middle, and the acceleration is greatest at the ends.
+- T = 2π√(l/g) for a pendulum, and 2π√(m/k) for a spring. The mass does not matter for a pendulum.
+- Node to node = λ/2. Node to antinode = λ/4.
+- An open pipe gives all harmonics. A pipe closed at one end gives only odd ones.
+- Beats each second = difference of the two frequencies.
+## In the exam
+- Change °C to kelvin before you use any gas law, Carnot or Stefan.
+== phelec
+## Two pairs that get mixed up
+| | Series | Parallel
+| Resistors | R₁ + R₂ | R₁R₂ ÷ (R₁ + R₂)
+| Capacitors | C₁C₂ ÷ (C₁ + C₂) | C₁ + C₂
+## Charge and current
+- The field inside a charged conductor is 0. The potential inside is the same as on the surface.
+- Junction rule: conservation of charge. Loop rule: conservation of energy.
+- Heating a metal raises its resistance. Heating a semiconductor lowers it.
+- To make an ammeter, add a small resistance in parallel. To make a voltmeter, add a large one in series.
+## Magnetism and AC
+- F = qvB sin θ, so there is no force on a charge that moves along the field.
+- Lenz’s law: the induced current opposes the change that makes it.
+- Coil: current lags by 90°. Capacitor: current leads by 90°. At resonance X<sub>L</sub> = X<sub>C</sub> and Z = R.
+- A transformer changes voltage and current, not power. It works only with AC.
+| Magnetic type | In a field | Examples
+| Diamagnetic | Weakly repelled | Bismuth, copper, water
+| Paramagnetic | Weakly attracted | Aluminium, sodium, oxygen
+| Ferromagnetic | Strongly attracted | Iron, cobalt, nickel
+== phmod
+## Light
+- Use one sign rule: measure from the lens or mirror, and take distances against the light as negative.
+- Total internal reflection needs two things: light going from a denser to a rarer medium, and an angle above the critical angle.
+- Short sight needs a concave lens. Long sight needs a convex lens.
+- Fringe width β = λD ÷ d. In water λ becomes smaller, so the fringes come closer.
+- Only transverse waves can be polarised.
+## Atoms and nuclei
+- Photoelectric effect: brightness decides **how many** electrons come out, frequency decides **how fast**.
+- λ = h ÷ p for every moving particle.
+- Hydrogen: Eₙ = −13.6 ÷ n² eV and rₙ ∝ n².
+| Series | Falls to | Region
+| Lyman | n = 1 | Ultraviolet
+| Balmer | n = 2 | Visible
+| Paschen | n = 3 | Infrared
+- Binding energy per nucleon is greatest near iron. Light nuclei give energy by fusion, and heavy ones by fission.
+## Semiconductors
+- n-type: 5 outer electrons (phosphorus, arsenic). p-type: 3 outer electrons (boron, aluminium).
+- Forward bias: p to the positive end. A Zener diode is used in reverse bias.
+- NAND and NOR are universal gates: any other gate can be made from them.
+== chphy
+## Words that look alike
+| Word | Meaning
+| Molarity | Moles in 1 litre of solution; changes with temperature
+| Molality | Moles in 1 kg of solvent; does not change with temperature
+| Mole fraction | Moles of one part ÷ total moles
+## Atoms
+- l goes from 0 to n − 1, and m goes from −l to +l.
+- Pauli: no two electrons have all four numbers the same. Hund: one electron in each orbital first, then pair.
+- Fill by (n + l): 4s comes before 3d. When ions form, 4s electrons leave first.
+## Energy and equilibrium
+- ΔG = ΔH − TΔS. A reaction goes by itself when ΔG is negative.
+- A catalyst lowers the activation energy. It does not change K or ΔH.
+- Le Chatelier: high pressure favours the side with fewer moles of gas, and high temperature favours the side that takes in heat.
+- Buffer = weak acid + its salt, or weak base + its salt.
+## Rate and electricity
+- Unit of k: mol L⁻¹ s⁻¹ for zero order, s⁻¹ for first order, L mol⁻¹ s⁻¹ for second order.
+- First order: t½ = 0.693 ÷ k, whatever the starting amount.
+- Oxidation is always at the anode, in a galvanic cell and in electrolysis.
+== chino
+## Trends in the periodic table
+| | Left to right | Top to bottom
+| Atomic size | Falls | Rises
+| Ionisation energy | Rises | Falls
+| Electronegativity | Rises | Falls
+- Exceptions they like to ask: N has a higher ionisation energy than O, and Be higher than B.
+- Among ions with the same number of electrons, the one with more protons is smaller.
+## Shapes
+| Pairs around the atom | Shape with no lone pair | With one lone pair
+| 2 | Linear (CO₂) | –
+| 3 | Trigonal planar (BF₃) | Bent (SO₂)
+| 4 | Tetrahedral (CH₄) | Pyramidal (NH₃)
+| 5 | Trigonal bipyramidal (PCl₅) | See-saw (SF₄)
+| 6 | Octahedral (SF₆) | Square pyramidal (BrF₅)
+- O₂ is paramagnetic: molecular orbital theory explains it, a simple Lewis picture does not.
+## d-block and complexes
+- Colour comes from d–d jumps. d⁰ and d¹⁰ ions such as Sc³⁺ and Zn²⁺ are colourless.
+- Strong ligands (CN⁻, CO) pair up the electrons. Weak ones (F⁻, H₂O) usually do not.
+- [Ni(CN)₄]²⁻ is square planar, and [NiCl₄]²⁻ is tetrahedral.
+- EDTA holds a metal ion at six places.
+== chorg
+## Which one is more stable or stronger
+- Carbocations: tertiary > secondary > primary > methyl.
+- Acids: carboxylic acid > phenol > water > alcohol.
+- Methyl amines as bases in water: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃. Aniline is much weaker.
+- SN1 likes tertiary halides and gives a mixture. SN2 likes methyl and primary halides and turns the shape over.
+## Tests in the lab
+| Test | Positive with
+| Bromine water loses colour | C=C or C≡C, and phenol gives a white solid
+| Tollens’ (silver mirror) | Aldehydes
+| Fehling’s (red solid) | Aliphatic aldehydes
+| Iodoform (yellow solid) | CH₃CO– group, and ethanol
+| Lucas reagent | Tertiary alcohol: cloudy at once
+| Hinsberg | Tells 1°, 2° and 3° amines apart
+## Named reactions
+| Name | What it does
+| Cannizzaro | Aldehyde without α-hydrogen + strong alkali gives an alcohol and an acid salt
+| Aldol | Aldehyde with α-hydrogen + dilute alkali joins two molecules
+| Hoffmann bromamide | Amide to amine with one carbon less
+| Kolbe | Phenol to salicylic acid
+| Reimer–Tiemann | Phenol to salicylaldehyde
+| Sandmeyer | Diazonium salt to aryl chloride, bromide or cyanide
+## Biomolecules
+- Sucrose is not a reducing sugar. Maltose and lactose are.
+- RNA has uracil, DNA has thymine.
+== bicell
+## Cell parts and their work
+| Part | Work
+| Mitochondrion | Makes ATP; has its own circular DNA and 70S ribosomes
+| Chloroplast | Photosynthesis; also has its own DNA and 70S ribosomes
+| Ribosome | Makes proteins: 70S in prokaryotes, 80S in eukaryotic cytoplasm
+| Golgi apparatus | Packs and sends out materials
+| Lysosome | Digests, with enzymes that work in acid
+| Nucleolus | Makes ribosomal RNA
+## Cell division
+| Stage | What to look for
+| S phase | DNA is copied, and chromosome number stays the same
+| Metaphase | Chromosomes at the middle; best stage to study their shape
+| Zygotene | Homologous chromosomes pair up
+| Pachytene | Crossing over
+| Diplotene | Chiasmata can be seen
+| Anaphase I | Homologous chromosomes separate
+| Anaphase II | Sister chromatids separate
+## Biomolecules and enzymes
+- A–T has 2 hydrogen bonds, and G–C has 3.
+- Nucleoside = base + sugar. Nucleotide = base + sugar + phosphate.
+- A competitive inhibitor raises Km, but Vmax stays the same.
+- Collagen is the most abundant protein in animals. RuBisCO is the most abundant in the biosphere.
+== biplant
+## Plant groups
+| Group | Remember
+| Algae | Red algae give agar; brown algae give algin
+| Bryophytes | Main plant is the gametophyte; need water for fertilisation
+| Pteridophytes | First land plants with xylem and phloem
+| Gymnosperms | Naked seeds
+| Angiosperms | Seeds in a fruit; double fertilisation
+## Flowering plants
+- A mature embryo sac has 7 cells and 8 nuclei.
+- Double fertilisation: one male gamete + egg = zygote (2n), and the other + two polar nuclei = endosperm (3n).
+- Geitonogamy: another flower of the same plant. Xenogamy: a flower of another plant.
+## Photosynthesis and respiration
+| | C₃ plants | C₄ plants
+| First stable product | 3-PGA (3 carbons) | OAA (4 carbons)
+| First to catch CO₂ | RuBP | PEP
+| Leaf | Usual | Kranz anatomy
+| Photorespiration | Yes | Almost none
+| Examples | Wheat, rice | Maize, sorghum, sugar cane
+- The oxygen we breathe from plants comes from water, not from carbon dioxide.
+- Glycolysis is in the cytoplasm, and the Krebs cycle is in the mitochondrial matrix.
+## Hormones
+| Hormone | Work
+| Auxin | Roots on cuttings, apical dominance
+| Gibberellin | Longer stems, breaks dormancy
+| Cytokinin | Cell division, delays ageing
+| Ethylene | Ripens fruit
+| Abscisic acid | Closes stomata, keeps seeds dormant
+== bihum
+## Numbers and names to know
+| What | Value
+| Bones in an adult | 206
+| Heart beats | 70 to 75 a minute
+| Oxygen carried by haemoglobin | About 97%
+| Filtrate made by both kidneys | About 125 mL a minute
+| Urine in a day | 1 to 1.5 L
+## Blood and heart
+- SA node → AV node → bundle of His → Purkinje fibres.
+- ECG: P = atria begin to contract, QRS = ventricles begin to contract, T = ventricles recover.
+- Group O has no A or B antigen. Group AB has no anti-A or anti-B.
+## Nerves, muscles, kidneys
+- At rest, a nerve cell has more Na⁺ outside and more K⁺ inside. The pump sends 3 Na⁺ out for 2 K⁺ in.
+- A muscle gets shorter because actin slides over myosin. Calcium starts it.
+- Most water is taken back in the proximal tubule. ADH controls the last part.
+## Hormones
+| Gland | Hormone | If it goes wrong
+| Pancreas | Insulin | Too little: diabetes mellitus
+| Thyroid | Thyroxine | Too little iodine: goitre
+| Pituitary (posterior) | ADH | Too little: diabetes insipidus
+| Pituitary (anterior) | Growth hormone | Too much in adults: acromegaly
+| Adrenal cortex | Cortisol, aldosterone | Too little: Addison’s disease
+- The LH surge causes ovulation. hCG shows pregnancy.
+== bigen
+## Ratios
+| Cross | Ratio
+| Monohybrid F₂ | 3 : 1, and genotypes 1 : 2 : 1
+| Dihybrid F₂ | 9 : 3 : 3 : 1
+| Test cross (one pair) | 1 : 1
+| Incomplete dominance F₂ | 1 : 2 : 1 for both
+## Disorders
+| Disorder | Cause
+| Down’s syndrome | Extra chromosome 21
+| Klinefelter’s syndrome | 47, XXY
+| Turner’s syndrome | 45, X0
+| Sickle-cell anaemia | One changed base: glutamic acid becomes valine
+| Haemophilia, colour blindness | Recessive gene on the X chromosome
+## Who showed what
+| Scientist | Finding
+| Griffith | Something from dead bacteria can change living ones
+| Hershey and Chase | DNA is the genetic material
+| Watson and Crick | Double helix
+| Meselson and Stahl | DNA copying is semi-conservative
+| Morgan | Linkage, in fruit flies
+| Jacob and Monod | Lac operon
+## From gene to protein, and evolution
+- Transcription: DNA to RNA. Translation: RNA to protein. Start codon AUG; stop codons UAA, UAG, UGA.
+- Homologous organs: same plan, different work (divergent). Analogous organs: different plan, same work (convergent).
+- Hardy-Weinberg: p² + 2pq + q² = 1.
+== bieco
+## Diseases
+| Disease | Caused by
+| Typhoid | Salmonella typhi (Widal test)
+| Pneumonia | Streptococcus pneumoniae
+| Malaria | Plasmodium
+| Elephantiasis | Wuchereria
+| Ringworm | Fungi such as Microsporum
+- Active immunity: your own antibodies, slow and long. Passive: ready-made ones, quick and short.
+## Microbes and biotechnology
+| Microbe | Use
+| Lactobacillus | Curd
+| Saccharomyces cerevisiae | Bread, alcohol
+| Trichoderma polysporum | Cyclosporin A
+| Monascus purpureus | Statins
+| Agrobacterium tumefaciens | Carries genes into plants
+| Thermus aquaticus | Taq polymerase for PCR
+- PCR steps: denaturation, annealing, extension.
+- In a gel, DNA goes to the positive end, and small pieces go farther.
+## Ecology
+| Relation | Species 1 | Species 2
+| Mutualism | + | +
+| Commensalism | + | 0
+| Parasitism, predation | + | −
+| Amensalism | − | 0
+| Competition | − | −
+- About 10% of the energy goes up to the next level. The pyramid of energy is always upright.
+- In situ: national park, biosphere reserve, sacred grove. Ex situ: zoo, seed bank, botanical garden.
+== npmech
+## Formulas in one place
+| For | Use
+| Steady acceleration | v = u + at; s = ut + ½at²; v² = u² + 2as
+| Projectile | Range = u² sin 2θ ÷ g; height = u² sin²θ ÷ 2g; time = 2u sin θ ÷ g
+| Friction | f = μN
+| Work and energy | W = Fd cos θ = change in ½mv²
+| Power | P = W ÷ t = Fv
+| Circle | F = mv² ÷ r = mω²r
+| Turning | Torque = Iα; L = Iω; energy = ½Iω²
+| Flow | A₁v₁ = A₂v₂
+## In the exam
+- Write what is given and what is asked, with units, before you choose a formula.
+- If the time is not given and not asked, v² = u² + 2as is usually the quick one.
+== npheat
+## Formulas in one place
+| For | Use
+| Heat | Q = mcΔT; when melting or boiling, Q = mL
+| First law | Q = ΔU + W
+| Carnot engine | Efficiency = 1 − T₂ ÷ T₁ (kelvin)
+| Gas | P₁V₁ ÷ T₁ = P₂V₂ ÷ T₂
+| SHM | Greatest speed = Aω; greatest acceleration = Aω²
+| Wave y = A sin (ωt − kx) | Speed = ω ÷ k; λ = 2π ÷ k
+| Pipes | Open: v ÷ 2L; closed at one end: v ÷ 4L
+| Doppler, source coming | f′ = fv ÷ (v − u)
+== npelec
+## Formulas in one place
+| For | Use
+| Two charges | F = q₁q₂ ÷ 4πε₀r²
+| Capacitor | Q = CV; energy = ½CV²
+| Current | V = IR; P = VI = I²R = V² ÷ R
+| Real cell | V = E − Ir
+| Metre bridge | R ÷ S = l ÷ (100 − l)
+| Long wire | B = μ₀I ÷ 2πr
+| Force on a wire | F = BIL sin θ
+| Induction | EMF = N × change in flux ÷ time
+| AC circuit | Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²); power = VI cos φ
+== npmod
+## Formulas in one place
+| For | Use
+| Mirror | 1/v + 1/u = 1/f
+| Lens | 1/v − 1/u = 1/f; power = 1 ÷ f in metres
+| Double slit | β = λD ÷ d
+| Photon | E = hν = 1240 eV nm ÷ λ
+| Photoelectric effect | K = hν − φ
+| Hydrogen | Eₙ = −13.6 ÷ n² eV
+| Radioactivity | N = N₀ ÷ 2ⁿ after n half-lives; t½ = 0.693 ÷ λ
+| Mass and energy | 1 u = 931.5 MeV
+== nchem
+## Formulas in one place
+| For | Use
+| Moles | Mass ÷ molar mass; volume ÷ 22.4 L (0 °C, 1 atm)
+| Molarity | Moles ÷ litres of solution
+| Diluting | M₁V₁ = M₂V₂
+| pH | −log [H⁺]; pH + pOH = 14 at 25 °C
+| Boiling point | Rise = i K<sub>b</sub> m
+| First order | k = 0.693 ÷ t½
+| Cell | E° = cathode − anode; ΔG° = −nFE°
+| Electrolysis | 1 faraday = 96,500 C = 1 mole of electrons
+- NCERT now gives 22.7 L for a pressure of 1 bar. Use 22.4 L when the question says 1 atm.
+== hmalg
+## Formulas in one place
+| For | Use
+| ax² + bx + c = 0 | Sum of roots −b/a; product c/a; real roots when b² ≥ 4ac
+| AP | nth term a + (n − 1)d; sum n/2 × (2a + (n − 1)d)
+| GP | nth term arⁿ⁻¹; endless sum a ÷ (1 − r) when |r| < 1
+| Complex numbers | |z₁z₂| = |z₁||z₂|
+| Choosing | nCr = n! ÷ (r!(n − r)!); arranging: nPr = n! ÷ (n − r)!
+| (1 + x)ⁿ | Term with xʳ is nCr xʳ
+| Determinants | |AB| = |A||B|; |kA| = kⁿ|A|
+== hmcalc
+## Formulas in one place
+| Function | Derivative
+| xⁿ | nxⁿ⁻¹
+| sin x, cos x, tan x | cos x, −sin x, sec²x
+| eˣ, ln x | eˣ, 1/x
+| uv | u′v + uv′
+| u/v | (u′v − uv′) ÷ v²
+- As x goes to 0: sin x ÷ x → 1, (eˣ − 1) ÷ x → 1, (1 − cos x) ÷ x² → ½.
+- Greatest or smallest: put f′(x) = 0. f″ < 0 means a maximum, and f″ > 0 a minimum.
+- Area between two curves: find where they meet, then integrate (upper − lower).
+== hmcoord
+## Formulas in one place
+| For | Use
+| Point to line | |ax₁ + by₁ + c| ÷ √(a² + b²)
+| Circle x² + y² + 2gx + 2fy + c = 0 | Centre (−g, −f); radius √(g² + f² − c)
+| Parabola y² = 4ax | Focus (a, 0); latus rectum 4a
+| Ellipse x²/a² + y²/b² = 1 | Foci (±ae, 0); b² = a²(1 − e²)
+| Hyperbola x²/a² − y²/b² = 1 | b² = a²(e² − 1)
+| Vectors | a · b = |a||b| cos θ; |a × b| = |a||b| sin θ
+| Origin to plane ax + by + cz = d | |d| ÷ √(a² + b² + c²)
+- a · b = 0 means at right angles. a × b = 0 means parallel.
+== hmtrig
+## Formulas in one place
+| For | Use
+| Two angles | sin (A + B) = sin A cos B + cos A sin B; cos (A + B) = cos A cos B − sin A sin B
+| tan (A + B) | (tan A + tan B) ÷ (1 − tan A tan B)
+| Double angle | sin 2θ = 2 sin θ cos θ; cos 2θ = 1 − 2 sin²θ
+| Triangle | a/sin A = b/sin B; a² = b² + c² − 2bc cos A
+| Variance | Mean of squares − square of mean
+| Probability | P(A or B) = P(A) + P(B) − P(A and B)
+| Binomial | Mean np; variance npq
+- When the question says “at least one”, find 1 − P(none).

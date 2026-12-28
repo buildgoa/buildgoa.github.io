@@ -1,79 +1,452 @@
 {
  "note": "Which exams get a daily plan in /practice/. t: what we can practise (gk = all general knowledge topics; *4 = comes up about four times as often, close to its share of the paper). p: a teacher test, with the papers it has (topics in \"papers\"); pd: exam day of each paper; l2: other languages we have for it. k: full mock in that exam's pattern. g: what we do NOT cover, said plainly to the student. skip: exam events the plan is not for (written mains). Built into data/plan.json by tools/build_pages.py with the dates from exams.json.",
  "papers": {
-  "1": {"k": "tet1", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*3 pedevs*3 evsfacts*3 simplify numbers area"},
-  "2m": {"k": "tet2m", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*2 science*4 edusci*2 simplify numbers algebra area ratio"},
-  "2s": {"k": "tet2s", "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 history*4 geography*2 civic polity edusoc*4"}
+  "1": {
+   "k": "tet1",
+   "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*3 pedevs*3 evsfacts*3 simplify numbers area"
+  },
+  "2m": {
+   "k": "tet2m",
+   "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 pedmath*2 science*4 edusci*2 simplify numbers algebra area ratio"
+  },
+  "2s": {
+   "k": "tet2s",
+   "t": "cddev*3 cdlearn*3 cdeval*2 cdincl readen*2 pedlang*3 history*4 geography*2 civic polity edusoc*4"
+  }
  },
  "gaps": {
-  "tetkon": ["the Konkani paper", "कोंकणी का पेपर", "कोंकणी पेपर"],
-  "tetlan": ["language papers other than English, Hindi and Marathi", "अंग्रेज़ी, हिन्दी और मराठी के अलावा दूसरी भाषाओं के पेपर", "इंग्रजी, हिंदी आणि मराठी सोडून इतर भाषांचे पेपर"],
-  "tetl1": ["the Language 1 paper in your own language", "आपकी अपनी भाषा का पेपर (भाषा 1)", "तुमच्या स्वतःच्या भाषेचा पेपर (भाषा 1)"],
-  "tetcur": ["current trends in education", "शिक्षा की वर्तमान प्रवृत्तियाँ", "शिक्षणातील सध्याचे प्रवाह"],
-  "tetsan": ["the Urdu and Sanskrit papers", "उर्दू और संस्कृत के पेपर", "उर्दू आणि संस्कृत पेपर"],
-  "teturd": ["papers in Urdu and other languages", "उर्दू और दूसरी भाषाओं के पेपर", "उर्दू आणि इतर भाषांचे पेपर"],
-  "later": ["later stages, such as a second paper, typing or physical tests", "बाद के चरण, जैसे दूसरा पेपर, टाइपिंग या शारीरिक परीक्षा", "पुढचे टप्पे, जसे दुसरा पेपर, टायपिंग किंवा शारीरिक चाचणी"],
-  "bankga": ["banking awareness", "बैंकिंग जागरूकता", "बँकिंग ज्ञान"],
-  "descr": ["written answers and the interview", "लिखित उत्तर और इंटरव्यू", "लेखी उत्तरे आणि मुलाखत"],
-  "esi": ["economic and social issues, agriculture and rural development", "आर्थिक और सामाजिक मुद्दे, कृषि और ग्रामीण विकास", "आर्थिक आणि सामाजिक प्रश्न, शेती आणि ग्रामीण विकास"],
-  "fin": ["economic and social issues, finance and management", "आर्थिक और सामाजिक मुद्दे, वित्त और प्रबंधन", "आर्थिक आणि सामाजिक प्रश्न, वित्त आणि व्यवस्थापन"],
-  "rest": ["any other subject in the official syllabus", "आधिकारिक पाठ्यक्रम का कोई और विषय", "अधिकृत अभ्यासक्रमातील इतर कोणताही विषय"],
-  "mil": ["military aptitude", "सैन्य अभिरुचि (मिलिट्री एप्टीट्यूड)", "लष्करी कल चाचणी (मिलिटरी अ‍ॅप्टिट्यूड)"],
-  "stategk": ["your state’s own history, geography and schemes", "आपके राज्य का अपना इतिहास, भूगोल और योजनाएँ", "तुमच्या राज्याचा इतिहास, भूगोल आणि योजना"],
-  "statebud": ["your state’s own budget, schemes and monthly news", "आपके राज्य का बजट, योजनाएँ और मासिक ख़बरें", "तुमच्या राज्याचे बजेट, योजना आणि मासिक बातम्या"],
-  "bihnews": ["Bihar’s own monthly news", "बिहार की मासिक ख़बरें", "बिहारच्या मासिक बातम्या"],
-  "gsdeep": ["General Studies at this exam’s full depth", "इस परीक्षा की पूरी गहराई वाला सामान्य अध्ययन", "या परीक्षेच्या पूर्ण खोलीचे सामान्य अध्ययन"],
-  "essay": ["the essay and written English paper", "निबंध और लिखित अंग्रेज़ी का पेपर", "निबंध आणि लेखी इंग्रजीचा पेपर"],
-  "ownlang": ["questions in your state’s own language", "आपके राज्य की अपनी भाषा में प्रश्न", "तुमच्या राज्याच्या स्वतःच्या भाषेतील प्रश्न"],
-  "langpap": ["the language paper", "भाषा का पेपर", "भाषेचा पेपर"],
-  "innov": ["innovation and entrepreneurship", "नवाचार और उद्यमिता", "नवोपक्रम आणि उद्योजकता"],
-  "ndam": ["the NDA maths paper", "NDA का गणित का पेपर", "NDA चा गणिताचा पेपर"],
-  "subj": ["the subject papers you choose", "आपके चुने हुए विषयों के पेपर", "तुम्ही निवडलेल्या विषयांचे पेपर"]
+  "tetkon": [
+   "the Konkani paper",
+   "कोंकणी का पेपर",
+   "कोंकणी पेपर"
+  ],
+  "tetlan": [
+   "language papers other than English, Hindi and Marathi",
+   "अंग्रेज़ी, हिन्दी और मराठी के अलावा दूसरी भाषाओं के पेपर",
+   "इंग्रजी, हिंदी आणि मराठी सोडून इतर भाषांचे पेपर"
+  ],
+  "tetl1": [
+   "the Language 1 paper in your own language",
+   "आपकी अपनी भाषा का पेपर (भाषा 1)",
+   "तुमच्या स्वतःच्या भाषेचा पेपर (भाषा 1)"
+  ],
+  "tetcur": [
+   "current trends in education",
+   "शिक्षा की वर्तमान प्रवृत्तियाँ",
+   "शिक्षणातील सध्याचे प्रवाह"
+  ],
+  "tetsan": [
+   "the Urdu and Sanskrit papers",
+   "उर्दू और संस्कृत के पेपर",
+   "उर्दू आणि संस्कृत पेपर"
+  ],
+  "teturd": [
+   "papers in Urdu and other languages",
+   "उर्दू और दूसरी भाषाओं के पेपर",
+   "उर्दू आणि इतर भाषांचे पेपर"
+  ],
+  "later": [
+   "later stages, such as a second paper, typing or physical tests",
+   "बाद के चरण, जैसे दूसरा पेपर, टाइपिंग या शारीरिक परीक्षा",
+   "पुढचे टप्पे, जसे दुसरा पेपर, टायपिंग किंवा शारीरिक चाचणी"
+  ],
+  "bankga": [
+   "banking awareness",
+   "बैंकिंग जागरूकता",
+   "बँकिंग ज्ञान"
+  ],
+  "descr": [
+   "written answers and the interview",
+   "लिखित उत्तर और इंटरव्यू",
+   "लेखी उत्तरे आणि मुलाखत"
+  ],
+  "esi": [
+   "economic and social issues, agriculture and rural development",
+   "आर्थिक और सामाजिक मुद्दे, कृषि और ग्रामीण विकास",
+   "आर्थिक आणि सामाजिक प्रश्न, शेती आणि ग्रामीण विकास"
+  ],
+  "fin": [
+   "economic and social issues, finance and management",
+   "आर्थिक और सामाजिक मुद्दे, वित्त और प्रबंधन",
+   "आर्थिक आणि सामाजिक प्रश्न, वित्त आणि व्यवस्थापन"
+  ],
+  "rest": [
+   "any other subject in the official syllabus",
+   "आधिकारिक पाठ्यक्रम का कोई और विषय",
+   "अधिकृत अभ्यासक्रमातील इतर कोणताही विषय"
+  ],
+  "mil": [
+   "military aptitude",
+   "सैन्य अभिरुचि (मिलिट्री एप्टीट्यूड)",
+   "लष्करी कल चाचणी (मिलिटरी अ‍ॅप्टिट्यूड)"
+  ],
+  "stategk": [
+   "your state’s own history, geography and schemes",
+   "आपके राज्य का अपना इतिहास, भूगोल और योजनाएँ",
+   "तुमच्या राज्याचा इतिहास, भूगोल आणि योजना"
+  ],
+  "statebud": [
+   "your state’s own budget, schemes and monthly news",
+   "आपके राज्य का बजट, योजनाएँ और मासिक ख़बरें",
+   "तुमच्या राज्याचे बजेट, योजना आणि मासिक बातम्या"
+  ],
+  "bihnews": [
+   "Bihar’s own monthly news",
+   "बिहार की मासिक ख़बरें",
+   "बिहारच्या मासिक बातम्या"
+  ],
+  "gsdeep": [
+   "General Studies at this exam’s full depth",
+   "इस परीक्षा की पूरी गहराई वाला सामान्य अध्ययन",
+   "या परीक्षेच्या पूर्ण खोलीचे सामान्य अध्ययन"
+  ],
+  "essay": [
+   "the essay and written English paper",
+   "निबंध और लिखित अंग्रेज़ी का पेपर",
+   "निबंध आणि लेखी इंग्रजीचा पेपर"
+  ],
+  "ownlang": [
+   "questions in your state’s own language",
+   "आपके राज्य की अपनी भाषा में प्रश्न",
+   "तुमच्या राज्याच्या स्वतःच्या भाषेतील प्रश्न"
+  ],
+  "langpap": [
+   "the language paper",
+   "भाषा का पेपर",
+   "भाषेचा पेपर"
+  ],
+  "innov": [
+   "innovation and entrepreneurship",
+   "नवाचार और उद्यमिता",
+   "नवोपक्रम आणि उद्योजकता"
+  ],
+  "ndam": [
+   "the NDA maths paper",
+   "NDA का गणित का पेपर",
+   "NDA चा गणिताचा पेपर"
+  ],
+  "subj": [
+   "the subject papers you choose",
+   "आपके चुने हुए विषयों के पेपर",
+   "तुम्ही निवडलेल्या विषयांचे पेपर"
+  ],
+  "scideep": [
+   "the longer and harder problems of the real paper",
+   "असली पेपर के लंबे और कठिन सवाल",
+   "खऱ्या पेपरमधील लांब आणि कठीण उदाहरणे"
+  ],
+  "sciall": [
+   "every chapter of the syllabus: we cover the most common ones",
+   "पाठ्यक्रम का हर अध्याय: हम सबसे ज़्यादा पूछे जाने वाले अध्याय लेते हैं",
+   "अभ्यासक्रमातील प्रत्येक धडा: आम्ही सर्वाधिक विचारले जाणारे धडे घेतो"
+  ],
+  "figq": [
+   "questions with drawings and graphs",
+   "चित्र और ग्राफ़ वाले प्रश्न",
+   "आकृती आणि आलेख असलेले प्रश्न"
+  ],
+  "varc": [
+   "long reading passages and para jumbles",
+   "लंबे गद्यांश और वाक्य-क्रम के प्रश्न",
+   "लांब उतारे आणि वाक्यक्रमाचे प्रश्न"
+  ],
+  "dilr": [
+   "the long puzzle and data sets",
+   "लंबे पहेली और डेटा सेट",
+   "लांब कोडी आणि माहिती संच"
+  ],
+  "legal": [
+   "legal reasoning passages",
+   "कानूनी तर्क के गद्यांश",
+   "कायदेविषयक तर्काचे उतारे"
+  ],
+  "decis": [
+   "decision making and essay",
+   "निर्णय क्षमता और निबंध",
+   "निर्णयक्षमता आणि निबंध"
+  ],
+  "abstr": [
+   "abstract reasoning with figures",
+   "चित्रों वाली अमूर्त तर्कशक्ति",
+   "आकृत्यांची अमूर्त तर्कक्षमता"
+  ]
  },
  "exams": {
-  "ssc-cgl": {"t": "maths reasoning english gk current", "k": "ssctier", "g": "later"},
-  "ssc-chsl": {"t": "maths reasoning english gk current", "k": "ssctier", "g": "later"},
-  "ssc-gd": {"t": "maths reasoning english gk current", "k": "sscgd", "g": "later"},
-  "ssc-mts": {"t": "maths reasoning english gk current", "g": "later"},
-  "ssc-cpo": {"t": "maths reasoning english gk current", "g": "later"},
-  "sbi-clerk": {"t": "maths reasoning english", "k": "bank", "g": "bankga later"},
-  "ibps-clerk": {"t": "maths reasoning english", "k": "bank", "g": "bankga later"},
-  "sbi-po": {"t": "maths reasoning english", "g": "bankga descr"},
-  "ibps-po": {"t": "maths reasoning english", "g": "bankga descr"},
-  "ibps-rrb-oa": {"t": "maths*3 reasoning*3 english*3 computer current", "g": "bankga", "mains": true},
-  "nabard-grade-a": {"t": "maths*3 reasoning*3 english*3 computer current", "g": "esi descr"},
-  "rbi-grade-a": {"t": "maths reasoning english current", "g": "rest"},
-  "rbi-grade-b": {"t": "maths reasoning english current", "g": "fin descr"},
-  "rrb-ntpc-ug": {"t": "maths*3 reasoning*3 gk*4 current", "k": "rrb", "g": "later"},
-  "rrb-group-d": {"t": "maths*5 reasoning*6 science*5 history polity geography economy culture static current", "k": "groupd", "g": "later"},
-  "rrb-alp": {"t": "maths reasoning science current", "g": "later"},
-  "gssc-group-c": {"t": "maths reasoning english", "g": "stategk rest"},
-  "afcat-1": {"t": "maths reasoning english gk current", "g": "mil"},
-  "nda-cds-1": {"t": "english gk*2 current", "g": "ndam descr"},
-  "nda-cds-2": {"t": "english gk*2 current", "g": "ndam descr"},
-  "capf-ac": {"t": "maths reasoning gk*4 current", "g": "gsdeep essay"},
-  "upsc-cse": {"t": "maths reasoning gk*4 current", "g": "gsdeep descr"},
-  "cmat": {"t": "maths reasoning english gk current", "g": "innov"},
-  "gtet": {"t": "", "p": "1 2m 2s", "pd": {"1": "2027-01-23", "2m": "2027-01-24", "2s": "2027-01-24"}, "l2": "mr no", "g": "tetkon"},
-  "ctet": {"t": "", "p": "1 2m 2s", "l2": "hi mr no", "g": "tetlan"},
-  "tgtet": {"t": "", "p": "1 2m 2s", "g": "tetl1"},
-  "otet": {"t": "", "p": "1 2m 2s", "g": "tetl1"},
-  "gujarat-tet-1": {"t": "", "p": "1", "g": "tetl1 tetcur"},
-  "uptet": {"t": "", "p": "1 2m 2s", "l2": "hi", "g": "tetsan"},
-  "mahatet": {"t": "", "p": "1 2m 2s", "l2": "mr", "g": "teturd"},
-  "cuet-ug": {"t": "maths reasoning gk current", "g": "subj"},
-  "bpsc-72": {"t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current", "k": "bpsc", "g": "bihnews gsdeep"},
-  "mppsc-sse": {"t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current", "g": "statebud gsdeep"},
-  "appsc-group-1": {"t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current", "g": "statebud gsdeep ownlang"},
-  "appsc-group-2": {"t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current", "g": "statebud gsdeep ownlang"},
-  "uppsc-pcs": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep"},
-  "mpsc-rajyaseva": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep"},
-  "rpsc-ras": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep"},
-  "wbcs": {"t": "maths reasoning gk*5 english current", "g": "stategk gsdeep ownlang"},
-  "gpsc-class-1-2": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep ownlang"},
-  "opsc-ocs": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep ownlang"},
-  "tnpsc-group-1": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep ownlang"},
-  "tnpsc-group-4": {"t": "maths reasoning gk*4 current", "g": "langpap stategk ownlang"},
-  "tgpsc-group-1": {"t": "maths reasoning gk*4 current", "g": "stategk gsdeep ownlang"}
+  "ssc-cgl": {
+   "t": "maths reasoning english gk current",
+   "k": "ssctier",
+   "g": "later"
+  },
+  "ssc-chsl": {
+   "t": "maths reasoning english gk current",
+   "k": "ssctier",
+   "g": "later"
+  },
+  "ssc-gd": {
+   "t": "maths reasoning english gk current",
+   "k": "sscgd",
+   "g": "later"
+  },
+  "ssc-mts": {
+   "t": "maths reasoning english gk current",
+   "g": "later"
+  },
+  "ssc-cpo": {
+   "t": "maths reasoning english gk current",
+   "g": "later"
+  },
+  "sbi-clerk": {
+   "t": "maths reasoning english",
+   "k": "bank",
+   "g": "bankga later"
+  },
+  "ibps-clerk": {
+   "t": "maths reasoning english",
+   "k": "bank",
+   "g": "bankga later"
+  },
+  "sbi-po": {
+   "t": "maths reasoning english",
+   "g": "bankga descr"
+  },
+  "ibps-po": {
+   "t": "maths reasoning english",
+   "g": "bankga descr"
+  },
+  "ibps-rrb-oa": {
+   "t": "maths*3 reasoning*3 english*3 computer current",
+   "g": "bankga",
+   "mains": true
+  },
+  "nabard-grade-a": {
+   "t": "maths*3 reasoning*3 english*3 computer current",
+   "g": "esi descr"
+  },
+  "rbi-grade-a": {
+   "t": "maths reasoning english current",
+   "g": "rest"
+  },
+  "rbi-grade-b": {
+   "t": "maths reasoning english current",
+   "g": "fin descr"
+  },
+  "rrb-ntpc-ug": {
+   "t": "maths*3 reasoning*3 gk*4 current",
+   "k": "rrb",
+   "g": "later"
+  },
+  "rrb-group-d": {
+   "t": "maths*5 reasoning*6 science*5 history polity geography economy culture static current",
+   "k": "groupd",
+   "g": "later"
+  },
+  "rrb-alp": {
+   "t": "maths reasoning science current",
+   "g": "later"
+  },
+  "gssc-group-c": {
+   "t": "maths reasoning english",
+   "g": "stategk rest"
+  },
+  "afcat-1": {
+   "t": "maths reasoning english gk current",
+   "g": "mil"
+  },
+  "nda-cds-1": {
+   "t": "english gk*2 current",
+   "g": "ndam descr"
+  },
+  "nda-cds-2": {
+   "t": "english gk*2 current",
+   "g": "ndam descr"
+  },
+  "capf-ac": {
+   "t": "maths reasoning gk*4 current",
+   "g": "gsdeep essay"
+  },
+  "upsc-cse": {
+   "t": "maths reasoning gk*4 current",
+   "g": "gsdeep descr"
+  },
+  "cmat": {
+   "t": "maths reasoning english gk current",
+   "g": "innov"
+  },
+  "gtet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "pd": {
+    "1": "2027-01-23",
+    "2m": "2027-01-24",
+    "2s": "2027-01-24"
+   },
+   "l2": "mr no",
+   "g": "tetkon"
+  },
+  "ctet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "l2": "hi mr no",
+   "g": "tetlan"
+  },
+  "tgtet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "otet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "gujarat-tet-1": {
+   "t": "",
+   "p": "1",
+   "g": "tetl1 tetcur"
+  },
+  "uptet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "l2": "hi",
+   "g": "tetsan"
+  },
+  "mahatet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "l2": "mr",
+   "g": "teturd"
+  },
+  "cuet-ug": {
+   "t": "maths reasoning gk current",
+   "g": "subj"
+  },
+  "bpsc-72": {
+   "t": "bihar*4 biharnow*2 history*5 science*6 geography*3 polity*3 economy*3 culture reasoning*2 current",
+   "k": "bpsc",
+   "g": "bihnews gsdeep"
+  },
+  "mppsc-sse": {
+   "t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep"
+  },
+  "appsc-group-1": {
+   "t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current",
+   "g": "statebud gsdeep ownlang"
+  },
+  "appsc-group-2": {
+   "t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current",
+   "g": "statebud gsdeep ownlang"
+  },
+  "uppsc-pcs": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "mpsc-rajyaseva": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "rpsc-ras": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "wbcs": {
+   "t": "maths reasoning gk*5 english current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "gpsc-class-1-2": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "opsc-ocs": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "tnpsc-group-1": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "tnpsc-group-4": {
+   "t": "maths reasoning gk*4 current",
+   "g": "langpap stategk ownlang"
+  },
+  "tgpsc-group-1": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "jee-main": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "k": "jee",
+   "g": "scideep sciall figq"
+  },
+  "jee-advanced": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "g": "scideep sciall figq"
+  },
+  "neet-ug": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2",
+   "k": "neet",
+   "g": "sciall figq"
+  },
+  "mht-cet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "k": "cetm",
+   "g": "sciall figq"
+  },
+  "kcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "g": "sciall figq"
+  },
+  "comedk": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "k": "comedk",
+   "g": "sciall figq"
+  },
+  "bitsat": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english reasoning",
+   "k": "bitsat",
+   "g": "scideep sciall figq"
+  },
+  "viteee": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english",
+   "g": "sciall figq"
+  },
+  "gujcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "g": "sciall figq"
+  },
+  "wbjee": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "g": "scideep sciall figq"
+  },
+  "ap-eapcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "k": "eapcet",
+   "g": "sciall figq"
+  },
+  "tg-eapcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2",
+   "k": "eapcet",
+   "g": "sciall figq"
+  },
+  "cat": {
+   "t": "maths*3 reasoning*2 english",
+   "g": "varc dilr"
+  },
+  "xat": {
+   "t": "maths*3 reasoning*2 english gk current",
+   "g": "varc decis"
+  },
+  "mah-mba-cet": {
+   "t": "reasoning*4 maths*2 english*2",
+   "g": "abstr varc"
+  },
+  "ipmat": {
+   "t": "maths*2 hmalg hmtrig english*2",
+   "g": "varc scideep"
+  },
+  "clat": {
+   "t": "gk*2 current english reasoning maths",
+   "g": "legal varc"
+  }
  }
 }

@@ -7,12 +7,14 @@ const N = +process.argv[2] || 1500, ORD = { 'पहला': 1, 'दूसरा'
 const strip = s => s.replace(/<sup>/g, '^').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' ');
 const nums = (s, plain) => { s = strip(s); if (!plain) Object.keys(ORD).forEach(k => { s = s.split(k + ' ').join(ORD[k] + ' ').replace(new RegExp(k + '$'), ORD[k]); }); return (s.match(/\d[\d,]*(\.\d+)?/g) || []).map(x => x.replace(/,$/, '')).sort().join(' '); };
 const okLatin = /^([A-Z]{1,5}|[abkxrh]|ab|pH|Au|Ag|Go|Gd|HCF|LCM)$/;
+const SCI = /SCIL = '([^']*)'/.exec(fs.readFileSync(__dirname + '/../js/practice.js', 'utf8'))[1]; // languages the science section is ready in
 let bad = 0, total = 0; const seen = {};
 for (const L of ['hi', 'mr']) {
   const T = make(require('../js/practice-' + L + '.js').VVL, G);
   const fail = (z, m, a, b) => { const k = L + z.topic + z.v + m; seen[k] = (seen[k] || 0) + 1; bad++; if (seen[k] < 3) console.log('BAD', L, z.id, m, '\n   ', a, '\n   ', b); };
   const latin = (z, a, b) => { const w = (strip(b).match(/[A-Za-z]+/g) || []).filter(x => !okLatin.test(x)); if (w.length) fail(z, 'left in English: ' + w.slice(0, 5), a, b); };
   for (const t of G.topics) {
+    if (t.sec === 'sci' && !SCI.includes(L)) continue;
     if (T.word(t.n) === t.n) fail({ topic: t.k }, 'topic name', t.n, ''); t.tips.forEach(x => { if (!/[ऀ-ॿ]/.test(T.tip(x)) && /[a-z]{3}/i.test(x)) fail({ topic: t.k }, 'tip', x, ''); });
     for (let i = 0; i < N; i++) {
       const z = G.make(t.k + ':' + i), y = T.q(z); total++;
@@ -25,6 +27,6 @@ for (const L of ['hi', 'mr']) {
       const last = y.s.join(' '), ans = y.o[y.a]; if (!last.includes(ans) && !/syllogism|inequality/.test(t.k) && z.s.join(' ').includes(z.o[z.a])) fail(z, 'steps do not show the answer', ans, last);
     }
   }
-  B.forEach((b, i) => { if (b.s === 'teach' && /^read|^ped(lang|mr|hi)$/.test(b.t)) return; /* the teaching questions are in Hindi only so far; language papers stay in their language */ const z = G.make('b:' + i), y = T.q(z); total++; if (y === z || !/[ऀ-ॿ]/.test(y.s[0])) return fail(z, 'bank not translated', b.q, y.s[0]); if (new Set(y.o).size !== 4 || y.a !== z.a) fail(z, 'bank options', z.o, y.o); if (b.s === 'gk' || b.s === 'teach') { if (!/[ऀ-ॿ]/.test(y.q)) fail(z, 'bank question', b.q, y.q); if (nums(b.q, 1) !== nums(y.q, 1)) fail(z, 'numbers in bank question', b.q, y.q); if (nums(b.e, 1) !== nums(y.s[0], 1)) fail(z, 'numbers in bank reason ' + i, b.e, y.s[0]); } });
+  B.forEach((b, i) => { if (b.s === 'sci' && !SCI.includes(L)) return; if (b.s === 'teach' && /^read|^ped(lang|mr|hi)$/.test(b.t)) return; /* the teaching questions are in Hindi only so far; language papers stay in their language */ const z = G.make('b:' + i), y = T.q(z); total++; if (y === z || !/[ऀ-ॿ]/.test(y.s[0])) return fail(z, 'bank not translated', b.q, y.s[0]); if (new Set(y.o).size !== 4 || y.a !== z.a) fail(z, 'bank options', z.o, y.o); if (b.s === 'gk' || b.s === 'teach') { if (!/[ऀ-ॿ]/.test(y.q)) fail(z, 'bank question', b.q, y.q); if (nums(b.q, 1) !== nums(y.q, 1)) fail(z, 'numbers in bank question', b.q, y.q); if (nums(b.e, 1) !== nums(y.s[0], 1)) fail(z, 'numbers in bank reason ' + i, b.e, y.s[0]); } });
 }
 console.log(total, 'questions compared in Hindi and Marathi; problems:', bad); process.exit(bad ? 1 : 0);

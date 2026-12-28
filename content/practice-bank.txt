@@ -1153,3 +1153,288 @@ readhi:hp3 | नदी आज भी क्या करती है? | खे�
 readhi:hp3 | “वह दर्पण” से नदी का क्या मतलब है? | उसका पहले जैसा साफ़ पानी | घर का शीशा | चाँद | नाव | साफ़ पानी में दर्पण की तरह चेहरा दिखता है।
 readhi:hp3 | “नल की आवाजाही में” से क्या संकेत मिलता है? | घर में पानी आने से लोग नदी को भूल गए | नल टूट गए हैं | नदी में नल लगे हैं | लोग नल बेचते हैं | पानी घर पर मिलने लगा, तो लोग नदी पर कम आने लगे।
 readhi:hp3 | “प्रीत” का समानार्थी शब्द कौन-सा है? | प्रेम | पीड़ा | प्यास | प्रण | प्रण का अर्थ है वचन या प्रतिज्ञा।
+
+# Class 11–12 science for entrance exams (JEE, NEET, CET)
+@sci
+phmech | Which pair has the same dimensions? | Work and torque | Force and pressure | Power and energy | Momentum and force | Both are force × distance, so both are ML²T⁻². Torque is a vector and work is a scalar.
+phmech | What are the dimensions of the gravitational constant G? | M⁻¹L³T⁻² | ML²T⁻² | M⁻²L³T⁻¹ | MLT⁻² | From F = Gm₁m₂/r², G = Fr²/m², which gives MLT⁻² × L² ÷ M².
+phmech | The slope of a velocity-time graph gives | acceleration | displacement | distance | force | The area under the same graph gives the displacement.
+phmech | A ball is thrown straight up. At the highest point, | its velocity is zero but its acceleration is g downwards | its velocity and its acceleration are both zero | its acceleration is zero but its velocity is not | its velocity and acceleration both point up | Gravity acts all the time, also in the moment when the ball stops.
+phmech | At the highest point of an oblique projectile, the angle between velocity and acceleration is | 90° | 0° | 45° | 180° | The velocity is horizontal there, and the acceleration is straight down.
+phmech | For the same speed, a projectile has equal ranges at 30° and at which other angle? | 60° | 45° | 75° | 90° | R = u² sin 2θ / g is the same for θ and 90° − θ.
+phmech | A passenger falls forward when a bus stops suddenly. Which idea explains it best? | Inertia of motion | Inertia of rest | Newton’s third law | Conservation of energy | The feet stop with the bus, but the upper body keeps moving.
+phmech | A man stands in a lift that is falling freely. What does the scale under him read? | Zero | His true weight | Twice his weight | Half his weight | N = m(g − a), and a = g, so N = 0.
+phmech | Why are roads banked at a curve? | So that part of the normal force turns the car | So that friction becomes zero on the whole road | So that the car becomes lighter | So that rain water does not collect | The horizontal part of the normal force gives the centripetal force. For no friction, tan θ = v²/rg.
+phmech | A body moves in a circle at constant speed. The work done by the centripetal force is | zero | positive | negative | infinite | The force is always at 90° to the motion, so W = Fd cos 90° = 0.
+phmech | In a perfectly elastic collision, what is conserved? | Both momentum and kinetic energy | Momentum but not kinetic energy | Kinetic energy but not momentum | Neither momentum nor kinetic energy | In an inelastic collision only the momentum (and total energy) is conserved.
+phmech | Two bodies have the same momentum. Which one has more kinetic energy? | The lighter one | The heavier one | Both have the same | It depends on the direction | K = p²/2m, so for the same p a smaller mass has more kinetic energy.
+phmech | A skater pulls her arms in while spinning. What happens? | She spins faster, and her angular momentum stays the same | She spins faster, and her angular momentum increases | She spins slower, and her kinetic energy falls | Nothing changes, as no force acts from outside | L = Iω is constant. When I falls, ω rises. Her kinetic energy rises, because her muscles do work.
+phmech | A ring, a disc and a solid sphere roll down the same slope from rest. Which reaches the bottom first? | The solid sphere | The ring | The disc | All reach together | a = g sin θ / (1 + k²/R²). The sphere has the smallest k²/R², which is 2/5.
+phmech | How does the value of g change as we go down into the Earth, taken as uniform? | It falls steadily to zero at the centre | It rises steadily up to the centre | It stays the same all the way | It falls up to half way and then rises | Inside, g′ = g(1 − d/R).
+phmech | If the distance of a satellite from the centre of the Earth becomes 4 times, its time period becomes | 8 times | 4 times | 2 times | 16 times | T² ∝ r³, so T becomes 4^(3/2) = 8 times.
+phmech | Which material is the most elastic, in the sense used in physics? | Steel | Rubber | Copper | Glass wool | Elastic means that a large stress gives a small strain. Steel has a larger Young’s modulus than rubber.
+phmech | Water flows through a pipe that becomes narrow. In the narrow part, | speed is higher and pressure is lower | speed is lower and pressure is higher | speed and pressure are both higher | speed and pressure are both lower | Av is constant, so v rises. By Bernoulli’s principle the pressure falls.
+phmech | Two small drops of water join to make one big drop. What happens to the surface energy? | It decreases, and heat is given out | It increases, and heat is taken in | It stays the same | It becomes zero | The total surface area becomes smaller, so some surface energy is set free.
+phmech | Terminal velocity of a small ball falling in oil is proportional to its radius raised to which power? | 2 | 1 | 3 | 4 | By Stokes’ law, v = 2r²(ρ − σ)g / 9η.
+phheat | A gas is compressed suddenly in a cylinder. Which process is this closest to? | Adiabatic | Isothermal | Isobaric | Isochoric | There is no time for heat to leave, so Q = 0 and the gas becomes hot.
+phheat | In an isothermal process of an ideal gas, which quantity does not change? | Internal energy | Pressure | Volume | Entropy | The internal energy of an ideal gas depends only on its temperature.
+phheat | In which process is no work done by the gas? | Isochoric | Isobaric | Isothermal | Adiabatic | W = PΔV, and the volume does not change.
+phheat | The first law of thermodynamics is a form of the law of conservation of | energy | momentum | mass | charge | ΔQ = ΔU + ΔW: heat given goes into internal energy and work.
+phheat | For an ideal gas, Cp − Cv (for one mole) equals | R | 2R | R/2 | zero | This is Mayer’s relation. Extra heat is needed at constant pressure to do work.
+phheat | What is the ratio Cp/Cv for a monatomic gas such as helium? | 5/3 | 7/5 | 4/3 | 9/7 | It has 3 degrees of freedom, so Cv = 3R/2 and Cp = 5R/2.
+phheat | At what temperature do the molecules of an ideal gas have no motion, in the classical picture? | 0 K | 0 °C | 273 K | −100 °C | The average kinetic energy is (3/2)kT, which is zero at absolute zero.
+phheat | If the absolute temperature of a gas becomes 4 times, the rms speed of its molecules becomes | 2 times | 4 times | 16 times | half | v(rms) = √(3RT/M), so it goes as √T.
+phheat | The temperature of a black body is doubled. How many times does the heat radiated each second become? | 16 | 2 | 4 | 8 | Stefan’s law: E ∝ T⁴, and 2⁴ = 16.
+phheat | A star looks blue and another looks red. What does Wien’s law tell us? | The blue star is hotter | The red star is hotter | The blue star is nearer | Both have the same temperature | λ(max) × T is constant, so a shorter wavelength means a higher temperature.
+phheat | Why does a pond freeze from the top? | Water is densest at 4 °C | Ice is a good conductor of heat | Water is densest at 0 °C | Ice is heavier than water | Colder water, below 4 °C, is lighter and stays on top, so ice forms there and floats.
+phheat | In simple harmonic motion, the acceleration is | proportional to the displacement and opposite to it | constant in size and in direction | proportional to the velocity | largest at the mean position | a = −ω²x. It is zero at the mean position and largest at the ends.
+phheat | Where is the kinetic energy of a body in SHM the largest? | At the mean position | At the ends | Half way to the end | It is the same everywhere | At the ends the energy is all potential.
+phheat | A simple pendulum is taken to the Moon, where g is about 1/6 of that on the Earth. Its time period | increases | decreases | stays the same | becomes zero | T = 2π√(l/g). A smaller g gives a longer period.
+phheat | Sound cannot travel through | vacuum | steel | water | hydrogen | Sound is a mechanical wave and needs a medium.
+phheat | In which of these does sound travel fastest? | Steel | Water | Air | Rubber | Steel is very stiff. The speed in steel is about 5,000 m/s and in air about 340 m/s.
+phheat | Two tuning forks of 256 Hz and 260 Hz sound together. How many beats are heard each second? | 4 | 258 | 2 | 516 | The number of beats each second is the difference of the two frequencies.
+phheat | An open organ pipe can produce | all harmonics | only odd harmonics | only even harmonics | only the first harmonic | A pipe closed at one end gives only odd harmonics.
+phheat | A string fixed at both ends vibrates in its first (fundamental) mode. Its length is | λ/2 | λ | λ/4 | 2λ | There is a node at each end and one antinode in the middle.
+phheat | In a stationary wave, the distance between two neighbouring nodes is | λ/2 | λ | λ/4 | 2λ | A node and the next antinode are λ/4 apart.
+phelec | The electric field inside a charged hollow metal sphere is | zero | the same as on the surface | twice that on the surface | infinite | All the charge stays on the outer surface.
+phelec | The force between two charges is F in air. The gap is then filled with a medium of dielectric constant 4. The force becomes | F/4 | 4F | F/2 | F/16 | F = q₁q₂ / 4πε₀Kr².
+phelec | How much work is done in moving a charge along an equipotential surface? | None | It depends on the path | It is always positive | It equals the total charge | W = q(V₁ − V₂), and the two potentials are equal.
+phelec | A dielectric slab is put into a capacitor that stays connected to a battery. What increases? | Capacitance and charge | Capacitance but not charge | Voltage and charge | Voltage but not capacitance | C becomes KC. V is fixed by the battery, so Q = CV rises.
+phelec | Kirchhoff’s junction rule comes from the conservation of | charge | energy | momentum | mass | The loop rule comes from the conservation of energy.
+phelec | A wire is stretched to twice its length. Its resistance becomes | 4 times | 2 times | half | the same | The length doubles and the area becomes half, so R = ρl/A becomes 4 times.
+phelec | When the temperature rises, the resistance of a pure semiconductor | falls | rises | stays the same | becomes infinite | More electrons and holes become free to move. In metals it is the opposite.
+phelec | Two bulbs of 60 W and 100 W (same voltage) are joined in series. Which one glows brighter? | The 60 W bulb | The 100 W bulb | Both glow the same | Neither glows | The 60 W bulb has more resistance. In series the current is the same, so P = I²R is larger for it.
+phelec | An ideal voltmeter has | infinite resistance | zero resistance | a resistance of one ohm | a very small resistance | Then it takes no current from the circuit. An ideal ammeter has zero resistance.
+phelec | A charge moves along the direction of a magnetic field. The magnetic force on it is | zero | the largest possible | qvB | half of qvB | F = qvB sin θ, and θ = 0.
+phelec | A charged particle enters a uniform magnetic field at right angles. Its path is | a circle | a straight line | a parabola | an ellipse | The force is always at 90° to the velocity, so only the direction changes. r = mv/qB.
+phelec | Two long parallel wires carry currents in the same direction. They | attract each other | repel each other | do not affect each other | turn at right angles | Currents in opposite directions repel.
+phelec | What must be added to a galvanometer to make it an ammeter? | A small resistance in parallel | A large resistance in series | A small resistance in series | A large resistance in parallel | This is the shunt. A large resistance in series makes it a voltmeter.
+phelec | Which material is repelled weakly by a magnet? | Bismuth | Iron | Aluminium | Nickel | Bismuth is diamagnetic. Aluminium is paramagnetic, and iron and nickel are ferromagnetic.
+phelec | Lenz’s law is a result of the conservation of | energy | charge | momentum | mass | The induced current opposes the change that makes it, so work must be done to make it.
+phelec | In a purely inductive AC circuit, the current | lags behind the voltage by 90° | leads the voltage by 90° | is in step with the voltage | lags behind the voltage by 45° | In a purely capacitive circuit the current leads by 90°.
+phelec | At resonance in a series LCR circuit, | the impedance is the smallest and equals R | the impedance is the largest | the current is zero | the voltage across R is zero | XL = XC, so they cancel, and the current is the largest.
+phelec | A step-up transformer increases | voltage | power | energy | frequency | The current falls in the same ratio, so the power is not increased.
+phelec | Which electromagnetic waves have the shortest wavelength? | Gamma rays | X-rays | Ultraviolet rays | Radio waves | From long to short: radio, micro, infrared, visible, ultraviolet, X-rays, gamma.
+phelec | The average power taken by a pure capacitor in an AC circuit over one cycle is | zero | V × I | V × I ÷ 2 | the largest possible | The phase difference is 90°, and P = VI cos 90° = 0.
+phmod | Light goes from glass into air. Total internal reflection can happen when the angle of incidence is | more than the critical angle | less than the critical angle | exactly zero | equal to the angle of refraction | Light must go from a denser to a rarer medium, and sin C = 1/μ.
+phmod | What happens to the focal length of a glass lens when it is put into water? | It increases | It decreases | It stays the same | It becomes zero | The bending is less, because the glass is only a little denser than water.
+phmod | A person sees near things well but not far things. Which lens is needed? | Concave | Convex | Cylindrical | Bifocal | This is short sight (myopia). A concave lens spreads the light a little before it enters the eye.
+phmod | Why is the sky blue? | Blue light is scattered the most | Blue light is absorbed the most | The oceans reflect their colour | Ozone is a blue gas | Rayleigh scattering goes as 1/λ⁴, so a shorter wavelength is scattered more.
+phmod | In Young’s double-slit experiment, the fringe width increases when | the screen is moved farther away | the slits are moved farther apart | blue light is used in place of red | the whole set-up is put in water | β = λD/d. A larger D, a larger λ or a smaller d gives wider fringes.
+phmod | Which property shows that light waves are transverse? | Polarisation | Interference | Diffraction | Refraction | Longitudinal waves, such as sound in air, cannot be polarised.
+phmod | Two sources can give a steady interference pattern only if they are | coherent | very bright | of different colours | far apart | Coherent sources keep a constant phase difference.
+phmod | In the photoelectric effect, what decides the largest kinetic energy of the electrons? | The frequency of light | The brightness of light | The time for which light falls | The area of the metal | K(max) = hν − φ. Brighter light gives more electrons, not faster ones.
+phmod | A photon and an electron have the same wavelength. Which is the same for both? | Momentum | Energy | Speed | Mass | λ = h/p for both.
+phmod | The radius of the second orbit of hydrogen is how many times that of the first, in Bohr’s model? | 4 | 2 | 8 | 16 | r ∝ n².
+phmod | The energy of the electron in the ground state of hydrogen is −13.6 eV. In the second orbit it is | −3.4 eV | −6.8 eV | −1.5 eV | −27.2 eV | E = −13.6/n² eV, and n = 2.
+phmod | Which series of hydrogen lies in the visible region? | Balmer | Lyman | Paschen | Brackett | The electron falls to n = 2. The Lyman series is ultraviolet, and Paschen is infrared.
+phmod | The radius of a nucleus of mass number A is proportional to | A^(1/3) | A | A² | A^(1/2) | R = R₀A^(1/3), so the density of all nuclei is nearly the same.
+phmod | Isotopes of an element have the same number of | protons | neutrons | nucleons | protons and neutrons together | They differ only in the number of neutrons.
+phmod | Where does the energy of the Sun come from? | Fusion of hydrogen into helium | Fission of uranium | Burning of hydrogen in oxygen | Radioactive decay of radium | A little mass is lost in the fusion and comes out as energy, E = mc².
+phmod | For which nuclei is the binding energy per nucleon the largest? | Those near iron | The lightest ones | Those near uranium | It is the same for all | That is why light nuclei give energy by fusion and very heavy ones by fission.
+phmod | A p-type semiconductor is made by adding to silicon a small amount of | boron | phosphorus | arsenic | antimony | Boron has 3 outer electrons and leaves a hole. The other three have 5 and make n-type.
+phmod | A p-n junction diode is used mainly as | a rectifier | an amplifier | a transformer | a battery | It lets current pass in one direction, so it turns AC into DC.
+phmod | Which logic gate gives 1 only when both inputs are 1? | AND | OR | NAND | NOR | OR gives 1 if any one input is 1.
+phmod | A Zener diode is used as | a voltage regulator | a light source | a sound amplifier | a temperature sensor | It works in reverse breakdown, where the voltage across it stays almost constant.
+chphy | How many moles of atoms are there in 1 mole of ozone, O₃? | 3 | 1 | 2 | 6 | Each molecule has 3 atoms.
+chphy | Which quantity does not change with temperature? | Molality | Molarity | Normality | Volume of the solution | Molality uses the mass of the solvent. Molarity uses the volume, which changes with temperature.
+chphy | Which set of quantum numbers is not possible? | n = 2, l = 2, m = 0 | n = 3, l = 2, m = −1 | n = 2, l = 1, m = 1 | n = 4, l = 0, m = 0 | l can go only up to n − 1, so for n = 2 it is 0 or 1.
+chphy | How many electrons can the 3d subshell hold? | 10 | 6 | 14 | 18 | There are 5 d orbitals, with 2 electrons in each.
+chphy | “No two electrons in an atom can have all four quantum numbers the same.” Whose rule is this? | Pauli | Hund | Aufbau | Heisenberg | So an orbital holds at most two electrons, with opposite spins.
+chphy | The wavelength of a moving particle (de Broglie) is | inversely proportional to its momentum | proportional to its momentum | proportional to its kinetic energy | the same for all particles | λ = h/mv. It is too small to notice for large objects.
+chphy | Which is the correct order of filling? | 4s before 3d | 3d before 4s | 4p before 3d | 4f before 5s | By the (n + l) rule, 4s has 4 + 0 = 4 and 3d has 3 + 2 = 5.
+chphy | For a reaction at constant temperature and pressure to go by itself, ΔG must be | negative | positive | zero | equal to ΔH | ΔG = ΔH − TΔS. At equilibrium ΔG = 0.
+chphy | Which change has a positive ΔS? | Ice melting to water | Steam turning into water | Water freezing | Oxygen dissolving in water | Disorder increases from solid to liquid to gas.
+chphy | What does a catalyst do in a reaction? | It lowers the activation energy | It raises the activation energy | It changes the equilibrium constant | It makes ΔH more negative | It speeds up both the forward and the backward reaction, so the equilibrium does not shift.
+chphy | N₂ + 3H₂ ⇌ 2NH₃ gives out heat. Which change gives more ammonia? | Higher pressure | Higher temperature | Lower pressure | Removing nitrogen | There are fewer moles of gas on the right. By Le Chatelier’s principle, high pressure helps.
+chphy | What is the pH of 0.01 M HCl? | 2 | 1 | 3 | 12 | HCl is a strong acid, so [H⁺] = 10⁻² M.
+chphy | Which mixture is a buffer? | Acetic acid and sodium acetate | Hydrochloric acid and sodium chloride | Sodium hydroxide and sodium chloride | Nitric acid and potassium nitrate | A buffer needs a weak acid and its salt, or a weak base and its salt.
+chphy | What is the oxidation number of Mn in KMnO₄? | +7 | +5 | +4 | +6 | +1 + x + 4(−2) = 0, so x = +7.
+chphy | In a galvanic cell, oxidation takes place at the | anode | cathode | salt bridge | voltmeter | The anode is the negative electrode of a galvanic cell. Reduction takes place at the cathode.
+chphy | Which is a colligative property? | Lowering of vapour pressure | Colour of the solution | Density of the solute | Viscosity of the solvent | It depends on how many particles are dissolved, not on what they are.
+chphy | The unit of the rate constant of a first-order reaction is | s⁻¹ | mol L⁻¹ s⁻¹ | L mol⁻¹ s⁻¹ | mol L⁻¹ | Rate = k[A], so k = rate ÷ concentration.
+chphy | The half-life of a first-order reaction | does not depend on the starting concentration | doubles when the starting concentration doubles | becomes half when the concentration doubles | is always one minute | t½ = 0.693/k.
+chino | Which element has the highest electronegativity? | Fluorine | Oxygen | Chlorine | Nitrogen | It is 4.0 on the Pauling scale.
+chino | Across a period from left to right, the atomic radius generally | decreases | increases | stays the same | first falls and then doubles | The nuclear charge grows while the electrons enter the same shell.
+chino | Which has a higher first ionisation energy than oxygen? | Nitrogen | Carbon | Boron | Sulphur | Nitrogen has a half-filled 2p³ set, which is more stable.
+chino | What is the shape of the ammonia molecule, NH₃? | Trigonal pyramidal | Trigonal planar | Tetrahedral | T-shaped | Nitrogen is sp³ with one lone pair, and the bond angle is about 107°.
+chino | Which molecule has no dipole moment? | CO₂ | H₂O | NH₃ | HCl | CO₂ is linear, so the two bond dipoles cancel.
+chino | What is the hybridisation of carbon in ethyne, C₂H₂? | sp | sp² | sp³ | dsp² | Each carbon has two sigma bonds and no lone pair, so it is linear.
+chino | By molecular orbital theory, which of these is paramagnetic? | O₂ | N₂ | F₂ | H₂ | O₂ has two unpaired electrons in its π* orbitals.
+chino | Water boils at a much higher temperature than H₂S because of | hydrogen bonding | its larger mass | ionic bonding | van der Waals forces only | The hydrogen bonds between water molecules need extra energy to break.
+chino | Which of these has the largest size? | S²⁻ | Cl⁻ | K⁺ | Ca²⁺ | All four have 18 electrons. The one with the fewest protons, 16, holds them least tightly.
+chino | Which molecule has a see-saw shape? | SF₄ | CH₄ | XeF₂ | BF₃ | Sulphur has four bond pairs and one lone pair in SF₄.
+chino | BF₃ acts as | a Lewis acid | a Lewis base | a strong oxidiser | a reducing agent | Boron has only 6 electrons around it, so it can accept a pair.
+chino | Which form of carbon conducts electricity? | Graphite | Diamond | Coal gas | Carbon dioxide | Each carbon in graphite is sp², and the fourth electron can move along the layer.
+chino | Which is the strongest acid in water? | HI | HF | HCl | HBr | The H–I bond is the longest and the easiest to break.
+chino | Which noble gas forms the most compounds? | Xenon | Helium | Neon | Argon | It is large and has a lower ionisation energy. XeF₂, XeF₄ and XeF₆ are examples.
+chino | Going down group 16, which hydride has the highest boiling point? | H₂O | H₂S | H₂Se | H₂Te | Only water has strong hydrogen bonds. After H₂S the boiling points rise with size.
+chino | Why are most compounds of transition metals coloured? | Electrons move between d orbitals | They have no d electrons at all | They are all ionic | They are all radioactive | Such d–d jumps absorb part of visible light. Sc³⁺ and Zn²⁺ are colourless.
+chino | Which ion is colourless in water? | Zn²⁺ | Cu²⁺ | Ni²⁺ | Co²⁺ | Zn²⁺ is d¹⁰, so no d–d jump is possible.
+chino | What is the steady decrease in size along the lanthanides called? | Lanthanide contraction | Shielding effect | Inert pair effect | Screening shift | The 4f electrons shield the nuclear charge poorly.
+chino | What is the coordination number of cobalt in [Co(NH₃)₆]³⁺? | 6 | 3 | 9 | 4 | Six ammonia molecules are attached, one bond each.
+chino | What is the shape of [Ni(CN)₄]²⁻? | Square planar | Tetrahedral | Octahedral | Linear | CN⁻ is a strong ligand. Ni²⁺ becomes dsp² and has no unpaired electrons.
+chino | EDTA is a ligand that can form how many bonds with one metal ion? | 6 | 2 | 4 | 1 | It is hexadentate: two N and four O atoms.
+chino | Which metal is present in vitamin B₁₂? | Cobalt | Iron | Magnesium | Zinc | Haemoglobin has iron, and chlorophyll has magnesium.
+chino | Thallium shows the +1 state more easily than +3. The reason is the | inert pair effect | shielding by hydrogen | lanthanide colour | octet rule | The 6s² pair is held tightly and does not take part in bonding easily.
+chino | How many unpaired electrons does Fe³⁺ have in [FeF₆]³⁻? | 5 | 1 | 3 | 4 | Fe³⁺ is d⁵, and F⁻ is a weak ligand, so all five electrons stay unpaired.
+chorg | What is the IUPAC name of CH₃–CH(CH₃)–CH₂–CH₃? | 2-Methylbutane | 3-Methylbutane | Pentane | 2-Ethylpropane | The longest chain has 4 carbons. Number from the end that gives the branch the lower number.
+chorg | How many structural isomers does butane, C₄H₁₀, have? | 2 | 1 | 3 | 4 | n-Butane and isobutane (2-methylpropane).
+chorg | Which carbocation is the most stable? | Tertiary | Secondary | Primary | Methyl | Alkyl groups push electrons and allow hyperconjugation.
+chorg | HBr adds to propene without peroxide. The main product is | 2-bromopropane | 1-bromopropane | 1,2-dibromopropane | propane | Markovnikov’s rule: H goes to the carbon that already has more hydrogen.
+chorg | HBr adds to propene in the presence of a peroxide. The main product is | 1-bromopropane | 2-bromopropane | 3-bromopropene | propyne | This is the anti-Markovnikov (Kharasch) effect. It works with HBr, not with HCl or HI.
+chorg | Which test shows a double bond in ethene? | Bromine water loses its colour | Lime water turns milky | A silver mirror forms | A brown ring forms | Bromine adds across the double bond.
+chorg | Benzene mostly gives which type of reaction? | Electrophilic substitution | Electrophilic addition | Nucleophilic addition | Elimination | Substitution keeps the stable ring of 6 π electrons.
+chorg | Which group on a benzene ring sends the next group to the meta position? | –NO₂ | –OH | –CH₃ | –NH₂ | It pulls electrons. The other three push electrons into the ring and direct ortho and para.
+chorg | An SN2 reaction at a chiral carbon gives | inversion | retention | a racemic mixture | no reaction | The nucleophile attacks from the back. SN1 gives mostly a racemic mixture.
+chorg | Which halide reacts fastest by the SN1 path? | (CH₃)₃C–Br | CH₃–Br | CH₃CH₂–Br | (CH₃)₂CH–Br | It gives a tertiary carbocation, which is the most stable of the four.
+chorg | Which compound is the most acidic? | Phenol | Ethanol | Water | tert-Butyl alcohol | The phenoxide ion is stabilised by resonance.
+chorg | Which reagent tells primary, secondary and tertiary alcohols apart? | Lucas reagent | Tollens’ reagent | Fehling’s solution | Benedict’s solution | It is conc. HCl with ZnCl₂. Tertiary alcohols turn cloudy at once.
+chorg | Ethanol heated with conc. H₂SO₄ at 443 K gives | ethene | ethanal | ethane | ethyne | Water is removed. At 413 K the main product is diethyl ether.
+chorg | Which compound gives a silver mirror with Tollens’ reagent? | Ethanal | Propanone | Ethanol | Ethanoic acid | Aldehydes are oxidised easily. Ketones do not give this test.
+chorg | Which compound gives the iodoform test? | Propanone | Methanol | Propanal | Benzaldehyde | It has a CH₃CO– group. Ethanol gives the test too.
+chorg | Which aldehyde undergoes the Cannizzaro reaction? | Methanal | Ethanal | Propanal | Butanal | It has no α-hydrogen. With strong alkali, half is oxidised and half is reduced.
+chorg | An ester is formed when an alcohol reacts with | a carboxylic acid | an amine | a ketone | an ether | A little conc. H₂SO₄ is used as a catalyst. Esters have a fruity smell.
+chorg | Which is the strongest base in water? | (CH₃)₂NH | CH₃NH₂ | (CH₃)₃N | C₆H₅NH₂ | In water, for methyl amines the order is secondary, primary, tertiary. Aniline is much weaker.
+chorg | Aniline reacts with NaNO₂ and HCl at 0–5 °C to give | benzenediazonium chloride | nitrobenzene | chlorobenzene | phenol | This is diazotisation. When warmed, the salt gives phenol.
+chorg | Which reagent changes an amide into an amine with one carbon less? | Br₂ and NaOH | LiAlH₄ | Zn and HCl | KMnO₄ | This is the Hoffmann bromamide reaction.
+chorg | Glucose and fructose are | functional isomers | the same compound | stereoisomers of one aldehyde | polymers | Glucose has an aldehyde group and fructose has a ketone group. Both are C₆H₁₂O₆.
+chorg | Which of these is not a reducing sugar? | Sucrose | Maltose | Lactose | Glucose | In sucrose, both reducing groups are used up in the bond between glucose and fructose.
+chorg | Which bond joins amino acids in a protein? | Peptide bond | Glycosidic bond | Hydrogen bond | Phosphodiester bond | It is –CO–NH–. Glycosidic bonds join sugars.
+chorg | Which base is found in RNA but not in DNA? | Uracil | Thymine | Adenine | Guanine | DNA has thymine in its place.
+chorg | The number of sigma bonds in ethene, C₂H₄, is | 5 | 6 | 4 | 1 | Four C–H bonds and one C–C sigma bond. The double bond has one more, pi, bond.
+chorg | But-2-ene shows which type of isomerism that but-1-ene does not? | Geometrical | Optical | Metamerism | Tautomerism | Each doubly bonded carbon of but-2-ene has two different groups, so cis and trans forms exist.
+chorg | Which method separates a mixture on the basis of how strongly its parts stick to a solid? | Chromatography | Distillation | Crystallisation | Sublimation | The part that is held more strongly moves more slowly.
+chorg | How are 2-butanol’s two mirror-image forms related? | Enantiomers | Diastereomers | Chain isomers | Tautomers | They cannot be placed on each other and turn polarised light in opposite directions.
+bicell | Which cell part makes most of the ATP? | Mitochondrion | Ribosome | Golgi body | Lysosome | The electron transport chain works on its inner membrane.
+bicell | Which of these is found in a prokaryotic cell? | 70S ribosomes | A true nucleus | Mitochondria | Endoplasmic reticulum | Prokaryotes have 70S ribosomes. Eukaryotic cytoplasm has 80S.
+bicell | The fluid mosaic model of the cell membrane was given by | Singer and Nicolson | Watson and Crick | Schleiden and Schwann | Robert Hooke | In 1972 they described proteins floating in a double layer of lipids.
+bicell | Which organelle is full of digestive enzymes that work in acid? | Lysosome | Peroxisome | Centriole | Vacuole | These hydrolytic enzymes work best at an acidic pH.
+bicell | Where are proteins packed and sent out from the cell? | Golgi apparatus | Nucleolus | Smooth ER | Centrosome | They come from the rough ER, are changed in the Golgi, and leave in vesicles.
+bicell | Ribosomal RNA is made mainly in the | nucleolus | cytoplasm | Golgi body | plasma membrane | A cell that makes many proteins has a larger nucleolus.
+bicell | How are microtubules arranged in a cilium? | 9 + 2 | 9 + 0 | 7 + 2 | 6 + 6 | Nine pairs outside and two in the middle. The basal body, like a centriole, has 9 + 0.
+bicell | A chromosome with its centromere exactly in the middle is called | metacentric | acrocentric | telocentric | sub-metacentric | Its two arms are equal, so it looks like a V in anaphase.
+bicell | Which part of a cell has its own circular DNA? | Chloroplast | Golgi body | Lysosome | Ribosome | Mitochondria have it too. Both also have 70S ribosomes.
+bicell | Which bacteria have no cell wall? | Mycoplasma | Cyanobacteria | Methanogens | Streptococcus | They are the smallest living cells known and can live without oxygen.
+bicell | DNA is copied during which phase of the cell cycle? | S phase | G₁ phase | G₂ phase | M phase | The amount of DNA doubles from 2C to 4C, but the chromosome number does not change.
+bicell | In mitosis, chromosomes line up at the middle of the cell in | metaphase | prophase | anaphase | telophase | This is the best stage to study the shape of chromosomes.
+bicell | Crossing over takes place in which stage of prophase I? | Pachytene | Leptotene | Zygotene | Diakinesis | Pieces are exchanged between non-sister chromatids, with the enzyme recombinase.
+bicell | In which stage do homologous chromosomes separate? | Anaphase I | Anaphase II | Metaphase I | Telophase II | In anaphase II and in mitosis, it is the sister chromatids that separate.
+bicell | A cell with 20 chromosomes divides by meiosis. How many chromosomes are in each daughter cell? | 10 | 20 | 40 | 5 | Meiosis halves the number and gives four cells.
+bicell | Cells that have left the cycle and do not divide are in | G₀ | G₁ | S | G₂ | They are active but divide only when needed. This is called the quiescent stage.
+bicell | Which is the most abundant protein in the animal world? | Collagen | Haemoglobin | Keratin | Insulin | The most abundant protein in the whole biosphere is RuBisCO.
+bicell | An enzyme works by | lowering the activation energy | raising the temperature | changing the equilibrium of the reaction | adding energy to the products | It is not used up and does not shift the equilibrium.
+bicell | A competitive inhibitor | binds to the active site of the enzyme | binds far from the active site | breaks the enzyme into amino acids | raises the Vmax of the enzyme | It looks like the substrate. Malonate, which blocks succinate dehydrogenase, is the usual example.
+bicell | Cellulose is a polymer of | glucose | fructose | amino acids | nucleotides | It is a straight chain of β-glucose. Starch has α-glucose.
+bicell | In DNA, adenine pairs with thymine by how many hydrogen bonds? | 2 | 3 | 1 | 4 | Guanine and cytosine are joined by three.
+bicell | Which of these is a nucleotide? | Adenylic acid | Adenosine | Adenine | Uridine | A nucleotide has a base, a sugar and a phosphate. A nucleoside, such as adenosine, has no phosphate.
+bicell | What kind of structure is the α-helix of a protein? | Secondary | Primary | Tertiary | Quaternary | The primary structure is the order of amino acids. Haemoglobin, with four chains, has a quaternary structure.
+bicell | Which lipid is an important part of cell membranes? | Lecithin | Tristearin | Gingelly oil | Glycerol | It is a phospholipid.
+biplant | Who proposed the five-kingdom classification? | R. H. Whittaker | Carl Linnaeus | Ernst Haeckel | Carl Woese | In 1969 he named Monera, Protista, Fungi, Plantae and Animalia.
+biplant | Two-part names for living things were introduced by | Carl Linnaeus | Charles Darwin | Aristotle | John Ray | The first word is the genus and the second is the species, as in Mangifera indica.
+biplant | Viroids are different from viruses because they | have no protein coat | have DNA only | are larger than bacteria | have a cell wall | A viroid is only a free piece of RNA. The potato spindle tuber disease is caused by one.
+biplant | A lichen is a partnership between a fungus and | an alga | a bacterium that lives in roots | a moss | an insect | Lichens do not grow in polluted air, so they show how clean the air is.
+biplant | Which plants are called the amphibians of the plant kingdom? | Bryophytes | Pteridophytes | Gymnosperms | Algae | Mosses live on land, but need water for the male cells to swim.
+biplant | Which plants have seeds that are not covered by a fruit? | Gymnosperms | Angiosperms | Pteridophytes | Bryophytes | Pinus and Cycas are examples. Their ovules are not inside an ovary.
+biplant | Agar is obtained from | red algae | green algae | brown algae | fungi | Gelidium and Gracilaria give agar, which is used to grow microbes.
+biplant | In which plants is the main plant body a gametophyte? | Mosses | Ferns | Pines | Grasses | In ferns and seed plants, the main plant is the sporophyte.
+biplant | Double fertilisation is found only in | angiosperms | gymnosperms | ferns | mosses | One male gamete joins the egg, and the other joins the two polar nuclei.
+biplant | The primary endosperm nucleus of a flowering plant is | triploid | diploid | haploid | tetraploid | One male nucleus joins two polar nuclei: 1 + 1 + 1.
+biplant | How many cells and nuclei does a typical mature embryo sac have? | 7 cells and 8 nuclei | 8 cells and 7 nuclei | 8 cells and 8 nuclei | 7 cells and 7 nuclei | The large central cell has two polar nuclei.
+biplant | Which layer of the anther feeds the growing pollen grains? | Tapetum | Epidermis | Endothecium | Middle layer | It is the innermost layer, and its cells often have more than one nucleus.
+biplant | Pollen that moves from the anther to the stigma of another flower on the same plant shows | geitonogamy | xenogamy | autogamy | cleistogamy | It looks like cross-pollination, but the genes come from the same plant.
+biplant | Coconut water is | free-nuclear endosperm | cellular endosperm | the embryo | perisperm | The white part around it is the cellular endosperm.
+biplant | Seeds formed without fertilisation show | apomixis | parthenocarpy | polyembryony | syngamy | Some grasses do this. Parthenocarpy means fruit without fertilisation, as in the banana.
+biplant | Which tissue carries water up in a plant? | Xylem | Phloem | Collenchyma | Cambium | Tracheids and vessels do this. Phloem carries food.
+biplant | Annual rings in a tree are made by the | vascular cambium | apical meristem | root cap | epidermis | It makes light, wide wood in spring and dark, narrow wood in autumn.
+biplant | A dicot leaf usually has | net-like veins | parallel veins | no stomata | no midrib | Most monocot leaves, such as grass, have parallel veins.
+biplant | Where do the light reactions of photosynthesis take place? | Thylakoid membranes | Stroma | Outer membrane of the chloroplast | Cytoplasm | The Calvin cycle takes place in the stroma.
+biplant | The oxygen given out in photosynthesis comes from | water | carbon dioxide | glucose | chlorophyll | Water is split near photosystem II. This was shown with heavy oxygen.
+biplant | What is the first stable product of the Calvin cycle in C₃ plants? | 3-PGA | Oxaloacetic acid | Glucose | RuBP | It has three carbons. In C₄ plants the first product is oxaloacetic acid, with four.
+biplant | Which plant has Kranz anatomy? | Maize | Wheat | Rice | Pea | It is a C₄ plant with large bundle sheath cells full of chloroplasts.
+biplant | Glycolysis takes place in the | cytoplasm | mitochondrial matrix | chloroplast | nucleus | One glucose gives two pyruvic acids and a net gain of 2 ATP.
+biplant | Which plant hormone helps fruit to ripen? | Ethylene | Auxin | Gibberellin | Cytokinin | It is a gas. Raw fruits kept with a ripe one ripen sooner.
+biplant | Which hormone closes the stomata when water is short? | Abscisic acid | Auxin | Cytokinin | Gibberellin | It is also called the stress hormone.
+biplant | Cutting off the tip of a shoot makes the plant bushy, because it removes | apical dominance | transpiration pull | photoperiodism | root pressure | The tip makes auxin, which holds back the side buds. Tea growers use this.
+bihum | Which is the largest phylum of animals? | Arthropoda | Mollusca | Chordata | Annelida | Over two-thirds of all named species are arthropods.
+bihum | Which animal has a water vascular system? | Starfish | Octopus | Earthworm | Prawn | It is found only in echinoderms.
+bihum | Which of these is a cartilaginous fish? | Shark | Rohu | Sea horse | Flying fish | Its skeleton is of cartilage and it has no air bladder, so it must keep swimming.
+bihum | Which mammal lays eggs? | Platypus | Kangaroo | Bat | Whale | Ornithorhynchus is the platypus. The kangaroo is a marsupial.
+bihum | The heart of a frog has how many chambers? | 3 | 2 | 4 | 1 | Two atria and one ventricle.
+bihum | How is most of the oxygen carried in blood? | As oxyhaemoglobin | Dissolved in plasma | As bicarbonate | As carbaminohaemoglobin | About 97% goes with haemoglobin and 3% in plasma. Most carbon dioxide goes as bicarbonate.
+bihum | Gases are exchanged in the lungs in the | alveoli | trachea | bronchi | larynx | Their walls are very thin and are covered with capillaries.
+bihum | Where is the breathing rhythm centre of the brain? | Medulla | Cerebrum | Cerebellum | Hypothalamus | The pneumotaxic centre in the pons can adjust it.
+bihum | Which is the pacemaker of the human heart? | SA node | AV node | Bundle of His | Purkinje fibres | It starts 70 to 75 beats each minute in a resting adult.
+bihum | A person of blood group O can give red cells to | all groups | only O | only A and B | only AB | Group O red cells have no A or B antigen. Rh factor must match too.
+bihum | Which blood cells are the most numerous among white cells? | Neutrophils | Eosinophils | Basophils | Monocytes | They are 60 to 65% of the white cells and eat up germs.
+bihum | In an ECG, the QRS complex shows the | contraction of the ventricles beginning | contraction of the atria beginning | rest of the whole heart | closing of the lungs | The P wave is for the atria. The T wave shows the ventricles recovering.
+bihum | The working unit of the kidney is the | nephron | neuron | alveolus | villus | Each kidney has about a million.
+bihum | Where is most of the water taken back in a nephron? | Proximal convoluted tubule | Distal convoluted tubule | Bowman’s capsule | Collecting duct | It takes back 70 to 80% of the water and salts, and nearly all the glucose.
+bihum | Which hormone makes the kidney take back more water? | ADH | Insulin | Thyroxine | Oxytocin | It is also called vasopressin and comes from the posterior pituitary.
+bihum | Human beings get rid of nitrogen mostly as | urea | uric acid | ammonia | creatine | Urea is made in the liver. Birds and insects pass out uric acid.
+bihum | What is the working unit of a muscle fibre? | Sarcomere | Sarcolemma | Myoglobin | Motor plate | It is the part between two Z lines. It gets shorter when the muscle contracts.
+bihum | Which ion starts the contraction of a muscle? | Calcium | Sodium | Chloride | Iodide | It binds to troponin and uncovers the places where myosin can hold actin.
+bihum | How many pairs of ribs does a human being have? | 12 | 10 | 14 | 24 | The first seven pairs join the breastbone directly. The last two pairs are free in front and are called floating ribs.
+bihum | A nerve cell at rest has | more sodium outside and more potassium inside | more potassium outside and more sodium inside | equal ions on both sides | no ions at all | The sodium-potassium pump sends 3 Na⁺ out for every 2 K⁺ it brings in.
+bihum | Which part of the brain keeps balance? | Cerebellum | Medulla | Thalamus | Hypothalamus | The hypothalamus controls body temperature, hunger and thirst.
+bihum | Which gland is called the “emergency gland” as it makes adrenaline? | Adrenal medulla | Thyroid | Pancreas | Pineal | Adrenaline raises the heart rate and blood sugar in danger.
+bihum | Too little insulin causes | diabetes mellitus | goitre | cretinism | acromegaly | Glucose stays in the blood and is lost in the urine.
+bihum | Lack of iodine in food can cause | goitre | rickets | scurvy | night blindness | The thyroid gland swells, because it cannot make enough thyroxine.
+bihum | Which cells of the testis make testosterone? | Leydig cells | Sertoli cells | Spermatogonia | Epididymis cells | Sertoli cells feed the growing sperms.
+bihum | Ovulation is caused by a sudden rise in | LH | progesterone | prolactin | oxytocin | The LH surge comes around the 14th day of a 28-day cycle.
+bihum | Which hormone is tested in a pregnancy test? | hCG | FSH | TSH | Insulin | It is made by the placenta and is found in the urine.
+bihum | Where does fertilisation usually take place in human beings? | Ampulla of the fallopian tube | Uterus | Ovary | Cervix | The embryo reaches the uterus some days later, as a blastocyst.
+bihum | How do copper-releasing IUDs mainly work? | They reduce the movement of sperms | They stop ovulation for a year | They block the vagina | They harden the ovary | Copper ions make sperms less able to move and to fertilise.
+bihum | The antibody found in the first milk of a mother is mainly | IgA | IgE | IgM | IgD | Colostrum protects the newborn. IgE takes part in allergies.
+bigen | In a monohybrid cross between two Tt plants, the ratio of tall to dwarf is | 3 : 1 | 1 : 1 | 1 : 2 : 1 | 9 : 3 : 3 : 1 | The genotype ratio is 1 TT : 2 Tt : 1 tt.
+bigen | Which cross finds out whether a tall plant is TT or Tt? | A cross with a dwarf plant | A cross with a TT plant | A cross with any tall plant | Self-pollination of a dwarf plant | This is the test cross. A Tt plant gives half dwarf.
+bigen | The phenotype ratio in F₂ of a dihybrid cross is | 9 : 3 : 3 : 1 | 3 : 1 | 1 : 1 : 1 : 1 | 1 : 2 : 1 | It shows that the two pairs of factors separate independently.
+bigen | Red and white snapdragons give pink flowers in F₁. This is | incomplete dominance | co-dominance | multiple alleles | linkage | The F₂ ratio is 1 red : 2 pink : 1 white.
+bigen | The AB blood group is an example of | co-dominance | incomplete dominance | sex linkage | mutation | Both the A and the B antigens are made.
+bigen | A man with blood group AB and a woman with group O cannot have a child of group | O | A | B | either A or B | The child gets A or B from the father, and i from the mother.
+bigen | Genes on the same chromosome tend to be inherited together. This is called | linkage | crossing over | mutation | assortment | T. H. Morgan showed it with fruit flies.
+bigen | Colour blindness is seen more in men because the gene is | recessive and on the X chromosome | dominant and on the X chromosome | on the Y chromosome | on an autosome | A man has one X, so a single copy of the gene is enough.
+bigen | A mother carries the gene for haemophilia and the father is normal. What part of their sons may have it? | Half | All | None | One quarter | Each son gets one of the mother’s two X chromosomes.
+bigen | Down’s syndrome is caused by an extra copy of chromosome | 21 | 18 | 13 | X | It is called trisomy 21.
+bigen | A person with Turner’s syndrome has which sex chromosomes? | X only | XXY | XYY | XX | It is written 45, X0. Klinefelter’s syndrome is 47, XXY.
+bigen | Sickle-cell anaemia is caused by a change in | one base pair of a gene | the number of chromosomes | the Y chromosome | many genes together | Glutamic acid is replaced by valine at the sixth place of the beta chain.
+bigen | Who proved that DNA is the genetic material by using viruses with ³²P and ³⁵S? | Hershey and Chase | Watson and Crick | Griffith | Meselson and Stahl | ³²P marks DNA and ³⁵S marks protein. Only ³²P went into the bacteria.
+bigen | What did Meselson and Stahl show? | DNA is copied in a semi-conservative way | DNA is a double helix | Genes lie on chromosomes | RNA can be copied into DNA | Each new DNA has one old and one new strand. They used heavy nitrogen, ¹⁵N.
+bigen | The enzyme that joins the pieces of the lagging strand is | DNA ligase | helicase | DNA polymerase | primase | These pieces are called Okazaki fragments.
+bigen | Making RNA from a DNA template is called | transcription | translation | replication | translocation | Translation is making a protein from mRNA.
+bigen | Which codon starts the making of a protein? | AUG | UAA | UAG | UGA | It also codes for methionine. The other three are stop codons.
+bigen | In the lac operon, which substance switches the genes on? | Lactose | Glucose | Galactosidase | Tryptophan | It joins the repressor, which then lets go of the operator.
+bigen | A part of a gene that codes for protein is called | an exon | an intron | a promoter | an operator | Introns are cut out when the RNA is processed. This is splicing.
+bigen | DNA fingerprinting depends on | repeated DNA that differs between people | the number of chromosomes | blood group genes | the shape of the nucleus | Alec Jeffreys developed it, using VNTRs.
+bigen | Miller’s experiment of 1953 made which substances from simple gases? | Amino acids | Proteins | DNA | Cells | He used CH₄, NH₃, H₂ and water vapour with electric sparks.
+bigen | The wing of a bat and the hand of a man are | homologous organs | analogous organs | vestigial organs | useless organs | They have the same plan of bones but do different work. This shows divergent evolution.
+bigen | The wings of a butterfly and of a bird are examples of | convergent evolution | divergent evolution | the founder effect | gene flow | They do the same work but have different structures. They are analogous.
+bigen | The Hardy-Weinberg law says that allele frequencies in a population | stay the same if nothing disturbs them | always increase | change in every generation | depend on the size of the animals | p² + 2pq + q² = 1. Mutation, selection, migration and drift disturb it.
+bigen | More dark moths were seen in England after factories came. This is an example of | natural selection | artificial selection | genetic drift | inheritance of acquired characters | Dark moths were harder for birds to see on trees covered with soot.
+bigen | Which early human had a brain of about 900 cc and probably ate meat? | Homo erectus | Homo habilis | Australopithecus | Ramapithecus | Homo habilis had 650 to 800 cc. Neanderthals had about 1400 cc.
+bieco | Malaria is caused by | Plasmodium | Entamoeba | Wuchereria | Salmonella | The female Anopheles mosquito carries it. P. falciparum causes the most serious kind.
+bieco | The Widal test is used to find | typhoid | malaria | tuberculosis | AIDS | Typhoid is caused by Salmonella typhi.
+bieco | Which cells does HIV attack most? | Helper T cells | Red blood cells | B cells | Platelets | Their number falls, so the body cannot fight other infections.
+bieco | Protection given by ready-made antibodies, as in an anti-tetanus injection, is | passive immunity | active immunity | innate immunity | auto-immunity | It works at once but does not last long.
+bieco | Which part of the body do T cells mature in? | Thymus | Spleen | Tonsils | Liver | They are made in the bone marrow, like all blood cells.
+bieco | Which microbe changes milk into curd? | Lactobacillus | Saccharomyces | Penicillium | Aspergillus | It also adds vitamin B₁₂.
+bieco | Yeast used to raise bread dough is | Saccharomyces cerevisiae | Penicillium notatum | Lactobacillus | Rhizobium | It gives out carbon dioxide, which makes the dough rise.
+bieco | Cyclosporin A is used to | stop the body from rejecting a new organ | break blood clots | lower cholesterol | kill bacteria | It comes from the fungus Trichoderma polysporum. Statins, from yeast, lower cholesterol.
+bieco | Which gas is the largest part of biogas? | Methane | Hydrogen sulphide | Hydrogen | Oxygen | It is made by methanogens, which live without oxygen.
+bieco | Which enzymes cut DNA at fixed places? | Restriction endonucleases | Ligases | Polymerases | Lipases | EcoRI cuts at GAATTC. Ligases join the pieces.
+bieco | What does PCR do? | It makes many copies of a piece of DNA | It cuts DNA into pieces | It reads a protein | It joins two cells | Each cycle has denaturation, annealing and extension, and uses Taq polymerase.
+bieco | In gel electrophoresis, DNA moves towards the | positive electrode | negative electrode | well where it was loaded | side with more agarose | DNA is negatively charged. The smaller pieces go farther.
+bieco | Bt cotton resists insects because it has a gene from | Bacillus thuringiensis | Agrobacterium tumefaciens | Escherichia coli | a cotton worm | The toxin becomes active in the alkaline gut of the insect.
+bieco | Which bacterium is used to carry new genes into plants? | Agrobacterium tumefaciens | Rhizobium | Nostoc | Clostridium | Its Ti plasmid is made harmless and used as a vector.
+bieco | The first gene therapy, in 1990, was given for a lack of | ADA | insulin | growth hormone | haemoglobin | Adenosine deaminase is needed for the immune system. The patient was a girl of four.
+bieco | In which relation do both species gain? | Mutualism | Commensalism | Parasitism | Competition | Fig trees and their wasps are an example. In commensalism one gains and the other is not affected.
+bieco | A population that grows with unlimited food shows which curve? | J-shaped | S-shaped | Bell-shaped | A straight flat line | With limited food the curve is S-shaped and levels off at the carrying capacity.
+bieco | How much energy passes from one feeding level to the next, on average? | 10% | 1% | 50% | 90% | This is Lindeman’s law. The rest is used in living or lost as heat.
+bieco | The pyramid of energy is | always upright | always inverted | inverted in the sea | inverted in a forest | Some energy is lost as heat at each step, so it can never be inverted.
+bieco | The rate at which plants store energy after their own respiration is called | net primary productivity | gross primary productivity | secondary productivity | standing crop | NPP = GPP − R. This is what the plant-eaters can use.
+bieco | How many biodiversity hotspots of the world cover parts of India, as given by NCERT? | 3 | 1 | 10 | 34 | Western Ghats and Sri Lanka, Indo-Burma, and the Himalaya.
+bieco | Which is an example of ex situ conservation? | A seed bank | A national park | A biosphere reserve | A sacred grove | Ex situ means away from the natural home. Zoos and botanical gardens are others.
+bieco | The dodo and the thylacine are examples of | species that have died out | species brought from other countries | keystone species | domestic animals | The dodo lived in Mauritius. The thylacine lived in Australia.
+bieco | Which step breaks dead matter into smaller pieces? | Fragmentation | Leaching | Humification | Mineralisation | Earthworms do this. The other steps of decomposition follow.
+bieco | Why did the Nile perch, put into Lake Victoria, become a problem? | It led to the loss of over 200 kinds of cichlid fish | It could not live there | It made the lake dry | It brought malaria | It is a well-known case of an alien species doing harm.
+bieco | Which of these drugs comes from the poppy plant? | Morphine | Cocaine | Nicotine | Marijuana | It is a strong pain-killer and also causes addiction. Cocaine comes from the coca plant.
