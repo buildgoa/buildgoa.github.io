@@ -70,10 +70,10 @@
   var pr = get('vv2-prac'), id = get('vv2-exam') || pr && pr.plan && pr.plan.x; if (!id) return;
   load().then(function (J) {
     var x = J.x.filter(function (z) { return z.i === id; })[0]; if (!x || document.activeElement === Q || Q.value) return;
-    var b = next(x), h = document.getElementById('dxT'), ch = box.querySelector('.dch'), SL = box.querySelector('.dst'), my = document.createElement('div'), row = document.createElement('p'); h.innerHTML = '<a href="exams/">Your exam</a>';
+    var b = next(x), h = document.getElementById('dxT'), ch = box.querySelector('.dch'), SL = box.querySelector('.dst'), SU = box.querySelector('.dsum'), my = document.createElement('div'), row = document.createElement('p'); h.innerHTML = '<a href="exams/">Your exam</a>';
     my.className = 'dmy'; my.innerHTML = '<b>' + esc(short(x.n)) + '</b><span>' + (b ? when(b) : 'New dates are not out yet') + '</span>';
     row.className = 'dch dgr'; row.innerHTML = '<a class="btn dgo" href="exams/">Continue</a><button type="button" class="dalt">Another exam</button>';
-    F.hidden = ch.hidden = SL.hidden = true; box.insertBefore(my, F); box.insertBefore(row, F);
-    row.querySelector('button').onclick = function () { my.remove(); row.remove(); h.innerHTML = '<a href="exams/">Preparing for an exam?</a>'; F.hidden = ch.hidden = SL.hidden = false; Q.focus(); };
+    F.hidden = ch.hidden = SL.hidden = SU.hidden = true; box.insertBefore(my, F); box.insertBefore(row, F);
+    row.querySelector('button').onclick = function () { my.remove(); row.remove(); h.innerHTML = '<a href="exams/">Entrance and competitive exams</a>'; F.hidden = ch.hidden = SL.hidden = SU.hidden = false; Q.focus(); };
   }).catch(function () {});
 })();

@@ -313,7 +313,7 @@ function route(){const h=location.hash.slice(1);
  if(!gt.hidden)gClose(true);
  if(h==='direct'){if(!st.name||st.saved){st=Object.assign(fresh(),{mode:'direct'});save();render()}try{history.replaceState(null,'','#pariksha')}catch(e){}show('pariksha',true);return}
  if(h==='learn-panchang'){openPj();return}
- if(h==='panchang-calendar'){openPjM();return}
+ if(h==='panchang-calendar'){openPjM(0);return}
  if(h==='panchang-reminders'){pjM.toRem=1;openPjM();return}
  if(h.startsWith('learn-')&&S[h.slice(6).split('-')[0]]){openReader(h.slice(6));return}
  if(!rd.hidden){rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs()}
@@ -1184,7 +1184,7 @@ function pjMDraw(L,ty,tm,td){const {y,m,days}=pjM,n=days.length-2,first=new Date
  const ks=[];for(let d=1;d<=n;d++)days[d].k.forEach(([c,t])=>{let sp=null;if(c==='pur'||c==='ama'||c==='eka'){const sub=days.slice(Math.max(0,d-1),d+2);sp=pjSpan(sub,days[d].o.tithi[0].i)}ks.push({d,c,t,sp})});
  const wd=d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(Date.UTC(y,m-1,d)).getUTCDay()];
  const shareTxt=`📅 ${MON[m-1]} ${y}: key days (${L.name})\n`+ks.filter(z=>/pur|ama|eka|fes/.test(z.c)).map(z=>`${z.t.replace('Shukla ','').replace('Krishna ','')}: ${wd(z.d)} ${z.d} ${MON[m-1].slice(0,3)}`).join('\n')+'\n\nFull month panchang calendar, free on Vidyavana:';
- const sel=pjM.sel&&days[pjM.sel].o?pjRender(days[pjM.sel].o,L,y,m,pjM.sel,'📅 Panchang for this day'):'<p class="note">Tap any date to see its full panchang.</p>';
+ const sel=pjM.sel&&days[pjM.sel].o?pjRender(days[pjM.sel].o,L,y,m,pjM.sel,y===ty&&m===tm&&pjM.sel===td?'📅 Today’s panchang':'📅 Panchang for this day'):'<p class="note">Tap any date to see its full panchang.</p>';
  rdBody.innerHTML=`<div class="pjm">
   <div class="pjmh"><button type="button" class="ghost" id="pjPrev" aria-label="Previous month">◀</button><div><h2>${MON[m-1]} ${y}</h2><p class="note">${esc(masas)} · ${esc(L.name)}</p></div><button type="button" class="ghost" id="pjNext" aria-label="Next month">▶</button></div>
   <div class="pjg" role="grid">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<span class="pjw">${w}</span>`).join('')}${cells}</div>
@@ -1480,9 +1480,11 @@ function renderWall(d){const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k];
  document.getElementById('wG').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.google?VV_ACCOUNT.google():window.VV_ACCOUNT&&VV_ACCOUNT.open();
  document.getElementById('wO').onclick=()=>window.VV_ACCOUNT&&VV_ACCOUNT.open()}
 function wirePath(){rdBody.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go('learn-'+b.dataset.go))}
-function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj';window.VV_HUSH();rdBody.querySelectorAll('.lvbox iframe').forEach(f=>f.remove());rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
+function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj',wasM=rdId==='pjm';window.VV_HUSH();rdBody.querySelectorAll('.lvbox iframe').forEach(f=>f.remove());rd.hidden=true;document.body.style.overflow='';rdId=null;drawSubs();
+ if(location.hash.startsWith('#panchang-')){try{history.replaceState(null,'','#top')}catch(e){}} // so that the same button works again
  if(location.hash.startsWith('#learn-')){try{history.replaceState(null,'',wasPj?'#aaj':'#subjects')}catch(e){}}
  if(wasPj){show('aaj');const c=document.querySelector('#aajP #pjCard')||document.getElementById('shishya');c.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});return}
+ if(wasM){if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});return} // back to the same place on the page
  const el=document.getElementById('subjects');el.scrollIntoView({block:'start'});if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 document.getElementById('rdClose').onclick=closeReader;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
@@ -1559,7 +1561,7 @@ addEventListener('hashchange',tbSync);tbSync();
   const ft=dt=>{if(!dt)return '—';const x=new Date(Math.round((dt.getTime()+tz*3600e3)/60000)*60000);let h=x.getUTCHours();const mi=String(x.getUTCMinutes()).padStart(2,'0'),ap=h<12?'AM':'PM';h=h%12||12;return h+':'+mi+' '+ap};
   const t=o.tithi[0].name,tn=t.en==='Purnima'||t.en==='Amavasya'?t.en:t.paksha+' '+t.en,nk=o.nakshatra[0],yg=o.yoga[0],te=o.tithi[0].end,nr=o.nextRise.getTime();
   const till=x=>!x.end||x.end.getTime()>=nr?'all day':'till '+ft(x.end);
-  return `<div class="as apj" role="group" aria-roledescription="slide" aria-label="Today’s panchang, ${pjA.date}: ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjdate">${pjA.date}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="apjcta"><button type="button" class="apjb" data-pj="card">Full panchang →</button><button type="button" class="apjb apjl" data-pj="learn">📖 Learn to read it</button></span></span></div>`}
+  return `<div class="as apj" role="group" aria-roledescription="slide" aria-label="Today’s panchang, ${pjA.date}: ${esc(tn)}, ${esc(nk.name.en)} nakshatra"><span class="apjsky" aria-hidden="true"></span>${moonSVG(pjA.e)}<span class="ain"><span class="akick">📅 Today’s panchang · ${esc(L.name)}</span><span class="apjdate">${pjA.date}</span><span class="apjday"><span class="dv">${o.vara.dv}</span> · ${o.masa.adhika?'Adhika ':''}${esc(o.masa.en)}</span><span class="atitle"><b>${esc(tn)} <span class="dv">${t.dv}</span></b>${till(o.tithi[0])}</span><span class="apjrows"><span>Nakshatra<b>${esc(nk.name.en)}</b>${till(nk)}</span><span>Yoga<b>${esc(yg.name.en)}</b>${till(yg)}</span></span><span class="apjsun"><span>🌅 ${ft(o.rise)}</span><span>🌇 ${ft(o.set)}</span></span><span class="apjcta"><button type="button" class="apjb" data-pj="card">Month and today →</button><button type="button" class="apjb apjl" data-pj="learn">📖 Learn to read it</button></span></span></div>`}
  const all=()=>[...box.querySelectorAll('.as')];
  function warm(j){const s=all()[j];if(s)s.querySelectorAll('img[data-src]').forEach(m=>{m.src=m.dataset.src;m.removeAttribute('data-src');m.onerror=()=>{const p=m.closest('.apost');if(p)p.classList.add('nopic');m.remove()}})}
  function showI(j,focus){const a=all();n=a.length;i=(j+n)%n;
@@ -1576,8 +1578,9 @@ addEventListener('hashchange',tbSync);tbSync();
    if(location.hash==='#aaj'){go('aaj');jump()}else{addEventListener('hashchange',jump,{once:true});go('aaj')}});
   box.querySelectorAll('[data-pj]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();stop();vvStat(b.dataset.pj==='learn'?'sl-learn':'sl-pj');
    if(b.dataset.pj==='learn'){go('learn-panchang');return}
-   const j=()=>setTimeout(()=>{const c=document.querySelector('#aajP #pjCard');if(c)c.scrollIntoView({block:'start',behavior:'instant'})},60);
-   if(location.hash==='#aaj'){go('aaj');j()}else{addEventListener('hashchange',j,{once:true});go('aaj')}});
+   go('panchang-calendar')});
+  // a tap anywhere on the panchang slide opens the month, with today's details below it
+  box.querySelectorAll('.apj').forEach(d=>d.onclick=e=>{if(e.target.closest('button,a')||!d.classList.contains('on'))return;stop();vvStat('sl-pj');go('panchang-calendar')});
   W.classList.add('live');showI(i>=a.length?0:i);tick();addPanch()}
  // the panchang slide: engine loads after the page is idle, then the slide is slipped in second
  function addPanch(){const L=pjLoc(),[y,m,d]=pjToday(L),key=[y,m,d,L.lat,L.lon].join('|');if(pjKey===key)return;pjKey=key;
@@ -2185,7 +2188,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  window.VV_PLUS=async()=>{await openWith();if(!cloudMode)return;await plusLoad(true);plusView()};
  window.VV_VIDYA={open:openWith};
  // the floating button is not needed while the home-page Ask box is on screen
- if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('askinview',seen.size>0)});document.querySelectorAll('.heroask').forEach(f=>io.observe(f))}
+ if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('askinview',seen.size>0)});document.querySelectorAll('.heroask,.doors').forEach(f=>io.observe(f))}
  document.querySelectorAll('[data-vidya-only]').forEach(e=>e.hidden=false);
  document.querySelectorAll('[data-vidya-open]').forEach(b=>b.addEventListener('click',()=>openWith()));
  document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>openWith({text:b.dataset.vq,mode:b.dataset.vm,send:b.dataset.vq!=='📷'})));
@@ -2207,7 +2210,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=130;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=131;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
