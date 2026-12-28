@@ -19,7 +19,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   // pages, code and lessons: internet first, the kept copy when offline (and, for exams, when the signal is weak)
-  const exam = EXAM.test(u.pathname), net = fetch(r).then(res => { store(r, res); return res; });
+  // code is always checked with the server first: a browser may otherwise hold an old script for hours beside a new page
+  const code = /\.(js|css|json|webmanifest)$/i.test(u.pathname) && r.mode !== 'navigate';
+  const exam = EXAM.test(u.pathname), net = fetch(r, code ? { cache: 'no-cache' } : undefined).then(res => { store(r, res); return res; });
   e.waitUntil(net.catch(() => {}));
   e.respondWith((async () => {
     try {
