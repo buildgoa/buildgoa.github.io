@@ -1957,6 +1957,30 @@ Section 3 | भाग 3 | विभाग 3
 Mathematics (MA) | गणित (MA) | गणित (MA)
 Physics (PH) | भौतिकी (PH) | भौतिकशास्त्र (PH)
 Chemistry (CY) | रसायन (CY) | रसायनशास्त्र (CY)
+Questions with several right answers | कई सही उत्तर वाले प्रश्न | अनेक बरोबर उत्तरांचे प्रश्न
+Several right answers: physics | कई सही उत्तर: भौतिकी | अनेक बरोबर उत्तरे: भौतिकशास्त्र
+Several right answers: chemistry | कई सही उत्तर: रसायन | अनेक बरोबर उत्तरे: रसायनशास्त्र
+Several right answers: maths | कई सही उत्तर: गणित | अनेक बरोबर उत्तरे: गणित
+Several right answers: university maths | कई सही उत्तर: विश्वविद्यालय का गणित | अनेक बरोबर उत्तरे: विद्यापीठ पातळीचे गणित
+Several right answers: design | कई सही उत्तर: डिज़ाइन | अनेक बरोबर उत्तरे: डिझाइन
+Physics: one answer | भौतिकी: एक उत्तर | भौतिकशास्त्र: एक उत्तर
+Physics: several answers | भौतिकी: कई उत्तर | भौतिकशास्त्र: अनेक उत्तरे
+Physics: numbers | भौतिकी: संख्या | भौतिकशास्त्र: संख्या
+Chemistry: one answer | रसायन: एक उत्तर | रसायनशास्त्र: एक उत्तर
+Chemistry: several answers | रसायन: कई उत्तर | रसायनशास्त्र: अनेक उत्तरे
+Chemistry: numbers | रसायन: संख्या | रसायनशास्त्र: संख्या
+Maths: one answer | गणित: एक उत्तर | गणित: एक उत्तर
+Maths: several answers | गणित: कई उत्तर | गणित: अनेक उत्तरे
+Maths: numbers | गणित: संख्या | गणित: संख्या
+Several answers | कई उत्तर | अनेक उत्तरे
+One answer | एक उत्तर | एक उत्तर
+Check my answer | मेरा उत्तर जाँचें | माझे उत्तर तपासा
+Right answers: | सही उत्तर: | बरोबर उत्तरे:
+You typed | आपने लिखा: | तुम्ही लिहिले:
+✗ Not right | ✗ सही नहीं | ✗ बरोबर नाही
+Partly right: some are missing | आंशिक रूप से सही: कुछ छूट गए | अंशतः बरोबर: काही राहिले
+You chose | आपने चुना: | तुम्ही निवडले:
+Right answer: | सही उत्तर: | बरोबर उत्तर:
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2321,6 +2345,24 @@ m प्रत्येक घडी थरांची संख्या द�
 = In a row of a cube’s net, faces two apart are opposite.
 h घन के जाल की पंक्ति में दो स्थान दूर वाले फलक आमने-सामने होते हैं।
 m घनाच्या जाळीच्या ओळीत दोन जागा दूर असलेले पृष्ठभाग समोरासमोर येतात.
+= Test every statement by itself. Do not stop at the first right one.
+h हर कथन को अलग से जाँचें। एक सही मिलते ही न रुकें।
+m प्रत्येक विधान स्वतंत्रपणे तपासा. एक बरोबर सापडले की थांबू नका.
+= A wrong choice can cost you all the marks, so leave out what you cannot check.
+h एक ग़लत विकल्प से सारे अंक जा सकते हैं, इसलिए जिसे जाँच न सकें उसे छोड़ दें।
+m एका चुकीच्या पर्यायाने सर्व गुण जाऊ शकतात, म्हणून जे तपासता येत नाही ते सोडा.
+= Try to break a statement with a small number.
+h किसी छोटी संख्या से कथन को ग़लत साबित करने की कोशिश करें।
+m लहान संख्या वापरून विधान चुकीचे ठरवायचा प्रयत्न करा.
+= “Certainly true” means true in every such case.
+h “निश्चित रूप से सत्य” का अर्थ है ऐसी हर स्थिति में सत्य।
+m “निश्चितपणे सत्य” म्हणजे अशा प्रत्येक स्थितीत सत्य.
+= One counterexample is enough to throw out a statement.
+h किसी कथन को ग़लत ठहराने के लिए एक ही प्रत्युदाहरण काफ़ी है।
+m विधान चुकीचे ठरवायला एकच प्रतिउदाहरण पुरेसे आहे.
+= For series, check first whether the terms go to 0.
+h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
+m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
 = Read the passage
 h गद्यांश पढ़ें
@@ -3288,3 +3330,39 @@ m खऱ्या पेपरमध्ये असे पाच विभा�
 = In the real paper, the first part needs a number typed in and the second can have more than one right choice. Here every question has one right choice out of four. Part B, the drawing test, is not here.
 h असली पेपर के शुरू के भाग में संख्या टाइप करनी होती है और उसके बाद वाले भाग में एक से ज़्यादा विकल्प सही हो सकते हैं। यहाँ हर प्रश्न के चार में से एक ही विकल्प सही है। भाग B, यानी ड्रॉइंग की परीक्षा, यहाँ नहीं है।
 m खऱ्या पेपरच्या सुरुवातीच्या विभागात संख्या टाइप करायची असते आणि त्यानंतरच्या विभागात एकापेक्षा जास्त पर्याय बरोबर असू शकतात. इथे प्रत्येक प्रश्नाला चारांपैकी एकच पर्याय बरोबर आहे. भाग B, म्हणजे चित्रकलेची चाचणी, इथे नाही.
+= Type a number. Up to 2 decimal places.
+h संख्या लिखें। दशमलव के बाद ज़्यादा से ज़्यादा 2 अंक।
+m संख्या लिहा. दशांश चिन्हानंतर जास्तीत जास्त 2 अंक.
+= Choose every right answer. There can be one, two, three or four.
+h सभी सही उत्तर चुनें। वे एक, दो, तीन या चार हो सकते हैं।
+m सर्व बरोबर उत्तरे निवडा. ती एक, दोन, तीन किंवा चार असू शकतात.
+= 10 questions, type the answer
+h 10 प्रश्न, उत्तर लिखें
+m 10 प्रश्न, उत्तर लिहा
+= Several answers: choose some of the right ones and no wrong one, and you get 1 mark for each.
+h कई उत्तर वाले प्रश्न: कुछ सही विकल्प चुनें और कोई ग़लत न चुनें, तो हर सही विकल्प पर 1 अंक मिलता है।
+m अनेक उत्तरांचे प्रश्न: काही बरोबर पर्याय निवडले आणि एकही चुकीचा नाही, तर प्रत्येकाला 1 गुण मिळतो.
+= Typed answers: no marks are cut.
+h लिखे गए उत्तर: अंक नहीं कटते।
+m लिहिलेली उत्तरे: गुण कापत नाहीत.
+= As in the real paper, 20 questions in each subject have four choices, and in the last 5 you type a number.
+h असली पेपर की तरह हर विषय में 20 प्रश्नों के चार विकल्प हैं, और आख़िरी 5 में संख्या लिखनी है।
+m खऱ्या पेपरप्रमाणे प्रत्येक विषयात 20 प्रश्नांना चार पर्याय आहेत, आणि शेवटच्या 5 मध्ये संख्या लिहायची आहे.
+= JEE Advanced changes its pattern every year and has two papers on the same day. This paper has its three main kinds of questions. Matching lists are not here, and the real problems are harder and longer.
+h JEE Advanced का पैटर्न हर साल बदलता है और एक ही दिन दो पेपर होते हैं। इस पेपर में उसके तीन मुख्य तरह के प्रश्न हैं। मिलान वाली सूचियाँ यहाँ नहीं हैं, और असली सवाल ज़्यादा कठिन और लंबे होते हैं।
+m JEE Advanced चा पॅटर्न दरवर्षी बदलतो आणि एकाच दिवशी दोन पेपर असतात. या पेपरमध्ये त्यातले तीन मुख्य प्रकारचे प्रश्न आहेत. जोड्या लावा इथे नाही, आणि खरी उदाहरणे जास्त कठीण आणि लांब असतात.
+= In the real exam each section is locked to 40 minutes. Here you have one clock, so try to keep to 40 minutes a section. Some answers are typed in, and no marks are cut for those.
+h असली परीक्षा में हर भाग 40 मिनट में बंद हो जाता है। यहाँ एक ही घड़ी है, इसलिए हर भाग में 40 मिनट का ही समय रखें। कुछ उत्तर लिखने होते हैं, और उनमें अंक नहीं कटते।
+m खऱ्या परीक्षेत प्रत्येक विभागाला 40 मिनिटे ठरलेली असतात. इथे एकच घड्याळ आहे, म्हणून प्रत्येक विभागाला 40 मिनिटेच द्या. काही उत्तरे लिहायची असतात, आणि त्यांना गुण कापत नाहीत.
+= In the real exam each section is locked to 40 minutes. The 15 short answers are typed in, and no marks are cut for them.
+h असली परीक्षा में हर भाग 40 मिनट में बंद हो जाता है। 15 छोटे उत्तर लिखने होते हैं, और उनमें अंक नहीं कटते।
+m खऱ्या परीक्षेत प्रत्येक विभागाला 40 मिनिटे ठरलेली असतात. 15 छोटी उत्तरे लिहायची असतात, आणि त्यांना गुण कापत नाहीत.
+= As in the real paper, Section B can have more than one right choice and you must find all of them. In Section C you type a number. The real paper is harder.
+h असली पेपर की तरह भाग B में एक से ज़्यादा विकल्प सही हो सकते हैं और आपको सभी खोजने हैं। भाग C में संख्या लिखनी है। असली पेपर ज़्यादा कठिन है।
+m खऱ्या पेपरप्रमाणे विभाग B मध्ये एकापेक्षा जास्त पर्याय बरोबर असू शकतात आणि ते सर्व शोधायचे आहेत. विभाग C मध्ये संख्या लिहायची आहे. खरा पेपर जास्त कठीण असतो.
+= Part B, the drawing test, is not here.
+h भाग B, यानी ड्रॉइंग की परीक्षा, यहाँ नहीं है।
+m भाग B, म्हणजे चित्रकलेची चाचणी, इथे नाही.
+= {n} partly right
+h {1} आंशिक सही
+m {1} अंशतः बरोबर

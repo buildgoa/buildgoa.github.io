@@ -30,7 +30,7 @@
     }
     // one question from VVGen.make(), in this language
     function q(z) {
-      if (!z) return z; if (z.id.slice(0, 2) === 'c:') return G.make(z.id, P.lang); var o = {}; for (var k in z) o[k] = z[k];
+      if (!z) return z; if (z.id.slice(0, 2) === 'n:') { var t = q(G.make(z.id.slice(2))); if (t.q === G.make(z.id.slice(2)).q) return z; var u = {}; for (var j in t) u[j] = t[j]; u.id = z.id; u.nat = z.nat; return u; } if (z.id.slice(0, 2) === 'c:') return G.make(z.id, P.lang); var o = {}; for (var k in z) o[k] = z[k];
       if (z.id[0] === 'b') { var i = +z.id.slice(2), b = P.bank && P.bank[i], src = G.src(i); if (!b) return z; if (typeof b === 'string') { o.s = [b]; return o; } o.q = b[0]; o.o = z.o.map(function (t) { return b[1 + src.o.indexOf(t)]; }); o.s = [b[5]]; return o; }
       if (z.topic === 'relations') { var r = P.rel[z.meta.r], fill = function (s) { return s.replace(/\{(\w)\}/g, function (_, c) { return z.meta.l['abcd'.indexOf(c)]; }); }, all = [r[2]].concat(r[3]); o.q = fill(r[0]) + '<br>' + fill(r[1]); o.o = z.o.map(function (t) { return all[z.meta.o.indexOf(t)]; }); o.s = [fill(r[4]), tr('Answer: <b>#</b>. Drawing a small family tree makes these quick.', 'q').replace('#', r[2])]; return o; }
       o.q = tr(z.q, 'q'); o.o = z.o.map(function (t) { return z.sec === 'sci' && / (m|cm|s)$/.test(t) ? t : tr(t, 'q'); }); /* science papers keep m, cm and s in every language */ o.s = z.s.map(function (t) { return tr(t, 'q'); }); return o;

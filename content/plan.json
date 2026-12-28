@@ -15,15 +15,15 @@
   },
   "jm": {
    "k": "jmm",
-   "t": "jamm*5 jmat*2 hmcalc*2 hmalg hmcoord"
+   "t": "jamm*5 jmat*2 hmcalc*2 hmalg hmcoord msmath msjam*2"
   },
   "jp": {
    "k": "jmp",
-   "t": "jamp*3 jamn*3 jphy*2 jfig npheat npelec npmod"
+   "t": "jamp*3 jamn*3 jphy*2 jfig npheat npelec npmod msphy*2"
   },
   "jc": {
    "k": "jmc",
-   "t": "jamc*3 jamk*3 jche*2 chphy chino chorg nchem"
+   "t": "jamc*3 jamk*3 jche*2 chphy chino chorg nchem mschem*2"
   }
  },
  "gaps": {
@@ -203,9 +203,9 @@
    "खूप लांब उदाहरणे आणि मुलाखत"
   ],
   "jamr": [
-   "Biotechnology, Geology, Economics and Statistics papers, and questions with more than one right choice",
-   "बायोटेक्नोलॉजी, भूविज्ञान, अर्थशास्त्र और सांख्यिकी के पेपर, और एक से ज़्यादा सही विकल्प वाले प्रश्न",
-   "बायोटेक्नॉलॉजी, भूविज्ञान, अर्थशास्त्र आणि संख्याशास्त्राचे पेपर, आणि एकापेक्षा जास्त योग्य पर्यायांचे प्रश्न"
+   "Biotechnology, Geology, Economics and Statistics papers",
+   "बायोटेक्नोलॉजी, भूविज्ञान, अर्थशास्त्र और सांख्यिकी के पेपर",
+   "बायोटेक्नॉलॉजी, भूविज्ञान, अर्थशास्त्र आणि संख्याशास्त्राचे पेपर"
   ],
   "cupgs": [
    "the subject papers of other courses: this is the General Paper for MBA and similar courses",
@@ -221,6 +221,11 @@
    "drawing and the hand-made parts of the exam",
    "ड्रॉइंग और हाथ से बनाने वाले भाग",
    "चित्रकला आणि हाताने बनवायचे भाग"
+  ],
+  "advm": [
+   "matching lists and long paragraph questions",
+   "मिलान वाली सूचियाँ और लंबे अनुच्छेद वाले प्रश्न",
+   "जोड्या लावा आणि लांब परिच्छेदांचे प्रश्न"
   ]
  },
  "exams": {
@@ -433,8 +438,9 @@
    "g": "sciall scideep"
   },
   "jee-advanced": {
-   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
-   "g": "sciall scideep"
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2 msphy*2 mschem*2 msmath*3",
+   "g": "sciall scideep advm",
+   "k": "jadv"
   },
   "neet-ug": {
    "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2 jfig*2",
@@ -536,7 +542,7 @@
    "g": "npgs"
   },
   "uceed-ceed": {
-   "t": "vizfig*4 absfig*3 dsgn*3 series odd",
+   "t": "vizfig*4 absfig*3 dsgn*3 series odd msdsgn*2",
    "k": "ucd",
    "g": "draw2"
   }

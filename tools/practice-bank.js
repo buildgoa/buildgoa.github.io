@@ -3,7 +3,9 @@ const fs = require('fs'), dir = __dirname + '/../'; let sec = ''; const out = []
 fs.readFileSync(dir + 'content/practice-bank.txt', 'utf8').split('\n').forEach((l, i) => {
   l = l.trim(); if (!l || l[0] === '#') return; if (l[0] === '@') { sec = l.slice(1); return; }
   const p = l.split('|').map(s => s.trim()); if (p.length !== 7 || p.some(s => !s)) throw new Error('line ' + (i + 1) + ': needs 7 parts: ' + l.slice(0, 80));
-  const [t, ps] = p[0].split(':'), z = { s: sec, t, q: p[1], o: p.slice(2, 6), e: p[6] }; if (ps) z.p = ps; out.push(z);
+  const [t, ps] = p[0].split(':'), z = { s: sec, t, q: p[1], o: p.slice(2, 6), e: p[6] }; if (ps) z.p = ps;
+  if (sec === 'multi') { const R = z.o.filter(o => o[0] === '+'), W = z.o.filter(o => o[0] !== '+'); if (!R.length) throw new Error('line ' + (i + 1) + ': mark the right answers with +'); z.o = R.map(o => o.slice(1).trim()).concat(W); z.r = R.length; }
+  out.push(z);
 });
 fs.writeFileSync(dir + 'data/practice-bank.json', JSON.stringify(out));
 // content/passages.txt -> data/passages.json
