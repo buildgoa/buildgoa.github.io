@@ -1,9 +1,9 @@
 {
- "name": "Vina, the Vidyavana AI",
- "short_name": "Vina",
- "description": "Free AI for studies, exams, teachers and daily work.",
- "id": "/vina/",
- "start_url": "/vina/",
+ "name": "Vina AI by Vidyavana",
+ "short_name": "Vina AI",
+ "description": "An advanced AI for studies, exams, teaching and daily work.",
+ "id": "/vina-ai/",
+ "start_url": "/vina-ai/",
  "scope": "/",
  "display": "standalone",
  "background_color": "#0f2a22",
@@ -15,25 +15,25 @@
  ],
  "icons": [
   {
-   "src": "/img/vina-any-192.png?v=3",
+   "src": "/img/vina-any-192.png?v=4",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "/img/vina-maskable-192.png?v=3",
+   "src": "/img/vina-maskable-192.png?v=4",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "maskable"
   },
   {
-   "src": "/img/vina-any-512.png?v=3",
+   "src": "/img/vina-any-512.png?v=4",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "/img/vina-maskable-512.png?v=3",
+   "src": "/img/vina-maskable-512.png?v=4",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

@@ -217,7 +217,7 @@
   function askVina(q, j) { // carries the question to Vina on the home page, in the same tab
     var tx = function (h) { var d = document.createElement('div'); d.innerHTML = String(h).replace(/<br\s*\/?>/g, '\n'); return d.textContent.trim(); }, say = function (a) { return blank(a) ? 'I did not know' : q.nat != null ? String(a) : [].concat(a).map(function (z) { return 'ABCD'[z] + '. ' + tx(q.o[z]); }).join(', '); };
     var app_ = app.querySelector('.pqt'), t = 'I am practising for an exam and got this question wrong. ' + (LANG === 'en' ? '' : 'Reply in ' + (LANG === 'hi' ? 'Hindi' : 'Marathi') + '. ') + 'Explain simply why my answer is wrong and how to get the right one.\n\nQuestion: ' + (app_ ? app_.textContent.trim() : tx(q.q)) + (q.nat != null ? '' : '\n' + q.o.map(function (o, z) { return 'ABCD'[z] + '. ' + tx(o); }).join('\n')) + '\n\nMy answer: ' + say(j) + '\nRight answer: ' + (q.nat != null ? tx(q.o[q.a]) : say(q.r || q.a));
-    try { sessionStorage.setItem('vv2-vm-pend', JSON.stringify({ text: t.slice(0, 3900), send: true })); localStorage.setItem('vv2-vm-mode', 'learn'); localStorage.setItem('vv2-vm-picked', '1'); } catch (e) {} location.href = '/#vina';
+    try { sessionStorage.setItem('vv2-vm-pend', JSON.stringify({ text: t.slice(0, 3900), send: true })); localStorage.setItem('vv2-vm-mode', 'learn'); localStorage.setItem('vv2-vm-picked', '1'); } catch (e) {} location.href = '/vina-ai/';
   }
   function blank(a) { return a == null || a === -1 || a === '' || Array.isArray(a) && !a.length; }
   function typed(a) { return String(a).trim() ? +String(a).replace(/,/g, '').replace('−', '-') : NaN; }

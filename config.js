@@ -13,7 +13,7 @@ window.VV_CONFIG = {
   appCheckKey: '6LfDEk0uAAAAAHhbCCRa-e5gGbICTxqOfiBeWZsQ',   // public reCAPTCHA (Fraud Defense) site key for Firebase App Check; safe to publish
   push: true,                             // phone reminders (key days, riddle). Turn on (true) once the Worker with the /push routes and its cron triggers is deployed
   plus: false,                            // Vina Plus upgrade screen. Turn on (true) only after Razorpay KYC is approved and the Worker has its keys and prices (see worker/SETUP-PLUS.md)
-  ai: { name: 'Vina', url: 'https://vidya.vidyavana.workers.dev/' },  // Vina, the Vidyavana AI helper: the Cloudflare Worker address goes here once it is set up (empty = hidden)
+  ai: { name: 'Vina', url: 'https://vidya.vidyavana.workers.dev/' },  // Vina AI: the Cloudflare Worker address goes here once it is set up (empty = hidden)
   firebase: {                             // paste the firebaseConfig values from the Firebase console
     apiKey: 'AIzaSyBp6zANTQgT7q_xCGbzeuLk1c0tU9dhHsM',
     authDomain: 'vidyavana-26f8e.firebaseapp.com',

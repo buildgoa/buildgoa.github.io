@@ -24,7 +24,7 @@ export function merge(L, C, base) { // L: this phone, C: the account, base: the 
 }
 
 /* ---------- account ---------- */
-const need = () => window.VV_CONFIG ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/config.js?v=28'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const need = () => window.VV_CONFIG ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/config.js?v=29'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 export function boot() {
   return ready || (ready = (async () => {
     await need(); const C = window.VV_CONFIG, [a, au, f, ac] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js'), C.appCheckKey ? import(B + 'firebase-app-check.js').catch(() => null) : null]);

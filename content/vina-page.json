@@ -1,11 +1,11 @@
 {
  "en": {
   "home": "Home",
-  "title": "Vina, the Vidyavana AI: what she can do and what is free",
-  "desc": "Vina is a free AI helper for homework, letters, question papers and everyday questions, in English, Hindi, Marathi and Konkani. See the three kinds of answers and the free limits.",
-  "h1": "What Vina can do, and what is free",
-  "lead": "Vina is the Vidyavana AI. Ask her in your own words, in your own language.",
-  "ask": "Ask Vina",
+  "title": "Vina AI: what she can do and what is free",
+  "desc": "Vina is an advanced AI that reasons step by step, reads photos and PDFs, draws, makes maps and searches the web, in English, Hindi, Marathi and Konkani. See the three kinds of answers and the free limits.",
+  "h1": "What Vina AI can do, and what is free",
+  "lead": "Vina is an advanced AI, made for India by Vidyavana. She reasons through hard problems step by step. Ask in your own words, in your own language.",
+  "ask": "Open Vina AI",
   "can": "What you can ask",
   "cans": [
    "Homework in every subject, even from a photo of the page",
@@ -72,11 +72,11 @@
  },
  "hi": {
   "home": "मुखपृष्ठ",
-  "title": "विना, विद्यावन की AI: क्या कर सकती है और क्या मुफ़्त है",
-  "desc": "विना एक मुफ़्त AI सहायक है: होमवर्क, पत्र, प्रश्नपत्र और रोज़ के सवाल, हिन्दी, मराठी, कोंकणी और अंग्रेज़ी में। तीन तरह के उत्तर और मुफ़्त सीमा यहाँ देखें।",
-  "h1": "विना क्या कर सकती है, और क्या मुफ़्त है",
-  "lead": "विना विद्यावन की AI है। अपने शब्दों में, अपनी भाषा में पूछें।",
-  "ask": "विना से पूछें",
+  "title": "विना AI: क्या कर सकती है और क्या मुफ़्त है",
+  "desc": "विना एक उन्नत AI है, जो कदम-दर-कदम सोचती है, फ़ोटो और PDF पढ़ती है, चित्र और नक्शे बनाती है और वेब पर खोजती है। हिन्दी, मराठी, कोंकणी और अंग्रेज़ी में। तीन तरह के उत्तर और मुफ़्त सीमा यहाँ देखें।",
+  "h1": "विना AI क्या कर सकती है, और क्या मुफ़्त है",
+  "lead": "विना एक उन्नत AI है, जिसे विद्यावन ने भारत के लिए तैयार किया है। वह कठिन सवालों को कदम-दर-कदम सोचकर हल करती है। अपने शब्दों में, अपनी भाषा में पूछें।",
+  "ask": "विना AI खोलें",
   "can": "आप क्या पूछ सकते हैं",
   "cans": [
    "हर विषय का होमवर्क, पन्ने की फ़ोटो से भी",
@@ -143,11 +143,11 @@
  },
  "mr": {
   "home": "मुखपृष्ठ",
-  "title": "विना, विद्यावनची AI: काय करू शकते आणि काय मोफत आहे",
-  "desc": "विना ही मोफत AI मदतनीस आहे: गृहपाठ, पत्रे, प्रश्नपत्रिका आणि रोजचे प्रश्न, मराठी, हिंदी, कोंकणी आणि इंग्रजीत. तीन प्रकारची उत्तरे आणि मोफत मर्यादा इथे पाहा.",
-  "h1": "विना काय करू शकते, आणि काय मोफत आहे",
-  "lead": "विना ही विद्यावनची AI आहे. तुमच्या शब्दांत, तुमच्या भाषेत विचारा.",
-  "ask": "विनाला विचारा",
+  "title": "विना AI: काय करू शकते आणि काय मोफत आहे",
+  "desc": "विना ही प्रगत AI आहे, जी टप्प्याटप्प्याने विचार करते, फोटो आणि PDF वाचते, चित्रे आणि नकाशे काढते आणि वेबवर शोधते. मराठी, हिंदी, कोंकणी आणि इंग्रजीत. तीन प्रकारची उत्तरे आणि मोफत मर्यादा इथे पाहा.",
+  "h1": "विना AI काय करू शकते, आणि काय मोफत आहे",
+  "lead": "विना ही प्रगत AI आहे, विद्यावनने भारतासाठी तयार केलेली. ती अवघड प्रश्न टप्प्याटप्प्याने विचार करून सोडवते. तुमच्या शब्दांत, तुमच्या भाषेत विचारा.",
+  "ask": "विना AI उघडा",
   "can": "तुम्ही काय विचारू शकता",
   "cans": [
    "प्रत्येक विषयाचा गृहपाठ, पानाच्या फोटोवरूनही",
