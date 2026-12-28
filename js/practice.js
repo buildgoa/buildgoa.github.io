@@ -213,7 +213,7 @@
   document.addEventListener('click', function (e) { var d = e.target.closest && e.target.closest('.ppass>summary'); if (d) PO.o = !d.parentNode.open; }); // keep it open or shut as they left it while they stay on a question
   /* three kinds of answers: one choice (a number 0-3), every right choice (a list) or a typed number (text) */
   function eo(s) { return esc(s).replace(/&lt;(\/?su[bp])&gt;/g, '<$1>'); }
-  var ASKV = /(^|\.)pages\.dev$|^localhost$/.test(location.hostname); // off on the live site until Vina has credit again; then set to true
+  var ASKV = true; // "Ask Vina why" after a wrong practice answer, never inside a mock test
   function askVina(q, j) { // carries the question to Vina on the home page, in the same tab
     var tx = function (h) { var d = document.createElement('div'); d.innerHTML = String(h).replace(/<br\s*\/?>/g, '\n'); return d.textContent.trim(); }, say = function (a) { return blank(a) ? 'I did not know' : q.nat != null ? String(a) : [].concat(a).map(function (z) { return 'ABCD'[z] + '. ' + tx(q.o[z]); }).join(', '); };
     var app_ = app.querySelector('.pqt'), t = 'I am practising for an exam and got this question wrong. ' + (LANG === 'en' ? '' : 'Reply in ' + (LANG === 'hi' ? 'Hindi' : 'Marathi') + '. ') + 'Explain simply why my answer is wrong and how to get the right one.\n\nQuestion: ' + (app_ ? app_.textContent.trim() : tx(q.q)) + (q.nat != null ? '' : '\n' + q.o.map(function (o, z) { return 'ABCD'[z] + '. ' + tx(o); }).join('\n')) + '\n\nMy answer: ' + say(j) + '\nRight answer: ' + (q.nat != null ? tx(q.o[q.a]) : say(q.r || q.a));
