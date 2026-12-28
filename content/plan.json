@@ -216,6 +216,11 @@
    "the full range of the MBBS syllabus and questions with pictures: we have 64 questions for quick revision, not yet read by a doctor",
    "MBBS का पूरा पाठ्यक्रम और चित्र वाले प्रश्न: जल्दी दोहराने के लिए 64 प्रश्न हैं, जिन्हें अभी किसी डॉक्टर ने नहीं पढ़ा है",
    "MBBS चा संपूर्ण अभ्यासक्रम आणि चित्रांचे प्रश्न: पटकन उजळणीसाठी 64 प्रश्न आहेत, ते अजून कोणत्याही डॉक्टरांनी वाचलेले नाहीत"
+  ],
+  "draw2": [
+   "drawing and the hand-made parts of the exam",
+   "ड्रॉइंग और हाथ से बनाने वाले भाग",
+   "चित्रकला आणि हाताने बनवायचे भाग"
   ]
  },
  "exams": {
@@ -508,11 +513,11 @@
    "g": "netp2"
   },
   "gate": {
-   "t": "english maths*2 reasoning*2",
-   "g": "gatesub figq"
+   "t": "english maths*2 reasoning*2 vizfig absfig",
+   "g": "gatesub"
   },
   "nift": {
-   "t": "maths english reasoning gk current",
+   "t": "maths english reasoning gk current dsgn vizfig absfig",
    "g": "draw"
   },
   "iit-jam": {
@@ -533,7 +538,7 @@
   "uceed-ceed": {
    "t": "vizfig*4 absfig*3 dsgn*3 series odd",
    "k": "ucd",
-   "g": "draw"
+   "g": "draw2"
   }
  }
 }

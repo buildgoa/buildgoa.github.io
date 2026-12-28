@@ -339,9 +339,9 @@
   function pwhen(x) { var l = pleft(x); return l === null ? (x.m && x.m >= new Date().toISOString().slice(0, 7) ? 'Expected in ' + month(x.m) : 'Date not out yet') : l < 0 ? 'The exam date has passed' : l === 0 ? 'The exam is today' : l === 1 ? 'The exam is tomorrow' : l + ' days left'; }
   function pdate(d) { return new Date(d + 'T00:00:00Z').toLocaleDateString(TR ? LANG + '-IN-u-nu-latn' : 'en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' }); }
   function ptopics(x) { // [topic, group, weight of the group in this exam]
-    var o = [], pp = pap(x), l2 = x.l2 && x.l2.length === 1 ? x.l2[0] : D.l2; (pp ? pp.t.split(' ').concat(L2N[l2] && (x.l2 || []).indexOf(l2) >= 0 ? ['read' + l2, 'ped' + l2 + '*2'] : []) : x.t).forEach(function (s) { var p = s.split('*'), k = p[0], l = k === 'gk' ? TALL : BT[k] ? [k] : TOP.filter(function (t) { return t.s === k; }).map(function (t) { return t.k; }); l = l.filter(function (z) { return topicIds(z, 1).length; }); l.forEach(function (z) { o.push([z, k, (+p[1] || 1) / l.length]); }); }); return o;
+    var o = [], pp = pap(x), l2 = x.l2 && x.l2.length === 1 ? x.l2[0] : D.l2; (pp ? pp.t.split(' ').concat(L2N[l2] && (x.l2 || []).indexOf(l2) >= 0 ? ['read' + l2, 'ped' + l2 + '*2'] : []) : x.t).forEach(function (s) { var p = s.split('*'), k = p[0], l = k === 'gk' ? TALL : top(k) ? [k] : TOP.filter(function (t) { return t.s === k; }).map(function (t) { return t.k; }); l = l.filter(function (z) { return topicIds(z, 1).length; }); l.forEach(function (z) { o.push([z, k, (+p[1] || 1) / l.length]); }); }); return o;
   }
-  function pmin(k, n) { return /^read/.test(k) ? 9 : Math.max(3, Math.round(n * PACE[top(k).s] * 1.4 / 60)); } // answering plus reading the reason
+  function pmin(k, n) { return /^read(cat|set|dm)$/.test(k) ? 20 : /^read/.test(k) ? 9 : Math.max(3, Math.round(n * PACE[top(k).s] * 1.4 / 60)); } // answering plus reading the reason
   function makeDay() {
     var P = D.plan, x = pexam(P.x), l = pleft(x), t = today(), T = [], left = P.m, r = G.rng(t * 7919 + G.hash(P.x)), nd = Math.min(15, due().length);
     if (l === 0 || l < 0 && l !== null) return { d: t, x: P.x, m: P.m, l: [] };
