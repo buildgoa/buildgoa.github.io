@@ -881,16 +881,29 @@ for l, w in PW.items():
 VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
 VN = {'g': _wn('GUEST_DAILY'), 'd': _wn('DAILY'), 'b': _wn('BEST_MONTH'), 'm': _wn('BEST_A_DAY')}; assert VN == {'g': 2, 'd': 10, 'b': 5, 'm': 2}, 'Vina limits changed: change app.js and content/vina-page.json too'
 for l, v in VW.items():
-    u2 = '../' if l == 'en' else '../../'; vb = lambda x: 'vina/' if x == 'en' else f'vina/{x}/'
+    u2 = '../../'; vb = lambda x: 'vina/about/' if x == 'en' else f'vina/{x}/'
     f = lambda t: E(t).replace('{g}', str(VN['g'])).replace('{d}', str(VN['d'])).replace('{b}', str(VN['b'])).replace('{m}', str(VN['m']))
     tb = lambda rows: '<div class="vk">' + ''.join(f'<section{" class=bst" if i == 3 and rows is v["kt"] else ""}><h3>{f(r[0])}</h3><p>{f(r[1])}</p><p class="u">{f(r[2])}</p></section>' for i, r in enumerate(rows) if i) + '</div>'
     page(vb(l), v['title'], clip(f(v['desc'])), [(v['home'], ''), ('Vina', vb(l))], f"""<style>.vk{{display:grid;gap:12px;margin:12px 0 16px}}.vk section{{border:1px solid rgba(140,120,70,.35);border-radius:16px;padding:14px 18px;background:var(--card,#fff)}}.vk .bst{{border:2px solid #d6ae5c}}.vk h3{{margin:0 0 4px}}.vk p{{margin:0}}.vk .u{{font-weight:600;margin-top:6px}}.vlg a{{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}}.vlg [aria-current]{{font-weight:700;text-decoration:none}}@media(min-width:760px){{.vk{{grid-template-columns:repeat(3,1fr)}}}}</style><article class="lesson"><h1>{f(v['h1'])}</h1><p class="lead">{f(v['lead'])}</p>
 <nav class="vlg" aria-label="Language">{''.join(f'<a href="{u2}{vb(x)}" lang="{x}" hreflang="{x}"{" aria-current=true" if x == l else ""}>{n}</a>' for x, n in PLN.items())}</nav>
-<p><a class="btn" href="{u2}#vina">{f(v['ask'])}</a></p>
+<p><a class="btn" href="{u2}vina/">{f(v['ask'])}</a></p>
 <h2>{f(v['can'])}</h2><ul>{''.join(f'<li>{f(x)}</li>' for x in v['cans'])}</ul>
 <h2>{f(v['kinds'])}</h2>{tb(v['kt'])}<p>{f(v['auto'])}</p>
 <h2>{f(v['cost'])}</h2>{tb(v['ct'])}<p>{f(v['why'])}</p>
 <h2>{f(v['care'])}</h2><ul>{''.join(f'<li>{f(x)}</li>' for x in v['cares'])}</ul></article>""", lang=l, alts=[(x, vb(x)) for x in VW])
+# Vina's own page: the home page's file with only the chat showing (css/vina.css), so that both always have the same Vina
+def vina_page():
+    h = open('index.html', encoding='utf-8').read(); t, d = 'Vina: Free AI for Studies, Exams, Teachers and Daily Work in India | Vidyavana', 'Ask Vina, the free Vidyavana AI: homework from a photo, question papers with answer keys, letters, maps and drawings, in English, Hindi, Marathi and more.'
+    def one(a, b, n=1):
+        nonlocal h; h, c = re.subn(a, lambda m: b, h, count=n, flags=re.S); assert c == n, ('vina page', a[:50], c)
+    one(r'<html lang="en">', '<html lang="en" class="vp">'); one(r'<head>', '<head><base href="/">'); one(r'<title>.*?</title>', f'<title>{t}</title>')
+    one(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{d}">'); one(r'<link rel="canonical" href="[^"]*"><meta property="og:url" content="[^"]*">', f'<link rel="canonical" href="{B}vina/"><meta property="og:url" content="{B}vina/">')
+    one(r'<meta property="og:title" content="[^"]*"><meta property="og:description" content="[^"]*">', f'<meta property="og:title" content="Vina, the free Vidyavana AI"><meta property="og:description" content="{d}">')
+    one(r'<script type="application/ld\+json">.*?</script>', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': 'Vina', 'url': B + 'vina/', 'applicationCategory': 'EducationalApplication', 'operatingSystem': 'Any', 'description': d, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'INR'}, 'isPartOf': {'@id': B + '#website'}}, ensure_ascii=False) + '</script>')
+    one(r'<link rel="manifest" href="/manifest.webmanifest">', '<link rel="manifest" href="/vina.webmanifest">'); one(r'<meta name="apple-mobile-web-app-title" content="Vidyavana">', '<meta name="apple-mobile-web-app-title" content="Vina">')
+    one(r'<header class="hero band" id="top">.*?</header>', '<header class="hero band" id="top"></header>'); one(r'<section class="vidyaband".*?</section>', '') # the slideshow and the home page's words are not needed here
+    one(r'</head>', '<link rel="stylesheet" href="/css/vina.css?v=1"></head>'); one(r'(?<=<body>)', '<noscript><p style="padding:24px">Vina needs JavaScript. Please switch it on in your browser.</p></noscript>'); one(r'<script src="js/home\.js\?v=\d+" defer></script>\n', '')
+    open('vina/index.html', 'w', encoding='utf-8').write(h)
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
     p = pbase(l) + 'challenge/'; os.makedirs(p, exist_ok=True); im = f'{B}img/challenge-{l}.jpg'
@@ -908,7 +921,7 @@ page('exams/offline/', 'Not on this phone yet | Vidyavana Exams', 'You have no i
 URLS.pop(); _p = 'exams/offline/index.html'; _d = open(_p, encoding='utf-8').read(); open(_p, 'w', encoding='utf-8').write(re.sub(r'<p class="share">.*?</p>', '', _d).replace('<meta charset="utf-8">', '<meta charset="utf-8"><base href="/exams/offline/"><meta name="robots" content="noindex">', 1).replace('data-kind="exam"', 'data-kind="page" data-norec="1"').replace('data-tab="all"', 'data-tab=""'))
 
 # ================= sitemap =================
-core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
+core = [('', '1.0'), ('vina/', '0.9'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
 items = core + sorted(set(URLS), key=lambda u: u[0])
 # the date in the sitemap changes only when the words on that page change, so Google can trust it
 # exam names on the home page: big exams of the whole country, and the exams of each state. js/home.js shows the nearest ones, with the days left, and one of the visitor's own state.
@@ -950,6 +963,7 @@ def site_numbers(): # counted from the site's own data, never typed by hand
     print('numbers', N, 'problems:', len(bad), bad[:6])
     assert not bad, 'a page shows a different number'
 site_numbers()
+vina_page()
 LMF = 'content/lastmod.json'; LM = json.load(open(LMF, encoding='utf-8')) if os.path.exists(LMF) else {}
 def lastmod(u):
     import hashlib
