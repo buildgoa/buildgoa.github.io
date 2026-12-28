@@ -773,7 +773,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=10" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=29" defer></script>'}<script src="{up}js/practice.js?v=33" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=10" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=30" defer></script>'}<script src="{up}js/practice.js?v=34" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
