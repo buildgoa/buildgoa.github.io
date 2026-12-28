@@ -924,6 +924,7 @@ def site_numbers(): # counted from the site's own data, never typed by hand
         t = re.sub(r'(?:<[^>]+>|\s)+', ' ', re.sub(r'<(script|style)\b.*?</\1>', '', open(f, encoding='utf-8').read(), flags=re.S))
         bad += [(f, m[0]) for m in re.finditer(r'\b(\d+)(?: traditional| Indian)* subjects\b(?! have)', t) if int(m[1]) not in (subj,)]
         bad += [(f, m[0]) for m in re.finditer(r'\b(\d+)[ -]minute riddle', t) if m[1] != '14']
+    assert re.search(r'APPV=(\d+);', a)[1] == re.search(r'app\.js\?v=(\d+)', open('index.html', encoding='utf-8').read())[1], 'app.js: APPV must equal the version in index.html'
     print('numbers', N, 'problems:', len(bad), bad[:6])
     assert not bad, 'a page shows a different number'
 site_numbers()
