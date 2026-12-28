@@ -928,7 +928,8 @@ def home_exams():
         if x.get('st'): S.setdefault(STCODE[x['st']], []).append([x['id'], HOMEST[x['id']], D(x['id'])])
     ssc = sum(x['id'].startswith('ssc-') for x in EX['exams'])
     row = ''.join(a(x[0], x[1], k[1]) for k, x in N[:3]) + (a(Jn[0][1][0], 'JEE', Jn[0][0][1]) if Jn else a('jee-main', 'JEE', 'dates soon')) + f'<a href="exams/#find=SSC"><b>SSC</b><small>{ssc} exams</small></a><a href="exams/all/"><b>All</b><small><span data-n="exams">{len(EX["exams"])}</span> exams</small></a>'
-    out = '<!--dx--><p class="dch">' + row + '</p><script type="application/json" id="dxD">' + json.dumps({'x': X, 'j': J, 's': S}, separators=(',', ':')) + '</script><!--/dx-->'
+    pick = '<label class="dst">Your state <select id="dxS"><option value="">Choose</option>' + ''.join(f'<option value="{c}">{n}</option>' for n, c in sorted(STCODE.items())) + '<option value="-">Another state</option></select></label>'
+    out = '<!--dx--><p class="dch">' + row + '</p>' + pick + '<script type="application/json" id="dxD">' + json.dumps({'x': X, 'j': J, 's': S}, separators=(',', ':')) + '</script><!--/dx-->'
     h = open('index.html', encoding='utf-8').read(); n, c = re.subn(r'<!--dx-->.*?<!--/dx-->', lambda m: out, h, flags=re.S); assert c == 1
     if n != h: open('index.html', 'w', encoding='utf-8').write(n)
 home_exams()

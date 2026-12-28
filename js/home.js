@@ -54,13 +54,15 @@
     var put = function (a, x) { a.href = 'exams/' + x.i + '/'; a.firstElementChild.textContent = x.n; a.lastElementChild.textContent = x.b[1]; };
     var on = 0, N = up(D.x).filter(function (x) { return x.b[1] !== 'on now' || !on++; }), same = { TS: 'TG', OR: 'OD' };
     D.x.forEach(function (x) { if (!near(x[2])) N.push({ i: x[0], n: x[1], b: [0, 'dates soon'] }); }); // only when too few dates are left
-    // the third place goes to the nearest exam of the visitor's own state, when we know the state
+    // the third place goes to the nearest exam of the visitor's own state: the state they chose, or a guess that they can correct
+    var SEL = document.getElementById('dxS');
     var show = function (st) {
-      var S = D.s[same[st] || st], a = S && (up(S)[0] || { i: S[0][0], n: S[0][1], b: [0, 'dates soon'] });
-      N.slice(0, 3).forEach(function (x, i) { put(row0[i], x); }); if (a) put(row0[2], a);
+      st = same[st] || st || ''; var S = D.s[st], a = S && (up(S)[0] || { i: S[0][0], n: S[0][1], b: [0, 'dates soon'] });
+      N.slice(0, 3).forEach(function (x, i) { put(row0[i], x); }); if (a) put(row0[2], a); SEL.value = S ? st : st ? '-' : '';
     };
-    var P0 = get('vv2-st'), today = new Date(NOW).toISOString().slice(0, 10); show(P0 && P0.s);
-    if (!P0 || P0.d !== today) fetch('/place', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (o) { if (!o) return; try { localStorage.setItem('vv2-st', JSON.stringify({ s: o.s, d: today })); } catch (e) {} show(o.s); }).catch(function () {});
+    var P0 = get('vv2-st'), today = new Date(NOW).toISOString().slice(0, 10), keep = function (o) { P0 = o; try { localStorage.setItem('vv2-st', JSON.stringify(o)); } catch (e) {} show(o.s); }; show(P0 && P0.s);
+    SEL.onchange = function () { keep({ s: SEL.value, me: 1 }); };
+    if (!P0 || !P0.me && P0.d !== today) fetch('/place', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : 0; }).then(function (o) { if (o && !(P0 && P0.me)) keep({ s: o.s, d: today }); }).catch(function () {});
     var j = up(D.j)[0]; if (j) put(row0[3], j); else row0[3].lastElementChild.textContent = 'dates soon';
   } catch (e) {}
 
@@ -68,10 +70,10 @@
   var pr = get('vv2-prac'), id = get('vv2-exam') || pr && pr.plan && pr.plan.x; if (!id) return;
   load().then(function (J) {
     var x = J.x.filter(function (z) { return z.i === id; })[0]; if (!x || document.activeElement === Q || Q.value) return;
-    var b = next(x), h = document.getElementById('dxT'), ch = box.querySelector('.dch'), my = document.createElement('div'), row = document.createElement('p'); h.innerHTML = '<a href="exams/">Your exam</a>';
+    var b = next(x), h = document.getElementById('dxT'), ch = box.querySelector('.dch'), SL = box.querySelector('.dst'), my = document.createElement('div'), row = document.createElement('p'); h.innerHTML = '<a href="exams/">Your exam</a>';
     my.className = 'dmy'; my.innerHTML = '<b>' + esc(short(x.n)) + '</b><span>' + (b ? when(b) : 'New dates are not out yet') + '</span>';
     row.className = 'dch dgr'; row.innerHTML = '<a class="btn dgo" href="exams/">Continue</a><button type="button" class="dalt">Another exam</button>';
-    F.hidden = ch.hidden = true; box.insertBefore(my, F); box.insertBefore(row, F);
-    row.querySelector('button').onclick = function () { my.remove(); row.remove(); h.innerHTML = '<a href="exams/">Preparing for an exam?</a>'; F.hidden = ch.hidden = false; Q.focus(); };
+    F.hidden = ch.hidden = SL.hidden = true; box.insertBefore(my, F); box.insertBefore(row, F);
+    row.querySelector('button').onclick = function () { my.remove(); row.remove(); h.innerHTML = '<a href="exams/">Preparing for an exam?</a>'; F.hidden = ch.hidden = SL.hidden = false; Q.focus(); };
   }).catch(function () {});
 })();
