@@ -514,3 +514,141 @@ A charity has money for one deep well. Village X has 900 people, who now walk tw
 Late at night an online shop listed a ₹24,000 phone at ₹2,400 by mistake. In forty minutes, 310 orders came in and were paid for. The terms on the website say that the shop may cancel an order if the price is wrong. Filling all the orders would cost about as much as the shop’s profit for three months. Some buyers have already posted their order pages on social media, and a few of them ordered ten phones each.
 %% d7 | readdm | prose | The family business
 Lakshmi started a spice company thirty years ago and wants to retire. Her son works in the company and expects to lead it, but he has twice bought stock that could not be sold. Her niece runs the export side, which has doubled in four years, and has had an offer from a rival. The other senior managers respect the niece. Lakshmi has told no one what she plans. The son has begun to tell customers that he will take over in April.
+%% c9 | readcat | prose | The honest crack
+When an old wall is repaired, the builder must decide what to do about the join. One school says that good repair is invisible: match the stone, copy the carving, stain the new work until nobody can tell it from the old. Another says that this is a kind of forgery. The new stone should be sound, quiet in colour, and plainly new, so that a visitor who looks closely can see where the old work stops.
+
+The first view has the public on its side. People travel to see a building, not a lesson in dates, and a pale patch in a dark wall is the first thing that the eye finds. It has history on its side as well. Masons in every century replaced what had worn away, and they did not label their work.
+
+But those masons were not copying. They cut in the style of their own day because it was the only style they had, and so a trained eye can still read the wall like a page: here a storm, there a rich patron, there two hundred years of neglect. The modern copyist removes that record while believing that he protects it. His work says that nothing ever happened here.
+
+There is a practical point too. A copy rests on a guess about what was lost, and the guess is made by people with the tastes of their own time. When the taste changes, the guess begins to show. Several restorations that delighted their century now look like nothing so much as that century.
+
+The honest repair, then, is not the ugly one. It asks of the new stone only that it should hold up the wall and tell no lies. That is less than the copyist offers, and it lasts longer.
+%% c10 | readcat | prose | In praise of the weather
+Clever people have always looked down on talk about the weather. It tells us nothing, they say, that a window would not. Two neighbours who agree each morning that it is hot have exchanged no information at all, and they will do the same tomorrow.
+
+The complaint assumes that talk is for passing on facts. A good deal of it is. But watch the same two neighbours on the morning when one of them does not answer. Nothing has been left unsaid that was worth knowing, and yet something is plainly wrong. What was missing was not the news about the heat but the small sign that all is well between them. The words were a carrier, like the envelope of a letter, and the letter inside said: I see you, and I mean you no harm.
+
+This explains why the subject must be dull. A remark about politics or money would carry the greeting equally well, but it might also start a quarrel, and then the greeting would be lost. The weather belongs to nobody. No one is to blame for it and no one can be offended by it. Its emptiness is what fits it for the work.
+
+It explains, too, why such talk is so hard to do in a foreign language. The learner has the words within a week. What he lacks is the sense of when to stop, how long to pause, which answer is expected and which would be alarming. Asked how he is, he tells the truth.
+
+None of this means that people should talk of nothing else. An envelope that never held a letter would be a sad thing. But we should not send letters without envelopes either, and those who pride themselves on coming straight to the point often wonder why nobody is at home.
+%% c11 | readcat | prose | A plant in the wrong place
+Ask a gardener to define a weed and he will point to one. Ask him what all weeds have in common and he is in trouble. They are not a family. Some are grasses and some are daisies; some are poisonous and some make a good soup. Many of our crops, rye and oats among them, are thought to have begun as weeds in fields of wheat and to have been promoted later. The old definition, that a weed is a plant in the wrong place, admits the truth, which is that the word describes the gardener.
+
+Yet it does not only describe the gardener. If any plant could be a weed, we should expect the list to change from field to field, and it does not change very much. The same few hundred species follow the plough round the world. They grow fast, make many seeds, and do not mind being cut or trodden on. They are plants that do well where the ground has been broken, and nobody breaks as much ground as we do.
+
+So the weed is not simply a plant that people dislike. It is a plant that people, without meaning to, have favoured. We made the bare earth it needs, carried its seed in our sacks and on our boots, and killed its slower rivals. Then we were annoyed to find it at the door.
+
+There is some comfort for the gardener in this, and some warning. The comfort is that he is not being persecuted. The warning is that each clearing of the bed prepares it for the next arrival. Those who cover the soil, with straw or with other plants, have fewer weeds than those who fight them bare-handed every spring, though they have less to show for a day’s work.
+%% c12 | readcat | prose | Seventy per cent
+A forecaster says that the chance of rain tomorrow is 70 per cent. It does not rain. Was she wrong? Most of us feel that she was, and a few will tell her so. But on her own account, days like this should stay dry three times in ten. If it rained on every day to which she gave 70 per cent, she would be a worse forecaster, not a better one.
+
+A single forecast of this kind can hardly ever be shown to be wrong. That sounds like a trick, and in the hands of some experts it is one. A man who says that a crisis “may well” come has made sure that he can never be caught. The difference is that the forecaster gives a number, and gives it every day. Collect all the days on which she said 70, count the wet ones, and you have a test that she can fail. If it rained on half of them, she is not cautious or unlucky. She is mistaken, and we can say by how much.
+
+The test is dull, and that is why it is seldom applied to the people who most need it. It requires that forecasts be written down in numbers before the event, and that somebody should keep the book. Experts on politics and markets rarely oblige. When their forecasts have been collected, many have done little better than a simple rule, such as saying that next year will be like this one; and the most famous were not the most accurate.
+
+We need not conclude that nobody knows anything. In the same studies some people did well, year after year. They tended to be those who changed their numbers often and by small amounts. It is not a manner that does well on television.
+%% c13 | readcat | prose | I have read and agree
+Few sentences are signed as often as “I have read and agree to the terms”, and few are so rarely true. The terms of a common telephone app may run to many thousands of words. A person who read every such document that he accepted in a year would need weeks to do it. Companies know this, and customers know that they know.
+
+The law in most places treats the click as consent, and there is a reason for this. A contract that bound only those who had read it would reward people for not reading. Someone must bear the risk of the unread clause, and it seems natural to lay it on the person who could have read and did not.
+
+But this reasoning was made for another kind of paper. When two merchants signed a page, each could strike out a line, and each had an hour to spare for it. The modern form cannot be changed by the person who signs it, and it is long in part because its length costs its author nothing. To say that the customer could have read it is true in the sense in which he could have walked to Delhi.
+
+One remedy is to shorten the forms, and it has been tried. Short summaries are read a little more, but people who have read them seldom choose differently, since they have nowhere else to go. A better remedy may be to ask less of consent. We do not expect a passenger to inspect the brakes of a bus before he boards. We inspect the brakes for him, and leave him to choose where he is going. There are clauses that nobody would accept if he understood them, and the simplest thing to do with such a clause is not to print it in larger letters. It is to forbid it.
+%% c14 | readcat | prose | The slow pen
+Schools in many countries have cut the hours given to handwriting, and it is easy to see why. Hardly anyone earns a living by the pen. Typing is faster, it can be read by everyone, and it does not punish the child whose fingers develop late. Those who defend handwriting often do so in the language of loss, as though a skill were worth teaching because grandparents had it.
+
+There is a better case, and it rests on the slowness that is held against the pen. In several experiments, students who took notes by hand remembered the ideas of a lecture better than those who typed, although the typists had written down far more. The usual explanation is that a typist can keep up with the speaker, and so he does; the words pass from ear to finger and leave little behind. The writer cannot keep up. He is forced to choose, to shorten, to decide what the lecturer meant, and that work is the learning.
+
+The evidence should be handled with care. Some later studies found a smaller difference, or none. And if the explanation is right, it is not the pen that matters but the choosing. A typist who made himself write only a summary should do as well, and a writer who had learned shorthand should do as badly as any typist.
+
+This last point is the useful one, for it tells us what to protect. If schools keep the pen and ask children to copy from the board, they will keep the grandparents’ skill and lose its benefit. If they give up the pen, they will have to find another way of making pupils stop and choose. Machines have been getting steadily better at sparing us that trouble. It may be the only part of the trouble that was worth having.
+%% c15 | readcat | prose | The river on the map
+On a map a river makes a handsome border. It is long, it is already there, and it needs no wall. Officials who divided distant countries from a desk were fond of rivers, and many of the lines they drew still follow them.
+
+Seen from the bank, the matter looks different. A river is what people settle on both sides of. They drink from it, wash in it, fish it and cross it to be married. The villages that face each other over the water commonly share a language and a market, while the hills behind each of them hold strangers. To draw the border down the middle of the stream is to cut a town along its main street.
+
+Rivers have a further fault, from the official’s point of view. They move. A flood may leave a village that went to bed in one country on the far side of the water by the morning. Lawyers have rules for this. A slow shift, grain by grain, carries the border with it; a sudden jump leaves the border behind in the dry bed. The rules are sensible, but they require somebody to say how fast is sudden, and rivers do not keep to the two kinds.
+
+A line along the hills would divide fewer friends, and in places it was chosen. But hills are hard to survey, and those who had to finish the map by the end of the month were not the people who would live with it.
+
+It would be wrong to say that rivers make bad borders and mountains good ones. No line is good if it is drawn by those who will never cross it. The lesson is rather that what is plain on paper may be plain only there, and that the ease of drawing a line tells us nothing about the ease of living beside it.
+%% c16 | readcat | prose | Nothing to pay
+People will stand for an hour to receive a free ice cream that they could have bought for a few rupees at any time. They will take home a third pen when two lie unused in the drawer. A price of nothing does not behave like a very low price. It behaves like a different kind of thing.
+
+In one well-known experiment, a stall offered a fine chocolate at a low price and an ordinary one for a single cent. Most people chose the fine one. Then both prices were cut by one cent, so that the fine chocolate was still a bargain and the ordinary one was free. The difference between the two was exactly what it had been. Now most people chose the ordinary one.
+
+One explanation is that every purchase carries a small fear of regret. To pay even a coin is to risk having paid for the wrong thing, and we weigh it. When the price is nothing there seems to be nothing to weigh, and the relief is worth more to us than the better chocolate. What we forget is that the choice still has a cost. The person who took the free chocolate gave up the fine one, and the person who stood in the queue gave up the hour.
+
+Those who sell things understood this long before anyone tested it. “Buy two and get one free” moves more goods than the same discount stated as a third off. It works in better causes as well. Clinics have found that a very small charge for a mosquito net can cut the number of families who take one far more than its size would suggest. The step from nothing to something is the steepest on the stair, and anyone who wants people to climb it should think before putting a price at the bottom.
+%% s9 | readset | prose | The torn score sheet
+Five students played a quiz of three rounds. Part of the score sheet was lost. The lost numbers are shown by a question mark.
+
+| Student | Round 1 | Round 2 | Round 3 | Total |
+| Asif | 12 | ? | 15 | 40 |
+| Bindu | ? | 18 | 11 | 43 |
+| Chirag | 16 | 10 | ? | 38 |
+| Divya | 9 | 17 | ? | ? |
+| Elvis | ? | ? | 14 | 44 |
+
+1. Divya’s total was 3 more than Chirag’s.
+2. Elvis scored the same in Round 1 and Round 2.
+%% s10 | readset | prose | Eight at a round table
+Eight friends, A to H, sit at equal distances round a table. “Next to” means in the very next seat on either side.
+
+1. D sits in the next seat clockwise from A.
+2. E sits opposite A.
+3. B sits opposite F.
+4. H sits next to both E and C.
+5. B sits next to G.
+%% s11 | readset | prose | Five friends, five cities
+Anu, Bala, Chitra, Dev and Esha live in five different cities: Agra, Delhi, Kochi, Pune and Surat. Each does a different job: doctor, lawyer, pilot, singer and teacher.
+
+1. The pilot lives in Kochi, and the lawyer lives in Surat.
+2. Bala lives in Delhi and is not the singer.
+3. Chitra is the doctor.
+4. Dev lives in Pune.
+5. Anu does not live in Surat.
+%% s12 | readset | prose | Where the hostel’s money goes
+A hostel spent ₹20 lakh in 2024 and ₹25 lakh in 2025. The table shows how each year’s money was shared out.
+
+| Item | 2024 | 2025 |
+| Food | 40% | 36% |
+| Salaries | 25% | 28% |
+| Power | 15% | 14% |
+| Repairs | 12% | 10% |
+| Other | 8% | 12% |
+%% s13 | readset | prose | The chess knockout
+Eight players, numbered 1 to 8 by their ranking (1 is the strongest), played a knockout. The loser of each match went out. In the first round 1 met 8, 4 met 5, 2 met 7 and 3 met 6. The winners of the first two matches met in one semi-final, and the winners of the last two met in the other. An “upset” is a match that the lower-ranked player wins. No match was drawn.
+
+1. There were exactly two upsets in the whole event.
+2. Player 1 won in the first round.
+3. Player 5 reached the final.
+%% s14 | readset | prose | Six jobs in a workshop
+A workshop has six jobs to finish an order. A job can start only when all the jobs before it are finished. Jobs that do not wait for each other can be done at the same time.
+
+| Job | Days | Must wait for |
+| A | 3 | nothing |
+| B | 4 | A |
+| C | 2 | A |
+| D | 5 | B |
+| E | 6 | C |
+| F | 2 | D and E |
+%% s15 | readset | prose | Half-true runners
+Five runners, P, Q, R, S and T, finished a race, and no two finished together. Later each of them made two statements. In every pair, exactly one statement is true and the other is false.
+
+1. P: “T was fourth. I was fourth.”
+2. Q: “R was third. I was last.”
+3. R: “I was second. Q was second.”
+4. S: “I was third. P was last.”
+5. T: “I was first. S was last.”
+%% s16 | readset | prose | Three buses
+Three buses run from Xam to Yel, 30 km away, and then to Zor, 45 km beyond Yel. Each keeps a steady speed between stops. All of them take the same road.
+
+| Bus | Leaves Xam | Reaches Yel | Leaves Yel | Reaches Zor |
+| Red | 8:00 | 8:40 | 8:50 | 9:50 |
+| Blue | 8:15 | 8:45 | 9:00 | 9:45 |
+| Green | 8:30 | 9:20 | 9:25 | 10:15 |

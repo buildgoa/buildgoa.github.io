@@ -153,7 +153,26 @@
     }
    ],
    "note": "Your paper's day comes in the paper-wise schedule from IIT Madras.",
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "GATE 2027, as reported",
+    "r": [
+     [
+      "General Aptitude",
+      10,
+      15
+     ],
+     [
+      "Your subject, with engineering maths in many papers",
+      55,
+      85
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "⅓ mark for a wrong 1-mark choice and ⅔ for a 2-mark one. No marks are cut when several answers are right or when you type a number",
+    "x": "There are 30 papers. General Aptitude is the same kind of section in all of them.",
+    "ok": false
+   }
   },
   {
    "id": "cuet-pg",

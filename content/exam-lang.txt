@@ -2920,9 +2920,9 @@ General Paper: full mock
 सामान्य पेपर: पूरा मॉक टेस्ट
 सामान्य पेपर: पूर्ण मॉक टेस्ट
 
-IIT JAM, NEET PG and design entrance
-IIT JAM, NEET PG और डिज़ाइन प्रवेश
-IIT JAM, NEET PG आणि डिझाइन प्रवेश
+GATE, IIT JAM, NEET PG and design entrance
+GATE, IIT JAM, NEET PG और डिज़ाइन प्रवेश
+GATE, IIT JAM, NEET PG आणि डिझाइन प्रवेश
 
 JAM 2027, as reported
 JAM 2027, ख़बरों के अनुसार
@@ -2999,3 +2999,31 @@ JEE Advanced सारखा पेपर
 Questions with several right answers
 कई सही उत्तर वाले प्रश्न
 अनेक बरोबर उत्तरांचे प्रश्न
+
+10 questions, 20 minutes
+10 प्रश्न, 20 मिनट
+10 प्रश्न, 20 मिनिटे
+
+GATE 2027, as reported
+GATE 2027, ख़बरों के अनुसार
+GATE 2027, बातम्यांनुसार
+
+General Aptitude
+जनरल एप्टीट्यूड
+जनरल ॲप्टिट्यूड
+
+General Aptitude: full section
+जनरल एप्टीट्यूड: पूरा भाग
+जनरल ॲप्टिट्यूड: पूर्ण विभाग
+
+There are 30 papers. General Aptitude is the same kind of section in all of them.
+कुल 30 पेपर होते हैं। जनरल एप्टीट्यूड का भाग सभी में एक जैसा होता है।
+एकूण 30 पेपर असतात. जनरल ॲप्टिट्यूडचा विभाग सर्वांत सारखाच असतो.
+
+Your subject, with engineering maths in many papers
+आपका विषय, और कई पेपरों में इंजीनियरिंग गणित भी
+तुमचा विषय, आणि अनेक पेपरमध्ये अभियांत्रिकी गणितही
+
+⅓ mark for a wrong 1-mark choice and ⅔ for a 2-mark one. No marks are cut when several answers are right or when you type a number
+1 अंक वाले ग़लत विकल्प पर ⅓ और 2 अंक वाले पर ⅔ अंक। कई सही उत्तर वाले और संख्या वाले प्रश्नों में अंक नहीं कटते
+1 गुणाच्या चुकीच्या पर्यायाला ⅓ आणि 2 गुणांच्या पर्यायाला ⅔ गुण. अनेक बरोबर उत्तरांच्या आणि संख्येच्या प्रश्नांना गुण कापत नाहीत

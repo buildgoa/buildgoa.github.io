@@ -1927,7 +1927,7 @@ Quant: short answer | गणित: छोटे उत्तर | गणित:
 Quant: choices | गणित: विकल्प वाले | गणित: पर्यायी
 Verbal | अंग्रेज़ी | इंग्रजी
 No marks cut here | यहाँ अंक नहीं कटते | इथे गुण कापले जात नाहीत
-IIT JAM, NEET PG and design entrance | IIT JAM, NEET PG और डिज़ाइन प्रवेश | IIT JAM, NEET PG आणि डिझाइन प्रवेश
+GATE, IIT JAM, NEET PG and design entrance | GATE, IIT JAM, NEET PG और डिज़ाइन प्रवेश | GATE, IIT JAM, NEET PG आणि डिझाइन प्रवेश
 IIT JAM: physics | IIT JAM: भौतिकी | IIT JAM: भौतिकशास्त्र
 IIT JAM: chemistry | IIT JAM: रसायन | IIT JAM: रसायनशास्त्र
 IIT JAM: maths | IIT JAM: गणित | IIT JAM: गणित
@@ -1981,6 +1981,11 @@ You typed | आपने लिखा: | तुम्ही लिहिले:
 Partly right: some are missing | आंशिक रूप से सही: कुछ छूट गए | अंशतः बरोबर: काही राहिले
 You chose | आपने चुना: | तुम्ही निवडले:
 Right answer: | सही उत्तर: | बरोबर उत्तर:
+GATE: verbal aptitude | GATE: अंग्रेज़ी (वर्बल) | GATE: इंग्रजी (व्हर्बल)
+GATE General Aptitude: verbal | GATE जनरल एप्टीट्यूड: अंग्रेज़ी (वर्बल) | GATE जनरल ॲप्टिट्यूड: इंग्रजी (व्हर्बल)
+GATE, CUET PG, IIT JAM, NEET PG and design | GATE, CUET PG, IIT JAM, NEET PG और डिज़ाइन | GATE, CUET PG, IIT JAM, NEET PG आणि डिझाइन
+1-mark questions | 1 अंक वाले प्रश्न | 1 गुणाचे प्रश्न
+2-mark questions | 2 अंक वाले प्रश्न | 2 गुणांचे प्रश्न
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -3366,3 +3371,6 @@ m भाग B, म्हणजे चित्रकलेची चाचणी
 = {n} partly right
 h {1} आंशिक सही
 m {1} अंशतः बरोबर
+= Every GATE paper has these 10 questions for 15 of its 100 marks. The real exam gives one clock of 3 hours for the whole paper, so about 20 minutes here is a good target. Each new try brings new questions.
+h हर GATE पेपर में 100 में से 15 अंकों के ये 10 प्रश्न होते हैं। असली परीक्षा में पूरे पेपर के लिए 3 घंटे की एक ही घड़ी होती है, इसलिए यहाँ लगभग 20 मिनट अच्छा लक्ष्य है। हर बार नए प्रश्न आते हैं।
+m प्रत्येक GATE पेपरमध्ये 100 पैकी 15 गुणांचे हे 10 प्रश्न असतात. खऱ्या परीक्षेत पूर्ण पेपरसाठी 3 तासांचे एकच घड्याळ असते, म्हणून इथे सुमारे 20 मिनिटे हे चांगले लक्ष्य आहे. प्रत्येक वेळी नवीन प्रश्न येतात.

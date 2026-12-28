@@ -163,9 +163,9 @@
    "लांब उतारे आणि वाक्यक्रमाचे प्रश्न"
   ],
   "dilr": [
-   "as many puzzle and data sets as you will want: we have eight",
-   "पहेली और डेटा के बहुत सारे सेट: अभी आठ हैं",
-   "कोडी आणि माहितीचे भरपूर संच: सध्या आठ आहेत"
+   "as many puzzle and data sets as you will want: we have sixteen",
+   "पहेली और डेटा के बहुत सारे सेट: अभी सोलह हैं",
+   "कोडी आणि माहितीचे भरपूर संच: सध्या सोळा आहेत"
   ],
   "decis": [
    "decision making and essay",
@@ -519,7 +519,8 @@
    "g": "netp2"
   },
   "gate": {
-   "t": "english maths*2 reasoning*2 vizfig absfig",
+   "t": "gatev*3 catq*2 maths*2 reasoning*2 vizfig*2 absfig catv data",
+   "k": "gat",
    "g": "gatesub"
   },
   "nift": {
