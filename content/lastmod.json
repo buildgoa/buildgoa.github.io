@@ -1,6 +1,6 @@
 {
 "": [
-"ccc49c9b6f2b",
+"1bd5fae358d0",
 "2026-12-28"
 ],
 "about.html": [
@@ -252,11 +252,11 @@
 "2026-12-28"
 ],
 "exams/hi/mock-tests/": [
-"bab9830771b4",
+"d1dfdb64f6ba",
 "2026-12-28"
 ],
 "exams/hi/mppsc-sse/": [
-"575af7703433",
+"752ab9a39ef4",
 "2026-12-28"
 ],
 "exams/hi/mpsc-rajyaseva/": [
@@ -472,11 +472,11 @@
 "2026-12-28"
 ],
 "exams/mock-tests/": [
-"af8a6cdd61bb",
+"0b54e52bd622",
 "2026-12-28"
 ],
 "exams/mppsc-sse/": [
-"c08e87d8bedf",
+"d5ee8b8944b4",
 "2026-12-28"
 ],
 "exams/mpsc-rajyaseva/": [
@@ -628,11 +628,11 @@
 "2026-12-28"
 ],
 "exams/mr/mock-tests/": [
-"dae38b7295ec",
+"d0de6182b602",
 "2026-12-28"
 ],
 "exams/mr/mppsc-sse/": [
-"d676e6d39d58",
+"da41cc28b18d",
 "2026-12-28"
 ],
 "exams/mr/mpsc-rajyaseva/": [
@@ -1156,7 +1156,7 @@
 "2026-12-28"
 ],
 "practice/": [
-"4980fa5aad8b",
+"ac5a10f1c85b",
 "2026-12-28"
 ],
 "practice/algebra/": [
@@ -1292,7 +1292,7 @@
 "2026-12-28"
 ],
 "practice/hi/": [
-"8bb0002bbefe",
+"e590ef9480ef",
 "2026-12-28"
 ],
 "practice/hi/algebra/": [
@@ -1561,6 +1561,10 @@
 ],
 "practice/hi/organic-chemistry/": [
 "dfa447cf6b15",
+"2026-12-28"
+],
+"practice/hi/paper/": [
+"a0e857f8ca99",
 "2026-12-28"
 ],
 "practice/hi/percentage/": [
@@ -1860,7 +1864,7 @@
 "2026-12-28"
 ],
 "practice/mr/": [
-"1831f85dae29",
+"6baed90062a5",
 "2026-12-28"
 ],
 "practice/mr/algebra/": [
@@ -2131,6 +2135,10 @@
 "4419d7eacea2",
 "2026-12-28"
 ],
+"practice/mr/paper/": [
+"86dd45bf3df6",
+"2026-12-28"
+],
 "practice/mr/percentage/": [
 "07b9015dffd8",
 "2026-12-28"
@@ -2369,6 +2377,10 @@
 ],
 "practice/organic-chemistry/": [
 "2d22e55227a9",
+"2026-12-28"
+],
+"practice/paper/": [
+"873661f81577",
 "2026-12-28"
 ],
 "practice/percentage/": [

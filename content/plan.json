@@ -386,6 +386,7 @@
   },
   "mppsc-sse": {
    "t": "mp*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "k": "mppsc",
    "g": "statebud gsdeep"
   },
   "appsc-group-1": {

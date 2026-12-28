@@ -3159,3 +3159,31 @@ The questions are written by Vidyavana and are not past papers. Some exams share
 Vidyavana home
 विद्यावन होम
 विद्यावन मुख्य पान
+
+100 questions, 2 hours, +3 and −1
+100 प्रश्न, 2 घंटे, +3 और −1
+100 प्रश्न, 2 तास, +3 आणि −1
+
+Last date to apply with a late fee of ₹3,000
+₹3,000 विलंब शुल्क के साथ आवेदन की अंतिम तिथि
+₹3,000 विलंब शुल्कासह अर्जाची शेवटची तारीख
+
+Paper 1: full mock
+पेपर 1: पूरा मॉक टेस्ट
+पेपर 1: पूर्ण मॉक टेस्ट
+
+Paper 2: General Aptitude Test
+पेपर 2: सामान्य अभिरुचि परीक्षण
+पेपर 2: सामान्य अभियोग्यता चाचणी
+
+Prelims, 10:30 am and 2:45 pm
+प्रारंभिक परीक्षा, सुबह 10:30 और दोपहर 2:45
+पूर्व परीक्षा, सकाळी 10:30 आणि दुपारी 2:45
+
+Wrong answers now lose marks: +3 for a right answer, −1 for a wrong one, 0 for a blank. If the Hindi and English versions of a question differ, the Hindi one is taken as correct.
+अब गलत उत्तर पर अंक कटते हैं: सही उत्तर पर +3, गलत पर −1, खाली छोड़ने पर 0। अगर किसी प्रश्न के हिन्दी और अंग्रेज़ी रूप में अंतर हो, तो हिन्दी वाला सही माना जाएगा।
+आता चुकीच्या उत्तराला गुण कापले जातात: बरोबर उत्तराला +3, चुकीच्या उत्तराला −1, रिकामे सोडल्यास 0. प्रश्नाच्या हिंदी आणि इंग्रजी रूपात फरक असेल, तर हिंदी रूप बरोबर धरले जाईल.
+
+You need at least 40% in each paper, or 30% for SC, ST, OBC, EWS and disabled candidates. For the State Service, Paper 2 only has to be passed. For the Forest Service, both papers count for the merit list.
+हर पेपर में कम से कम 40% अंक चाहिए, और SC, ST, OBC, EWS तथा दिव्यांग उम्मीदवारों को 30%। राज्य सेवा के लिए पेपर 2 में केवल पास होना ज़रूरी है। वन सेवा की मेरिट सूची में दोनों पेपर गिने जाते हैं।
+प्रत्येक पेपरमध्ये किमान 40% गुण हवेत, आणि SC, ST, OBC, EWS व दिव्यांग उमेदवारांना 30%. राज्य सेवेसाठी पेपर 2 मध्ये फक्त उत्तीर्ण व्हावे लागते. वन सेवेच्या गुणवत्ता यादीत दोन्ही पेपर मोजले जातात.

@@ -29,4 +29,5 @@
 - [Exam calendar 2027](https://vidyavanagurukul.in/exams/all/): last dates and exam dates with official links; each page says whether its dates were seen on the official website or are only reported.
 - [GTET (Goa Teacher Eligibility Test)](https://vidyavanagurukul.in/exams/gtet/): dates, pattern, sample questions and full mock tests in English and Marathi.
 - [Practice by topic](https://vidyavanagurukul.in/practice/): maths and reasoning questions made fresh each time with worked steps, and 2,292 written questions with reasons. Also in [Hindi](https://vidyavanagurukul.in/practice/hi/) and [Marathi](https://vidyavanagurukul.in/practice/mr/).
+- [Question paper maker](https://vidyavanagurukul.in/practice/paper/): teachers and parents can print a test paper with an answer key, Set A and Set B and an OMR sheet, in English, Hindi and Marathi, and add their own questions. Free, no sign-in.
 - The questions are written by Vidyavana; they are not past papers.
