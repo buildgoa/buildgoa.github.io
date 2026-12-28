@@ -1,0 +1,2209 @@
+# Hindi and Marathi for the exam pages. Blocks of three lines: English exactly as in the pages, Hindi, Marathi. The build says NOT TRANSLATED when a new English line has none.
+
+ and 
+ और 
+ आणि 
+
+0.25 mark for a wrong answer
+ग़लत उत्तर पर 0.25 अंक कटेगा
+चुकीच्या उत्तराला 0.25 गुण वजा
+
+0.50 mark for a wrong answer
+ग़लत उत्तर पर 0.50 अंक कटेगा
+चुकीच्या उत्तराला 0.50 गुण वजा
+
+1 mark for a wrong answer; a right answer gives 5
+ग़लत उत्तर पर 1 अंक कटेगा; सही उत्तर पर 5 अंक मिलेंगे
+चुकीच्या उत्तराला 1 गुण वजा; बरोबर उत्तराला 5 गुण
+
+100 questions, 60 minutes
+100 प्रश्न, 60 मिनट
+100 प्रश्न, 60 मिनिटे
+
+100 questions, 90 minutes
+100 प्रश्न, 90 मिनट
+100 प्रश्न, 90 मिनिटे
+
+150 questions, 2 hours, with choice E
+150 प्रश्न, 2 घंटे, विकल्प E के साथ
+150 प्रश्न, 2 तास, पर्याय E सह
+
+150 questions, 2½ hours, Classes 1 to 5
+150 प्रश्न, 2½ घंटे, कक्षा 1 से 5
+150 प्रश्न, 2½ तास, इयत्ता 1 ते 5
+
+150 questions, 2½ hours, Classes 6 to 8
+150 प्रश्न, 2½ घंटे, कक्षा 6 से 8
+150 प्रश्न, 2½ तास, इयत्ता 6 ते 8
+
+158 posts
+158 पद
+158 पदे
+
+2 hours
+2 घंटे
+2 तास
+
+2 hours 30 minutes
+2 घंटे 30 मिनट
+2 तास 30 मिनिटे
+
+2 hours for each paper
+हर पेपर के लिए 2 घंटे
+प्रत्येक पेपरसाठी 2 तास
+
+2026-27
+2026-27
+2026-27
+
+2027
+2027
+2027
+
+2027 exam schedule and advertisement
+2027 की परीक्षा का कार्यक्रम और विज्ञापन
+2027 परीक्षेचे वेळापत्रक आणि जाहिरात
+
+2027 notification
+2027 की अधिसूचना
+2027 ची अधिसूचना
+
+3 hours
+3 घंटे
+3 तास
+
+30 questions, 30 minutes
+30 प्रश्न, 30 मिनट
+30 प्रश्न, 30 मिनिटे
+
+45 minutes for each session
+हर सत्र के लिए 45 मिनट
+प्रत्येक सत्रासाठी 45 मिनिटे
+
+60 minutes
+60 मिनट
+60 मिनिटे
+
+60 minutes for each subject
+हर विषय के लिए 60 मिनट
+प्रत्येक विषयासाठी 60 मिनिटे
+
+60 minutes, 20 minutes for each part
+60 मिनट, हर भाग के लिए 20 मिनट
+60 मिनिटे, प्रत्येक भागासाठी 20 मिनिटे
+
+60 minutes, with a separate limit of 15 minutes for each part
+60 मिनट, और हर भाग के लिए अलग से 15 मिनट की सीमा
+60 मिनिटे, आणि प्रत्येक भागासाठी वेगळी 15 मिनिटांची मर्यादा
+
+676 posts
+676 पद
+676 पदे
+
+80 questions, 60 minutes
+80 प्रश्न, 60 मिनट
+80 प्रश्न, 60 मिनिटे
+
+90 minutes
+90 मिनट
+90 मिनिटे
+
+A short list for each day, from the days left and your weak topics
+हर दिन की छोटी सूची, बचे हुए दिनों और आपके कमज़ोर विषयों के हिसाब से
+रोजची छोटी यादी, उरलेले दिवस आणि तुमचे कच्चे विषय पाहून
+
+A short list made for today, from your weak topics
+आज के लिए छोटी सूची, आपके कमज़ोर विषयों से
+आजसाठी छोटी यादी, तुमच्या कच्च्या विषयांतून
+
+About
+परीक्षा के बारे में
+परीक्षेविषयी
+
+Add to calendar
+कैलेंडर में जोड़ें
+कॅलेंडरमध्ये जोडा
+
+Admit card
+प्रवेश पत्र
+प्रवेशपत्र
+
+All
+सभी
+सर्व
+
+All India
+पूरा भारत
+संपूर्ण भारत
+
+All dates of this cycle are over.
+इस चक्र की सभी तारीखें निकल चुकी हैं।
+या फेरीच्या सर्व तारखा होऊन गेल्या आहेत.
+
+All exams
+सभी परीक्षाएँ
+सर्व परीक्षा
+
+All papers, notes and mocks in one place
+सभी पेपर, नोट्स और मॉक एक ही जगह
+सर्व पेपर, नोट्स आणि मॉक एकाच ठिकाणी
+
+Andhra Pradesh
+आंध्र प्रदेश
+आंध्र प्रदेश
+
+Any one subject you choose
+आपकी पसंद का कोई एक विषय
+तुम्ही निवडलेला कोणताही एक विषय
+
+Are these past papers?
+क्या ये पिछले साल के पेपर हैं?
+हे मागील वर्षांचे पेपर आहेत का?
+
+As reported by coaching sites, so please confirm
+कोचिंग वेबसाइटों के अनुसार, इसलिए कृपया पुष्टि करें
+कोचिंग संकेतस्थळांनुसार, म्हणून कृपया खात्री करा
+
+Ask Vina about this exam
+वीणा से इस परीक्षा के बारे में पूछें
+या परीक्षेविषयी वीणाला विचारा
+
+Ask us to add it
+हमें जोड़ने के लिए कहें
+आम्हाला ती जोडायला सांगा
+
+Banking
+बैंकिंग
+बँकिंग
+
+Bihar
+बिहार
+बिहार
+
+Budget 2026-27 and the Economic Survey
+बजट 2026-27 और आर्थिक सर्वेक्षण
+अर्थसंकल्प 2026-27 आणि आर्थिक पाहणी
+
+CBT-1
+CBT-1
+CBT-1
+
+CBT-1 paper (last exam)
+CBT-1 पेपर (पिछली परीक्षा)
+CBT-1 पेपर (मागील परीक्षा)
+
+CBT-1 result
+CBT-1 का परिणाम
+CBT-1 चा निकाल
+
+CBT-2
+CBT-2
+CBT-2
+
+CEN 01/2026
+CEN 01/2026
+CEN 01/2026
+
+CEN 07/2026
+CEN 07/2026
+CEN 07/2026
+
+CGL 2027 notification
+CGL 2027 की अधिसूचना
+CGL 2027 ची अधिसूचना
+
+Change
+बदलें
+बदला
+
+Checked on {n}.
+{n} को जाँचा गया।
+{n} रोजी तपासले.
+
+Child Development and Pedagogy
+बाल विकास और शिक्षाशास्त्र
+बालविकास आणि अध्यापनशास्त्र
+
+Child Development and the two languages are as in Paper 1. The rest is one of these two.
+बाल विकास और दोनों भाषाएँ पेपर 1 जैसी ही हैं। बाकी हिस्सा इन दो में से एक होता है।
+बालविकास आणि दोन्ही भाषा पेपर 1 प्रमाणेच आहेत. उरलेला भाग या दोनपैकी एक असतो.
+
+Child Development mock
+बाल विकास मॉक
+बालविकास मॉक
+
+Choose once. After that, this page shows only your exam: the days left, what to do today, mock tests, notes and dates.
+एक बार चुनें। फिर यह पृष्ठ सिर्फ़ आपकी परीक्षा दिखाएगा: बचे हुए दिन, आज क्या करना है, मॉक टेस्ट, नोट्स और तारीखें।
+एकदाच निवडा. त्यानंतर हे पान फक्त तुमची परीक्षा दाखवेल: उरलेले दिवस, आज काय करायचे, मॉक टेस्ट, नोट्स आणि तारखा.
+
+Choose your exam and paper, and get a short list for each day until the exam. Your weak topics come more often.
+अपनी परीक्षा और पेपर चुनें, और परीक्षा तक हर दिन की छोटी सूची पाएँ। आपके कमज़ोर विषय ज़्यादा बार आएँगे।
+तुमची परीक्षा आणि पेपर निवडा, आणि परीक्षेपर्यंत रोजची छोटी यादी मिळवा. तुमचे कच्चे विषय जास्त वेळा येतील.
+
+Choose your exam and see what to do today: days left, a daily list, full mock tests, notes and official dates for teaching, SSC, bank, railway, state, UPSC and entrance exams. Free, no sign-in.
+अपनी परीक्षा चुनें और देखें कि आज क्या करना है: बचे हुए दिन, रोज़ की सूची, पूरे मॉक टेस्ट, नोट्स और आधिकारिक तारीखें। शिक्षक, SSC, बैंक, रेलवे, राज्य, UPSC और प्रवेश परीक्षाओं के लिए। मुफ़्त, बिना साइन-इन।
+तुमची परीक्षा निवडा आणि आज काय करायचे ते पाहा: उरलेले दिवस, रोजची यादी, पूर्ण मॉक टेस्ट, नोट्स आणि अधिकृत तारखा. शिक्षक, SSC, बँक, रेल्वे, राज्य, UPSC आणि प्रवेश परीक्षांसाठी. मोफत, साइन-इनशिवाय.
+
+Civil services
+सिविल सेवा
+नागरी सेवा
+
+Classes 1 to 5
+कक्षा 1 से 5
+इयत्ता 1 ते 5
+
+Common questions
+आम सवाल
+नेहमीचे प्रश्न
+
+Computer test (CBT)
+कंप्यूटर परीक्षा (CBT)
+संगणक परीक्षा (CBT)
+
+Computer test (last exam)
+कंप्यूटर परीक्षा (पिछली परीक्षा)
+संगणक परीक्षा (मागील परीक्षा)
+
+Computer-based test, two sessions a day
+कंप्यूटर आधारित परीक्षा, रोज़ दो सत्र
+संगणकावर परीक्षा, रोज दोन सत्रे
+
+Conducted by {n}.
+आयोजक: {n}।
+आयोजक: {n}.
+
+Could not save the reminder. Check your connection and try again.
+रिमाइंडर सेव नहीं हो सका। अपना इंटरनेट देखें और फिर कोशिश करें।
+रिमाइंडर जतन झाले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.
+
+Customer Service Associate
+कस्टमर सर्विस एसोसिएट
+कस्टमर सर्व्हिस असोसिएट
+
+Cut for wrong answers:
+ग़लत उत्तर पर कटौती:
+चुकीच्या उत्तराची कपात:
+
+Date not announced yet
+तारीख अभी घोषित नहीं हुई
+तारीख अजून जाहीर झालेली नाही
+
+Date not<br>announced yet
+तारीख अभी<br>घोषित नहीं हुई
+तारीख अजून<br>जाहीर नाही
+
+Dates
+तारीखें
+तारखा
+
+Dates can change, so always confirm on the official website before you apply or travel. Want your state’s exams here?
+तारीखें बदल सकती हैं, इसलिए आवेदन या यात्रा से पहले आधिकारिक वेबसाइट पर ज़रूर देखें। अपने राज्य की परीक्षाएँ यहाँ चाहते हैं?
+तारखा बदलू शकतात, म्हणून अर्ज किंवा प्रवास करण्यापूर्वी अधिकृत संकेतस्थळावर खात्री करा. तुमच्या राज्याच्या परीक्षा इथे हव्यात?
+
+Dates for every exam we follow
+जिन परीक्षाओं पर हम नज़र रखते हैं, उन सबकी तारीखें
+आम्ही लक्ष ठेवत असलेल्या सर्व परीक्षांच्या तारखा
+
+Dates of the 2027 exam
+2027 की परीक्षा की तारीखें
+2027 च्या परीक्षेच्या तारखा
+
+Dates, notes, practice, full mocks and a daily plan for teacher eligibility tests across India. Free, no sign-in.
+पूरे भारत की शिक्षक पात्रता परीक्षाओं के लिए तारीखें, नोट्स, अभ्यास, पूरे मॉक और रोज़ की योजना। मुफ़्त, बिना साइन-इन।
+संपूर्ण भारतातील शिक्षक पात्रता परीक्षांसाठी तारखा, नोट्स, सराव, पूर्ण मॉक आणि रोजचे नियोजन. मोफत, साइन-इनशिवाय.
+
+Dates, pattern and reminders
+तारीखें, पैटर्न और रिमाइंडर
+तारखा, परीक्षेचे स्वरूप आणि रिमाइंडर
+
+Defence and police
+रक्षा और पुलिस
+संरक्षण आणि पोलीस
+
+Done. You will get an alert 3 days before and the evening before each last date, and the evening before the exam (or its first day).
+हो गया। हर आख़िरी तारीख से 3 दिन पहले और एक शाम पहले, और परीक्षा (या उसके पहले दिन) से एक शाम पहले आपको सूचना मिलेगी।
+झाले. प्रत्येक शेवटच्या तारखेच्या 3 दिवस आधी व आदल्या संध्याकाळी, आणि परीक्षेच्या (किंवा तिच्या पहिल्या दिवसाच्या) आदल्या संध्याकाळी तुम्हाला सूचना मिळेल.
+
+Each circle is a day, up to your exam.
+हर गोला एक दिन है, आपकी परीक्षा तक।
+प्रत्येक गोल म्हणजे एक दिवस, तुमच्या परीक्षेपर्यंत.
+
+Each circle is a day. {n} more days follow.
+हर गोला एक दिन है। इसके बाद {n} दिन और हैं।
+प्रत्येक गोल म्हणजे एक दिवस. यानंतर आणखी {n} दिवस आहेत.
+
+Each paper (2026)
+हर पेपर (2026)
+प्रत्येक पेपर (2026)
+
+English
+अंग्रेज़ी
+इंग्रजी
+
+English (Language 1)
+अंग्रेज़ी (भाषा 1)
+इंग्रजी (भाषा 1)
+
+English (Language 2)
+अंग्रेज़ी (भाषा 2)
+इंग्रजी (भाषा 2)
+
+English Comprehension
+अंग्रेज़ी समझ (English Comprehension)
+इंग्रजी आकलन (English Comprehension)
+
+English Language
+अंग्रेज़ी भाषा
+इंग्रजी भाषा
+
+English, Urdu or Sanskrit (Language 2)
+अंग्रेज़ी, उर्दू या संस्कृत (भाषा 2)
+इंग्रजी, उर्दू किंवा संस्कृत (भाषा 2)
+
+Entrance (college)
+प्रवेश परीक्षा (कॉलेज)
+प्रवेश परीक्षा (महाविद्यालय)
+
+Environmental Studies
+पर्यावरण अध्ययन
+परिसर अभ्यास
+
+Environmental Studies, general knowledge and current trends in education
+पर्यावरण अध्ययन, सामान्य ज्ञान और शिक्षा के नए रुझान
+परिसर अभ्यास, सामान्य ज्ञान आणि शिक्षणातील नवे प्रवाह
+
+Everything for teacher tests
+शिक्षक परीक्षाओं के लिए सब कुछ
+शिक्षक परीक्षांसाठी सर्व काही
+
+Exam
+परीक्षा
+परीक्षा
+
+Exam (calendar plan)
+परीक्षा (कैलेंडर के अनुसार)
+परीक्षा (वेळापत्रकानुसार)
+
+Exam (expected)
+परीक्षा (संभावित)
+परीक्षा (अपेक्षित)
+
+Exam bodies sometimes change dates, so always confirm before you apply or travel:
+परीक्षा संस्थाएँ कभी-कभी तारीखें बदल देती हैं, इसलिए आवेदन या यात्रा से पहले ज़रूर पुष्टि करें:
+परीक्षा संस्था कधी कधी तारखा बदलतात, म्हणून अर्ज किंवा प्रवास करण्यापूर्वी नक्की खात्री करा:
+
+Exam calendar 2027: last dates to apply and exam dates
+परीक्षा कैलेंडर 2027: आवेदन की आख़िरी तारीखें और परीक्षा की तारीखें
+परीक्षा वेळापत्रक 2027: अर्जाच्या शेवटच्या तारखा आणि परीक्षेच्या तारखा
+
+Exam days
+परीक्षा के दिन
+परीक्षेचे दिवस
+
+Exam days in March
+मार्च में परीक्षा के दिन
+मार्चमधील परीक्षेचे दिवस
+
+Exam or state
+परीक्षा या राज्य
+परीक्षा किंवा राज्य
+
+Expected in {n}
+{n} में संभावित
+{n} मध्ये अपेक्षित
+
+Final result (April or May)
+अंतिम परिणाम (अप्रैल या मई)
+अंतिम निकाल (एप्रिल किंवा मे)
+
+Final result of the 2026 exam
+2026 की परीक्षा का अंतिम परिणाम
+2026 च्या परीक्षेचा अंतिम निकाल
+
+Find an exam or a state
+परीक्षा या राज्य खोजें
+परीक्षा किंवा राज्य शोधा
+
+Fingerprint registration (biometric), on one of three days
+फ़िंगरप्रिंट पंजीकरण (बायोमेट्रिक), तीन में से किसी एक दिन
+बोटांच्या ठशांची नोंदणी (बायोमेट्रिक), तीनपैकी एका दिवशी
+
+Finish today’s list to <b>fill today’s circle</b>.
+आज की सूची पूरी करें और <b>आज का गोला भरें</b>।
+आजची यादी पूर्ण करा आणि <b>आजचा गोल भरा</b>.
+
+For life in CTET, GTET, TG TET and UPTET. Passing makes you eligible to apply for a teaching post. It is not a job offer.
+CTET, GTET, TG TET और UPTET में जीवन भर के लिए। पास होने पर आप शिक्षक पद के लिए आवेदन करने के योग्य हो जाते हैं। यह नौकरी का प्रस्ताव नहीं है।
+CTET, GTET, TG TET आणि UPTET मध्ये आयुष्यभरासाठी. उत्तीर्ण झाल्यावर तुम्ही शिक्षक पदासाठी अर्ज करण्यास पात्र होता. ही नोकरीची हमी नाही.
+
+For this exam
+इस परीक्षा के लिए
+या परीक्षेसाठी
+
+Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams, with official links and phone reminders.
+2027 का मुफ़्त परीक्षा कैलेंडर: UPSC, JEE Main, NEET, GATE, CUET, बैंक, रेलवे, रक्षा, SSC और राज्य परीक्षाओं की आवेदन की आख़िरी तारीखें और परीक्षा की तारीखें, आधिकारिक लिंक और फ़ोन रिमाइंडर के साथ।
+2027 चे मोफत परीक्षा वेळापत्रक: UPSC, JEE Main, NEET, GATE, CUET, बँक, रेल्वे, संरक्षण, SSC आणि राज्य परीक्षांच्या अर्जाच्या शेवटच्या तारखा व परीक्षेच्या तारखा, अधिकृत लिंक आणि फोन रिमाइंडरसह.
+
+Free preparation for teacher eligibility tests: full Paper 1 and Paper 2 mocks, {n} questions with reasons, English, Marathi and Hindi passages, short notes, a daily plan and exam dates. No sign-in.
+शिक्षक पात्रता परीक्षा की मुफ़्त तैयारी: पेपर 1 और पेपर 2 के पूरे मॉक, कारण सहित {n} प्रश्न, अंग्रेज़ी, मराठी और हिन्दी के गद्यांश, छोटे नोट्स, रोज़ की योजना और परीक्षा की तारीखें। बिना साइन-इन।
+शिक्षक पात्रता परीक्षेची मोफत तयारी: पेपर 1 आणि पेपर 2 चे पूर्ण मॉक, कारणांसह {n} प्रश्न, इंग्रजी, मराठी आणि हिंदी उतारे, छोट्या नोट्स, रोजचे नियोजन आणि परीक्षेच्या तारखा. साइन-इनशिवाय.
+
+From Vidyavana Exams. Always confirm on the official website.
+विद्यावन परीक्षा से। आधिकारिक वेबसाइट पर ज़रूर पुष्टि करें।
+विद्यावन परीक्षा कडून. अधिकृत संकेतस्थळावर नक्की खात्री करा.
+
+Full mock in this exam’s pattern
+इसी परीक्षा के पैटर्न पर पूरा मॉक
+याच परीक्षेच्या स्वरूपाचा पूर्ण मॉक
+
+Full mock test
+पूरा मॉक टेस्ट
+पूर्ण मॉक टेस्ट
+
+Full mock tests
+पूरे मॉक टेस्ट
+पूर्ण मॉक टेस्ट
+
+1,167 posts
+1,167 पद
+1,167 पदे
+
+General Awareness
+सामान्य जागरूकता
+सामान्य जागरूकता
+
+General Awareness and Current Affairs
+सामान्य जागरूकता और करेंट अफ़ेयर्स
+सामान्य जागरूकता आणि चालू घडामोडी
+
+General Intelligence
+सामान्य बुद्धिमत्ता
+सामान्य बुद्धिमत्ता
+
+General Intelligence and Reasoning
+सामान्य बुद्धिमत्ता और तर्कशक्ति
+सामान्य बुद्धिमत्ता आणि तर्कशक्ती
+
+General Knowledge and General Science
+सामान्य ज्ञान और सामान्य विज्ञान
+सामान्य ज्ञान आणि सामान्य विज्ञान
+
+General Science
+सामान्य विज्ञान
+सामान्य विज्ञान
+
+General Studies
+सामान्य अध्ययन
+सामान्य अध्ययन
+
+General Studies (175 questions) and aptitude (25 questions)
+सामान्य अध्ययन (175 प्रश्न) और अभिक्षमता (25 प्रश्न)
+सामान्य अध्ययन (175 प्रश्न) आणि अभियोग्यता (25 प्रश्न)
+
+General Studies and Mental Ability
+सामान्य अध्ययन और मानसिक योग्यता
+सामान्य अध्ययन आणि मानसिक क्षमता
+
+General Studies: eight subjects, 25 questions each
+सामान्य अध्ययन: आठ विषय, हर एक से 25 प्रश्न
+सामान्य अध्ययन: आठ विषय, प्रत्येकी 25 प्रश्न
+
+General knowledge
+सामान्य ज्ञान
+सामान्य ज्ञान
+
+Goa
+गोवा
+गोवा
+
+Goa Teacher Eligibility Test
+गोवा शिक्षक पात्रता परीक्षा
+गोवा शिक्षक पात्रता परीक्षा
+
+Good luck. Read each question twice.
+शुभकामनाएँ। हर प्रश्न दो बार पढ़ें।
+शुभेच्छा. प्रत्येक प्रश्न दोनदा वाचा.
+
+Group 1 notification
+ग्रुप 1 की अधिसूचना
+गट 1 ची अधिसूचना
+
+Group 1 prelims
+ग्रुप 1 की प्रारंभिक परीक्षा
+गट 1 ची पूर्व परीक्षा
+
+Group 1 prelims paper
+ग्रुप 1 की प्रारंभिक परीक्षा का पेपर
+गट 1 पूर्व परीक्षेचा पेपर
+
+Group 2 and 2A notification
+ग्रुप 2 और 2A की अधिसूचना
+गट 2 आणि 2A ची अधिसूचना
+
+Group 2 and 2A prelims
+ग्रुप 2 और 2A की प्रारंभिक परीक्षा
+गट 2 आणि 2A ची पूर्व परीक्षा
+
+Group I prelims paper (last time)
+ग्रुप I की प्रारंभिक परीक्षा का पेपर (पिछली बार)
+गट I पूर्व परीक्षेचा पेपर (मागील वेळी)
+
+Gujarat
+गुजरात
+गुजरात
+
+Gujarati (Language 1)
+गुजराती (भाषा 1)
+गुजराती (भाषा 1)
+
+Hall ticket download starts
+हॉल टिकट डाउनलोड शुरू
+हॉल तिकीट डाउनलोड सुरू
+
+Hindi (Language 1)
+हिन्दी (भाषा 1)
+हिंदी (भाषा 1)
+
+How long is the certificate valid?
+प्रमाणपत्र कितने समय तक मान्य है?
+प्रमाणपत्र किती काळ वैध असते?
+
+In Paper 2, Mathematics and Science or Social Studies (60 questions) takes the place of Mathematics and Environmental Studies.
+पेपर 2 में गणित और पर्यावरण अध्ययन की जगह गणित और विज्ञान, या सामाजिक अध्ययन (60 प्रश्न) होता है।
+पेपर 2 मध्ये गणित आणि परिसर अभ्यासाच्या जागी गणित व विज्ञान, किंवा सामाजिक शास्त्रे (60 प्रश्न) असतात.
+
+In the next 7 days
+अगले 7 दिनों में
+पुढील 7 दिवसांत
+
+Interviews (March or April)
+साक्षात्कार (मार्च या अप्रैल)
+मुलाखती (मार्च किंवा एप्रिल)
+
+Is there negative marking?
+क्या ग़लत उत्तर पर अंक कटते हैं?
+चुकीच्या उत्तराला गुण कापले जातात का?
+
+January February March April May June July August September October November December
+जनवरी फ़रवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर
+जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर
+
+Junior Associate
+जूनियर एसोसिएट
+ज्युनियर असोसिएट
+
+Just start practising
+सीधे अभ्यास शुरू करें
+थेट सराव सुरू करा
+
+Karnataka
+कर्नाटक
+कर्नाटक
+
+Language 1
+भाषा 1
+भाषा 1
+
+Language 2
+भाषा 2
+भाषा 2
+
+Language 2 is English for everyone. To pass you need 60% in the general and EWS categories, 50% for BC, and 40% for SC, ST and differently abled candidates. In Paper 2 (Classes 6 to 8), Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.
+भाषा 2 सबके लिए अंग्रेज़ी है। पास होने के लिए सामान्य और EWS वर्ग में 60%, BC में 50%, और SC, ST तथा दिव्यांग उम्मीदवारों के लिए 40% चाहिए। पेपर 2 (कक्षा 6 से 8) में गणित और पर्यावरण अध्ययन की जगह गणित और विज्ञान, या सामाजिक अध्ययन (60 प्रश्न) होता है।
+भाषा 2 सर्वांसाठी इंग्रजी आहे. उत्तीर्ण होण्यासाठी सामान्य आणि EWS गटात 60%, BC गटात 50%, आणि SC, ST व दिव्यांग उमेदवारांसाठी 40% हवेत. पेपर 2 (इयत्ता 6 ते 8) मध्ये गणित आणि परिसर अभ्यासाच्या जागी गणित व विज्ञान, किंवा सामाजिक शास्त्रे (60 प्रश्न) असतात.
+
+Language papers in Konkani, Telugu, Odia, Gujarati, Urdu, Sanskrit and other languages.
+कोंकणी, तेलुगु, ओड़िया, गुजराती, उर्दू, संस्कृत और दूसरी भाषाओं के पेपर।
+कोंकणी, तेलुगू, ओडिया, गुजराती, उर्दू, संस्कृत आणि इतर भाषांचे पेपर.
+
+Last date to apply
+आवेदन की आख़िरी तारीख
+अर्जाची शेवटची तारीख
+
+Last date to apply (extended)
+आवेदन की आख़िरी तारीख (बढ़ाई गई)
+अर्जाची शेवटची तारीख (मुदतवाढ)
+
+Last date to apply (extended, as reported)
+आवेदन की आख़िरी तारीख (बढ़ाई गई, ख़बरों के अनुसार)
+अर्जाची शेवटची तारीख (मुदतवाढ, बातम्यांनुसार)
+
+Last date to apply (without late fee)
+आवेदन की आख़िरी तारीख (बिना विलंब शुल्क)
+अर्जाची शेवटची तारीख (विलंब शुल्काशिवाय)
+
+Last date to pay the fee
+शुल्क भरने की आख़िरी तारीख
+शुल्क भरण्याची शेवटची तारीख
+
+Last dates to apply
+आवेदन की आख़िरी तारीखें
+अर्जाच्या शेवटच्या तारखा
+
+Last dates to apply and exam dates, soonest first. “Please confirm” means that a date is reported by news sites and we have not yet seen it on the official website.
+आवेदन की आख़िरी तारीखें और परीक्षा की तारीखें, सबसे पहले आने वाली ऊपर। “कृपया पुष्टि करें” का मतलब है कि तारीख समाचार वेबसाइटों ने बताई है और हमने उसे अभी आधिकारिक वेबसाइट पर नहीं देखा है।
+अर्जाच्या शेवटच्या तारखा आणि परीक्षेच्या तारखा, सर्वांत आधी येणारी वर. “कृपया खात्री करा” म्हणजे ती तारीख बातम्यांच्या संकेतस्थळांनी दिली आहे आणि आम्ही ती अजून अधिकृत संकेतस्थळावर पाहिलेली नाही.
+
+Last exam's paper (MTS 2025)
+पिछली परीक्षा का पेपर (MTS 2025)
+मागील परीक्षेचा पेपर (MTS 2025)
+
+Madhya Pradesh
+मध्य प्रदेश
+मध्य प्रदेश
+
+Maharashtra
+महाराष्ट्र
+महाराष्ट्र
+
+Maharashtra Teacher Eligibility Test
+महाराष्ट्र शिक्षक पात्रता परीक्षा
+महाराष्ट्र शिक्षक पात्रता परीक्षा
+
+Mains
+मुख्य परीक्षा
+मुख्य परीक्षा
+
+Mains (Advt 5/2026-27)
+मुख्य परीक्षा (विज्ञापन 5/2026-27)
+मुख्य परीक्षा (जाहिरात 5/2026-27)
+
+Mains begin
+मुख्य परीक्षा शुरू
+मुख्य परीक्षा सुरू
+
+Mains begins
+मुख्य परीक्षा शुरू
+मुख्य परीक्षा सुरू
+
+Mains result of the 2026 exam
+2026 की मुख्य परीक्षा का परिणाम
+2026 च्या मुख्य परीक्षेचा निकाल
+
+Make this my exam
+इसे मेरी परीक्षा बनाएँ
+ही माझी परीक्षा करा
+
+Marathi or Konkani (Language 2)
+मराठी या कोंकणी (भाषा 2)
+मराठी किंवा कोंकणी (भाषा 2)
+
+Marks
+अंक
+गुण
+
+Mathematics
+गणित
+गणित
+
+Maths
+गणित
+गणित
+
+Maths and Science
+गणित और विज्ञान
+गणित आणि विज्ञान
+
+Mock test in progress
+मॉक टेस्ट अधूरा है
+मॉक टेस्ट अपूर्ण आहे
+
+My mistakes
+मेरी गलतियाँ
+माझ्या चुका
+
+My report
+मेरी रिपोर्ट
+माझा अहवाल
+
+New date for the postponed June 2026 exam
+टली हुई जून 2026 की परीक्षा की नई तारीख
+पुढे ढकललेल्या जून 2026 परीक्षेची नवी तारीख
+
+Next CTET (2027)
+अगली CTET (2027)
+पुढील CTET (2027)
+
+Next Group I notification
+ग्रुप I की अगली अधिसूचना
+गट I ची पुढील अधिसूचना
+
+Next Group II notification
+ग्रुप II की अगली अधिसूचना
+गट II ची पुढील अधिसूचना
+
+Next notification
+अगली अधिसूचना
+पुढील अधिसूचना
+
+Next:
+आगे:
+पुढे:
+
+No date is out yet, so there is nothing to add. Come back when it is announced.
+अभी कोई तारीख नहीं आई है, इसलिए जोड़ने को कुछ नहीं है। घोषणा होने पर फिर आएँ।
+अजून कोणतीही तारीख आलेली नाही, त्यामुळे जोडण्यासारखे काही नाही. जाहीर झाल्यावर पुन्हा या.
+
+No date is out yet. Tap Remind me now, and your phone will be alerted before the last date and the exam once we add them here.
+अभी कोई तारीख नहीं आई है। “मुझे याद दिलाएँ” अभी दबा दें। हम यहाँ तारीख जोड़ेंगे तो आख़िरी तारीख और परीक्षा से पहले आपके फ़ोन पर सूचना आएगी।
+अजून कोणतीही तारीख आलेली नाही. “मला आठवण करा” आत्ताच दाबा. आम्ही इथे तारीख जोडल्यावर शेवटच्या तारखेपूर्वी आणि परीक्षेपूर्वी तुमच्या फोनवर सूचना येईल.
+
+No exam matches. Try another word.
+कोई परीक्षा नहीं मिली। दूसरा शब्द लिखकर देखें।
+कोणतीही परीक्षा सापडली नाही. दुसरा शब्द लिहून पाहा.
+
+No. We wrote the questions, passages and poems ourselves, on the topics in the official syllabus. For past papers, look on the website of your exam board.
+नहीं। प्रश्न, गद्यांश और कविताएँ हमने आधिकारिक पाठ्यक्रम के विषयों पर खुद लिखी हैं। पिछले पेपर अपनी परीक्षा के बोर्ड की वेबसाइट पर देखें।
+नाही. प्रश्न, उतारे आणि कविता आम्ही अधिकृत अभ्यासक्रमातील विषयांवर स्वतः लिहिल्या आहेत. मागील पेपर तुमच्या परीक्षा मंडळाच्या संकेतस्थळावर पाहा.
+
+Not announced yet
+अभी घोषित नहीं
+अजून जाहीर नाही
+
+Not covered here
+यहाँ क्या नहीं है
+इथे काय नाही
+
+Not in CTET, GTET, TG TET, UPTET or Gujarat TET-I, whose official papers we read. So answer every question, even when you are not sure.
+CTET, GTET, TG TET, UPTET और गुजरात TET-I में नहीं कटते; इनके आधिकारिक काग़ज़ हमने पढ़े हैं। इसलिए पक्का न हो तब भी हर प्रश्न का उत्तर दें।
+CTET, GTET, TG TET, UPTET आणि गुजरात TET-I मध्ये कापले जात नाहीत; त्यांची अधिकृत कागदपत्रे आम्ही वाचली आहेत. म्हणून खात्री नसली तरी प्रत्येक प्रश्नाचे उत्तर द्या.
+
+Not sure yet?
+अभी तय नहीं है?
+अजून ठरले नाही?
+
+Notes:
+नोट्स:
+नोट्स:
+
+Notification
+अधिसूचना
+अधिसूचना
+
+Notification (expected)
+अधिसूचना (संभावित)
+अधिसूचना (अपेक्षित)
+
+Notification out
+अधिसूचना जारी
+अधिसूचना प्रसिद्ध
+
+Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.
+इस साइट की सूचनाएँ बंद हैं। ब्राउज़र की साइट सेटिंग में उन्हें चालू करें और फिर कोशिश करें।
+या साइटच्या सूचना बंद आहेत. ब्राउझरच्या साइट सेटिंगमध्ये त्या सुरू करा आणि पुन्हा प्रयत्न करा.
+
+Numerical Ability
+संख्यात्मक योग्यता
+संख्यात्मक क्षमता
+
+Odisha
+ओडिशा
+ओडिशा
+
+Odisha Teacher Eligibility Test
+ओडिशा शिक्षक पात्रता परीक्षा
+ओडिशा शिक्षक पात्रता परीक्षा
+
+Official website
+आधिकारिक वेबसाइट
+अधिकृत संकेतस्थळ
+
+On iPhone, phone reminders work after you add Vidyavana to your Home Screen (Share, then “Add to Home Screen”). The calendar works right away.
+iPhone पर रिमाइंडर तब चलते हैं जब आप विद्यावन को होम स्क्रीन पर जोड़ लें (Share, फिर “Add to Home Screen”)। कैलेंडर अभी भी काम करता है।
+iPhone वर रिमाइंडर विद्यावन होम स्क्रीनवर जोडल्यावर चालतात (Share, मग “Add to Home Screen”). कॅलेंडर लगेच चालते.
+
+On this page
+इस पृष्ठ पर
+या पानावर
+
+Online exam
+ऑनलाइन परीक्षा
+ऑनलाइन परीक्षा
+
+Open the file to add {n} dates to your calendar, with alerts before each one.
+फ़ाइल खोलें और {n} तारीखें अपने कैलेंडर में जोड़ें। हर तारीख से पहले सूचना मिलेगी।
+फाइल उघडा आणि {n} तारखा तुमच्या कॅलेंडरमध्ये जोडा. प्रत्येक तारखेपूर्वी सूचना मिळेल.
+
+Open today’s list
+आज की सूची खोलें
+आजची यादी उघडा
+
+Over for this cycle
+इस चक्र में पूरी हो चुकी
+या फेरीत पूर्ण झालेल्या
+
+PCS 2026 mains
+PCS 2026 मुख्य परीक्षा
+PCS 2026 मुख्य परीक्षा
+
+PCS 2026 prelims result
+PCS 2026 प्रारंभिक परीक्षा का परिणाम
+PCS 2026 पूर्व परीक्षेचा निकाल
+
+PCS 2027 notification
+PCS 2027 की अधिसूचना
+PCS 2027 ची अधिसूचना
+
+Paper 1
+पेपर 1
+पेपर 1
+
+Paper 1 (Classes 1 to 5)
+पेपर 1 (कक्षा 1 से 5)
+पेपर 1 (इयत्ता 1 ते 5)
+
+Paper 1 (morning) and Paper 2 (afternoon)
+पेपर 1 (सुबह) और पेपर 2 (दोपहर)
+पेपर 1 (सकाळी) आणि पेपर 2 (दुपारी)
+
+Paper 1 and Paper 2
+पेपर 1 और पेपर 2
+पेपर 1 आणि पेपर 2
+
+Paper 1 full mock
+पेपर 1 का पूरा मॉक
+पेपर 1 चा पूर्ण मॉक
+
+Paper 1 is for teaching Classes 1 to 5. Paper 2 is for Classes 6 to 8. If you want to teach both, take both papers.
+पेपर 1 कक्षा 1 से 5 पढ़ाने के लिए है। पेपर 2 कक्षा 6 से 8 के लिए है। दोनों पढ़ाना चाहते हैं तो दोनों पेपर दें।
+पेपर 1 इयत्ता 1 ते 5 ला शिकवण्यासाठी आहे. पेपर 2 इयत्ता 6 ते 8 साठी आहे. दोन्हींना शिकवायचे असेल तर दोन्ही पेपर द्या.
+
+Paper 1 result
+पेपर 1 का परिणाम
+पेपर 1 चा निकाल
+
+Paper 1, Classes 1 to 5
+पेपर 1, कक्षा 1 से 5
+पेपर 1, इयत्ता 1 ते 5
+
+Paper 1, part by part
+पेपर 1, हर भाग अलग से
+पेपर 1, भागानुसार
+
+Paper 1: General Studies
+पेपर 1: सामान्य अध्ययन
+पेपर 1: सामान्य अध्ययन
+
+Paper 1: history and culture; polity and society; economy; geography
+पेपर 1: इतिहास और संस्कृति; राजव्यवस्था और समाज; अर्थव्यवस्था; भूगोल
+पेपर 1: इतिहास आणि संस्कृती; राज्यव्यवस्था आणि समाज; अर्थव्यवस्था; भूगोल
+
+Paper 2
+पेपर 2
+पेपर 2
+
+Paper 2 (Classes 6 to 8)
+पेपर 2 (कक्षा 6 से 8)
+पेपर 2 (इयत्ता 6 ते 8)
+
+Paper 2 full mock: Maths and Science
+पेपर 2 का पूरा मॉक: गणित और विज्ञान
+पेपर 2 चा पूर्ण मॉक: गणित आणि विज्ञान
+
+Paper 2 full mock: Social Studies
+पेपर 2 का पूरा मॉक: सामाजिक अध्ययन
+पेपर 2 चा पूर्ण मॉक: सामाजिक शास्त्रे
+
+Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.
+पेपर 2 में सिर्फ़ पास होना है, यानी 33%। मुख्य परीक्षा में कौन जाएगा, यह पेपर 1 से तय होता है।
+पेपर 2 मध्ये फक्त उत्तीर्ण व्हायचे असते, म्हणजे 33%. मुख्य परीक्षेला कोण जाणार हे पेपर 1 वरून ठरते.
+
+Paper 2, Maths and Science
+पेपर 2, गणित और विज्ञान
+पेपर 2, गणित आणि विज्ञान
+
+Paper 2, Social Studies
+पेपर 2, सामाजिक अध्ययन
+पेपर 2, सामाजिक शास्त्रे
+
+Paper 2, part by part
+पेपर 2, हर भाग अलग से
+पेपर 2, भागानुसार
+
+Paper 2: CSAT (aptitude)
+पेपर 2: CSAT (अभिक्षमता)
+पेपर 2: CSAT (अभियोग्यता)
+
+Paper 2: mental ability; science and technology; current events
+पेपर 2: मानसिक योग्यता; विज्ञान और प्रौद्योगिकी; समसामयिक घटनाएँ
+पेपर 2: मानसिक क्षमता; विज्ञान आणि तंत्रज्ञान; चालू घडामोडी
+
+Part
+भाग
+भाग
+
+Part A: Tamil
+भाग A: तमिल
+भाग A: तमिळ
+
+Part B: General Studies and aptitude
+भाग B: सामान्य अध्ययन और अभिक्षमता
+भाग B: सामान्य अध्ययन आणि अभियोग्यता
+
+Pattern
+पैटर्न
+परीक्षेचे स्वरूप
+
+Phase 1 (expected)
+चरण 1 (संभावित)
+टप्पा 1 (अपेक्षित)
+
+Phase 1 (prelims)
+चरण 1 (प्रारंभिक)
+टप्पा 1 (पूर्व परीक्षा)
+
+Phase 2 (mains)
+चरण 2 (मुख्य)
+टप्पा 2 (मुख्य परीक्षा)
+
+Pick up where you stopped
+जहाँ रुके थे, वहीं से शुरू करें
+जिथे थांबलात तिथून सुरू करा
+
+Pick your exam
+अपनी परीक्षा चुनें
+तुमची परीक्षा निवडा
+
+Please tap “Allow” when your browser asks, so the reminder can reach you.
+जब ब्राउज़र पूछे तो “Allow” दबाएँ, तभी रिमाइंडर आप तक पहुँचेगा।
+ब्राउझर विचारेल तेव्हा “Allow” दाबा, म्हणजे रिमाइंडर तुमच्यापर्यंत पोहोचेल.
+
+Practice
+अभ्यास
+सराव
+
+Practise
+अभ्यास
+सराव
+
+Practise maths, reasoning, English and general knowledge
+गणित, रीज़निंग, अंग्रेज़ी और सामान्य ज्ञान का अभ्यास करें
+गणित, बुद्धिमत्ता, इंग्रजी आणि सामान्य ज्ञानाचा सराव करा
+
+Prelims
+प्रारंभिक परीक्षा
+पूर्व परीक्षा
+
+Prelims 2027
+प्रारंभिक परीक्षा 2027
+पूर्व परीक्षा 2027
+
+Prelims paper
+प्रारंभिक परीक्षा का पेपर
+पूर्व परीक्षेचा पेपर
+
+Prelims paper (2026)
+प्रारंभिक परीक्षा का पेपर (2026)
+पूर्व परीक्षेचा पेपर (2026)
+
+Prelims papers
+प्रारंभिक परीक्षा के पेपर
+पूर्व परीक्षेचे पेपर
+
+Prelims, 12 noon to 2 pm
+प्रारंभिक परीक्षा, दोपहर 12 से 2 बजे
+पूर्व परीक्षा, दुपारी 12 ते 2
+
+Primary level (Classes 1 to 5)
+प्राथमिक स्तर (कक्षा 1 से 5)
+प्राथमिक स्तर (इयत्ता 1 ते 5)
+
+Provisional allotment, 2026 exam
+अस्थायी आवंटन, 2026 की परीक्षा
+तात्पुरते वाटप, 2026 ची परीक्षा
+
+Quantitative Aptitude
+गणितीय अभियोग्यता
+संख्यात्मक अभियोग्यता
+
+Questions
+प्रश्न
+प्रश्न
+
+RAS 2027 notification
+RAS 2027 की अधिसूचना
+RAS 2027 ची अधिसूचना
+
+Railways
+रेलवे
+रेल्वे
+
+Rajasthan
+राजस्थान
+राजस्थान
+
+Read in the official {n}
+आधिकारिक दस्तावेज़ में पढ़ा गया: {n}
+अधिकृत दस्तऐवजात वाचले: {n}
+
+Read the Bihar budget and schemes
+बिहार बजट और योजनाएँ पढ़ें
+बिहारचा अर्थसंकल्प आणि योजना वाचा
+
+Reasoning
+रीज़निंग
+बुद्धिमत्ता
+
+Reasoning Ability
+तर्क क्षमता
+तर्कक्षमता
+
+Remind me
+मुझे याद दिलाएँ
+मला आठवण करा
+
+Reminders for this exam are off.
+इस परीक्षा के रिमाइंडर बंद हैं।
+या परीक्षेचे रिमाइंडर बंद आहेत.
+
+Reminders on
+रिमाइंडर चालू हैं
+रिमाइंडर सुरू आहेत
+
+Reported by news and coaching sites; we have not found an official notice with these dates yet
+समाचार और कोचिंग वेबसाइटों के अनुसार; इन तारीखों वाली आधिकारिक सूचना हमें अभी नहीं मिली है
+बातम्या आणि कोचिंग संकेतस्थळांनुसार; या तारखांची अधिकृत सूचना आम्हाला अजून मिळालेली नाही
+
+Reported by news and coaching sites; we have not found an official notice yet
+समाचार और कोचिंग वेबसाइटों के अनुसार; आधिकारिक सूचना हमें अभी नहीं मिली है
+बातम्या आणि कोचिंग संकेतस्थळांनुसार; अधिकृत सूचना आम्हाला अजून मिळालेली नाही
+
+Reported by news and coaching sites; we have not yet seen it on the official website
+समाचार और कोचिंग वेबसाइटों के अनुसार; हमने इसे अभी आधिकारिक वेबसाइट पर नहीं देखा है
+बातम्या आणि कोचिंग संकेतस्थळांनुसार; आम्ही ते अजून अधिकृत संकेतस्थळावर पाहिलेले नाही
+
+Result of the December 2026 test
+दिसंबर 2026 की परीक्षा का परिणाम
+डिसेंबर 2026 च्या परीक्षेचा निकाल
+
+Results
+परिणाम
+निकाल
+
+SSC
+SSC
+SSC
+
+Saving…
+सेव हो रहा है…
+जतन होत आहे…
+
+Screening test
+स्क्रीनिंग टेस्ट
+चाळणी परीक्षा
+
+Screening test (prelims)
+स्क्रीनिंग टेस्ट (प्रारंभिक)
+चाळणी परीक्षा (पूर्व)
+
+Screening test paper
+स्क्रीनिंग टेस्ट का पेपर
+चाळणी परीक्षेचा पेपर
+
+Screening test papers
+स्क्रीनिंग टेस्ट के पेपर
+चाळणी परीक्षेचे पेपर
+
+Search needs internet the first time. Check your connection and try again.
+पहली बार खोज के लिए इंटरनेट चाहिए। अपना कनेक्शन देखें और फिर कोशिश करें।
+पहिल्यांदा शोधण्यासाठी इंटरनेट लागते. कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.
+
+See the dates of all {n} exams
+सभी {n} परीक्षाओं की तारीखें देखें
+सर्व {n} परीक्षांच्या तारखा पाहा
+
+Seen on the official website
+आधिकारिक वेबसाइट पर देखा गया
+अधिकृत संकेतस्थळावर पाहिले
+
+Session 1
+सत्र 1
+सत्र 1
+
+Session 1 admit card
+सत्र 1 का प्रवेश पत्र
+सत्र 1 चे प्रवेशपत्र
+
+Session 1: Numerical and Mathematical Ability
+सत्र 1: संख्यात्मक और गणितीय योग्यता
+सत्र 1: संख्यात्मक आणि गणितीय क्षमता
+
+Session 1: Reasoning and Problem Solving
+सत्र 1: तर्क क्षमता और समस्या समाधान
+सत्र 1: तर्कक्षमता आणि समस्या निराकरण
+
+Session 2
+सत्र 2
+सत्र 2
+
+Session 2: English Language
+सत्र 2: अंग्रेज़ी भाषा
+सत्र 2: इंग्रजी भाषा
+
+Session 2: General Awareness
+सत्र 2: सामान्य जागरूकता
+सत्र 2: सामान्य जागरूकता
+
+She plans, explains and solves doubts, also from a photo
+वह योजना बनाती है, समझाती है और शंकाएँ दूर करती है, फ़ोटो से भी
+ती नियोजन करते, समजावते आणि शंका सोडवते, फोटोवरूनही
+
+Short notes
+छोटे नोट्स
+छोट्या नोट्स
+
+Show
+दिखाएँ
+दाखवा
+
+Source:
+स्रोत:
+स्रोत:
+
+State exams
+राज्य की परीक्षाएँ
+राज्य परीक्षा
+
+State-specific parts, such as current trends in education in Gujarat.
+राज्य से जुड़े हिस्से, जैसे गुजरात में शिक्षा के नए रुझान।
+राज्याशी संबंधित भाग, जसे गुजरातमधील शिक्षणातील नवे प्रवाह.
+
+Strong and weak topics, mock scores
+मज़बूत और कमज़ोर विषय, मॉक के अंक
+पक्के आणि कच्चे विषय, मॉकचे गुण
+
+Sunday Monday Tuesday Wednesday Thursday Friday Saturday
+रविवार सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार
+रविवार सोमवार मंगळवार बुधवार गुरुवार शुक्रवार शनिवार
+
+TET 2027: free mock tests, notes and dates
+TET 2027: मुफ़्त मॉक टेस्ट, नोट्स और तारीखें
+TET 2027: मोफत मॉक टेस्ट, नोट्स आणि तारखा
+
+TET-I (date is tentative)
+TET-I (तारीख अस्थायी है)
+TET-I (तारीख तात्पुरती आहे)
+
+TET-I paper
+TET-I पेपर
+TET-I पेपर
+
+Tamil Nadu
+तमिलनाडु
+तमिळनाडू
+
+Tap a topic to practise.
+अभ्यास के लिए किसी विषय पर टैप करें।
+सरावासाठी एखाद्या विषयावर टॅप करा.
+
+Teacher tests (TET)
+शिक्षक पात्रता परीक्षा (TET)
+शिक्षक पात्रता परीक्षा (TET)
+
+Teaching
+शिक्षण
+शिक्षक
+
+Telangana
+तेलंगाना
+तेलंगणा
+
+Telangana Teacher Eligibility Test
+तेलंगाना शिक्षक पात्रता परीक्षा
+तेलंगणा शिक्षक पात्रता परीक्षा
+
+Tell us
+हमें बताएँ
+आम्हाला सांगा
+
+Tell us which one to add
+हमें बताएँ, कौन सी जोड़ें
+कोणती जोडायची ते सांगा
+
+Ten mixed questions, about 8 minutes
+दस मिले-जुले प्रश्न, लगभग 8 मिनट
+दहा मिश्र प्रश्न, सुमारे 8 मिनिटे
+
+The 150 marks are in the notice. Past papers had 150 questions of 1 mark each.
+सूचना में 150 अंक दिए गए हैं। पिछले पेपरों में 1-1 अंक के 150 प्रश्न थे।
+सूचनेत 150 गुण दिले आहेत. मागील पेपरमध्ये प्रत्येकी 1 गुणाचे 150 प्रश्न होते.
+
+The Child Development and teaching questions in Marathi. They are in English and Hindi.
+बाल विकास और शिक्षण के प्रश्न मराठी में। ये अंग्रेज़ी और हिन्दी में हैं।
+बालविकास आणि अध्यापनाचे प्रश्न मराठीत. ते सध्या इंग्रजी आणि हिंदीत आहेत.
+
+The allotment month and the paper were read in the IBPS notification
+आवंटन का महीना और पेपर की जानकारी IBPS की अधिसूचना में पढ़ी गई
+वाटपाचा महिना आणि पेपरची माहिती IBPS च्या अधिसूचनेत वाचली
+
+The application page for OTET 2027 is open on the board’s website, where we saw it. The dates are as reported by news sites
+OTET 2027 का आवेदन पृष्ठ बोर्ड की वेबसाइट पर खुला है, हमने उसे देखा। तारीखें समाचार वेबसाइटों के अनुसार हैं
+OTET 2027 चे अर्जाचे पान मंडळाच्या संकेतस्थळावर सुरू आहे, आम्ही ते पाहिले. तारखा बातम्यांच्या संकेतस्थळांनुसार आहेत
+
+The next cycle will be added when it is announced.
+अगला चक्र घोषित होने पर यहाँ जोड़ा जाएगा।
+पुढची फेरी जाहीर झाल्यावर इथे जोडली जाईल.
+
+The next notice can change it.
+अगली सूचना में यह बदल सकता है।
+पुढील सूचनेत हे बदलू शकते.
+
+The paper
+पेपर
+पेपर
+
+The subjects are English, general science, current events, history, geography, polity and economy, the national movement, and mental ability.
+विषय हैं: अंग्रेज़ी, सामान्य विज्ञान, समसामयिक घटनाएँ, इतिहास, भूगोल, राजव्यवस्था और अर्थव्यवस्था, राष्ट्रीय आंदोलन, और मानसिक योग्यता।
+विषय: इंग्रजी, सामान्य विज्ञान, चालू घडामोडी, इतिहास, भूगोल, राज्यव्यवस्था आणि अर्थव्यवस्था, राष्ट्रीय चळवळ, आणि मानसिक क्षमता.
+
+This browser cannot show reminders, but the calendar works.
+यह ब्राउज़र रिमाइंडर नहीं दिखा सकता, पर कैलेंडर काम करता है।
+हा ब्राउझर रिमाइंडर दाखवू शकत नाही, पण कॅलेंडर चालते.
+
+Tier 1 paper
+टियर 1 का पेपर
+टियर 1 चा पेपर
+
+Tier 1 result
+टियर 1 का परिणाम
+टियर 1 चा निकाल
+
+Tier 2
+टियर 2
+टियर 2
+
+Time:
+समय:
+वेळ:
+
+To pass you need 60% (90 marks) in the general category, and 55% (83 marks) for SC, ST, OBC and differently abled candidates. In each subject of Paper 1 except Child Development, half the questions are about how to teach it. In Paper 2, Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.
+पास होने के लिए सामान्य वर्ग में 60% (90 अंक), और SC, ST, OBC तथा दिव्यांग उम्मीदवारों के लिए 55% (83 अंक) चाहिए। पेपर 1 में बाल विकास को छोड़कर हर विषय के आधे प्रश्न उसे पढ़ाने के तरीके पर होते हैं। पेपर 2 में गणित और पर्यावरण अध्ययन की जगह गणित और विज्ञान, या सामाजिक अध्ययन (60 प्रश्न) होता है।
+उत्तीर्ण होण्यासाठी सामान्य गटात 60% (90 गुण), आणि SC, ST, OBC व दिव्यांग उमेदवारांसाठी 55% (83 गुण) हवेत. पेपर 1 मध्ये बालविकास सोडून प्रत्येक विषयातील निम्मे प्रश्न तो कसा शिकवायचा यावर असतात. पेपर 2 मध्ये गणित आणि परिसर अभ्यासाच्या जागी गणित व विज्ञान, किंवा सामाजिक शास्त्रे (60 प्रश्न) असतात.
+
+To pass you need 90 of 150 in the general category, and 82 for SC, ST, OBC, EWS and the other reserved categories. In the upper primary paper (Classes 6 to 8), Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.
+पास होने के लिए सामान्य वर्ग में 150 में से 90, और SC, ST, OBC, EWS तथा दूसरे आरक्षित वर्गों में 82 अंक चाहिए। उच्च प्राथमिक पेपर (कक्षा 6 से 8) में गणित और पर्यावरण अध्ययन की जगह गणित और विज्ञान, या सामाजिक अध्ययन (60 प्रश्न) होता है।
+उत्तीर्ण होण्यासाठी सामान्य गटात 150 पैकी 90, आणि SC, ST, OBC, EWS व इतर राखीव गटांत 82 गुण हवेत. उच्च प्राथमिक पेपरमध्ये (इयत्ता 6 ते 8) गणित आणि परिसर अभ्यासाच्या जागी गणित व विज्ञान, किंवा सामाजिक शास्त्रे (60 प्रश्न) असतात.
+
+Today
+आज
+आज
+
+Today’s 10
+आज के 10
+आजचे 10
+
+Today’s list
+आज की सूची
+आजची यादी
+
+Today’s list is done
+आज की सूची पूरी हुई
+आजची यादी पूर्ण झाली
+
+Topics
+विषय
+विषय
+
+Topics and notes
+विषय और नोट्स
+विषय आणि नोट्स
+
+Total
+कुल
+एकूण
+
+Two languages
+दो भाषाएँ
+दोन भाषा
+
+Type a name: UPTET, SSC, BPSC
+नाम लिखें: UPTET, SSC, BPSC
+नाव लिहा: UPTET, SSC, BPSC
+
+Type the name of your exam
+अपनी परीक्षा का नाम लिखें
+तुमच्या परीक्षेचे नाव लिहा
+
+Use your books and the official syllabus for these.
+इनके लिए अपनी किताबें और आधिकारिक पाठ्यक्रम देखें।
+यांसाठी तुमची पुस्तके आणि अधिकृत अभ्यासक्रम वापरा.
+
+Useful for most exams
+ज़्यादातर परीक्षाओं में काम आता है
+बहुतेक परीक्षांसाठी उपयोगी
+
+Usually 60%, which is 90 out of 150, in the general category. Reserved categories need less, and the figure differs from state to state. Your exam’s page here gives it where we have read it.
+आम तौर पर सामान्य वर्ग में 60%, यानी 150 में से 90। आरक्षित वर्गों को कम चाहिए, और यह हर राज्य में अलग है। जहाँ हमने इसे पढ़ा है, वहाँ आपकी परीक्षा के पृष्ठ पर लिखा है।
+साधारणपणे सामान्य गटात 60%, म्हणजे 150 पैकी 90. राखीव गटांना कमी लागतात, आणि हा आकडा राज्यानुसार वेगळा असतो. आम्ही तो जिथे वाचला आहे तिथे तुमच्या परीक्षेच्या पानावर दिला आहे.
+
+Uttar Pradesh
+उत्तर प्रदेश
+उत्तर प्रदेश
+
+Vidyavana
+विद्यावन
+विद्यावन
+
+Vidyavana Exams
+विद्यावन परीक्षा
+विद्यावन परीक्षा
+
+Vidyavana Exams: free practice, mock tests and dates
+विद्यावन परीक्षा: मुफ़्त अभ्यास, मॉक टेस्ट और तारीखें
+विद्यावन परीक्षा: मोफत सराव, मॉक टेस्ट आणि तारखा
+
+WBCS 2024 mains
+WBCS 2024 मुख्य परीक्षा
+WBCS 2024 मुख्य परीक्षा
+
+WBCS 2025 application dates
+WBCS 2025 आवेदन की तारीखें
+WBCS 2025 अर्जाच्या तारखा
+
+We do not have practice in this exam’s own subjects yet.
+इस परीक्षा के अपने विषयों का अभ्यास अभी हमारे पास नहीं है।
+या परीक्षेच्या स्वतःच्या विषयांचा सराव आमच्याकडे अजून नाही.
+
+We do not have practice in this exam’s own subjects yet. Its dates and pattern are here, and these help with most exams.
+इस परीक्षा के अपने विषयों का अभ्यास अभी हमारे पास नहीं है। इसकी तारीखें और पैटर्न यहाँ हैं, और नीचे का अभ्यास ज़्यादातर परीक्षाओं में काम आता है।
+या परीक्षेच्या स्वतःच्या विषयांचा सराव आमच्याकडे अजून नाही. तिच्या तारखा आणि स्वरूप इथे आहे, आणि खालील सराव बहुतेक परीक्षांसाठी उपयोगी आहे.
+
+We do not have “{n}” yet.
+“{n}” अभी हमारे पास नहीं है।
+“{n}” आमच्याकडे अजून नाही.
+
+We read NTA's CUET page: it says the 2027 details are yet to be published. May is our estimate from last year
+हमने NTA का CUET पृष्ठ पढ़ा: उसमें लिखा है कि 2027 की जानकारी अभी आनी है। मई पिछले साल के आधार पर हमारा अनुमान है
+आम्ही NTA चे CUET पान वाचले: 2027 ची माहिती अजून यायची आहे असे त्यात आहे. मे हा मागील वर्षावरून आमचा अंदाज आहे
+
+We read ctet.nic.in: there is no 2027 notice yet
+हमने ctet.nic.in पढ़ी: 2027 की कोई सूचना अभी नहीं है
+आम्ही ctet.nic.in वाचले: 2027 ची सूचना अजून नाही
+
+We read mahatet.in: it shows the notice that the June 2026 exam was postponed, and no new date
+हमने mahatet.in पढ़ी: उसमें जून 2026 की परीक्षा टलने की सूचना है, नई तारीख नहीं है
+आम्ही mahatet.in वाचले: जून 2026 ची परीक्षा पुढे ढकलल्याची सूचना तिथे आहे, नवी तारीख नाही
+
+We read the SBI careers page: the 2026 mains result is not shown there yet, and there is no 2027 notice
+हमने SBI का करियर पृष्ठ पढ़ा: 2026 की मुख्य परीक्षा का परिणाम वहाँ अभी नहीं है, और 2027 की कोई सूचना नहीं है
+आम्ही SBI चे करिअर पान वाचले: 2026 च्या मुख्य परीक्षेचा निकाल तिथे अजून नाही, आणि 2027 ची सूचना नाही
+
+We read the SBI careers page: the 2026 selection is at the interview stage, and there is no 2027 notice yet
+हमने SBI का करियर पृष्ठ पढ़ा: 2026 का चयन साक्षात्कार के चरण में है, और 2027 की कोई सूचना अभी नहीं है
+आम्ही SBI चे करिअर पान वाचले: 2026 ची निवड मुलाखतीच्या टप्प्यात आहे, आणि 2027 ची सूचना अजून नाही
+
+We read the SSC notice and notice board: the Tier 2 date will be notified later
+हमने SSC की सूचना और सूचना-पट्ट पढ़ा: टियर 2 की तारीख बाद में बताई जाएगी
+आम्ही SSC ची सूचना आणि सूचना फलक वाचला: टियर 2 ची तारीख नंतर कळवली जाईल
+
+We read the SSC notice board up to 24 December 2026: there is no MTS 2026 notice yet
+हमने 24 दिसंबर 2026 तक का SSC सूचना-पट्ट पढ़ा: MTS 2026 की कोई सूचना अभी नहीं है
+आम्ही 24 डिसेंबर 2026 पर्यंतचा SSC सूचना फलक वाचला: MTS 2026 ची सूचना अजून नाही
+
+We read the SSC notice board: its latest CGL notice is the Tier 1 answer key of 4 November 2026, and there is no Tier 2 date yet
+हमने SSC सूचना-पट्ट पढ़ा: CGL की सबसे नई सूचना 4 नवंबर 2026 की टियर 1 उत्तर कुंजी है, और टियर 2 की तारीख अभी नहीं है
+आम्ही SSC सूचना फलक वाचला: CGL ची सर्वांत नवी सूचना 4 नोव्हेंबर 2026 ची टियर 1 उत्तरतालिका आहे, आणि टियर 2 ची तारीख अजून नाही
+
+We read the SSC notice board: the Paper 1 answer key came on 15 December 2026, and there is no Paper 2 date yet
+हमने SSC सूचना-पट्ट पढ़ा: पेपर 1 की उत्तर कुंजी 15 दिसंबर 2026 को आई, और पेपर 2 की तारीख अभी नहीं है
+आम्ही SSC सूचना फलक वाचला: पेपर 1 ची उत्तरतालिका 15 डिसेंबर 2026 रोजी आली, आणि पेपर 2 ची तारीख अजून नाही
+
+We read the news list on the TGPSC website: it has no new Group I or Group II notice
+हमने TGPSC वेबसाइट की समाचार सूची पढ़ी: ग्रुप I या ग्रुप II की कोई नई सूचना नहीं है
+आम्ही TGPSC संकेतस्थळावरील बातम्यांची यादी वाचली: गट I किंवा गट II ची नवी सूचना नाही
+
+We read the notices on psc.wb.gov.in: the WBCS 2024 prelims result came on 5 November 2026, and there is no mains date yet
+हमने psc.wb.gov.in की सूचनाएँ पढ़ीं: WBCS 2024 की प्रारंभिक परीक्षा का परिणाम 5 नवंबर 2026 को आया, और मुख्य परीक्षा की तारीख अभी नहीं है
+आम्ही psc.wb.gov.in वरील सूचना वाचल्या: WBCS 2024 पूर्व परीक्षेचा निकाल 5 नोव्हेंबर 2026 रोजी आला, आणि मुख्य परीक्षेची तारीख अजून नाही
+
+We read the schedule page on mpsc.gov.in: the newest schedule there is for 2026, and no 2027 dates are out
+हमने mpsc.gov.in का कार्यक्रम पृष्ठ पढ़ा: वहाँ सबसे नया कार्यक्रम 2026 का है, 2027 की कोई तारीख नहीं आई है
+आम्ही mpsc.gov.in वरील वेळापत्रक पान वाचले: तिथे सर्वांत नवे वेळापत्रक 2026 चे आहे, 2027 च्या तारखा आलेल्या नाहीत
+
+We read uppsc.up.nic.in: its calendar put the PCS 2026 prelims on 6 December 2026, and the 2027 calendar is not out yet
+हमने uppsc.up.nic.in पढ़ी: उसके कैलेंडर में PCS 2026 की प्रारंभिक परीक्षा 6 दिसंबर 2026 को थी, और 2027 का कैलेंडर अभी नहीं आया है
+आम्ही uppsc.up.nic.in वाचले: त्याच्या वेळापत्रकात PCS 2026 पूर्व परीक्षा 6 डिसेंबर 2026 रोजी होती, आणि 2027 चे वेळापत्रक अजून आलेले नाही
+
+West Bengal
+पश्चिम बंगाल
+पश्चिम बंगाल
+
+West Bengal Civil Service
+पश्चिम बंगाल सिविल सेवा
+पश्चिम बंगाल नागरी सेवा
+
+What
+क्या
+काय
+
+What are the pass marks?
+पास होने के अंक कितने हैं?
+उत्तीर्ण होण्यासाठी किती गुण लागतात?
+
+What should I do today?
+आज क्या पढ़ूँ?
+आज काय अभ्यास करू?
+
+What we do not have yet
+हमारे पास अभी क्या नहीं है
+आमच्याकडे अजून काय नाही
+
+When
+कब
+कधी
+
+Which exam is yours?
+आपकी परीक्षा कौन सी है?
+तुमची परीक्षा कोणती?
+
+Which paper should I take?
+मुझे कौन सा पेपर देना चाहिए?
+मी कोणता पेपर द्यावा?
+
+Written exam
+लिखित परीक्षा
+लेखी परीक्षा
+
+You have 120 minutes for 150 questions, which is 30 minutes less than most other teacher tests. In the last part, 20 questions are on Environmental Studies, 5 on general knowledge and reasoning, and 5 on current trends in education.
+150 प्रश्नों के लिए 120 मिनट मिलते हैं, जो ज़्यादातर दूसरी शिक्षक परीक्षाओं से 30 मिनट कम है। आख़िरी भाग में 20 प्रश्न पर्यावरण अध्ययन के, 5 सामान्य ज्ञान और तर्क के, और 5 शिक्षा के नए रुझानों के होते हैं।
+150 प्रश्नांसाठी 120 मिनिटे मिळतात, जी बहुतेक इतर शिक्षक परीक्षांपेक्षा 30 मिनिटांनी कमी आहेत. शेवटच्या भागात 20 प्रश्न परिसर अभ्यासाचे, 5 सामान्य ज्ञान व बुद्धिमत्तेचे, आणि 5 शिक्षणातील नव्या प्रवाहांचे असतात.
+
+You need 40% in Part A for Part B to be marked.
+भाग B जाँचा जाए, इसके लिए भाग A में 40% चाहिए।
+भाग B तपासला जाण्यासाठी भाग A मध्ये 40% हवेत.
+
+Your exam
+आपकी परीक्षा
+तुमची परीक्षा
+
+Your exam<br>is today
+आपकी परीक्षा<br>आज है
+तुमची परीक्षा<br>आज आहे
+
+Your state
+आपका राज्य
+तुमचे राज्य
+
+Your state is not here? The papers of most states follow the same pattern, so the practice below still helps.
+आपका राज्य यहाँ नहीं है? ज़्यादातर राज्यों के पेपर एक जैसे पैटर्न पर होते हैं, इसलिए नीचे का अभ्यास फिर भी काम आएगा।
+तुमचे राज्य इथे नाही? बहुतेक राज्यांचे पेपर एकाच स्वरूपाचे असतात, त्यामुळे खालील सराव तरीही उपयोगी आहे.
+
+a quarter of the marks for a wrong answer
+ग़लत उत्तर पर उसके एक चौथाई अंक कटेंगे
+चुकीच्या उत्तराला त्या प्रश्नाच्या एक चतुर्थांश गुण वजा
+
+checked {n}
+{n} को जाँचा गया
+{n} रोजी तपासले
+
+date awaited
+तारीख का इंतज़ार
+तारखेची प्रतीक्षा
+
+day left
+दिन बाकी
+दिवस बाकी
+
+days left
+दिन बाकी
+दिवस बाकी
+
+done
+हो चुकी
+झाले
+
+exam in February 2027
+परीक्षा फ़रवरी 2027 में
+परीक्षा फेब्रुवारी 2027 मध्ये
+
+getting there
+सुधर रहा है
+सुधारत आहे
+
+in {n} days
+{n} दिन में
+{n} दिवसांत
+
+needs work
+मेहनत चाहिए
+मेहनत हवी
+
+none
+कुछ नहीं
+नाही
+
+none in Session 1; 1 mark for a wrong answer in Session 2
+सत्र 1 में नहीं; सत्र 2 में ग़लत उत्तर पर 1 अंक कटेगा
+सत्र 1 मध्ये नाही; सत्र 2 मध्ये चुकीच्या उत्तराला 1 गुण वजा
+
+none, so answer every question
+नहीं, इसलिए हर प्रश्न का उत्तर दें
+नाही, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या
+
+not tried yet
+अभी शुरू नहीं किया
+अजून सुरू केले नाही
+
+official website
+आधिकारिक वेबसाइट
+अधिकृत संकेतस्थळ
+
+or Social Studies
+या सामाजिक अध्ययन
+किंवा सामाजिक शास्त्रे
+
+please confirm
+कृपया पुष्टि करें
+कृपया खात्री करा
+
+strong
+मज़बूत
+पक्के
+
+today
+आज
+आज
+
+tomorrow
+कल
+उद्या
+
+{a} to {b}
+{a} से {b}
+{a} ते {b}
+
+{n} days
+{n} दिन
+{n} दिवस
+
+{n} exams
+{n} परीक्षाएँ
+{n} परीक्षा
+
+{n} minutes left
+{n} मिनट बाकी
+{n} मिनिटे बाकी
+
+{n} questions
+{n} प्रश्न
+{n} प्रश्न
+
+{n} ready to try again
+{n} फिर से करने के लिए तैयार
+{n} पुन्हा सोडवायला तयार
+
+{n} teacher-test questions, all written by Vidyavana. Found a mistake? Write to
+{n} शिक्षक परीक्षा प्रश्न, सभी विद्यावन ने लिखे हैं। कोई ग़लती मिली? यहाँ लिखें:
+{n} शिक्षक परीक्षा प्रश्न, सर्व विद्यावनने लिहिलेले. चूक सापडली? इथे लिहा:
+
+{n} topics
+{n} विषय
+{n} विषय
+
+{n}: exam dates and last date to apply
+{n}: परीक्षा की तारीखें और आवेदन की आख़िरी तारीख
+{n}: परीक्षेच्या तारखा आणि अर्जाची शेवटची तारीख
+
+¼ of the marks for a wrong answer
+ग़लत उत्तर पर उस प्रश्न के ¼ अंक कटेंगे
+चुकीच्या उत्तराला त्या प्रश्नाचे ¼ गुण वजा
+
+⅓ mark for a wrong answer
+ग़लत उत्तर पर ⅓ अंक कटेगा
+चुकीच्या उत्तराला ⅓ गुण वजा
+
+⅓ of the marks for a wrong answer
+ग़लत उत्तर पर उस प्रश्न के ⅓ अंक कटेंगे
+चुकीच्या उत्तराला त्या प्रश्नाचे ⅓ गुण वजा
+
+Andhra Pradesh Public Service Commission
+आंध्र प्रदेश लोक सेवा आयोग
+आंध्र प्रदेश लोकसेवा आयोग
+
+Applications closed in December. Your own day and session are on your hall ticket.
+आवेदन दिसंबर में बंद हो गए। आपका दिन और सत्र आपके हॉल टिकट पर है।
+अर्ज डिसेंबरमध्ये बंद झाले. तुमचा दिवस आणि सत्र तुमच्या हॉल तिकिटावर आहे.
+
+Applications closed on 18 December 2026.
+आवेदन 18 दिसंबर 2026 को बंद हो गए।
+अर्ज 18 डिसेंबर 2026 रोजी बंद झाले.
+
+Applications closed on 21 December 2026. The screening test is on paper (OMR) and the mains is on computer.
+आवेदन 21 दिसंबर 2026 को बंद हो गए। स्क्रीनिंग टेस्ट काग़ज़ पर (OMR) है और मुख्य परीक्षा कंप्यूटर पर।
+अर्ज 21 डिसेंबर 2026 रोजी बंद झाले. चाळणी परीक्षा कागदावर (OMR) आहे आणि मुख्य परीक्षा संगणकावर.
+
+Applications closed on 22 December 2026.
+आवेदन 22 दिसंबर 2026 को बंद हो गए।
+अर्ज 22 डिसेंबर 2026 रोजी बंद झाले.
+
+Applications closed on 24 December 2026.
+आवेदन 24 दिसंबर 2026 को बंद हो गए।
+अर्ज 24 डिसेंबर 2026 रोजी बंद झाले.
+
+Apply separately for each post. One common first-stage CBT covers them all; its date will be on the GSSC website and in a local daily.
+हर पद के लिए अलग आवेदन करें। सबके लिए पहले चरण का एक ही CBT होगा; उसकी तारीख GSSC की वेबसाइट और एक स्थानीय अख़बार में आएगी।
+प्रत्येक पदासाठी वेगळा अर्ज करा. सर्वांसाठी पहिल्या टप्प्याचे एकच CBT असेल; त्याची तारीख GSSC च्या संकेतस्थळावर आणि स्थानिक दैनिकात येईल.
+
+Bihar Public Service Commission
+बिहार लोक सेवा आयोग
+बिहार लोकसेवा आयोग
+
+Board of Secondary Education, Odisha
+माध्यमिक शिक्षा बोर्ड, ओडिशा
+माध्यमिक शिक्षण मंडळ, ओडिशा
+
+Border Security Force for BSF, CRPF, SSB and ITBP
+सीमा सुरक्षा बल (BSF), BSF, CRPF, SSB और ITBP के लिए
+सीमा सुरक्षा दल (BSF), BSF, CRPF, SSB आणि ITBP साठी
+
+CBT-1 is reported to have been held from 3 to 5 November 2026. Its result comes before the CBT-2 date.
+ख़बरों के अनुसार CBT-1 3 से 5 नवंबर 2026 तक हुई। पहले उसका परिणाम आएगा, फिर CBT-2 की तारीख।
+बातम्यांनुसार CBT-1 3 ते 5 नोव्हेंबर 2026 या काळात झाली. आधी तिचा निकाल येईल, मग CBT-2 ची तारीख.
+
+Central Board of Secondary Education (CBSE)
+केंद्रीय माध्यमिक शिक्षा बोर्ड (CBSE)
+केंद्रीय माध्यमिक शिक्षण मंडळ (CBSE)
+
+Class 10 or ITI pass candidates with a 15-year Goa residence certificate, for MTS, driver, sailor, milkman, constable and other posts.
+10वीं या ITI पास उम्मीदवार, जिनके पास गोवा का 15 साल का निवास प्रमाणपत्र हो। MTS, ड्राइवर, नाविक, दूधवाला, कांस्टेबल और दूसरे पदों के लिए।
+दहावी किंवा ITI उत्तीर्ण उमेदवार, ज्यांच्याकडे गोव्याचा 15 वर्षांचा रहिवासी दाखला आहे. MTS, चालक, खलाशी, दूधवाला, कॉन्स्टेबल आणि इतर पदांसाठी.
+
+Class 10 pass candidates aged 18 to 23, for constable posts in BSF, CISF, CRPF, ITBP, SSB, SSF, NIA and Assam Rifles.
+18 से 23 साल के 10वीं पास उम्मीदवार। BSF, CISF, CRPF, ITBP, SSB, SSF, NIA और असम राइफ़ल्स में कांस्टेबल पदों के लिए।
+18 ते 23 वर्षांचे दहावी उत्तीर्ण उमेदवार. BSF, CISF, CRPF, ITBP, SSB, SSF, NIA आणि आसाम रायफल्समधील कॉन्स्टेबल पदांसाठी.
+
+Class 10 pass candidates with ITI, or with a diploma or degree in engineering, for Assistant Loco Pilot posts.
+ITI के साथ 10वीं पास, या इंजीनियरिंग में डिप्लोमा या डिग्री वाले उम्मीदवार। असिस्टेंट लोको पायलट पदों के लिए।
+ITI सह दहावी उत्तीर्ण, किंवा अभियांत्रिकी पदविका वा पदवी असलेले उमेदवार. असिस्टंट लोको पायलट पदांसाठी.
+
+Class 10 pass candidates, for Multi-Tasking Staff and Havaldar posts in central government offices.
+10वीं पास उम्मीदवार। केंद्र सरकार के दफ़्तरों में मल्टी-टास्किंग स्टाफ़ और हवलदार पदों के लिए।
+दहावी उत्तीर्ण उमेदवार. केंद्र सरकारच्या कार्यालयांतील मल्टी-टास्किंग स्टाफ आणि हवालदार पदांसाठी.
+
+Class 10 pass or ITI candidates, for track maintainer, helper and other Level 1 posts in Indian Railways.
+10वीं या ITI पास उम्मीदवार। भारतीय रेल में ट्रैक मेंटेनर, हेल्पर और दूसरे लेवल 1 पदों के लिए।
+दहावी किंवा ITI उत्तीर्ण उमेदवार. भारतीय रेल्वेतील ट्रॅक मेंटेनर, हेल्पर आणि इतर लेव्हल 1 पदांसाठी.
+
+Class 12 biology students, for MBBS, BDS, BAMS, BHMS and other medical courses.
+12वीं के जीव विज्ञान के विद्यार्थी। MBBS, BDS, BAMS, BHMS और दूसरे मेडिकल कोर्स के लिए।
+बारावीचे जीवशास्त्राचे विद्यार्थी. MBBS, BDS, BAMS, BHMS आणि इतर वैद्यकीय अभ्यासक्रमांसाठी.
+
+Class 12 pass candidates, for Lower Division Clerk, Junior Secretariat Assistant and Data Entry Operator posts.
+12वीं पास उम्मीदवार। लोअर डिवीज़न क्लर्क, जूनियर सेक्रेटेरिएट असिस्टेंट और डेटा एंट्री ऑपरेटर पदों के लिए।
+बारावी उत्तीर्ण उमेदवार. लोअर डिव्हिजन क्लार्क, ज्युनियर सेक्रेटरिएट असिस्टंट आणि डेटा एंट्री ऑपरेटर पदांसाठी.
+
+Class 12 pass candidates, for clerk, typist, accounts and train clerk posts in Indian Railways.
+12वीं पास उम्मीदवार। भारतीय रेल में क्लर्क, टाइपिस्ट, अकाउंट्स और ट्रेन क्लर्क पदों के लिए।
+बारावी उत्तीर्ण उमेदवार. भारतीय रेल्वेतील क्लार्क, टायपिस्ट, अकाउंट्स आणि ट्रेन क्लार्क पदांसाठी.
+
+Class 12 science students, for B.E./B.Tech at NITs, IIITs and other colleges, and the first step to JEE Advanced (IITs).
+12वीं के विज्ञान के विद्यार्थी। NIT, IIIT और दूसरे कॉलेजों में B.E./B.Tech के लिए, और JEE Advanced (IIT) का पहला कदम।
+बारावीचे विज्ञानाचे विद्यार्थी. NIT, IIIT आणि इतर महाविद्यालयांत B.E./B.Tech साठी, आणि JEE Advanced (IIT) चे पहिले पाऊल.
+
+Class 12 students, for BA, BSc, BCom and other degree courses at central and many other universities.
+12वीं के विद्यार्थी। केंद्रीय और कई दूसरे विश्वविद्यालयों में BA, BSc, BCom और दूसरे डिग्री कोर्स के लिए।
+बारावीचे विद्यार्थी. केंद्रीय आणि इतर अनेक विद्यापीठांत BA, BSc, BCom आणि इतर पदवी अभ्यासक्रमांसाठी.
+
+Department of School Education, Telangana
+स्कूल शिक्षा विभाग, तेलंगाना
+शालेय शिक्षण विभाग, तेलंगणा
+
+Engineering and science graduates, for M.Tech/PhD admissions and jobs in public sector companies.
+इंजीनियरिंग और विज्ञान के स्नातक। M.Tech/PhD में प्रवेश और सरकारी कंपनियों में नौकरी के लिए।
+अभियांत्रिकी आणि विज्ञानाचे पदवीधर. M.Tech/PhD प्रवेश आणि सरकारी कंपन्यांतील नोकऱ्यांसाठी.
+
+Engineering graduates, for Group A engineering services of the Government of India.
+इंजीनियरिंग के स्नातक। भारत सरकार की ग्रुप A इंजीनियरिंग सेवाओं के लिए।
+अभियांत्रिकीचे पदवीधर. भारत सरकारच्या गट A अभियांत्रिकी सेवांसाठी.
+
+Every question now has a fifth choice, E, for “not attempted”. Mark E when you skip a question: a row with nothing marked loses ⅓ mark, like a wrong answer.
+अब हर प्रश्न में पाँचवाँ विकल्प E है, यानी “प्रयास नहीं किया”। कोई प्रश्न छोड़ें तो E भरें: जिस पंक्ति में कुछ नहीं भरा, उस पर ग़लत उत्तर की तरह ⅓ अंक कटेगा।
+आता प्रत्येक प्रश्नाला E हा पाचवा पर्याय आहे, म्हणजे “प्रयत्न केला नाही”. प्रश्न सोडल्यास E भरा: ज्या ओळीत काहीच भरले नाही तिथे चुकीच्या उत्तराप्रमाणे ⅓ गुण वजा होतो.
+
+Goa Board of Secondary and Higher Secondary Education
+गोवा माध्यमिक और उच्च माध्यमिक शिक्षा बोर्ड
+गोवा माध्यमिक आणि उच्च माध्यमिक शिक्षण मंडळ
+
+Goa Staff Selection Commission
+गोवा कर्मचारी चयन आयोग (GSSC)
+गोवा कर्मचारी निवड आयोग (GSSC)
+
+Graduates aged 20 to 25, for Assistant Commandant in BSF, CRPF, CISF, ITBP and SSB.
+20 से 25 साल के स्नातक। BSF, CRPF, CISF, ITBP और SSB में असिस्टेंट कमांडेंट पद के लिए।
+20 ते 25 वर्षांचे पदवीधर. BSF, CRPF, CISF, ITBP आणि SSB मधील असिस्टंट कमांडंट पदासाठी.
+
+Graduates aged 21 and above, for the IAS, IPS, IFS and other central services. The same prelims also selects for the Indian Forest Service.
+21 साल और उससे ऊपर के स्नातक। IAS, IPS, IFS और दूसरी केंद्रीय सेवाओं के लिए। यही प्रारंभिक परीक्षा भारतीय वन सेवा के लिए भी चुनती है।
+21 वर्षे आणि त्यावरील पदवीधर. IAS, IPS, IFS आणि इतर केंद्रीय सेवांसाठी. हीच पूर्व परीक्षा भारतीय वन सेवेसाठीही निवड करते.
+
+Graduates and postgraduates, for Assistant Manager in rural development banking, Rajbhasha, and Protocol and Security.
+स्नातक और स्नातकोत्तर। ग्रामीण विकास बैंकिंग, राजभाषा, और प्रोटोकॉल एवं सुरक्षा में असिस्टेंट मैनेजर पद के लिए।
+पदवीधर आणि पदव्युत्तर. ग्रामीण विकास बँकिंग, राजभाषा, आणि प्रोटोकॉल व सुरक्षा विभागातील असिस्टंट मॅनेजर पदासाठी.
+
+Graduates who cleared the prelims, for Gujarat Administrative Service, Civil Services and Municipal Chief Officer posts (218 posts).
+प्रारंभिक परीक्षा पास कर चुके स्नातक। गुजरात प्रशासनिक सेवा, सिविल सेवा और नगरपालिका मुख्य अधिकारी पदों के लिए (218 पद)।
+पूर्व परीक्षा उत्तीर्ण झालेले पदवीधर. गुजरात प्रशासकीय सेवा, नागरी सेवा आणि नगरपालिका मुख्य अधिकारी पदांसाठी (218 पदे).
+
+Graduates who cleared the prelims, for Karnataka Administrative Service and other Group A and B posts (319 posts).
+प्रारंभिक परीक्षा पास कर चुके स्नातक। कर्नाटक प्रशासनिक सेवा और दूसरे ग्रुप A और B पदों के लिए (319 पद)।
+पूर्व परीक्षा उत्तीर्ण झालेले पदवीधर. कर्नाटक प्रशासकीय सेवा आणि इतर गट A व B पदांसाठी (319 पदे).
+
+Graduates who cleared the prelims, for Rajasthan Administrative Service, Police Service and other state posts (607 posts).
+प्रारंभिक परीक्षा पास कर चुके स्नातक। राजस्थान प्रशासनिक सेवा, पुलिस सेवा और राज्य के दूसरे पदों के लिए (607 पद)।
+पूर्व परीक्षा उत्तीर्ण झालेले पदवीधर. राजस्थान प्रशासकीय सेवा, पोलीस सेवा आणि राज्यातील इतर पदांसाठी (607 पदे).
+
+Graduates who cleared the prelims, for clerk posts in Regional Rural Banks.
+प्रारंभिक परीक्षा पास कर चुके स्नातक। क्षेत्रीय ग्रामीण बैंकों में क्लर्क पदों के लिए।
+पूर्व परीक्षा उत्तीर्ण झालेले पदवीधर. प्रादेशिक ग्रामीण बँकांतील क्लार्क पदांसाठी.
+
+Graduates who have applied, for Deputy Collector, DSP and other Group I posts in Andhra Pradesh (166 posts).
+आवेदन कर चुके स्नातक। आंध्र प्रदेश में डिप्टी कलेक्टर, DSP और दूसरे ग्रुप I पदों के लिए (166 पद)।
+अर्ज केलेले पदवीधर. आंध्र प्रदेशातील उपजिल्हाधिकारी, DSP आणि इतर गट I पदांसाठी (166 पदे).
+
+Graduates who have applied, for Deputy Collector, DSP, Revenue Officer and other Bihar state services.
+आवेदन कर चुके स्नातक। डिप्टी कलेक्टर, DSP, राजस्व अधिकारी और बिहार की दूसरी राज्य सेवाओं के लिए।
+अर्ज केलेले पदवीधर. उपजिल्हाधिकारी, DSP, महसूल अधिकारी आणि बिहारच्या इतर राज्य सेवांसाठी.
+
+Graduates who have applied, for Deputy Tahsildar, Municipal Commissioner, Assistant Section Officer and other Group II posts (720 posts).
+आवेदन कर चुके स्नातक। डिप्टी तहसीलदार, नगर आयुक्त, असिस्टेंट सेक्शन ऑफ़िसर और दूसरे ग्रुप II पदों के लिए (720 पद)।
+अर्ज केलेले पदवीधर. उपतहसीलदार, नगरपालिका आयुक्त, असिस्टंट सेक्शन ऑफिसर आणि इतर गट II पदांसाठी (720 पदे).
+
+Graduates who have applied, for Grade A (General) officer posts in the RBI.
+आवेदन कर चुके स्नातक। RBI में ग्रेड A (जनरल) अधिकारी पदों के लिए।
+अर्ज केलेले पदवीधर. RBI मधील ग्रेड A (जनरल) अधिकारी पदांसाठी.
+
+Graduates, for Assistant Section Officer, Inspector and other Group B and C posts in central government offices.
+स्नातक। केंद्र सरकार के दफ़्तरों में असिस्टेंट सेक्शन ऑफ़िसर, इंस्पेक्टर और दूसरे ग्रुप B और C पदों के लिए।
+पदवीधर. केंद्र सरकारच्या कार्यालयांतील असिस्टंट सेक्शन ऑफिसर, इन्स्पेक्टर आणि इतर गट B व C पदांसाठी.
+
+Graduates, for Deputy Collector, DSP and other Group 1 posts, and for Group 2 and 2A posts in Tamil Nadu.
+स्नातक। तमिलनाडु में डिप्टी कलेक्टर, DSP और दूसरे ग्रुप 1 पदों के लिए, और ग्रुप 2 और 2A पदों के लिए।
+पदवीधर. तमिळनाडूतील उपजिल्हाधिकारी, DSP आणि इतर गट 1 पदांसाठी, आणि गट 2 व 2A पदांसाठी.
+
+Graduates, for Deputy Collector, DSP and other Madhya Pradesh state services.
+स्नातक। डिप्टी कलेक्टर, DSP और मध्य प्रदेश की दूसरी राज्य सेवाओं के लिए।
+पदवीधर. उपजिल्हाधिकारी, DSP आणि मध्य प्रदेशच्या इतर राज्य सेवांसाठी.
+
+Graduates, for Deputy Collector, DSP and other Uttar Pradesh state services.
+स्नातक। डिप्टी कलेक्टर, DSP और उत्तर प्रदेश की दूसरी राज्य सेवाओं के लिए।
+पदवीधर. उपजिल्हाधिकारी, DSP आणि उत्तर प्रदेशच्या इतर राज्य सेवांसाठी.
+
+Graduates, for Deputy Collector, DSP, Municipal Commissioner and other Group I and II posts in Telangana.
+स्नातक। तेलंगाना में डिप्टी कलेक्टर, DSP, नगर आयुक्त और दूसरे ग्रुप I और II पदों के लिए।
+पदवीधर. तेलंगणातील उपजिल्हाधिकारी, DSP, नगरपालिका आयुक्त आणि इतर गट I व II पदांसाठी.
+
+Graduates, for Deputy Collector, DSP, Tahsildar and other Maharashtra state services.
+स्नातक। डिप्टी कलेक्टर, DSP, तहसीलदार और महाराष्ट्र की दूसरी राज्य सेवाओं के लिए।
+पदवीधर. उपजिल्हाधिकारी, DSP, तहसीलदार आणि महाराष्ट्राच्या इतर राज्य सेवांसाठी.
+
+Graduates, for MBA and PGDM admissions.
+स्नातक। MBA और PGDM में प्रवेश के लिए।
+पदवीधर. MBA आणि PGDM प्रवेशासाठी.
+
+Graduates, for Odisha Administrative Service and other Group A and B posts (465 posts in this round).
+स्नातक। ओडिशा प्रशासनिक सेवा और दूसरे ग्रुप A और B पदों के लिए (इस चक्र में 465 पद)।
+पदवीधर. ओडिशा प्रशासकीय सेवा आणि इतर गट A व B पदांसाठी (या फेरीत 465 पदे).
+
+Graduates, for Probationary Officer and Management Trainee posts in public sector banks.
+स्नातक। सरकारी बैंकों में प्रोबेशनरी ऑफ़िसर और मैनेजमेंट ट्रेनी पदों के लिए।
+पदवीधर. सरकारी बँकांतील प्रोबेशनरी ऑफिसर आणि मॅनेजमेंट ट्रेनी पदांसाठी.
+
+Graduates, for Probationary Officer posts in the State Bank of India.
+स्नातक। भारतीय स्टेट बैंक में प्रोबेशनरी ऑफ़िसर पदों के लिए।
+पदवीधर. भारतीय स्टेट बँकेतील प्रोबेशनरी ऑफिसर पदांसाठी.
+
+Graduates, for Sub-Inspector posts in Delhi Police and the central armed police forces.
+स्नातक। दिल्ली पुलिस और केंद्रीय सशस्त्र पुलिस बलों में सब-इंस्पेक्टर पदों के लिए।
+पदवीधर. दिल्ली पोलीस आणि केंद्रीय सशस्त्र पोलीस दलांतील सब-इन्स्पेक्टर पदांसाठी.
+
+Graduates, for West Bengal Civil Service (Executive), Police Service and other state posts.
+स्नातक। पश्चिम बंगाल सिविल सेवा (कार्यकारी), पुलिस सेवा और राज्य के दूसरे पदों के लिए।
+पदवीधर. पश्चिम बंगाल नागरी सेवा (कार्यकारी), पोलीस सेवा आणि राज्यातील इतर पदांसाठी.
+
+Graduates, for clerk posts in public sector banks.
+स्नातक। सरकारी बैंकों में क्लर्क पदों के लिए।
+पदवीधर. सरकारी बँकांतील क्लार्क पदांसाठी.
+
+Graduates, for customer support and sales posts in the State Bank of India.
+स्नातक। भारतीय स्टेट बैंक में ग्राहक सहायता और बिक्री पदों के लिए।
+पदवीधर. भारतीय स्टेट बँकेतील ग्राहक साहाय्य आणि विक्री पदांसाठी.
+
+Graduates, for master's courses at central and other universities.
+स्नातक। केंद्रीय और दूसरे विश्वविद्यालयों में स्नातकोत्तर कोर्स के लिए।
+पदवीधर. केंद्रीय आणि इतर विद्यापीठांतील पदव्युत्तर अभ्यासक्रमांसाठी.
+
+Graduates, for officer posts in the Air Force's flying and ground duty branches.
+स्नातक। वायु सेना की फ़्लाइंग और ग्राउंड ड्यूटी शाखाओं में अधिकारी पदों के लिए।
+पदवीधर. हवाई दलाच्या फ्लाइंग आणि ग्राउंड ड्युटी शाखांतील अधिकारी पदांसाठी.
+
+Graduates, for officer posts in the RBI (General, DEPR and DSIM).
+स्नातक। RBI में अधिकारी पदों के लिए (जनरल, DEPR और DSIM)।
+पदवीधर. RBI मधील अधिकारी पदांसाठी (जनरल, DEPR आणि DSIM).
+
+Gujarat Public Service Commission
+गुजरात लोक सेवा आयोग
+गुजरात लोकसेवा आयोग
+
+IBPS publishes a calendar for the whole year; the last one is reported to have come in mid-January. In 2026 the prelims were planned for August and the mains for October.
+IBPS पूरे साल का कैलेंडर निकालता है; ख़बरों के अनुसार पिछला जनवरी के बीच में आया था। 2026 में प्रारंभिक परीक्षा अगस्त और मुख्य परीक्षा अक्टूबर में रखी गई थी।
+IBPS संपूर्ण वर्षाचे वेळापत्रक प्रसिद्ध करते; बातम्यांनुसार मागील वेळापत्रक जानेवारीच्या मध्यात आले होते. 2026 मध्ये पूर्व परीक्षा ऑगस्टमध्ये आणि मुख्य परीक्षा ऑक्टोबरमध्ये ठरली होती.
+
+IIT Madras for IISc and the IITs
+IIT मद्रास, IISc और IIT संस्थानों के लिए
+IIT मद्रास, IISc आणि IIT संस्थांसाठी
+
+In this round, the prelims were on 7 June 2026 and the mains from 31 October to 7 November 2026. The last notification came on 31 December 2025, so keep an eye on the website if you want to apply for the next round.
+इस चक्र में प्रारंभिक परीक्षा 7 जून 2026 को और मुख्य परीक्षा 31 अक्टूबर से 7 नवंबर 2026 तक हुई। पिछली अधिसूचना 31 दिसंबर 2025 को आई थी, इसलिए अगले चक्र में आवेदन करना हो तो वेबसाइट पर नज़र रखें।
+या फेरीत पूर्व परीक्षा 7 जून 2026 रोजी आणि मुख्य परीक्षा 31 ऑक्टोबर ते 7 नोव्हेंबर 2026 या काळात झाली. मागील अधिसूचना 31 डिसेंबर 2025 रोजी आली होती, म्हणून पुढील फेरीसाठी अर्ज करायचा असेल तर संकेतस्थळावर लक्ष ठेवा.
+
+Indian Air Force
+भारतीय वायु सेना
+भारतीय हवाई दल
+
+Institute of Banking Personnel Selection (IBPS)
+बैंकिंग कार्मिक चयन संस्थान (IBPS)
+इन्स्टिट्यूट ऑफ बँकिंग पर्सोनेल सिलेक्शन (IBPS)
+
+KPSC has moved the start of the mains to 18 February. Some websites still show 12 February, the older date. The full timetable is not out yet.
+KPSC ने मुख्य परीक्षा की शुरुआत 18 फ़रवरी कर दी है। कुछ वेबसाइटें अब भी पुरानी तारीख 12 फ़रवरी दिखा रही हैं। पूरा कार्यक्रम अभी नहीं आया है।
+KPSC ने मुख्य परीक्षेची सुरुवात 18 फेब्रुवारीला नेली आहे. काही संकेतस्थळे अजून 12 फेब्रुवारी ही जुनी तारीख दाखवतात. पूर्ण वेळापत्रक अजून आलेले नाही.
+
+Karnataka Public Service Commission
+कर्नाटक लोक सेवा आयोग
+कर्नाटक लोकसेवा आयोग
+
+Last time, the prelims were reported in late September 2026 and the mains in late November 2026. That is a guide for planning, not the 2027 date.
+पिछली बार, ख़बरों के अनुसार, प्रारंभिक परीक्षा सितंबर 2026 के आख़िर में और मुख्य परीक्षा नवंबर 2026 के आख़िर में हुई। यह सिर्फ़ योजना बनाने के लिए अंदाज़ा है, 2027 की तारीख नहीं।
+मागील वेळी, बातम्यांनुसार, पूर्व परीक्षा सप्टेंबर 2026 च्या शेवटी आणि मुख्य परीक्षा नोव्हेंबर 2026 च्या शेवटी झाली. हा फक्त नियोजनासाठी अंदाज आहे, 2027 ची तारीख नाही.
+
+Last time, the prelims were reported on 1 and 2 August 2026 and the mains on 12 September 2026. That is a guide for planning, not the 2027 date.
+पिछली बार, ख़बरों के अनुसार, प्रारंभिक परीक्षा 1 और 2 अगस्त 2026 को और मुख्य परीक्षा 12 सितंबर 2026 को हुई। यह सिर्फ़ योजना बनाने के लिए अंदाज़ा है, 2027 की तारीख नहीं।
+मागील वेळी, बातम्यांनुसार, पूर्व परीक्षा 1 आणि 2 ऑगस्ट 2026 रोजी आणि मुख्य परीक्षा 12 सप्टेंबर 2026 रोजी झाली. हा फक्त नियोजनासाठी अंदाज आहे, 2027 ची तारीख नाही.
+
+Late applications, with a ₹500 late fee, are open from 12 to 15 January 2027.
+₹500 विलंब शुल्क के साथ आवेदन 12 से 15 जनवरी 2027 तक खुले हैं।
+₹500 विलंब शुल्कासह अर्ज 12 ते 15 जानेवारी 2027 या काळात करता येतील.
+
+MBBS doctors, for medical officer posts in the railways, ordnance factories and central health services.
+MBBS डॉक्टर। रेलवे, आयुध कारख़ानों और केंद्रीय स्वास्थ्य सेवाओं में चिकित्सा अधिकारी पदों के लिए।
+MBBS डॉक्टर. रेल्वे, आयुध निर्माणी आणि केंद्रीय आरोग्य सेवांतील वैद्यकीय अधिकारी पदांसाठी.
+
+Madhya Pradesh Public Service Commission
+मध्य प्रदेश लोक सेवा आयोग
+मध्य प्रदेश लोकसेवा आयोग
+
+Maharashtra Public Service Commission
+महाराष्ट्र लोक सेवा आयोग
+महाराष्ट्र लोकसेवा आयोग
+
+Maharashtra State Council of Examination, Pune
+महाराष्ट्र राज्य परीक्षा परिषद, पुणे
+महाराष्ट्र राज्य परीक्षा परिषद, पुणे
+
+Moved from 24 January, the date in MPPSC's first calendar.
+MPPSC के पहले कैलेंडर में तारीख 24 जनवरी थी, जो अब बदल गई है।
+MPPSC च्या पहिल्या वेळापत्रकात 24 जानेवारी ही तारीख होती, ती आता बदलली आहे.
+
+NABARD
+नाबार्ड (NABARD)
+नाबार्ड (NABARD)
+
+NDA: Class 12 students, for the Army, Navy and Air Force wings of the NDA. CDS: graduates, for the IMA, INA, AFA and OTA.
+NDA: 12वीं के विद्यार्थी, NDA की थल सेना, नौसेना और वायु सेना शाखाओं के लिए। CDS: स्नातक, IMA, INA, AFA और OTA के लिए।
+NDA: बारावीचे विद्यार्थी, NDA च्या भूदल, नौदल आणि हवाई दल शाखांसाठी. CDS: पदवीधर, IMA, INA, AFA आणि OTA साठी.
+
+NDA: Class 12 students. CDS: graduates.
+NDA: 12वीं के विद्यार्थी। CDS: स्नातक।
+NDA: बारावीचे विद्यार्थी. CDS: पदवीधर.
+
+NTA has not announced NEET UG 2027 yet. Applications usually open in February or March. We will add the dates the day NTA publishes them.
+NTA ने NEET UG 2027 की घोषणा अभी नहीं की है। आवेदन आम तौर पर फ़रवरी या मार्च में खुलते हैं। NTA जिस दिन तारीखें निकालेगी, उसी दिन हम यहाँ जोड़ेंगे।
+NTA ने NEET UG 2027 अजून जाहीर केलेली नाही. अर्ज साधारणपणे फेब्रुवारी किंवा मार्चमध्ये सुरू होतात. NTA तारखा प्रसिद्ध करेल त्याच दिवशी आम्ही त्या इथे जोडू.
+
+NTA moved Session 1 from its first plan of 22 to 30 January. Your exact day and shift are on your admit card.
+NTA ने सत्र 1 को पहले तय 22 से 30 जनवरी से बदल दिया है। आपका सही दिन और पाली आपके प्रवेश पत्र पर है।
+NTA ने सत्र 1 आधी ठरलेल्या 22 ते 30 जानेवारीवरून बदलले आहे. तुमचा नेमका दिवस आणि पाळी तुमच्या प्रवेशपत्रावर आहे.
+
+NTA's earlier exam calendar said 7 February; the CMAT bulletin says 11 February. Late applications close on 28 December 2026, as reported from NTA's extension notice.
+NTA के पुराने परीक्षा कैलेंडर में 7 फ़रवरी थी; CMAT के बुलेटिन में 11 फ़रवरी है। NTA की तारीख बढ़ाने की सूचना की ख़बरों के अनुसार, विलंब से आवेदन 28 दिसंबर 2026 को बंद होंगे।
+NTA च्या आधीच्या वेळापत्रकात 7 फेब्रुवारी होती; CMAT च्या माहितीपुस्तिकेत 11 फेब्रुवारी आहे. NTA च्या मुदतवाढीच्या सूचनेबद्दलच्या बातम्यांनुसार, विलंबाने अर्ज 28 डिसेंबर 2026 रोजी बंद होतील.
+
+National Testing Agency (NTA)
+राष्ट्रीय परीक्षा एजेंसी (NTA)
+राष्ट्रीय चाचणी संस्था (NTA)
+
+National Testing Agency (NTA) for NIFT
+राष्ट्रीय परीक्षा एजेंसी (NTA), NIFT के लिए
+राष्ट्रीय चाचणी संस्था (NTA), NIFT साठी
+
+Odisha Public Service Commission
+ओडिशा लोक सेवा आयोग
+ओडिशा लोकसेवा आयोग
+
+Only people already serving in BSF, CRPF, SSB or ITBP. This is a departmental exam, not open to the public.
+सिर्फ़ वे लोग जो पहले से BSF, CRPF, SSB या ITBP में काम कर रहे हैं। यह विभागीय परीक्षा है, आम लोगों के लिए नहीं।
+फक्त BSF, CRPF, SSB किंवा ITBP मध्ये आधीपासून सेवेत असलेले लोक. ही विभागीय परीक्षा आहे, सर्वांसाठी खुली नाही.
+
+People who have passed Class 10, for Village Administrative Officer, Junior Assistant, Typist and similar posts in Tamil Nadu.
+10वीं पास लोग। तमिलनाडु में ग्राम प्रशासनिक अधिकारी, जूनियर असिस्टेंट, टाइपिस्ट और ऐसे ही पदों के लिए।
+दहावी उत्तीर्ण लोक. तमिळनाडूतील ग्राम प्रशासकीय अधिकारी, ज्युनियर असिस्टंट, टायपिस्ट आणि तत्सम पदांसाठी.
+
+People who want to teach Classes 1 to 5 in Gujarat’s government primary schools.
+जो गुजरात के सरकारी प्राथमिक स्कूलों में कक्षा 1 से 5 को पढ़ाना चाहते हैं।
+ज्यांना गुजरातच्या सरकारी प्राथमिक शाळांत इयत्ता 1 ते 5 ला शिकवायचे आहे.
+
+People who want to teach Classes 1 to 8 in Goa. The certificate is valid for life.
+जो गोवा में कक्षा 1 से 8 को पढ़ाना चाहते हैं। प्रमाणपत्र जीवन भर मान्य है।
+ज्यांना गोव्यात इयत्ता 1 ते 8 ला शिकवायचे आहे. प्रमाणपत्र आयुष्यभर वैध आहे.
+
+People who want to teach Classes 1 to 8 in Maharashtra.
+जो महाराष्ट्र में कक्षा 1 से 8 को पढ़ाना चाहते हैं।
+ज्यांना महाराष्ट्रात इयत्ता 1 ते 8 ला शिकवायचे आहे.
+
+People who want to teach Classes 1 to 8 in Odisha.
+जो ओडिशा में कक्षा 1 से 8 को पढ़ाना चाहते हैं।
+ज्यांना ओडिशात इयत्ता 1 ते 8 ला शिकवायचे आहे.
+
+People who want to teach Classes 1 to 8 in Telangana. The certificate is valid for life.
+जो तेलंगाना में कक्षा 1 से 8 को पढ़ाना चाहते हैं। प्रमाणपत्र जीवन भर मान्य है।
+ज्यांना तेलंगणात इयत्ता 1 ते 8 ला शिकवायचे आहे. प्रमाणपत्र आयुष्यभर वैध आहे.
+
+People who want to teach Classes 1 to 8 in Uttar Pradesh. The certificate is valid for life.
+जो उत्तर प्रदेश में कक्षा 1 से 8 को पढ़ाना चाहते हैं। प्रमाणपत्र जीवन भर मान्य है।
+ज्यांना उत्तर प्रदेशात इयत्ता 1 ते 8 ला शिकवायचे आहे. प्रमाणपत्र आयुष्यभर वैध आहे.
+
+People who want to teach Classes 1 to 8. The certificate is valid for life.
+जो कक्षा 1 से 8 को पढ़ाना चाहते हैं। प्रमाणपत्र जीवन भर मान्य है।
+ज्यांना इयत्ता 1 ते 8 ला शिकवायचे आहे. प्रमाणपत्र आयुष्यभर वैध आहे.
+
+Postgraduates in economics or statistics, for the Indian Economic Service and Indian Statistical Service.
+अर्थशास्त्र या सांख्यिकी में स्नातकोत्तर। भारतीय आर्थिक सेवा और भारतीय सांख्यिकीय सेवा के लिए।
+अर्थशास्त्र किंवा संख्याशास्त्रातील पदव्युत्तर. भारतीय आर्थिक सेवा आणि भारतीय सांख्यिकी सेवेसाठी.
+
+Postgraduates in geology, geophysics, chemistry and hydrogeology, for the Geological Survey of India and other departments.
+भूविज्ञान, भूभौतिकी, रसायन विज्ञान और जल-भूविज्ञान में स्नातकोत्तर। भारतीय भूवैज्ञानिक सर्वेक्षण और दूसरे विभागों के लिए।
+भूशास्त्र, भूभौतिकी, रसायनशास्त्र आणि जलभूशास्त्रातील पदव्युत्तर. भारतीय भूवैज्ञानिक सर्वेक्षण आणि इतर विभागांसाठी.
+
+Public Service Commission, West Bengal
+लोक सेवा आयोग, पश्चिम बंगाल
+लोकसेवा आयोग, पश्चिम बंगाल
+
+Qualified candidates with a 15-year Goa residence certificate and knowledge of Konkani.
+योग्यता वाले उम्मीदवार, जिनके पास गोवा का 15 साल का निवास प्रमाणपत्र हो और जो कोंकणी जानते हों।
+पात्र उमेदवार, ज्यांच्याकडे गोव्याचा 15 वर्षांचा रहिवासी दाखला आहे आणि ज्यांना कोंकणी येते.
+
+RBI gives only months for now.
+RBI ने अभी सिर्फ़ महीने बताए हैं।
+RBI ने सध्या फक्त महिने दिले आहेत.
+
+RPSC says the dates are proposed and it will give the detailed mains timetable later.
+RPSC के अनुसार ये तारीखें प्रस्तावित हैं और मुख्य परीक्षा का विस्तृत कार्यक्रम बाद में आएगा।
+RPSC च्या म्हणण्यानुसार या तारखा प्रस्तावित आहेत आणि मुख्य परीक्षेचे सविस्तर वेळापत्रक नंतर येईल.
+
+Railway Recruitment Boards
+रेलवे भर्ती बोर्ड (RRB)
+रेल्वे भरती मंडळे (RRB)
+
+Rajasthan Public Service Commission
+राजस्थान लोक सेवा आयोग
+राजस्थान लोकसेवा आयोग
+
+Reported changes: from the 2027 exam the mains has no optional subject and the interview is 175 marks. The plan for computer-based prelims is on hold until July 2027. Last time, the prelims were on 31 May 2026.
+ख़बरों में बताए गए बदलाव: 2027 की परीक्षा से मुख्य परीक्षा में वैकल्पिक विषय नहीं होगा और साक्षात्कार 175 अंकों का होगा। कंप्यूटर पर प्रारंभिक परीक्षा की योजना जुलाई 2027 तक रोक दी गई है। पिछली बार प्रारंभिक परीक्षा 31 मई 2026 को हुई थी।
+बातम्यांतील बदल: 2027 च्या परीक्षेपासून मुख्य परीक्षेत वैकल्पिक विषय नाही आणि मुलाखत 175 गुणांची आहे. संगणकावर पूर्व परीक्षेची योजना जुलै 2027 पर्यंत स्थगित आहे. मागील वेळी पूर्व परीक्षा 31 मे 2026 रोजी झाली होती.
+
+Reports give Paper 1 from 9:00 to 11:30 am and Paper 2 from 1:30 to 4:00 pm. Language 2 is English for everyone.
+ख़बरों के अनुसार पेपर 1 सुबह 9:00 से 11:30 बजे और पेपर 2 दोपहर 1:30 से 4:00 बजे तक है। भाषा 2 सबके लिए अंग्रेज़ी है।
+बातम्यांनुसार पेपर 1 सकाळी 9:00 ते 11:30 आणि पेपर 2 दुपारी 1:30 ते 4:00 आहे. भाषा 2 सर्वांसाठी इंग्रजी आहे.
+
+Reserve Bank of India
+भारतीय रिज़र्व बैंक
+भारतीय रिझर्व्ह बँक
+
+Reserve Bank of India Services Board
+भारतीय रिज़र्व बैंक सेवा बोर्ड
+भारतीय रिझर्व्ह बँक सेवा मंडळ
+
+SSC's calendar planned the exam for January to March 2027, but the notice is running late: none was out by mid-December. Watch ssc.gov.in.
+SSC के कैलेंडर में परीक्षा जनवरी से मार्च 2027 में रखी गई थी, पर सूचना में देरी हो रही है: दिसंबर के बीच तक कोई सूचना नहीं आई थी। ssc.gov.in देखते रहें।
+SSC च्या वेळापत्रकात परीक्षा जानेवारी ते मार्च 2027 मध्ये होती, पण सूचनेला उशीर होत आहे: डिसेंबरच्या मध्यापर्यंत ती आली नव्हती. ssc.gov.in पाहत राहा.
+
+Some websites print a month for the mains. That is a guess until UPPSC puts out its 2027 calendar.
+कुछ वेबसाइटें मुख्य परीक्षा का महीना लिखती हैं। जब तक UPPSC अपना 2027 का कैलेंडर नहीं निकालता, वह सिर्फ़ अंदाज़ा है।
+काही संकेतस्थळे मुख्य परीक्षेचा महिना देतात. UPPSC चे 2027 चे वेळापत्रक येईपर्यंत तो फक्त अंदाज आहे.
+
+Some websites say forms opened on 10 December 2026. NTA's own page does not show any 2027 form yet.
+कुछ वेबसाइटें कहती हैं कि फ़ॉर्म 10 दिसंबर 2026 को खुल गए। NTA के अपने पृष्ठ पर 2027 का कोई फ़ॉर्म अभी नहीं दिखता।
+काही संकेतस्थळे म्हणतात की अर्ज 10 डिसेंबर 2026 रोजी सुरू झाले. NTA च्या स्वतःच्या पानावर 2027 चा अर्ज अजून दिसत नाही.
+
+Some websites say the notice came out in August 2026. It is not on SSC's own notice board, so no form is open yet.
+कुछ वेबसाइटें कहती हैं कि सूचना अगस्त 2026 में आई। वह SSC के अपने सूचना-पट्ट पर नहीं है, यानी अभी कोई फ़ॉर्म खुला नहीं है।
+काही संकेतस्थळे म्हणतात की सूचना ऑगस्ट 2026 मध्ये आली. ती SSC च्या स्वतःच्या सूचना फलकावर नाही, म्हणजे अजून अर्ज सुरू झालेले नाहीत.
+
+Some websites show dates for a 2026 Group II notification. We did not find one in the TGPSC news list.
+कुछ वेबसाइटें 2026 की ग्रुप II अधिसूचना की तारीखें दिखाती हैं। TGPSC की समाचार सूची में हमें ऐसी कोई अधिसूचना नहीं मिली।
+काही संकेतस्थळे 2026 च्या गट II अधिसूचनेच्या तारखा दाखवतात. TGPSC च्या बातम्यांच्या यादीत आम्हाला ती सापडली नाही.
+
+Staff Selection Commission (SSC)
+कर्मचारी चयन आयोग (SSC)
+कर्मचारी निवड आयोग (SSC)
+
+State Bank of India
+भारतीय स्टेट बैंक
+भारतीय स्टेट बँक
+
+State Examination Board, Gujarat
+राज्य परीक्षा बोर्ड, गुजरात
+राज्य परीक्षा मंडळ, गुजरात
+
+Students who want to study fashion design, technology and management at NIFT.
+जो विद्यार्थी NIFT में फ़ैशन डिज़ाइन, टेक्नोलॉजी और मैनेजमेंट पढ़ना चाहते हैं।
+ज्या विद्यार्थ्यांना NIFT मध्ये फॅशन डिझाइन, तंत्रज्ञान आणि व्यवस्थापन शिकायचे आहे.
+
+TNPSC calls this planner tentative, so the dates can move.
+TNPSC इस योजना को अस्थायी कहता है, इसलिए तारीखें बदल सकती हैं।
+TNPSC या नियोजनाला तात्पुरते म्हणते, त्यामुळे तारखा बदलू शकतात.
+
+Tamil Nadu Public Service Commission
+तमिलनाडु लोक सेवा आयोग
+तमिळनाडू लोकसेवा आयोग
+
+Telangana Public Service Commission
+तेलंगाना लोक सेवा आयोग
+तेलंगणा लोकसेवा आयोग
+
+The 22nd CTET was held on 12 and 13 December 2026. Paper 1 is for teaching Classes 1 to 5 and Paper 2 for Classes 6 to 8. The pass mark is 60%.
+22वीं CTET 12 और 13 दिसंबर 2026 को हुई। पेपर 1 कक्षा 1 से 5 और पेपर 2 कक्षा 6 से 8 पढ़ाने के लिए है। पास होने के लिए 60% चाहिए।
+22 वी CTET 12 आणि 13 डिसेंबर 2026 रोजी झाली. पेपर 1 इयत्ता 1 ते 5 आणि पेपर 2 इयत्ता 6 ते 8 ला शिकवण्यासाठी आहे. उत्तीर्ण होण्यासाठी 60% हवेत.
+
+The CGL 2026 notice planned Tier 2 for December 2026, but SSC has not given a date. Some websites print one; do not trust it until it is on ssc.gov.in.
+CGL 2026 की सूचना में टियर 2 दिसंबर 2026 में रखा गया था, पर SSC ने कोई तारीख नहीं दी है। कुछ वेबसाइटें तारीख छापती हैं; जब तक वह ssc.gov.in पर न हो, उस पर भरोसा न करें।
+CGL 2026 च्या सूचनेत टियर 2 डिसेंबर 2026 मध्ये ठरले होते, पण SSC ने तारीख दिलेली नाही. काही संकेतस्थळे तारीख छापतात; ती ssc.gov.in वर येईपर्यंत तिच्यावर विश्वास ठेवू नका.
+
+The Railways are reported to have approved about 35,600 posts on 18 December 2026. No form, last date or exam date is out, so do not pay anyone for a form.
+ख़बरों के अनुसार रेलवे ने 18 दिसंबर 2026 को लगभग 35,600 पद मंज़ूर किए हैं। अभी कोई फ़ॉर्म, आख़िरी तारीख या परीक्षा की तारीख नहीं आई है, इसलिए फ़ॉर्म के लिए किसी को पैसे न दें।
+बातम्यांनुसार रेल्वेने 18 डिसेंबर 2026 रोजी सुमारे 35,600 पदांना मंजुरी दिली आहे. अजून अर्ज, शेवटची तारीख किंवा परीक्षेची तारीख आलेली नाही, म्हणून अर्जासाठी कोणालाही पैसे देऊ नका.
+
+The advertisement gave 23 December as the last date. News sites report that it was extended to 30 December, with changes to the form until 3 January, but we could not open that notice ourselves. Check the official website today if you still have to apply. The advertisement says that the exam district is shown 10 days before the exam, and the admit card 3 days before.
+विज्ञापन में आख़िरी तारीख 23 दिसंबर थी। समाचार वेबसाइटों के अनुसार इसे 30 दिसंबर तक बढ़ाया गया है और फ़ॉर्म में सुधार 3 जनवरी तक हो सकता है, पर वह सूचना हम खुद नहीं खोल पाए। आवेदन बाकी है तो आज ही आधिकारिक वेबसाइट देखें। विज्ञापन के अनुसार परीक्षा का ज़िला परीक्षा से 10 दिन पहले और प्रवेश पत्र 3 दिन पहले मिलेगा।
+जाहिरातीत 23 डिसेंबर ही शेवटची तारीख होती. बातम्यांच्या संकेतस्थळांनुसार ती 30 डिसेंबरपर्यंत वाढवली आहे आणि अर्जात बदल 3 जानेवारीपर्यंत करता येतील, पण ती सूचना आम्हाला स्वतः उघडता आली नाही. अर्ज करायचा राहिला असेल तर आजच अधिकृत संकेतस्थळ पाहा. जाहिरातीनुसार परीक्षेचा जिल्हा परीक्षेच्या 10 दिवस आधी आणि प्रवेशपत्र 3 दिवस आधी मिळेल.
+
+The exam of 28 June 2026 was postponed the day before. Do not trust dates sent on social media. The council’s own website will carry the new date, and it also has the syllabus and earlier question sets.
+28 जून 2026 की परीक्षा एक दिन पहले टाल दी गई थी। सोशल मीडिया पर भेजी गई तारीखों पर भरोसा न करें। नई तारीख परिषद की अपनी वेबसाइट पर आएगी; पाठ्यक्रम और पुराने प्रश्नपत्र भी वहीं हैं।
+28 जून 2026 ची परीक्षा आदल्या दिवशी पुढे ढकलण्यात आली. सोशल मीडियावर आलेल्या तारखांवर विश्वास ठेवू नका. नवी तारीख परिषदेच्या स्वतःच्या संकेतस्थळावर येईल; अभ्यासक्रम आणि आधीच्या प्रश्नपत्रिकाही तिथे आहेत.
+
+The exam was first set for 9 and 10 January and has been postponed. Ignore the older dates. You need the admit card and a photo ID on the fingerprint day and on the exam day.
+परीक्षा पहले 9 और 10 जनवरी को थी और अब टाल दी गई है। पुरानी तारीखों पर ध्यान न दें। फ़िंगरप्रिंट के दिन और परीक्षा के दिन प्रवेश पत्र और फ़ोटो पहचान पत्र साथ रखें।
+परीक्षा आधी 9 आणि 10 जानेवारीला होती आणि आता पुढे ढकलली आहे. जुन्या तारखांकडे लक्ष देऊ नका. बोटांच्या ठशांच्या दिवशी आणि परीक्षेच्या दिवशी प्रवेशपत्र आणि फोटो ओळखपत्र लागेल.
+
+The mains of the 2026 exam is reported for 27 December 2026. In 2026 the prelims were planned for October. The 2027 dates will come with the next IBPS calendar.
+ख़बरों के अनुसार 2026 की मुख्य परीक्षा 27 दिसंबर 2026 को है। 2026 में प्रारंभिक परीक्षा अक्टूबर में रखी गई थी। 2027 की तारीखें IBPS के अगले कैलेंडर में आएँगी।
+बातम्यांनुसार 2026 ची मुख्य परीक्षा 27 डिसेंबर 2026 रोजी आहे. 2026 मध्ये पूर्व परीक्षा ऑक्टोबरमध्ये ठरली होती. 2027 च्या तारखा IBPS च्या पुढील वेळापत्रकात येतील.
+
+The mains were first planned for October 2026. We do not show a prelims pattern here, because websites disagree about it: read it in the GPSC advertisement.
+मुख्य परीक्षा पहले अक्टूबर 2026 में रखी गई थी। यहाँ हम प्रारंभिक परीक्षा का पैटर्न नहीं दिखाते, क्योंकि वेबसाइटें उस पर अलग-अलग बातें कहती हैं: उसे GPSC के विज्ञापन में पढ़ें।
+मुख्य परीक्षा आधी ऑक्टोबर 2026 मध्ये ठरली होती. इथे आम्ही पूर्व परीक्षेचे स्वरूप दाखवत नाही, कारण संकेतस्थळे त्याबद्दल वेगवेगळे सांगतात: ते GPSC च्या जाहिरातीत वाचा.
+
+The paper changed this year: Paper 1 now has 100 questions in 1 hour, not 200 in 2 hours. Many websites still show the old pattern.
+इस साल पेपर बदल गया है: पेपर 1 में अब 1 घंटे में 100 प्रश्न हैं, 2 घंटे में 200 नहीं। कई वेबसाइटें अब भी पुराना पैटर्न दिखाती हैं।
+या वर्षी पेपर बदलला आहे: पेपर 1 मध्ये आता 1 तासात 100 प्रश्न आहेत, 2 तासांत 200 नाहीत. अनेक संकेतस्थळे अजून जुने स्वरूप दाखवतात.
+
+The screening test is on paper (OMR). The mains is a written, descriptive exam.
+स्क्रीनिंग टेस्ट काग़ज़ पर (OMR) है। मुख्य परीक्षा लिखित और वर्णनात्मक है।
+चाळणी परीक्षा कागदावर (OMR) आहे. मुख्य परीक्षा लेखी आणि वर्णनात्मक आहे.
+
+The year in the name is not the year of the test: the WBCS 2024 prelims were held on 14 June 2026. For WBCS 2025, the Commission has only said that the exam will be held.
+नाम में लिखा साल परीक्षा का साल नहीं है: WBCS 2024 की प्रारंभिक परीक्षा 14 जून 2026 को हुई। WBCS 2025 के लिए आयोग ने सिर्फ़ इतना कहा है कि परीक्षा होगी।
+नावातील वर्ष हे परीक्षेचे वर्ष नाही: WBCS 2024 ची पूर्व परीक्षा 14 जून 2026 रोजी झाली. WBCS 2025 साठी आयोगाने फक्त परीक्षा होईल एवढेच सांगितले आहे.
+
+Tier 1 is reported to be running from 30 November to 31 December 2026. Your own day is on your admission certificate.
+ख़बरों के अनुसार टियर 1 30 नवंबर से 31 दिसंबर 2026 तक चल रहा है। आपका दिन आपके प्रवेश पत्र पर है।
+बातम्यांनुसार टियर 1 30 नोव्हेंबर ते 31 डिसेंबर 2026 या काळात सुरू आहे. तुमचा दिवस तुमच्या प्रवेशपत्रावर आहे.
+
+Union Public Service Commission (UPSC)
+संघ लोक सेवा आयोग (UPSC)
+केंद्रीय लोकसेवा आयोग (UPSC)
+
+Uttar Pradesh Education Service Selection Commission (UPESSC)
+उत्तर प्रदेश शिक्षा सेवा चयन आयोग (UPESSC)
+उत्तर प्रदेश शिक्षण सेवा निवड आयोग (UPESSC)
+
+Uttar Pradesh Public Service Commission
+उत्तर प्रदेश लोक सेवा आयोग
+उत्तर प्रदेश लोकसेवा आयोग
+
+You sit the test in one medium only: Gujarati, English or Hindi. Gujarat also has TET-3 for physical education assistants: apply from 8 to 18 January 2027, with the exam expected on 28 February 2027.
+परीक्षा सिर्फ़ एक माध्यम में देनी है: गुजराती, अंग्रेज़ी या हिन्दी। गुजरात में शारीरिक शिक्षा सहायकों के लिए TET-3 भी है: आवेदन 8 से 18 जनवरी 2027 तक, और परीक्षा 28 फ़रवरी 2027 को संभावित है।
+परीक्षा फक्त एका माध्यमात द्यायची आहे: गुजराती, इंग्रजी किंवा हिंदी. गुजरातमध्ये शारीरिक शिक्षण सहायकांसाठी TET-3 देखील आहे: अर्ज 8 ते 18 जानेवारी 2027, आणि परीक्षा 28 फेब्रुवारी 2027 रोजी अपेक्षित आहे.
+
+Your exam city comes 10 days before, and your e-call letter 4 days before, your own exam date.
+परीक्षा का शहर आपकी परीक्षा से 10 दिन पहले और ई-कॉल लेटर 4 दिन पहले मिलेगा।
+परीक्षेचे शहर तुमच्या परीक्षेच्या 10 दिवस आधी आणि ई-कॉल लेटर 4 दिवस आधी मिळेल.
+
+Your paper's day comes in the paper-wise schedule from IIT Madras.
+आपके पेपर का दिन IIT मद्रास के पेपर-वार कार्यक्रम में आएगा।
+तुमच्या पेपरचा दिवस IIT मद्रासच्या पेपरनिहाय वेळापत्रकात येईल.
+
+On your phone
+आपके फ़ोन पर
+तुमच्या फोनवर
+
+Put Vidyavana Exams on your phone
+विद्यावन परीक्षा को फ़ोन पर रखें
+विद्यावन परीक्षा फोनवर ठेवा
+
+It opens from your home screen, like an app.
+यह होम स्क्रीन से ऐप की तरह खुलेगा।
+ते होम स्क्रीनवरून ॲपसारखे उघडेल.
+
+Install
+इंस्टॉल करें
+इन्स्टॉल करा
+
+In your browser menu (⋮), tap “Add to Home screen”.
+ब्राउज़र के मेन्यू (⋮) में “होम स्क्रीन पर जोड़ें” दबाएँ।
+ब्राउझरच्या मेनूमध्ये (⋮) “होम स्क्रीनवर जोडा” दाबा.
+
+Tap Share, then “Add to Home Screen”.
+Share दबाएँ, फिर “Add to Home Screen”।
+Share दाबा, मग “Add to Home Screen”.
+
+Installed. Look for Vidyavana Exams on your home screen.
+इंस्टॉल हो गया। होम स्क्रीन पर विद्यावन परीक्षा देखें।
+इन्स्टॉल झाले. होम स्क्रीनवर विद्यावन परीक्षा पाहा.
+
+Works without internet
+बिना इंटरनेट के चलता है
+इंटरनेटशिवाय चालते
+
+Practice, mock tests and your report are kept on this phone.
+अभ्यास, मॉक टेस्ट और आपकी रिपोर्ट इस फ़ोन पर रखे हैं।
+सराव, मॉक टेस्ट आणि तुमचा अहवाल या फोनवर ठेवला आहे.
+
+Getting ready. Stay online for a moment.
+तैयार हो रहा है। थोड़ी देर ऑनलाइन रहें।
+तयार होत आहे. थोडा वेळ ऑनलाइन राहा.
+
+Keep all notes and exam pages too
+सभी नोट्स और परीक्षा पृष्ठ भी रखें
+सर्व नोट्स आणि परीक्षेची पानेही ठेवा
+
+About {n} MB, once.
+लगभग {n} MB, सिर्फ़ एक बार।
+सुमारे {n} MB, एकदाच.
+
+Keeping… {n}%
+रखा जा रहा है… {n}%
+ठेवत आहे… {n}%
+
+All notes and exam pages are on this phone too.
+सभी नोट्स और परीक्षा पृष्ठ भी इस फ़ोन पर हैं।
+सर्व नोट्स आणि परीक्षेची पानेही या फोनवर आहेत.
+
+Could not finish. Check your connection and tap again.
+पूरा नहीं हुआ। इंटरनेट देखें और फिर दबाएँ।
+पूर्ण झाले नाही. इंटरनेट तपासा आणि पुन्हा दाबा.
+
+No internet. Practice and the pages kept on this phone still work.
+इंटरनेट नहीं है। अभ्यास और इस फ़ोन पर रखे पृष्ठ फिर भी चलते हैं।
+इंटरनेट नाही. सराव आणि या फोनवर ठेवलेली पाने तरीही चालतात.

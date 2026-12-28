@@ -1,4 +1,13 @@
 /* Vidyavana Exams: the look of /exams/ and /practice/. The countdown is drawn as a hall ticket with an OMR answer strip, one circle for each day. */
+/* Anek Devanagari and Mukta by Ek Type (SIL Open Font License 1.1), kept on our own site so they also load without internet */
+@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-latin.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:Mukta;src:url(fonts/mukta-latin-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0,U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Anek Devanagari";src:url(fonts/anek-devanagari.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF4,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A8FB}
+@font-face{font-family:Mukta;src:url(fonts/mukta-devanagari-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF4,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A8FB}
+@font-face{font-family:Mukta;src:url(fonts/mukta-devanagari-500.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF4,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A8FB}
+@font-face{font-family:Mukta;src:url(fonts/mukta-devanagari-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF4,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A8FB}
 @view-transition{navigation:auto}
 body.x{--bg:#f5f8f5;--card:#fff;--ink:#10231c;--mut:#53665d;--line:#d9e3dc;--vana:#0f2a22;--gold:#d6ae5c;--saf2:#eaf1ec;--safT:#7a5613;--red:#a8351f;--redb:#fbe9e4;--ok:#1f6b4a;--dsp:"Anek Devanagari",Mukta,system-ui,sans-serif;background:var(--bg)!important;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 html:has(body.x){background:#f5f8f5;scroll-padding-top:120px}html:has(body.x)::before{display:none}
@@ -81,3 +90,8 @@ body.sub .ptitle h1,body.sub .ptitle .plead,body.sub .pafter{display:none}body.s
 @media(max-width:899px){.xsb span{display:none}}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media(prefers-color-scheme:dark){body.x{--bg:#0a1511;--card:#10201a;--ink:#ecf2ee;--mut:#9fb3a8;--line:#22372d;--saf2:#152a22;--safT:#dcb669;--red:#f0a08b;--redb:#3a1d16;--ok:#6cc39a}html:has(body.x){background:#0a1511}.tk{background:#143327}.x .btn:not(.ghost):not(.gd),.x a.btn:not(.gd):not(.ghost){background:#d6ae5c;border-color:#d6ae5c;color:#10231c}.x .tk a.btn:not(.gd):not(.ghost){background:transparent;border-color:rgba(238,244,239,.45);color:#eef4ef}.x .btn.ghost{border-color:#5f796d}.xf{border-color:#5f796d}}
+/* language links on exam pages, no-internet line, phone card */
+.x .plangs.xl{float:right;margin:-40px -6px 4px 0;gap:2px}.x .plangs.xl a{min-height:44px;padding:0 8px;border:0;background:none;color:var(--mut);font-size:15px;font-weight:500}.x .plangs.xl a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}.x main>.plangs.xl:first-child{margin-top:-6px}
+.x main>article.exam{clear:both}.x .crumbs{min-height:24px}.x .crumbs:has(+.plangs.xl){max-width:calc(100% - 178px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xt .xleft{display:block}
+.xoff{background:var(--gold);color:#10231c;font:500 15px/1.35 Mukta,sans-serif;text-align:center;padding:7px 16px}
+.x #xapp .xr li>div,.x #xapp .xr button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;box-sizing:border-box;background:none;border:0;font:inherit;color:var(--ink);text-align:left}.x #xapp .xr button{cursor:pointer}.x #xapp .xr span{flex:1}.x #xapp .xr svg.ok{color:var(--ok)}.x #xapp .go2{flex:none!important;font-weight:600;color:var(--safT)}

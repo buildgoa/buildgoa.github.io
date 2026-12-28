@@ -53,6 +53,16 @@
       ]
     },
     {
+      "name": "Exams",
+      "url": "/exams/",
+      "icons": [
+        {
+          "src": "img/icon-exam-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
       "name": "Bhagavad Gita",
       "url": "/#gita",
       "icons": [
