@@ -652,3 +652,39 @@ Three buses run from Xam to Yel, 30 km away, and then to Zor, 45 km beyond Yel. 
 | Red | 8:00 | 8:40 | 8:50 | 9:50 |
 | Blue | 8:15 | 8:45 | 9:00 | 9:45 |
 | Green | 8:30 | 9:20 | 9:25 | 10:15 |
+%% f1 | readcase | prose | The unsold jackets
+Rhea runs a small clothing label in Jaipur. In October she made 400 winter jackets. Each cost her ₹1,500, and she sells them for ₹2,500. By the end of December she had sold 240. January is the last cold month in her city. A jacket kept until next winter will cost her ₹100 more to store, and by then it may look old.
+A shop owner offers to buy all the remaining jackets at ₹1,600 each, but only if they carry the name of his shop. Her assistant suggests a half-price sale on her own website instead. He expects to sell about 100 jackets that way.
+%% f2 | readcase | prose | Three cloth suppliers
+Fatima needs 1,000 metres of good cloth for school uniforms. The stitching must begin in 16 days. She has bought from three suppliers before, and she pays only for the cloth she accepts. If some cloth is rejected, the supplier sends a replacement, and it takes as many days as the first delivery.
+|Supplier|Price a metre|Days to deliver|Rejected in the past
+|Arun Mills|₹180|10|2%
+|Bharat Textiles|₹165|20|9%
+|Chitra Handlooms|₹210|15|1%
+%% f3 | readcase | prose | The pattern on the shirts
+A weavers’ co-operative in Odisha has used a certain pattern of fish and waves for a hundred years. The cloth of the region has a geographical indication (GI) tag, which protects its name. Last month a large chain began to sell printed shirts with a pattern very close to it. The label says “Inspired by handloom”. It does not use the name of the region or of the cloth.
+The members are angry. One wants to go to court at once for misuse of the GI tag. Another wants to cut the price of their own cloth to match the shirts. A third says that customers will know the difference, so nothing should be done. The co-operative has little money for lawyers.
+%% f4 | readcase | prose | Where the orders came from
+A new brand of cotton bags spent money in three ways last month. The founder counted how many people saw each post, how many clicked on it, and how many of them placed an order.
+|Post|Cost|People who saw it|Clicks|Orders
+|Film with a singer|₹2,00,000|5,00,000|10,000|200
+|Photos by customers|₹20,000|60,000|3,000|150
+|Paid search|₹60,000|90,000|4,500|180
+%% f5 | readcase | prose | The slowest table
+In a small factory every shirt goes through four tables, one after another. There is one worker at each table. Cutting takes 2 minutes a shirt, stitching 6 minutes, buttons 3 minutes and ironing 2 minutes. All four work at the same time, each on a different shirt. Cloth that has been cut lies in a growing heap beside the stitching table, while the workers at the last two tables often wait.
+The owner can pay for one more worker. The new worker will do the same job at the same speed as the person already at that table.
+%% f6 | readcase | prose | The late order
+A factory has an order for 12,000 shirts and ten working days to finish it. Its 80 workers make 1,000 shirts in a normal day of 8 hours. If they work 2 hours more each day, they can make 1,250. The buyer will cut 5% of the price for each day of delay. The factory has not yet asked the workers.
+The supervisor has two more ideas. Some shirts were stolen last year, so he wants to lock the second exit during the extra hours. He also thinks that the buyer should be told about a delay only on the last day, so that he does not cancel the order.
+%% f7 | readcase | prose | Clothes for one evening
+Arjun rents out wedding clothes. One outfit costs him ₹20,000. He rents it out for ₹4,000 each time and spends ₹500 on cleaning after each rental. An outfit can be rented about 12 times before it looks worn. He can then sell it for ₹2,000.
+Almost all his customers come between November and February, and many of them want the same dates. In the other eight months the clothes hang in a cupboard. A friend asks why he does not buy twice as many outfits, since he had to turn customers away in December.
+%% f8 | readcase | prose | The parcels that come back
+An online shop sends out 1,000 orders of clothes a month, and 300 of them come back. The shop pays ₹150 for each parcel that is returned. Customers choose a reason when they send one back: 60% say that the size was wrong, 15% say that the colour was not as in the photo, and the rest give other reasons. The size list on the website has only S, M, L and XL.
+The manager looks at 40 reviews on the website. Most praise the fit. She says that the reviews prove the sizes are fine, and that customers are simply careless.
+%% f9 | readcase | prose | The colour in the river
+A dye house lets its water into a river after treating it. A village lies below. A laboratory tested the water every day for ten days. On three days the colour was above the legal limit. On those three days the staff had washed out the large dye tank. On the other seven days it was not washed, and the water was within the limit.
+The owner points out that the average for the ten days is below the limit. An engineer offers a filter for ₹6,00,000. It would clean the wash water well enough to use again, and save ₹20,000 a month on the water bill.
+%% f10 | readcase | prose | A stall at the fair
+Leela sews bags at home. A craft fair in Delhi runs for five days. The stall costs ₹30,000, the journey costs ₹20,000, and her stay and food cost ₹4,000 a day. On each bag she earns ₹250 after paying for the material and the work.
+Last year she sold about 50 bags a day at the fair. Two shop owners who met her there ordered 300 bags in the months after it. Her brother says that she should stay at home this year because the fair does not pay for itself.

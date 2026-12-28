@@ -306,7 +306,36 @@
      "d": "2027-01-10"
     }
    ],
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "NIFT 2027, B.Des and B.F.Tech, as reported",
+    "r": [
+     [
+      "English and communication",
+      40,
+      40
+     ],
+     [
+      "Maths",
+      20,
+      20
+     ],
+     [
+      "Reasoning",
+      15,
+      15
+     ],
+     [
+      "General knowledge and current affairs",
+      25,
+      25
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "0.25 mark for each wrong answer",
+    "x": "B.Des students also draw for 3 hours (CAT) and take the Situation Test later. B.F.Tech students answer 50 more questions in one more hour: 15 maths, 15 reasoning and 20 on case studies.",
+    "ok": false
+   }
   },
   {
    "id": "upsc-cse",

@@ -3027,3 +3027,35 @@ Your subject, with engineering maths in many papers
 ⅓ mark for a wrong 1-mark choice and ⅔ for a 2-mark one. No marks are cut when several answers are right or when you type a number
 1 अंक वाले ग़लत विकल्प पर ⅓ और 2 अंक वाले पर ⅔ अंक। कई सही उत्तर वाले और संख्या वाले प्रश्नों में अंक नहीं कटते
 1 गुणाच्या चुकीच्या पर्यायाला ⅓ आणि 2 गुणांच्या पर्यायाला ⅔ गुण. अनेक बरोबर उत्तरांच्या आणि संख्येच्या प्रश्नांना गुण कापत नाहीत
+
+0.25 mark for each wrong answer
+हर ग़लत उत्तर पर 0.25 अंक
+प्रत्येक चुकीच्या उत्तराला 0.25 गुण
+
+100 questions, 2 hours
+100 प्रश्न, 2 घंटे
+100 प्रश्न, 2 तास
+
+B.Des students also draw for 3 hours (CAT) and take the Situation Test later. B.F.Tech students answer 50 more questions in one more hour: 15 maths, 15 reasoning and 20 on case studies.
+B.Des के छात्र 3 घंटे की ड्रॉइंग परीक्षा (CAT) भी देते हैं और बाद में सिचुएशन टेस्ट। B.F.Tech के छात्र एक और घंटे में 50 प्रश्न और करते हैं: 15 गणित, 15 रीज़निंग और 20 केस स्टडी।
+B.Des चे विद्यार्थी 3 तासांची चित्रकला परीक्षाही (CAT) देतात आणि नंतर सिच्युएशन टेस्ट. B.F.Tech चे विद्यार्थी आणखी एका तासात 50 प्रश्न सोडवतात: 15 गणित, 15 बुद्धिमत्ता आणि 20 केस स्टडी.
+
+English and communication
+अंग्रेज़ी और संवाद
+इंग्रजी आणि संवाद
+
+GAT Section A: full mock
+GAT सेक्शन A: पूरा मॉक
+GAT विभाग A: पूर्ण मॉक
+
+GAT Section B for B.F.Tech
+B.F.Tech के लिए GAT सेक्शन B
+B.F.Tech साठी GAT विभाग B
+
+General knowledge and current affairs
+सामान्य ज्ञान और करेंट अफ़ेयर्स
+सामान्य ज्ञान आणि चालू घडामोडी
+
+NIFT 2027, B.Des and B.F.Tech, as reported
+NIFT 2027, B.Des और B.F.Tech, ख़बरों के अनुसार
+NIFT 2027, B.Des आणि B.F.Tech, बातम्यांनुसार

@@ -524,7 +524,8 @@
    "g": "gatesub"
   },
   "nift": {
-   "t": "maths english reasoning gk current dsgn vizfig absfig",
+   "t": "english*3 readen maths*2 reasoning*2 gk current textile*2 dsgn readcase",
+   "k": "nif",
    "g": "draw"
   },
   "iit-jam": {

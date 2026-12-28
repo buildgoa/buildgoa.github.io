@@ -2179,3 +2179,145 @@ gatev | “The new medicine helped 8 of 10 patients. Without any medicine, 8 of 
 gatev | “Affect” and “effect”: which sentence uses both correctly? | The rain affected the crop, and the effect was seen in the price. | The rain effected the crop, and the affect was seen in the price. | The rain effected the crop, and the effect was seen in the price. | The rain affected the crop, and the affect was seen in the price. | “Affect” is mostly a verb, and “effect” is mostly a noun.
 gatev | “Hardly ______ the station when the train left.” Which words fit best? | had we reached | we had reached | we reached | did we reached | “Hardly” at the start puts the helping verb before the subject, and it goes with the past perfect.
 gatev | “Only those who have a pass may enter. Kabir entered, and no rule was broken.” What must be true? | Kabir had a pass | Everyone with a pass entered | Kabir was the only one to enter | Kabir works there | A pass was needed to enter by the rule.
+@gk
+textile | The Paithani sari takes its name from Paithan, a town in | Maharashtra | Karnataka | Gujarat | Telangana | It is a silk sari with a gold border, often with peacocks on the pallu.
+textile | Patola, a silk sari in double ikat, is woven in | Patan in Gujarat | Patna in Bihar | Panipat in Haryana | Puri in Odisha | In double ikat both the warp and the weft are dyed before weaving.
+textile | Kanjeevaram silk saris come from which state? | Tamil Nadu | Kerala | Karnataka | Andhra Pradesh | They are named after the town of Kanchipuram.
+textile | Chanderi, a light and sheer cloth, is named after a town in | Madhya Pradesh | Uttar Pradesh | Rajasthan | Haryana | Chanderi is in Ashoknagar district. The cloth mixes silk and cotton.
+textile | Pochampally ikat is made in | Telangana | Odisha | Kerala | West Bengal | Bhoodan Pochampally is near Hyderabad.
+textile | Chikankari embroidery is linked most closely with which city? | Lucknow | Surat | Amritsar | Mysuru | It began as white thread work on fine white cloth.
+textile | Phulkari, whose name means flower work, is an embroidery of | Punjab | Goa | Nagaland | Tamil Nadu | Bright silk thread is worked from the back of a coarse cotton cloth.
+textile | Kantha embroidery of Bengal is made mainly with which stitch? | Running stitch | Cross stitch | Chain stitch | Buttonhole stitch | Women first used it to join layers of old saris into quilts.
+textile | Kasuti is a traditional embroidery of | Karnataka | Punjab | Assam | Bihar | It is done by counting threads, often on Ilkal saris.
+textile | Baluchari saris, with scenes from the epics on the pallu, are made in | West Bengal | Assam | Kerala | Rajasthan | Today they are woven mostly in Bishnupur.
+textile | Muga, the silk with a natural golden shine, comes from | Assam | Kashmir | Karnataka | Jharkhand | Muga silk has a geographical indication tag for Assam.
+textile | Why is eri called ahimsa silk or peace silk? | The moth can leave the cocoon before spinning | It was used to make flags of peace | It is made only from plant fibres | It is woven only in ashrams | The open cocoon is spun like cotton, so the insect need not be killed.
+textile | Fine pashmina wool comes from | a goat of the high Himalaya | a sheep of the Deccan plateau | a camel of the Thar desert | a rabbit of the Nilgiri hills | The Changthangi goat of Ladakh grows this soft undercoat for the winter.
+textile | The checked Kunbi sari is a traditional dress of | Goa | Sikkim | Punjab | Kashmir | Farming women wore it, often in red, tied for easy work in the fields.
+textile | In the Srikalahasti style of Kalamkari, the pictures are drawn with | a pen made of bamboo or date palm | carved blocks of teak wood | a metal stencil and a spray | a needle and gold thread | Kalam means pen and kari means work. Machilipatnam uses blocks.
+textile | Bagru and Sanganer, near Jaipur, are known for | hand block printing | carpet weaving | gold lace making | silk rearing | Wooden blocks are dipped in colour and pressed on the cloth by hand.
+textile | Kota Doria, a light cloth with small square checks, is a craft of | Rajasthan | Kerala | Manipur | Odisha | It is woven at Kaithoon, near Kota.
+textile | The red and black embroidery on the white shawls of the Toda people is from the | Nilgiri hills | Khasi hills | Aravalli hills | Satpura hills | The Toda live in the Nilgiris in Tamil Nadu.
+textile | How are the dots of a Bandhani cloth made? | By tying tiny points of cloth before dyeing | By printing with a wooden comb | By sewing on small glass pieces | By burning the cloth with a hot wire | The tied points do not take the colour. It is a craft of Gujarat and Rajasthan.
+textile | The mekhela chador is a traditional dress of women in | Assam | Punjab | Goa | Gujarat | It has two main pieces: the mekhela below and the chador above.
+textile | The puan is a traditional woven cloth worn by women in | Mizoram | Kerala | Haryana | Rajasthan | The puanchei is the best known kind and is worn at festivals and weddings.
+textile | A nauvari sari, worn in Maharashtra, is about how many yards long? | Nine | Four | Six | Twelve | The name itself means nine yards. Most other saris are five to six yards long.
+textile | Zardozi is an embroidery done with | metal threads | jute strings | dried grass | rubber bands | Gold and silver coloured threads are fixed on silk or velvet.
+textile | Kolhapuri chappals share a geographical indication tag between | Maharashtra and Karnataka | Gujarat and Rajasthan | Goa and Kerala | Punjab and Haryana | The tag covers four districts in each of the two states.
+textile | Linen is made from the stem of which plant? | Flax | Cotton | Hemp | Jute | Linen soaks up water well and dries fast, so it feels cool.
+textile | Which plant fibre is known as the golden fibre? | Jute | Cotton | Coir | Sisal | The name comes from its colour and from its value as a cash crop.
+textile | Viscose rayon is made from | cellulose of wood pulp | melted glass | crude oil only | milk of goats | The cellulose is natural, but the thread is formed in a factory.
+textile | Which was the first fully man-made textile fibre, made in the 1930s? | Nylon | Rayon | Linen | Wool | Wallace Carothers and his team made it at the company DuPont in 1935.
+textile | On a loom, the threads that run along the length of the cloth are the | warp | weft | hem | dart | The weft goes across, over and under the warp.
+textile | Denim, the cloth of jeans, has fine slanting lines because of its | twill weave | plain weave | satin weave | pile weave | In twill, each weft row moves one step sideways, which makes the slanting line.
+textile | A burning thread smells of burnt hair. It is most likely | wool | cotton | jute | linen | Wool and silk are proteins, like hair. Plant fibres smell of burnt paper.
+textile | The weight of a cloth is given as 180 GSM. What does GSM stand for? | Grams per square metre | Grade of spun material | Gross size in metres | General standard mark | A higher GSM means a heavier cloth.
+textile | Cotton is treated with caustic soda to make it stronger and shiny. This is called | mercerisation | vulcanisation | pasteurisation | galvanisation | It is named after John Mercer, who patented it in England.
+textile | The French term prêt-à-porter means clothes that are | ready to wear | made to measure | worn by kings | used on stage | Haute couture is the opposite: made by hand for one customer.
+textile | The four best known fashion weeks are held in New York, London, Paris and | Milan | Berlin | Madrid | Vienna | They are often called the Big Four.
+textile | Levi Strauss and Jacob Davis got a patent in 1873 for trousers with | metal rivets | zip fasteners | elastic waists | plastic buttons | The copper rivets kept the pockets of workers’ trousers from tearing.
+textile | The simple “little black dress” of the 1920s is linked most with which designer? | Coco Chanel | Mary Quant | Giorgio Armani | Vivienne Westwood | American Vogue printed her drawing of it in 1926.
+textile | National Handloom Day is kept on 7 August because on that day in 1905 | the Swadeshi movement was launched | the first cotton mill opened | the spinning wheel was invented | khadi was put on the flag | It was launched at the Town Hall in Calcutta. The day was first kept in 2015.
+textile | NIFT, the National Institute of Fashion Technology, was set up in 1986 under which ministry? | Textiles | Education | Culture | Commerce | An Act of 2006 gave it the power to award its own degrees.
+textile | Khadi is cloth that is | spun by hand and woven by hand | woven only on power looms | made only from wool | printed only in blue | It can be cotton, silk or wool.
+textile | Who was the first Indian to win an Oscar, for the costumes of the film Gandhi? | Bhanu Athaiya | Satyajit Ray | A. R. Rahman | Resul Pookutty | She shared the award for costume design in 1983 with John Mollo.
+textile | Which state produces the most mulberry silk in India? | Karnataka | Punjab | Goa | Haryana | The Central Silk Board also has its head office in Bengaluru.
+textile | Tiruppur in Tamil Nadu is a large centre for making and exporting | cotton knitwear | leather shoes | silk carpets | woollen shawls | More than half of India’s knitwear exports come from there.
+textile | Under the PM MITRA scheme the government is setting up seven large parks for | textiles | electronics | medicines | toys | The aim is to have spinning, weaving, dyeing and stitching in one place.
+textile | Which natural dye gives the deep blue used on cloth for thousands of years? | Indigo | Turmeric | Madder | Henna | Indigo comes from the leaves of a plant. Madder gives red and turmeric gives yellow.
+textile | Clothes that are made quickly, sold cheaply and thrown away soon are called | fast fashion | slow fashion | high fashion | smart textiles | It uses a lot of water and leaves a lot of waste.
+textile | Which mark on a label tells the buyer that the silk is pure? | Silk Mark | Hallmark | Agmark | Ecomark | The Silk Mark is run by a body under the Central Silk Board. Hallmark is for gold.
+@english
+synonym | Choose the word closest in meaning to ADEQUATE. | enough | equal | extra | perfect | An adequate amount is as much as is needed.
+synonym | Choose the word closest in meaning to BENEVOLENT. | kind | rich | proud | clever | “Bene” means good, as in benefit.
+synonym | Choose the word closest in meaning to COMMENCE. | begin | finish | delay | praise | “The class commences at nine” means it begins at nine.
+synonym | Choose the word closest in meaning to ELEGANT. | graceful | costly | ancient | noisy | Something elegant is simple and pleasing to look at.
+synonym | Choose the word closest in meaning to FRAGILE. | easily broken | very cheap | hard to find | quite heavy | You see it on boxes of glass.
+synonym | Choose the word closest in meaning to GENUINE. | real | gentle | common | general | A genuine product is not a copy.
+synonym | Choose the word closest in meaning to INEVITABLE. | certain to happen | very pleasant | hard to see | easy to change | It cannot be avoided.
+synonym | Choose the word closest in meaning to LUCID. | clear | lucky | lazy | loose | A lucid explanation is easy to follow.
+synonym | Choose the word closest in meaning to MODIFY. | change | copy | measure | model | To modify a design is to change parts of it.
+synonym | Choose the word closest in meaning to NOVEL, as in “a novel idea”. | new | long | written | false | The book called a novel got its name from the same root, meaning new.
+synonym | Choose the word closest in meaning to PERSUADE. | convince | punish | follow | pretend | You persuade a person when you make them agree by giving reasons.
+synonym | Choose the word closest in meaning to VIVID. | bright and clear | dull and grey | slow and safe | short and sharp | It is used for colours, dreams and memories.
+antonym | Choose the opposite of ABSTRACT. | concrete | difficult | modern | absent | An idea is abstract; a thing you can touch is concrete.
+antonym | Choose the opposite of ASCEND. | descend | attend | depend | amend | Ascend is to go up; descend is to come down.
+antonym | Choose the opposite of BARREN. | fertile | empty | desert | narrow | Barren land grows nothing; fertile land grows crops well.
+antonym | Choose the opposite of COARSE, as in “coarse cloth”. | fine | rough | thick | loose | Do not mix it up with course, which means a path or a class.
+antonym | Choose the opposite of COMPULSORY. | optional | necessary | complete | regular | You may leave out what is optional.
+antonym | Choose the opposite of DEFICIT. | surplus | shortage | debt | defect | A deficit is too little; a surplus is more than needed.
+antonym | Choose the opposite of EXPLICIT. | implied | direct | exact | expensive | What is explicit is said openly; what is implied is only suggested.
+antonym | Choose the opposite of FLEXIBLE. | rigid | elastic | soft | simple | A flexible rule can bend; a rigid one cannot.
+antonym | Choose the opposite of INFERIOR. | superior | interior | exterior | senior | Inferior means lower in quality; superior means better.
+antonym | Choose the opposite of MINIMUM. | maximum | medium | average | nominal | Minimum is the least; maximum is the most.
+antonym | Choose the opposite of PRAISE. | criticise | admire | reward | applaud | To criticise is to point out faults.
+antonym | Choose the opposite of UNIQUE. | common | single | special | beautiful | Unique means the only one of its kind.
+idiom | “To break the ice” means | to put new people at ease | to spoil a plan in winter | to end an old friendship | to start a fight | A small joke often breaks the ice.
+idiom | “To cut corners” means | to do a job cheaply and badly to save time | to walk by a shorter road every day | to shape cloth with great care | to reduce the size of a room | If a builder cuts corners, the house may not be safe.
+idiom | “To be on cloud nine” means | to be very happy | to be very late | to be confused | to be travelling | She was on cloud nine when she got the seat.
+idiom | “To sit on the fence” means | to avoid taking a side | to guard a house | to rest after work | to break a rule | A person on the fence has not decided whom to support.
+idiom | “To make both ends meet” means | to live within the money one has | to join two broken ropes | to finish two jobs together | to bring two enemies together | It is said when there is just enough money for daily needs.
+idiom | “To call it a day” means | to stop working for now | to name a new festival | to telephone in the morning | to praise good weather | “We have done enough. Let us call it a day.”
+idiom | “The last straw” means | the final small trouble one cannot bear | the best part of the harvest | the only chance that is left | a very light piece of work | It comes from the story of the straw that broke the camel’s back.
+idiom | “To read between the lines” means | to find a hidden meaning | to read very fast | to correct the spelling | to read in poor light | The letter was polite, but between the lines she was angry.
+idiom | “To bite off more than one can chew” means | to take on more than one can manage | to eat too quickly at dinner | to speak rudely to an elder | to ask for a second helping | He took three jobs and could finish none.
+idiom | “To go the extra mile” means | to do more than is expected | to lose one’s way | to run in a race | to arrive too early | A shop that goes the extra mile keeps its customers.
+oneword | A person who designs or makes clothes for sale, usually for women | dressmaker | sculptor | cobbler | milliner | A milliner makes hats, and a cobbler mends shoes.
+oneword | A list of dishes in a restaurant with their prices | menu | recipe | invoice | catalogue | A recipe tells how to cook one dish.
+oneword | A person who walks along a road | pedestrian | passenger | tourist | motorist | “Ped” means foot, as in pedal.
+oneword | Something that can be seen through | transparent | opaque | solid | invisible | Clean glass is transparent. Opaque is the opposite.
+oneword | A place where old and important things are kept for people to see | museum | library | factory | stadium | Salar Jung in Hyderabad is a famous one.
+oneword | A person who can use both hands equally well | ambidextrous | bilingual | versatile | athletic | “Ambi” means both. Bilingual is for two languages.
+oneword | A handwriting that cannot be read | illegible | illegal | eligible | invisible | Legible means clear enough to read.
+oneword | A person who makes figures from stone, wood or metal | sculptor | painter | potter | weaver | The work itself is a sculpture.
+oneword | Something that happens once every year | annual | manual | weekly | biennial | Biennial means once in two years.
+oneword | Someone who talks about himself with too much pride | boastful | thoughtful | doubtful | grateful | To boast is to talk with too much pride.
+spelling | Choose the correct spelling. | embarrass | embarass | embaras | embarras | Two r, two s.
+spelling | Choose the correct spelling. | maintenance | maintainance | maintenence | maintanance | We say maintain, but maintenance has “ten” in the middle.
+spelling | Choose the correct spelling. | questionnaire | questionaire | questionare | questionnair | Two n, and it ends in “aire”.
+spelling | Choose the correct spelling. | argument | arguement | argumant | arguemant | The e of argue is dropped.
+spelling | Choose the correct spelling. | business | buisness | bussiness | busines | Think of busy + ness.
+spelling | Choose the correct spelling. | calendar | calender | calandar | callendar | It ends in “dar”.
+spelling | Choose the correct spelling. | committee | comittee | commitee | committe | Two m, two t, two e.
+spelling | Choose the correct spelling. | rhythm | rythm | rhythem | rythem | It has no a, e, i, o or u.
+@pg
+readcase:f1 | How much would the shop owner pay for all the remaining jackets? | ₹2,56,000 | ₹3,84,000 | ₹2,40,000 | ₹4,00,000 | 400 − 240 = 160 jackets are left, and 160 × ₹1,600 = ₹2,56,000.
+readcase:f1 | If the assistant is right, how much money will the half-price sale bring in? | ₹1,25,000 | ₹2,50,000 | ₹1,60,000 | ₹2,00,000 | Half of ₹2,500 is ₹1,250, and 100 × ₹1,250 = ₹1,25,000. About 60 jackets would still be left.
+readcase:f1 | What does Rhea give up if she accepts the shop owner’s offer? | The chance that new customers see her name | The profit on the 240 jackets already sold | The right to make jackets next winter | The whole cost of the 160 jackets | He wants his own name on them. She still gets ₹100 more than the cost of each jacket.
+readcase:f1 | Which fact speaks most strongly against keeping the jackets until next winter? | They cost more to store and may look old | She has a website of her own | The shop owner has a shop of his own | She sold 240 jackets in three months | Waiting adds a cost and lowers the chance of a good price. The other facts do not concern waiting.
+readcase:f2 | Which supplier cannot meet the date even if every metre is accepted? | Bharat Textiles | Arun Mills | Chitra Handlooms | None of them | Bharat needs 20 days, and the stitching begins in 16.
+readcase:f2 | Fatima orders 1,000 metres from Chitra and the usual share is rejected. How much does she pay for this delivery? | ₹2,07,900 | ₹2,10,000 | ₹2,08,900 | ₹1,89,000 | 1% of 1,000 is 10 metres, so she accepts 990. 990 × ₹210 = ₹2,07,900.
+readcase:f2 | Why would it be wise to order 1,020 metres from Arun and not 1,000? | A replacement would come only after 20 days | Arun gives a lower price on larger orders | Arun delivers more slowly than the others | The school may ask for a different colour | About 2% may be rejected. The first delivery takes 10 days and the replacement 10 more, which is after the 16 days.
+readcase:f2 | For 1,000 accepted metres, how much cheaper is Arun than Chitra? | ₹30,000 | ₹45,000 | ₹15,000 | ₹3,000 | The difference is ₹30 a metre, and 1,000 × ₹30 = ₹30,000.
+readcase:f3 | Why would a case for misuse of the GI tag be weak? | The shirts do not use the protected name | The pattern is a hundred years old | The co-operative is in Odisha | The shirts are sold in many cities | The passage says that the tag protects the name, and the label does not use it.
+readcase:f3 | Which first step is the most sensible for the co-operative? | Write to the chain with photos and ask for talks | Borrow money and file the GI case this week | Cut the price of its cloth to match the shirts | Ask the weavers to stop using the pattern | It costs little and may bring credit, payment or orders. A handmade cloth cannot win on price against printing.
+readcase:f3 | How could the words “Inspired by handloom” mislead a buyer? | He may think that the shirt was woven by hand | He may think that the shirt costs too much | He may think that the shop is closed | He may think that the fish are real | The shirt is printed. The word handloom can make people believe that it is handmade.
+readcase:f3 | Which new fact would weaken the third member’s view the most? | Many buyers of the shirt believed it was handloom | The co-operative has a hundred members | The chain opened its first shop in 1995 | Handloom cloth lasts longer than printed cloth | His view rests on customers knowing the difference. This fact shows that they do not.
+readcase:f4 | How much did one order from the film cost? | ₹1,000 | ₹100 | ₹400 | ₹2,000 | ₹2,00,000 ÷ 200 orders = ₹1,000.
+readcase:f4 | Which post brought orders at the lowest cost for each order? | Photos by customers | Film with a singer | Paid search | All cost the same | Photos: ₹20,000 ÷ 150 is about ₹133. Paid search: about ₹333. Film: ₹1,000.
+readcase:f4 | Of the people who clicked on the customers’ photos, what share placed an order? | 5% | 2% | 4% | 15% | 150 out of 3,000 is 5%. For paid search it is 4%, and for the film 2%.
+readcase:f4 | The founder says, “This month I only wanted people to hear of us.” Which fact supports the film? | More people saw it than the other two together | It brought the largest number of orders | It cost less than the paid search | A larger share of its viewers clicked | 5,00,000 is more than 60,000 + 90,000. It also had the most orders, but orders were not the aim she names.
+readcase:f5 | How many shirts can the factory finish in one hour now? | 10 | 30 | 20 | 13 | The slowest table sets the pace: one shirt every 6 minutes, so 60 ÷ 6 = 10.
+readcase:f5 | The new worker joins the stitching table. How many shirts can be finished in one hour? | 20 | 15 | 30 | 12 | Two workers stitch one shirt every 3 minutes on average. The slowest step is now 3 minutes, so 60 ÷ 3 = 20.
+readcase:f5 | What happens if the new worker joins the ironing table instead? | The number of shirts an hour stays the same | The number of shirts an hour doubles | The heap beside stitching becomes smaller | The button table becomes the slowest | Stitching still takes 6 minutes a shirt, so nothing finishes faster.
+readcase:f5 | Why does the cut cloth pile up beside the stitching table? | Cutting is faster than stitching | Ironing is faster than buttons | The cutter works for more hours | There is no worker for stitching | A shirt is cut in 2 minutes but needs 6 minutes of stitching.
+readcase:f6 | Without extra hours, how many shirts will be missing after ten days? | 2,000 | 1,000 | 2,500 | 1,200 | Ten days make 10 × 1,000 = 10,000 shirts. 12,000 − 10,000 = 2,000.
+readcase:f6 | With two extra hours every day, can the order be ready in time? | Yes, there is room for 500 more shirts | Yes, and it will be ready in eight days | No, 500 shirts will be missing | No, it will be one day late | 10 × 1,250 = 12,500, which is 500 more than the order.
+readcase:f6 | What should the manager say about locking the second exit? | No, because people must be able to get out in a fire | Yes, because shirts were stolen last year | Yes, but only during the extra hours | No, because a lock costs money | Safety of life comes first. Theft can be stopped in other ways, such as a check at the gate.
+readcase:f6 | What must the manager find out first, before she promises the date to the buyer? | Whether the workers agree to the paid extra hours | Whether the buyer has other factories | Whether the thief of last year was found | Whether the shirts can be sold in another shop | The whole plan rests on the extra hours, and nobody has asked the workers.
+readcase:f7 | After how many rentals has an outfit earned back its price? | 6 | 5 | 4 | 8 | Each rental leaves ₹3,500. Five rentals give ₹17,500 and six give ₹21,000, which is more than ₹20,000.
+readcase:f7 | What is the total profit on an outfit that is rented 12 times and then sold? | ₹24,000 | ₹22,000 | ₹30,000 | ₹44,000 | 12 × ₹3,500 = ₹42,000. Add ₹2,000 and take away ₹20,000: ₹24,000 is left.
+readcase:f7 | What is the main risk of buying twice as many outfits? | Each outfit may be rented too few times | Cleaning may cost less for each outfit | Customers may stop marrying in winter | The price of one rental may go up | More outfits share almost the same busy weeks, so many of them may not reach six rentals.
+readcase:f7 | Which idea makes best use of the eight quiet months? | Rent the clothes for college events and photo shoots | Raise the rent for weddings in December | Buy the outfits for next winter early | Clean all the clothes twice a month | Only the first idea brings rentals in the months when the clothes hang unused.
+readcase:f8 | How many orders come back each month because of the size? | 180 | 300 | 600 | 60 | 60% of 300 = 180.
+readcase:f8 | A better size list cuts the size returns by half. How much does the shop save in a month? | ₹13,500 | ₹27,000 | ₹22,500 | ₹6,750 | Half of 180 is 90, and 90 × ₹150 = ₹13,500.
+readcase:f8 | What is wrong with the manager’s use of the 40 reviews? | People who sent clothes back may not write reviews | Reviews are always written by the staff | Forty people cannot all wear one size | Reviews are longer than the return form | The 40 may be mostly happy customers. The reasons on 300 returns tell more about the problem.
+readcase:f8 | Which change should be tried first? | Show the measurements of each size in centimetres | Take better photos of the colours | Send the parcels in stronger boxes | Charge every customer a fee of ₹150 | It deals with the largest cause at low cost. S, M and L alone tell a buyer little.
+readcase:f9 | What does the pattern of the three days suggest? | The washing of the tank causes the colour | The laboratory made three mistakes | The village adds the colour to the river | The colour comes with the rain | The limit was broken on every day of washing and on no other day.
+readcase:f9 | Why is the owner’s point about the average a poor defence? | It hides the days on which the limit was broken | It is not possible to take an average of ten days | It uses too many days to be true | It was worked out by an engineer | Seven good days do not undo the harm of three bad ones. The limit holds every day.
+readcase:f9 | In how many months would the filter pay for itself? | 30 | 20 | 12 | 60 | ₹6,00,000 ÷ ₹20,000 = 30 months.
+readcase:f9 | What should the dye house do at once, before any filter arrives? | Keep the wash water out of the river | Test the water only on other days | Wash the tank at night | Ask the village to use less water | The wash water can be held in a tank and treated. Washing at night or changing the test days only hides the problem.
+readcase:f10 | What will the five days of the fair cost Leela in all? | ₹70,000 | ₹54,000 | ₹50,000 | ₹90,000 | ₹30,000 + ₹20,000 + 5 × ₹4,000 = ₹70,000.
+readcase:f10 | How many bags must she sell to cover this cost? | 280 | 250 | 200 | 350 | ₹70,000 ÷ ₹250 = 280 bags.
+readcase:f10 | She sells as many bags as last year. What is the result at the fair itself? | A loss of ₹7,500 | A gain of ₹7,500 | A loss of ₹20,000 | No gain and no loss | 5 × 50 = 250 bags bring ₹62,500. ₹70,000 − ₹62,500 = ₹7,500.
+readcase:f10 | Which point does her brother leave out? | The later orders of the two shop owners | The price of the stall for five days | The cost of the journey to Delhi | The bags sold on the last day | 300 later bags at ₹250 are worth ₹75,000, much more than the loss at the fair.
