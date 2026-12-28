@@ -54,10 +54,11 @@ def clip(t, n=155):
     return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
-XV = '14'  # version of css/exam.css and js/exam-app.js
+XV = '15'  # version of css/exam.css and js/exam-app.js
 XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
 XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ']}
 EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
+XIC['home'] = '<path d="M4 11.2L12 4.5l8 6.7M6.2 9.6V19.5h11.6V9.6M10 19.5v-5h4v5"/>'
 def xsvg(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{XIC[k]}</svg>'
 def exam_shell(doc, path, crumbs, up, lang):
     w = XW[lang]; pl = 'practice/' + ('' if lang == 'en' else lang + '/'); xl = 'exams/' + ('' if lang == 'en' else lang + '/'); full = path
@@ -66,7 +67,7 @@ def exam_shell(doc, path, crumbs, up, lang):
     kind = 'exam' if path.startswith('exams/') and path not in ('exams/', 'exams/all/', 'exams/tet/') else 'notes' if path.count('/') > (1 if lang == 'en' else 2) and path.startswith('practice/') else 'page'
     link = [('my', xl, w[0]), ('all', xl + 'all/', w[1]), ('practice', pl, w[2]), ('report', pl + '#report', w[3])]
     nav = lambda ic: ''.join(f'<a href="{up}{u}" data-bar="{k}"{" aria-current=page" if k == tab else ""}>{xsvg(k) if ic else ""}{n}</a>' for k, u, n in link)
-    head = f'''<a class="skip" href="#main">{w[6]}</a><header class="xh"><div class="w"><a class="xb" href="{up}{xl}"><img src="{up}img/logo-96.png?v=3" alt="" width="34" height="34"><span>Vidyavana <i>Exams</i></span></a><nav class="xtab" aria-label="{w[5]}">{nav(0)}</nav><button type="button" class="xsb" data-search aria-label="{w[4]}">{xsvg('find')}<span>{w[4]}</span><kbd>/</kbd></button></div></header>'''
+    head = f'''<a class="skip" href="#main">{w[6]}</a><header class="xh"><div class="w"><a class="xb" href="{up}{xl}"><img src="{up}img/logo-96.png?v=3" alt="" width="34" height="34"><span>Vidyavana <i>Exams</i></span></a><nav class="xtab" aria-label="{w[5]}">{nav(0)}</nav><a class="xsb xhm" href="{up}" aria-label="{tr('Vidyavana home', lang)}">{xsvg('home')}<span>{tr('Vidyavana home', lang)}</span></a><button type="button" class="xsb" data-search aria-label="{w[4]}">{xsvg('find')}<span>{w[4]}</span><kbd>/</kbd></button></div></header>'''
     doc = re.sub(r'<header class="top">.*?</header>', lambda m: head, doc, count=1, flags=re.S)
     cr = [(w[5], xl)] + ([(w[2], pl)] if path.startswith('practice/') and path != pl else []) + [c for c in crumbs if c[1] not in ('', 'exams/', pl)]
     if path == pl: cr = [(w[5], xl), (w[2], pl)]
@@ -646,6 +647,7 @@ def mock_page(L): # every mock test on one page that can be read without any scr
          f'''{lnav(L, up, 'mock-tests/')}<article class="lesson exam"><h1>{T('Free mock tests')}</h1><p class="lead">{T('{n} mock tests, free and without sign-in. Marks at once, every answer explained, and a report of your weak topics. Most are also in Hindi and Marathi.', len(seen))}</p>
 {h}<p class="note">{T('The questions are written by Vidyavana and are not past papers. Some exams share a mock test because they ask the same subjects.')}</p></article>''', kind='CollectionPage', lang=L, alts=lalts('mock-tests/'))
 for L in ('en', 'hi', 'mr'): exam_pages(L); mock_page(L)
+MOCK_TOTAL = len({k for x in EX['exams'] for k, _, _ in ex_mocks(x['id'])})
 # the index behind the search box and the exam home
 _kw = {'teach': 'teacher shikshak tet', 'ssc': 'staff selection', 'bank': 'banking', 'rail': 'railway', 'state': 'psc state', 'civil': 'ias upsc', 'defence': 'army navy air force police', 'entrance': 'college admission', 'engg': 'btech engineering college admission', 'med': 'medical doctor mbbs college admission', 'mba': 'management college admission'}
 def sr(kind, en, url, kw='', ic='', hi='', mr=''): return [kind, en, hi, mr, url, kw] + ([ic] if ic else [])
@@ -817,7 +819,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=31" defer></script>'}<script src="{up}js/practice.js?v=35" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=31" defer></script>'}<script src="{up}js/practice.js?v=36" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -877,6 +879,22 @@ URLS.pop(); _p = 'exams/offline/index.html'; _d = open(_p, encoding='utf-8').rea
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
 items = core + sorted(set(URLS), key=lambda u: u[0])
 # the date in the sitemap changes only when the words on that page change, so Google can trust it
+def site_numbers(): # counted from the site's own data, never typed by hand
+    a = open('app.js', encoding='utf-8').read(); subj = len(re.findall(r'\w+:8', re.search(r'MAXP=\{([^}]*)\}', a).group(1)))
+    v = re.search(r'LESSON_VIDS\s*=\s*(\{.*?\});', a, re.S) or re.search(r'LESSON_VIDS\s*=\s*(\{.*?\});', open('config.js', encoding='utf-8').read(), re.S)
+    vids = len([k for k, l in re.findall(r'["\']?(\w+)["\']?\s*:\s*\[([^\]]*)\]', v.group(1)) if re.search(r'["\'][\w-]{11}["\']', l)])
+    N = {'subjects': subj, 'vids': vids, 'exams': len(EX['exams']), 'mocks': MOCK_TOTAL, 'langs': 3}
+    for f in ('index.html', 'institutions.html', 'about.html'):
+        t = open(f, encoding='utf-8').read(); n = re.sub(r'(<(\w+) data-n="(\w+)">)[^<]*(</\2>)', lambda m: m[1] + str(N[m[3]]) + m[4], t)
+        if n != t: open(f, 'w', encoding='utf-8').write(n)
+    bad = []
+    for f in ('index.html', 'institutions.html', 'about.html', 'llms.txt', 'subjects/index.html', 'library/index.html'):
+        t = re.sub(r'(?:<[^>]+>|\s)+', ' ', re.sub(r'<(script|style)\b.*?</\1>', '', open(f, encoding='utf-8').read(), flags=re.S))
+        bad += [(f, m[0]) for m in re.finditer(r'\b(\d+)(?: traditional| Indian)* subjects\b(?! have)', t) if int(m[1]) not in (subj,)]
+        bad += [(f, m[0]) for m in re.finditer(r'\b(\d+)[ -]minute riddle', t) if m[1] != '14']
+    print('numbers', N, 'problems:', len(bad), bad[:6])
+    assert not bad, 'a page shows a different number'
+site_numbers()
 LMF = 'content/lastmod.json'; LM = json.load(open(LMF, encoding='utf-8')) if os.path.exists(LMF) else {}
 def lastmod(u):
     import hashlib

@@ -154,20 +154,41 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 @media(max-width:760px){.apost{width:84%}.ast .atease{-webkit-line-clamp:2}.ain{gap:5px;padding:0 6% 6%}.asv{font-size:15.5px;line-height:1.7}.atitle b{font-size:17.5px}}
 .archwin:not(.live) .actl,.archwin:not(.live) .akick2{visibility:hidden}
 
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{order:-1;width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero h1{font-size:clamp(30px,4.4vw,54px);line-height:1.12;margin:0 0 10px;color:#fbf6ea}.hero .eyebrow{font-size:19px;margin:0 0 8px}.hsub{margin:0 0 22px;color:#c9d6ce;font-size:17px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:660px;align-items:stretch}
+.door{border-radius:20px;padding:18px 18px 16px;position:relative;display:flex;flex-direction:column}.door h2{font-size:21px;line-height:1.2;margin:0 0 12px;letter-spacing:0}.door h2 a{color:inherit;text-decoration:none;display:block}
+.dex{background:#fbf6ea;color:#13221c;box-shadow:0 14px 34px -14px rgba(0,0,0,.5);z-index:3}.dlr{border:1.5px solid rgba(214,174,92,.55);color:#fbf6ea}
+.dch{display:flex;flex-wrap:wrap;gap:7px;margin:0}.dex>.dch{display:grid;grid-template-columns:repeat(5,auto);gap:6px}.dex>.dch a{padding:0 4px;justify-content:center}.dex>.dgr{display:flex}.dch a{display:inline-flex;align-items:center;min-height:42px;padding:0 13px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}.dch a span{margin-right:.28em}.dex .dch a span{margin:0 0 0 .28em}
+.dex .dch a{background:#efe6d0;color:#13221c}.dlr .dch a{background:rgba(255,255,255,.09);color:#f6e7c1}.dex .dch a:hover{background:#e6d7b2}.dlr .dch a:hover{background:rgba(255,255,255,.17)}
+.dxs{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #13382c;border-radius:13px;padding:0 12px;margin:0 0 12px;cursor:text}.dxs:focus-within{box-shadow:0 0 0 3px rgba(214,174,92,.6)}.dxs svg{width:21px;height:21px;flex:none;fill:none;stroke:#13382c;stroke-width:1.9;stroke-linecap:round}
+.dxs input{flex:1;min-width:0;width:100%;min-height:48px;border:0!important;background:none!important;box-shadow:none!important;outline:none!important;padding:0!important;margin:0;font:16.5px Mukta,sans-serif;color:#13221c}.dxs input::placeholder{color:#5b6a62;opacity:1}
+#dxF{position:relative;margin:0}#dxR:empty{display:none}#dxR{position:absolute;left:0;right:0;top:54px;background:#fff;border:1.5px solid #13382c;border-radius:13px;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);overflow:hidden;z-index:6}
+#dxR a{display:block;padding:11px 14px;color:#13221c;text-decoration:none;border-top:1px solid #ebe3d0}#dxR a:first-child{border-top:0}#dxR a:hover,#dxR a.on{background:#f6efdd}#dxR small{display:block;color:#5b6a62;font-size:14px;line-height:1.35}
+.dmy{margin:0 0 14px}.dmy b{display:block;font:400 25px/1.15 Marcellus,serif}.dmy span{display:block;margin-top:4px;color:#3d4d45}.dmy strong{color:#8a3b12}.door.dex .dch .dgo{background:#13382c;border:0;color:#fbf6ea;border-radius:13px;font-size:16.5px;min-height:48px;justify-content:center;flex:1}.door .dalt{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:#13382c;font-weight:600;background:none;border:0;border-radius:10px;text-decoration:underline;text-underline-offset:3px}
+.hero .wrap>.facts{grid-column:1/-1;max-width:none;margin-top:0}
+@media(max-width:760px){.hero .eyebrow{font-size:17px;margin:0 0 6px}.hsub{display:none}.hero h1{margin-bottom:16px}.doors{grid-template-columns:1fr;gap:12px;max-width:none}.door{padding:16px 16px 14px;border-radius:18px}.door h2{margin-bottom:10px}.dch a{min-height:44px;padding:0 11px}.dlr{padding:14px 16px}}
+@media(min-width:761px) and (max-width:1080px){.doors{grid-template-columns:1fr}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .archwin{width:min(100%,300px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <nav><div class="wrap"><a class="brand" href="#top"><img class="blogo" src="img/logo-96.png?v=3" alt="" width="36" height="36">Vidyavana</a><button id="menuBtn" class="menub" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true">☰</span> Menu</button><div class="links" id="navLinks"><a href="#subjects">Subjects</a><a href="#katha">Stories</a><a href="exams/">Exams</a><a href="about.html">About us</a><a href="institutions.html">For schools</a><button type="button" class="mxb" id="mxBtn" aria-expanded="false" aria-controls="mxw">More <span aria-hidden="true">▾</span></button><div class="mxw" id="mxw"><a href="exams/">Exams</a><a href="library/">Library</a><a href="#gita">Gita</a><a href="#aaj">Today</a><a href="#pariksha">Enroll</a><a href="#foundation">Foundation</a><a href="#sadhana">Sadhana</a><a href="#recite">Recitation</a><a href="#guru">My progress</a><a href="#kulas">Kulas</a><a href="#acharya" hidden>Acharya</a><a href="#app" data-getapp>📲 Get the app</a></div></div><button type="button" class="navvidya" data-vidya-open data-vidya-only hidden aria-label="Ask Vina, the Vidyavana AI">✨ <span class="nvl">Ask </span>Vina</button><button id="acctBtn" class="acct" hidden>Sign in</button></div></nav>
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <a class="fchip" id="festChip" hidden></a>
-  <p class="eyebrow dv">विद्यावन गुरुकुलम्</p>
-  <h1>The gurukul, reimagined for the modern shishya</h1>
-  <p class="intro lmob">A 14-minute riddle test finds your kula and study path.</p>
-  <p class="intro ldesk">Each student begins with a path-finding test of riddles across twenty traditional subjects. It reveals both knowledge and curiosity, so every shishya finds the kula and study track that suit them.</p>
-  <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0"><a class="btn" href="#pariksha">Find my path</a><a class="btn ghost" href="#subjects">Explore the subjects</a></p>
-  <p class="note" style="margin:10px 0 0">Free · about 14 minutes · discover your kula</p>
-  <form class="heroask ha-d" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQd" style="position:absolute;left:-9999px">Ask Vina AI</label><input id="heroQd" type="text" maxlength="4000" placeholder="Ask anything: homework, a letter…" autocomplete="off"><button type="button" class="ha-cam" data-vidya-cam aria-label="Ask with a photo of your homework" title="Ask with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button type="submit">Ask Vina AI</button></form>
-  <div class="facts"><div><b>20</b><span>subjects</span></div><div><b>6</b><span>kulas</span></div><div><b>26</b><span>riddles</span></div><div><b>7</b><span>foundation lessons</span></div></div>
+  <p class="eyebrow"><span class="dv" lang="sa">विद्यावन गुरुकुलम्</span></p>
+  <h1>Learn India’s knowledge. Prepare for your exam. Free.</h1>
+  <p class="hsub">The gurukul, reimagined for the modern shishya</p>
+  <div class="doors">
+   <section class="door dex" id="doorX" aria-labelledby="dxT">
+    <h2 id="dxT"><a href="exams/">Preparing for an exam?</a></h2>
+    <form id="dxF" action="exams/" autocomplete="off"><label class="dxs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="dxQ" type="search" enterkeyhint="search" placeholder="Type your exam, like NDA" aria-label="Find your exam"></label><div id="dxR" aria-live="polite"></div></form>
+    <p class="dch"><a href="exams/gtet/">GTET</a><a href="exams/nift/">NIFT</a><a href="exams/jee-main/">JEE</a><a href="exams/ssc-cgl/">SSC</a><a href="exams/all/" aria-label="All exams">All <span data-n="exams">75</span></a></p>
+   </section>
+   <section class="door dlr" aria-labelledby="dlT">
+    <h2 id="dlT"><a href="#subjects">Learn India’s knowledge</a></h2>
+    <p class="dch"><a href="#gita">Gita</a><a href="#katha">Stories</a><a href="#subjects"><span data-n="subjects">20</span> subjects</a><a href="#pariksha">Find my path</a></p>
+   </section>
+  </div>
+  <form class="heroask ha-d" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQd" style="position:absolute;left:-9999px">Ask Vina AI</label><input id="heroQd" type="text" maxlength="4000" placeholder="Ask anything…" autocomplete="off"><button type="button" class="ha-cam" data-vidya-cam aria-label="Ask with a photo of your homework" title="Ask with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button type="submit">Ask Vina AI</button></form>
  </div>
  <div class="archwin" id="archWin" aria-roledescription="carousel" aria-label="Today at Vidyavana">
  <div class="archpic">
@@ -202,10 +223,10 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
   <div class="aslides"><div class="as as0 on"></div></div>
   <svg class="aframe" viewBox="0 0 400 500" aria-hidden="true"><path d="M24 500V214A176 176 0 0 1 376 214V500" fill="none" stroke="#d6ae5c" stroke-width="2"/></svg>
  </div>
- <form class="heroask ha-m" data-vidya-only hidden data-vidya-form><span class="ha-ic" aria-hidden="true">✨</span><label for="heroQ" style="position:absolute;left:-9999px">Ask Vina AI</label><input id="heroQ" type="text" maxlength="4000" placeholder="Ask anything…" autocomplete="off"><button type="button" class="ha-cam" data-vidya-cam aria-label="Ask with a photo of your homework" title="Ask with a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg></button><button type="submit">Ask Vina AI</button></form>
  <div class="acap"><p class="akick2">✨ Today at Vidyavana</p><div class="actl"><div class="adots" id="archDots"></div><button type="button" class="apause" id="archPause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button></div><p class="anext" id="archNext" aria-live="off"></p></div>
  </div>
 
+ <div class="facts"><div><b data-n="subjects">20</b><span>subjects</span></div><div><b data-n="exams">75</b><span>exams</span></div><div><b data-n="mocks">44</b><span>free mock tests</span></div><div><b data-n="langs">3</b><span>languages for exams</span></div></div>
 </div></header>
 <section class="vidyaband" id="vidya-ai" data-vidya-only hidden aria-labelledby="vbT"><div class="wrap">
  <div class="vbhead">
@@ -234,8 +255,8 @@ button.sub{display:flex;flex-direction:column;align-items:flex-start;width:100%;
 <section class="band" id="subjects"><div class="wrap">
  <div id="gitaCard"></div>
  <h2>Twenty subjects of the ashram</h2>
- <p class="lead lmob">8 free video lessons and a short lesson in each. Tap a subject to begin.</p>
- <p class="lead ldesk">Every subject has 8 free video lessons: tap the small screen on a card to watch. Tap the card to read a short introduction: six key ideas, a worked example, something to try and a three-question quiz. In the path finder, every subject has an opening riddle, and each student's three strongest get harder riddles in round two.</p>
+ <p class="lead lmob">Short lessons with pictures in every one, and free videos in <span data-n="vids">15</span>. Tap a subject to begin.</p>
+ <p class="lead ldesk"><span data-n="vids">15</span> of the 20 subjects have free video lessons: tap the small screen on a card to watch. Tap the card to read a short introduction: six key ideas, a worked example, something to try and a three-question quiz. In the path finder, every subject has an opening riddle, and each student's three strongest get harder riddles in round two.</p>
  <div class="grid" id="subGrid"></div>
 </div></section>
 
@@ -719,6 +740,7 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
-<script src="app.js?v=122" defer></script>
+<script src="js/home.js?v=1" defer></script>
+<script src="app.js?v=123" defer></script>
 </body>
 </html>

@@ -81,6 +81,7 @@
     $('input', dlg).value = ''; dlg._p(); dlg.showModal(); $('input', dlg).focus();
   }
   $$('[data-search]').forEach(function (b) { b.onclick = openSearch; });
+  var FH = function () { var m = /^#find(?:=(.*))?$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); openSearch(); if (m[1]) { var i = $('input', dlg); try { i.value = decodeURIComponent(m[1]); } catch (e) {} i.dispatchEvent(new Event('input')); } }; FH(); addEventListener('hashchange', FH); // the home page sends a typed exam name here
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !(dlg && dlg.open)) { e.preventDefault(); openSearch(); } });
 
   /* ---------- which button of the bar is on ---------- */
