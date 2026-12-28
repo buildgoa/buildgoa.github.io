@@ -556,10 +556,15 @@ def exam_pages(L):
 <div class="tw"><table class="xt"><thead><tr><th>{T('Part')}</th><th>{T('Questions')}</th><th>{T('Marks')}</th></tr></thead><tbody>{''.join(f'<tr><td>{ET(r[0])}</td><td>{r[1]}</td><td>{r[2]}</td></tr>' for r in P['r'])}{f"<tr><td><b>{T('Total')}</b></td><td><b>{sum(r[1] for r in P['r'])}</b></td><td><b>{sum(r[2] for r in P['r'])}</b></td></tr>" if len(P['r']) > 1 else ''}</tbody></table></div>
 <p><b>{T('Time:')}</b> {ET(P['t'])}. <b>{T('Cut for wrong answers:')}</b> {ET(P['neg'])}.{(' ' + ET(P['x'])) if P.get('x') else ''}</p>
 <p class="note">{T('Read in the official {n}', E(P['src'])) if P['ok'] else T('As reported by coaching sites, so please confirm')}. {T('The next notice can change it.')}</p></section>'''
-        if L == 'en':
+        mk, tp = ex_mocks(i), ex_topics(i); sh, lg = nm2(x['n'])
+        if mk or tp: # the words people type: "… free mock test", "… exam date", "… pattern"
+            dts = '; '.join(f'{T(e["t"])} {when(e, L) if L != "en" else ev_when(e)}' for e in x['ev'][:2])
+            title = T('{n}: free mock test, exam date and pattern' if mk and P else '{n}: free mock test and exam date' if mk else '{n}: free practice and exam date', sh) + ' | ' + T('Vidyavana')
+            desc = clip((T('Free {n} mock test online, no sign-in needed.', sh) if mk else T('Free practice for {n}, no sign-in needed.', sh)) + ' ' + T('Every answer is explained.') + ' ' + (T(lg)[0].upper() + T(lg)[1:] + '. ' if lg else '') + dts + '.')
+        elif L == 'en':
             title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'; desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. {x["for"]}')
         else: title = T('{n}: exam dates and last date to apply', nm2(x['n'])[0]) + ' | ' + T('Vidyavana Exams'); desc = clip(nm2(x['n'])[0] + ': ' + '; '.join(f'{T(e["t"])} {when(e, L)}' for e in x['ev'][:3]) + '. ' + T(x['for']))
-        mk, tp = ex_mocks(i), ex_topics(i); nts = [k for g, l in tp for k in l if k in NOTED]
+        nts = [k for g, l in tp for k in l if k in NOTED]
         prac = f'<section id="practise"><h2>{T("Practise")}</h2>' + ('<ul class="xr">' + (xrow(f'{pl}#plan={i}', 'list', T('Today’s list'), T('A short list for each day, from the days left and your weak topics')) if pq else '') + ''.join(xrow(f'{pl}#mock={k}', 'clock', T(n), T(d)) for k, n, d in mk) + (xrow(f'{pl}bihar-budget-schemes/', 'book', T('Read the Bihar budget and schemes'), T('Budget 2026-27 and the Economic Survey')) if i == 'bpsc-72' else '') + '</ul>' if pq or mk else f'<p>{T("We do not have practice in this exam’s own subjects yet.")}</p><ul class="xr">{xrow(pl, "list", T("Practise maths, reasoning, English and general knowledge"), T("Useful for most exams"))}</ul>')
         if tp:
             prac += f'<h3>{T("Topics")}</h3><p class="key"><span class="tps"><i class="strong"></i> {T("strong")}</span><span class="tps"><i class="fair"></i> {T("getting there")}</span><span class="tps"><i class="weak"></i> {T("needs work")}</span><span class="tps"><i></i> {T("not tried yet")}</span></p>'
@@ -832,9 +837,18 @@ URLS.pop(); _p = 'exams/offline/index.html'; _d = open(_p, encoding='utf-8').rea
 # ================= sitemap =================
 core = [('', '1.0'), ('about.html', '0.8'), ('institutions.html', '0.7'), ('contact.html', '0.5'), ('privacy.html', '0.3'), ('terms.html', '0.3'), ('refund.html', '0.3')]
 items = core + sorted(set(URLS), key=lambda u: u[0])
+# the date in the sitemap changes only when the words on that page change, so Google can trust it
+LMF = 'content/lastmod.json'; LM = json.load(open(LMF, encoding='utf-8')) if os.path.exists(LMF) else {}
+def lastmod(u):
+    import hashlib
+    f = u + ('index.html' if u == '' or u.endswith('/') else '')
+    if not os.path.exists(f): return TODAY
+    t = open(f, encoding='utf-8').read(); t = re.search(r'<title>.*?</title>', t, re.S).group(0) + re.sub(r'<(script|style|head)\b.*?</\1>', '', t, flags=re.S); t = ' '.join(re.sub(r'<[^>]+>', ' ', t).split()); h = hashlib.sha256(t.encode()).hexdigest()[:12]
+    if LM.get(u, [''])[0] != h: LM[u] = [h, TODAY]
+    return LM[u][1]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-    f'  <url><loc>{B}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n' for u, p in items) + '</urlset>\n'
-open('sitemap.xml', 'w', encoding='utf-8').write(sm)
+    f'  <url><loc>{B}{u}</loc><lastmod>{lastmod(u)}</lastmod><priority>{p}</priority></url>\n' for u, p in items) + '</urlset>\n'
+open('sitemap.xml', 'w', encoding='utf-8').write(sm); json.dump({k: LM[k] for k in sorted(LM)}, open(LMF, 'w', encoding='utf-8'), indent=0)
 # what the exam pages keep on the phone (sw.js): c = always, a = every note and exam page of that language
 import hashlib, gzip
 def _ov(u):

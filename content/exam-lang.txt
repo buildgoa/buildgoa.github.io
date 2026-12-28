@@ -3059,3 +3059,27 @@ General knowledge and current affairs
 NIFT 2027, B.Des and B.F.Tech, as reported
 NIFT 2027, B.Des और B.F.Tech, ख़बरों के अनुसार
 NIFT 2027, B.Des आणि B.F.Tech, बातम्यांनुसार
+
+Every answer is explained.
+हर उत्तर समझाया गया है।
+प्रत्येक उत्तर समजावले आहे.
+
+Free practice for {n}, no sign-in needed.
+{n} के लिए मुफ़्त अभ्यास, साइन इन की ज़रूरत नहीं।
+{n} साठी मोफत सराव, साइन इनची गरज नाही.
+
+Free {n} mock test online, no sign-in needed.
+{n} का मुफ़्त ऑनलाइन मॉक टेस्ट, साइन इन की ज़रूरत नहीं।
+{n} ची मोफत ऑनलाइन मॉक टेस्ट, साइन इनची गरज नाही.
+
+{n}: free mock test and exam date
+{n}: मुफ़्त मॉक टेस्ट और परीक्षा तिथि
+{n}: मोफत मॉक टेस्ट आणि परीक्षेची तारीख
+
+{n}: free mock test, exam date and pattern
+{n}: मुफ़्त मॉक टेस्ट, परीक्षा तिथि और पैटर्न
+{n}: मोफत मॉक टेस्ट, परीक्षेची तारीख आणि स्वरूप
+
+{n}: free practice and exam date
+{n}: मुफ़्त अभ्यास और परीक्षा तिथि
+{n}: मोफत सराव आणि परीक्षेची तारीख
