@@ -2,7 +2,10 @@
  "_about": "Vidyavana Exam Desk. v:true = the dates were read on the exam body's own website or notice on the 'checked' date; v:false = reported by news or coaching sites quoting the notice. Event kinds: apply (last date to apply), exam, notice (notification out), admit (admit card), result. 'ds' lists exam days; 'm' (YYYY-MM) marks a month that is only expected. 'w' is said in place of a date when none is out ('Not announced yet'). 'chk' replaces the standard checked line. 'pat' is the paper: r = [part, questions, marks], ok = read in the official notice. Rebuild with tools/build_pages.py.",
  "checked": "2026-12-27",
  "cats": {
-  "entrance": "Entrance (college)",
+  "engg": "Engineering entrance",
+  "med": "Medical entrance",
+  "mba": "Management entrance",
+  "entrance": "More college entrance",
   "civil": "Civil services",
   "bank": "Banking",
   "rail": "Railways",
@@ -16,7 +19,7 @@
    "id": "jee-main",
    "n": "JEE Main 2027",
    "by": "National Testing Agency (NTA)",
-   "cat": "entrance",
+   "cat": "engg",
    "for": "Class 12 science students, for B.E./B.Tech at NITs, IIITs and other colleges, and the first step to JEE Advanced (IITs).",
    "url": "https://jeemain.nta.nic.in/",
    "src": "NTA revised exam calendar, and the JEE Main Session 1 notice of 24 October 2026",
@@ -52,16 +55,40 @@
     }
    ],
    "note": "NTA moved Session 1 from its first plan of 22 to 30 January. Your exact day and shift are on your admit card.",
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "Paper 1 (B.E./B.Tech)",
+    "r": [
+     [
+      "Physics",
+      25,
+      100
+     ],
+     [
+      "Chemistry",
+      25,
+      100
+     ],
+     [
+      "Mathematics",
+      25,
+      100
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 4",
+    "x": "In each subject, 20 questions have four choices and 5 need a number typed in. All 75 are compulsory.",
+    "ok": false
+   }
   },
   {
    "id": "neet-ug",
    "n": "NEET UG 2027",
    "by": "National Testing Agency (NTA)",
-   "cat": "entrance",
+   "cat": "med",
    "for": "Class 12 biology students, for MBBS, BDS, BAMS, BHMS and other medical courses.",
    "url": "https://neet.nta.nic.in/",
-   "src": "No official 2027 notice yet; NEET UG was held on 4 May 2025 and 3 May 2026",
+   "src": "No official 2027 notice yet. In 2026 the exam of 3 May was cancelled and held again on 21 June",
    "ev": [
     {
      "k": "exam",
@@ -69,14 +96,40 @@
      "m": "2027-05"
     }
    ],
-   "note": "NTA has not announced NEET UG 2027 yet. Applications usually open in February or March. We will add the dates the day NTA publishes them.",
-   "v": false
+   "note": "NTA has not announced NEET UG 2027 yet. The Education Minister said in May 2026 that NEET UG will be held on computers from 2027, and news reports speak of several exam days. Applications usually open in February or March.",
+   "v": false,
+   "pat": {
+    "h": "The paper (2026)",
+    "r": [
+     [
+      "Physics",
+      45,
+      180
+     ],
+     [
+      "Chemistry",
+      45,
+      180
+     ],
+     [
+      "Biology (Botany and Zoology)",
+      90,
+      360
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 4",
+    "x": "All 180 questions were compulsory in 2026.",
+    "ok": false
+   },
+   "chk": "⚠️ We read NTA's NEET website on 28 December 2026: nothing on 2027 yet. May is our estimate from earlier years",
+   "ck": "2026-12-28"
   },
   {
    "id": "gate",
    "n": "GATE 2027",
    "by": "IIT Madras for IISc and the IITs",
-   "cat": "entrance",
+   "cat": "engg",
    "for": "Engineering and science graduates, for M.Tech/PhD admissions and jobs in public sector companies.",
    "url": "https://gate2027.iitm.ac.in/",
    "src": "GATE 2027 official website, important dates",
@@ -152,7 +205,7 @@
    "id": "cmat",
    "n": "CMAT 2027",
    "by": "National Testing Agency (NTA)",
-   "cat": "entrance",
+   "cat": "mba",
    "for": "Graduates, for MBA and PGDM admissions.",
    "url": "https://cmat.nta.nic.in/",
    "src": "CMAT 2027 Information Bulletin",
@@ -2079,6 +2132,602 @@
     "ok": false
    },
    "v": true
+  },
+  {
+   "id": "jee-advanced",
+   "n": "JEE Advanced 2027",
+   "by": "IIT Delhi for the Joint Admission Board",
+   "cat": "engg",
+   "for": "The top 2,50,000 candidates of JEE Main 2027, for B.Tech and other courses at the IITs.",
+   "url": "https://jeeadv.ac.in/",
+   "src": "JEE (Advanced) 2027 website and press release of 13 November 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Registration (expected)",
+     "m": "2027-04"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-05-23"
+    }
+   ],
+   "v": true,
+   "note": "New this year: a basic on-screen calculator is allowed. It is not a scientific calculator. You can register only if you qualify through JEE Main 2027.",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "mht-cet",
+   "n": "MHT CET 2027",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "engg",
+   "for": "Class 12 science students, for engineering (PCM group), and pharmacy and agriculture courses (PCM or PCB group), in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "CET Cell press note of 16 November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "PCB group, first attempt",
+     "ds": [
+      "2027-04-08",
+      "2027-04-09",
+      "2027-04-10",
+      "2027-04-11",
+      "2027-04-12",
+      "2027-04-13"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "PCM group, first attempt",
+     "ds": [
+      "2027-04-16",
+      "2027-04-17",
+      "2027-04-18",
+      "2027-04-19",
+      "2027-04-20",
+      "2027-04-21",
+      "2027-04-22",
+      "2027-04-23",
+      "2027-04-24",
+      "2027-04-25",
+      "2027-04-26"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "PCB group, second attempt",
+     "ds": [
+      "2027-05-06",
+      "2027-05-07",
+      "2027-05-08"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "PCM group, second attempt",
+     "ds": [
+      "2027-05-10",
+      "2027-05-11",
+      "2027-05-12",
+      "2027-05-13",
+      "2027-05-14",
+      "2027-05-15"
+     ]
+    }
+   ],
+   "v": true,
+   "st": "Maharashtra",
+   "note": "The first attempt is compulsory and the second is optional. The better percentile of the two counts for admission. The dates for the form are not out yet.",
+   "pat": {
+    "h": "PCM group",
+    "r": [
+     [
+      "Physics",
+      50,
+      50
+     ],
+     [
+      "Chemistry",
+      50,
+      50
+     ],
+     [
+      "Mathematics",
+      50,
+      100
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "none, so answer every question",
+    "x": "The CET Cell’s own 2027 syllabus says: no negative marking, about 80% from Class 12 and 20% from Class 11. The PCB group has Biology (100 questions) in place of Mathematics.",
+    "ok": false
+   },
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "kcet",
+   "n": "KCET 2027 (Karnataka CET, also called UGCET)",
+   "by": "Karnataka Examinations Authority (KEA)",
+   "cat": "engg",
+   "for": "Class 12 science students, for engineering, pharmacy, agriculture and other courses in Karnataka.",
+   "url": "https://cetonline.karnataka.gov.in/kea/",
+   "src": "KEA schedule, as reported by news sites on 24 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Application form opens",
+     "d": "2027-01-10"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-02-10"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "ds": [
+      "2027-04-16",
+      "2027-04-17"
+     ]
+    }
+   ],
+   "v": false,
+   "st": "Karnataka",
+   "pat": {
+    "h": "Each student takes three papers",
+    "r": [
+     [
+      "Physics",
+      60,
+      60
+     ],
+     [
+      "Chemistry",
+      60,
+      60
+     ],
+     [
+      "Mathematics or Biology",
+      60,
+      60
+     ]
+    ],
+    "t": "80 minutes for each paper",
+    "neg": "none, so answer every question",
+    "ok": false
+   },
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "comedk",
+   "n": "COMEDK UGET 2027",
+   "by": "COMEDK, a group of private colleges in Karnataka",
+   "cat": "engg",
+   "for": "Class 12 science students, for B.E./B.Tech at more than 150 private colleges in Karnataka.",
+   "url": "https://www.comedk.org/",
+   "src": "COMEDK notification of 14 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-05-08"
+    }
+   ],
+   "v": true,
+   "st": "Karnataka",
+   "note": "The exam is on computers, in cities across India. The form dates are not out yet.",
+   "pat": {
+    "h": "The paper (2026)",
+    "r": [
+     [
+      "Physics",
+      60,
+      60
+     ],
+     [
+      "Chemistry",
+      60,
+      60
+     ],
+     [
+      "Mathematics",
+      60,
+      60
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "none, so answer every question",
+    "ok": false
+   },
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "viteee",
+   "n": "VITEEE 2027",
+   "by": "VIT (Vellore Institute of Technology)",
+   "cat": "engg",
+   "for": "Class 12 science students, for B.E./B.Tech at VIT Vellore, Chennai, Andhra Pradesh and Bhopal.",
+   "url": "https://viteee.vit.ac.in/",
+   "src": "VITEEE 2027 website, important dates",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-03-31"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (tentative)",
+     "ds": [
+      "2027-04-27",
+      "2027-04-28",
+      "2027-04-29",
+      "2027-04-30",
+      "2027-05-01",
+      "2027-05-02"
+     ]
+    }
+   ],
+   "v": true,
+   "note": "VIT began to cut marks for wrong answers in 2026, so many old guides are out of date. Read the pattern in the official prospectus.",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "bitsat",
+   "n": "BITSAT 2027",
+   "by": "BITS Pilani",
+   "cat": "engg",
+   "for": "Class 12 science students, for B.E./B.Tech, B.Pharm and M.Sc. at BITS Pilani, Goa and Hyderabad.",
+   "url": "https://admissions.bits-pilani.ac.in/",
+   "src": "BITS admissions website; the exam months are from 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Application form opens (tentative)",
+     "d": "2026-12-28"
+    },
+    {
+     "k": "exam",
+     "t": "Session 1 (expected)",
+     "m": "2027-04"
+    },
+    {
+     "k": "exam",
+     "t": "Session 2 (expected)",
+     "m": "2027-05"
+    }
+   ],
+   "v": false,
+   "chk": "⚠️ We read the BITS website on 28 December 2026: the form is to open by 28 December. The exam months are our estimate from last year",
+   "pat": {
+    "h": "The paper (2026)",
+    "r": [
+     [
+      "Physics",
+      30,
+      90
+     ],
+     [
+      "Chemistry",
+      30,
+      90
+     ],
+     [
+      "English",
+      10,
+      30
+     ],
+     [
+      "Logical reasoning",
+      20,
+      60
+     ],
+     [
+      "Mathematics or Biology",
+      40,
+      120
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 3",
+    "ok": false
+   },
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "gujcet",
+   "n": "GUJCET 2027 (Gujarat Common Entrance Test)",
+   "by": "Gujarat Secondary and Higher Secondary Education Board",
+   "cat": "engg",
+   "for": "Class 12 science students, for degree engineering and pharmacy courses in Gujarat.",
+   "url": "https://gujcet.gseb.org/",
+   "src": "Press note of the Gujarat board, 14 December 2026; the exam date is from news sites",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2026-12-30"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-03-28"
+    }
+   ],
+   "v": false,
+   "st": "Gujarat",
+   "note": "The fee is ₹350. Pay it first: the form opens only after the payment.",
+   "chk": "⚠️ We read the last date to apply in the board’s own press note. The exam date is reported by news sites and we have not seen it on the official website yet",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "wbjee",
+   "n": "WBJEE 2027 (West Bengal Joint Entrance)",
+   "by": "West Bengal Joint Entrance Examinations Board",
+   "cat": "engg",
+   "for": "Class 12 science students, for engineering, pharmacy and architecture courses in West Bengal.",
+   "url": "https://wbjeeb.nic.in/wbjee/",
+   "src": "No 2027 notice yet; WBJEE 2026 was on 24 May 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-05"
+    }
+   ],
+   "v": false,
+   "st": "West Bengal",
+   "chk": "⚠️ We read the board’s website on 28 December 2026: nothing on 2027 yet. May is our estimate from last year",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "ap-eapcet",
+   "n": "AP EAPCET 2027 (Andhra Pradesh)",
+   "by": "Andhra Pradesh State Council of Higher Education",
+   "cat": "engg",
+   "for": "Class 12 students, for engineering, agriculture and pharmacy courses in Andhra Pradesh.",
+   "url": "https://cets.apsche.ap.gov.in/",
+   "src": "No 2027 notice yet; the 2026 exam was in May",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-05"
+    }
+   ],
+   "v": false,
+   "st": "Andhra Pradesh",
+   "chk": "⚠️ No official 2027 dates yet. May is our estimate from last year",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "tg-eapcet",
+   "n": "TG EAPCET 2027 (Telangana)",
+   "by": "JNTU Hyderabad for the Telangana Council of Higher Education",
+   "cat": "engg",
+   "for": "Class 12 students, for engineering, agriculture and pharmacy courses in Telangana.",
+   "url": "https://eapcet.tgche.ac.in/",
+   "src": "No 2027 notice yet; the 2026 exam was in May",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-05"
+    }
+   ],
+   "v": false,
+   "st": "Telangana",
+   "chk": "⚠️ No official 2027 dates yet. May is our estimate from last year",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "neet-pg",
+   "n": "NEET PG 2027",
+   "by": "National Board of Examinations in Medical Sciences (NBEMS)",
+   "cat": "med",
+   "for": "MBBS doctors, for MD, MS, PG diploma and DNB seats.",
+   "url": "https://natboard.edu.in/",
+   "src": "No 2027 notice yet; NEET PG 2026 was planned for 30 August 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "v": false,
+   "note": "Reports name different months, from June to August 2027. Do not plan your study around any of them until NBEMS gives a date.",
+   "chk": "⚠️ News sites said on 22 and 23 December 2026 that NBEMS had not announced a date",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "xat",
+   "n": "XAT 2027 (for MBA)",
+   "by": "XLRI Jamshedpur",
+   "cat": "mba",
+   "for": "Graduates, for MBA and PGDM courses at XLRI and other colleges that take the XAT score.",
+   "url": "https://xatonline.in/",
+   "src": "XAT 2027 website",
+   "ev": [
+    {
+     "k": "admit",
+     "t": "Admit card",
+     "w": "Out: download it now"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-01-03"
+    }
+   ],
+   "v": true,
+   "note": "Your fingerprints or photo will be taken at the centre. New this year: you can leave up to 12 questions blank in Part 1 without losing marks (it was 8).",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "mah-mba-cet",
+   "n": "MAH MBA CET 2027 (Maharashtra)",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "mba",
+   "for": "Graduates, for MBA, MMS, PGDM and PGCM courses in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "CET Cell press note of 16 November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "First attempt",
+     "ds": [
+      "2027-01-28",
+      "2027-01-29",
+      "2027-01-30"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Second attempt",
+     "ds": [
+      "2027-04-01",
+      "2027-04-02",
+      "2027-04-03"
+     ]
+    }
+   ],
+   "v": true,
+   "st": "Maharashtra",
+   "note": "The first attempt is only weeks away. We could not see the last date to apply, so check the official website today.",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "ipmat",
+   "n": "IPMAT Indore 2027 (management after Class 12)",
+   "by": "IIM Indore",
+   "cat": "mba",
+   "for": "Class 12 students, for the five-year management course at IIM Indore.",
+   "url": "https://iimidr.ac.in/",
+   "src": "IIM Indore announcement of 9 November 2026, as reported by news sites",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-04-24"
+    }
+   ],
+   "v": false,
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "cat",
+   "n": "CAT 2027 (for MBA at the IIMs)",
+   "by": "The IIMs",
+   "cat": "mba",
+   "for": "Graduates, for MBA courses at the IIMs and many other colleges.",
+   "url": "https://iimcat.ac.in/",
+   "src": "No 2027 notice yet; CAT 2026 was on 29 November 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of CAT 2026",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-11"
+    }
+   ],
+   "v": false,
+   "chk": "⚠️ No official 2027 dates yet. November is our estimate from last year",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "uceed-ceed",
+   "n": "UCEED and CEED 2027 (design)",
+   "by": "IIT Bombay",
+   "cat": "entrance",
+   "for": "UCEED: Class 12 students, for B.Des. CEED: graduates, for M.Des. and PhD in design.",
+   "url": "https://www.uceed.iitb.ac.in/2027/",
+   "src": "UCEED 2027 and CEED 2027 websites, important dates",
+   "ev": [
+    {
+     "k": "admit",
+     "t": "Admit card",
+     "d": "2027-01-01"
+    },
+    {
+     "k": "exam",
+     "t": "Exam, 9 am to 12 noon",
+     "d": "2027-01-17"
+    }
+   ],
+   "v": true,
+   "note": "The admit card comes out at 1 pm on 1 January. If anything in it is wrong, ask for the correction by 5 pm on 8 January.",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "iit-jam",
+   "n": "IIT JAM 2027 (for M.Sc.)",
+   "by": "IIT Kharagpur",
+   "cat": "entrance",
+   "for": "Science graduates, for M.Sc. and other postgraduate courses at the IITs and IISc.",
+   "url": "https://jam.iitkgp.ac.in/",
+   "src": "JAM 2027 test schedule",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-02-14"
+    }
+   ],
+   "v": true,
+   "note": "Morning: Chemistry, Geology, Mathematics. Afternoon: Biotechnology, Economics, Mathematical Statistics, Physics.",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "clat",
+   "n": "CLAT 2028 (law)",
+   "by": "Consortium of National Law Universities",
+   "cat": "entrance",
+   "for": "Class 12 students, for five-year law courses, and law graduates, for LL.M., at the National Law Universities.",
+   "url": "https://consortiumofnlus.ac.in/",
+   "src": "No notice for the next CLAT yet; CLAT 2027 was on 6 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-12"
+    }
+   ],
+   "v": false,
+   "note": "The result of CLAT 2027 came on 18 December 2026, as reported. If you took it, watch the website for counselling dates.",
+   "chk": "⚠️ No official dates for the next CLAT yet. December is our estimate from earlier years",
+   "ck": "2026-12-28"
+  },
+  {
+   "id": "ugc-net",
+   "n": "UGC NET June 2027",
+   "by": "National Testing Agency (NTA)",
+   "cat": "entrance",
+   "for": "Postgraduates, for assistant professor posts, research fellowships (JRF) and PhD admission.",
+   "url": "https://ugcnet.nta.nic.in/",
+   "src": "No 2027 notice yet; the December 2026 exam ended on 21 December, as reported",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of the December 2026 exam",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-06"
+    }
+   ],
+   "v": false,
+   "chk": "⚠️ No official 2027 dates yet. June is our estimate from earlier years",
+   "ck": "2026-12-28"
   }
  ]
 }

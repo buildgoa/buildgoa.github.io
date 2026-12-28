@@ -95,3 +95,4 @@ body.sub .ptitle h1,body.sub .ptitle .plead,body.sub .pafter{display:none}body.s
 .x main>article.exam{clear:both}.x .crumbs{min-height:24px}.x .crumbs:has(+.plangs.xl){max-width:calc(100% - 178px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xt .xleft{display:block}
 .xoff{background:var(--gold);color:#10231c;font:500 15px/1.35 Mukta,sans-serif;text-align:center;padding:7px 16px}
 .x #xapp .xr li>div,.x #xapp .xr button{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 14px;box-sizing:border-box;background:none;border:0;font:inherit;color:var(--ink);text-align:left}.x #xapp .xr button{cursor:pointer}.x #xapp .xr span{flex:1}.x #xapp .xr svg.ok{color:var(--ok)}.x #xapp .go2{flex:none!important;font-weight:600;color:var(--safT)}
+.x .rmb .btn+.btn{margin-left:10px}.x .rmb .btn{margin-bottom:8px}

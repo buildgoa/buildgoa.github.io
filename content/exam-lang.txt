@@ -2207,3 +2207,407 @@ Could not finish. Check your connection and tap again.
 No internet. Practice and the pages kept on this phone still work.
 इंटरनेट नहीं है। अभ्यास और इस फ़ोन पर रखे पृष्ठ फिर भी चलते हैं।
 इंटरनेट नाही. सराव आणि या फोनवर ठेवलेली पाने तरीही चालतात.
+
+1 mark for a wrong answer; a right answer gives 3
+ग़लत उत्तर पर 1 अंक कटेगा; सही उत्तर पर 3 अंक मिलेंगे
+चुकीच्या उत्तराला 1 गुण वजा; बरोबर उत्तराला 3 गुण
+
+1 mark for a wrong answer; a right answer gives 4
+ग़लत उत्तर पर 1 अंक कटेगा; सही उत्तर पर 4 अंक मिलेंगे
+चुकीच्या उत्तराला 1 गुण वजा; बरोबर उत्तराला 4 गुण
+
+80 minutes for each paper
+हर पेपर के लिए 80 मिनट
+प्रत्येक पेपरसाठी 80 मिनिटे
+
+All 180 questions were compulsory in 2026.
+2026 में सभी 180 प्रश्न अनिवार्य थे।
+2026 मध्ये सर्व 180 प्रश्न अनिवार्य होते.
+
+Andhra Pradesh State Council of Higher Education
+आंध्र प्रदेश राज्य उच्च शिक्षा परिषद
+आंध्र प्रदेश राज्य उच्च शिक्षण परिषद
+
+Application form opens
+आवेदन फ़ॉर्म शुरू
+अर्ज सुरू
+
+Application form opens (tentative)
+आवेदन फ़ॉर्म शुरू (संभावित)
+अर्ज सुरू (अपेक्षित)
+
+BITS Pilani
+बिट्स पिलानी
+बिट्स पिलानी
+
+Biology (Botany and Zoology)
+जीव विज्ञान (वनस्पति विज्ञान और प्राणी विज्ञान)
+जीवशास्त्र (वनस्पतिशास्त्र आणि प्राणिशास्त्र)
+
+COMEDK, a group of private colleges in Karnataka
+COMEDK, कर्नाटक के निजी कॉलेजों का समूह
+COMEDK, कर्नाटकातील खासगी महाविद्यालयांचा गट
+
+Chemistry
+रसायन विज्ञान
+रसायनशास्त्र
+
+Class 12 science students, for B.E./B.Tech at VIT Vellore, Chennai, Andhra Pradesh and Bhopal.
+12वीं के विज्ञान के विद्यार्थी। VIT वेल्लोर, चेन्नई, आंध्र प्रदेश और भोपाल में B.E./B.Tech के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. VIT वेल्लोर, चेन्नई, आंध्र प्रदेश आणि भोपाळ येथे B.E./B.Tech साठी.
+
+Class 12 science students, for B.E./B.Tech at more than 150 private colleges in Karnataka.
+12वीं के विज्ञान के विद्यार्थी। कर्नाटक के 150 से ज़्यादा निजी कॉलेजों में B.E./B.Tech के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. कर्नाटकातील 150 पेक्षा जास्त खासगी महाविद्यालयांत B.E./B.Tech साठी.
+
+Class 12 science students, for B.E./B.Tech, B.Pharm and M.Sc. at BITS Pilani, Goa and Hyderabad.
+12वीं के विज्ञान के विद्यार्थी। बिट्स पिलानी, गोवा और हैदराबाद में B.E./B.Tech, B.Pharm और M.Sc. के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. बिट्स पिलानी, गोवा आणि हैदराबाद येथे B.E./B.Tech, B.Pharm आणि M.Sc. साठी.
+
+Class 12 science students, for degree engineering and pharmacy courses in Gujarat.
+12वीं के विज्ञान के विद्यार्थी। गुजरात में इंजीनियरिंग और फ़ार्मेसी के डिग्री कोर्स के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. गुजरातमधील अभियांत्रिकी आणि फार्मसी पदवी अभ्यासक्रमांसाठी.
+
+Class 12 science students, for engineering (PCM group), and pharmacy and agriculture courses (PCM or PCB group), in Maharashtra.
+12वीं के विज्ञान के विद्यार्थी। महाराष्ट्र में इंजीनियरिंग (PCM ग्रुप), और फ़ार्मेसी व कृषि कोर्स (PCM या PCB ग्रुप) के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. महाराष्ट्रातील अभियांत्रिकी (PCM गट), आणि फार्मसी व कृषी अभ्यासक्रमांसाठी (PCM किंवा PCB गट).
+
+Class 12 science students, for engineering, pharmacy and architecture courses in West Bengal.
+12वीं के विज्ञान के विद्यार्थी। पश्चिम बंगाल में इंजीनियरिंग, फ़ार्मेसी और आर्किटेक्चर कोर्स के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. पश्चिम बंगालमधील अभियांत्रिकी, फार्मसी आणि आर्किटेक्चर अभ्यासक्रमांसाठी.
+
+Class 12 science students, for engineering, pharmacy, agriculture and other courses in Karnataka.
+12वीं के विज्ञान के विद्यार्थी। कर्नाटक में इंजीनियरिंग, फ़ार्मेसी, कृषि और दूसरे कोर्स के लिए।
+बारावीचे विज्ञानाचे विद्यार्थी. कर्नाटकातील अभियांत्रिकी, फार्मसी, कृषी आणि इतर अभ्यासक्रमांसाठी.
+
+Class 12 students, for engineering, agriculture and pharmacy courses in Andhra Pradesh.
+12वीं के विद्यार्थी। आंध्र प्रदेश में इंजीनियरिंग, कृषि और फ़ार्मेसी कोर्स के लिए।
+बारावीचे विद्यार्थी. आंध्र प्रदेशातील अभियांत्रिकी, कृषी आणि फार्मसी अभ्यासक्रमांसाठी.
+
+Class 12 students, for engineering, agriculture and pharmacy courses in Telangana.
+12वीं के विद्यार्थी। तेलंगाना में इंजीनियरिंग, कृषि और फ़ार्मेसी कोर्स के लिए।
+बारावीचे विद्यार्थी. तेलंगणातील अभियांत्रिकी, कृषी आणि फार्मसी अभ्यासक्रमांसाठी.
+
+Class 12 students, for five-year law courses, and law graduates, for LL.M., at the National Law Universities.
+12वीं के विद्यार्थी, पाँच साल के क़ानून कोर्स के लिए, और क़ानून के स्नातक, LL.M. के लिए, राष्ट्रीय विधि विश्वविद्यालयों में।
+बारावीचे विद्यार्थी, पाच वर्षांच्या कायदा अभ्यासक्रमासाठी, आणि कायद्याचे पदवीधर, LL.M. साठी, राष्ट्रीय विधी विद्यापीठांत.
+
+Class 12 students, for the five-year management course at IIM Indore.
+12वीं के विद्यार्थी। IIM इंदौर के पाँच साल के प्रबंधन कोर्स के लिए।
+बारावीचे विद्यार्थी. IIM इंदूरच्या पाच वर्षांच्या व्यवस्थापन अभ्यासक्रमासाठी.
+
+Consortium of National Law Universities
+राष्ट्रीय विधि विश्वविद्यालयों का संघ (Consortium of NLUs)
+राष्ट्रीय विधी विद्यापीठांचा संघ (Consortium of NLUs)
+
+Each student takes three papers
+हर विद्यार्थी तीन पेपर देता है
+प्रत्येक विद्यार्थी तीन पेपर देतो
+
+Engineering entrance
+इंजीनियरिंग प्रवेश
+अभियांत्रिकी प्रवेश
+
+Exam (tentative)
+परीक्षा (संभावित)
+परीक्षा (अपेक्षित)
+
+Exam, 9 am to 12 noon
+परीक्षा, सुबह 9 से दोपहर 12 बजे
+परीक्षा, सकाळी 9 ते दुपारी 12
+
+First attempt
+पहला प्रयास
+पहिली संधी
+
+Graduates, for MBA and PGDM courses at XLRI and other colleges that take the XAT score.
+स्नातक। XLRI और XAT स्कोर लेने वाले दूसरे कॉलेजों में MBA और PGDM के लिए।
+पदवीधर. XLRI आणि XAT गुण स्वीकारणाऱ्या इतर महाविद्यालयांत MBA आणि PGDM साठी.
+
+Graduates, for MBA courses at the IIMs and many other colleges.
+स्नातक। IIM और कई दूसरे कॉलेजों में MBA के लिए।
+पदवीधर. IIM आणि इतर अनेक महाविद्यालयांत MBA साठी.
+
+Graduates, for MBA, MMS, PGDM and PGCM courses in Maharashtra.
+स्नातक। महाराष्ट्र में MBA, MMS, PGDM और PGCM कोर्स के लिए।
+पदवीधर. महाराष्ट्रातील MBA, MMS, PGDM आणि PGCM अभ्यासक्रमांसाठी.
+
+Gujarat Common Entrance Test
+गुजरात कॉमन एंट्रेंस टेस्ट
+गुजरात कॉमन एंट्रन्स टेस्ट
+
+Gujarat Secondary and Higher Secondary Education Board
+गुजरात माध्यमिक और उच्चतर माध्यमिक शिक्षा बोर्ड
+गुजरात माध्यमिक आणि उच्च माध्यमिक शिक्षण मंडळ
+
+IIM Indore
+IIM इंदौर
+IIM इंदूर
+
+IIT Bombay
+IIT बॉम्बे
+IIT बॉम्बे
+
+IIT Delhi for the Joint Admission Board
+IIT दिल्ली, संयुक्त प्रवेश बोर्ड के लिए
+IIT दिल्ली, संयुक्त प्रवेश मंडळासाठी
+
+IIT Kharagpur
+IIT खड़गपुर
+IIT खरगपूर
+
+In each subject, 20 questions have four choices and 5 need a number typed in. All 75 are compulsory.
+हर विषय में 20 प्रश्नों के चार विकल्प होते हैं और 5 में संख्या टाइप करनी होती है। सभी 75 प्रश्न अनिवार्य हैं।
+प्रत्येक विषयात 20 प्रश्नांना चार पर्याय असतात आणि 5 मध्ये संख्या टाइप करायची असते. सर्व 75 प्रश्न अनिवार्य आहेत.
+
+JNTU Hyderabad for the Telangana Council of Higher Education
+JNTU हैदराबाद, तेलंगाना उच्च शिक्षा परिषद के लिए
+JNTU हैदराबाद, तेलंगणा उच्च शिक्षण परिषदेसाठी
+
+Karnataka CET, also called UGCET
+कर्नाटक CET, जिसे UGCET भी कहते हैं
+कर्नाटक CET, जिला UGCET असेही म्हणतात
+
+Karnataka Examinations Authority (KEA)
+कर्नाटक परीक्षा प्राधिकरण (KEA)
+कर्नाटक परीक्षा प्राधिकरण (KEA)
+
+Logical reasoning
+तार्किक क्षमता
+तार्किक क्षमता
+
+MBBS doctors, for MD, MS, PG diploma and DNB seats.
+MBBS डॉक्टर। MD, MS, PG डिप्लोमा और DNB सीटों के लिए।
+MBBS डॉक्टर. MD, MS, PG डिप्लोमा आणि DNB जागांसाठी.
+
+Management entrance
+प्रबंधन (MBA) प्रवेश
+व्यवस्थापन (MBA) प्रवेश
+
+Mathematics or Biology
+गणित या जीव विज्ञान
+गणित किंवा जीवशास्त्र
+
+Medical entrance
+मेडिकल प्रवेश
+वैद्यकीय प्रवेश
+
+More college entrance
+दूसरी कॉलेज प्रवेश परीक्षाएँ
+इतर महाविद्यालयीन प्रवेश
+
+Morning: Chemistry, Geology, Mathematics. Afternoon: Biotechnology, Economics, Mathematical Statistics, Physics.
+सुबह: रसायन विज्ञान, भूविज्ञान, गणित। दोपहर बाद: जैव प्रौद्योगिकी, अर्थशास्त्र, गणितीय सांख्यिकी, भौतिकी।
+सकाळी: रसायनशास्त्र, भूशास्त्र, गणित. दुपारनंतर: जैवतंत्रज्ञान, अर्थशास्त्र, गणिती संख्याशास्त्र, भौतिकशास्त्र.
+
+NTA has not announced NEET UG 2027 yet. The Education Minister said in May 2026 that NEET UG will be held on computers from 2027, and news reports speak of several exam days. Applications usually open in February or March.
+NTA ने NEET UG 2027 की घोषणा अभी नहीं की है। शिक्षा मंत्री ने मई 2026 में कहा था कि 2027 से NEET UG कंप्यूटर पर होगी, और ख़बरों में कई दिनों की परीक्षा की बात है। आवेदन आम तौर पर फ़रवरी या मार्च में खुलते हैं।
+NTA ने NEET UG 2027 अजून जाहीर केलेली नाही. शिक्षणमंत्र्यांनी मे 2026 मध्ये सांगितले होते की 2027 पासून NEET UG संगणकावर होईल, आणि बातम्यांमध्ये अनेक दिवसांच्या परीक्षेचा उल्लेख आहे. अर्ज साधारणपणे फेब्रुवारी किंवा मार्चमध्ये सुरू होतात.
+
+National Board of Examinations in Medical Sciences (NBEMS)
+राष्ट्रीय आयुर्विज्ञान परीक्षा बोर्ड (NBEMS)
+राष्ट्रीय वैद्यकीय विज्ञान परीक्षा मंडळ (NBEMS)
+
+New this year: a basic on-screen calculator is allowed. It is not a scientific calculator. You can register only if you qualify through JEE Main 2027.
+इस साल नया: स्क्रीन पर एक साधारण कैलकुलेटर मिलेगा। वह साइंटिफ़िक कैलकुलेटर नहीं है। पंजीकरण वही कर सकता है जो JEE Main 2027 से योग्य हो।
+या वर्षी नवे: स्क्रीनवर साधा कॅलक्युलेटर मिळेल. तो सायंटिफिक कॅलक्युलेटर नाही. JEE Main 2027 मधून पात्र ठरलात तरच नोंदणी करता येते.
+
+News sites said on 22 and 23 December 2026 that NBEMS had not announced a date
+22 और 23 दिसंबर 2026 की ख़बरों के अनुसार NBEMS ने तारीख घोषित नहीं की थी
+22 आणि 23 डिसेंबर 2026 च्या बातम्यांनुसार NBEMS ने तारीख जाहीर केलेली नव्हती
+
+No official 2027 dates yet. June is our estimate from earlier years
+2027 की आधिकारिक तारीखें अभी नहीं हैं। जून पिछले सालों के आधार पर हमारा अनुमान है
+2027 च्या अधिकृत तारखा अजून नाहीत. जून हा मागील वर्षांवरून आमचा अंदाज आहे
+
+No official 2027 dates yet. May is our estimate from last year
+2027 की आधिकारिक तारीखें अभी नहीं हैं। मई पिछले साल के आधार पर हमारा अनुमान है
+2027 च्या अधिकृत तारखा अजून नाहीत. मे हा मागील वर्षावरून आमचा अंदाज आहे
+
+No official 2027 dates yet. November is our estimate from last year
+2027 की आधिकारिक तारीखें अभी नहीं हैं। नवंबर पिछले साल के आधार पर हमारा अनुमान है
+2027 च्या अधिकृत तारखा अजून नाहीत. नोव्हेंबर हा मागील वर्षावरून आमचा अंदाज आहे
+
+No official dates for the next CLAT yet. December is our estimate from earlier years
+अगली CLAT की आधिकारिक तारीखें अभी नहीं हैं। दिसंबर पिछले सालों के आधार पर हमारा अनुमान है
+पुढील CLAT च्या अधिकृत तारखा अजून नाहीत. डिसेंबर हा मागील वर्षांवरून आमचा अंदाज आहे
+
+Out: download it now
+आ गया है: अभी डाउनलोड करें
+आले आहे: आत्ताच डाउनलोड करा
+
+PCB group, first attempt
+PCB ग्रुप, पहला प्रयास
+PCB गट, पहिली संधी
+
+PCB group, second attempt
+PCB ग्रुप, दूसरा प्रयास
+PCB गट, दुसरी संधी
+
+PCM group
+PCM ग्रुप
+PCM गट
+
+PCM group, first attempt
+PCM ग्रुप, पहला प्रयास
+PCM गट, पहिली संधी
+
+PCM group, second attempt
+PCM ग्रुप, दूसरा प्रयास
+PCM गट, दुसरी संधी
+
+Paper 1 (B.E./B.Tech)
+पेपर 1 (B.E./B.Tech)
+पेपर 1 (B.E./B.Tech)
+
+Physics
+भौतिकी
+भौतिकशास्त्र
+
+Postgraduates, for assistant professor posts, research fellowships (JRF) and PhD admission.
+स्नातकोत्तर। सहायक प्रोफ़ेसर पद, शोध फ़ेलोशिप (JRF) और PhD प्रवेश के लिए।
+पदव्युत्तर. सहायक प्राध्यापक पद, संशोधन फेलोशिप (JRF) आणि PhD प्रवेशासाठी.
+
+Registration (expected)
+पंजीकरण (संभावित)
+नोंदणी (अपेक्षित)
+
+Reports name different months, from June to August 2027. Do not plan your study around any of them until NBEMS gives a date.
+ख़बरों में जून से अगस्त 2027 तक अलग-अलग महीने बताए गए हैं। जब तक NBEMS तारीख न दे, इनमें से किसी के आधार पर पढ़ाई की योजना न बनाएँ।
+बातम्यांमध्ये जून ते ऑगस्ट 2027 असे वेगवेगळे महिने दिले आहेत. NBEMS तारीख देईपर्यंत त्यांपैकी कशावरही अभ्यासाचे नियोजन करू नका.
+
+Result of CAT 2026
+CAT 2026 का परिणाम
+CAT 2026 चा निकाल
+
+Result of the December 2026 exam
+दिसंबर 2026 की परीक्षा का परिणाम
+डिसेंबर 2026 च्या परीक्षेचा निकाल
+
+Science graduates, for M.Sc. and other postgraduate courses at the IITs and IISc.
+विज्ञान के स्नातक। IIT और IISc में M.Sc. और दूसरे स्नातकोत्तर कोर्स के लिए।
+विज्ञानाचे पदवीधर. IIT आणि IISc मधील M.Sc. आणि इतर पदव्युत्तर अभ्यासक्रमांसाठी.
+
+Second attempt
+दूसरा प्रयास
+दुसरी संधी
+
+Session 1 (expected)
+सत्र 1 (संभावित)
+सत्र 1 (अपेक्षित)
+
+Session 2 (expected)
+सत्र 2 (संभावित)
+सत्र 2 (अपेक्षित)
+
+State CET Cell, Maharashtra
+राज्य CET सेल, महाराष्ट्र
+राज्य सामाईक प्रवेश परीक्षा कक्ष, महाराष्ट्र
+
+The CET Cell’s own 2027 syllabus says: no negative marking, about 80% from Class 12 and 20% from Class 11. The PCB group has Biology (100 questions) in place of Mathematics.
+CET सेल के अपने 2027 पाठ्यक्रम के अनुसार: ग़लत उत्तर पर अंक नहीं कटते, लगभग 80% कक्षा 12 से और 20% कक्षा 11 से। PCB ग्रुप में गणित की जगह जीव विज्ञान (100 प्रश्न) होता है।
+CET कक्षाच्या 2027 च्या अभ्यासक्रमानुसार: चुकीच्या उत्तराला गुण कापले जात नाहीत, सुमारे 80% इयत्ता 12 वर आणि 20% इयत्ता 11 वर. PCB गटात गणिताच्या जागी जीवशास्त्र (100 प्रश्न) असते.
+
+The IIMs
+सभी IIM
+सर्व IIM
+
+The admit card comes out at 1 pm on 1 January. If anything in it is wrong, ask for the correction by 5 pm on 8 January.
+प्रवेश पत्र 1 जनवरी को दोपहर 1 बजे आएगा। उसमें कुछ ग़लत हो तो 8 जनवरी की शाम 5 बजे तक सुधार के लिए कहें।
+प्रवेशपत्र 1 जानेवारीला दुपारी 1 वाजता येईल. त्यात काही चूक असेल तर 8 जानेवारीच्या संध्याकाळी 5 वाजेपर्यंत दुरुस्ती मागा.
+
+The exam is on computers, in cities across India. The form dates are not out yet.
+परीक्षा कंप्यूटर पर है, पूरे भारत के शहरों में। फ़ॉर्म की तारीखें अभी नहीं आई हैं।
+परीक्षा संगणकावर आहे, भारतभरातील शहरांत. अर्जाच्या तारखा अजून आलेल्या नाहीत.
+
+The fee is ₹350. Pay it first: the form opens only after the payment.
+शुल्क ₹350 है। पहले शुल्क भरें: फ़ॉर्म भुगतान के बाद ही खुलता है।
+शुल्क ₹350 आहे. आधी शुल्क भरा: अर्ज पैसे भरल्यानंतरच उघडतो.
+
+The first attempt is compulsory and the second is optional. The better percentile of the two counts for admission. The dates for the form are not out yet.
+पहला प्रयास अनिवार्य है और दूसरा वैकल्पिक। प्रवेश के लिए दोनों में से बेहतर पर्सेंटाइल गिना जाएगा। फ़ॉर्म की तारीखें अभी नहीं आई हैं।
+पहिली संधी बंधनकारक आहे आणि दुसरी ऐच्छिक. प्रवेशासाठी दोन्हींपैकी चांगले पर्सेंटाइल धरले जाईल. अर्जाच्या तारखा अजून आलेल्या नाहीत.
+
+The first attempt is only weeks away. We could not see the last date to apply, so check the official website today.
+पहला प्रयास बस कुछ हफ़्ते दूर है। आवेदन की आख़िरी तारीख हमें नहीं मिली, इसलिए आज ही आधिकारिक वेबसाइट देखें।
+पहिली संधी काही आठवड्यांवर आली आहे. अर्जाची शेवटची तारीख आम्हाला सापडली नाही, म्हणून आजच अधिकृत संकेतस्थळ पाहा.
+
+The paper (2026)
+पेपर (2026)
+पेपर (2026)
+
+The result of CLAT 2027 came on 18 December 2026, as reported. If you took it, watch the website for counselling dates.
+ख़बरों के अनुसार CLAT 2027 का परिणाम 18 दिसंबर 2026 को आया। आपने वह दी थी तो काउंसलिंग की तारीखों के लिए वेबसाइट देखते रहें।
+बातम्यांनुसार CLAT 2027 चा निकाल 18 डिसेंबर 2026 रोजी आला. तुम्ही ती दिली असेल तर समुपदेशनाच्या तारखांसाठी संकेतस्थळ पाहत राहा.
+
+The top 2,50,000 candidates of JEE Main 2027, for B.Tech and other courses at the IITs.
+JEE Main 2027 के शीर्ष 2,50,000 उम्मीदवार। IIT में B.Tech और दूसरे कोर्स के लिए।
+JEE Main 2027 मधील पहिले 2,50,000 उमेदवार. IIT मधील B.Tech आणि इतर अभ्यासक्रमांसाठी.
+
+UCEED: Class 12 students, for B.Des. CEED: graduates, for M.Des. and PhD in design.
+UCEED: 12वीं के विद्यार्थी, B.Des. के लिए। CEED: स्नातक, डिज़ाइन में M.Des. और PhD के लिए।
+UCEED: बारावीचे विद्यार्थी, B.Des. साठी. CEED: पदवीधर, डिझाइनमधील M.Des. आणि PhD साठी.
+
+VIT (Vellore Institute of Technology)
+VIT (वेल्लोर इंस्टीट्यूट ऑफ़ टेक्नोलॉजी)
+VIT (वेल्लोर इन्स्टिट्यूट ऑफ टेक्नॉलॉजी)
+
+VIT began to cut marks for wrong answers in 2026, so many old guides are out of date. Read the pattern in the official prospectus.
+VIT ने 2026 से ग़लत उत्तर पर अंक काटने शुरू किए, इसलिए कई पुरानी गाइड अब सही नहीं हैं। पैटर्न आधिकारिक प्रॉस्पेक्टस में पढ़ें।
+VIT ने 2026 पासून चुकीच्या उत्तराला गुण कापायला सुरुवात केली, त्यामुळे अनेक जुन्या मार्गदर्शिका आता बरोबर नाहीत. परीक्षेचे स्वरूप अधिकृत माहितीपुस्तिकेत वाचा.
+
+We read NTA's NEET website on 28 December 2026: nothing on 2027 yet. May is our estimate from earlier years
+हमने 28 दिसंबर 2026 को NTA की NEET वेबसाइट पढ़ी: 2027 पर अभी कुछ नहीं है। मई पिछले सालों के आधार पर हमारा अनुमान है
+आम्ही 28 डिसेंबर 2026 रोजी NTA चे NEET संकेतस्थळ वाचले: 2027 बद्दल अजून काही नाही. मे हा मागील वर्षांवरून आमचा अंदाज आहे
+
+We read the BITS website on 28 December 2026: the form is to open by 28 December. The exam months are our estimate from last year
+हमने 28 दिसंबर 2026 को BITS की वेबसाइट पढ़ी: फ़ॉर्म 28 दिसंबर तक खुलना है। परीक्षा के महीने पिछले साल के आधार पर हमारा अनुमान हैं
+आम्ही 28 डिसेंबर 2026 रोजी BITS चे संकेतस्थळ वाचले: अर्ज 28 डिसेंबरपर्यंत सुरू होणार आहे. परीक्षेचे महिने हा मागील वर्षावरून आमचा अंदाज आहे
+
+We read the board’s website on 28 December 2026: nothing on 2027 yet. May is our estimate from last year
+हमने 28 दिसंबर 2026 को बोर्ड की वेबसाइट पढ़ी: 2027 पर अभी कुछ नहीं है। मई पिछले साल के आधार पर हमारा अनुमान है
+आम्ही 28 डिसेंबर 2026 रोजी मंडळाचे संकेतस्थळ वाचले: 2027 बद्दल अजून काही नाही. मे हा मागील वर्षावरून आमचा अंदाज आहे
+
+We read the last date to apply in the board’s own press note. The exam date is reported by news sites and we have not seen it on the official website yet
+आवेदन की आख़िरी तारीख हमने बोर्ड की अपनी प्रेस विज्ञप्ति में पढ़ी। परीक्षा की तारीख समाचार वेबसाइटों के अनुसार है और हमने उसे अभी आधिकारिक वेबसाइट पर नहीं देखा है
+अर्जाची शेवटची तारीख आम्ही मंडळाच्या स्वतःच्या प्रसिद्धीपत्रकात वाचली. परीक्षेची तारीख बातम्यांच्या संकेतस्थळांनुसार आहे आणि आम्ही ती अजून अधिकृत संकेतस्थळावर पाहिलेली नाही
+
+West Bengal Joint Entrance
+पश्चिम बंगाल संयुक्त प्रवेश परीक्षा
+पश्चिम बंगाल संयुक्त प्रवेश परीक्षा
+
+West Bengal Joint Entrance Examinations Board
+पश्चिम बंगाल संयुक्त प्रवेश परीक्षा बोर्ड
+पश्चिम बंगाल संयुक्त प्रवेश परीक्षा मंडळ
+
+XLRI Jamshedpur
+XLRI जमशेदपुर
+XLRI जमशेदपूर
+
+Your fingerprints or photo will be taken at the centre. New this year: you can leave up to 12 questions blank in Part 1 without losing marks (it was 8).
+केंद्र पर आपकी उँगलियों के निशान या फ़ोटो ली जाएगी। इस साल नया: भाग 1 में 12 प्रश्न तक बिना अंक कटे छोड़ सकते हैं (पहले 8 थे)।
+केंद्रावर तुमच्या बोटांचे ठसे किंवा फोटो घेतला जाईल. या वर्षी नवे: भाग 1 मध्ये 12 प्रश्नांपर्यंत गुण न कापता सोडता येतात (आधी 8 होते).
+
+design
+डिज़ाइन
+डिझाइन
+
+for M.Sc.
+M.Sc. के लिए
+M.Sc. साठी
+
+for MBA
+MBA के लिए
+MBA साठी
+
+for MBA at the IIMs
+IIM में MBA के लिए
+IIM मधील MBA साठी
+
+law
+क़ानून
+कायदा
+
+management after Class 12
+12वीं के बाद प्रबंधन
+बारावीनंतर व्यवस्थापन
