@@ -1587,7 +1587,7 @@ addEventListener('hashchange',tbSync);tbSync();
   pjLoad().then(()=>{const o=VV_PANCHANG.compute(y,m,d,L.lat,L.lon,L.tz);if(!o)return;const had=!!pjA;pjA={o,L,e:Astronomy.MoonPhase(new Date()),date:pjDate(y,m,d)};
    if(!had&&i>=1)i++;build()}).catch(()=>{pjKey=''})}
  function stop(){clearTimeout(timer);timer=null}
- function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.textContent=userPaused?'▶':'❚❚';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
+ function tick(){stop();pb.setAttribute('aria-pressed',String(userPaused));pb.innerHTML='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="'+(userPaused?'M4 1.8l8 5.2-8 5.2z':'M3 2h2.8v10H3zM8.2 2H11v10H8.2z')+'"/></svg>';pb.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');
   if(built&&!userPaused&&!hover&&seen&&!document.hidden)timer=setTimeout(()=>{showI(i+1);tick()},6500)}
  pb.onclick=()=>{userPaused=!userPaused;tick()};
  W.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;stop()}});W.addEventListener('pointerleave',()=>{hover=false;tick()});
@@ -2210,7 +2210,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=131;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=132;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};

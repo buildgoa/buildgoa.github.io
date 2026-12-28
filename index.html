@@ -148,7 +148,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 .adots button,.apause{min-height:44px;min-width:34px;padding:0;background:none;border:0;color:var(--gold);display:grid;place-items:center;cursor:pointer;border-radius:8px}
 .adots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--gold);transition:width .3s,background .3s}
 .adots button[aria-current="true"] i{background:var(--gold);width:22px;border-radius:99px}
-.apause{min-width:44px;font-size:13px;letter-spacing:-2px}
+.apause{min-width:44px;position:relative}.apause::before{content:'';width:32px;height:32px;border:1.5px solid rgba(214,174,92,.6);border-radius:50%}.apause:hover::before{background:rgba(214,174,92,.16)}.apause svg{position:absolute;width:14px;height:14px;fill:currentColor}
 .adots button:focus-visible,.apause:focus-visible{outline:2px solid var(--gold)}
 .anext{margin:0;font-size:13px;color:#a9bcb1}#aajP .aajc{scroll-margin-top:84px}
 @media(max-width:760px){.apost{width:84%}.ast .atease{-webkit-line-clamp:2}.ain{gap:5px;padding:0 6% 6%}.asv{font-size:15.5px;line-height:1.7}.atitle b{font-size:17.5px}}
@@ -227,7 +227,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
   <div class="aslides"><div class="as as0 on"></div></div>
   <svg class="aframe" viewBox="0 0 400 500" aria-hidden="true"><path d="M24 500V214A176 176 0 0 1 376 214V500" fill="none" stroke="#d6ae5c" stroke-width="2"/></svg>
  </div>
- <div class="acap"><p class="akick2">✨ Today at Vidyavana</p><div class="actl"><div class="adots" id="archDots"></div><button type="button" class="apause" id="archPause" aria-pressed="false" aria-label="Pause slideshow">❚❚</button></div><p class="anext" id="archNext" aria-live="off"></p></div>
+ <div class="acap"><p class="akick2">✨ Today at Vidyavana</p><div class="actl"><div class="adots" id="archDots"></div><button type="button" class="apause" id="archPause" aria-pressed="false" aria-label="Pause slideshow"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h2.8v10H3zM8.2 2H11v10H8.2z"/></svg></button></div><p class="anext" id="archNext" aria-live="off"></p></div>
  </div>
 
 </div></header>
@@ -584,7 +584,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .kid{width:100%;justify-content:space-between;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;transform:none!important}
 .kid.on{border-color:var(--saf)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--saf) 35%,transparent)!important}.kid span{color:var(--mut);font-size:14px}
 .addk summary{cursor:pointer;font-weight:600;color:var(--saf);padding:8px 0}
-.kidrow{display:flex;gap:8px;align-items:stretch}.acls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acls label{display:block}.aact{width:100%;margin:14px 0 4px;background:#fbf1d8!important;color:#0f2a22!important;border:1.5px solid #d6ae5c!important}.actk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.actk h3{margin:0 0 4px;font-size:18px}.actn{margin:0 0 8px}.actl{list-style:none;padding:0;margin:0;display:block!important;columns:auto}.actl li{width:auto!important;margin:0!important}.actl li{display:flex;flex-direction:column;padding:7px 0;border-top:1px solid var(--line)}.actl .linkbtn{text-align:left;font-weight:600}.actl small{color:var(--mut)}.actlog{display:grid;gap:10px}.actm{border-radius:12px;padding:10px 12px;background:#f6f1e6}.actm.u{background:#e7f1ea}.actm b{font-size:13px;color:var(--mut)}.actm p{margin:4px 0 0;line-height:1.5;overflow-wrap:anywhere}.kidrow .kid{flex:1}.kedit{flex:none;min-height:44px;padding:8px 14px;font-size:14px}
+.kidrow{display:flex;gap:8px;align-items:stretch}.acls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acls label{display:block}.aact{width:100%;margin:14px 0 4px;background:#fbf1d8!important;color:#0f2a22!important;border:1.5px solid #d6ae5c!important}.actk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.actk h3{margin:0 0 4px;font-size:18px}.actn{margin:0 0 8px}ul.actl{list-style:none;padding:0;margin:0;display:block!important;columns:auto}ul.actl li{width:auto!important;margin:0!important}ul.actl li{display:flex;flex-direction:column;padding:7px 0;border-top:1px solid var(--line)}ul.actl .linkbtn{text-align:left;font-weight:600}ul.actl small{color:var(--mut)}.actlog{display:grid;gap:10px}.actm{border-radius:12px;padding:10px 12px;background:#f6f1e6}.actm.u{background:#e7f1ea}.actm b{font-size:13px;color:var(--mut)}.actm p{margin:4px 0 0;line-height:1.5;overflow-wrap:anywhere}.kidrow .kid{flex:1}.kedit{flex:none;min-height:44px;padding:8px 14px;font-size:14px}
 .rights{display:grid;gap:12px;margin-top:6px}.rights>div{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}.rights b{font-weight:600}.rights p{margin:.25em 0 .6em;font-size:14px;color:var(--mut)}.rights button{min-height:40px;padding:8px 14px;font-size:14px}
 .dangerline{color:var(--bad)!important;border-color:color-mix(in srgb,var(--bad) 45%,var(--line))!important}
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
@@ -746,6 +746,6 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
 <script src="js/home.js?v=4" defer></script>
-<script src="app.js?v=131" defer></script>
+<script src="app.js?v=132" defer></script>
 </body>
 </html>
