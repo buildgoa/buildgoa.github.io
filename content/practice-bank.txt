@@ -2321,3 +2321,44 @@ readcase:f10 | What will the five days of the fair cost Leela in all? | ₹70,00
 readcase:f10 | How many bags must she sell to cover this cost? | 280 | 250 | 200 | 350 | ₹70,000 ÷ ₹250 = 280 bags.
 readcase:f10 | She sells as many bags as last year. What is the result at the fair itself? | A loss of ₹7,500 | A gain of ₹7,500 | A loss of ₹20,000 | No gain and no loss | 5 × 50 = 250 bags bring ₹62,500. ₹70,000 − ₹62,500 = ₹7,500.
 readcase:f10 | Which point does her brother leave out? | The later orders of the two shop owners | The price of the stall for five days | The cost of the journey to Delhi | The bags sold on the last day | 300 later bags at ₹250 are worth ₹75,000, much more than the loss at the fair.
+@state
+mp | The Kayatha culture, one of the oldest farming cultures of Malwa, is named after a village in which district? | Ujjain | Dhar | Mandsaur | Dewas | V. S. Wakankar found the site in 1964. It is on the Choti Kali Sindh river.
+mp | In which district is the Rupnath rock edict of Ashoka? | Katni | Datia | Sehore | Sagar | Gujarra in Datia district has another edict, which gives Ashoka’s own name.
+mp | The pillars at Sondani, near Mandsaur, praise which king for defeating the Huna ruler Mihirakula? | Yashodharman | Skandagupta | Harshavardhana | Samudragupta | He ruled Malwa in the 6th century.
+mp | Which city was the southern capital of the old kingdom of Avanti? | Mahishmati | Ujjayini | Vidisha | Dashapura | Ujjayini, today’s Ujjain, was the northern capital.
+mp | Tripuri, the capital of the Kalachuri kings, was near which city of today? | Jabalpur | Gwalior | Indore | Rewa | The site is now the village of Tewar.
+mp | A very old inscription that writes zero as we do today is in which fort? | Gwalior | Mandu | Asirgarh | Orchha | It is in the small Chaturbhuj temple of the fort.
+mp | The round Chausath Yogini temple at Mitaoli is in which district? | Morena | Chhatarpur | Bhind | Shivpuri | It was built in the 11th century. Many small rooms stand around a round open courtyard.
+mp | The Bagh caves in Dhar district are best known for their | Buddhist wall paintings | tall Jain rock statues | rock edicts of Ashoka | tools of the Stone Age | The best paintings are in Cave 4, called the Rang Mahal.
+mp | “Samarangana Sutradhara”, a book linked with the Paramara king Bhoja, is about | Architecture | Medicine | Music | Astronomy | It explains how to plan towns, temples and houses.
+mp | Who moved the capital of the Malwa sultans from Dhar to Mandu? | Hoshang Shah | Baz Bahadur | Dilawar Khan | Bahadur Shah | The city of Hoshangabad, now called Narmadapuram, was named after him.
+mp | Baz Bahadur, remembered for his love for Rupmati, was the last sultan of | Malwa | Gujarat | Khandesh | Jaunpur | Akbar’s army defeated him at Sarangpur in 1561.
+mp | From which dynasty did Akbar take the fort of Asirgarh in 1601? | Faruqi | Bahmani | Lodi | Holkar | The Faruqis ruled Khandesh. The fort is about 20 km from Burhanpur.
+mp | Chhatrasal, who fought against Aurangzeb, belonged to which clan? | Bundela | Tomar | Chandela | Sisodia | His daughter Mastani married Peshwa Baji Rao I.
+mp | In which city did the British execute the Gond ruler Shankar Shah and his son Raghunath Shah in 1857? | Jabalpur | Mandla | Nagpur | Sagar | They had supported the uprising. The day, 18 September, is remembered every year.
+mp | In 1931 the British fired on a peaceful meeting at Charan Paduka. In which district is it? | Chhatarpur | Betul | Seoni | Rewa | It is often called the Jallianwala Bagh of Madhya Pradesh.
+mp | Ganjan Singh Korku led a forest satyagraha in 1930 in which district? | Betul | Balaghat | Mandla | Jhabua | Gond and Korku people came together to break the British forest laws.
+mp | Who founded the state of Bhopal in the 18th century? | Dost Mohammad Khan | Hamidullah Khan | Hoshang Shah | Murshid Quli Khan | Hamidullah Khan was its last Nawab.
+mp | When did the Government of India take over the state of Bhopal? | 1 June 1949 | 15 August 1947 | 26 January 1950 | 1 November 1956 | The Nawab had signed the agreement on 30 April 1949, after a people’s movement for merger.
+mp | Which city was the capital of the former state of Vindhya Pradesh? | Rewa | Satna | Panna | Jabalpur | The state became part of Madhya Pradesh on 1 November 1956.
+mp | Which city was the summer capital of the former state of Madhya Bharat? | Indore | Gwalior | Ujjain | Bhopal | Gwalior was the winter capital, for a little more than half the year.
+mp | Which state was formed out of Madhya Pradesh on 1 November 2000? | Chhattisgarh | Jharkhand | Uttarakhand | Telangana | Uttarakhand and Jharkhand were formed later in the same month.
+mp | Where is the main seat of the High Court of Madhya Pradesh? | Jabalpur | Bhopal | Indore | Gwalior | It also has benches at Indore and Gwalior.
+mp | Who had the old observatory at Ujjain built in the 18th century? | Sawai Jai Singh II | Ahilyabai Holkar | Raja Bhoja | Mahadji Scindia | He built five of them. The others are in Jaipur, Delhi, Mathura and Varanasi.
+mp | Who wrote the Hindi poem “Pushp ki Abhilasha”? | Makhanlal Chaturvedi | Subhadra Kumari Chauhan | Maithili Sharan Gupt | Bhawani Prasad Mishra | He edited the paper Karmaveer. He won the first Sahitya Akademi Award for Hindi, in 1955.
+mp | Subhadra Kumari Chauhan, the poet of “Jhansi ki Rani”, made her home in which city after her marriage? | Jabalpur | Gwalior | Bhopal | Ujjain | She was born near Prayagraj and took part in the freedom movement.
+mp | The poet Keshavdas, who wrote “Rasikpriya”, lived at which royal court? | Orchha | Gwalior | Rewa | Dhar | He wrote in Braj Bhasha around the year 1600.
+mp | Which is the largest tributary of the Narmada? | Tawa | Hiran | Shakkar | Banjar | It rises in the Satpura range in Chhindwara district.
+mp | Which river flows through Panna National Park? | Ken | Betwa | Son | Tons | It joins the Yamuna in Uttar Pradesh.
+mp | Vetravati is the old name of which river? | Betwa | Chambal | Narmada | Tapti | It rises in Raisen district and meets the Yamuna in Hamirpur district.
+mp | The Indira Sagar dam on the Narmada is in which district? | Khandwa | Khargone | Dhar | Jabalpur | Its lake can hold more water than any other made by a dam in India.
+mp | Which two mountain ranges meet at Amarkantak? | Vindhya and Satpura | Satpura and Aravalli | Aravalli and Vindhya | Satpura and Ajanta | It is in Anuppur district. The Narmada and the Son rise there.
+mp | What is the state bird of Madhya Pradesh? | Dudhraj (paradise flycatcher) | Sarus crane | Indian roller (neelkanth) | Great hornbill | The state tree is the banyan and the state fish is the mahseer.
+mp | In which district is the Ghughua park, known for its plant fossils? | Dindori | Shahdol | Seoni | Umaria | Some of the fossils are about 65 million years old.
+mp | The Omkareshwar temple stands on an island in which river? | Narmada | Shipra | Tapti | Betwa | Madhya Pradesh has two jyotirlingas. The other is Mahakaleshwar in Ujjain.
+mp | Jangarh Singh Shyam made which art known across the world? | Gond painting | Warli painting | Pithora painting | Pattachitra | He came from the village of Patangarh, now in Dindori district.
+mp | “Maach” is a folk theatre of which region? | Malwa | Bundelkhand | Baghelkhand | Mahakoshal | The Ujjain and Indore area is a part of this region.
+mp | “Bewar”, growing crops on newly cleared forest land without a plough, was the old way of farming of the | Baigas | Bhils | Korkus | Sahariyas | Many of them live in the Baiga Chak area. They believed that a plough hurts Mother Earth.
+mp | Who designed Bharat Bhavan, the arts centre in Bhopal? | Charles Correa | Le Corbusier | B. V. Doshi | Laurie Baker | It opened in 1982.
+mp | In which town of Madhya Pradesh is there a press that prints currency notes? | Dewas | Neemuch | Nepanagar | Itarsi | The Bank Note Press there was set up in 1974.
+mp | The Satpura thermal power station at Sarni is in which district? | Betul | Singrauli | Umaria | Khandwa | It takes its water from the lake of the Satpura dam.
