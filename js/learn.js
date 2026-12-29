@@ -28,7 +28,7 @@
   function guest() { var g = ''; try { g = localStorage.getItem('vv2-gid') || ''; if (!g) { g = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2); localStorage.setItem('vv2-gid', g); } } catch (e) {} return g; }
   function age() { try { var g = (JSON.parse(localStorage.getItem('vv2-prof')) || {}).grp || ''; return /^Child/.test(g) ? 'c' : /^Teen/.test(g) ? 't' : /^Adult/.test(g) ? 'a' : ''; } catch (e) { return ''; } }
   function signed() { try { return !!localStorage.getItem('vv-auth'); } catch (e) { return false; } }
-  function token() { return !signed() ? Promise.resolve(null) : Promise.race([import('/js/exam-save.js?v=2').then(function (m) { return m.token(); }), new Promise(function (r) { setTimeout(r, 12000); })]).catch(function () { return null; }); }
+  function token() { return !signed() ? Promise.resolve(null) : Promise.race([import('/js/exam-save.js?v=3').then(function (m) { return m.token(); }), new Promise(function (r) { setTimeout(r, 12000); })]).catch(function () { return null; }); }
   function day() { return new Date(Date.now() + 198e5).toISOString().slice(0, 10); }
   function leftNow(n) { try { if (n != null) localStorage.setItem('vv2-lmleft', day() + ':' + n); var v = (localStorage.getItem('vv2-lmleft') || '').split(':'); return v[0] === day() ? +v[1] : null; } catch (e) { return n == null ? null : n; } }
 

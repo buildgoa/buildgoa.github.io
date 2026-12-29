@@ -187,8 +187,8 @@
   })();
 
   /* ---------- which button of the bar is on ---------- */
-  function bar() { var on = document.body.dataset.tab || '', me = $('[data-make]'); if (me && me.dataset.make === mine) on = 'my'; if (on === 'practice' && location.hash === '#report') on = 'report'; if (on === 'practice' && /^#plan/.test(location.hash)) on = 'my'; $$('[data-bar]').forEach(function (a) { if (a.dataset.bar === on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
-  bar(); addEventListener('hashchange', function () { bar(); setTimeout(remember, 500); }); setTimeout(remember, 1500);
+  function bar() { var on = document.body.dataset.tab || '', me = $('[data-make]'); if (me && me.dataset.make === mine) on = 'my'; if (on === 'practice' && location.hash === '#report') on = 'report'; if (on === 'practice' && /^#plan/.test(location.hash)) on = 'my'; if (on === 'practice' && location.hash === '#save') on = 'acct'; var sv = !!(get('vv2-sv', {}) || {}).u; $$('[data-bar=acct]').forEach(function (a) { a.classList.toggle('in', sv); if (sv) a.setAttribute('aria-label', a.textContent + ', ' + _('signed in')); else a.removeAttribute('aria-label'); }); $$('[data-bar]').forEach(function (a) { if (a.dataset.bar === on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
+  bar(); addEventListener('vv-acct', bar); addEventListener('hashchange', function () { bar(); setTimeout(remember, 500); }); setTimeout(remember, 1500);
 
   /* ---------- the hall ticket ---------- */
   function ticket(x) {

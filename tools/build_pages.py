@@ -57,10 +57,11 @@ def clip(t, n=155):
     e = max(t[:n].rfind(z) for z in ('; ', ', ', ': ')); return t[:e] + '.' if e >= 90 else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
-XV = '23'  # version of css/exam.css and js/exam-app.js
+XV = '24'  # version of css/exam.css and js/exam-app.js
 XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'share': '<circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.3M8.4 13.3l7.2 4.3"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
-XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ']}
+XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home', 'Account'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ', 'खाता'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ', 'खाते']}
 EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
+XIC['acct'] = '<circle cx="12" cy="8.2" r="3.9"/><path d="M4.5 20c.7-4 3.7-6.2 7.5-6.2s6.8 2.2 7.5 6.2"/>'
 XIC['home'] = '<path d="M4 11.2L12 4.5l8 6.7M6.2 9.6V19.5h11.6V9.6M10 19.5v-5h4v5"/>'
 def xsvg(k): return f'<svg viewBox="0 0 24 24" aria-hidden="true">{XIC[k]}</svg>'
 def exam_shell(doc, path, crumbs, up, lang):
@@ -68,7 +69,7 @@ def exam_shell(doc, path, crumbs, up, lang):
     if lang != 'en': path = path.replace(xl, 'exams/', 1); crumbs = [(n, u) if u != xl else (n, 'exams/') for n, u in crumbs]
     tab = 'my' if path == 'exams/' else 'all' if path == 'exams/all/' else 'practice' if path.startswith('practice/') else 'all'
     kind = 'exam' if path.startswith('exams/') and path not in ('exams/', 'exams/all/', 'exams/tet/') else 'notes' if path.count('/') > (1 if lang == 'en' else 2) and path.startswith('practice/') else 'page'
-    link = [('my', xl, w[0]), ('all', xl + 'all/', w[1]), ('practice', pl, w[2]), ('report', pl + '#report', w[3])]
+    link = [('my', xl, w[0]), ('all', xl + 'all/', w[1]), ('practice', pl, w[2]), ('report', pl + '#report', w[3]), ('acct', pl + '#save', w[8])]
     nav = lambda ic: ''.join(f'<a href="{up}{u}" data-bar="{k}"{" aria-current=page" if k == tab else ""}>{xsvg(k) if ic else ""}{n}</a>' for k, u, n in link)
     head = f'''<a class="skip" href="#main">{w[6]}</a><header class="xh"><div class="w"><a class="xb" href="{up}{xl}"><img src="{up}img/logo-96.png?v=3" alt="" width="34" height="34"><span>Vidyavana <i>Exams</i></span></a><nav class="xtab" aria-label="{w[5]}">{nav(0)}</nav><a class="xsb xhm" href="{up}" aria-label="{tr('Vidyavana home', lang)}">{xsvg('home')}<span>{tr('Vidyavana home', lang)}</span></a><button type="button" class="xsb xsh" data-vvs hidden aria-label="{NAVW.get(lang, {}).get('Share', 'Share')}">{xsvg('share')}<span>{NAVW.get(lang, {}).get('Share', 'Share')}</span></button><button type="button" class="xsb" data-search aria-label="{w[4]}">{xsvg('find')}<span>{w[4]}</span><kbd>/</kbd></button></div></header>'''
     doc = re.sub(r'<header class="top">.*?</header>', lambda m: head, doc, count=1, flags=re.S)
@@ -79,7 +80,7 @@ def exam_shell(doc, path, crumbs, up, lang):
     a, b = doc.index('<main'), doc.index('</main>'); mid = EMO.sub('', doc[a:b]).replace(' →</', '</'); doc = doc[:a] + mid + doc[b:]
     doc = doc.replace('<main class="w">', '<main class="w" id="main">').replace('<body>', f'<body class="x" data-tab="{tab}" data-kind="{kind}"' + (' data-norec="1"' if path in ('exams/', 'exams/all/') else '') + '>', 1)
     doc = doc.replace('</footer>\n</body>', f'</footer>\n<nav class="xn" aria-label="{w[5]}">{nav(1)}</nav>\n<script src="{up}js/exam-app.js?v={XV}" defer></script>\n<script type="speculationrules">{{"prefetch":[{{"where":{{"and":[{{"href_matches":"/exams/*"}},{{"not":{{"href_matches":"/*\\\\?*"}}}}]}},"eagerness":"moderate"}}]}}</script>\n</body>')
-    doc = doc.replace(f'<link rel="stylesheet" href="{up}css/watermark.css?v=1">', f'<link rel="stylesheet" href="{up}css/practice.css?v=18"><link rel="stylesheet" href="{up}css/exam.css?v={XV}">')
+    doc = doc.replace(f'<link rel="stylesheet" href="{up}css/watermark.css?v=1">', f'<link rel="stylesheet" href="{up}css/practice.css?v=19"><link rel="stylesheet" href="{up}css/exam.css?v={XV}">')
     doc = re.sub(r'<link rel="stylesheet" href="[./]*css/practice\.css\?v=7">', '', doc)
     doc = re.sub(r'<link rel="preconnect"[^\n]*\n<link rel="stylesheet" href="https://fonts[^\n]*\n(<style>.*?</style>\n)?', '', doc) if 0 else re.sub(r'<link rel="preconnect"[^\n]*\n<link rel="stylesheet" href="https://fonts[^\n]*\n', '', doc); doc = re.sub(r'<style>h1,h2,h3,\.brand\{[^<]*</style>\n', '', doc)
     doc = doc.replace('href="/manifest.webmanifest"', 'href="/exams.webmanifest"').replace(f'{up}img/apple-touch-icon.png?v=4"', '/img/icon-exam-180.png"><meta name="apple-mobile-web-app-title" content="Vidyavana Exams"').replace('<link rel="stylesheet" href="' + up + 'library/lib.css', f'<link rel="preload" href="{up}css/fonts/{"anek-latin" if lang == "en" else "mukta-devanagari-400"}.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="' + up + 'library/lib.css', 1)
@@ -830,7 +831,7 @@ for l, w in PW.items():
     c = CAW[l]; ms = sorted({q['m'] for q in CAQ}, reverse=True); dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; f = lambda t: t.replace('{y}', ms[0][:4]).replace('{n}', str(len(CAQ))).replace('{m}', cam(l, ms[0])).replace('{d}', dd)
     sec = ''.join(f'<h2>{cam(l, m)}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in CAQ if q['m'] == m) for m in ms)
     page(f'{pbase(l)}current-affairs/', f(c['title']), clip(f(c['desc'])), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}current-affairs/')],
-         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=18"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{'../' * (2 if l == 'en' else 3)}css/practice.css?v=19"><article class="lesson"><p class="eyebrow">{w['crumb']}</p><h1>{c['h1']}</h1>
 {plangs(l, '../' * (2 if l == 'en' else 3), 'current-affairs/')}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#current">{c['go']}</a></div>
 {sec}
@@ -854,7 +855,7 @@ for l, w in PW.items():
     c = STN[l]; dd = f'{CAD.day} {cam(l, str(CAD)[:7])}'; n2 = '../' * (2 if l == 'en' else 3); slug = 'bihar-budget-schemes/'
     sec = ''.join(f'<section data-g><h2>{c[g]}</h2>' + ''.join(f'<details class="prv" data-u="{q["u"]}"><summary>{E(q[l][0])}</summary><div><p>{w["ans"]}: <b>{E(q[l][1])}</b></p><p>{E(q[l][5])}</p></div></details>' for q in STQ if stpart(q) == g) + '</section>' for g in 'bsy' if any(stpart(q) == g for q in STQ))
     page(f'{pbase(l)}{slug}', c['title'], clip(c['desc'].replace('{n}', str(len(STQ)))), [(w['home'], ''), (w['crumb'], pbase(l)), (c['n'], f'{pbase(l)}{slug}')],
-         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=18"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
+         f"""<link rel="stylesheet" href="{n2}css/practice.css?v=19"><article class="lesson"><p class="eyebrow">{w['crumb']} · {w['sec']['state']}</p><h1>{c['h1']}</h1>
 {plangs(l, n2, slug)}
 <p class="lead">{c['lead']}</p><div class="rmb"><a class="btn" href="../#topic=biharnow">{c['go']}</a></div>
 {sec}
@@ -876,7 +877,7 @@ def quiz_ld(l, n, ex): # Google's "Education Q&A": plain questions whose answer 
     pt = lambda z: html.unescape(re.sub(r'<[^>]+>', '', z)).strip(); q = [e for e in ex if not re.search(r'<(svg|table|sup|sub|ul|br)', e['q']) and not e.get('p') and not e.get('r')]
     return [{'@type': 'Quiz', 'name': n, 'inLanguage': l, 'about': {'@type': 'Thing', 'name': n}, 'educationalLevel': 'intermediate', 'hasPart': [{'@type': 'Question', 'eduQuestionType': 'Flashcard', 'text': pt(e['q']), 'acceptedAnswer': {'@type': 'Answer', 'text': pt(e['o'][e['a']]) + '. ' + pt(' '.join(e['s']))}} for e in q]}] if len(q) > 2 else None
 for l, w in PW.items():
-    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=18'
+    up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=19'
     def tx(t): return t if l == 'en' else t['tr'][l]
     QP = PP
     for i, t in enumerate(QP):
@@ -910,7 +911,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=58" defer></script>'}<script src="{up}js/practice.js?v=68" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=59" defer></script>'}<script src="{up}js/practice.js?v=69" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -965,7 +966,7 @@ for l, w in PW.items():
 <div id="pm"><p class="note">{c['js']}</p></div>
 <h2>{c['h']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in c['p'])}</ul>
 <p class="pn"><a href="../">{w['all']}</a></p></article>
-<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=7', 'lang': {x: f'/js/practice-{x}.js?v=58' for x in ('hi', 'mr')}})}</script>
+<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=7', 'lang': {x: f'/js/practice-{x}.js?v=59' for x in ('hi', 'mr')}})}</script>
 <script src="{n2}js/practice-gen.js?v=12" defer></script><script src="{n2}js/paper.js?v=19" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
 # what Vina can do and what is free (the same numbers as worker/vidya-mitra.js; checked below)
 VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
@@ -1073,7 +1074,7 @@ def _ov(u):
 def _links(f): return ['/' + os.path.normpath(os.path.join(os.path.dirname(f), h.split('?')[0])).lstrip('/').replace('../', '') + ('?' + h.split('?')[1] if '?' in h else '') if not h.startswith('/') else h for h in re.findall(r'(?:src|href)="([^"#]+\.(?:js|css|png)(?:\?v=\d+)?)"', open(f, encoding='utf-8').read())]
 OFF = {}
 for L in ('en', 'hi', 'mr'):
-    l = '' if L == 'en' else L + '/'; core = [f'/exams/{l}', f'/exams/{l}all/', f'/exams/{l}tet/', f'/practice/{l}', f'/practice/{l}current-affairs/', f'/practice/{l}paper/', '/exams/offline/', '/exams.webmanifest', '/data/exam-index.json', '/js/learn.js?v=14', f'/data/learn-{L}.json?v=13'] + sorted(set(re.findall(r"fetch\('(/data/[^']+)'", open('js/practice.js', encoding='utf-8').read())))
+    l = '' if L == 'en' else L + '/'; core = [f'/exams/{l}', f'/exams/{l}all/', f'/exams/{l}tet/', f'/practice/{l}', f'/practice/{l}current-affairs/', f'/practice/{l}paper/', '/exams/offline/', '/exams.webmanifest', '/data/exam-index.json', '/js/learn.js?v=15', f'/data/learn-{L}.json?v=13'] + sorted(set(re.findall(r"fetch\('(/data/[^']+)'", open('js/practice.js', encoding='utf-8').read())))
     for f in (f'practice/{l}index.html', f'exams/{l}gtet/index.html', f'exams/{l}index.html'): core += [z for z in _links(f) if 'og-image' not in z]
     core += [f'/css/fonts/{z}' for z in sorted(os.listdir('css/fonts')) if 'latin' in z or L != 'en']; core = list(dict.fromkeys(core))
     al = sorted('/' + u for u, _ in set(URLS) if re.match(r'(exams|practice)/' + (l if l else r'(?!hi/|mr/)'), u) and '/' + u not in core)

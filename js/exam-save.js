@@ -24,7 +24,7 @@ export function merge(L, C, base) { // L: this phone, C: the account, base: the 
 }
 
 /* ---------- account ---------- */
-const need = () => window.VV_CONFIG ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/config.js?v=29'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const need = () => window.VV_CONFIG ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/config.js?v=30'; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 export function boot() {
   return ready || (ready = (async () => {
     await need(); const C = window.VV_CONFIG, [a, au, f, ac] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'), import(B + 'firebase-firestore.js'), C.appCheckKey ? import(B + 'firebase-app-check.js').catch(() => null) : null]);
@@ -69,21 +69,29 @@ const inApp = () => { const u = navigator.userAgent || ''; return /WhatsApp/i.te
 function nice(e) { const c = (e && e.code) || ''; return /popup-closed|cancelled/.test(c) ? 'Sign-in was cancelled.' : /network|unavailable|Failed to fetch/i.test(c + e) ? 'No internet connection. Please try again.' : /invalid-email/.test(c) ? 'That email address does not look right.' : /too-many-requests/.test(c) ? 'Too many tries. Please wait a few minutes.' : 'Something went wrong. Please try again.'; }
 const back = '<button class="pback" data-go="home">← All practice</button>';
 export async function view() { on() ? mine() : ask(); }
+const told = () => dispatchEvent(new Event('vv-acct')); // the Account button in the bar shows a green dot when progress is being saved (js/exam-app.js)
+function asked() { // exams requested on this phone (js/exam-app.js, "Request this exam")
+  const W = Object.values(LS.get('vv2-wish') || {}).filter(w => w && w.q).slice(-20).reverse(), E = '/exams/' + (X.lang === 'en' ? '' : X.lang + '/');
+  return '<h3>Exams you requested</h3>' + (W.length ? '<ul class="svq">' + W.map(w => '<li><b class="nt">' + X.esc(w.q) + '</b>' + (w.have ? '<a href="' + E + X.esc(w.have) + '/">It is here now</a>' : w.bell ? '<span>Alert is on</span>' : '<span>Requested</span>') + '</li>').join('') + '</ul>' : '<p class="note">None yet. If we do not have your exam, ask for it. No sign-in is needed.</p>') + '<p><a class="btn ghost" href="' + E + '#request">Request an exam</a></p>';
+}
 function ask() {
   const who = LS.get('vv2-sv-w'), rd = (v, t) => '<label class="svr"><input type="radio" name="svw" value="' + v + '"' + (who === v ? ' checked' : '') + '><span>' + t + '</span></label>';
   X.stat('save-open');
-  X.show(back + '<h2>Save my progress</h2><p>Sign in once, free. Your scores, mistakes and plan are then safe, and you can open them on any phone or computer.</p>' +
+  X.show(back + '<h2>Account</h2><p class="svfree">Practice, mock tests, notes and dates are free without signing in.</p><div class="pcard"><b>What you get if you sign in, also free</b><ul class="svb"><li>Your scores, mistakes and plan are safe, on any phone or computer.</li><li>10 quick questions a day with Vina. Without signing in it is 2.</li></ul></div>' +
     (inApp() ? '<div class="pcard"><p>Google sign-in does not work inside this app. Open the page in Chrome first, or use the email link below.</p>' + (/Android/i.test(navigator.userAgent) ? '<p><button class="btn ghost" data-ch="1">Open in Chrome</button></p>' : '') + '</div>' : '') +
     '<div class="pcard"><b>Who is signing in?</b>' + rd('self', 'The student, 18 or older') + rd('guardian', 'A parent or guardian of the student') + '<p class="note">Under 18? Ask a parent to sign in for you with their own account.</p></div>' +
     '<p><button class="btn svg" data-g="1"><i>G</i> <span>Continue with Google</span></button></p><details class="svd"><summary>Use an email link instead</summary><form class="svf"><label for="svE">Email</label><input id="svE" type="email" autocomplete="email" required><button class="btn ghost">Send me the link</button></form></details><p id="svM" class="svm" role="status"></p>' +
-    '<p class="note">We save your topic scores, mistakes, mock marks, chosen exam and sign-in email. No advertising, and we never sell data. You can delete it at any time.</p><p class="note"><a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a> · <a href="/terms.html" target="_blank" rel="noopener">Terms of use</a></p>');
-  X.on('[data-go]', () => X.go('home')); boot().catch(() => {}); // ready before the tap, so the Google window is not blocked
+    '<p class="note">We save your topic scores, mistakes, mock marks, chosen exam and sign-in email. No advertising, and we never sell data. You can delete it at any time.</p><p class="note"><a href="/privacy.html" target="_blank" rel="noopener">Privacy notice</a> · <a href="/terms.html" target="_blank" rel="noopener">Terms of use</a></p>' + asked());
+  X.on('[data-go]', () => X.go('home')); boot().then(() => { // ready before the tap, so the Google window is not blocked
+    const g = document.querySelector('[data-g]'); if (!user || on() || !g || !(user.email || user.phoneNumber)) return; // already signed in on the Vidyavana home page: one tap is enough
+    g.dataset.have = 1; const m = document.querySelector('.svd'); if (m) m.hidden = true; g.innerHTML = '<span>' + X.L('Save with this account') + '</span>'; g.insertAdjacentHTML('beforebegin', '<span class="svh"><span>' + X.L('You are signed in as') + '</span> <b class="nt">' + X.esc(user.email || user.phoneNumber) + '</b></span>'); }).catch(() => {});
   const pickd = () => { const r = document.querySelector('[name=svw]:checked'); if (!r) { msg('First choose who is signing in.', 1); return ''; } LS.set('vv2-sv-w', r.value); return r.value; };
   X.on('[data-ch]', () => { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.origin + location.pathname) + ';end'; });
-  X.on('[data-g]', async () => { const w = pickd(); if (!w) return; msg('Opening Google…'); try { await boot(); const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); let u; try { u = await A.signInWithPopup(auth, p); } catch (e) { if (/popup-blocked|operation-not-supported/.test(e.code || '')) { LS.set('vv2-sv-r', 1); return A.signInWithRedirect(auth, p); } throw e; } user = u.user; LS.set('vv-auth', 1); await first(w); } catch (e) { msg(nice(e), 1); } });
+  X.on('[data-g]', async b => { const w = pickd(); if (!w) return; if (e0(b)) { await first(w); return; } msg('Opening Google…'); try { await boot(); const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); let u; try { u = await A.signInWithPopup(auth, p); } catch (e) { if (/popup-blocked|operation-not-supported/.test(e.code || '')) { LS.set('vv2-sv-r', 1); return A.signInWithRedirect(auth, p); } throw e; } user = u.user; LS.set('vv-auth', 1); await first(w); } catch (e) { msg(nice(e), 1); } });
   document.querySelector('.svf').onsubmit = async e => { e.preventDefault(); if (!pickd()) return; const em = document.getElementById('svE').value.trim(); msg('Sending the link…'); try { await boot(); await A.sendSignInLinkToEmail(auth, em, { url: location.origin + location.pathname + '?save=1', handleCodeInApp: true }); LS.set('vv-email', em); msg('Link sent. Open the email on this phone and tap the link. Check spam if you do not see it.'); } catch (er) { msg(nice(er), 1); } };
 }
-async function first(w) { msg('Saving…'); try { await begin(w); } catch (e) { LS.del(SV); msg(nice(e), 1); return; } mine('Saved. From now on it saves by itself.'); }
+const e0 = b => !!(b && b.dataset && b.dataset.have && user);
+async function first(w) { msg('Saving…'); try { await begin(w); } catch (e) { LS.del(SV); msg(nice(e), 1); return; } mine('Saved. From now on it saves by itself.'); told(); }
 export async function link() { // coming back from the email link, or from Google’s full page
   X.show('<h2>Save my progress</h2><p id="svM" class="svm" role="status"></p>'); msg('Signing you in…');
   try {
@@ -100,8 +108,8 @@ function who2() { X.show('<h2>Save my progress</h2><div class="pcard"><b>Who is 
 const clean = () => { try { history.replaceState(null, '', location.pathname + '#save'); } catch (e) {} };
 function mine(note) {
   const s = st(), em = (user && (user.email || user.phoneNumber)) || ''; const D = X.get(), n = Object.values(D.top || {}).reduce((p, t) => p + t.n, 0);
-  X.show(back + '<h2>My saved progress</h2><div class="pcard pgo"><b>' + (s.at ? 'Saved' : 'Not saved yet') + '</b><p><span>' + n + ' questions answered</span> · <span>' + (D.mocks || []).length + ' mock tests</span></p>' + (s.at ? '<p class="note"><span>Last saved</span> <span class="nt">' + new Date(s.at).toLocaleString(X.lang === 'en' ? 'en-IN' : X.lang + '-IN-u-nu-latn', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + '</span></p>' : '') + '<p class="nt svu">' + X.esc(em) + '</p><p><button class="btn" data-now="1">Save now</button></p></div><p id="svM" class="svm" role="status"></p>' +
-    '<p class="note">To see it on another phone or computer, open this page there and sign in with the same account.</p><p><button class="btn ghost" data-out="1">Sign out on this phone</button></p><details class="svd"><summary>Delete my saved progress</summary><p>This removes your saved progress from our server and from this phone. It cannot be undone.</p><p><button class="btn ghost" data-del="1">Yes, delete it</button></p></details>');
+  X.show(back + '<h2>My account</h2><div class="pcard pgo"><b>' + (s.at ? 'Saved' : 'Not saved yet') + '</b><p><span>' + n + ' questions answered</span> · <span>' + (D.mocks || []).length + ' mock tests</span></p>' + (s.at ? '<p class="note"><span>Last saved</span> <span class="nt">' + new Date(s.at).toLocaleString(X.lang === 'en' ? 'en-IN' : X.lang + '-IN-u-nu-latn', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + '</span></p>' : '') + '<p class="nt svu">' + X.esc(em) + '</p><p><button class="btn" data-now="1">Save now</button></p></div><p id="svM" class="svm" role="status"></p>' +
+    '<p class="note">To see it on another phone or computer, open this page there and sign in with the same account.</p><p><button class="btn ghost" data-out="1">Sign out on this phone</button></p>' + asked() + '<details class="svd"><summary>Delete my saved progress</summary><p>This removes your saved progress from our server and from this phone. It cannot be undone.</p><p><button class="btn ghost" data-del="1">Yes, delete it</button></p></details>');
   if (note) msg(note); X.on('[data-go]', () => X.go('home'));
   X.on('[data-now]', async () => { msg('Saving…'); try { const r = await sync(); r === 'ok' ? mine('Saved.') : r === 'gone' ? (ask(), msg('Your saved progress was deleted on another phone.')) : again(); } catch (e) { msg(nice(e), 1); } });
   X.on('[data-out]', async () => { msg('Saving…'); try { const r = await sync(); if (r !== 'ok') { again(); return; } } catch (e) { msg('We could not save first, so you are still signed in. Please check your internet.', 1); return; } await leave(); });
@@ -110,4 +118,4 @@ function mine(note) {
 }
 function again() { LS.set('vv2-sv-w', st().who || 'self'); ask0(); }
 function ask0() { const s = st(); ask(); msg('You were signed out. Please sign in again to keep saving.', 1); if (s.u) LS.set(SV, s); }
-async function leave() { LS.del(SV); LS.del(BASE); LS.del('vv2-sv-w'); X.wipe(); if (!LS.get('vv-active')) { LS.del('vv-auth'); try { await A.signOut(auth); } catch (e) {} } X.go('home'); }
+async function leave() { LS.del(SV); LS.del(BASE); LS.del('vv2-sv-w'); X.wipe(); if (!LS.get('vv-active')) { LS.del('vv-auth'); try { await A.signOut(auth); } catch (e) {} } told(); X.go('home'); }
