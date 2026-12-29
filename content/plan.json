@@ -596,12 +596,12 @@
    "g": "statebud gsdeep"
   },
   "cgpsc-sse": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep ownlang"
+   "t": "chhattisgarh*8 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep ownlang"
   },
   "apsc-cce": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "assam*5 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep"
   },
   "hssc-group-d": {
    "t": "haryana*2 maths reasoning english gk current",

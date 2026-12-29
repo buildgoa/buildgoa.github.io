@@ -2442,3 +2442,83 @@ jharkhand | Sohrai and Khovar, wall paintings made by women, got a GI tag in 202
 jharkhand | Which style of the Chhau dance belongs to Jharkhand? | Seraikela | Purulia | Mayurbhanj | Sambalpur | Its dancers wear masks. The Purulia style is from West Bengal and Mayurbhanj from Odisha.
 jharkhand | Sadri is another name for which language of Jharkhand? | Nagpuri | Khortha | Kurmali | Mundari | People of many tribes use it to speak to each other.
 jharkhand | Kurukh, the language of the Oraon people, belongs to which language family? | Dravidian | Indo-Aryan | Austroasiatic | Sino-Tibetan | Santhali, Mundari and Ho belong to the Austroasiatic family.
+chhattisgarh | Who was the first Chief Minister of Chhattisgarh? | Ajit Jogi | Raman Singh | Shyama Charan Shukla | Motilal Vora | He held office from 2000 to 2003.
+chhattisgarh | Which is the state animal of Chhattisgarh? | Wild buffalo | Tiger | Gaur | Swamp deer | A small number still live in the forests of Bastar and Gariaband.
+chhattisgarh | Which is the state bird of Chhattisgarh, known for copying the human voice? | Hill myna | Parrot | Koel | Peacock | It lives in the Kanger Valley National Park in Bastar.
+chhattisgarh | Which is the highest point of Chhattisgarh? | Gaurlata | Palamgarh | Mainpat | Chilphi | It is near Samri in Balrampur district.
+chhattisgarh | Along with Hindi, which language is an official language of Chhattisgarh? | Chhattisgarhi | Gondi | Halbi | Surgujia | It belongs to the Eastern Hindi group, like Awadhi and Bagheli.
+chhattisgarh | Which waterfall, shaped like a horseshoe, is called the “Niagara Falls of India”? | Chitrakote | Teerathgarh | Amritdhara | Tamda Ghumar | It is the widest waterfall in India, about 300 metres in the rains.
+chhattisgarh | The Indravati river, which flows past Jagdalpur, joins which river? | Godavari | Mahanadi | Narmada | Krishna | It rises in the Kalahandi area of Odisha.
+chhattisgarh | The Kutumsar limestone cave is in which national park? | Kanger Valley | Indravati | Guru Ghasidas | Kanha | The Teerathgarh Falls are in the same park, near Jagdalpur.
+chhattisgarh | Indravati, a national park and tiger reserve, is in which district? | Bijapur | Korba | Raigarh | Durg | It became a tiger reserve in 1983.
+chhattisgarh | The Mahanadi begins near Sihawa in which district? | Dhamtari | Korba | Surguja | Bastar | It flows on through Odisha to the Bay of Bengal.
+chhattisgarh | Which is the longest tributary of the Mahanadi? | Shivnath | Pairi | Jonk | Sondur | It is also written Seonath. The city of Durg is near it.
+chhattisgarh | The Hasdeo Bango dam, also named after Minimata, is in which district? | Korba | Dhamtari | Kanker | Raipur | Its water is also used by the power stations of the area.
+chhattisgarh | The Gangrel dam near Dhamtari is on which river? | Mahanadi | Shivnath | Hasdeo | Indravati | It is the longest dam in Chhattisgarh.
+chhattisgarh | Which town stands where the Mahanadi, Pairi and Sondur meet? | Rajim | Sirpur | Ratanpur | Dongargarh | The old Rajiv Lochan temple there is of Lord Vishnu. A large fair is held each year.
+chhattisgarh | Which place, once the capital of Dakshina Kosala, has the old brick temple called Lakshmana temple? | Sirpur | Rajim | Malhar | Bhoramdeo | It is on the Mahanadi in Mahasamund district.
+chhattisgarh | Which town near Bilaspur was the capital of a branch of the Kalachuri kings? | Ratanpur | Kawardha | Ambikapur | Kondagaon | It stayed a capital until the Marathas of Nagpur took the area in the 18th century.
+chhattisgarh | Which temple is called the “Khajuraho of Chhattisgarh”? | Bhoramdeo | Danteshwari | Mahamaya | Rajiv Lochan | It is near Kawardha in Kabirdham district.
+chhattisgarh | The Sitabenga cave, thought by some scholars to be a very old theatre, is in which district? | Surguja | Bastar | Raipur | Durg | The Jogimara cave next to it has very old paintings.
+chhattisgarh | Which hill station is called the “Shimla of Chhattisgarh”? | Mainpat | Chilphi | Keshkal | Dongargarh | Many Tibetan families live there.
+chhattisgarh | Which town of Bastar takes its name from the goddess Danteshwari? | Dantewada | Jagdalpur | Kondagaon | Narayanpur | Her temple there was built in the 14th century.
+chhattisgarh | For about how many days does the Bastar Dussehra go on? | 75 | 10 | 15 | 30 | It is held at Jagdalpur in honour of the goddess Danteshwari, and a large wooden chariot is pulled.
+chhattisgarh | Champaran in Chhattisgarh is honoured as the birthplace of which saint? | Vallabhacharya | Ramanuja | Madhvacharya | Nimbarka | He was the founder of the Pushti Marg of Krishna worship.
+chhattisgarh | Who started the Satnami movement in Chhattisgarh in the 19th century? | Guru Ghasidas | Kabir | Birsa Munda | Ravidas | He was born at Giraudpuri and taught that all people are equal.
+chhattisgarh | Veer Narayan Singh, a hero of 1857 who had shared out grain in a famine, was the zamindar of | Sonakhan | Bastar | Khairagarh | Sarguja | He was put to death at Raipur on 10 December 1857.
+chhattisgarh | Who was a leader of the Bastar rebellion of 1910, also called Bhumkal? | Gunda Dhur | Sidhu Murmu | Tantia Bhil | Komaram Bheem | The British never caught him.
+chhattisgarh | Pravir Chandra Bhanj Deo was the last ruler of which state? | Bastar | Raigarh | Khairagarh | Kanker | He was loved by the tribal people of the state and was killed in 1966.
+chhattisgarh | Who started the Hindi magazine “Chhattisgarh Mitra” from Pendra in 1900? | Madhavrao Sapre | Pandit Sundarlal Sharma | Mukutdhar Pandey | Ravishankar Shukla | It is seen as the start of Hindi journalism in the region.
+chhattisgarh | The Bhilai steel plant is the main maker in India of which product? | Railway rails | Aeroplane bodies | Ship engines | Car tyres | It gets its iron ore from the mines at Dalli Rajhara.
+chhattisgarh | The Bailadila hills in Dantewada district are mined for | iron ore | coal | bauxite | diamond | The ore there is of very high grade.
+chhattisgarh | Gevra and Kusmunda, two very large coal mines, are in which district? | Korba | Bijapur | Jashpur | Mahasamund | The coal goes to the big power stations close by.
+chhattisgarh | Which town of Chhattisgarh is best known for its Kosa silk? | Champa | Bhilai | Rajim | Dongargarh | Kosa is the local name of tussar, a wild silk.
+chhattisgarh | The singer Teejan Bai made which folk art of Chhattisgarh known across the world? | Pandavani | Raut Nacha | Panthi | Sua dance | It tells the stories of the Mahabharata in song. She got the Padma Vibhushan in 2019.
+chhattisgarh | “Charandas Chor”, a famous play with folk artists of Chhattisgarh, was made by | Habib Tanvir | Girish Karnad | Badal Sircar | Vijay Tendulkar | He founded the Naya Theatre in 1959.
+chhattisgarh | The Raut Nacha is danced in worship of which god? | Krishna | Shiva | Ganesha | Kartikeya | Cowherds dance it around Dev Uthani Ekadashi, soon after Diwali.
+chhattisgarh | Panthi is a folk dance mainly of which community? | Satnamis | Baigas | Halbas | Korwas | Its songs are about the life and teaching of Guru Ghasidas.
+chhattisgarh | The ghotul, a house where young people learn songs, dances and customs, belongs to the | Muria Gonds | Bhils | Santhals | Todas | It is found in the Bastar region.
+chhattisgarh | Where is Indira Kala Sangeet Vishwavidyalaya, a university of music and fine arts? | Khairagarh | Raigarh | Ambikapur | Dhamtari | It began in 1956 in the palace of the former rulers.
+chhattisgarh | Raja Chakradhar Singh of Raigarh is remembered for his work for which dance? | Kathak | Bharatanatyam | Odissi | Kathakali | The Raigarh style of this dance grew at his court.
+chhattisgarh | Nava Raipur, the planned new city near Raipur, has the added name of | Atal Nagar | Indira Nagar | Shastri Nagar | Nehru Nagar | It is named after Atal Bihari Vajpayee.
+chhattisgarh | The airport of Raipur is named after which thinker, who lived there for a time as a boy? | Swami Vivekananda | Sri Aurobindo | Dayananda Saraswati | Rabindranath Tagore | He was in Raipur between 1877 and 1879.
+assam | Dispur became the capital of Assam in 1973. Which city was the capital before it? | Shillong | Jorhat | Sivasagar | Tezpur | Shillong went to the new state of Meghalaya.
+assam | Which is the state bird of Assam? | White-winged duck | Great hornbill | Hill myna | Sarus crane | It is a rare bird of forest ponds. In Assam it is called Deo Hanh.
+assam | Kopou phool, the state flower of Assam, is a kind of | orchid | lotus | rose | lily | Girls wear it in their hair during Bihu. In English it is the foxtail orchid.
+assam | Who wrote “O Mur Apunar Desh”, the state song of Assam? | Lakshminath Bezbarua | Jyoti Prasad Agarwala | Bhupen Hazarika | Bishnu Prasad Rabha | It was first printed in 1909 in the magazine Bahi.
+assam | Kamarupa, the early kingdom of Assam, is linked with which name in the epics? | Pragjyotisha | Indraprastha | Panchala | Kosala | Its kings said that they came from Naraka of the old stories.
+assam | Which king of Kamarupa was an ally of Harshavardhana? | Bhaskaravarman | Pushyavarman | Shashanka | Sukapha | Both of them were against Shashanka of Gauda.
+assam | Who founded the Ahom kingdom in 1228? | Sukapha | Rudra Singha | Pratap Singha | Lachit Borphukan | He was a Tai prince who came over the Patkai hills.
+assam | What are the moidams of Charaideo, now a World Heritage Site? | Burial mounds of Ahom kings | Stone bridges over rivers | Forts of the Mughals | Old Buddhist monasteries | They are often compared to the pyramids of Egypt.
+assam | What were the Buranjis of Assam? | Written histories of the Ahom kingdom | Songs of the boatmen | Tax papers of the Company | Copper coins | They were first written in the Ahom language and later in Assamese too.
+assam | Rang Ghar near Sivasagar was built for the Ahom kings to | watch sports and shows | store weapons | pray to Shiva | teach soldiers | It is a two-storeyed building of the 18th century. Its roof is like an upturned boat.
+assam | Which old Ahom capital was at today’s Sivasagar? | Rangpur | Garhgaon | Hajo | Gohpur | The big tank there was dug in the time of queen Ambika in the 1730s.
+assam | By which treaty of 1826 did Assam pass to the British after a war with Burma? | Treaty of Yandabo | Treaty of Sugauli | Treaty of Bassein | Treaty of Amritsar | Burma also gave up Manipur and Arakan.
+assam | Why did the farmers of Phulaguri in Nagaon rise in 1861? | Against new taxes | Against the railway | For higher tea wages | Against the salt law | It was one of the first peasant risings in Assam.
+assam | At Patharughat in 1894 the police fired on farmers. It is in which district? | Darrang | Cachar | Dibrugarh | Dhubri | 28 January is kept there as a day to honour the farmers.
+assam | Which tea planter of Assam was hanged in 1858 for plotting against the British? | Maniram Dewan | Piyali Barua | Robert Bruce | Kushal Konwar | He was one of the first Indians to start tea gardens in Assam.
+assam | Kanaklata Barua was shot in 1942 while leading people to do what? | Hoist the national flag at a police station | Burn foreign cloth | Break the salt law | Stop a train | She was 17 years old. This was at Gohpur, in the Quit India Movement.
+assam | Who was the first Chief Minister of Assam after independence? | Gopinath Bordoloi | Bimala Prasad Chaliha | Bishnuram Medhi | Sarat Chandra Sinha | He received the Bharat Ratna in 1999, after his death.
+assam | Where was the saint Srimanta Sankardev born? | Bordowa | Barpeta | Hajo | Majuli | It is in Nagaon district. He taught devotion to one God, Krishna.
+assam | Who was the best known follower of Sankardev, and wrote the “Naam Ghosa”? | Madhavdev | Damodardev | Harideva | Gopaldev | He also wrote many of the songs called Borgeet.
+assam | The Kamakhya temple in Guwahati stands on which hill? | Nilachal | Chitrachal | Manikut | Mahabhairav | The Ambubachi Mela is held there every year in June.
+assam | The Umananda temple of Lord Shiva stands on a small island in which river? | Brahmaputra | Barak | Manas | Lohit | The island is near Guwahati and is also called Peacock Island.
+assam | The story of Usha and Aniruddha is linked with Agnigarh hill in which town? | Tezpur | Jorhat | Silchar | Goalpara | Usha was the daughter of king Bana.
+assam | Which Bihu marks the Assamese new year in April? | Rongali Bihu | Kongali Bihu | Bhogali Bihu | Kati Bihu | It is also called Bohag Bihu. Bhogali or Magh Bihu is the harvest feast of January.
+assam | Bagurumba, also called the butterfly dance, belongs to which people? | Bodo | Mising | Karbi | Tiwa | It is danced mostly by women, with flute and drum.
+assam | Which place is called the “Manchester of Assam” for its silk weaving? | Sualkuchi | Haflong | Digboi | Diphu | Muga and pat silk are woven there, on the bank of the Brahmaputra.
+assam | In 2016 Majuli became the first in India of its kind. The first what? | River island to be a district | Organic farm village | Floating market | Solar powered town | It is known for its satras, the Vaishnava monasteries.
+assam | Manas National Park is known for which tiny and very rare wild animal? | Pygmy hog | Mouse deer | Slender loris | Red panda | The park is a World Heritage Site next to Bhutan.
+assam | Which national park of Assam is known for its wild horses? | Dibru-Saikhowa | Nameri | Orang | Raimona | They come from army horses let loose after the Second World War.
+assam | The Hoollongapar sanctuary in Jorhat protects India’s only ape. Which is it? | Hoolock gibbon | Golden langur | Rhesus macaque | Lion-tailed macaque | It swings from tree to tree and is known for its loud calls.
+assam | Deepor Beel, a wetland on the Ramsar list, is near which city? | Guwahati | Tezpur | Silchar | Dibrugarh | “Beel” means a lake in Assamese.
+assam | Where is India’s oldest working oil refinery, started in 1901? | Digboi | Numaligarh | Bongaigaon | Noonmati | Oil was found there in the 19th century.
+assam | The Tocklai institute at Jorhat, founded in 1911, does research on | tea | silk | rubber | bamboo | It is the oldest tea research institute in the world.
+assam | Which is the only hill station of Assam? | Haflong | Diphu | Maibang | Bokakhat | It is in Dima Hasao district.
+assam | Jatinga village is known around the world for the strange deaths of | birds | fish | elephants | butterflies | It happens on dark, foggy nights after the rains.
+assam | Bogibeel, India’s longest rail and road bridge, crosses the Brahmaputra near which city? | Dibrugarh | Guwahati | Tezpur | Goalpara | It is 4.94 km long and was opened in 2018.
+assam | The Dhola-Sadiya bridge over the Lohit river is named after whom? | Bhupen Hazarika | Lachit Borphukan | Gopinath Bordoloi | Sankardev | The great singer was born at Sadiya and was given the Bharat Ratna in 2019.
+assam | The city of Silchar in southern Assam is on which river? | Barak | Brahmaputra | Subansiri | Dhansiri | It later flows into Bangladesh and joins the Meghna.
+assam | Who made “Joymoti”, the first Assamese film, in 1935? | Jyoti Prasad Agarwala | Bhabendra Nath Saikia | Jahnu Barua | Pramathesh Barua | It tells the story of an Ahom princess.
+assam | Who was the first Assamese writer to get the Jnanpith Award? | Birendra Kumar Bhattacharya | Indira Goswami | Lakshminath Bezbarua | Homen Borgohain | His novel “Mrityunjay” is about the freedom struggle of 1942.
+assam | Which is the oldest university in North-East India, started in 1948? | Gauhati University | Dibrugarh University | Tezpur University | Assam University | Cotton College in the same city is older, from 1901, but became a university much later.
