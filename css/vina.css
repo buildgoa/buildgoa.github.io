@@ -25,10 +25,10 @@ html.vp body>nav,html.vp body>header,html.vp body>section,html.vp body>footer,ht
 .vx-me{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:11px;background:none;color:#fbf6ea;font:600 15.5px Mukta,sans-serif;text-align:left;cursor:pointer}.vx-me:hover{background:rgba(255,255,255,.09)}.vx-me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vx-nav{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:4px;padding:6px 0 0;border-top:1px solid rgba(233,230,216,.16)}.vx-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;padding:0 4px;border-radius:11px;color:#c8d5cc;font-size:14px;line-height:1.2;text-decoration:none}.vx-nav a:hover{background:rgba(255,255,255,.09);color:#fbf6ea}
 .vx-veil{display:none}
-@media(min-width:900px){#vm.vx.vx-shut{grid-template-columns:0 minmax(0,1fr)}.vx-shut .vx-side{display:none}.vx:not(.vx-shut) .vx-bar [data-vxm],.vx:not(.vx-shut) .vx-bar #vmNew,.vx:not(.vx-shut) .vx-name{display:none}.vx:not(.vx-shut) .vx-bar{min-height:14px;padding:0}}
+@media(min-width:900px){#vm.vx.vx-shut{grid-template-columns:0 minmax(0,1fr)}.vx-shut .vx-side{display:none}.vx:not(.vx-shut) .vx-bar [data-vxm],.vx:not(.vx-shut) .vx-bar #vmNew,.vx:not(.vx-shut) .vx-name{display:none}.vx:not(.vx-shut) .vx-bar{min-height:14px;padding:0}.vx:not(.vx-shut) .vx-sh{position:absolute;top:12px;right:16px;z-index:3}}
 
 /* the chat */
-.vx-bar{flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 8px;color:var(--ink)}.vx-name{display:flex;align-items:center;gap:8px;font:400 21px Marcellus,serif}.vx-name svg{width:36px;height:36px}.vx-bar #vmNew{margin-left:auto}
+.vx-bar{flex:none;display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 8px;color:var(--ink)}.vx-name{display:flex;align-items:center;gap:8px;font:400 21px Marcellus,serif}.vx-name svg{width:36px;height:36px}.vx-bar #vmNew{margin-left:auto}.vx-sh{background:var(--gold,#d6ae5c);color:#13221c}.vx-sh:hover{background:#e3c179}.vx-sh svg{width:21px;height:21px}.vx-bar .vx-name+.vx-sh{margin-left:auto}
 @media(max-width:599px){.vx .vml{padding-top:6px!important}}
 .vx .vml{padding:10px max(16px,calc(50% - 380px)) 18px;gap:20px;scrollbar-width:thin}
 .vx .vmm{font-size:17px;line-height:1.65}

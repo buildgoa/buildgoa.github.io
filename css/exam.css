@@ -36,7 +36,7 @@ html:has(body.x){background:#f5f8f5;scroll-padding-top:120px}html:has(body.x)::b
 .x .btn{border-radius:12px;min-height:48px;padding:0 18px;font:600 16.5px Mukta,sans-serif;gap:8px;border:1.5px solid var(--vana)}#pr.xp .btn{border-radius:12px}
 .x a.btn:not(.gd):not(.ghost){color:#f1f5f1}.x a.btn.ghost{color:var(--ink)}.x a.xc{color:var(--ink)}.sub .share{display:none}.x .btn.gd{background:var(--gold);border-color:var(--gold);color:#10231c}.x .btn.gd:hover{background:#e3c179}
 .x footer{background:transparent;color:var(--mut);border-top:1px solid var(--line);margin-top:30px;padding:22px 0 26px;font-size:14.5px}.x footer a{color:var(--mut)}.x .fdv{color:var(--mut);font-size:18px}
-.x .share{margin:34px 0 0}.x .share .wa{border-radius:12px;background:transparent;border-color:var(--line);color:var(--ink)}
+.x .share{margin:34px 0 0;background:#e3ece5;border-color:#c5d5c9}.x .share .wa{color:#fff}.xsb[hidden]{display:none}.xh .xsh{background:var(--gold);color:#10231c;font-weight:600;margin-left:-6px}.xh .xsh+.xsb{margin-left:-6px}.xh .xsh:hover{background:#e3c179}@media(max-width:400px){.xh .w{gap:12px;padding:0 10px 0 14px}.xh .xb{gap:8px}.xh .xsb{min-width:42px;padding:0 10px}}
 /* hall ticket */
 .tk{position:relative;background:var(--vana);color:#eef4ef;border-radius:20px;padding:18px 18px 16px;margin:6px 0 16px;--cut:66%}
 .tk .tkn{font:600 19px/1.25 var(--dsp);margin:0;padding-right:70px;text-wrap:balance}.tk .tkp{margin:2px 0 0;color:#b9cbc1;font-size:15px}

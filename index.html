@@ -154,7 +154,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 @media(max-width:760px){.apost{width:84%}.ast .atease{-webkit-line-clamp:2}.ain{gap:5px;padding:0 6% 6%}.asv{font-size:15.5px;line-height:1.7}.atitle b{font-size:17.5px}}
 .archwin:not(.live) .actl,.archwin:not(.live) .akick2{visibility:hidden}
 
-.hero h1{font-size:clamp(30px,4.4vw,54px);line-height:1.12;margin:0 0 10px;color:#fbf6ea}.hero .eyebrow{font-size:19px;margin:0 0 8px}.hsub{margin:0 0 22px;color:#c9d6ce;font-size:17px}
+.hero h1{font-size:clamp(30px,4.4vw,54px);line-height:1.12;margin:0 0 10px;color:#fbf6ea}.hero .eyebrow{font-size:19px;margin:0 0 8px}.hsr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.hero .hsr .eyebrow{margin:0}.hsh{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--gold);color:#13221c;font:inherit;font-size:16px;font-weight:600;cursor:pointer}.hsh:hover{background:#e3c179}.hsh svg{width:20px;height:20px;flex:none}.hsband{background:#efe6cd;border-block:1px solid #dccb9c;padding:30px 0;color:#13221c}.hsband .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px}.hsband h2{margin:0 0 2px;font-size:25px;color:#13221c}.hsband p{margin:0;color:#44564d}.hsband .hsh{background:#0f2a22;color:#fff;min-height:52px;padding:0 28px}.hsband .hsh:hover{background:#1b4337}@media(max-width:1240px){.hsband .wrap{padding-inline:20px}}@media(max-width:600px){.hsband .hsh{width:100%}}.hsub{margin:0 0 22px;color:#c9d6ce;font-size:17px}
 .vbmore{margin:18px 0 0}.vbmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:4px}.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:660px;align-items:stretch}
 .door{border-radius:20px;padding:18px 18px 16px;position:relative;display:flex;flex-direction:column}.door h2{font-size:21px;line-height:1.2;margin:0 0 12px;letter-spacing:0}.door h2 a{color:inherit;text-decoration:none;display:block}
 .dex{background:#fbf6ea;color:#13221c;box-shadow:0 14px 34px -14px rgba(0,0,0,.5);z-index:3}.dlr{border:1.5px solid rgba(214,174,92,.55);color:#fbf6ea}
@@ -176,7 +176,7 @@ nav .links a{color:#d9e3dc;text-decoration:none;font-size:15px;padding:8px 0;whi
 <header class="hero band" id="top"><div class="wrap">
  <div>
   <a class="fchip" id="festChip" hidden></a>
-  <p class="eyebrow"><span class="dv" lang="sa">विद्यावन गुरुकुलम्</span></p>
+  <div class="hsr"><p class="eyebrow"><span class="dv" lang="sa">विद्यावन गुरुकुलम्</span></p><button type="button" class="hsh" data-vvs data-su="/?utm_source=share" data-st="Vidyavana: learn India’s knowledge and prepare for your exam, free. Mock tests, stories, Gita and panchang."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.3M8.4 13.3l7.2 4.3"/></svg>Share</button></div>
   <h1>Learn India’s knowledge. Prepare for your exam. Free.</h1>
   <p class="hsub">The gurukul, reimagined for the modern shishya</p>
   <div class="doors">
@@ -590,6 +590,7 @@ input,select{font:16px Mukta,sans-serif;width:100%;min-height:44px;padding:10px 
 .afoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
 </style>
 <div id="acct" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Account"><div class="sheetIn" id="acctIn"></div></div>
+<section class="hsband" id="hshare" aria-labelledby="hsT"><div class="wrap"><div><h2 id="hsT">Know someone who is studying?</h2><p>Send them Vidyavana. It is free.</p></div><button type="button" class="hsh" data-vvs data-su="/?utm_source=share" data-st="Vidyavana: learn India’s knowledge and prepare for your exam, free. Mock tests, stories, Gita and panchang."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.3M8.4 13.3l7.2 4.3"/></svg>Share Vidyavana</button></div></section>
 <footer class="band" style="padding-block:40px"><div class="wrap note"><p class="dv" style="font-size:24px;color:var(--gold);margin:0 0 6px">विद्यावन गुरुकुलम्</p><p style="margin:0 0 6px" class="flinks"><span id="fOrg" class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="about.html" style="color:var(--gold)">About us</a><i class="d"> · </i><a href="#app" data-getapp style="color:var(--gold)">Get the app</a><i class="d"> · </i><a href="privacy.html" style="color:var(--gold)">Privacy notice</a><i class="d"> · </i><a href="terms.html" style="color:var(--gold)">Terms of use</a><i class="d"> · </i><a href="refund.html" style="color:var(--gold)">Refunds</a><i class="d"> · </i><a href="contact.html" style="color:var(--gold)">Contact us</a><i class="d"> · </i><a href="library/" style="color:var(--gold)">Free library</a><i class="d"> · </i><a href="exams/" style="color:var(--gold)">Exam calendar</a><i class="d"> · </i><a href="practice/" style="color:var(--gold)">Exam practice</a><i class="d"> · </i><a href="institutions.html" style="color:var(--gold)">For schools and colleges</a><span id="fMail" class="fm"></span></p><p id="fLegal" style="margin:0 0 6px" hidden></p><p style="margin:0">Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.</p><p style="margin:8px 0 0;font-size:13px;opacity:.75">This site is protected by reCAPTCHA; the Google <a href="https://policies.google.com/privacy" style="color:inherit">Privacy Policy</a> and <a href="https://policies.google.com/terms" style="color:inherit">Terms of Service</a> apply.</p></div></footer>
 
 <style>
@@ -628,7 +629,7 @@ nav .links a{min-height:44px;display:inline-flex;align-items:center}
 .chip{min-height:44px}
 .cp{min-width:44px;min-height:44px;justify-content:center}
 footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
-.tag,.cliff,.motto .dv,.batch h4,.addk summary,.linkbtn{color:var(--safT)!important}
+.tag,.cliff,.motto .dv,.batch h4,.addk summary,.linkbtn{color:var(--safT)!important}.tag[style*="background"]{color:#fff!important}.tag[style*="#e3f1e8"]{color:#1f7a4a!important}
 @media(max-width:599px){
  /* fixed bottom toolbar on phones */
  .menub{display:none!important}
@@ -745,7 +746,8 @@ footer a{display:inline-block;padding:10px 8px;min-height:44px;line-height:24px}
 <script src="anim.js?v=9" defer></script>
 <script src="gita-data.js?v=5" defer></script>
 <script src="match.js?v=2" defer></script>
+<script src="js/share.js?v=2" defer></script>
 <script src="js/home.js?v=5" defer></script>
-<script src="app.js?v=136" defer></script>
+<script src="app.js?v=137" defer></script>
 </body>
 </html>
