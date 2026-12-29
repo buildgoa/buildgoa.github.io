@@ -711,7 +711,7 @@
      ]
     }
    ],
-   "note": "City slips are coming out date by date: reports say that the first ones came on 24 and 25 December. Your e-call letter comes 4 days before your own exam date.",
+   "note": "City slips and e-call letters are coming out date by date. Your e-call letter comes 4 days before your own exam date, so look at the website of your RRB every day.",
    "v": false,
    "ck": "2026-12-29"
   },
@@ -722,15 +722,20 @@
    "cat": "ssc",
    "for": "Class 10 pass candidates aged 18 to 23, for constable posts in BSF, CISF, CRPF, ITBP, SSB, SSF, NIA and Assam Rifles.",
    "url": "https://ssc.gov.in/",
-   "src": "SSC tentative calendar 2026-27",
+   "src": "SSC tentative calendar 2026-27, and the SSC notice board, read on 29 December 2026",
    "ev": [
     {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
      "k": "exam",
-     "t": "Exam (calendar plan)",
-     "m": "2027-01"
+     "t": "Exam",
+     "w": "Not announced yet"
     }
    ],
-   "note": "SSC's calendar planned the exam for January to March 2027, but the notice is running late: we found no report of it by 29 December. Watch ssc.gov.in.",
+   "note": "The SSC calendar planned the exam for January to March 2027, but the notification is late. The newest notices on the SSC website on 29 December did not have it. The exam will come some weeks after the form, so keep practising.",
    "v": false,
    "ck": "2026-12-29"
   },
@@ -2013,26 +2018,36 @@
   },
   {
    "id": "tnpsc-group-4",
-   "n": "TNPSC Group 4 (2027)",
+   "n": "TNPSC Group 4",
    "by": "Tamil Nadu Public Service Commission",
    "cat": "state",
    "st": "Tamil Nadu",
    "for": "People who have passed Class 10, for Village Administrative Officer, Junior Assistant, Typist and similar posts in Tamil Nadu.",
    "url": "https://www.tnpsc.gov.in/",
-   "src": "TNPSC Annual Planner 2027, published on 8 December 2026",
+   "src": "TNPSC Annual Planner 2027, and news reports of Notification 11/2026",
    "ev": [
     {
+     "k": "admit",
+     "t": "Hall ticket for 10 January",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam, 9.30 am to 12.30 pm",
+     "d": "2027-01-10"
+    },
+    {
      "k": "notice",
-     "t": "Notification",
+     "t": "Next notification",
      "d": "2027-09-22"
     },
     {
      "k": "exam",
-     "t": "Exam",
+     "t": "Next exam",
      "d": "2027-12-11"
     }
    ],
-   "note": "TNPSC calls this planner tentative, so the dates can move.",
+   "note": "The exam of 10 January 2027 is for 6,574 posts, and its form is closed. The hall ticket usually comes about 10 days before the exam. The September and December dates are from the planner for 2027, which TNPSC calls tentative.",
    "pat": {
     "h": "The paper",
     "r": [
@@ -2052,7 +2067,8 @@
     "x": "You need 40% in Part A for Part B to be marked.",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "ck": "2026-12-29"
   },
   {
    "id": "rpsc-ras",
@@ -2105,15 +2121,25 @@
    "st": "Karnataka",
    "for": "Graduates who cleared the prelims, for Karnataka Administrative Service and other Group A and B posts (319 posts).",
    "url": "https://kpsc.karnataka.gov.in/",
-   "src": "KPSC notice of 22 December 2026",
+   "src": "KPSC notice of 22 December 2026, and news reports of its mains notification of 28 December",
    "ev": [
+    {
+     "k": "notice",
+     "t": "Mains application form opens",
+     "d": "2026-12-30"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply for the mains",
+     "d": "2027-01-13"
+    },
     {
      "k": "exam",
      "t": "Mains begin",
      "d": "2027-02-18"
     }
    ],
-   "note": "KPSC has moved the start of the mains to 18 February. Some websites still show 12 February, the older date. The full timetable is not out yet.",
+   "note": "KPSC has moved the start of the mains to 18 February. Some websites still show 12 February, the older date. The timetable is now on the KPSC website. It is reported to begin with the Kannada and English papers and to end on 23 February.",
    "pat": {
     "h": "Prelims papers",
     "r": [
@@ -2132,7 +2158,8 @@
     "neg": "¼ of the marks for a wrong answer",
     "ok": false
    },
-   "v": true
+   "v": true,
+   "ck": "2026-12-29"
   },
   {
    "id": "gpsc-class-1-2",
@@ -3157,8 +3184,13 @@
    "cat": "entrance",
    "for": "Postgraduates, for assistant professor posts, research fellowships (JRF) and PhD admission.",
    "url": "https://ugcnet.nta.nic.in/",
-   "src": "No 2027 notice yet; the December 2026 exam ended on 21 December, as reported",
+   "src": "NTA notice of 27 December 2026, as reported by several news sites",
    "ev": [
+    {
+     "k": "notice",
+     "t": "Last day to question the December answer key",
+     "d": "2026-12-29"
+    },
     {
      "k": "result",
      "t": "Result of the December 2026 exam",
@@ -3172,7 +3204,7 @@
    ],
    "v": false,
    "chk": "⚠️ No official 2027 dates yet. June is our estimate from earlier years",
-   "ck": "2026-12-28",
+   "ck": "2026-12-29",
    "pat": {
     "h": "Both papers together (2026)",
     "r": [
@@ -3190,7 +3222,8 @@
     "t": "3 hours for both",
     "neg": "none, so answer every question",
     "ok": false
-   }
+   },
+   "note": "The first answer key of the December 2026 exam came on 27 December. You can question an answer till 11.50 pm on 29 December, for ₹200 a question. NTA is reported to give the money back if you are right."
   },
   {
    "id": "keam",
@@ -4241,16 +4274,16 @@
    "ev": [
     {
      "k": "result",
-     "t": "CBT-1 result",
-     "w": "Not announced yet"
+     "t": "Last date to download the CBT-1 score card",
+     "d": "2027-01-05"
     },
     {
      "k": "exam",
-     "t": "CBT-2",
-     "w": "Not announced yet"
+     "t": "CBT-2 (tentative)",
+     "d": "2027-01-19"
     }
    ],
-   "note": "CBT-1 is reported to have been held on 27 and 28 October 2026.",
+   "note": "CBT-1 was held on 27 and 28 October and 2 November 2026, and its result came from 21 December. The city slip for CBT-2 usually comes about 10 days before the test.",
    "pat": {
     "h": "CBT-2 paper",
     "r": [
@@ -5362,6 +5395,329 @@
     "Manipur PSC",
     "Imphal MPSC"
    ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "snap",
+   "n": "SNAP 2026 (Symbiosis MBA)",
+   "by": "Symbiosis International (Deemed University)",
+   "cat": "mba",
+   "for": "Graduates and final-year students, for MBA courses at the Symbiosis institutes such as SIBM and SCMHRD.",
+   "url": "https://www.snaptest.org/",
+   "src": "MBA admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result",
+     "d": "2027-01-12"
+    },
+    {
+     "k": "exam",
+     "t": "Next SNAP (expected)",
+     "m": "2027-12"
+    }
+   ],
+   "note": "The three tests of SNAP 2026 were on 13, 19 and 26 December. If you took more than one, your best score counts. After the result come a group exercise, an interview and a short writing test.",
+   "pat": {
+    "h": "SNAP 2026 paper",
+    "r": [
+     [
+      "General English",
+      10,
+      10
+     ],
+     [
+      "Analytical and Logical Reasoning",
+      20,
+      20
+     ],
+     [
+      "Maths, Data Interpretation and Data Sufficiency",
+      20,
+      20
+     ],
+     [
+      "Ethics, Morality and Values",
+      10,
+      10
+     ]
+    ],
+    "t": "60 minutes",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "The ethics part was new in 2026. Older papers had 15 English and 25 reasoning questions."
+   },
+   "aka": [
+    "Symbiosis National Aptitude Test",
+    "SIBM",
+    "SCMHRD"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "nmat",
+   "n": "NMAT 2026, January window (NMIMS and other colleges)",
+   "by": "Graduate Management Admission Council (GMAC)",
+   "cat": "mba",
+   "for": "Graduates and final-year students, for MBA courses at NMIMS, TAPMI, XIM and other colleges.",
+   "url": "https://www.mba.com/exams/nmat",
+   "src": "MBA admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Registration for the extra window opens",
+     "d": "2027-01-05"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to register for the extra window",
+     "d": "2027-01-10"
+    },
+    {
+     "k": "exam",
+     "t": "Extra test window",
+     "ds": [
+      "2027-01-13",
+      "2027-01-14",
+      "2027-01-15",
+      "2027-01-16",
+      "2027-01-17"
+     ]
+    }
+   ],
+   "note": "The main test window ran from 2 November to 20 December 2026. The January window is a second chance. Ask your college whether it takes a score from this window.",
+   "pat": {
+    "h": "NMAT paper",
+    "r": [
+     [
+      "Language Skills",
+      36,
+      120
+     ],
+     [
+      "Quantitative Skills",
+      36,
+      120
+     ],
+     [
+      "Logical Reasoning",
+      36,
+      120
+     ]
+    ],
+    "t": "2 hours: 28, 52 and 40 minutes for the three parts",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You choose the order of the three parts. Each part gives a score from 12 to 120."
+   },
+   "aka": [
+    "NMAT by GMAC",
+    "NMIMS entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ailet",
+   "n": "AILET 2028 (NLU Delhi)",
+   "by": "National Law University, Delhi",
+   "cat": "entrance",
+   "for": "Class 12 students, for the five-year law course at NLU Delhi. Law graduates take a separate paper for LL.M.",
+   "url": "https://nationallawuniversitydelhi.in/",
+   "src": "law admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "AILET 2028 notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-12"
+    }
+   ],
+   "note": "AILET 2027 was on 13 December 2026, and its result came on 17 December. The form for counselling closed on 28 December. Last time the forms opened in August and closed in November.",
+   "pat": {
+    "h": "Law course after Class 12",
+    "r": [
+     [
+      "English Language",
+      50,
+      50
+     ],
+     [
+      "Current Affairs and General Knowledge",
+      30,
+      30
+     ],
+     [
+      "Logical Reasoning",
+      70,
+      70
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "The paper is on an OMR sheet."
+   },
+   "aka": [
+    "All India Law Entrance Test",
+    "NLU Delhi entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "slat",
+   "n": "SLAT 2027 (Symbiosis Law)",
+   "by": "Symbiosis International (Deemed University)",
+   "cat": "entrance",
+   "for": "Class 12 students, for five-year law courses at the Symbiosis Law Schools in Pune, Noida, Hyderabad and Nagpur.",
+   "url": "https://www.slat-test.org/",
+   "src": "law admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result",
+     "d": "2027-01-12"
+    },
+    {
+     "k": "exam",
+     "t": "Next SLAT (expected)",
+     "m": "2027-12"
+    }
+   ],
+   "note": "The two tests were on 19 and 26 December 2026. If you took both, the better score counts. After the result each law school makes its own list for the interview. The final marks are 70% from SLAT and 30% from the interview.",
+   "pat": {
+    "h": "SLAT paper",
+    "r": [
+     [
+      "Logical Reasoning",
+      12,
+      12
+     ],
+     [
+      "Legal Reasoning",
+      12,
+      12
+     ],
+     [
+      "Analytical Reasoning",
+      12,
+      12
+     ],
+     [
+      "Reading Comprehension",
+      12,
+      12
+     ],
+     [
+      "General Knowledge",
+      12,
+      12
+     ]
+    ],
+    "t": "60 minutes",
+    "neg": "none, so answer every question",
+    "ok": false
+   },
+   "aka": [
+    "Symbiosis Law Admission Test",
+    "SLS Pune"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "tripura-tet",
+   "v": true,
+   "n": "T-TET 2026 (Tripura Teacher Eligibility Test)",
+   "by": "Teachers’ Recruitment Board, Tripura (TRBT)",
+   "cat": "teach",
+   "st": "Tripura",
+   "for": "People who want to teach in Tripura. Paper 1 is for Classes 1 to 5 and Paper 2 for Classes 6 to 8.",
+   "url": "https://trb.tripura.gov.in/",
+   "src": "TRBT website, read on 29 December 2026, and news reports of its notice of 24 December",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "New dates for the form and the test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The dates were called off on 24 December. So the forms did not open on 28 December, and the test will not be on 6 and 7 February 2027. The Board will give new dates. Do not pay anyone who offers to fill the form now.",
+   "pat": {
+    "h": "Each paper",
+    "r": [
+     [
+      "Multiple-choice questions",
+      150,
+      150
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false
+   },
+   "aka": [
+    "T-TET",
+    "TRBT",
+    "Tripura TET"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "rbi-assistant",
+   "n": "RBI Assistant 2027",
+   "by": "Reserve Bank of India",
+   "cat": "bank",
+   "for": "Graduates, for Assistant posts in the offices of the Reserve Bank.",
+   "url": "https://opportunities.rbi.org.in/",
+   "src": "banking exam news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Prelims",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last notification came on 16 February 2026. Coaching sites expect the next one in February or March 2027 and the prelims in April. These are guesses, not dates from the Bank. After the mains there is a test of the local language.",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Numerical Ability",
+      35,
+      35
+     ],
+     [
+      "Reasoning Ability",
+      35,
+      35
+     ]
+    ],
+    "t": "60 minutes, 20 for each part",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "Reserve Bank Assistant",
+    "RBI clerk"
+   ],
+   "v": false,
    "ck": "2026-12-29"
   }
  ]

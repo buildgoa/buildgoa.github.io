@@ -764,6 +764,32 @@
   "manipur-mcs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
    "g": "statebud gsdeep"
+  },
+  "snap": {
+   "t": "reasoning*4 catq maths*2 data*2 english*2 catv",
+   "g": "rest"
+  },
+  "nmat": {
+   "t": "reasoning*4 catq*2 maths*3 data english*2 catv readset",
+   "g": "rest"
+  },
+  "ailet": {
+   "t": "reasoning*5 english*3 readen gk*2 current*2 history polity",
+   "g": "rest"
+  },
+  "slat": {
+   "t": "readlaw*2 readlog reasoning*4 readen gk*2 polity current",
+   "g": "rest"
+  },
+  "tripura-tet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "rbi-assistant": {
+   "t": "maths reasoning english",
+   "k": "bank",
+   "g": "bankga later"
   }
  }
 }
