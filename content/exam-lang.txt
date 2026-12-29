@@ -5839,3 +5839,23 @@ You need 60% in the general category, and 55% for the reserved categories. Langu
 ⅓ of the marks of the question
 प्रश्न के अंकों का ⅓
 प्रश्नाच्या गुणांच्या ⅓
+
+Cannot find your exam?
+आपकी परीक्षा नहीं मिली?
+तुमची परीक्षा सापडली नाही?
+
+Dates can change, so always confirm on the official website before you apply or travel.
+तारीखें बदल सकती हैं, इसलिए आवेदन या यात्रा से पहले आधिकारिक वेबसाइट पर ज़रूर देखें।
+तारखा बदलू शकतात, म्हणून अर्ज करण्यापूर्वी किंवा प्रवासापूर्वी अधिकृत वेबसाइटवर नक्की पाहा.
+
+Request an exam
+परीक्षा का अनुरोध करें
+परीक्षेची मागणी करा
+
+Request it
+अनुरोध करें
+मागणी करा
+
+Request it. We add the most requested exams first.
+अनुरोध करें। जिनका अनुरोध सबसे ज़्यादा आता है, उन्हें हम पहले जोड़ते हैं।
+मागणी करा. ज्यांची मागणी सर्वांत जास्त, त्या परीक्षा आम्ही आधी जोडतो.

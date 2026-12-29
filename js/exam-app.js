@@ -14,7 +14,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
-  var IC = { go: '<path d="M9 5l7 7-7 7"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.8-2M4 12l1 1 1.8-2M4 18l1 1 1.8-2"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', book: '<path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2zM12 6.4v13.2"/>', back: '<path d="M4 9h10a5.5 5.5 0 0 1 0 11H8M4 9l4-4M4 9l4 4"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', pen: '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', news: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h6M7 12h10M7 15h10"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', tgt: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', home: '<path d="M3.5 10.5 12 3.8l8.5 6.7M5.8 9v10.7h12.4V9"/>' };
+  var IC = { go: '<path d="M9 5l7 7-7 7"/>', list: '<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.8-2M4 12l1 1 1.8-2M4 18l1 1 1.8-2"/>', clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', book: '<path d="M12 6.4C9.8 4.9 6.8 4.6 3.5 5.2v13.2c3.3-.6 6.3-.3 8.5 1.2 2.2-1.5 5.2-1.8 8.5-1.2V5.2c-3.3-.6-6.3-.3-8.5 1.2zM12 6.4v13.2"/>', back: '<path d="M4 9h10a5.5 5.5 0 0 1 0 11H8M4 9l4-4M4 9l4 4"/>', cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', pen: '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', news: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7 9h6M7 12h10M7 15h10"/>', play: '<path d="M8 5.5v13l10.5-6.5z"/>', tgt: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', find: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', plus: '<circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/>', home: '<path d="M3.5 10.5 12 3.8l8.5 6.7M5.8 9v10.7h12.4V9"/>' };
   function ic(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || IC.go) + '</svg>'; }
   var GO = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true">' + IC.go + '</svg>';
   function two(n) { var m = /^(.*) \(([^()]+)\)$/.exec(n); return m ? [m[1], m[2]] : [n, '']; } // “GTET January 2027 (Goa Teacher Eligibility Test)”: the short name and the long one
@@ -61,6 +61,81 @@
       if (s.t.indexOf(w.join(' ')) === 0) pt += 6; if (s[0] === 'exam') pt += 1.5; return { s: s, p: pt / w.length };
     }).filter(Boolean).sort(function (a, b) { return b.p - a.p; }).slice(0, 14).map(function (z) { return z.s; });
   }
+
+  /* ---------- "Request this exam": for an exam we do not have ----------
+     One tap sends its name to our server; state, language and a note are optional. vv2-wish keeps on this phone what was asked, so nobody asks twice.
+     "Tell me when it is ready" adds the word w-<key>-<language> to this phone's exam alerts (vv2-exams, the same list as js/exams.js). */
+  var SRV = 'https://vidya.vidyavana.workers.dev/', W3 = {
+    no: ['We do not have “{}” yet', '“{}” अभी हमारे पास नहीं है', '“{}” अजून आमच्याकडे नाही'], none: ['None of these?', 'इनमें से कोई नहीं?', 'यांपैकी नाही?'], sub: ['Request it with one tap. We add the most requested exams first.', 'एक टैप में अनुरोध करें। जिनका अनुरोध सबसे ज़्यादा आता है, उन्हें हम पहले जोड़ते हैं।', 'एका टॅपमध्ये मागणी करा. ज्यांची मागणी सर्वांत जास्त, त्या परीक्षा आम्ही आधी जोडतो.'],
+    btn: ['Request “{}”', '“{}” का अनुरोध करें', '“{}” ची मागणी करा'], more: ['Add details (optional)', 'और जानकारी दें (वैकल्पिक)', 'आणखी माहिती द्या (ऐच्छिक)'], st: ['State', 'राज्य', 'राज्य'], lg: ['Language you want to study in', 'किस भाषा में पढ़ना चाहते हैं', 'कोणत्या भाषेत अभ्यास करायचा आहे'], any: ['Not chosen', 'नहीं चुना', 'निवडले नाही'], nt: ['Anything else', 'कुछ और', 'आणखी काही'], nph: ['Post, class, subject or exam date', 'पद, कक्षा, विषय या परीक्षा की तारीख', 'पद, इयत्ता, विषय किंवा परीक्षेची तारीख'], priv: ['Please do not write your name or phone number.', 'कृपया अपना नाम या फ़ोन नंबर न लिखें।', 'कृपया तुमचे नाव किंवा फोन नंबर लिहू नका.'],
+    wait: ['Sending…', 'भेज रहे हैं…', 'पाठवत आहे…'], ok: ['Request sent: {}', 'अनुरोध भेजा गया: {}', 'मागणी पाठवली: {}'], ok2: ['Thank you. We add the most requested exams first.', 'धन्यवाद। जिनका अनुरोध सबसे ज़्यादा आता है, उन्हें हम पहले जोड़ते हैं।', 'धन्यवाद. ज्यांची मागणी सर्वांत जास्त, त्या परीक्षा आम्ही आधी जोडतो.'],
+    bell: ['Tell me when it is ready', 'तैयार होने पर मुझे बताएँ', 'तयार झाल्यावर मला कळवा'], on: ['Your phone will get an alert when it is ready.', 'तैयार होने पर आपके फ़ोन पर सूचना आएगी।', 'तयार झाल्यावर तुमच्या फोनवर सूचना येईल.'], off: ['Turn the alert off', 'सूचना बंद करें', 'सूचना बंद करा'], ios: ['On iPhone, alerts work after you add Vidyavana to your Home Screen.', 'iPhone पर सूचना तब आती है जब आप विद्यावन को होम स्क्रीन पर जोड़ लें।', 'iPhone वर सूचना मिळण्यासाठी विद्यावन होम स्क्रीनवर जोडा.'], perm: ['Allow notifications for this site in your browser, then tap again.', 'ब्राउज़र में इस साइट की सूचनाएँ चालू करें, फिर दोबारा टैप करें।', 'ब्राउझरमध्ये या साइटच्या सूचना सुरू करा, मग पुन्हा टॅप करा.'],
+    have: ['Good news, it is here now.', 'अच्छी ख़बर, यह परीक्षा अब यहाँ है।', 'आनंदाची बातमी, ही परीक्षा आता इथे आहे.'], open: ['Open it', 'खोलें', 'उघडा'], bad: ['Write only the exam’s name, such as NID or Coast Guard.', 'केवल परीक्षा का नाम लिखें, जैसे NID या Coast Guard।', 'फक्त परीक्षेचे नाव लिहा, जसे NID किंवा Coast Guard.'], many: ['That is enough requests for today. Please come back tomorrow.', 'आज के लिए इतने अनुरोध काफ़ी हैं। कृपया कल फिर आएँ।', 'आजसाठी इतक्या मागण्या पुरेशा आहेत. कृपया उद्या पुन्हा या.'], net: ['Could not send. Check your connection and tap again.', 'भेज नहीं पाए। अपना कनेक्शन देखें और फिर टैप करें।', 'पाठवता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा टॅप करा.'],
+    mean: ['Did you mean one of these?', 'क्या आप इनमें से कोई खोज रहे थे?', 'तुम्ही यांपैकी काही शोधत होता का?'], got: ['We already have these', 'ये हमारे पास पहले से हैं', 'या आमच्याकडे आधीच आहेत'], miss: ['Exam not here? Request it', 'परीक्षा यहाँ नहीं है? अनुरोध करें', 'परीक्षा इथे नाही? मागणी करा'], ttl: ['Which exam do you need?', 'आपको कौन-सी परीक्षा चाहिए?', 'तुम्हाला कोणती परीक्षा हवी आहे?'], tph: ['Name of the exam', 'परीक्षा का नाम', 'परीक्षेचे नाव'], help: ['Write the name of any exam in India. We will show you if we already have it.', 'भारत की किसी भी परीक्षा का नाम लिखें। अगर वह हमारे पास है, तो हम दिखा देंगे।', 'भारतातील कोणत्याही परीक्षेचे नाव लिहा. ती आमच्याकडे असेल तर आम्ही दाखवू.'] };
+  function w3(k, q) { return W3[k][LI].replace('{}', function () { return esc(q); }); }
+  function wkey(q) { return norm(q).replace(/(^| )(exams?|examinations?|tests?|entrance|20\d\d|परीक्षा|एग्ज़ाम|एग्जाम)(?= |$)/g, ' ').replace(/ /g, ''); }
+  function wday() { return new Date(NOW).toISOString().slice(0, 10); }
+  function exOnly(IX) { return { s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }; }
+  function exAdd(s) { return s[4].split('/')[2]; }
+  function dice(a, b) { if (a === b) return 1; if (a.length < 2 || b.length < 2) return 0; var m = {}, i, n = 0; for (i = 0; i < a.length - 1; i++) { var g = a.substr(i, 2); m[g] = (m[g] || 0) + 1; } for (i = 0; i < b.length - 1; i++) { var h = b.substr(i, 2); if (m[h] > 0) { m[h]--; n++; } } return 2 * n / (a.length + b.length - 2); }
+  function alike(IX, q) { // exams with nearly the same name, for a spelling mistake
+    var k = wkey(q); if (k.length < 3) return [];
+    return exOnly(IX).s.map(function (s) { var id = exAdd(s), nm = wkey(two(s[1])[0]); return { s: s, p: Math.max(dice(k, nm), dice(k, id.replace(/-/g, ''))) }; }).filter(function (z) { return z.p >= .62; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 3).map(function (z) { return z.s; });
+  }
+  function exRows(l, pick) { return '<ul class="xr">' + l.map(function (s) { return pick ? '<li><button type="button" data-ex="' + exAdd(s) + '">' + ic('cal') + '<span><b>' + esc(s[1]) + '</b></span>' + GO + '</button></li>' : row(url(s[4]), 'cal', esc(s[1]), ''); }).join('') + '</ul>'; }
+  function askIn(q, had) { // the inside of one request card
+    var w = get('vv2-wish', {})[wkey(q)], push = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window, hs = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone, ap = /iPhone|iPad|iPod/.test(navigator.userAgent) && !hs, h;
+    if (w && w.have) return '<h2>' + w3('have') + '</h2><a class="btn gd" href="' + EXB + esc(w.have) + '/">' + w3('open') + '</a>';
+    if (w) {
+      h = '<h2 tabindex="-1">' + w3('ok', w.q) + '</h2><p>' + (w.bell ? w3('on') : w3('ok2')) + '</p>';
+      if (ap) h += '<p class="note">' + w3('ios') + '</p>'; else if (push) h += '<button type="button" class="btn' + (w.bell ? ' ghost' : ' gd') + '" data-bell>' + w3(w.bell ? 'off' : 'bell') + '</button>';
+      return h + '<p class="note xmsg" role="status"></p>';
+    }
+    var UT = { 'Puducherry': ['Puducherry', 'पुदुच्चेरी', 'पुदुच्चेरी'], 'Ladakh': ['Ladakh', 'लद्दाख़', 'लडाख'], 'Chandigarh': ['Chandigarh', 'चंडीगढ़', 'चंदीगड'], 'Andaman and Nicobar Islands': ['Andaman and Nicobar Islands', 'अंडमान और निकोबार', 'अंदमान आणि निकोबार'], 'Lakshadweep': ['Lakshadweep', 'लक्षद्वीप', 'लक्षद्वीप'], 'Dadra and Nagar Haveli and Daman and Diu': ['Dadra and Nagar Haveli and Daman and Diu', 'दादरा और नगर हवेली और दमन और दीव', 'दादरा आणि नगर हवेली आणि दमण आणि दीव'] }, dn = null;
+    try { dn = new Intl.DisplayNames([LI ? LANG : 'en'], { type: 'language' }); } catch (e) {}
+    var st = Object.keys(IXD.st || {}).concat(Object.keys(UT)).sort(), LN = { en: 'English', hi: 'Hindi', mr: 'Marathi', as: 'Assamese', bn: 'Bengali', gu: 'Gujarati', kn: 'Kannada', kok: 'Konkani', ml: 'Malayalam', mni: 'Manipuri', ne: 'Nepali', or: 'Odia', pa: 'Punjabi', ta: 'Tamil', te: 'Telugu', ur: 'Urdu' }, opt = function (v, n) { return '<option value="' + v + '">' + esc(n) + '</option>'; };
+    return '<h2>' + (had ? w3('none') : w3('no', q)) + '</h2><p>' + w3('sub') + '</p><details><summary>' + w3('more') + '</summary><label>' + w3('st') + '<select data-w="st">' + opt('', W3.any[LI]) + st.map(function (n) { return opt(n, UT[n] ? UT[n][LI] : _(n)); }).join('') + '</select></label><label>' + w3('lg') + '<select data-w="l">' + opt('', W3.any[LI]) + Object.keys(LN).map(function (c) { return opt(c, dn ? dn.of(c) : LN[c]); }).join('') + '</select></label><label>' + w3('nt') + '<input data-w="note" maxlength="160" autocomplete="off" placeholder="' + w3('nph') + '"></label><p class="note">' + w3('priv') + '</p></details><button type="button" class="btn gd" data-wish>' + w3('btn', q) + '</button><p class="note xmsg" role="status"></p>';
+  }
+  function askBox(q, had) { return '<div class="xask" data-q="' + esc(q) + '">' + askIn(q, had) + '</div>'; }
+  function okName(q) { return q.length <= 60 && wkey(q).length > 1 && /\p{L}\p{M}*\p{L}/u.test(wkey(q)) && !/@|https?:|www\./i.test(q) && !/\d{5}/.test(q.replace(/[\s-]/g, '')); }
+  function notFound(IX, q, pick) { var l = alike(IX, q); return (l.length ? '<h2 class="xh2">' + w3('mean') + '</h2>' + exRows(l, pick) : '') + askBox(q, l.length); } // no result at all
+  function missRow(q) { return '<p class="xmiss"><button type="button" data-askn="' + esc(q) + '">' + w3('miss') + '</button></p>'; } // results, but perhaps not the right one
+  function b64k(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function post(p, o) { return fetch(SRV + p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }); }
+  async function bell(word, on) { // the same steps as js/exams.js
+    var l = get('vv2-exams', []).filter(function (z) { return z !== word; }), pr = get('vv2-push', {}); if (on) { l.push(word); if (l.length > 20) l.shift(); }
+    if (!navigator.serviceWorker.controller) { try { await navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
+    if (on && Notification.permission !== 'granted' && await Notification.requestPermission() !== 'granted') throw new Error('perm');
+    var reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (on && !sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64k((await (await fetch(SRV + 'push/key')).json()).key) });
+    if (sub && !(await post('push/sub', { endpoint: sub.endpoint, vrat: !!pr.vrat, riddle: !!pr.riddle, fest: !!pr.fest, exams: l })).ok) throw new Error('save');
+    put('vv2-exams', l);
+  }
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest && e.target.closest('[data-wish],[data-bell],[data-askn]'); if (!b) return; if (b.dataset.askn !== undefined) { openAsk(b.dataset.askn); return; }
+    var box = b.closest('.xask'), q = box.dataset.q, k = wkey(q), say = $('.xmsg', box), all = get('vv2-wish', {}), v = {};
+    if (b.hasAttribute('data-bell')) {
+      var on = !all[k].bell; b.disabled = true;
+      try { await bell('w-' + all[k].k + '-' + (LI ? LANG[0] : 'e'), on); all[k].bell = on ? 1 : 0; put('vv2-wish', all); if (on) post('wish', { q: q, bell: 1 }).catch(function () {}); box.innerHTML = askIn(q); } catch (x) { b.disabled = false; say.textContent = W3[x && x.message === 'perm' ? 'perm' : 'net'][LI]; } return;
+    }
+    if (!okName(q)) { say.textContent = W3.bad[LI]; return; }
+    if (Object.keys(all).filter(function (z) { return all[z].at === wday(); }).length >= 5) { say.textContent = W3.many[LI]; return; }
+    $$('[data-w]', box).forEach(function (i) { if (i.value.trim()) v[i.dataset.w] = i.value.trim(); }); b.disabled = true; say.textContent = W3.wait[LI];
+    try { var r = await post('wish', Object.assign({ q: q }, v)), j = await r.json(); if (!r.ok) { b.disabled = false; say.textContent = W3[j.error === 'name' ? 'bad' : j.error === 'many' ? 'many' : 'net'][LI]; return; }
+      all = get('vv2-wish', {}); all[k] = { q: q, k: j.k, at: wday() }; if (j.have) all[k].have = j.have; put('vv2-wish', all); box.innerHTML = askIn(q); var hh = $('h2', box); if (hh.tabIndex === -1) hh.focus({ preventScroll: true }); } catch (x) { b.disabled = false; say.textContent = W3.net[LI]; }
+  });
+  var adl; function openAsk(q0) {
+    if (dlg && dlg.open) dlg.close();
+    if (!adl) {
+      adl = document.createElement('dialog'); adl.className = 'xd'; adl.setAttribute('aria-label', W3.ttl[LI]);
+      adl.innerHTML = '<form><b class="xdt">' + w3('ttl') + '</b><button type="button" class="cl">' + t('close') + '</button></form><div class="res"><label class="xf">' + ic('pen') + '<input type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" maxlength="60" placeholder="' + w3('tph') + '" aria-label="' + w3('tph') + '"></label><div class="xout" aria-live="polite"></div></div>'; document.body.appendChild(adl);
+      var inp = $('input', adl), out = $('.xout', adl);
+      adl._p = function () { var q = inp.value.trim(); if (wkey(q).length < 2) { out.innerHTML = '<p>' + w3('help') + '</p>'; return; } index().then(function (IX) { if (inp.value.trim() !== q) return; var l = search(exOnly(IX), q).slice(0, 4); if (!l.length) l = alike(IX, q); out.innerHTML = (l.length ? '<h2>' + w3('got') + '</h2>' + exRows(l) : '') + askBox(q, l.length); }).catch(function () { out.innerHTML = askBox(q); }); };
+      inp.addEventListener('input', adl._p); $('form', adl).addEventListener('submit', function (e) { e.preventDefault(); }); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } }); $('.cl', adl).onclick = function () { adl.close(); }; adl.addEventListener('click', function (e) { if (e.target === adl) adl.close(); });
+    }
+    $('input', adl).value = (q0 || '').slice(0, 60); adl._p(); adl.showModal(); if (!q0) $('input', adl).focus();
+  }
+
   var ICK = { exam: 'cal', topic: 'pen', mock: 'clock', notes: 'book', page: 'go' }, dlg;
   function url(u) { if (!LI) return u; if (/^\/exams\//.test(u)) return u.replace('/exams/', EXB); var m = /^\/practice\/([^#/]+)\//.exec(u); return m && LI === 2 && (IXD.nm || []).indexOf(m[1]) >= 0 ? u : u.replace('/practice/', PRAC); }
   function openSearch() {
@@ -71,7 +146,7 @@
       var paint = function () {
         at = -1; var q = inp.value.trim();
         if (!q) { var l = get('vv2-recent', []); res.innerHTML = (l.length ? '<h2>' + t('rec') + '</h2><ul class="xr">' + l.map(function (z) { return row(z.u, ICK[z.k] || 'go', esc(z.t), t(T[z.k] ? z.k : 'page')); }).join('') + '</ul>' : '') + '<h2>' + t('goto_') + '</h2><ul class="xr" id="xgo"></ul>'; index().then(function (IX) { var g = $('#xgo', res); if (g) g.innerHTML = IX.s.filter(function (s) { return s[6]; }).map(function (s) { return row(url(s[4]), s[6], esc(s[1 + LI] || s[1])); }).join(''); }).catch(function () {}); return; }
-        index().then(function (IX) { if (inp.value.trim() !== q) return; var l = search(IX, q); res.innerHTML = l.length ? '<ul class="xr">' + l.map(function (s) { return row(url(s[4]), ICK[s[0]], esc(s[1 + LI] || s[1]), t(s[0])); }).join('') + '</ul>' : '<p class="none">' + esc(t('none')).replace('{}', esc(q)) + '</p><p><a class="btn" href="/vina-ai/">' + t('ask') + '</a></p>'; }).catch(function () { res.innerHTML = '<p class="none">' + _('Search needs internet the first time. Check your connection and try again.') + '</p>'; });
+        index().then(function (IX) { if (inp.value.trim() !== q) return; var l = search(IX, q); res.innerHTML = l.length ? '<ul class="xr">' + l.map(function (s) { return row(url(s[4]), ICK[s[0]], esc(s[1 + LI] || s[1]), t(s[0])); }).join('') + '</ul>' + (wkey(q).length > 1 ? missRow(q) : '') : (okName(q) ? notFound(IX, q) : '<p class="none">' + esc(t('none')).replace('{}', function () { return esc(q); }) + '</p>') + '<p class="xmiss"><a href="/vina-ai/">' + t('ask') + '</a></p>'; }).catch(function () { res.innerHTML = '<p class="none">' + _('Search needs internet the first time. Check your connection and try again.') + '</p>'; });
       };
       inp.addEventListener('input', paint); $('.cl', dlg).onclick = function () { dlg.close(); }; dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); var a = e.target.closest && e.target.closest('a'); if (a && a.pathname === location.pathname) dlg.close(); });
       dlg.addEventListener('keydown', function (e) { var A = $$('.xr a', res); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!A.length) return; at = (at + (e.key === 'ArrowDown' ? 1 : -1) + A.length) % A.length; A.forEach(function (a, i) { a.setAttribute('aria-selected', i === at); }); A[at].scrollIntoView({ block: 'nearest' }); } });
@@ -81,7 +156,7 @@
     $('input', dlg).value = ''; dlg._p(); dlg.showModal(); $('input', dlg).focus();
   }
   $$('[data-search]').forEach(function (b) { b.onclick = openSearch; });
-  var FH = function () { var m = /^#find(?:=(.*))?$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); openSearch(); if (m[1]) { var i = $('input', dlg); try { i.value = decodeURIComponent(m[1]); } catch (e) {} i.dispatchEvent(new Event('input')); } }; FH(); addEventListener('hashchange', FH); // the home page sends a typed exam name here
+  var FH = function () { var m = /^#find(?:=(.*))?$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); openSearch(); if (m[1]) { var i = $('input', dlg); try { i.value = decodeURIComponent(m[1]); } catch (e) {} i.dispatchEvent(new Event('input')); } }; var AH = function () { if (location.hash !== '#request') return; history.replaceState(null, '', location.pathname); openAsk(''); }; FH(); AH(); addEventListener('hashchange', AH); addEventListener('hashchange', FH); // the home page sends a typed exam name here
   document.addEventListener('keydown', function (e) { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && !(dlg && dlg.open)) { e.preventDefault(); openSearch(); } });
 
   /* ---------- which button of the bar is on ---------- */
@@ -120,7 +195,7 @@
     h += '<h2>' + _('For this exam') + '</h2><ul class="xr">' + (x.k || []).filter(function (m, i) { return !x.pp || i >= x.pp.length || x.pp[i] === (P.plan && x.pp.indexOf(P.plan.pa) >= 0 ? P.plan.pa : x.pp[0]); }).map(function (m) { return row(PRAC + '#mock=' + m[0], 'clock', esc(_(m[1])), esc(_(m[2]))); }).join('') + row(EXB + x.i + '/#practise', 'book', x.p ? _('Topics and notes') : _('Practice'), '') + row(EXB + x.i + '/#dates', 'cal', _('Dates, pattern and reminders'), '') + row(PRAC + '#report', 'chart', _('My report'), _('Strong and weak topics, mock scores')) + '</ul></div>';
     home.innerHTML = h; $('[data-chg]', home).onclick = function () { document.documentElement.classList.remove('has-exam'); scrollTo(0, 0); var i = $('#xpick'); if (i) i.focus({ preventScroll: true }); };
   }
-  function pickList(IX, q) { var w = norm(q), l = search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q); return l.length ? '<ul class="xr">' + l.map(function (s) { return '<li><button type="button" data-ex="' + s[4].split('/')[2] + '">' + ic('cal') + '<span><b>' + esc(s[1]) + '</b></span>' + GO + '</button></li>'; }).join('') + '</ul>' : w ? '<p>' + _('We do not have “{n}” yet.').replace('{n}', function () { return esc(q); }) + ' <a href="/contact.html">' + _('Ask us to add it') + '</a> <a href="' + PRAC + '">' + _('Just start practising') + '</a></p>' : ''; }
+  function pickList(IX, q) { var w = norm(q), l = search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q); return l.length ? '<ul class="xr">' + l.map(function (s) { return '<li><button type="button" data-ex="' + s[4].split('/')[2] + '">' + ic('cal') + '<span><b>' + esc(s[1]) + '</b></span>' + GO + '</button></li>'; }).join('') + '</ul>' + missRow(q) : w ? notFound(IX, q, 1) : ''; }
   if (home) index().then(function (IX) {
     paintHome(IX); addEventListener('pageshow', function (e) { if (e.persisted) paintHome(IX); });
     var inp = $('#xpick'), out = $('#xpickres'); inp.addEventListener('input', function () { out.innerHTML = pickList(IX, inp.value); $('.fams').hidden = !!inp.value.trim(); });
@@ -147,7 +222,7 @@
       l.map(function (x) { return { x: x, n: next(x) }; }).sort(function (a, b) { return (a.n ? a.n.d : '9') < (b.n ? b.n.d : '9') ? -1 : 1; }).forEach(function (z) { var over = !z.n && z.x.e.length && z.x.e.every(function (e) { return e[2] && e[2].length; }), g = z.n ? (left(z.n.d) < 8 ? _('In the next 7 days') : MON[+z.n.d.slice(5, 7) - 1] + ' ' + z.n.d.slice(0, 4)) : over ? OV : _('Date not announced yet'); if (!G[g]) { G[g] = []; O.push(g); } G[g].push(z); });
       O.sort(function (a, b) { return (a === OV) - (b === OV); });
       sb.hidden = !!(cat || q.value.trim());
-      all.innerHTML = O.map(function (g) { return '<h2>' + g + '</h2>' + (G[g][0].n ? dates(G[g]) : '<ul class="xr">' + G[g].map(function (z) { var e = z.x.e.filter(function (e) { return e[3]; })[0]; return row(EXB + z.x.i + '/', 'cal', esc(two(z.x.n)[0]), (two(z.x.n)[1] ? esc(_(two(z.x.n)[1])) + '<br>' : '') + (e ? _('Expected in {n}', MON[+e[3].slice(5, 7) - 1] + ' ' + e[3].slice(0, 4)) : esc(_(z.x.s || IX.c[z.x.c])))); }).join('') + '</ul>'); }).join('') || '<p>' + _('No exam matches. Try another word.') + ' <a href="/contact.html">' + _('Ask us to add it') + '</a></p>';
+      all.innerHTML = O.map(function (g) { return '<h2>' + g + '</h2>' + (G[g][0].n ? dates(G[g]) : '<ul class="xr">' + G[g].map(function (z) { var e = z.x.e.filter(function (e) { return e[3]; })[0]; return row(EXB + z.x.i + '/', 'cal', esc(two(z.x.n)[0]), (two(z.x.n)[1] ? esc(_(two(z.x.n)[1])) + '<br>' : '') + (e ? _('Expected in {n}', MON[+e[3].slice(5, 7) - 1] + ' ' + e[3].slice(0, 4)) : esc(_(z.x.s || IX.c[z.x.c])))); }).join('') + '</ul>'); }).join('') || '<p>' + _('No exam matches. Try another word.') + '</p>'; if (q.value.trim() && ids) { if (!ids.length) all.innerHTML = notFound(IX, q.value.trim()); else all.innerHTML += missRow(q.value.trim()); }
     };
     q.addEventListener('input', draw); $$('.xchips button').forEach(function (b) { b.onclick = function () { cat = b.dataset.c; $$('.xchips button').forEach(function (z) { z.setAttribute('aria-pressed', z === b); }); draw(); }; }); draw();
   }).catch(function () {});
