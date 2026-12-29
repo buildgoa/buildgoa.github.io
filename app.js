@@ -308,6 +308,7 @@ tabsEl.onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
 function route(){const h=location.hash.slice(1);
  if(h==='katha'||h.startsWith('katha-')){kpOpen(h.slice(6),false);return}
  if(!kp.hidden)kpClose();
+ if(h==='visitors'){vdOpen();return}if(!vdE.hidden)vdClose(true);
  if(h==='gita'){gHome();return}
  if(h.startsWith('gita-')){gOpen(h.slice(5));return}
  if(!gt.hidden)gClose(true);
@@ -583,7 +584,7 @@ async function useStore(d,u){
   db.collection('progress').onSnapshot(s=>{progMap={};docsOf(s).forEach(([id,v])=>{progMap[v.uid||id]=v})},()=>{});
  }else if(!guru)acS.textContent='You can see your own result here. The full class is visible to the Acharya only.';
  if(prog.kula&&curTab==='pariksha'&&!/^#(pariksha|direct)$/.test(location.hash))curTab='aaj';
- draw();drawSubs();show(curTab);drawDesk();orderHome();ciDrawAll();
+ draw();drawSubs();show(curTab);drawDesk();vdStart();orderHome();ciDrawAll();
  if(me&&rdId&&!rd.hidden&&libCache[rdId]&&partOf(rdId)>1)renderReader(libCache[rdId]);
  if(me&&!kp.hidden&&kpBody.querySelector('.kgate'))kpOpen(kpCur,false);
  drawGitaCard();if(me&&!gt.hidden&&gtCh>1&&gtBody.querySelector('.wallbox'))gOpen(gtCh);
@@ -598,7 +599,7 @@ async function connect(){
   else{if(ac)ac.hidden=false;if(acL)acL.hidden=false}
   if(cl&&!cl.admin&&guru){document.getElementById('acHead').textContent='Guru desk: your batches';if(acL)acL.textContent='Guru desk';document.getElementById('acNote').textContent='Students in the batches you teach appear here. Tap a student to see their progress and send feedback. Below, schedule live classes and add video lessons.'}
   else{document.getElementById('acNote').textContent='Everyone who finishes the path finder appears here, sorted into a kula and a batch. Tap a student to see their progress and send feedback; set a guru and class link for each batch; schedule live classes, add video lessons and manage gurus below. Only Acharya accounts can see this page.';document.getElementById('sampleBtn').hidden=false}
-  if(!cl){acS.textContent=local0;return}
+  if(!cl){acS.textContent=local0;vdBarDraw();if(location.hash==='#visitors'&&window.VV_ACCOUNT&&VV_ACCOUNT.open)VV_ACCOUNT.open();return}
   if(cl.learner){prof={name:cl.learner.name,grp:cl.learner.grp,std:cl.learner.std||'',board:cl.learner.board||''};store.set('vv2-prof',prof);if(!st.name)render()}
   return useStore(cl.db,cl.user);
  }
@@ -643,15 +644,29 @@ function gurLive(){if(!cloudMode)return '';const b=myBatch();if(!b)return '';
 function bOpts(list,sel){return list.map(b=>`<option value="${b}"${b===sel?' selected':''}>${esc(bName(b))}</option>`).join('')}
 
 /* ---- Acharya desk: Interest (anonymous day totals from stats/) ---- */
-let intDays=7,intDocs=null,intUnsub=null,intErr='';
+let intDays=7,intDocs=null,intUnsub=null,intErr='',intAgain=null,intAt=0;
 const INT_SUB=['veda','sanskrit','jyotisha','ganita','ayurveda','yoga','dhanurveda','artha','dharma','itihasa','darshana','kavya','sangeeta','natya','vastu','vrikshayurveda','rasashastra','chitrakala','pakashastra','nauka'];
 function intListen(){if(intUnsub||!db)return;const x=new Date(Date.now()+5.5*3600e3-31*864e5),from=x.toISOString().slice(0,10);
  // older counts are in Firestore stats/, newer ones on Vina's server: both are added together
- let fsRows=[],wkRows=[];const join=()=>{intDocs=fsRows.concat(wkRows);intErr='';if(deskOpen==='int')drawDesk(1)};
- (async()=>{const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;try{const A=window.VV_ACCOUNT,tk=A&&A.token?await A.token():null;if(!tk)return;
+ let fsRows=[],wkRows=[];const join=()=>{intDocs=fsRows.concat(wkRows);intErr='';vdDraw()};
+ intAgain=async()=>{const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;try{const A=window.VV_ACCOUNT,tk=A&&A.token?await A.token():null;if(!tk)return;
   const r=await fetch(U.replace(/\/+$/,'')+'/stats',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({from})});
-  if(r.ok){wkRows=((await r.json()).rows||[]);join()}}catch(e){}})();
- try{intUnsub=db.collection('stats').where('d','>=',from).onSnapshot(rows=>{fsRows=rows.map(r=>r.data());join()},e=>{if(wkRows.length){join();return}intErr='The counts could not be read. Check that the latest database rules are published.';if(deskOpen==='int')drawDesk(1)})}catch(e){intErr='The counts could not be read.'}}
+  if(r.ok){wkRows=((await r.json()).rows||[]);intAt=Date.now();join()}}catch(e){}};intAgain();
+ try{intUnsub=db.collection('stats').where('d','>=',from).onSnapshot(rows=>{fsRows=rows.map(r=>r.data());join()},e=>{if(wkRows.length){join();return}intErr='The counts could not be read. Check that the latest database rules are published.';vdDraw()})}catch(e){intErr='The counts could not be read.'}}
+/* ---- Acharya desk: exams people asked for (kept on Vina's server, worker route /wishes) ---- */
+let wishL=null,wishM=[],wishX=[],wishAll=0,wishOn=0,wishErr='';
+async function wishGet(o){const U=((window.VV_CONFIG||{}).ai||{}).url,A=window.VV_ACCOUNT;try{const tk=A&&A.token?await A.token():null;if(!U||!tk)throw 0;
+ const r=await fetch(U.replace(/\/+$/,'')+'/wishes',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify(o||{})});if(r.status===400||r.status===404){wishErr='Exam requests will show here once they are switched on.';vdDraw();return}if(!r.ok)throw 0;const j=await r.json();wishL=j.rows||[];wishM=j.more||[];wishErr='';
+ if(!wishX.length)try{wishX=(await (await fetch('/data/exams.json')).json()).map(x=>[x.id,x.n]).sort((a,b)=>a[1]<b[1]?-1:1)}catch(e){}}catch(e){wishErr='The exam requests could not be read just now.'}
+ vdDraw()}
+function wishBox(){if(!wishOn){wishOn=1;wishGet()}
+ let h='';if(wishErr)return h+`<p class="note">${wishErr}</p>`;if(!wishL)return h+'<p class="note">Loading…</p>';
+ const top=(k,f)=>{const c={};wishM.forEach(m=>{if(m.k===k&&m[f])c[m[f]]=(c[m[f]]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,4).map(x=>{let n=x;if(f==='l')try{n=new Intl.DisplayNames(['en'],{type:'language'}).of(x)}catch(e){}return esc(n)+' '+c[x]}).join(', ')};
+ const L=wishL.filter(r=>wishAll||!r.done),left=wishL.filter(r=>!r.done).length;
+ h+=L.length?`<div class="wsl">${L.slice(0,60).map(r=>{const s=top(r.k,'st'),l=top(r.k,'l'),nt=wishM.filter(m=>m.k===r.k&&m.note).slice(0,12);return `<div class="wsr"><b>${esc(r.q)}</b> <span>${r.n} ${r.n===1?'request':'requests'}${r.b?`, ${r.b} want an alert`:''}</span>${s?`<div class="note">State: ${s}</div>`:''}${l?`<div class="note">Language: ${l}</div>`:''}${nt.length?`<details><summary>${nt.length} ${nt.length===1?'note':'notes'}</summary><ul>${nt.map(m=>`<li>${esc(m.note)}</li>`).join('')}</ul></details>`:''}
+ ${r.done?`<p class="note">${r.done==='-'?'Hidden':'Added: '+esc((wishX.find(x=>x[0]===r.done)||[0,r.done])[1])+(r.told?', alerts sent':', alerts go out this evening after 6 PM')} <button class="ghost" data-wo="${r.k}">Undo</button></p>`:`<p class="wsa"><select data-ws="${r.k}" aria-label="Exam now on the site"><option value="">Added as…</option>${wishX.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</select><button class="ghost" data-wh="${r.k}">Hide</button></p>`}</div>`}).join('')}</div>`:'<p class="note">No open requests yet.</p>';
+ if(wishL.length>left)h+=`<button class="ghost" data-wa>${wishAll?'Show only open requests':'Show added and hidden ones too'}</button>`;
+ return h+'<p class="note">Most requested first. When an exam goes live under the same name, it is marked by itself in the evening. If the name is different, choose the exam in “Added as”. People who asked for an alert then get one.</p>'}
 function deskInt(){intListen();
  if(intErr)return `<p class="note">${esc(intErr)}</p>`;if(!intDocs)return '<p class="note">Loading the counts…</p>';
  const cut=new Date(Date.now()+5.5*3600e3-(intDays-1)*864e5).toISOString().slice(0,10),T={},D={};
@@ -666,7 +681,7 @@ function deskInt(){intListen();
  const C=[['Today',0,0,'day'],['Yesterday',1,1,'day'],['This week',0,wd,'wk'],['This month',0,mdy,'mo']],row=(t,f)=>`<tr><th>${t}</th>${C.map(c=>`<td>${f(c)}</td>`).join('')}</tr>`,ppl=a=>c=>`<b>${sm(a+'-'+c[3],c[1],c[2])}</b>`,all=k=>c=>sm(k,c[1],c[2]),mk=c=>Object.keys(P).reduce((s,x)=>{const [d,k]=x.split(' ');return /^mock-/.test(k)&&d>=dd(c[2])&&d<=dd(c[1])?s+P[x]:s},0);
  h=`<h4 class="dsub">How many people</h4><div class="iscroll"><table class="itab"><thead><tr><th></th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${row('Whole website',ppl('pp'))}${row('First time here',all('pp-new'))}${row('Came back',all('pp-back'))}</tbody></table></div>
  <h4 class="dsub">Exam section</h4><div class="iscroll"><table class="itab"><thead><tr><th></th>${C.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${row('Students',ppl('ex'))}${row('First time here',all('ex-new'))}${row('Came back',all('ex-back'))}${row('Questions answered',all('ex-ans'))}${row('Mock tests started',mk)}${row('Mock tests finished',all('ex-mdone'))}${row('Chose their exam',all('plan-start'))}${row('Friends challenged',all('vs-send'))}${row('Started saving progress',all('save-on'))}</tbody></table></div>
- <p class="note">One phone or browser counts as one person. “Came back” counts a person once for each later day. People counting began on 28 December 2026. Your own visits are not counted once you have opened this desk on that phone.</p>`+h}
+ <p class="note">One phone or browser counts as one person. “Came back” counts a person once for each later day. People counting began on 28 December 2026. Your own visits are not counted once you have signed in on that phone.</p>`+h}
  if(!V&&!Object.keys(T).length)return h+'<p class="note">No visits counted yet for this period. Counting starts once the new database rules are published, and visits by you and your gurus are not counted.</p>';
  h+=`<div class="istat"><div><b>${V}</b><span>visits</span></div><div><b>${n('visit-new')}</b><span>first-time visitors</span></div><div><b>${av(n('mins'),V)}</b><span>active minutes per visit</span></div><div><b>${pc(n('stay-10'),V)}</b><span>stayed 10+ minutes</span></div></div>
  <h4 class="dsub">Visits per day</h4><div class="idays">${days.map(d=>`<span title="${d}: ${D[d]||0} visits"><i style="height:${Math.round((D[d]||0)/dmax*100)}%"></i><small>${+d.slice(8)}</small></span>`).join('')}</div>
@@ -684,14 +699,48 @@ function deskInt(){intListen();
  <h4 class="dsub">From visit to student</h4><table class="itab"><tbody>${[['Visits','visit'],['Path finder started','pf-start'],['Path finder finished','pf-finish'],['Direct enrollment started','enroll-start'],['Direct enrollment finished','enroll-finish'],['Sign-in opened','signin-open']].map(([t,k])=>`<tr><th>${t}</th><td>${n(k)}</td><td>${bar(n(k),V)}</td></tr>`).join('')}</tbody></table>
  <h4 class="dsub">Where visitors come from</h4><table class="itab"><tbody>${['google','whatsapp','facebook','instagram','youtube','other','direct'].map(k=>[k,n('src-'+k)]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><th>${k==='direct'?'Typed the address or a saved link':k==='other'?'Other websites':k[0].toUpperCase()+k.slice(1)}</th><td>${v}</td><td>${pc(v,V)}</td></tr>`).join('')}</tbody></table>
  <p class="note">Anonymous day totals only: no names, no device IDs and no cookies, as the DPDP Act requires for children. Visits by you and your gurus are not counted.</p>`;
- if(isAdmin)h+=ciAdmin();
  return h}
+/* ---- Visitors: the Acharya's own page (#visitors), with a bar on top of the home page. Plain sentences first, every table under "All numbers". ---- */
+const vdE=document.getElementById('vd'),vdB=document.getElementById('vdBody'),vdBar=document.getElementById('vdBar');let vdP='t',vdBack='',vdName={},vdF={};
+const vdIst=()=>new Date(Date.now()+5.5*3600e3),vdDay=i=>new Date(vdIst()-i*864e5).toISOString().slice(0,10),vdNice=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'long',timeZone:'UTC'});
+function vdSum(){const D={};(intDocs||[]).forEach(r=>{if(r&&r.d)(D[r.d]=D[r.d]||{})[r.k]=((D[r.d]||{})[r.k]||0)+(r.n||0)});return D}
+function vdBarDraw(){if(!vdBar)return;const on=cloudMode&&isAdmin&&!/vina-ai/.test(location.pathname);vdBar.hidden=!on;const l=document.getElementById('vdNav');if(l)l.hidden=!on;try{if(on)localStorage.setItem('vv2-vdbar','1');else localStorage.removeItem('vv2-vdbar')}catch(e){}if(!on)return;
+ const D=vdSum()[vdDay(0)]||{},w=(wishL||[]).filter(r=>!r.done).length;
+ vdBar.innerHTML=`<span><b>${intDocs?`${D['pp-day']||0} ${D['pp-day']===1?'person':'people'} today`:'Your visitors'}</b><small>${intDocs?`${D['ex-day']||0} for exams${w?`, ${w} exam ${w===1?'request':'requests'}`:''}`:'Tap to see who came'}</small></span><i>Open</i>`}
+function vdStart(){if(!(cloudMode&&isAdmin)){vdBarDraw();return}intListen();if(!wishOn){wishOn=1;wishGet()}vdBarDraw();if(location.hash==='#visitors')vdOpen()}
+function vdOpen(){if(!(cloudMode&&isAdmin))return;
+ if(vdE.hidden){lastFocus=document.activeElement;vdE.hidden=false;document.body.style.overflow='hidden';if(intAgain&&Date.now()-intAt>6e4){intAgain();wishGet()}
+  if(!vdName.ok)fetch('/data/exam-index.json').then(r=>r.json()).then(j=>{j.s.forEach(s=>{if(s[0]==='mock')vdName[s[4].split('=')[1]]=s[1].replace(/ mock test$/,'')});vdName.ok=1;vdDraw()}).catch(()=>{})}
+ vdDraw();vdE.scrollTop=0;document.getElementById('vdClose').focus({preventScroll:true})}
+function vdClose(silent){if(vdE.hidden)return;vdE.hidden=true;document.body.style.overflow='';if(!silent){try{history.replaceState(null,'','#top')}catch(e){}tbSync()}if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+document.getElementById('vdClose').onclick=()=>vdClose();addEventListener('keydown',e=>{if(e.key==='Escape'&&!vdE.hidden)vdClose()});if(vdBar){vdBar.onclick=()=>go('visitors');try{if(localStorage.getItem('vv2-vdbar')&&!/vina-ai/.test(location.pathname)){vdBar.innerHTML='<span><b>Your visitors</b><small>Getting today’s numbers…</small></span><i>Open</i>';vdBar.hidden=false}}catch(e){}}
+function vdDraw(){vdBarDraw();if(vdE.hidden)return;if(vdB.contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;
+ const D=vdSum(),wd=(vdIst().getUTCDay()+6)%7,md=+vdDay(0).slice(8)-1,R={t:[0,0,'day'],y:[1,1,'day'],w:[0,wd,'wk'],m:[0,md,'mo']}[vdP],T={};
+ for(let i=R[0];i<=R[1];i++){const x=D[vdDay(i)]||{};Object.keys(x).forEach(k=>T[k]=(T[k]||0)+x[k])}
+ const n=k=>T[k]||0,N=v=>v.toLocaleString('en-IN'),pl=(v,a,b)=>v===1?a:b,ppl=n('pp-'+R[2]),ex=n('ex-'+R[2]),V=n('visit'),yes=(D[vdDay(1)]||{})['pp-day']||0;
+ let best=null;Object.keys(D).forEach(d=>{const v=D[d]['pp-day']||0;if(v&&(!best||v>best[1]))best=[d,v]});
+ const mocks=Object.keys(T).filter(k=>/^mock-/.test(k)).map(k=>[k.slice(5),T[k]]).sort((a,b)=>b[1]-a[1]),mk=mocks.reduce((a,x)=>a+x[1],0),subs=INT_SUB.map(s=>[S[s].n,n('sub-'+s)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),src=[['google','Google search'],['whatsapp','WhatsApp'],['facebook','Facebook'],['instagram','Instagram'],['youtube','YouTube'],['other','Other websites'],['direct','Typed the address or used a saved link']].map(x=>[x[1],n('src-'+x[0])]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),chap=subs.reduce((a,x)=>a+x[1],0);
+ const say=vdP==='t'?(ppl>yes&&yes?`More than yesterday already. Yesterday was ${N(yes)}.`:yes?`Yesterday, the full day was ${N(yes)}. Today is not over yet.`:'Today is not over yet.'):vdP==='y'?'The full day.':vdP==='w'?'From Monday until now.':`From ${vdNice(vdDay(md))} until now.${vdDay(md)<'2026-12-28'?' Counting people began on 28 December 2026.':''}`;
+ const line=(v,a,b)=>`<li><b>${N(v)}</b><span>${a}${b?`<small>${b}</small>`:''}</span></li>`,rank=(l,u)=>{const m=l.length?l[0][1]:1;return `<ol class="vdr">${l.slice(0,5).map(x=>`<li><span>${esc(x[0])}</span><i style="width:${Math.max(4,Math.round(x[1]/m*100))}%"></i><b>${N(x[1])}</b></li>`).join('')}</ol>`};
+ const fold=(id,t,b)=>`<details data-f="${id}"${vdF[id]?' open':''}><summary>${t}</summary><div>${b}</div></details>`,op=(wishL||[]).filter(r=>!r.done).length,days=[...Array(14)].map((_,i)=>vdDay(13-i)),dm=Math.max(1,...days.map(d=>(D[d]||{}).visit||0));
+ let h=`<div class="vdp" role="group" aria-label="Show">${[['t','Today'],['y','Yesterday'],['w','This week'],['m','This month']].map(([k,t])=>`<button type="button" data-p="${k}" aria-pressed="${vdP===k}">${t}</button>`).join('')}</div>`;
+ if(!intDocs)h+=`<p class="vdn">${intErr?esc(intErr):'Loading the numbers…'}</p>`;
+ else{h+=`<div class="vdbig"><b>${N(ppl)}</b><span>${pl(ppl,'person','people')} opened Vidyavana</span></div><p class="vdn">${say}${best&&best[1]>1?` <strong>Best day so far: ${vdNice(best[0])}, ${N(best[1])} people.</strong>`:''}</p>
+ <ul class="vdl">${line(n('pp-new'),'came for the first time')}${line(n('pp-back'),'came back again','They liked it enough to return.')}${line(ex,`used the exam section`)}${line(n('ex-ans'),`exam ${pl(n('ex-ans'),'question','questions')} answered`)}${line(mk,`mock ${pl(mk,'test','tests')} started`,`${N(n('ex-mdone'))} finished`)}${line(chap,`gurukul ${pl(chap,'lesson','lessons')} opened`)}${line(V?Math.round(n('mins')/V):0,`${pl(V?Math.round(n('mins')/V):0,'minute','minutes')} spent in one visit, on average`)}</ul>`;
+  if(mocks.length)h+=`<h3>Mock tests they chose</h3>${rank(mocks.map(x=>[vdName[x[0]]||x[0],x[1]]))}`;if(subs.length)h+=`<h3>Gurukul subjects they opened</h3>${rank(subs)}`;if(src.length)h+=`<h3>How they found us</h3>${rank(src)}`;}
+ h+=`<h3>Exams people asked for${op?` <em>${op}</em>`:''}</h3>${wishBox()}`;
+ if(intDocs)h+=`<h3>Visits in the last 14 days</h3><p class="vdn">One person can visit more than once.</p><div class="vdg">${days.map(d=>{const v=(D[d]||{}).visit||0;return `<span><b>${v||''}</b><i style="height:${Math.round(v/dm*100)}%"></i><small>${+d.slice(8)}</small></span>`}).join('')}</div>`;
+ h+=`<div class="vdf">${fold('w','What do these words mean?',`<dl><dt>Person</dt><dd>One phone or computer browser. If someone uses a phone and a computer, they count as two.</dd><dt>Visit</dt><dd>Each time someone opens the website. One person can make many visits.</dd><dt>Came for the first time</dt><dd>That phone had never opened Vidyavana before.</dd><dt>Came back again</dt><dd>That phone had opened Vidyavana on an earlier day. When this number grows, people like what we make.</dd><dt>Exam section</dt><dd>Vidyavana Exams: dates, practice and mock tests.</dd><dt>Not counted</dt><dd>You and your gurus are not counted, on any phone where you have signed in. No names are saved, so we only know how many came, not who.</dd></dl>`)}${fold('c','Live class requests',ciAdmin())}${intDocs?fold('a','All numbers, for a closer look',deskInt()):''}</div><button type="button" class="ghost vdre" data-re>Refresh the numbers</button>`;
+ vdB.innerHTML=h;vdB.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{vdP=b.dataset.p;vdDraw();const z=vdB.querySelector(`[data-p="${vdP}"]`);if(z)z.focus({preventScroll:true})});vdB.querySelectorAll('details[data-f]').forEach(d=>d.ontoggle=()=>{vdF[d.dataset.f]=d.open});
+ vdB.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{intDays=+b.dataset.id;vdDraw()});
+ vdB.querySelector('[data-re]').onclick=e=>{e.target.disabled=true;e.target.textContent='Refreshing…';Promise.all([intAgain&&intAgain(),wishGet()]).then(()=>vdDraw())};
+ vdB.querySelectorAll('[data-ws]').forEach(b=>b.onchange=()=>{if(b.value){b.disabled=true;b.blur();wishGet({k:b.dataset.ws,done:b.value})}});vdB.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wh,done:'-'})});vdB.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wo,done:''})});vdB.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{wishAll=!wishAll;vdDraw()});ciAdminWire(vdB)}
 function drawDesk(force){const el=document.getElementById('desk');if(!el)return;if(!cloudMode||!(isAdmin||guru)){el.innerHTML='';return}
- const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons'],['shl','Shlokas'+(isAdmin&&shlAll.some(d=>d.status!=='approved')?' ('+shlAll.filter(d=>d.status!=='approved').length+')':'')]].concat(isAdmin?[['gur','Gurus'],['int','Visitors']]:[]);
+ const tb=teachB(),tabs=[['cls','Live classes'],['vid','Video lessons'],['shl','Shlokas'+(isAdmin&&shlAll.some(d=>d.status!=='approved')?' ('+shlAll.filter(d=>d.status!=='approved').length+')':'')]].concat(isAdmin?[['gur','Gurus']]:[]);
  const af=document.activeElement;if(!force&&af&&af.closest&&af.closest('#desk form')&&(af.value||'').length)return;
  if(!force&&deskOpen==='shl'&&(recSt.rec||recSt.blob||[...el.querySelectorAll('#shF input[type=text],#shF input:not([type]),#shF textarea')].some(x=>x.value.trim())))return;
- let h=`<h3>${isAdmin?'Teaching desk':'Your teaching desk'}</h3><div class="chips">${tabs.map(([k,t])=>`<button class="ghost${deskOpen===k?' on':''}" data-dt="${k}">${t}</button>`).join('')}</div>`;
- if(!tb.length&&deskOpen!=='gur'&&deskOpen!=='int')h+='<p class="note">No batches are assigned to you yet. Ask the Acharya to add them.</p>';
+ let h=`<h3>${isAdmin?'Teaching desk':'Your teaching desk'}</h3><div class="chips">${tabs.map(([k,t])=>`<button class="ghost${deskOpen===k?' on':''}" data-dt="${k}">${t}</button>`).join('')}${isAdmin?'<a class="btn ghost" href="#visitors">Visitors</a>':''}</div>`;
+ if(!tb.length&&deskOpen!=='gur')h+='<p class="note">No batches are assigned to you yet. Ask the Acharya to add them.</p>';
  else if(deskOpen==='cls'){const t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   const mine=upcoming(classes.filter(c=>canTeach(c.batch)));
   h+=`<form id="lcF" class="dform"><label for="lcB">Batch</label><select id="lcB">${bOpts(tb)}</select>
@@ -713,7 +762,6 @@ function drawDesk(force){const el=document.getElementById('desk');if(!el)return;
   <p class="frow"><button>Add video</button><span class="note" id="vdMsg" role="status"></span></p></form>
   <h4 class="dsub">Your videos</h4>${ml.length?`<div class="vgrid">${ml.map(v=>vidCard(v,1)).join('')}</div>`:'<p class="note">No videos yet.</p>'}`}
  else if(deskOpen==='shl')h+=deskShl(tb);
- else if(deskOpen==='int'&&isAdmin)h+=deskInt();
  else if(deskOpen==='gur'&&isAdmin){const g=editG||{};
   h+=`<form id="gF" class="dform"><p class="note" style="margin-top:0">Add a guru by the Google email they will sign in with. They see only the batches you tick, and can teach and post videos there.</p>
   <label for="gN">Guru’s name</label><input id="gN" maxlength="60" required value="${esc(g.name||'')}">
@@ -723,10 +771,10 @@ function drawDesk(force){const el=document.getElementById('desk');if(!el)return;
   <label class="chk"><input type="checkbox" id="gV" required${g.email?' checked':''}> I have checked this guru’s identity and background, and they have agreed to Vidyavana’s child-safety rules.</label>
   <p class="frow"><button>${g.email?'Save changes':'Add guru'}</button>${g.email?'<button type="button" class="ghost" id="gC">Cancel</button>':''}<span class="note" id="gMsg" role="status"></span></p></form>
   <h4 class="dsub">Gurus</h4>${gurus.length?gurus.map(x=>`<div class="cls"><div><b>${esc(x.name)}</b><span class="note">${esc(x.email)} · ${(x.batches||[]).length} batch${(x.batches||[]).length===1?'':'es'}${x.active===false?' · paused':''}</span></div><span><button class="ghost sm" data-ge="${esc(x.email)}">Edit</button> <button class="ghost sm" data-gx="${esc(x.email)}">Remove</button></span></div>`).join(''):'<p class="note">No gurus added yet. You are the Acharya and can teach every batch.</p>'}`}
- el.innerHTML=h;const fm=el.querySelector('#lcMsg,#vdMsg,#gMsg,#shMsg');if(fm&&deskFlash)fm.textContent=deskFlash;wireDesk(el);ciAdminWire(el)}
+ el.innerHTML=h;const fm=el.querySelector('#lcMsg,#vdMsg,#gMsg,#shMsg');if(fm&&deskFlash)fm.textContent=deskFlash;wireDesk(el)}
 function twoTap(b,fn){b.onclick=()=>{if(b.dataset.sure){fn();return}b.dataset.sure=1;const t=b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=t}},4000)}}
 function wireDesk(el){
- el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{intDays=+b.dataset.id;drawDesk(1)});
+ el.querySelectorAll('[data-ws]').forEach(b=>b.onchange=()=>{if(b.value){b.disabled=true;wishGet({k:b.dataset.ws,done:b.value})}});el.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wh,done:'-'})});el.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wo,done:''})});el.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{wishAll=!wishAll;drawDesk(1)});
  el.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{if(recSt.rec)recStop();recClear();deskOpen=b.dataset.dt;editG=null;deskFlash='';drawDesk(1)});
  wireVids(el);if(deskOpen==='shl')wireShl(el);
  el.querySelectorAll('[data-xc]').forEach(b=>twoTap(b,async()=>{try{await db.collection('classes').doc(b.dataset.xc).del()}catch(e){b.textContent='Could not cancel'}}));
@@ -2269,7 +2317,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=137;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=138;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
