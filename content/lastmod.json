@@ -36,7 +36,7 @@
 "2026-12-29"
 ],
 "exams/apsc-cce/": [
-"5275715b7d03",
+"721384a3b9e8",
 "2026-12-29"
 ],
 "exams/assam-tet/": [
@@ -68,7 +68,7 @@
 "2026-12-29"
 ],
 "exams/cgpsc-sse/": [
-"7e77c1afd57d",
+"1abda0bebf1e",
 "2026-12-29"
 ],
 "exams/clat/": [
@@ -148,7 +148,7 @@
 "2026-12-29"
 ],
 "exams/hi/apsc-cce/": [
-"5db15d4d8b4a",
+"7846e4f95470",
 "2026-12-29"
 ],
 "exams/hi/assam-tet/": [
@@ -180,7 +180,7 @@
 "2026-12-29"
 ],
 "exams/hi/cgpsc-sse/": [
-"c3f2b17b7a90",
+"4c4e1370f2f0",
 "2026-12-29"
 ],
 "exams/hi/clat/": [
@@ -236,11 +236,11 @@
 "2026-12-29"
 ],
 "exams/hi/hpsc-hcs/": [
-"85a6fbf37dbd",
+"5a475982ec4f",
 "2026-12-29"
 ],
 "exams/hi/hssc-group-d/": [
-"e088a952253c",
+"d77fb9a8f2b9",
 "2026-12-29"
 ],
 "exams/hi/htet/": [
@@ -276,7 +276,7 @@
 "2026-12-28"
 ],
 "exams/hi/jpsc-ccs/": [
-"236a2f6ece45",
+"fbf70c4df074",
 "2026-12-29"
 ],
 "exams/hi/jtet/": [
@@ -492,11 +492,11 @@
 "2026-12-28"
 ],
 "exams/hpsc-hcs/": [
-"d999bb93d209",
+"c40e476480da",
 "2026-12-29"
 ],
 "exams/hssc-group-d/": [
-"c6e1f5764a90",
+"35d7253186dd",
 "2026-12-29"
 ],
 "exams/htet/": [
@@ -532,7 +532,7 @@
 "2026-12-28"
 ],
 "exams/jpsc-ccs/": [
-"079bad2be7a3",
+"38508b5597b8",
 "2026-12-29"
 ],
 "exams/jtet/": [
@@ -604,7 +604,7 @@
 "2026-12-29"
 ],
 "exams/mr/apsc-cce/": [
-"c452cc4f1020",
+"1fc22d5f1714",
 "2026-12-29"
 ],
 "exams/mr/assam-tet/": [
@@ -636,7 +636,7 @@
 "2026-12-29"
 ],
 "exams/mr/cgpsc-sse/": [
-"07996f4538d6",
+"a0eadcd4afad",
 "2026-12-29"
 ],
 "exams/mr/clat/": [
@@ -692,11 +692,11 @@
 "2026-12-29"
 ],
 "exams/mr/hpsc-hcs/": [
-"bfafd07d5b0d",
+"d202dd43f1c4",
 "2026-12-29"
 ],
 "exams/mr/hssc-group-d/": [
-"7ce292c5da2c",
+"d55b9a1dec4b",
 "2026-12-29"
 ],
 "exams/mr/htet/": [
@@ -732,7 +732,7 @@
 "2026-12-28"
 ],
 "exams/mr/jpsc-ccs/": [
-"30e30d99bdff",
+"18553ebc10a0",
 "2026-12-29"
 ],
 "exams/mr/jtet/": [
@@ -1312,7 +1312,7 @@
 "2026-12-29"
 ],
 "practice/": [
-"81a79503399a",
+"6db4d16e399d",
 "2026-12-29"
 ],
 "practice/algebra/": [
@@ -1400,7 +1400,7 @@
 "2026-12-29"
 ],
 "practice/computer-awareness/": [
-"47e3548fc62b",
+"12c9a492f3f6",
 "2026-12-29"
 ],
 "practice/current-affairs/": [
@@ -1447,8 +1447,12 @@
 "7efecdad78ef",
 "2026-12-29"
 ],
+"practice/haryana-gk/": [
+"9f4c6ce94ea4",
+"2026-12-29"
+],
 "practice/hi/": [
-"ccd9c2cd897c",
+"b85f638a3e88",
 "2026-12-29"
 ],
 "practice/hi/algebra/": [
@@ -1536,7 +1540,7 @@
 "2026-12-29"
 ],
 "practice/hi/computer-awareness/": [
-"d755778d3fd3",
+"dc3472771aee",
 "2026-12-29"
 ],
 "practice/hi/current-affairs/": [
@@ -1581,6 +1585,10 @@
 ],
 "practice/hi/geography/": [
 "9ab1c0f5f824",
+"2026-12-29"
+],
+"practice/hi/haryana-gk/": [
+"8393c8b1df82",
 "2026-12-29"
 ],
 "practice/hi/higher-maths-algebra/": [
@@ -1667,9 +1675,13 @@
 "084591c64945",
 "2026-12-29"
 ],
+"practice/hi/jharkhand-gk/": [
+"32c02e60c359",
+"2026-12-29"
+],
 "practice/hi/madhya-pradesh-gk/": [
-"bc6b5fdc5c8c",
-"2026-12-28"
+"a6741f9b8745",
+"2026-12-29"
 ],
 "practice/hi/mba-quant/": [
 "7aeb33e54b88",
@@ -1792,7 +1804,7 @@
 "2026-12-29"
 ],
 "practice/hi/static-gk/": [
-"f3c85a665373",
+"73bab3e71462",
 "2026-12-29"
 ],
 "practice/hi/syllogism/": [
@@ -1804,7 +1816,7 @@
 "2026-12-29"
 ],
 "practice/hi/tet-child-development/": [
-"0141a9bc6b3d",
+"bf6394b1d6cf",
 "2026-12-29"
 ],
 "practice/hi/tet-curriculum-and-evaluation/": [
@@ -1868,7 +1880,7 @@
 "2026-12-29"
 ],
 "practice/hi/textiles-crafts-and-fashion-gk/": [
-"90cf50e120e2",
+"243bff516b58",
 "2026-12-29"
 ],
 "practice/hi/time-and-work/": [
@@ -2007,9 +2019,13 @@
 "f9de47eef647",
 "2026-12-29"
 ],
+"practice/jharkhand-gk/": [
+"125f1814731b",
+"2026-12-29"
+],
 "practice/madhya-pradesh-gk/": [
-"5bde6c22ddc1",
-"2026-12-28"
+"23daed6d2db4",
+"2026-12-29"
 ],
 "practice/mba-quant/": [
 "3d6e2c41e3a1",
@@ -2020,7 +2036,7 @@
 "2026-12-28"
 ],
 "practice/mr/": [
-"e71ae515d015",
+"0e04bd9dc033",
 "2026-12-29"
 ],
 "practice/mr/algebra/": [
@@ -2108,7 +2124,7 @@
 "2026-12-29"
 ],
 "practice/mr/computer-awareness/": [
-"0d7cdea6f5e3",
+"ded98ce8b589",
 "2026-12-29"
 ],
 "practice/mr/current-affairs/": [
@@ -2153,6 +2169,10 @@
 ],
 "practice/mr/geography/": [
 "ee74ebe9cec4",
+"2026-12-29"
+],
+"practice/mr/haryana-gk/": [
+"7be91fe4ca81",
 "2026-12-29"
 ],
 "practice/mr/higher-maths-algebra/": [
@@ -2239,9 +2259,13 @@
 "b838420da8e0",
 "2026-12-29"
 ],
+"practice/mr/jharkhand-gk/": [
+"1e8dd9006588",
+"2026-12-29"
+],
 "practice/mr/madhya-pradesh-gk/": [
-"6b3cc098cfe4",
-"2026-12-28"
+"e1c50ea6b4d4",
+"2026-12-29"
 ],
 "practice/mr/mba-quant/": [
 "bf57bfc8491f",
@@ -2364,7 +2388,7 @@
 "2026-12-29"
 ],
 "practice/mr/static-gk/": [
-"70c8fa7556d5",
+"e5f0f3a704fd",
 "2026-12-29"
 ],
 "practice/mr/syllogism/": [
@@ -2376,7 +2400,7 @@
 "2026-12-29"
 ],
 "practice/mr/tet-child-development/": [
-"ed2ab6feaaa6",
+"f8f0ee453a9e",
 "2026-12-29"
 ],
 "practice/mr/tet-curriculum-and-evaluation/": [
@@ -2440,7 +2464,7 @@
 "2026-12-29"
 ],
 "practice/mr/textiles-crafts-and-fashion-gk/": [
-"a68a0fd84d73",
+"fb91e6e6ff8c",
 "2026-12-29"
 ],
 "practice/mr/time-and-work/": [
@@ -2608,7 +2632,7 @@
 "2026-12-29"
 ],
 "practice/static-gk/": [
-"4d70c06b6946",
+"e64ae76cb052",
 "2026-12-29"
 ],
 "practice/syllogism/": [
@@ -2620,7 +2644,7 @@
 "2026-12-29"
 ],
 "practice/tet-child-development/": [
-"4d2b87b057ec",
+"a1646c51c1ed",
 "2026-12-29"
 ],
 "practice/tet-curriculum-and-evaluation/": [
@@ -2684,7 +2708,7 @@
 "2026-12-29"
 ],
 "practice/textiles-crafts-and-fashion-gk/": [
-"8bc2c77c419f",
+"c56f18c77db6",
 "2026-12-29"
 ],
 "practice/time-and-work/": [

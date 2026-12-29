@@ -1839,9 +1839,13 @@ Bihar | बिहार | बिहार
 Bihar budget and schemes | बिहार का बजट और योजनाएँ | बिहारचे बजेट आणि योजना
 Andhra Pradesh | आंध्र प्रदेश | आंध्र प्रदेश
 Madhya Pradesh | मध्य प्रदेश | मध्य प्रदेश
+Haryana | हरियाणा | हरियाणा
+Jharkhand | झारखंड | झारखंड
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
 Andhra Pradesh general knowledge | आंध्र प्रदेश सामान्य ज्ञान | आंध्र प्रदेश सामान्य ज्ञान
 Madhya Pradesh general knowledge | मध्य प्रदेश सामान्य ज्ञान | मध्य प्रदेश सामान्य ज्ञान
+Haryana general knowledge | हरियाणा सामान्य ज्ञान | हरियाणा सामान्य ज्ञान
+Jharkhand general knowledge | झारखंड सामान्य ज्ञान | झारखंड सामान्य ज्ञान
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:

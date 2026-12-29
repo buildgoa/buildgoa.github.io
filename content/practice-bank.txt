@@ -2362,3 +2362,83 @@ mp | “Bewar”, growing crops on newly cleared forest land without a plough, w
 mp | Who designed Bharat Bhavan, the arts centre in Bhopal? | Charles Correa | Le Corbusier | B. V. Doshi | Laurie Baker | It opened in 1982.
 mp | In which town of Madhya Pradesh is there a press that prints currency notes? | Dewas | Neemuch | Nepanagar | Itarsi | The Bank Note Press there was set up in 1974.
 mp | The Satpura thermal power station at Sarni is in which district? | Betul | Singrauli | Umaria | Khandwa | It takes its water from the lake of the Satpura dam.
+haryana | On which date did Haryana become a separate state? | 1 November 1966 | 1 November 1956 | 1 May 1960 | 25 January 1971 | It was formed out of Punjab.
+haryana | Which commission of 1966 worked out the border between Punjab and Haryana? | Shah Commission | Fazl Ali Commission | Sarkaria Commission | Dhar Commission | Justice J. C. Shah led it.
+haryana | Who was the first Chief Minister of Haryana? | Bhagwat Dayal Sharma | Bansi Lal | Devi Lal | Rao Birender Singh | He took office when the state was formed in 1966.
+haryana | Which is the state animal of Haryana? | Blackbuck | Nilgai | Chinkara | Barasingha | The state bird is the black francolin, also called kala teetar.
+haryana | Which is the highest point of Haryana? | Karoh Peak | Khanak hill | Tosham hill | Dhosi hill | It is 1,467 metres high and stands in the Morni hills of Panchkula district.
+haryana | Hindi is the official language of Haryana. Which is its second official language? | Punjabi | Urdu | Sanskrit | Rajasthani | English is also used as an additional official language.
+haryana | Rakhigarhi, one of the largest cities of the Indus Valley Civilisation, is in which district? | Hisar | Karnal | Sirsa | Rohtak | It is a group of old mounds that cover a very large area.
+haryana | Banawali and Bhirrana, two sites of the Indus Valley Civilisation, are in which district? | Fatehabad | Jind | Bhiwani | Kaithal | Some finds at Bhirrana are said to be among the oldest of this civilisation.
+haryana | Which king first ruled from Thanesar and later made Kannauj his capital? | Harshavardhana | Prithviraj Chauhan | Pulakeshin II | Anangpal Tomar | Thanesar was then called Sthanvishvara. His father Prabhakaravardhana ruled there.
+haryana | In which battle of 1192, fought near today’s Taraori, did Muhammad Ghori defeat Prithviraj Chauhan? | Second Battle of Tarain | First Battle of Tarain | Battle of Chandawar | Battle of Khanwa | Prithviraj had won the first battle a year earlier, in 1191.
+haryana | Whom did Akbar’s army defeat in the Second Battle of Panipat in 1556? | Hemu | Sher Shah Suri | Rana Sanga | Ibrahim Lodi | Hemu had taken Delhi a few weeks before and called himself Vikramaditya.
+haryana | In 1739 Nader Shah of Iran defeated the Mughal emperor Muhammad Shah at | Karnal | Panipat | Taraori | Ambala | After this battle his army plundered Delhi.
+haryana | Which Sultan of Delhi founded the city of Hisar in 1354? | Firuz Shah Tughlaq | Alauddin Khalji | Muhammad bin Tughlaq | Sikandar Lodi | He called it Hisar-e-Firoza, the fort of Firuz.
+haryana | Firuz Shah Tughlaq moved an Ashokan pillar from Topra to Delhi. Topra is now in which district? | Yamunanagar | Kurukshetra | Ambala | Palwal | It is called the Delhi-Topra pillar and carries Ashoka’s edicts in Brahmi script.
+haryana | In which town did Sher Shah Suri build a tomb for his grandfather, Ibrahim Khan Suri? | Narnaul | Sasaram | Panipat | Hansi | Sher Shah’s own tomb is in Sasaram, in Bihar.
+haryana | The Satnamis of Narnaul rose in 1672 against which Mughal emperor? | Aurangzeb | Akbar | Jahangir | Shah Jahan | Most of them were peasants and small craftsmen.
+haryana | Faridabad was founded in 1607 by Sheikh Farid, the treasurer of which emperor? | Jahangir | Akbar | Babur | Shah Jahan | The city takes its name from him.
+haryana | Who built the Pinjore Gardens, now also called Yadavindra Gardens? | Fidai Khan | Todar Mal | Asaf Khan | Shah Quli Khan | He was a foster brother of Aurangzeb. The garden is in Panchkula district.
+haryana | Rao Tula Ram, a leader of the 1857 revolt, was the chief of | Rewari | Ballabhgarh | Jhajjar | Loharu | He drove out the Company’s officials from Rewari in May 1857.
+haryana | Raja Nahar Singh, hanged at Chandni Chowk in Delhi in 1858, was the ruler of | Ballabhgarh | Rewari | Farrukhnagar | Hansi | He had helped the rebels of 1857.
+haryana | Shaheed Smarak, the large memorial and museum of the 1857 war, is in | Ambala | Karnal | Rohtak | Sirsa | Soldiers of the Ambala cantonment rose in May 1857.
+haryana | Sir Chhotu Ram, who worked to free farmers from moneylenders, helped to found which party? | Unionist Party | Swaraj Party | Justice Party | Forward Bloc | He was born at Garhi Sampla in Rohtak district.
+haryana | Which river forms most of the border between Haryana and Uttar Pradesh? | Yamuna | Ghaggar | Markanda | Sahibi | It flows along the eastern side of the state.
+haryana | Hathnikund Barrage on the Yamuna took the place of which old barrage? | Tajewala | Ottu | Okhla | Wazirabad | It is in Yamunanagar district and was completed in 1999.
+haryana | The Ottu barrage in Sirsa district is on which river? | Ghaggar | Yamuna | Sahibi | Markanda | The Ghaggar flows mostly in the rainy season.
+haryana | Sultanpur National Park, known for its birds, is in which district? | Gurugram | Rohtak | Palwal | Sonipat | It is near Farrukhnagar.
+haryana | Which of these national parks is in Haryana? | Kalesar | Rajaji | Keoladeo | Dudhwa | It is in Yamunanagar district, in the foothills of the Shivaliks.
+haryana | Bhindawas, a bird sanctuary and Ramsar site, is in which district? | Jhajjar | Nuh | Panipat | Jind | It is a wetland where many birds come in winter.
+haryana | Which town of Haryana is known for its hot sulphur spring? | Sohna | Morni | Hansi | Gohana | It lies at the foot of the Aravalli hills.
+haryana | Surajkund, known for its yearly crafts fair, is in which district? | Faridabad | Gurugram | Panchkula | Rewari | It is named after an old tank said to be built by the Tomar king Surajpal.
+haryana | According to tradition, what happened at Jyotisar, near Kurukshetra? | Krishna gave the Gita to Arjuna | Bhishma lay on a bed of arrows | Drona taught archery to the Pandavas | Karna gave away his armour | A banyan tree marks the place.
+haryana | Which city of Haryana has an oil refinery and is also called the city of weavers? | Panipat | Hisar | Rewari | Ambala | Indian Oil runs the refinery. The city makes blankets, carpets and handloom cloth.
+haryana | Haryana’s first nuclear power plant is being built at Gorakhpur village in which district? | Fatehabad | Hisar | Jind | Bhiwani | It is to have a capacity of 2,800 megawatts.
+haryana | Which national institute is at Karnal? | National Dairy Research Institute | National Sugar Institute | Indian Veterinary Research Institute | Central Institute of Fisheries Education | It moved to Karnal in 1955 and works on milk and milk animals.
+haryana | In which city of Haryana was the astronaut Kalpana Chawla born? | Karnal | Rohtak | Yamunanagar | Sonipat | She was the first woman of Indian origin to go to space.
+haryana | Which cricketer was nicknamed the “Haryana Hurricane”? | Kapil Dev | Virender Sehwag | Ravi Shastri | Mohinder Amarnath | He was the captain when India won the World Cup in 1983.
+haryana | Which city of Haryana is best known for its boxers? | Bhiwani | Sirsa | Palwal | Kaithal | Four of the five Indian boxers at the 2008 Olympics came from there.
+haryana | Pandit Lakhmi Chand, called Suryakavi, is remembered for | Saang, the folk theatre | miniature painting | temple building | wrestling | He wrote and sang in Haryanvi.
+haryana | Girls of Haryana dance the Loor, a dance of questions and answers, around which festival? | Holi | Teej | Diwali | Raksha Bandhan | It is danced in the month of Phagun, when spring comes.
+haryana | The old fort of Hansi is also called Asigarh. What was made there that gave it this name? | Swords | Coins | Cannons | Paper | “Asi” is the Sanskrit word for a sword.
+jharkhand | Jharkhand was formed on 15 November 2000. Whose birth anniversary is on this day? | Birsa Munda | Tilka Majhi | Jaipal Singh Munda | Sidhu Murmu | The state was formed out of the southern part of Bihar.
+jharkhand | Ranchi is the capital of Jharkhand. Which town is its sub-capital? | Dumka | Hazaribagh | Dhanbad | Jamshedpur | Dumka is the main town of the Santhal Pargana region.
+jharkhand | Who was the first Chief Minister of Jharkhand? | Babulal Marandi | Arjun Munda | Shibu Soren | Madhu Koda | He took office on 15 November 2000.
+jharkhand | Who was the first Speaker of the Jharkhand Legislative Assembly? | Inder Singh Namdhari | Alamgir Alam | C. P. Singh | Babulal Marandi | The Assembly meets in Ranchi.
+jharkhand | Which is the state bird of Jharkhand? | Koel | Hornbill | Peacock | House sparrow | The elephant is the state animal, sal the state tree and palash the state flower.
+jharkhand | Parasnath, the highest mountain of Jharkhand, is a holy place mainly for | Jains | Buddhists | Sikhs | Parsis | It is named after Parshvanatha, the 23rd Tirthankara, and is 1,365 metres high.
+jharkhand | Which hill station is called the “Queen of Chotanagpur”? | Netarhat | Deoghar | Hazaribagh | Ghatshila | It is in Latehar district and is known for its sunrise and sunset.
+jharkhand | The Hundru Falls near Ranchi are on which river? | Subarnarekha | Damodar | North Koel | Barakar | The river falls about 98 metres there.
+jharkhand | Which is the highest waterfall in Jharkhand? | Lodh | Hundru | Dassam | Jonha | It is on the Burha river in Latehar district.
+jharkhand | Which waterfall near Ranchi is also called Gautamdhara? | Jonha | Dassam | Hirni | Panchghagh | There is a shrine of Lord Buddha close to it.
+jharkhand | The name of which river means “streak of gold”? | Subarnarekha | Sankh | Kharkai | Mayurakshi | People have long looked for grains of gold in its sand.
+jharkhand | Which was the first dam built by the Damodar Valley Corporation, opened in 1953? | Tilaiya | Konar | Maithon | Panchet | It is on the Barakar river in Koderma district.
+jharkhand | The Maithon dam is on which river? | Barakar | Damodar | Subarnarekha | Mayurakshi | The Panchet dam, not far away, is on the Damodar itself.
+jharkhand | Rajrappa, with the temple of Chhinnamasta, stands where the Damodar meets the | Bhairavi | Barakar | Konar | Kharkai | The Bhairavi is also called the Bhera. It joins the Damodar as a waterfall.
+jharkhand | Which national park is in Jharkhand? | Betla | Simlipal | Valmiki | Buxa | It is a part of the Palamu Tiger Reserve.
+jharkhand | The Mahuadanr sanctuary in Latehar district was made to protect which animal? | Wolf | Lion | Wild ass | Rhinoceros | It was declared a sanctuary in 1976.
+jharkhand | The Dalma sanctuary near Jamshedpur is best known for its | elephants | lions | crocodiles | snow leopards | It was opened in 1975.
+jharkhand | The Saranda forest in West Singhbhum is known mainly for which tree? | Sal | Teak | Deodar | Chir pine | The hills around it are rich in iron ore.
+jharkhand | Where was uranium first mined in India on a large scale? | Jaduguda | Tummalapalle | Koderma | Noamundi | The mine is in East Singhbhum district.
+jharkhand | Koderma was once called the capital of India for which mineral? | Mica | Uranium | Bauxite | Gold | Mica does not carry electricity, so it is used in electrical goods.
+jharkhand | The Bokaro steel plant was built with the help of which country? | Soviet Union | West Germany | Britain | Japan | The Bhilai plant was also built with Soviet help.
+jharkhand | The steel city of Jamshedpur was built over which old village? | Sakchi | Doranda | Hatia | Chutia | It was named after Jamsetji Tata in 1919.
+jharkhand | According to popular accounts, Tilka Majhi’s arrow hit which British officer? | Augustus Cleveland | Thomas Wilkinson | Warren Hastings | Robert Clive | Tilka Majhi is remembered as one of the earliest rebels against the Company. He was put to death in 1785.
+jharkhand | Budhu Bhagat was a leader of which revolt of 1831 and 1832? | Kol uprising | Santhal rebellion | Tana Bhagat movement | Paika rebellion | It began in Chota Nagpur when land was given to outsiders.
+jharkhand | Phulo and Jhano, two sisters remembered as heroes, fought in which revolt? | Santhal rebellion | Kol uprising | Munda revolt | Tana Bhagat movement | Sidhu, Kanhu, Chand and Bhairav were their brothers.
+jharkhand | Which two brothers led the revolt of 1857 in Palamu? | Nilambar and Pitambar | Sidhu and Kanhu | Chand and Bhairav | Shankar Shah and Raghunath Shah | They were Bhogta chiefs of the Kharwar tribe.
+jharkhand | The revolt led by Birsa Munda is known by which name? | Ulgulan | Hul | Bhumkal | Rampa | The word means a great uprising. Birsa died in 1900 at the age of 24.
+jharkhand | Ulihatu, remembered as the birthplace of Birsa Munda, is in which district today? | Khunti | Gumla | Simdega | Chatra | In his time it was a part of Ranchi district.
+jharkhand | In which year was the Chota Nagpur Tenancy Act made, which protects the land of tribal people? | 1908 | 1949 | 1894 | 1927 | It came a few years after Birsa Munda’s revolt.
+jharkhand | Which law of 1949 protects tribal land in the Dumka, Deoghar and Godda area? | Santhal Parganas Tenancy Act | Chota Nagpur Tenancy Act | PESA Act | Forest Rights Act | It stops the sale of tribal land to other people.
+jharkhand | The Tana Bhagat movement, which began in 1914, was mainly a movement of which people? | Oraon | Santhal | Ho | Birhor | Many of them later joined Gandhiji’s non-violent movements.
+jharkhand | The Manki-Munda system of village government belongs mainly to which region? | Kolhan | Santhal Pargana | Palamu | Koderma | A Munda heads a village and a Manki looks after a group of villages.
+jharkhand | Warang Citi, a script made by Lako Bodra, is used to write which language? | Ho | Santhali | Kurukh | Kharia | Santhali is written in the Ol Chiki script, made by Raghunath Murmu.
+jharkhand | Who was the captain of the Indian hockey team that won gold at the 1928 Olympics? | Jaipal Singh Munda | Dhyan Chand | K. D. Singh Babu | Balbir Singh Senior | He later became a leader of the demand for a separate Jharkhand.
+jharkhand | The Baidyanath temple, visited by lakhs of people in the month of Shravan, is in | Deoghar | Dumka | Giridih | Ramgarh | Hindus honour it as one of the twelve jyotirlingas.
+jharkhand | The village of Maluti in Dumka district is known for its | terracotta temples | rock-cut caves | stone fort | iron pillar | Of the 108 old temples, 72 still stand.
+jharkhand | Sohrai and Khovar, wall paintings made by women, got a GI tag in 2020. They come mainly from which district? | Hazaribagh | Pakur | Garhwa | Jamtara | Sohrai is painted at the harvest festival and Khovar at weddings.
+jharkhand | Which style of the Chhau dance belongs to Jharkhand? | Seraikela | Purulia | Mayurbhanj | Sambalpur | Its dancers wear masks. The Purulia style is from West Bengal and Mayurbhanj from Odisha.
+jharkhand | Sadri is another name for which language of Jharkhand? | Nagpuri | Khortha | Kurmali | Mundari | People of many tribes use it to speak to each other.
+jharkhand | Kurukh, the language of the Oraon people, belongs to which language family? | Dravidian | Indo-Aryan | Austroasiatic | Sino-Tibetan | Santhali, Mundari and Ho belong to the Austroasiatic family.

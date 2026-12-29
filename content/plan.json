@@ -588,12 +588,12 @@
    "g": "stategk gsdeep ownlang"
   },
   "hpsc-hcs": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "haryana*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep"
   },
   "jpsc-ccs": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "jharkhand*10 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep"
   },
   "cgpsc-sse": {
    "t": "maths reasoning gk*4 current",
@@ -604,8 +604,8 @@
    "g": "stategk gsdeep"
   },
   "hssc-group-d": {
-   "t": "maths reasoning english gk current",
-   "g": "stategk rest"
+   "t": "haryana*2 maths reasoning english gk current",
+   "g": "statebud rest"
   }
  }
 }
