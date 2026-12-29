@@ -1858,6 +1858,8 @@ Telangana | तेलंगाना | तेलंगणा
 Himachal Pradesh | हिमाचल प्रदेश | हिमाचल प्रदेश
 Uttarakhand | उत्तराखंड | उत्तराखंड
 Jammu and Kashmir | जम्मू और कश्मीर | जम्मू आणि काश्मीर
+Delhi | दिल्ली | दिल्ली
+North-East India | पूर्वोत्तर भारत | ईशान्य भारत
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
 Andhra Pradesh general knowledge | आंध्र प्रदेश सामान्य ज्ञान | आंध्र प्रदेश सामान्य ज्ञान
 Madhya Pradesh general knowledge | मध्य प्रदेश सामान्य ज्ञान | मध्य प्रदेश सामान्य ज्ञान
@@ -1880,6 +1882,8 @@ Telangana general knowledge | तेलंगाना सामान्य ज
 Himachal Pradesh general knowledge | हिमाचल प्रदेश सामान्य ज्ञान | हिमाचल प्रदेश सामान्य ज्ञान
 Uttarakhand general knowledge | उत्तराखंड सामान्य ज्ञान | उत्तराखंड सामान्य ज्ञान
 Jammu and Kashmir general knowledge | जम्मू और कश्मीर सामान्य ज्ञान | जम्मू आणि काश्मीर सामान्य ज्ञान
+Delhi general knowledge | दिल्ली सामान्य ज्ञान | दिल्ली सामान्य ज्ञान
+North-East India general knowledge | पूर्वोत्तर भारत सामान्य ज्ञान | ईशान्य भारत सामान्य ज्ञान
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:

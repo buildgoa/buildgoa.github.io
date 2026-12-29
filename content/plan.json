@@ -734,36 +734,36 @@
    "g": "statebud rest"
   },
   "dsssb": {
-   "t": "gk*3 reasoning*3 maths*3 english*3 current",
-   "g": "ownlang rest"
+   "t": "delhi*2 gk*2 reasoning*3 maths*3 english*3 current",
+   "g": "statebud ownlang rest"
   },
   "appsc-arunachal": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "sikkim-spsc": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "meghalaya-mcs": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "nagaland-ncs": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "tripura-tcs": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "mizoram-mcs": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "manipur-mcs": {
-   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "gsdeep"
+   "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   }
  }
 }
