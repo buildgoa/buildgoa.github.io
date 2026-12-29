@@ -88,7 +88,7 @@
     if (on) l.splice(l.indexOf(id), 1); else { l.push(id); if (l.length > 20) l.shift(); }
     bp.disabled = true; note.textContent = _('Saving…');
     try { await save(l); paint(); note.textContent = on ? _('Reminders for this exam are off.') : _('Done. You will get an alert 3 days before and the evening before each last date, and the evening before the exam (or its first day).'); try { window.vvStat && window.vvStat('examremind'); } catch (e) {} }
-    catch (e) { note.textContent = e && e.message === 'perm' ? (Notification.permission === 'denied' ? _('Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.') : _('Please tap “Allow” when your browser asks, so the reminder can reach you.')) : _('Could not save the reminder. Check your connection and try again.'); }
+    catch (e) { if (e && e.message === 'perm' && window.VVAllow) { bp.disabled = false; window.VVAllow(note, function () { bp.click(); }); return; } note.textContent = e && e.message === 'perm' ? (Notification.permission === 'denied' ? _('Notifications are blocked for this site. Allow them in your browser’s site settings, then try again.') : _('Please tap “Allow” when your browser asks, so the reminder can reach you.')) : _('Could not save the reminder. Check your connection and try again.'); }
     bp.disabled = false;
   };
   bc.onclick = function () {
