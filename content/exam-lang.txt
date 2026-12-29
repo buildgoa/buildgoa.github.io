@@ -3199,3 +3199,343 @@ Choose
 Exams in {n}
 {n} की परीक्षाएँ
 परीक्षा: {n}
+
+1 mark for a wrong answer (a right answer gives 4)
+ग़लत उत्तर पर 1 अंक कटता है (सही उत्तर पर 4 अंक)
+चुकीच्या उत्तराला 1 गुण वजा (बरोबर उत्तराला 4 गुण)
+
+Application form
+आवेदन फ़ॉर्म
+अर्ज
+
+Assam
+असम
+आसाम
+
+Assam Public Service Commission
+असम लोक सेवा आयोग
+आसाम लोकसेवा आयोग
+
+Assam State School Education Board, Division 1 (earlier SEBA)
+असम राज्य विद्यालय शिक्षा बोर्ड, डिवीज़न 1 (पहले SEBA)
+आसाम राज्य शालेय शिक्षण मंडळ, विभाग 1 (पूर्वीचे SEBA)
+
+Board of School Education Haryana
+हरियाणा विद्यालय शिक्षा बोर्ड
+हरियाणा शालेय शिक्षण मंडळ
+
+CCE 2027 notification
+CCE 2027 की अधिसूचना
+CCE 2027 ची अधिसूचना
+
+Chhattisgarh
+छत्तीसगढ़
+छत्तीसगड
+
+Chhattisgarh Public Service Commission
+छत्तीसगढ़ लोक सेवा आयोग
+छत्तीसगड लोकसेवा आयोग
+
+Chhattisgarh Staff Selection Board (earlier CG Vyapam)
+छत्तीसगढ़ कर्मचारी चयन मंडल (पहले CG व्यापम)
+छत्तीसगड कर्मचारी निवड मंडळ (पूर्वीचे CG व्यापम)
+
+Chhattisgarh Teacher Eligibility Test
+छत्तीसगढ़ शिक्षक पात्रता परीक्षा
+छत्तीसगड शिक्षक पात्रता परीक्षा
+
+Class 12 science students, for engineering and pharmacy courses in Kerala.
+कक्षा 12 के विज्ञान के विद्यार्थी, केरल में इंजीनियरिंग और फ़ार्मेसी कोर्स के लिए।
+बारावी विज्ञानाचे विद्यार्थी, केरळमधील अभियांत्रिकी आणि फार्मसी अभ्यासक्रमांसाठी.
+
+Commissioner for Entrance Examinations, Kerala
+प्रवेश परीक्षा आयुक्त, केरल
+प्रवेश परीक्षा आयुक्त, केरळ
+
+Common Eligibility Test, first phase (tentative)
+कॉमन एलिजिबिलिटी टेस्ट, पहला चरण (संभावित)
+कॉमन एलिजिबिलिटी टेस्ट, पहिला टप्पा (तात्पुरत्या तारखा)
+
+Computer-based test (reported, not confirmed)
+कंप्यूटर पर परीक्षा (ख़बरों में, पक्की नहीं)
+संगणकावरील परीक्षा (बातम्यांनुसार, अजून नक्की नाही)
+
+Each question has five choices. Students who want only pharmacy write 75 questions of Physics and Chemistry in 90 minutes.
+हर प्रश्न में पाँच विकल्प होते हैं। जो केवल फ़ार्मेसी चाहते हैं, वे 90 मिनट में भौतिकी और रसायन के 75 प्रश्न हल करते हैं।
+प्रत्येक प्रश्नाला पाच पर्याय असतात. ज्यांना फक्त फार्मसी हवी आहे ते 90 मिनिटांत भौतिकशास्त्र आणि रसायनशास्त्राचे 75 प्रश्न सोडवतात.
+
+Engineering paper (as in 2026)
+इंजीनियरिंग पेपर (2026 जैसा)
+अभियांत्रिकी पेपर (2026 प्रमाणे)
+
+Every question has a fifth choice, E, for “not attempted”. If you leave a question without marking E, you lose marks too. Paper 2 only needs a pass, which is 33%.
+हर प्रश्न में पाँचवाँ विकल्प E है, यानी “उत्तर नहीं दिया”। E चुने बिना प्रश्न ख़ाली छोड़ने पर भी अंक कटते हैं। पेपर 2 में केवल पास होना है, यानी 33%।
+प्रत्येक प्रश्नाला पाचवा पर्याय E असतो, म्हणजे “उत्तर दिले नाही”. E न निवडता प्रश्न रिकामा सोडला तरी गुण वजा होतात. पेपर 2 मध्ये फक्त उत्तीर्ण व्हायचे असते, म्हणजे 33%.
+
+General Studies 1
+सामान्य अध्ययन 1
+सामान्य अध्ययन 1
+
+General Studies 2 (Jharkhand)
+सामान्य अध्ययन 2 (झारखंड)
+सामान्य अध्ययन 2 (झारखंड)
+
+General Studies 2 (aptitude)
+सामान्य अध्ययन 2 (अभिरुचि)
+सामान्य अध्ययन 2 (कल चाचणी)
+
+Graduates, for Assam Civil Service, Assam Police Service and other state posts.
+स्नातक, असम सिविल सेवा, असम पुलिस सेवा और राज्य के दूसरे पदों के लिए।
+पदवीधर, आसाम नागरी सेवा, आसाम पोलीस सेवा आणि राज्यातील इतर पदांसाठी.
+
+Graduates, for Deputy Collector, DSP and other Jharkhand state services.
+स्नातक, डिप्टी कलेक्टर, DSP और झारखंड की दूसरी राज्य सेवाओं के लिए।
+पदवीधर, उपजिल्हाधिकारी, DSP आणि झारखंडच्या इतर राज्य सेवांसाठी.
+
+Graduates, for Deputy Collector, DSP, Naib Tehsildar and other Chhattisgarh state posts.
+स्नातक, डिप्टी कलेक्टर, DSP, नायब तहसीलदार और छत्तीसगढ़ के दूसरे राज्य पदों के लिए।
+पदवीधर, उपजिल्हाधिकारी, DSP, नायब तहसीलदार आणि छत्तीसगडमधील इतर राज्य पदांसाठी.
+
+Graduates, for Haryana Civil Service, DSP and other state posts.
+स्नातक, हरियाणा सिविल सेवा, DSP और राज्य के दूसरे पदों के लिए।
+पदवीधर, हरियाणा नागरी सेवा, DSP आणि राज्यातील इतर पदांसाठी.
+
+Graduates, for Punjab Civil Service, DSP, Tehsildar and other state posts.
+स्नातक, पंजाब सिविल सेवा, DSP, तहसीलदार और राज्य के दूसरे पदों के लिए।
+पदवीधर, पंजाब नागरी सेवा, DSP, तहसीलदार आणि राज्यातील इतर पदांसाठी.
+
+HSSC calls these dates tentative. The times, centres and the admit card date are not out yet.
+HSSC ने इन तारीख़ों को संभावित कहा है। समय, केंद्र और एडमिट कार्ड की तारीख़ अभी नहीं आई है।
+HSSC ने या तारखा तात्पुरत्या असल्याचे म्हटले आहे. वेळ, केंद्रे आणि प्रवेशपत्राची तारीख अजून आलेली नाही.
+
+HTET 2026 was on 26 and 27 December 2026. The form for the special test closed on 21 December.
+HTET 2026 की परीक्षा 26 और 27 दिसंबर 2026 को हुई। विशेष परीक्षा का फ़ॉर्म 21 दिसंबर को बंद हो गया।
+HTET 2026 ची परीक्षा 26 आणि 27 डिसेंबर 2026 रोजी झाली. विशेष परीक्षेचा अर्ज 21 डिसेंबरला बंद झाला.
+
+Haryana
+हरियाणा
+हरियाणा
+
+Haryana Civil Service
+हरियाणा सिविल सेवा
+हरियाणा नागरी सेवा
+
+Haryana Public Service Commission
+हरियाणा लोक सेवा आयोग
+हरियाणा लोकसेवा आयोग
+
+Haryana Staff Selection Commission
+हरियाणा कर्मचारी चयन आयोग
+हरियाणा कर्मचारी निवड आयोग
+
+Haryana Teacher Eligibility Test
+हरियाणा शिक्षक पात्रता परीक्षा
+हरियाणा शिक्षक पात्रता परीक्षा
+
+Interviews of the present round
+मौजूदा दौर के इंटरव्यू
+सध्याच्या फेरीच्या मुलाखती
+
+JTET 2026 was on 1 November 2026. The first answer key came on 24 December. The next JTET is not announced yet.
+JTET 2026 की परीक्षा 1 नवंबर 2026 को हुई। पहली उत्तर कुंजी 24 दिसंबर को आई। अगली JTET की घोषणा अभी नहीं हुई है।
+JTET 2026 ची परीक्षा 1 नोव्हेंबर 2026 रोजी झाली. पहिली उत्तरतालिका 24 डिसेंबरला आली. पुढची JTET अजून जाहीर झालेली नाही.
+
+Jharkhand
+झारखंड
+झारखंड
+
+Jharkhand Academic Council
+झारखंड अधिविद्य परिषद (JAC)
+झारखंड अ‍ॅकॅडमिक कौन्सिल (JAC)
+
+Jharkhand Public Service Commission
+झारखंड लोक सेवा आयोग
+झारखंड लोकसेवा आयोग
+
+Jharkhand Teacher Eligibility Test
+झारखंड शिक्षक पात्रता परीक्षा
+झारखंड शिक्षक पात्रता परीक्षा
+
+Kerala
+केरल
+केरळ
+
+Kerala Pareeksha Bhavan
+केरल परीक्षा भवन
+केरळ परीक्षा भवन
+
+Kerala Teacher Eligibility Test
+केरल शिक्षक पात्रता परीक्षा
+केरळ शिक्षक पात्रता परीक्षा
+
+Kerala engineering and pharmacy
+केरल इंजीनियरिंग और फ़ार्मेसी
+केरळ अभियांत्रिकी आणि फार्मसी
+
+Last date to send objections
+आपत्ति भेजने की आख़िरी तारीख़
+हरकती पाठवण्याची शेवटची तारीख
+
+Last time the notification came on 26 November 2025 and the prelims was on 22 February 2026. We found no new notification in the reports up to December 2026. Some websites print a February 2027 date for the prelims, and that is a guess.
+पिछली बार अधिसूचना 26 नवंबर 2025 को आई थी और प्रारंभिक परीक्षा 22 फ़रवरी 2026 को हुई थी। दिसंबर 2026 तक की ख़बरों में हमें नई अधिसूचना नहीं मिली। कुछ वेबसाइटें प्रारंभिक परीक्षा के लिए फ़रवरी 2027 की तारीख़ लिखती हैं, वह केवल अनुमान है।
+मागच्या वेळी अधिसूचना 26 नोव्हेंबर 2025 रोजी आली होती आणि पूर्व परीक्षा 22 फेब्रुवारी 2026 रोजी झाली होती. डिसेंबर 2026 पर्यंतच्या बातम्यांत आम्हाला नवी अधिसूचना सापडली नाही. काही वेबसाइट पूर्व परीक्षेसाठी फेब्रुवारी 2027 ची तारीख लिहितात, तो फक्त अंदाज आहे.
+
+Mains (Advt 01/2026)
+मुख्य परीक्षा (विज्ञापन 01/2026)
+मुख्य परीक्षा (जाहिरात 01/2026)
+
+Next Assam TET notification
+अगली असम TET की अधिसूचना
+पुढच्या आसाम TET ची अधिसूचना
+
+Next HCS notification
+अगली HCS अधिसूचना
+पुढची HCS अधिसूचना
+
+Next PCS notification
+अगली PCS अधिसूचना
+पुढची PCS अधिसूचना
+
+Next PSTET notification
+अगली PSTET अधिसूचना
+पुढची PSTET अधिसूचना
+
+Objections to the answer key can be sent from this day
+इस दिन से उत्तर कुंजी पर आपत्ति भेज सकते हैं
+या दिवसापासून उत्तरतालिकेवर हरकती पाठवता येतील
+
+PPSC
+PPSC
+PPSC
+
+Paper 1: General Studies and Chhattisgarh
+पेपर 1: सामान्य अध्ययन और छत्तीसगढ़
+पेपर 1: सामान्य अध्ययन आणि छत्तीसगड
+
+Paper 2 is about Jharkhand: its history, movements, land laws, languages, geography and schemes.
+पेपर 2 झारखंड के बारे में है: उसका इतिहास, आंदोलन, भूमि क़ानून, भाषाएँ, भूगोल और योजनाएँ।
+पेपर 2 झारखंडविषयी आहे: तिथला इतिहास, चळवळी, जमीन कायदे, भाषा, भूगोल आणि योजना.
+
+Paper 2 only needs a pass, which is 40%. Paper 1 decides who goes to the mains.
+पेपर 2 में केवल पास होना है, यानी 40%। मुख्य परीक्षा में कौन जाएगा, यह पेपर 1 तय करता है।
+पेपर 2 मध्ये फक्त उत्तीर्ण व्हायचे असते, म्हणजे 40%. मुख्य परीक्षेला कोण जाणार हे पेपर 1 ठरवतो.
+
+Paper 2 only needs a pass. Paper 1 has a part on Chhattisgarh, and Paper 2 also tests Hindi and Chhattisgarhi.
+पेपर 2 में केवल पास होना है। पेपर 1 में छत्तीसगढ़ का एक भाग है, और पेपर 2 में हिंदी और छत्तीसगढ़ी भी पूछी जाती है।
+पेपर 2 मध्ये फक्त उत्तीर्ण व्हायचे असते. पेपर 1 मध्ये छत्तीसगडचा एक भाग असतो, आणि पेपर 2 मध्ये हिंदी आणि छत्तीसगढीही विचारली जाते.
+
+Paper 2: Aptitude Test
+पेपर 2: अभिरुचि परीक्षा
+पेपर 2: कल चाचणी
+
+People who have passed Class 10, for Group D posts in Haryana government offices.
+10वीं पास लोग, हरियाणा के सरकारी दफ़्तरों में ग्रुप D पदों के लिए।
+10वी उत्तीर्ण लोक, हरियाणातील सरकारी कार्यालयांतील गट D पदांसाठी.
+
+People who want to teach Classes 1 to 8 in Chhattisgarh.
+जो छत्तीसगढ़ में कक्षा 1 से 8 तक पढ़ाना चाहते हैं।
+ज्यांना छत्तीसगडमध्ये इयत्ता 1 ते 8 ला शिकवायचे आहे.
+
+People who want to teach Classes 1 to 8 in Jharkhand.
+जो झारखंड में कक्षा 1 से 8 तक पढ़ाना चाहते हैं।
+ज्यांना झारखंडमध्ये इयत्ता 1 ते 8 ला शिकवायचे आहे.
+
+People who want to teach Classes 1 to 8 in Punjab.
+जो पंजाब में कक्षा 1 से 8 तक पढ़ाना चाहते हैं।
+ज्यांना पंजाबमध्ये इयत्ता 1 ते 8 ला शिकवायचे आहे.
+
+People who want to teach in lower primary and upper primary schools in Assam.
+जो असम के निम्न प्राथमिक और उच्च प्राथमिक स्कूलों में पढ़ाना चाहते हैं।
+ज्यांना आसाममधील निम्न प्राथमिक आणि उच्च प्राथमिक शाळांत शिकवायचे आहे.
+
+People who want to teach in schools in Haryana. Level 1 is for Classes 1 to 5, Level 2 for Classes 6 to 8 and Level 3 for lecturers (PGT).
+जो हरियाणा के स्कूलों में पढ़ाना चाहते हैं। लेवल 1 कक्षा 1 से 5 के लिए, लेवल 2 कक्षा 6 से 8 के लिए और लेवल 3 लेक्चरर (PGT) के लिए है।
+ज्यांना हरियाणातील शाळांत शिकवायचे आहे. लेव्हल 1 इयत्ता 1 ते 5 साठी, लेव्हल 2 इयत्ता 6 ते 8 साठी आणि लेव्हल 3 व्याख्याता (PGT) पदासाठी आहे.
+
+People who want to teach in schools in Kerala. It has four categories, from lower primary to high school and language teachers.
+जो केरल के स्कूलों में पढ़ाना चाहते हैं। इसकी चार श्रेणियाँ हैं, निम्न प्राथमिक से हाई स्कूल और भाषा शिक्षकों तक।
+ज्यांना केरळमधील शाळांत शिकवायचे आहे. तिच्या चार श्रेणी आहेत, निम्न प्राथमिकपासून हायस्कूल आणि भाषा शिक्षकांपर्यंत.
+
+Postponed, no new date yet
+टल गई है, नई तारीख़ अभी नहीं आई
+पुढे ढकलली आहे, नवी तारीख अजून आलेली नाही
+
+Punjab
+पंजाब
+पंजाब
+
+Punjab Public Service Commission
+पंजाब लोक सेवा आयोग
+पंजाब लोकसेवा आयोग
+
+Punjab State Teacher Eligibility Test
+पंजाब राज्य शिक्षक पात्रता परीक्षा
+पंजाब राज्य शिक्षक पात्रता परीक्षा
+
+Result (expected)
+नतीजा (अनुमानित)
+निकाल (अपेक्षित)
+
+Result of HTET 2026
+HTET 2026 का नतीजा
+HTET 2026 चा निकाल
+
+Some websites show dates for the next K-TET that do not agree with each other. Trust only the notice on the K-TET website.
+कुछ वेबसाइटें अगली K-TET की ऐसी तारीख़ें दिखाती हैं जो आपस में मेल नहीं खातीं। केवल K-TET की वेबसाइट की सूचना पर भरोसा करें।
+काही वेबसाइट पुढच्या K-TET च्या एकमेकींशी न जुळणाऱ्या तारखा दाखवतात. फक्त K-TET च्या वेबसाइटवरील सूचनेवर विश्वास ठेवा.
+
+Special HTET (only for teachers already in government schools)
+विशेष HTET (केवल सरकारी स्कूलों में पहले से पढ़ा रहे शिक्षकों के लिए)
+विशेष HTET (फक्त सरकारी शाळांत आधीपासून शिकवणाऱ्या शिक्षकांसाठी)
+
+State Council of Educational Research and Training, Punjab
+राज्य शैक्षिक अनुसंधान और प्रशिक्षण परिषद, पंजाब
+राज्य शैक्षणिक संशोधन आणि प्रशिक्षण परिषद, पंजाब
+
+Stopped by a court order in November 2026
+नवंबर 2026 में अदालत के आदेश से रुके हैं
+नोव्हेंबर 2026 मध्ये न्यायालयाच्या आदेशाने थांबल्या आहेत
+
+Teacher Eligibility Test
+शिक्षक पात्रता परीक्षा
+शिक्षक पात्रता परीक्षा
+
+The April dates are in news reports only. The Commissioner has not confirmed them yet. Last year the form opened on 5 January, so look at the website in January.
+अप्रैल की तारीख़ें केवल ख़बरों में हैं। आयुक्त ने अभी इनकी पुष्टि नहीं की है। पिछले साल फ़ॉर्म 5 जनवरी को खुला था, इसलिए जनवरी में वेबसाइट देखें।
+एप्रिलच्या तारखा फक्त बातम्यांत आहेत. आयुक्तांनी त्या अजून नक्की केलेल्या नाहीत. गेल्या वर्षी अर्ज 5 जानेवारीला सुरू झाला होता, म्हणून जानेवारीत वेबसाइट पाहा.
+
+The Board calls the dates in its calendar probable. The last CG TET was on 1 February 2026.
+मंडल अपने कैलेंडर की तारीख़ों को संभावित कहता है। पिछली CG TET 1 फ़रवरी 2026 को हुई थी।
+मंडळ आपल्या वेळापत्रकातील तारखा संभाव्य असल्याचे सांगते. मागची CG TET 1 फेब्रुवारी 2026 रोजी झाली होती.
+
+The CCE 2026 prelims for 78 posts was on 5 July 2026. Look at the APSC website for the next step of that round.
+78 पदों के लिए CCE 2026 की प्रारंभिक परीक्षा 5 जुलाई 2026 को हुई। उस दौर के अगले चरण के लिए APSC की वेबसाइट देखें।
+78 पदांसाठी CCE 2026 ची पूर्व परीक्षा 5 जुलै 2026 रोजी झाली. त्या फेरीच्या पुढच्या टप्प्यासाठी APSC ची वेबसाइट पाहा.
+
+The last PSTET was on 15 March 2026, and its form was open from 6 to 20 February 2026. Some websites show January 2027 dates. We found no notice behind them.
+पिछली PSTET 15 मार्च 2026 को हुई थी और उसका फ़ॉर्म 6 से 20 फ़रवरी 2026 तक खुला था। कुछ वेबसाइटें जनवरी 2027 की तारीख़ें दिखाती हैं। हमें उनके पीछे कोई सूचना नहीं मिली।
+मागची PSTET 15 मार्च 2026 रोजी झाली होती आणि तिचा अर्ज 6 ते 20 फेब्रुवारी 2026 या काळात सुरू होता. काही वेबसाइट जानेवारी 2027 च्या तारखा दाखवतात. त्यामागे आम्हाला कोणतीही सूचना सापडली नाही.
+
+The last prelims was on 26 April 2026 for 102 posts. The HPSC calendar for January to April 2027 is out, and reports of it do not list a new HCS exam.
+पिछली प्रारंभिक परीक्षा 26 अप्रैल 2026 को 102 पदों के लिए हुई थी। HPSC का जनवरी से अप्रैल 2027 का कैलेंडर आ गया है, और उसकी ख़बरों में नई HCS परीक्षा नहीं है।
+मागची पूर्व परीक्षा 26 एप्रिल 2026 रोजी 102 पदांसाठी झाली होती. HPSC चे जानेवारी ते एप्रिल 2027 चे वेळापत्रक आले आहे, आणि त्याच्या बातम्यांत नवी HCS परीक्षा नाही.
+
+The last test was a special TET for Bodo, Garo, Manipuri and Hmar medium schools on 28 June 2026. Its result came on 7 November 2026.
+पिछली परीक्षा 28 जून 2026 को बोडो, गारो, मणिपुरी और हमार माध्यम के स्कूलों के लिए विशेष TET थी। उसका नतीजा 7 नवंबर 2026 को आया।
+मागची परीक्षा 28 जून 2026 रोजी बोडो, गारो, मणिपुरी आणि हमार माध्यमाच्या शाळांसाठीची विशेष TET होती. तिचा निकाल 7 नोव्हेंबर 2026 रोजी आला.
+
+The prelims for 103 posts was on 19 April 2026 and the result came on 2 July 2026. The mains of July 2026 was postponed while complaints were being checked. A High Court judgment of 3 December 2026 is about the older 2023 exam. Look at the JPSC website for this one.
+103 पदों की प्रारंभिक परीक्षा 19 अप्रैल 2026 को हुई और नतीजा 2 जुलाई 2026 को आया। शिकायतों की जाँच के कारण जुलाई 2026 की मुख्य परीक्षा टाल दी गई। हाई कोर्ट का 3 दिसंबर 2026 का फ़ैसला पुरानी 2023 की परीक्षा के बारे में है। इस परीक्षा के लिए JPSC की वेबसाइट देखें।
+103 पदांची पूर्व परीक्षा 19 एप्रिल 2026 रोजी झाली आणि निकाल 2 जुलै 2026 रोजी आला. तक्रारींची चौकशी सुरू असल्याने जुलै 2026 ची मुख्य परीक्षा पुढे ढकलली. उच्च न्यायालयाचा 3 डिसेंबर 2026 चा निकाल जुन्या 2023 च्या परीक्षेबद्दल आहे. या परीक्षेसाठी JPSC ची वेबसाइट पाहा.
+
+The present round has 322 posts. The mains result came on 4 November 2026, and then the High Court stopped the selection. The case was listed for 16 December 2026. We have not found a report of what happened that day.
+मौजूदा दौर में 322 पद हैं। मुख्य परीक्षा का नतीजा 4 नवंबर 2026 को आया, फिर हाई कोर्ट ने चयन रोक दिया। मामले की सुनवाई 16 दिसंबर 2026 को रखी गई थी। उस दिन क्या हुआ, इसकी ख़बर हमें नहीं मिली।
+सध्याच्या फेरीत 322 पदे आहेत. मुख्य परीक्षेचा निकाल 4 नोव्हेंबर 2026 रोजी आला, मग उच्च न्यायालयाने निवड थांबवली. सुनावणी 16 डिसेंबर 2026 रोजी ठेवली होती. त्या दिवशी काय झाले याची बातमी आम्हाला सापडली नाही.
+
+websites do not agree, so read the JPSC notice
+वेबसाइटें एकमत नहीं हैं, इसलिए JPSC की सूचना पढ़ें
+वेबसाइटचे एकमत नाही, म्हणून JPSC ची सूचना वाचा
+
+¼ mark for a wrong answer
+ग़लत उत्तर पर ¼ अंक कटता है
+चुकीच्या उत्तराला ¼ गुण वजा

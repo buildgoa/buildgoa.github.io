@@ -548,6 +548,64 @@
    "t": "vizfig*4 absfig*3 dsgn*3 series odd msdsgn*2",
    "k": "ucd",
    "g": "draw2"
+  },
+  "keam": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall"
+  },
+  "ktet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "pstet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "htet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "jtet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "cg-tet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "assam-tet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "punjab-pcs": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "hpsc-hcs": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "jpsc-ccs": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "cgpsc-sse": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep ownlang"
+  },
+  "apsc-cce": {
+   "t": "maths reasoning gk*4 current",
+   "g": "stategk gsdeep"
+  },
+  "hssc-group-d": {
+   "t": "maths reasoning english gk current",
+   "g": "stategk rest"
   }
  }
 }

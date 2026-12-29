@@ -3159,6 +3159,475 @@
     "neg": "none, so answer every question",
     "ok": false
    }
+  },
+  {
+   "id": "keam",
+   "n": "KEAM 2027 (Kerala engineering and pharmacy)",
+   "by": "Commissioner for Entrance Examinations, Kerala",
+   "cat": "engg",
+   "st": "Kerala",
+   "for": "Class 12 science students, for engineering and pharmacy courses in Kerala.",
+   "url": "https://cee.kerala.gov.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Computer-based test (reported, not confirmed)",
+     "ds": [
+      "2027-04-21",
+      "2027-04-22",
+      "2027-04-23",
+      "2027-04-24",
+      "2027-04-25",
+      "2027-04-26"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The April dates are in news reports only. The Commissioner has not confirmed them yet. Last year the form opened on 5 January, so look at the website in January.",
+   "pat": {
+    "h": "Engineering paper (as in 2026)",
+    "r": [
+     [
+      "Mathematics",
+      75,
+      300
+     ],
+     [
+      "Physics",
+      45,
+      180
+     ],
+     [
+      "Chemistry",
+      30,
+      120
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer (a right answer gives 4)",
+    "x": "Each question has five choices. Students who want only pharmacy write 75 questions of Physics and Chemistry in 90 minutes.",
+    "ok": false
+   },
+   "aka": [
+    "Kerala engineering entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ktet",
+   "n": "K-TET (Kerala Teacher Eligibility Test)",
+   "by": "Kerala Pareeksha Bhavan",
+   "cat": "teach",
+   "st": "Kerala",
+   "for": "People who want to teach in schools in Kerala. It has four categories, from lower primary to high school and language teachers.",
+   "url": "https://ktet.kerala.gov.in/",
+   "src": "exam news sites, November and December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Some websites show dates for the next K-TET that do not agree with each other. Trust only the notice on the K-TET website.",
+   "aka": [
+    "Kerala TET",
+    "KTET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "punjab-pcs",
+   "n": "Punjab PCS (PPSC)",
+   "by": "Punjab Public Service Commission",
+   "cat": "state",
+   "st": "Punjab",
+   "for": "Graduates, for Punjab Civil Service, DSP, Tehsildar and other state posts.",
+   "url": "https://ppsc.gov.in/",
+   "src": "news reports of November 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Interviews of the present round",
+     "w": "Stopped by a court order in November 2026"
+    },
+    {
+     "k": "notice",
+     "t": "Next PCS notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The present round has 322 posts. The mains result came on 4 November 2026, and then the High Court stopped the selection. The case was listed for 16 December 2026. We have not found a report of what happened that day.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "none",
+    "x": "Paper 2 only needs a pass, which is 40%. Paper 1 decides who goes to the mains.",
+    "ok": false
+   },
+   "aka": [
+    "PPSC PCS",
+    "Punjab civil services"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "pstet",
+   "n": "PSTET (Punjab State Teacher Eligibility Test)",
+   "by": "State Council of Educational Research and Training, Punjab",
+   "cat": "teach",
+   "st": "Punjab",
+   "for": "People who want to teach Classes 1 to 8 in Punjab.",
+   "url": "https://www.pseb.ac.in/",
+   "src": "exam news sites, November 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next PSTET notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last PSTET was on 15 March 2026, and its form was open from 6 to 20 February 2026. Some websites show January 2027 dates. We found no notice behind them.",
+   "aka": [
+    "Punjab TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "hpsc-hcs",
+   "n": "HCS (Haryana Civil Service)",
+   "by": "Haryana Public Service Commission",
+   "cat": "state",
+   "st": "Haryana",
+   "for": "Graduates, for Haryana Civil Service, DSP and other state posts.",
+   "url": "https://hpsc.gov.in/",
+   "src": "news reports of the HPSC notices and of the new HCS rules of December 2025",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next HCS notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last prelims was on 26 April 2026 for 102 posts. The HPSC calendar for January to April 2027 is out, and reports of it do not list a new HCS exam.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      100
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      100,
+      100
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "¼ mark for a wrong answer",
+    "x": "Every question has a fifth choice, E, for “not attempted”. If you leave a question without marking E, you lose marks too. Paper 2 only needs a pass, which is 33%.",
+    "ok": false
+   },
+   "aka": [
+    "HPSC HCS",
+    "Haryana HCS"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "hssc-group-d",
+   "n": "HSSC CET Group D (Haryana)",
+   "by": "Haryana Staff Selection Commission",
+   "cat": "state",
+   "st": "Haryana",
+   "for": "People who have passed Class 10, for Group D posts in Haryana government offices.",
+   "url": "https://hssc.gov.in/",
+   "src": "news reports of the HSSC exam plan of 1 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Common Eligibility Test, first phase (tentative)",
+     "ds": [
+      "2027-02-05",
+      "2027-02-06",
+      "2027-02-07"
+     ]
+    }
+   ],
+   "note": "HSSC calls these dates tentative. The times, centres and the admit card date are not out yet.",
+   "aka": [
+    "Haryana CET Group D"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "htet",
+   "n": "HTET (Haryana Teacher Eligibility Test)",
+   "by": "Board of School Education Haryana",
+   "cat": "teach",
+   "st": "Haryana",
+   "for": "People who want to teach in schools in Haryana. Level 1 is for Classes 1 to 5, Level 2 for Classes 6 to 8 and Level 3 for lecturers (PGT).",
+   "url": "https://bseh.org.in/",
+   "src": "news reports of the Board’s circulars 28 and 29 of December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Special HTET (only for teachers already in government schools)",
+     "d": "2027-01-10"
+    },
+    {
+     "k": "result",
+     "t": "Result of HTET 2026",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "HTET 2026 was on 26 and 27 December 2026. The form for the special test closed on 21 December.",
+   "aka": [
+    "Haryana TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jpsc-ccs",
+   "n": "JPSC Combined Civil Services (Jharkhand)",
+   "by": "Jharkhand Public Service Commission",
+   "cat": "state",
+   "st": "Jharkhand",
+   "for": "Graduates, for Deputy Collector, DSP and other Jharkhand state services.",
+   "url": "https://www.jpsc.gov.in/",
+   "src": "news reports of July to December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains (Advt 01/2026)",
+     "w": "Postponed, no new date yet"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The prelims for 103 posts was on 19 April 2026 and the result came on 2 July 2026. The mains of July 2026 was postponed while complaints were being checked. A High Court judgment of 3 December 2026 is about the older 2023 exam. Look at the JPSC website for this one.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "General Studies 1",
+      100,
+      200
+     ],
+     [
+      "General Studies 2 (Jharkhand)",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "websites do not agree, so read the JPSC notice",
+    "x": "Paper 2 is about Jharkhand: its history, movements, land laws, languages, geography and schemes.",
+    "ok": false
+   },
+   "aka": [
+    "JPSC civil services"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jtet",
+   "n": "JTET (Jharkhand Teacher Eligibility Test)",
+   "by": "Jharkhand Academic Council",
+   "cat": "teach",
+   "st": "Jharkhand",
+   "for": "People who want to teach Classes 1 to 8 in Jharkhand.",
+   "url": "https://jac.jharkhand.gov.in/",
+   "src": "exam news sites quoting the Council’s notice 75 of 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Objections to the answer key can be sent from this day",
+     "d": "2026-12-30"
+    },
+    {
+     "k": "notice",
+     "t": "Last date to send objections",
+     "d": "2027-01-11"
+    },
+    {
+     "k": "result",
+     "t": "Result (expected)",
+     "m": "2027-01"
+    }
+   ],
+   "note": "JTET 2026 was on 1 November 2026. The first answer key came on 24 December. The next JTET is not announced yet.",
+   "aka": [
+    "Jharkhand TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "cgpsc-sse",
+   "n": "CGPSC State Service Exam (Chhattisgarh)",
+   "by": "Chhattisgarh Public Service Commission",
+   "cat": "state",
+   "st": "Chhattisgarh",
+   "for": "Graduates, for Deputy Collector, DSP, Naib Tehsildar and other Chhattisgarh state posts.",
+   "url": "https://psc.cg.gov.in/",
+   "src": "exam news sites, October to December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Last time the notification came on 26 November 2025 and the prelims was on 22 February 2026. We found no new notification in the reports up to December 2026. Some websites print a February 2027 date for the prelims, and that is a guess.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies and Chhattisgarh",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass. Paper 1 has a part on Chhattisgarh, and Paper 2 also tests Hindi and Chhattisgarhi.",
+    "ok": false
+   },
+   "aka": [
+    "CGPSC",
+    "Chhattisgarh PSC"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "cg-tet",
+   "n": "CG TET 2027 (Chhattisgarh Teacher Eligibility Test)",
+   "by": "Chhattisgarh Staff Selection Board (earlier CG Vyapam)",
+   "cat": "teach",
+   "st": "Chhattisgarh",
+   "for": "People who want to teach Classes 1 to 8 in Chhattisgarh.",
+   "url": "https://vyapam.cgstate.gov.in/",
+   "src": "exam news sites quoting the Board’s revised 2027 calendar of 12 November 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam (tentative)",
+     "d": "2027-09-26"
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The Board calls the dates in its calendar probable. The last CG TET was on 1 February 2026.",
+   "aka": [
+    "Chhattisgarh TET",
+    "CG Vyapam TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "apsc-cce",
+   "n": "APSC Combined Competitive Exam (Assam)",
+   "by": "Assam Public Service Commission",
+   "cat": "state",
+   "st": "Assam",
+   "for": "Graduates, for Assam Civil Service, Assam Police Service and other state posts.",
+   "url": "https://apsc.nic.in/",
+   "src": "exam news sites, 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "CCE 2027 notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The CCE 2026 prelims for 78 posts was on 5 July 2026. Look at the APSC website for the next step of that round.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "General Studies 1",
+      100,
+      200
+     ],
+     [
+      "General Studies 2 (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "¼ of the marks for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "Assam civil services",
+    "APSC CCE"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "assam-tet",
+   "n": "Assam TET (Teacher Eligibility Test)",
+   "by": "Assam State School Education Board, Division 1 (earlier SEBA)",
+   "cat": "teach",
+   "st": "Assam",
+   "for": "People who want to teach in lower primary and upper primary schools in Assam.",
+   "url": "https://sebaonline.org/",
+   "src": "Assam job news sites, 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next Assam TET notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last test was a special TET for Bodo, Garo, Manipuri and Hmar medium schools on 28 June 2026. Its result came on 7 November 2026.",
+   "aka": [
+    "Assam LP UP TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
   }
  ]
 }

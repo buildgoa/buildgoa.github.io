@@ -131,7 +131,7 @@
   var all = $('#xall');
   if (all) index().then(function (IX) {
     // first, the exams of the visitor's own state: the state they chose, or a guess that they can correct (vv2-st, shared with js/home.js; the guess comes from /place)
-    var sb = $('#xst'), SC = IX.st || {}, same = { TS: 'TG', OR: 'OD' }, sel = document.createElement('select'), day = new Date(NOW).toISOString().slice(0, 10), Q0 = get('vv2-st', null);
+    var sb = $('#xst'), SC = IX.st || {}, same = { TS: 'TG', OR: 'OD', CT: 'CG' }, sel = document.createElement('select'), day = new Date(NOW).toISOString().slice(0, 10), Q0 = get('vv2-st', null);
     sel.innerHTML = '<option value="">' + _('Choose') + '</option>' + Object.keys(SC).sort().map(function (n) { return '<option value="' + SC[n] + '">' + esc(_(n)) + '</option>'; }).join('') + '<option value="-">' + _('Another state') + '</option>'; sel.id = 'xsel';
     sb.innerHTML = '<div class="sth"><h2></h2><label>' + _('Your state') + ' </label></div><div class="stl"></div>'; $('label', sb).appendChild(sel);
     function mineSt(c) {
