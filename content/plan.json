@@ -302,8 +302,8 @@
    "g": "later"
   },
   "gssc-group-c": {
-   "t": "maths reasoning english",
-   "g": "stategk rest"
+   "t": "goa*3 maths*2 reasoning*2 english*2",
+   "g": "statebud rest"
   },
   "afcat-1": {
    "t": "maths reasoning english gk current",
@@ -402,8 +402,8 @@
    "g": "stategk gsdeep"
   },
   "mpsc-rajyaseva": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "maharashtra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "rpsc-ras": {
    "t": "maths reasoning gk*4 current",

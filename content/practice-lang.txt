@@ -1845,6 +1845,8 @@ Chhattisgarh | छत्तीसगढ़ | छत्तीसगड
 Assam | असम | आसाम
 Kerala | केरल | केरळ
 Punjab | पंजाब | पंजाब
+Goa | गोवा | गोवा
+Maharashtra | महाराष्ट्र | महाराष्ट्र
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
 Andhra Pradesh general knowledge | आंध्र प्रदेश सामान्य ज्ञान | आंध्र प्रदेश सामान्य ज्ञान
 Madhya Pradesh general knowledge | मध्य प्रदेश सामान्य ज्ञान | मध्य प्रदेश सामान्य ज्ञान
@@ -1854,6 +1856,8 @@ Chhattisgarh general knowledge | छत्तीसगढ़ सामान्�
 Assam general knowledge | असम सामान्य ज्ञान | आसाम सामान्य ज्ञान
 Kerala general knowledge | केरल सामान्य ज्ञान | केरळ सामान्य ज्ञान
 Punjab general knowledge | पंजाब सामान्य ज्ञान | पंजाब सामान्य ज्ञान
+Goa general knowledge | गोवा सामान्य ज्ञान | गोवा सामान्य ज्ञान
+Maharashtra general knowledge | महाराष्ट्र सामान्य ज्ञान | महाराष्ट्र सामान्य ज्ञान
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:
