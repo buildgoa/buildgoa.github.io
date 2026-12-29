@@ -3597,3 +3597,33 @@ m स्पष्टीकरण
 = Step by step
 h एक-एक कदम
 m एकेक पायरी
+= Show answers
+h उत्तर दिखाएँ
+m उत्तरे दाखवा
+= After each question
+h हर प्रश्न के बाद
+m प्रत्येक प्रश्नानंतर
+= At the end
+h अंत में
+m शेवटी
+= Skip
+h छोड़ें
+m सोडून द्या
+= You chose <b>{}</b>.
+h आपने चुना: <b>{1}</b>।
+m तुम्ही निवडले: <b>{1}</b>.
+= Show the ones I got right too
+h जो सही हुए वे भी दिखाएँ
+m बरोबर आलेलेही दाखवा
+= You got these right
+h ये आपके सही हुए
+m हे तुमचे बरोबर आले
+= You saw answers during this test, so it is kept as practice.
+h आपने टेस्ट के दौरान उत्तर देखे, इसलिए इसे अभ्यास माना गया है।
+m टेस्टदरम्यान तुम्ही उत्तरे पाहिली, म्हणून हा सराव म्हणून ठेवला आहे.
+= The real exam shows answers only at the end. If you see them after each question, the clock waits while you read, and the score is kept as practice, not as a mock score.
+h असली परीक्षा में उत्तर अंत में ही मिलते हैं। हर प्रश्न के बाद देखने पर पढ़ते समय घड़ी रुकी रहती है और स्कोर मॉक का नहीं, अभ्यास का माना जाता है।
+m खऱ्या परीक्षेत उत्तरे शेवटीच मिळतात. प्रत्येक प्रश्नानंतर पाहिल्यास वाचताना घड्याळ थांबते आणि गुण मॉकचे नाही, सरावाचे धरले जातात.
+= {} right, {} wrong · practice
+h {1} सही, {2} गलत · अभ्यास
+m {1} बरोबर, {2} चूक · सराव
