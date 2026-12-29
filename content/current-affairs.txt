@@ -4,6 +4,52 @@
 # Rules: each fact read on an official page or in at least two sources; it must still be true on the day it is asked.
 # Posts, rates and ranks change: give them a short last day. Never reuse an id, and never change what an id asks.
 # First set checked on 27 December 2026.
+# Nine more checked on 29 December 2026.
+
+1214 @ 2026-12 @ 2027-12-31 @ Deccan Herald, 22 December 2026; Bar and Bench; SCC Online
+en: What is the full strength of the Supreme Court of India, raised by law in 2026 and reached in December? | 38 judges | 34 judges | 31 judges | 40 judges | The number counts the Chief Justice of India. It was 34 before. Two new judges took oath on 22 December 2026.
+hi: 2026 में क़ानून से बढ़ाई गई और दिसंबर में पूरी हुई सुप्रीम कोर्ट की कुल संख्या कितनी है? | 38 न्यायाधीश | 34 न्यायाधीश | 31 न्यायाधीश | 40 न्यायाधीश | इसमें भारत के मुख्य न्यायाधीश भी शामिल हैं। पहले यह 34 थी। दो नए न्यायाधीशों ने 22 दिसंबर 2026 को शपथ ली।
+mr: 2026 मध्ये कायद्याने वाढवलेली आणि डिसेंबरमध्ये पूर्ण झालेली सर्वोच्च न्यायालयाची एकूण संख्या किती आहे? | 38 न्यायाधीश | 34 न्यायाधीश | 31 न्यायाधीश | 40 न्यायाधीश | त्यात भारताचे सरन्यायाधीशही मोजले जातात. आधी ती 34 होती. दोन नव्या न्यायाधीशांनी 22 डिसेंबर 2026 रोजी शपथ घेतली.
+
+1215 @ 2026-12 @ 2027-12-31 @ The Tribune, 27 December 2026; Environment Ministry year-end review as reported
+en: How many Ramsar sites did India have at the end of 2026? | 103 | 96 | 85 | 110 | Seven were added in 2026. Ramsar sites are wetlands of world importance, and Tamil Nadu has the most, 20.
+hi: 2026 के अंत में भारत में कितने रामसर स्थल थे? | 103 | 96 | 85 | 110 | 2026 में सात जुड़े। रामसर स्थल विश्व महत्व की आर्द्रभूमियाँ हैं और सबसे ज़्यादा, 20, तमिलनाडु में हैं।
+mr: 2026 च्या शेवटी भारतात किती रामसर स्थळे होती? | 103 | 96 | 85 | 110 | 2026 मध्ये सात जोडली गेली. रामसर स्थळे म्हणजे जागतिक महत्त्वाच्या पाणथळ जागा. सर्वाधिक, 20, तमिळनाडूत आहेत.
+
+1216 @ 2026-12 @ 2027-12-31 @ IANS, 28 December 2026; Indian Masterminds
+en: Which state came first for water management in the 7th National Water Awards, given on 28 December 2026? | Uttar Pradesh | Haryana | Gujarat | Maharashtra | Haryana was second and Gujarat third. President Droupadi Murmu gave the awards in New Delhi.
+hi: 28 दिसंबर 2026 को दिए गए 7वें राष्ट्रीय जल पुरस्कारों में जल प्रबंधन में कौन सा राज्य पहला रहा? | उत्तर प्रदेश | हरियाणा | गुजरात | महाराष्ट्र | हरियाणा दूसरा और गुजरात तीसरा रहा। राष्ट्रपति द्रौपदी मुर्मू ने नई दिल्ली में पुरस्कार दिए।
+mr: 28 डिसेंबर 2026 रोजी दिलेल्या 7 व्या राष्ट्रीय जल पुरस्कारांत जल व्यवस्थापनात कोणते राज्य पहिले आले? | उत्तर प्रदेश | हरियाणा | गुजरात | महाराष्ट्र | हरियाणा दुसरे आणि गुजरात तिसरे आले. राष्ट्रपती द्रौपदी मुर्मू यांनी नवी दिल्लीत पुरस्कार दिले.
+
+1217 @ 2026-12 @ 2027-12-31 @ ANI, 22 December 2026; Airforce Technology
+en: What name did the Indian Air Force give the HTT-40 aircraft, which joined it on 22 December 2026? | Ankur | Tejas | Garuda | Vajra | It is a basic trainer for new pilots, designed and made by Hindustan Aeronautics Limited.
+hi: 22 दिसंबर 2026 को शामिल हुए HTT-40 विमान को भारतीय वायु सेना ने क्या नाम दिया? | अंकुर | तेजस | गरुड़ | वज्र | यह नए पायलटों के लिए बुनियादी प्रशिक्षण विमान है, जिसे हिंदुस्तान एयरोनॉटिक्स लिमिटेड ने बनाया।
+mr: 22 डिसेंबर 2026 रोजी दाखल झालेल्या HTT-40 विमानाला भारतीय हवाई दलाने कोणते नाव दिले? | अंकुर | तेजस | गरुड | वज्र | हे नव्या वैमानिकांसाठी प्राथमिक प्रशिक्षण विमान आहे. ते हिंदुस्तान एरोनॉटिक्स लिमिटेडने बनवले.
+
+1218 @ 2026-12 @ 2027-12-31 @ Deccan Chronicle, 22 December 2026; IANS
+en: Which state won the Khelo India Youth Games of December 2026, its fourth title in a row? | Maharashtra | Haryana | Rajasthan | Telangana | It won 143 medals, 58 of them gold. The Games were held in Telangana.
+hi: दिसंबर 2026 के खेलो इंडिया यूथ गेम्स लगातार चौथी बार किस राज्य ने जीते? | महाराष्ट्र | हरियाणा | राजस्थान | तेलंगाना | उसने 143 पदक जीते, जिनमें 58 स्वर्ण थे। खेल तेलंगाना में हुए।
+mr: डिसेंबर 2026 चे खेलो इंडिया यूथ गेम्स सलग चौथ्यांदा कोणत्या राज्याने जिंकले? | महाराष्ट्र | हरियाणा | राजस्थान | तेलंगणा | त्याने 143 पदके जिंकली, त्यांपैकी 58 सुवर्ण. खेळ तेलंगणात झाले.
+
+1219 @ 2026-12 @ 2027-11-30 @ ESPN, 16 December 2026; iplt20.com
+en: Who became the costliest player in IPL auction history in December 2026, at ₹28 crore? | Matheesha Pathirana | Rishabh Pant | Sonny Baker | Shreyas Iyer | Mumbai Indians bought the Sri Lankan fast bowler. The auction was held in Goa.
+hi: दिसंबर 2026 में ₹28 करोड़ के साथ IPL नीलामी के इतिहास का सबसे महँगा खिलाड़ी कौन बना? | मथीशा पथिराना | ऋषभ पंत | सनी बेकर | श्रेयस अय्यर | श्रीलंका के इस तेज़ गेंदबाज़ को मुंबई इंडियंस ने ख़रीदा। नीलामी गोवा में हुई।
+mr: डिसेंबर 2026 मध्ये ₹28 कोटींसह IPL लिलावाच्या इतिहासातील सर्वात महागडा खेळाडू कोण ठरला? | मथीशा पथिराना | ऋषभ पंत | सनी बेकर | श्रेयस अय्यर | श्रीलंकेच्या या वेगवान गोलंदाजाला मुंबई इंडियन्सने घेतले. लिलाव गोव्यात झाला.
+
+1220 @ 2026-12 @ 2027-12-31 @ The Hans India, 25 December 2026; Economic Times as quoted
+en: Who was named the first full-time head of the Mediation Council of India in December 2026? | Shalinder Kaur | Hima Kohli | Indu Malhotra | Gita Mittal | She is a former judge of the Delhi High Court. The council comes from the Mediation Act of 2023.
+hi: दिसंबर 2026 में भारतीय मध्यस्थता परिषद की पहली पूर्णकालिक प्रमुख कौन बनीं? | शालिंदर कौर | हिमा कोहली | इंदु मल्होत्रा | गीता मित्तल | वे दिल्ली उच्च न्यायालय की पूर्व न्यायाधीश हैं। यह परिषद 2023 के मध्यस्थता अधिनियम से बनी।
+mr: डिसेंबर 2026 मध्ये भारतीय मध्यस्थी परिषदेच्या पहिल्या पूर्णवेळ प्रमुख कोण झाल्या? | शालिंदर कौर | हिमा कोहली | इंदू मल्होत्रा | गीता मित्तल | त्या दिल्ली उच्च न्यायालयाच्या माजी न्यायाधीश आहेत. ही परिषद 2023 च्या मध्यस्थी कायद्यातून बनली.
+
+1221 @ 2026-12 @ 2027-12-31 @ UNI, 18 December 2026; The Bridge
+en: In which sport did the Indian men's team win its first world team medal, a bronze, in December 2026? | Squash | Table tennis | Badminton | Fencing | It was at Cheongju in South Korea. India lost to France in the semi-final.
+hi: दिसंबर 2026 में भारतीय पुरुष टीम ने किस खेल में अपना पहला विश्व टीम पदक, कांस्य, जीता? | स्क्वॉश | टेबल टेनिस | बैडमिंटन | तलवारबाज़ी | यह दक्षिण कोरिया के चोंगजू में हुआ। भारत सेमीफ़ाइनल में फ़्रांस से हारा।
+mr: डिसेंबर 2026 मध्ये भारतीय पुरुष संघाने कोणत्या खेळात पहिले जागतिक सांघिक पदक, कांस्य, जिंकले? | स्क्वॉश | टेबल टेनिस | बॅडमिंटन | तलवारबाजी | ते दक्षिण कोरियातील चोंगजू येथे झाले. भारत उपांत्य फेरीत फ्रान्सकडून हरला.
+
+1222 @ 2026-12 @ 2027-12-31 @ Insights on India, 28 December 2026 (quoting Deccan Herald); Veer Bal Diwas is a yearly fact
+en: The President gave the national child awards to 22 children on Veer Bal Diwas, 26 December 2026. Whose sons does the day honour? | Guru Gobind Singh | Guru Tegh Bahadur | Maharaja Ranjit Singh | Banda Singh Bahadur | They were Zorawar Singh and Fateh Singh. The day has been kept since 2022.
+hi: राष्ट्रपति ने 26 दिसंबर 2026 को वीर बाल दिवस पर 22 बच्चों को राष्ट्रीय बाल पुरस्कार दिए। यह दिन किनके पुत्रों की याद में है? | गुरु गोबिंद सिंह | गुरु तेग़ बहादुर | महाराजा रणजीत सिंह | बंदा सिंह बहादुर | वे ज़ोरावर सिंह और फ़तेह सिंह थे। यह दिन 2022 से मनाया जाता है।
+mr: राष्ट्रपतींनी 26 डिसेंबर 2026 रोजी वीर बाल दिनी 22 मुलांना राष्ट्रीय बाल पुरस्कार दिले. हा दिवस कोणाच्या पुत्रांच्या स्मरणार्थ आहे? | गुरू गोविंदसिंग | गुरू तेगबहादूर | महाराजा रणजितसिंग | बंदा सिंग बहादूर | ते जोरावरसिंग आणि फतेहसिंग होते. हा दिवस 2022 पासून साजरा होतो.
 
 1201 @ 2026-12 @ 2027-12-31 @ Wikipedia (World Chess Championship 2026); Blackbook, December 2026
 en: Who beat D. Gukesh in December 2026 to become World Chess Champion? | Javokhir Sindarov | Fabiano Caruana | R. Praggnanandhaa | Nodirbek Abdusattorov | Sindarov, from Uzbekistan, won the match in Geneva, Switzerland, by 7½ to 5½.
