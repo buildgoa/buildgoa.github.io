@@ -2234,6 +2234,10 @@ Social science | सामाजिक विज्ञान | सामाज�
 Shapes and space | आकृतियाँ और स्थान | आकृत्या आणि अवकाश
 Architecture and design | वास्तुकला और डिज़ाइन | वास्तुकला आणि डिझाइन
 Teacher tests and teacher jobs | शिक्षक परीक्षाएँ और शिक्षक भर्ती | शिक्षक परीक्षा आणि शिक्षक भरती
+Labour laws and social security | श्रम क़ानून और सामाजिक सुरक्षा | कामगार कायदे आणि सामाजिक सुरक्षा
+Freedom movement and culture | स्वतंत्रता आंदोलन और संस्कृति | स्वातंत्र्यलढा आणि संस्कृती
+Constitution and economy | संविधान और अर्थव्यवस्था | राज्यघटना आणि अर्थव्यवस्था
+General aptitude | सामान्य अभिरुचि | सामान्य अभियोग्यता
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2632,6 +2636,36 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= Delhi Police Constable pattern
+h दिल्ली पुलिस कांस्टेबल पैटर्न
+m दिल्ली पोलिस कॉन्स्टेबल पॅटर्न
+= This is the paper of the last recruitment, for Constable (Executive). A run, jumps and a height check come after it.
+h यह पिछली भर्ती का पेपर है, कांस्टेबल (कार्यकारी) पद के लिए। इसके बाद दौड़, कूद और क़द की जाँच होती है।
+m हा मागील भरतीचा पेपर आहे, कॉन्स्टेबल (कार्यकारी) पदासाठी. त्यानंतर धावणे, उडी आणि उंचीची तपासणी असते.
+= LIC AAO prelims pattern
+h LIC AAO प्रारंभिक पैटर्न
+m LIC AAO पूर्व परीक्षा पॅटर्न
+= In the real exam each part is locked to 20 minutes. English only has to be passed, so the merit list is out of 70. Here you see the marks of all three.
+h असली परीक्षा में हर भाग के लिए ठीक 20 मिनट मिलते हैं। अंग्रेज़ी में केवल पास होना है, इसलिए मेरिट सूची 70 में से बनती है। यहाँ आपको तीनों के अंक दिखते हैं।
+m खऱ्या परीक्षेत प्रत्येक भागासाठी ठरलेली 20 मिनिटे असतात. इंग्रजीत फक्त उत्तीर्ण व्हायचे असते, म्हणून गुणवत्ता यादी 70 पैकी असते. इथे तुम्हाला तिन्ही भागांचे गुण दिसतात.
+= IBPS SO prelims: the common parts
+h IBPS SO प्रारंभिक: साझा भाग
+m IBPS SO पूर्व परीक्षा: समान भाग
+= This is the new 2026 pattern. The real prelims also has 25 questions on your own field, for 50 marks, and they are not here. Law and Rajbhasha officers get banking awareness in place of maths. Each part is locked to 20 minutes.
+h यह 2026 का नया पैटर्न है। असली प्रारंभिक परीक्षा में आपके अपने क्षेत्र के 25 प्रश्न भी होते हैं, 50 अंकों के, और वे यहाँ नहीं हैं। विधि और राजभाषा अधिकारियों को गणित की जगह बैंकिंग जानकारी मिलती है। हर भाग के लिए ठीक 20 मिनट होते हैं।
+m हा 2026 चा नवा पॅटर्न आहे. खऱ्या पूर्व परीक्षेत तुमच्या स्वतःच्या क्षेत्रावरचे 25 प्रश्नही असतात, 50 गुणांचे, आणि ते इथे नाहीत. विधी आणि राजभाषा अधिकाऱ्यांना गणिताऐवजी बँकिंगची माहिती असते. प्रत्येक भागासाठी ठरलेली 20 मिनिटे असतात.
+= EPFO APFC pattern
+h EPFO APFC पैटर्न
+m EPFO APFC पॅटर्न
+= The total, the time and the marks are from the exam of 20 December 2026, as reported. The number of questions in each subject is our own split. Accounts is also in the syllabus and is not here.
+h कुल प्रश्न, समय और अंक 20 दिसंबर 2026 की परीक्षा के हैं, जैसा ख़बरों में बताया गया। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। पाठ्यक्रम में लेखांकन भी है, जो यहाँ नहीं है।
+m एकूण प्रश्न, वेळ आणि गुण 20 डिसेंबर 2026 च्या परीक्षेचे आहेत, बातम्यांनुसार. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. अभ्यासक्रमात लेखाशास्त्रही आहे, ते इथे नाही.
+= CSIR NET Part A pattern
+h CSIR NET भाग A पैटर्न
+m CSIR NET भाग A पॅटर्न
+= In the real exam you answer any 15 of these 20, for 30 marks. Here all 20 count. Parts B and C, for 170 marks, are on your own science subject and are not here. The real exam gives 3 hours for all the parts, so 30 minutes is a good target.
+h असली परीक्षा में आप इन 20 में से कोई भी 15 हल करते हैं, 30 अंकों के लिए। यहाँ सभी 20 गिने जाते हैं। भाग B और C, 170 अंकों के, आपके अपने विज्ञान विषय पर हैं और यहाँ नहीं हैं। असली परीक्षा में सभी भागों के लिए 3 घंटे मिलते हैं, इसलिए 30 मिनट अच्छा लक्ष्य है।
+m खऱ्या परीक्षेत तुम्ही या 20 पैकी कोणतेही 15 सोडवता, 30 गुणांसाठी. इथे सर्व 20 मोजले जातात. भाग B आणि C, 170 गुणांचे, तुमच्या स्वतःच्या विज्ञान विषयावर असतात आणि इथे नाहीत. खऱ्या परीक्षेत सर्व भागांसाठी 3 तास मिळतात, म्हणून 30 मिनिटे हे चांगले लक्ष्य आहे.
 = Bihar STET pattern: the common part
 h बिहार STET पैटर्न: साझा भाग
 m बिहार STET पॅटर्न: समान भाग

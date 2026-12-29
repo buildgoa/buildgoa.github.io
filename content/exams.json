@@ -6514,6 +6514,527 @@
    ],
    "v": false,
    "ck": "2026-12-29"
+  },
+  {
+   "id": "tntet",
+   "n": "TNTET (Tamil Nadu)",
+   "by": "Teachers Recruitment Board, Tamil Nadu (TRB)",
+   "cat": "teach",
+   "st": "Tamil Nadu",
+   "for": "People who want to teach Classes 1 to 8 in Tamil Nadu.",
+   "url": "https://trb.tn.gov.in/",
+   "src": "TRB website, read on 29 December 2026, and news reports of its press note of 15 December",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Paper 1, only for teachers already in service",
+     "d": "2027-01-02"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2, only for teachers already in service",
+     "d": "2027-01-03"
+    },
+    {
+     "k": "notice",
+     "t": "Next TNTET for everyone",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The test of 2 and 3 January is only for working teachers who have already applied. It was moved from 20 December. The hall ticket has been on the TRB website since 23 December. The date of the next TNTET for new candidates is not known yet.",
+   "pat": {
+    "h": "Paper 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2 (English)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 60% in the general category, 50% for BC and MBC, and 40% for SC, ST and disabled candidates, as reported. In Paper 2, Mathematics and Science, or Social Science, has 60 questions."
+   },
+   "aka": [
+    "Tamil Nadu TET",
+    "TN TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ap-tet",
+   "n": "AP TET (Andhra Pradesh)",
+   "by": "Department of School Education, Andhra Pradesh",
+   "cat": "teach",
+   "st": "Andhra Pradesh",
+   "for": "People who want to teach Classes 1 to 8 in Andhra Pradesh. The certificate is valid for life.",
+   "url": "https://tet2dsc.apcfss.in/",
+   "src": "Andhra Pradesh exam news, September to December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "AP TET 2026 was held from 5 to 16 August 2026, and its result came on 13 September. AP TET marks count for 20% in the teacher recruitment test (DSC), so a better score helps even after you pass. Some websites give a date for the 2027 test, but we found no official word on it.",
+   "pat": {
+    "h": "Paper 1A (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2 (English)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 60% in the general category, 50% for BC, and 40% for SC, ST and disabled candidates. Paper 1B and Paper 2B are for special education teachers."
+   },
+   "aka": [
+    "APTET",
+    "Andhra Pradesh TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "kartet",
+   "n": "KARTET (Karnataka)",
+   "by": "Department of School Education, Karnataka",
+   "cat": "teach",
+   "st": "Karnataka",
+   "for": "People who want to teach Classes 1 to 8 in Karnataka. The certificate is valid for life.",
+   "url": "https://sts.karnataka.gov.in/",
+   "src": "Karnataka exam news, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next KARTET",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last KARTET was on 7 December 2025, and its result came on 23 December 2025. There was no notification in 2026 as far as we could find. The separate recruitment test for about 15,000 school teachers has moved from January to 15 February 2027, which is a tentative date.",
+   "pat": {
+    "h": "Paper 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2 (English)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 60% in the general category, and 55% for the reserved categories. In Paper 2, Mathematics and Science, or Social Studies, has 60 questions."
+   },
+   "aka": [
+    "Karnataka TET",
+    "KAR TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "wb-tet",
+   "n": "WB Primary TET (West Bengal)",
+   "by": "West Bengal Board of Primary Education (WBBPE)",
+   "cat": "teach",
+   "st": "West Bengal",
+   "for": "People who want to teach Classes 1 to 5 in West Bengal.",
+   "url": "https://wbbpe.wb.gov.in/",
+   "src": "West Bengal exam news, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next Primary TET",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last Primary TET was on 24 December 2023, and its result came only on 24 September 2025. No new date is out. The test for Classes 6 to 8 is held by another body, the School Service Commission.",
+   "pat": {
+    "h": "One paper",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2 (English)",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 60% in the general category, and 55% for the reserved categories. Language 1 is Bengali, Hindi, Nepali, Santali, Urdu, Odia or Telugu."
+   },
+   "aka": [
+    "West Bengal TET",
+    "WBTET",
+    "Primary TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "delhi-police-constable",
+   "n": "Delhi Police Constable (Executive)",
+   "by": "Staff Selection Commission (SSC), for the Delhi Police",
+   "cat": "defence",
+   "st": "Delhi",
+   "for": "Class 12 pass, for Constable posts in the Delhi Police. People from every state can apply.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice board, read on 29 December 2026, and news reports of the final result of 21 December",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next computer test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The final result of the 2025 exam came on 21 December 2026, with 6,907 people chosen for 7,201 posts. SSC put out a note about it on 23 December. No new round is announced. Men need a driving licence for light vehicles, so get it early.",
+   "pat": {
+    "h": "Computer test in the last round",
+    "r": [
+     [
+      "General Knowledge and Current Affairs",
+      50,
+      50
+     ],
+     [
+      "Reasoning",
+      25,
+      25
+     ],
+     [
+      "Numerical Ability",
+      15,
+      15
+     ],
+     [
+      "Computer Fundamentals",
+      10,
+      10
+     ]
+    ],
+    "t": "90 minutes",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "SSC Delhi Police",
+    "DP Constable"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "lic-aao",
+   "n": "LIC AAO (Assistant Administrative Officer)",
+   "by": "Life Insurance Corporation of India",
+   "cat": "bank",
+   "for": "Graduates, for officer posts in LIC.",
+   "url": "https://licindia.in/careers",
+   "src": "insurance exam news, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Prelims",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last round began in August 2025, with prelims in October and mains in November 2025. No new notification was out by 23 December 2026. LIC does not hold this exam every year, so prepare for bank exams along with it: the subjects are the same.",
+   "pat": {
+    "h": "Prelims in the last round",
+    "r": [
+     [
+      "Reasoning Ability",
+      35,
+      35
+     ],
+     [
+      "Quantitative Aptitude",
+      35,
+      35
+     ],
+     [
+      "English Language (only to qualify)",
+      30,
+      30
+     ]
+    ],
+    "t": "60 minutes, 20 for each part",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "English does not count for the merit list, so it is out of 70. The mains also has insurance and financial markets, and there ¼ mark is cut for a wrong answer."
+   },
+   "aka": [
+    "LIC officer exam",
+    "LIC AAO Generalist"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ibps-so",
+   "n": "IBPS SO (Specialist Officer)",
+   "by": "Institute of Banking Personnel Selection (IBPS)",
+   "cat": "bank",
+   "for": "Graduates in IT, agriculture, law, HR, marketing and Hindi, for specialist posts in public sector banks.",
+   "url": "https://www.ibps.in/",
+   "src": "banking exam news, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Final list of the 2026 round (expected)",
+     "m": "2027-01"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next prelims (expected)",
+     "m": "2027-08"
+    }
+   ],
+   "note": "The 2026 round is almost over: prelims on 29 August, mains on 1 November, result on 8 December and interviews till 24 December. August 2027 is our estimate from last year. IBPS usually gives its new calendar in January.",
+   "pat": {
+    "h": "Prelims in 2026 (new pattern)",
+    "r": [
+     [
+      "English Language",
+      25,
+      25
+     ],
+     [
+      "Reasoning",
+      25,
+      25
+     ],
+     [
+      "Quantitative Aptitude",
+      25,
+      25
+     ],
+     [
+      "Professional Knowledge",
+      25,
+      50
+     ]
+    ],
+    "t": "80 minutes, 20 for each part",
+    "neg": "¼ of the marks of the question",
+    "ok": false,
+    "x": "Law and Rajbhasha officers get General Awareness with banking in place of Quantitative Aptitude. Many websites still show the old pattern of 150 questions."
+   },
+   "aka": [
+    "IBPS Specialist Officer",
+    "CRP SPL"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "upsc-epfo",
+   "n": "UPSC EPFO (APFC and EO/AO)",
+   "by": "Union Public Service Commission (UPSC)",
+   "cat": "civil",
+   "for": "Graduates, for officer posts in the Employees’ Provident Fund Organisation.",
+   "url": "https://upsc.gov.in/",
+   "src": "UPSC exam news, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of the APFC test of 20 December 2026",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification (expected)",
+     "m": "2027-07"
+    },
+    {
+     "k": "exam",
+     "t": "Next test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The test for 80 APFC posts was on 20 December 2026. UPSC gave the first answer key on 23 December and took objections till 27 December. In 2026 there were no EO/AO posts, because EPFO took back its request for 311 of them. It is not known if they will come back in 2027. July is a guess of coaching sites, not a date from UPSC.",
+   "pat": {
+    "h": "Written test in 2026",
+    "r": [
+     [
+      "English, freedom movement, current affairs, Constitution, economy, accounts, labour laws, social security, science, computers, maths and mental ability",
+      120,
+      300
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "⅓ of the marks of the question",
+    "ok": false,
+    "x": "The written test has 75% weight and the interview 25%."
+   },
+   "aka": [
+    "EPFO APFC",
+    "EPFO EO AO",
+    "Assistant Provident Fund Commissioner"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "csir-net",
+   "n": "CSIR UGC NET",
+   "by": "National Testing Agency (NTA)",
+   "cat": "entrance",
+   "for": "MSc and similar students in the sciences, for research fellowships (JRF), college teaching and PhD admission.",
+   "url": "https://csirnet.nta.nic.in/",
+   "src": "NTA’s CSIR NET website, read on 29 December 2026, and education news sites",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Answer key of the December 2026 exam",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next exam (expected)",
+     "m": "2027-07"
+    }
+   ],
+   "chk": "⚠️ We read NTA’s CSIR NET website on 29 December 2026: there was no answer key yet and nothing on 2027. July is our estimate from last year",
+   "note": "The December 2026 exam was held on 19, 22 and 27 December. The last June session was held on 17 and 18 July 2026. The subjects are Life, Chemical, Physical, Mathematical and Earth Sciences.",
+   "pat": {
+    "h": "Every subject paper",
+    "r": [
+     [
+      "Part A: general aptitude (answer 15 of 20)",
+      15,
+      30
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "25% of the marks in Part A",
+    "ok": false,
+    "x": "Parts B and C are on your own subject and carry the other 170 marks. The number of questions in them is different for each subject."
+   },
+   "aka": [
+    "CSIR NET",
+    "NTA CSIR",
+    "JRF NET science"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
   }
  ]
 }

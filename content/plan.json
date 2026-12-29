@@ -246,6 +246,16 @@
    "your engineering branch",
    "आपकी इंजीनियरिंग शाखा",
    "तुमची अभियांत्रिकी शाखा"
+  ],
+  "acct": [
+   "accounts",
+   "लेखांकन",
+   "लेखाशास्त्र"
+  ],
+  "insur": [
+   "insurance and financial markets, for the mains",
+   "मुख्य परीक्षा के लिए बीमा और वित्तीय बाज़ार",
+   "मुख्य परीक्षेसाठी विमा आणि वित्तीय बाजार"
   ]
  },
  "exams": {
@@ -887,6 +897,51 @@
    "t": "rajasthan*5 womlaw*2 reasoning*4 computer*3 science gk*2 current",
    "k": "rajpol",
    "g": "statebud later"
+  },
+  "tntet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "ap-tet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "kartet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "wb-tet": {
+   "t": "",
+   "p": "1",
+   "g": "tetl1"
+  },
+  "delhi-police-constable": {
+   "t": "gk*5 current*2 reasoning*4 maths*3 computer*2",
+   "k": "delpol",
+   "g": "later"
+  },
+  "lic-aao": {
+   "t": "reasoning*5 maths*5 english*3 current",
+   "k": "aao",
+   "g": "insur descr"
+  },
+  "ibps-so": {
+   "t": "reasoning*4 maths*4 english*4",
+   "k": "ibso",
+   "g": "stetsub bankga"
+  },
+  "upsc-epfo": {
+   "t": "labour*4 polity*2 economy*2 history*2 science computer english*2 maths reasoning current*2 culture",
+   "k": "epfo",
+   "g": "acct gsdeep"
+  },
+  "csir-net": {
+   "t": "maths*4 reasoning*4 data*2 dgraph*2 dtable",
+   "k": "csira",
+   "g": "stetsub"
   }
  }
 }

@@ -1550,3 +1550,34 @@ When was the National Commission for Women set up? => 1992 => National Commissio
 The Sati Prevention Act of 1987 was made after the death of Roop Kanwar in which state? => Rajasthan => Commission of Sati (Prevention) Act, 1987
 Sakhi One Stop Centres, paid for from the Nirbhaya Fund, give what to women who have faced violence? => Medical, legal and police help in one place => Nirbhaya Fund (services: known fact)
 Who began the Bachpan Bachao Andolan in 1980 to free children from forced work? => Kailash Satyarthi => Bachpan Bachao Andolan (Nobel: known fact)
+# Labour laws and social security, 30, 29 December 2026: question => answer => source
+On which date did India’s four new labour codes come into force? => 21 November 2025 => Indian labour law
+Which of these is NOT one of the four labour codes? => Code on Income Tax => Indian labour law
+The Minimum Wages Act of 1948 and the Payment of Bonus Act of 1965 are now part of which code? => Code on Wages, 2019 => Code on Wages, 2019
+Under the Code on Wages, who has a right to the minimum wage? => Workers in every sector => Code on Wages, 2019 (list: known fact)
+Under the Industrial Relations Code, how many days of notice must workers give before a strike? => 14 => Industrial Relations Code, 2020
+A factory needs the government’s permission to remove workers if it has at least how many workers, under the new code? => 300 => Industrial Relations Code, 2020
+Which workers came under a social security law for the first time with the Code on Social Security? => Gig and platform workers => Code on Social Security, 2020
+How many older laws did the Code on Social Security bring together? => 9 => Code on Social Security, 2020
+Which body runs the provident fund of workers in India? => EPFO => Employees’ Provident Fund Organisation
+Which body takes the highest decisions of the EPFO? => Central Board of Trustees => Employees’ Provident Fund Organisation (members: known fact)
+What part of wages does a worker usually pay into the provident fund, with the employer paying the same? => 12% => EPFO (12%), pension share: known fact
+In September 2026 the wage ceiling for the provident fund was raised from ₹15,000 a month to how much? => ₹25,000 => news reports of S.O. 5109(E), 17 September 2026
+What does a worker’s UAN do? => It keeps one provident fund number for life => Employees’ Provident Fund Organisation
+A firm must join the EPFO when it has at least how many workers? => 20 => Employees’ Provident Fund Organisation (smaller firm: known fact)
+What does the ESI scheme mainly give to workers? => Medical care and cash when sick => Employees’ State Insurance
+In which two cities did the ESI scheme first begin, on 24 February 1952? => Kanpur and Delhi => Employees’ State Insurance
+What is gratuity? => A sum paid on leaving after long service => Payment of Gratuity Act, 1972
+Under the Act of 1972, a permanent worker gets gratuity after how many years of continuous service? => 5 => Payment of Gratuity Act, 1972 (exception: known fact)
+Where is the head office of the International Labour Organization (ILO)? => Geneva => International Labour Organization (India: known fact)
+The ILO is called “tripartite” because decisions are made by governments, workers and which third group? => Employers => International Labour Organization
+Who was the first president of the All India Trade Union Congress, founded in Bombay in 1920? => Lala Lajpat Rai => All India Trade Union Congress, V. V. Giri
+Who is called the father of the trade union movement in India, and began the Bombay Mill Hands Association? => Narayan Meghaji Lokhande => Narayan Meghaji Lokhande (Sunday: known fact)
+International Workers’ Day, 1 May, remembers a workers’ struggle of 1886 in which city? => Chicago => Labour Day (eight hours: known fact)
+Which Article of the Constitution bans forced labour and trade in human beings? => Article 23 => known fact, not looked up
+Which Article of the Constitution asks the State to give workers a part in running industries? => Article 43A => Indian labour law
+Which law of 2025 took the place of MGNREGA, the rural work guarantee of 2005? => VB–G RAM G Act => Mahatma Gandhi National Rural Employment Guarantee Act, 2005
+The Atal Pension Yojana of 2015 is meant mostly for whom? => Workers in the unorganised sector => Atal Pension Yojana (age, group: known fact)
+Under the Pradhan Mantri Shram Yogi Maandhan scheme, what monthly pension does a worker get after 60? => ₹3,000 => Pradhan Mantri Shram Yogi Mandhan
+Which body looks after the National Pension System (NPS)? => PFRDA => National Pension System
+Which union did Gandhiji help to start for the mill workers of Ahmedabad? => Textile Labour Association => SEWA, Textile Labour Association (Anasuya Sarabhai: known fact)
