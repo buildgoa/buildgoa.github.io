@@ -36,6 +36,7 @@ export function boot() {
 }
 const st = () => LS.get(SV) || {};
 export const on = () => !!st().u;
+export async function token() { await boot(); return user ? user.getIdToken() : null; } // for Vina inside the Learn more card
 const doc = () => F.doc(fs, 'examSave', user.uid);
 
 /* ---------- saving ---------- */
