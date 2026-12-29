@@ -5863,3 +5863,59 @@ Request it. We add the most requested exams first.
 signed in
 साइन इन है
 साइन इन आहे
+
+Child Development
+बाल विकास
+बालविकास
+
+Classes 1 to 5, 2½ hours
+कक्षा 1 से 5, 2½ घंटे
+इयत्ता 1 ते 5, 2½ तास
+
+Classes 6 to 8, 2½ hours
+कक्षा 6 से 8, 2½ घंटे
+इयत्ता 6 ते 8, 2½ तास
+
+Continue
+जारी रखें
+पुढे चालू ठेवा
+
+Last time: {n}
+पिछली बार: {n}
+मागच्या वेळी: {n}
+
+Mock tests
+मॉक टेस्ट
+मॉक टेस्ट
+
+Paper 2: Maths and Science
+पेपर 2: गणित और विज्ञान
+पेपर 2: गणित आणि विज्ञान
+
+Paper 2: Social Studies
+पेपर 2: सामाजिक अध्ययन
+पेपर 2: सामाजिक अभ्यास
+
+Start
+शुरू करें
+सुरू करा
+
+Try again
+फिर से दें
+पुन्हा द्या
+
+Maths, Science
+गणित, विज्ञान
+गणित, विज्ञान
+
+Social Studies
+सामाजिक अध्ययन
+सामाजिक अभ्यास
+
+Your paper
+आपका पेपर
+तुमचा पेपर
+
+Which paper is yours?
+आपका पेपर कौन-सा है?
+तुमचा पेपर कोणता?

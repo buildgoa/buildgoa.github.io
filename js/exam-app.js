@@ -193,15 +193,24 @@
   /* ---------- the hall ticket ---------- */
   function ticket(x) {
     var pl = P.plan && P.plan.x === x.i ? P.plan : {}, pa = x.pp && (x.pp.indexOf(pl.pa) >= 0 ? pl.pa : x.pp[0]), ex = next(x, 'exam'), nx = next(x), day = x.pd && ms(x.pd[pa]) >= NOW ? x.pd[pa] : pl.on && ms(pl.on) >= NOW ? pl.on : ex && ex.d, n = day ? left(day) : null;
-    var PN = { '1': _('Paper 1, Classes 1 to 5'), '2m': _('Paper 2, Maths and Science'), '2s': _('Paper 2, Social Studies') }, nm = two(x.n), h = '<div class="tk"><p class="tkn">' + esc(nm[0]) + '</p>' + (nm[1] ? '<p class="tkf">' + esc(_(nm[1])) + '</p>' : '') + (x.pp && x.pp.length > 1 ? '<p class="tkp">' + PN[pa] + '</p>' : x.s ? '<p class="tkp">' + esc(_(x.s)) + '</p>' : '') + '<button type="button" class="chg" data-chg>' + _('Change') + '</button>';
+    var PN = { '1': _('Paper 1'), '2m': _('Paper 2') + '<br>' + _('Maths, Science'), '2s': _('Paper 2') + '<br>' + _('Social Studies'), jm: _('Mathematics'), jp: _('Physics'), jc: _('Chemistry') }, own = x.pp && x.pp.indexOf(pl.pa) >= 0, nm = two(x.n), h = '<div class="tk"><p class="tkn">' + esc(nm[0]) + '</p>' + (nm[1] ? '<p class="tkf">' + esc(_(nm[1])) + '</p>' : '') + (x.pp && x.pp.length > 1 ? '<p class="tkq" id="tkq">' + (own ? _('Your paper') : _('Which paper is yours?')) + '</p><div class="tkc" role="group" aria-labelledby="tkq">' + x.pp.map(function (z) { return '<button type="button" data-paper="' + z + '" aria-pressed="' + (own && z === pa) + '">' + PN[z] + '</button>'; }).join('') + '</div>' : x.s ? '<p class="tkp">' + esc(_(x.s)) + '</p>' : '') + '<button type="button" class="chg" data-chg>' + _('Change') + '</button>';
     h += '<div class="big">' + (n === null ? '<b class="wd">' + _('Date not<br>announced yet') + '</b>' : n === 0 ? '<b class="wd">' + _('Your exam<br>is today') + '</b><span>' + _('Good luck. Read each question twice.') + '</span>' : '<b>' + n + '</b><span>' + (n === 1 ? _('day left') : _('days left')) + '<small>' + nice(day, 1) + '</small></span>') + '</div>';
     if (nx && nx.k !== 'exam') h += '<p class="xnext">' + esc(_(nx.t)) + ': <b>' + nice(nx.d) + '</b> <span class="xin">' + inDays(left(nx.d)) + '</span></p>';
-    if (n) { // OMR strip: seven days back, then every day to the exam
-      var tdy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / D1), log = pl.log || [], back = log.some(function (z) { return z < tdy; }) ? 7 : 0, show = Math.min(n, 48), l = ''; for (var i = -back; i <= show; i++) { var done = log.indexOf(tdy + i) >= 0, last = i === n, dd = new Date(NOW + i * D1).getUTCDate(); l += '<li class="' + (last ? 'e' : i < 0 ? 'p' : i === 0 ? 't' : '') + (done ? ' f' : '') + '">' + (done ? '' : dd) + '</li>'; }
-      h += '<div class="perf"></div><ol class="omr" aria-hidden="true">' + l + '</ol><p class="cap">' + (n > show ? _('Each circle is a day. {n} more days follow.', n - show) : _('Each circle is a day, up to your exam.')) + ' ' + (x.p ? _('Finish today’s list to <b>fill today’s circle</b>.') : '') + '</p>';
-    }
     return h + '</div>';
   }
+  function strip(x) { // OMR strip: seven days back, then every day to the exam
+    var pl = P.plan && P.plan.x === x.i ? P.plan : {}, pa = x.pp && (x.pp.indexOf(pl.pa) >= 0 ? pl.pa : x.pp[0]), ex = next(x, 'exam'), day = x.pd && ms(x.pd[pa]) >= NOW ? x.pd[pa] : pl.on && ms(pl.on) >= NOW ? pl.on : ex && ex.d, n = day ? left(day) : null, h = '';
+    if (n) { // OMR strip: seven days back, then every day to the exam
+      var tdy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / D1), log = pl.log || [], back = log.some(function (z) { return z < tdy; }) ? 7 : 0, show = Math.min(n, 48), l = ''; for (var i = -back; i <= show; i++) { var done = log.indexOf(tdy + i) >= 0, last = i === n, dd = new Date(NOW + i * D1).getUTCDate(); l += '<li class="' + (last ? 'e' : i < 0 ? 'p' : i === 0 ? 't' : '') + (done ? ' f' : '') + '">' + (done ? '' : dd) + '</li>'; }
+      h = '<div class="tk tkd"><ol class="omr" aria-hidden="true">' + l + '</ol><p class="cap">' + (n > show ? _('Each circle is a day. {n} more days follow.', n - show) : _('Each circle is a day, up to your exam.')) + ' ' + (x.p ? _('Finish today’s list to <b>fill today’s circle</b>.') : '') + '</p></div>';
+    }
+    return h;
+  }
+  function mocks(l) { // the mock tests of one exam, first thing on the page; the last score, or an unfinished test, is shown on the row
+    return '<section class="mkb"><h2>' + _('Mock tests') + '</h2><ul>' + l.map(function (m) { return '<li><a href="' + PRAC + '#mock=' + m[0] + '" data-mk="' + m[0] + '"><span><b>' + esc(_(m[1])) + '</b><small>' + esc(_(m[2])) + '</small></span><em>' + _('Start') + '</em></a></li>'; }).join('') + '</ul></section>';
+  }
+  function marks(r) { var p = get('vv2-prac', {}); $$('[data-mk]', r).forEach(function (a) { var k = a.dataset.mk, z = (p.mocks || []).filter(function (m) { return m.k === k && !m.pr; }).slice(-1)[0]; if (p.open && p.open.k === k) { a.href = PRAC + '#resume'; $('em', a).textContent = _('Continue'); $('small', a).textContent = _('{n} minutes left', Math.floor(p.open.left / 60)); } else if (z) { $('em', a).textContent = _('Try again'); $('small', a).textContent = _('Last time: {n}', String(z.s).replace('-', '−') + ' / ' + z.max); } }); }
+  marks(document);
   function dates(l) { return '<ul class="xr">' + l.map(function (z) { var d = new Date(ms(z.n.d)), n = left(z.n.d); return '<li><a href="' + EXB + z.x.i + '/"><span class="dt">' + d.getUTCDate() + '<small>' + (LI ? MON[d.getUTCMonth()] : MON[d.getUTCMonth()].slice(0, 3)) + '</small></span><span><b>' + esc(two(z.x.n)[0]) + '</b><small>' + (two(z.x.n)[1] ? esc(_(two(z.x.n)[1])) + '<br>' : '') + esc(_(z.n.t)) + (z.x.v ? '' : ', ' + _('please confirm')) + '</small></span><span class="lf' + (n < 8 ? ' soon' : '') + '">' + (n === 0 ? _('today') : n === 1 ? _('tomorrow') : _('{n} days', n)) + '</span></a></li>'; }).join('') + '</ul>'; }
   function soon(IX, k, m) { return IX.x.map(function (x) { return { x: x, n: next(x, k) }; }).filter(function (z) { return z.n; }).sort(function (a, b) { return a.n.d < b.n.d ? -1 : 1; }).slice(0, m); }
 
@@ -212,15 +221,16 @@
     $('#xsoon').innerHTML = dates(soon(IX, 'apply', 5)); if (!x) return;
     var tdy = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / D1), y = P.plan && P.plan.x === x.i && P.plan.day, h = '', due = Object.keys(P.mis || {}).filter(function (i) { return P.mis[i].due <= tdy; }).length;
     h += '<div>' + ticket(x) + '</div><div>';
-    if (P.open) h += '<h2>' + _('Pick up where you stopped') + '</h2><ul class="xr">' + row(PRAC + '#resume', 'play', _('Mock test in progress'), _('{n} minutes left', Math.floor(P.open.left / 60))) + '</ul>';
+    if ((x.k || []).length) { var mi = x.pp && P.plan && P.plan.x === x.i ? x.pp.indexOf(P.plan.pa) : -1; h += mocks(mi > 0 ? [x.k[mi]].concat(x.k.filter(function (m, i) { return i !== mi; })) : x.k); } // the student's own paper comes first, the others stay in sight
+    if (P.open && !(x.k || []).some(function (m) { return m[0] === P.open.k; })) h += '<h2>' + _('Pick up where you stopped') + '</h2><ul class="xr">' + row(PRAC + '#resume', 'play', _('Mock test in progress'), _('{n} minutes left', Math.floor(P.open.left / 60))) + '</ul>';
     if (x.p) {
       h += '<h2>' + _('Today') + '</h2><ul class="xr">'; var ok = y && y.d === tdy && y.l.length ? y.l.filter(function (z) { return z.ok; }).length : -1;
       h += ok < 0 ? row(PRAC + '#plan=' + x.i, 'list', _('Today’s list'), _('A short list made for today, from your weak topics')) : row(PRAC + '#plan=' + x.i, 'list', ok === y.l.length ? _('Today’s list is done') : _('Today’s list'), y.l.map(function (z) { return esc(z.k === 'mock' ? _('Full mock test') : z.k === 'mist' ? _('My mistakes') : _(IX.t[z.k] || z.k)); }).join(', '), '<span class="pg">' + ok + '/' + y.l.length + '</span>');
       if (due) h += row(PRAC + '#mist', 'back', _('My mistakes'), _('{n} ready to try again', due));
       h += '</ul>';
     } else h += '<h2>' + _('Today') + '</h2><p>' + _('We do not have practice in this exam’s own subjects yet. Its dates and pattern are here, and these help with most exams.') + '</p><ul class="xr">' + row(PRAC + '#daily', 'list', _('Today’s 10'), _('Ten mixed questions, about 8 minutes')) + '</ul>';
-    h += '<h2>' + _('For this exam') + '</h2><ul class="xr">' + (x.k || []).filter(function (m, i) { return !x.pp || i >= x.pp.length || x.pp[i] === (P.plan && x.pp.indexOf(P.plan.pa) >= 0 ? P.plan.pa : x.pp[0]); }).map(function (m) { return row(PRAC + '#mock=' + m[0], 'clock', esc(_(m[1])), esc(_(m[2]))); }).join('') + row(EXB + x.i + '/#practise', 'book', x.p ? _('Topics and notes') : _('Practice'), '') + row(EXB + x.i + '/#dates', 'cal', _('Dates, pattern and reminders'), '') + row(PRAC + '#report', 'chart', _('My report'), _('Strong and weak topics, mock scores')) + '</ul></div>';
-    home.innerHTML = h; $('[data-chg]', home).onclick = function () { document.documentElement.classList.remove('has-exam'); scrollTo(0, 0); var i = $('#xpick'); if (i) i.focus({ preventScroll: true }); };
+    h += strip(x) + '<h2>' + _('For this exam') + '</h2><ul class="xr">' + row(EXB + x.i + '/#practise', 'book', x.p ? _('Topics and notes') : _('Practice'), '') + row(EXB + x.i + '/#dates', 'cal', _('Dates, pattern and reminders'), '') + row(PRAC + '#report', 'chart', _('My report'), _('Strong and weak topics, mock scores')) + '</ul></div>';
+    home.innerHTML = h; marks(home); $$('[data-paper]', home).forEach(function (b) { b.onclick = function () { var p = get('vv2-prac', {}), v = b.dataset.paper; if (!p.plan || p.plan.x !== x.i) p.plan = { x: x.i, on: '', pa: '', m: 40, log: [] }; p.plan.pa = v; p.plan.day = null; put('vv2-prac', p); paintHome(IX); var z = $('[data-paper="' + v + '"]', home); if (z) z.focus({ preventScroll: true }); }; }); $('[data-chg]', home).onclick = function () { document.documentElement.classList.remove('has-exam'); scrollTo(0, 0); var i = $('#xpick'); if (i) i.focus({ preventScroll: true }); };
   }
   function pickList(IX, q) { var w = norm(q), l = search({ s: IX.s.filter(function (s) { return s[0] === 'exam'; }) }, q); return l.length ? '<ul class="xr">' + l.map(function (s) { return '<li><button type="button" data-ex="' + s[4].split('/')[2] + '">' + ic('cal') + '<span><b>' + esc(s[1]) + '</b></span>' + GO + '</button></li>'; }).join('') + '</ul>' + missRow(q) : w ? notFound(IX, q, 1) : ''; }
   if (home) index().then(function (IX) {
@@ -264,7 +274,7 @@
   }
 
   /* ---------- languages: the choice is remembered, and the place on the page is kept ---------- */
-  $$('.plangs a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('vv2-prac-lang', a.lang); } catch (e) {} if (/^#(topic|mock|plan|report|current|dates|pattern|practise)/.test(location.hash) && !a.hash) a.href += location.hash; }); });
+  $$('.plangs a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('vv2-prac-lang', a.lang); } catch (e) {} if (/^#(topic|mock|plan|report|current|dates|pattern|practise|mocks)/.test(location.hash) && !a.hash) a.href += location.hash; }); });
 
   /* ---------- no internet ---------- */
   function net() { var o = $('.xoff'), off = navigator.onLine === false; if (off && !o) { o = document.createElement('div'); o.className = 'xoff'; o.setAttribute('role', 'status'); o.textContent = _('No internet. Practice and the pages kept on this phone still work.'); $('.xh').appendChild(o); } else if (!off && o) o.remove(); }

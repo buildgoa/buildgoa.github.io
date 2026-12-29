@@ -57,7 +57,7 @@ def clip(t, n=155):
     e = max(t[:n].rfind(z) for z in ('; ', ', ', ': ')); return t[:e] + '.' if e >= 90 else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
-XV = '24'  # version of css/exam.css and js/exam-app.js
+XV = '25'  # version of css/exam.css and js/exam-app.js
 XIC = {'my': '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/>', 'all': '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', 'practice': '<path d="M4 20l1-4.5L16 4.5l3.5 3.5-11 11z"/>', 'report': '<path d="M5 20v-9M12 20V4M19 20v-6M3 20h18"/>', 'share': '<circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.4 10.7l7.2-4.3M8.4 13.3l7.2 4.3"/>', 'find': '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}
 XW = {'en': ['My exam', 'All exams', 'Practice', 'Report', 'Search', 'Exams', 'Skip to the page', 'Vidyavana home', 'Account'], 'hi': ['मेरी परीक्षा', 'सभी परीक्षाएँ', 'अभ्यास', 'रिपोर्ट', 'खोजें', 'परीक्षाएँ', 'सीधे पृष्ठ पर जाएँ', 'विद्यावन मुखपृष्ठ', 'खाता'], 'mr': ['माझी परीक्षा', 'सर्व परीक्षा', 'सराव', 'अहवाल', 'शोधा', 'परीक्षा', 'थेट पानावर जा', 'विद्यावन मुखपृष्ठ', 'खाते']}
 EMO = re.compile('[\U0001F000-\U0001FAFF\u2600-\u2604\u2607-\u2712\u2714-\u2716\u2718-\u27BF\u23E9-\u23FA\uFE0F]+ ?')
@@ -501,6 +501,8 @@ def ex_mocks(i):
     q = next((z for z in PLX if z['i'] == i), None)
     ks = [PLN0['papers'][z]['k'] for z in q['p']] + ['tetcdp'] if q and q.get('p') else [PRAC[i][0][6:]] if i in PRAC and PRAC[i][0].startswith('#mock=') else []
     return [(k, *MOCKN[k]) for k in ks]
+MSH = {'tet1': ('Paper 1', 'Classes 1 to 5, 2½ hours'), 'tet2m': ('Paper 2: Maths and Science', 'Classes 6 to 8, 2½ hours'), 'tet2s': ('Paper 2: Social Studies', 'Classes 6 to 8, 2½ hours'), 'tetcdp': ('Child Development', '30 questions, 30 minutes')}
+def ex_mocks_s(i): return [(k, *MSH[k]) if k in MSH else (k, 'Full mock test' if n.startswith('Full mock in this') else n, d) for k, n, d in ex_mocks(i)] # short names, for the mock box at the top of an exam's page and of "My exam"
 def ex_topics(i):
     q = next((z for z in PLX if z['i'] == i), None)
     if not q: return []
@@ -592,7 +594,8 @@ def exam_pages(L):
             title = f'{x["n"]}: Exam Dates and Last Date to Apply | Vidyavana Exam Desk'; desc = clip(f'{x["n"]} dates: ' + '; '.join(f'{e["t"]} {ev_when(e)}' for e in x['ev'][:3]) + f'. {x["for"]}')
         else: title = T('{n}: exam dates and last date to apply', nm2(x['n'])[0]) + ' | ' + T('Vidyavana Exams'); desc = clip(nm2(x['n'])[0] + ': ' + '; '.join(f'{T(e["t"])} {when(e, L)}' for e in x['ev'][:3]) + '. ' + T(x['for']))
         nts = [k for g, l in tp for k in l if k in NOTED]
-        prac = f'<section id="practise"><h2>{T("Practise")}</h2>' + ('<ul class="xr">' + (xrow(f'{pl}#plan={i}', 'list', T('Today’s list'), T('A short list for each day, from the days left and your weak topics')) if pq else '') + ''.join(xrow(f'{pl}#mock={k}', 'clock', T(n), T(d)) for k, n, d in mk) + (xrow(f'{pl}bihar-budget-schemes/', 'book', T('Read the Bihar budget and schemes'), T('Budget 2026-27 and the Economic Survey')) if i == 'bpsc-72' else '') + '</ul>' if pq or mk else f'<p>{T("We do not have practice in this exam’s own subjects yet.")}</p><ul class="xr">{xrow(pl, "list", T("Practise maths, reasoning, English and general knowledge"), T("Useful for most exams"))}</ul>')
+        mbox = '' if not mk else f'<section id="mocks" class="mkb"><h2>{T("Mock tests")}</h2><ul>' + ''.join(f'<li><a href="{pl}#mock={k}" data-mk="{k}"><span><b>{T(n)}</b><small>{T(d)}</small></span><em>{T("Start")}</em></a></li>' for k, n, d in ex_mocks_s(i)) + '</ul></section>'
+        prac = f'<section id="practise"><h2>{T("Practise")}</h2>' + ('<ul class="xr">' + (xrow(f'{pl}#plan={i}', 'list', T('Today’s list'), T('A short list for each day, from the days left and your weak topics')) if pq else xrow(f'{pl}#daily', 'list', T('Today’s 10'), T('Ten mixed questions, about 8 minutes'))) + (xrow(f'{pl}bihar-budget-schemes/', 'book', T('Read the Bihar budget and schemes'), T('Budget 2026-27 and the Economic Survey')) if i == 'bpsc-72' else '') + '</ul>' if pq or mk else f'<p>{T("We do not have practice in this exam’s own subjects yet.")}</p><ul class="xr">{xrow(pl, "list", T("Practise maths, reasoning, English and general knowledge"), T("Useful for most exams"))}</ul>')
         if tp:
             prac += f'<h3>{T("Topics")}</h3><p class="key"><span class="tps"><i class="strong"></i> {T("strong")}</span><span class="tps"><i class="fair"></i> {T("getting there")}</span><span class="tps"><i class="weak"></i> {T("needs work")}</span><span class="tps"><i></i> {T("not tried yet")}</span></p>'
             prac += ''.join(chp(l) if len(tp) == 1 else f'<details class="psecd"{" open" if n == 0 else ""}><summary>{T(PSN[g])}<span>{T("{n} topics", len(l)) if len(l) != 1 else str(T("{n} topics", 1)).replace("1 topics", "1 topic")}</span></summary><div class="ptopics2">{chp(l)}</div></details>' for n, (g, l) in enumerate(tp))
@@ -601,11 +604,11 @@ def exam_pages(L):
         prac += '</section>'
         smp = ex_samples(i, L, T, f'<a class="btn" href="{pl}#mock={mk[0][0]}">{T("Take the full mock test")}</a>' if mk else f'<a class="btn" href="{pl}{"#plan=" + i if pq else ""}">{T("More free practice")}</a>')
         body = f"""{lnav(L, up, i + '/')}<article class="lesson exam">
-<div class="tk"><h1 class="tkn" data-t="{E(x['n'])}">{E(nm2(x['n'])[0])}</h1>{f'<p class="tkf">{E(long(x))}</p>' if long(x) else ''}{f'<p class="tkf">{T("Also called: {n}", E(", ".join(x["aka"])))}</p>' if x.get('aka') else ''}<p class="tkp">{ET(EX['cats'][x['cat']])}{(', ' + ET(x['st'])) if x.get('st') else ''}</p>
+<div class="tk"><h1 class="tkn" data-t="{E(x['n'])}">{E(nm2(x['n'])[0])}</h1>{f'<p class="tkf">{E(long(x))}</p>' if long(x) else ''}<p class="tkp">{ET(EX['cats'][x['cat']])}{(', ' + ET(x['st'])) if x.get('st') else ''}. <a href="{E(x['url'])}" target="_blank" rel="noopener">{T('Official website')} ↗</a></p>
 <p class="xnext" data-id="{i}"><b>{ET(first['t'])}: {E(when(first, L))}</b></p>
-<div class="act"><a class="btn gd" href="../" data-make="{i}"{' data-plan="1"' if pq else ''}>{T('Make this my exam')}</a><a class="btn" href="{E(x['url'])}" target="_blank" rel="noopener">{T('Official website')} ↗</a></div></div>
-<nav class="xsec" aria-label="{T('On this page')}"><a href="#practise">{T('Practise')}</a><a href="#dates">{T('Dates')}</a>{f'<a href="#pattern">{T("Pattern")}</a>' if P else ''}<a href="#about">{T('About')}</a></nav>
-{prac}
+<div class="act"><a class="btn gd" href="../" data-make="{i}"{' data-plan="1"' if pq else ''}>{T('Make this my exam')}</a></div></div>
+<nav class="xsec" aria-label="{T('On this page')}">{f'<a href="#mocks">{T("Mock tests")}</a>' if mk else ''}<a href="#practise">{T('Practise')}</a><a href="#dates">{T('Dates')}</a>{f'<a href="#pattern">{T("Pattern")}</a>' if P else ''}<a href="#about">{T('About')}</a></nav>
+{mbox}{prac}
 <section id="dates"><h2>{T('Dates')}</h2>
 <div class="tw"><table class="xt"><thead><tr><th>{T('What')}</th><th>{T('When')}</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="rmb"><div id="xremind" data-id="{i}" data-name="{E(x['n'])}"></div></div>
@@ -613,7 +616,7 @@ def exam_pages(L):
 <p class="note">{ET(EMO.sub('', x['chk']).strip()) if x.get('chk') else T('Seen on the official website') if x['v'] else T('Reported by news and coaching sites; we have not yet seen it on the official website')} ({T('checked {n}', dl(x.get('ck', EXCHK), L))}). {T('Source:')} {E(x['src'])}. {T('Exam bodies sometimes change dates, so always confirm before you apply or travel:')} <a href="{E(x['url'])}" target="_blank" rel="noopener">{T('official website')}</a></p></section>
 {smp}
 {patt}
-<section id="about"><h2>{T('About')}</h2><p>{ET(x['for'])}</p><p>{ET('Conducted by {n}.').replace('{n}', ET(x['by']))}</p><ul class="xr">{xrow(up + 'vina-ai/', 'chat', T('Ask Vina about this exam'), T('She plans, explains and solves doubts, also from a photo'))}{xrow('../tet/', 'book', T('Everything for teacher tests'), T('All papers, notes and mocks in one place')) if i in TETS else ''}{xrow('../mock-tests/', 'clock', T('All free mock tests'), T('Every mock test in one list'))}{xrow('../all/', 'cal', T('All exams'), T('Dates for every exam we follow'))}</ul>
+<section id="about"><h2>{T('About')}</h2>{f'<p>{T("Also called: {n}", E(", ".join(x["aka"])))}</p>' if x.get('aka') else ''}<p>{ET(x['for'])}</p><p>{ET('Conducted by {n}.').replace('{n}', ET(x['by']))}</p><ul class="xr">{xrow(up + 'vina-ai/', 'chat', T('Ask Vina about this exam'), T('She plans, explains and solves doubts, also from a photo'))}{xrow('../tet/', 'book', T('Everything for teacher tests'), T('All papers, notes and mocks in one place')) if i in TETS else ''}{xrow('../mock-tests/', 'clock', T('All free mock tests'), T('Every mock test in one list'))}{xrow('../all/', 'cal', T('All exams'), T('Dates for every exam we follow'))}</ul>
 <h3>{T('Exams like this one')}</h3><ul class="tps">{''.join(f'<li><a href="../{z["id"]}/">{E(nm2(z["n"])[0])}</a></li>' for z in like(x))}</ul>{more_hubs(x)}</section>
 </article>{exjs}"""
         hu, hn = home_hub(x); page(f'{X}{i}/', title, desc, [('Home', ''), ('Exam Desk', X)] + ([(T(hn) if hn else T('{n} exams 2027').replace('{n}', T(x['st'])), f'{X}{hu}/')] if hu else []) + [(nm2(x['n'])[0], f'{X}{i}/')], body, lang=L, alts=lalts(i + '/'))
@@ -727,7 +730,7 @@ for l in list(open('content/tet-notes.txt', encoding='utf-8')) + list(open('cont
     elif not l.startswith('#'): _c.update(re.findall(r'\b[A-Z][a-zö]{4,}', l)); _c.update(w for b in re.findall(r'\*\*(.+?)\*\*', l) for w in re.findall(r'[A-Za-z]{5,}', b))
 SI += [sr('notes', tname(k), f'/practice/{PPK[k]["slug"]}/', 'notes read learn examples ' + ' '.join(sorted(_nt.get(k, ()))) + ' ' + PPK[k]['slug'].replace('-', ' '), '', XTR['hi'].get(k, ''), XTR['mr'].get(k, '')) for k in PPK]
 XEV = lambda x: [[e['k'], e['t'], ev_days(e), e.get('m', '')] for e in x['ev']]
-json.dump({'st': STCODE, 'x': [{k: v for k, v in {'i': x['id'], 'n': x['n'], 's': x.get('st', ''), 'c': x['cat'], 'v': int(x['v']), 'e': XEV(x), 'p': int(any(z['i'] == x['id'] for z in PLX)), 'k': ex_mocks(x['id']), 'pp': next((z.get('p') for z in PLX if z['i'] == x['id']), None), 'pd': next((z.get('pd') for z in PLX if z['i'] == x['id']), None)}.items() if v or k in 'ev'} for x in EX['exams']], 'c': EX['cats'], 't': {k: tname(k) for k in list(PPK) + ['current', 'biharnow']}, 's': SI, 'nm': sorted(PPK[k]['slug'] for k in NOMR)}, open('data/exam-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'st': STCODE, 'x': [{k: v for k, v in {'i': x['id'], 'n': x['n'], 's': x.get('st', ''), 'c': x['cat'], 'v': int(x['v']), 'e': XEV(x), 'p': int(any(z['i'] == x['id'] for z in PLX)), 'k': ex_mocks_s(x['id']), 'pp': next((z.get('p') for z in PLX if z['i'] == x['id']), None), 'pd': next((z.get('pd') for z in PLX if z['i'] == x['id']), None)}.items() if v or k in 'ev'} for x in EX['exams']], 'c': EX['cats'], 't': {k: tname(k) for k in list(PPK) + ['current', 'biharnow']}, 's': SI, 'nm': sorted(PPK[k]['slug'] for k in NOMR)}, open('data/exam-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
 # ================= Exam practice (js/practice-gen.js, content/practice-bank.txt; run tools/practice-bank.js, tools/practice-lang.js and tools/practice-pages.js first) =================
@@ -945,7 +948,7 @@ for L in ('en', 'hi', 'mr'):
 _js = open('js/exam-app.js', encoding='utf-8').read() + open('js/exams.js', encoding='utf-8').read(); _w = {}
 for m in re.finditer(r"\b_\('((?:[^'\\]|\\.)*)'", _js): _w[m[1]] = 1
 for m in ('Classes 1 to 5',): _w[m] = 1
-for x in EX['exams']: _w.update({e['t']: 1 for e in x['ev']}); _w.update({z: 1 for z in (nm2(x['n'])[1], x.get('st'), EX['cats'][x['cat']]) if z}); _w.update({z: 1 for k, a, b in ex_mocks(x['id']) for z in (a, b)})
+for x in EX['exams']: _w.update({e['t']: 1 for e in x['ev']}); _w.update({z: 1 for z in (nm2(x['n'])[1], x.get('st'), EX['cats'][x['cat']]) if z}); _w.update({z: 1 for k, a, b in ex_mocks_s(x['id']) for z in (a, b)})
 for L in ('hi', 'mr'):
     d = {k: tr(k, L) for k in _w}; d.update({tname(k): v for k, v in XTR[L].items()})
     open(f'js/exam-{L}.js', 'w', encoding='utf-8').write('window.XL=' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ';\n')
