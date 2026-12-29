@@ -2639,9 +2639,9 @@ m 10 प्रश्न सोडवा, मग तेच 10 मित्रा�
 = Answer 10 questions.
 h 10 प्रश्न हल करें।
 m 10 प्रश्न सोडवा.
-= Send the link on WhatsApp.
-h WhatsApp पर लिंक भेजें।
-m WhatsApp वर लिंक पाठवा.
+= Send the link on WhatsApp or any other app.
+h WhatsApp या किसी और ऐप पर लिंक भेजें।
+m WhatsApp किंवा इतर कोणत्याही ॲपवर लिंक पाठवा.
 = Your friend gets the same 10, and sees both scores.
 h दोस्त को वही 10 प्रश्न मिलते हैं, और दोनों के अंक दिखते हैं।
 m मित्राला तेच 10 प्रश्न मिळतात, आणि दोघांचे गुण दिसतात.

@@ -129,6 +129,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 {sty}<link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=4" defer></script>
+<script src="{up}js/share.js?v=1" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -136,7 +137,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <main class="w">
 <nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
 {body}
-<p class="share"><a class="wa" href="https://wa.me/?text={quote(title.split(' | ')[0] + chr(10) + url + '?utm_source=share')}" target="_blank" rel="noopener">{W("Share on WhatsApp")}</a></p>
+<p class="share"><a class="wa" href="https://wa.me/?text={quote(title.split(' | ')[0] + chr(10) + url + '?utm_source=share')}" target="_blank" rel="noopener">{W("Share on WhatsApp")}</a> <button type="button" class="vvs-b" data-vvs data-st="{E(title.split(' | ')[0])}" hidden>{W("Other apps")}</button></p>
 </main>
 <footer><div class="w"><p class="fdv">विद्यावन गुरुकुलम्</p><p class="flinks"><span class="fn">Vidyavana Online Gurukul</span><i class="d"> · </i><a href="{up}">{W("Home")}</a><i class="d"> · </i><a href="{up}library/">{W("Library")}</a><i class="d"> · </i><a href="{up}about.html">{W("About us")}</a><i class="d"> · </i><a href="{up}institutions.html">{W("For schools")}</a><i class="d"> · </i><a href="{up}privacy.html">{W("Privacy notice")}</a><i class="d"> · </i><a href="{up}terms.html">{W("Terms of use")}</a><i class="d"> · </i><a href="{up}refund.html">{W("Refunds")}</a><i class="d"> · </i><a href="{up}contact.html">{W("Contact us")}</a></p><p class="small">{W("Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.")}</p></div></footer>
 </body>
@@ -153,8 +154,8 @@ def cta(href, text, sub=''):
 def ideas_html(ideas):
     return '<div class="ideas">' + ''.join(f'<div><h3>{E(i["t"])}</h3><p>{E(i["b"])}</p></div>' for i in ideas) + '</div>'
 
-NAVW = {'hi': {'Library': 'पुस्तकालय', 'Gita': 'गीता', 'Gurukul': 'गुरुकुल', 'Subjects': 'विषय', 'Stories': 'कथाएँ', 'Festivals': 'त्योहार', 'Tithis': 'तिथि', 'Exams': 'परीक्षाएँ', 'Practice': 'अभ्यास', '✨ Ask Vina': '✨ वीणा से पूछें', 'Open the app': 'ऐप खोलें', 'Share on WhatsApp': 'WhatsApp पर भेजें', 'Home': 'मुखपृष्ठ', 'About us': 'हमारे बारे में', 'For schools': 'विद्यालयों के लिए', 'Privacy notice': 'निजता सूचना', 'Terms of use': 'उपयोग की शर्तें', 'Refunds': 'धन वापसी', 'Contact us': 'संपर्क करें', 'Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.': 'संचालक: ब्राह्मी ग्लोबल सर्विसेज़, मडगाँव, गोवा। पाठ सीखने के लिए हैं और पारंपरिक स्रोतों से ध्यान से तैयार किए गए हैं। आयुर्वेद और योग की सामग्री चिकित्सा सलाह नहीं है।'},
-        'mr': {'Library': 'ग्रंथालय', 'Gita': 'गीता', 'Gurukul': 'गुरुकुल', 'Subjects': 'विषय', 'Stories': 'कथा', 'Festivals': 'सण', 'Tithis': 'तिथी', 'Exams': 'परीक्षा', 'Practice': 'सराव', '✨ Ask Vina': '✨ वीणाला विचारा', 'Open the app': 'ॲप उघडा', 'Share on WhatsApp': 'WhatsApp वर पाठवा', 'Home': 'मुखपृष्ठ', 'About us': 'आमच्याविषयी', 'For schools': 'शाळांसाठी', 'Privacy notice': 'गोपनीयता सूचना', 'Terms of use': 'वापराच्या अटी', 'Refunds': 'परतावा', 'Contact us': 'संपर्क', 'Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.': 'संचालक: ब्राह्मी ग्लोबल सर्व्हिसेस, मडगाव, गोवा. पाठ शिकण्यासाठी आहेत आणि पारंपरिक स्रोतांवरून काळजीपूर्वक तयार केले आहेत. आयुर्वेद आणि योगाचा मजकूर हा वैद्यकीय सल्ला नाही.'}}
+NAVW = {'hi': {'Library': 'पुस्तकालय', 'Gita': 'गीता', 'Gurukul': 'गुरुकुल', 'Subjects': 'विषय', 'Stories': 'कथाएँ', 'Festivals': 'त्योहार', 'Tithis': 'तिथि', 'Exams': 'परीक्षाएँ', 'Practice': 'अभ्यास', '✨ Ask Vina': '✨ वीणा से पूछें', 'Open the app': 'ऐप खोलें', 'Share on WhatsApp': 'WhatsApp पर भेजें', 'Other apps': 'दूसरे ऐप', 'Home': 'मुखपृष्ठ', 'About us': 'हमारे बारे में', 'For schools': 'विद्यालयों के लिए', 'Privacy notice': 'निजता सूचना', 'Terms of use': 'उपयोग की शर्तें', 'Refunds': 'धन वापसी', 'Contact us': 'संपर्क करें', 'Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.': 'संचालक: ब्राह्मी ग्लोबल सर्विसेज़, मडगाँव, गोवा। पाठ सीखने के लिए हैं और पारंपरिक स्रोतों से ध्यान से तैयार किए गए हैं। आयुर्वेद और योग की सामग्री चिकित्सा सलाह नहीं है।'},
+        'mr': {'Library': 'ग्रंथालय', 'Gita': 'गीता', 'Gurukul': 'गुरुकुल', 'Subjects': 'विषय', 'Stories': 'कथा', 'Festivals': 'सण', 'Tithis': 'तिथी', 'Exams': 'परीक्षा', 'Practice': 'सराव', '✨ Ask Vina': '✨ वीणाला विचारा', 'Open the app': 'ॲप उघडा', 'Share on WhatsApp': 'WhatsApp वर पाठवा', 'Other apps': 'इतर ॲप', 'Home': 'मुखपृष्ठ', 'About us': 'आमच्याविषयी', 'For schools': 'शाळांसाठी', 'Privacy notice': 'गोपनीयता सूचना', 'Terms of use': 'वापराच्या अटी', 'Refunds': 'परतावा', 'Contact us': 'संपर्क', 'Operated by Brahmi Global Services, Margao, Goa. Lessons are for learning and are prepared carefully from traditional sources. Ayurveda and yoga content is not medical advice.': 'संचालक: ब्राह्मी ग्लोबल सर्व्हिसेस, मडगाव, गोवा. पाठ शिकण्यासाठी आहेत आणि पारंपरिक स्रोतांवरून काळजीपूर्वक तयार केले आहेत. आयुर्वेद आणि योगाचा मजकूर हा वैद्यकीय सल्ला नाही.'}}
 URLS = []
 for d in ['library', 'gita', 'subjects', 'stories', 'festivals', 'tithi', 'exams', 'practice']:
     if os.path.isdir(d):
@@ -822,7 +823,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=37" defer></script>'}<script src="{up}js/practice.js?v=43" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=11" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=6" defer></script><script src="{up}js/practice-{l}.js?v=38" defer></script>'}<script src="{up}js/practice.js?v=44" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
@@ -877,8 +878,8 @@ for l, w in PW.items():
 <div id="pm"><p class="note">{c['js']}</p></div>
 <h2>{c['h']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in c['p'])}</ul>
 <p class="pn"><a href="../">{w['all']}</a></p></article>
-<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=6', 'lang': {x: f'/js/practice-{x}.js?v=37' for x in ('hi', 'mr')}})}</script>
-<script src="{n2}js/practice-gen.js?v=11" defer></script><script src="{n2}js/paper.js?v=3" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
+<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=6', 'lang': {x: f'/js/practice-{x}.js?v=38' for x in ('hi', 'mr')}})}</script>
+<script src="{n2}js/practice-gen.js?v=11" defer></script><script src="{n2}js/paper.js?v=4" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
 # what Vina can do and what is free (the same numbers as worker/vidya-mitra.js; checked below)
 VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
 VN = {'g': _wn('GUEST_DAILY'), 'd': _wn('DAILY'), 'b': _wn('BEST_MONTH'), 'm': _wn('BEST_A_DAY')}; assert VN == {'g': 2, 'd': 10, 'b': 5, 'm': 2}, 'Vina limits changed: change app.js and content/vina-page.json too'
@@ -971,7 +972,7 @@ def lastmod(u):
     import hashlib
     f = u + ('index.html' if u == '' or u.endswith('/') else '')
     if not os.path.exists(f): return TODAY
-    t = open(f, encoding='utf-8').read(); t = re.search(r'<title>.*?</title>', t, re.S).group(0) + re.sub(r'<(script|style|head)\b.*?</\1>', '', t, flags=re.S); t = ' '.join(re.sub(r'<[^>]+>', ' ', t).split()); h = hashlib.sha256(t.encode()).hexdigest()[:12]
+    t = open(f, encoding='utf-8').read(); t = re.sub(r'(<p class="share">.*?</a>).*?</p>', r'\1</p>', t, flags=re.S); t = re.search(r'<title>.*?</title>', t, re.S).group(0) + re.sub(r'<(script|style|head)\b.*?</\1>', '', t, flags=re.S); t = ' '.join(re.sub(r'<[^>]+>', ' ', t).split()); h = hashlib.sha256(t.encode()).hexdigest()[:12]
     if LM.get(u, [''])[0] != h: LM[u] = [h, TODAY]
     if LM[u][1] != TODAY: z = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(z.replace(f'"dateModified":"{TODAY}"', f'"dateModified":"{LM[u][1]}"'))
     return LM[u][1]

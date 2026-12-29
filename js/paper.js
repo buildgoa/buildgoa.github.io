@@ -100,7 +100,7 @@
   function keep() { var y = window.scrollY, h = app.offsetHeight; app.style.minHeight = h + 'px'; sheet().then(function () { app.style.minHeight = ''; window.scrollTo(0, y); }); }
   function share() {
     var ids = P.q.filter(function (i) { return !mine(i); }).map(function (id) { var p = id.split(':'); return p[0] === 'b' || p[0] === 'c' ? p[0] + p[1] : p[0] + '-' + (+p[1]).toString(36); }), u = location.origin + location.pathname + '#1/' + [P.lang, +P.two, P.marks, Math.round(P.neg * 100), P.time, P.cols, P.sets, +P.omr, +P.why].join('.') + '/' + ids.join(','); if (!ids.length) return alertBox(W.share0);
-    var t = P.title || C.w[P.lang].titled; stat('paper-share'); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ title: t, text: t + ' · ' + W.sharet, url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { alertBox(W.copied); }, function () { prompt(W.share, u); }); else prompt(W.share, u);
+    var t = P.title || C.w[P.lang].titled; stat('paper-share'); if (window.VVShare) VVShare({ title: t, text: t + ' · ' + W.sharet, url: u }); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { alertBox(W.copied); }, function () { prompt(W.share, u); }); else prompt(W.share, u);
   }
   function alertBox(t) { var p = app.querySelector('.ptl .note'); if (p) { p.textContent = t; p.setAttribute('role', 'status'); } }
   function open(h) { // a shared paper

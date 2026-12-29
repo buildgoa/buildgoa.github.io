@@ -358,13 +358,13 @@
   function key2(v) { return v.ids.map(enc).join() + '/' + bits(v.a.r); }
   function mixed10() { var ks = function (s) { return mix(G.topics.filter(function (t) { return t.sec === s; })).slice(0, 3).map(function (t) { return t.k + ':' + (1 + rnd(9e8)); }); }; return mix(ks('maths').concat(ks('reasoning'), secIds('english', 2), secIds('gk', 2))); }
   function vsNew(t) { if (t && t !== 'mix' && top(t)) start(top(t).n, topicIds(t, 10), 'topic', t); else start('Mixed 10', mixed10(), 'mixed'); }
-  function send(text, v) { var u = location.origin + '/practice/' + (TR ? LANG + '/' : '') + 'challenge/#' + pack(v); if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ text: text, url: u }).catch(function () {}); else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + u), '_blank', 'noopener'); }
+  function send(text, v) { var u = location.origin + '/practice/' + (TR ? LANG + '/' : '') + 'challenge/#' + pack(v); if (window.VVShare) VVShare({ text: text, url: u }); else window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + u), '_blank', 'noopener'); }
   function vsSend(l, t) { // l: the answers just given
     var v = { ids: l.map(function (x) { return x.id; }), a: { r: l.map(function (x) { return x.ok ? 1 : 0; }), s: Math.round(sum(l.map(function (x) { return Math.min(x.ms, 6e5); })) / 1000) }, t: t || 'mix' }, k = key2(v);
     D.sent = (D.sent || []).filter(function (x) { return x !== k; }).concat(k).slice(-20); save(); stat('vs-send'); send(L('⚔️ I got ' + sum(v.a.r) + ' out of ' + v.ids.length + ' in Vidyavana exam practice. Can you beat me? Same questions, no sign-in:'), v);
   }
   function vsHome() {
-    show('<button class="pback" data-go="home">← All practice</button><h2>⚔️ Challenge a friend</h2><div class="pcard"><ol class="pol"><li>Answer 10 questions.</li><li>Send the link on WhatsApp.</li><li>Your friend gets the same 10, and sees both scores.</li><li>They can send their score back to you.</li></ol><p><button class="btn" data-v="mix">Start with a mixed 10</button></p></div><h3 class="psec">Or pick a topic</h3><div class="ptopics">' + TOP.filter(function (t) { return topicIds(t.k, 5).length > 4; }).map(function (t) { return '<button data-v="' + t.k + '"><b>' + esc(t.n) + '</b><small>' + SEC[t.s] + '</small></button>'; }).join('') + '</div>');
+    show('<button class="pback" data-go="home">← All practice</button><h2>⚔️ Challenge a friend</h2><div class="pcard"><ol class="pol"><li>Answer 10 questions.</li><li>Send the link on WhatsApp or any other app.</li><li>Your friend gets the same 10, and sees both scores.</li><li>They can send their score back to you.</li></ol><p><button class="btn" data-v="mix">Start with a mixed 10</button></p></div><h3 class="psec">Or pick a topic</h3><div class="ptopics">' + TOP.filter(function (t) { return topicIds(t.k, 5).length > 4; }).map(function (t) { return '<button data-v="' + t.k + '"><b>' + esc(t.n) + '</b><small>' + SEC[t.s] + '</small></button>'; }).join('') + '</div>');
     on('[data-go]', function () { nav(''); }); on('[data-v]', function (b) { vsNew(b.dataset.v); });
   }
   function vsOpen(s) {
