@@ -226,6 +226,26 @@
    "matching lists and long paragraph questions",
    "मिलान वाली सूचियाँ और लंबे अनुच्छेद वाले प्रश्न",
    "जोड्या लावा आणि लांब परिच्छेदांचे प्रश्न"
+  ],
+  "stetsub": [
+   "your own subject, which has most of the marks",
+   "आपका अपना विषय, जिसके सबसे ज़्यादा अंक हैं",
+   "तुमचा स्वतःचा विषय, ज्याला सर्वाधिक गुण आहेत"
+  ],
+  "tresub": [
+   "your own subject for Classes 6 to 12",
+   "कक्षा 6 से 12 के लिए आपका अपना विषय",
+   "इयत्ता 6 ते 12 साठी तुमचा स्वतःचा विषय"
+  ],
+  "drawpap": [
+   "the drawing test",
+   "ड्रॉइंग की परीक्षा",
+   "चित्रकला चाचणी"
+  ],
+  "engsub": [
+   "your engineering branch",
+   "आपकी इंजीनियरिंग शाखा",
+   "तुमची अभियांत्रिकी शाखा"
   ]
  },
  "exams": {
@@ -795,6 +815,78 @@
    "t": "maths reasoning english",
    "k": "bank",
    "g": "bankga later"
+  },
+  "bihar-stet": {
+   "t": "ntteach*4 cdlearn*3 cdeval*2 cddev evsfacts*2 bihar maths*2 reasoning*2 gk current",
+   "k": "stet",
+   "g": "stetsub"
+  },
+  "bpsc-tre-4": {
+   "t": "science*4 maths*4 reasoning*3 history*2 bihar*2 geography*2 polity civic economy evsfacts*2 current*2 hindi*2 english*2",
+   "k": "tre",
+   "g": "tresub"
+  },
+  "reet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "l2": "hi",
+   "g": "tetsan"
+  },
+  "mp-tet": {
+   "t": "",
+   "p": "1",
+   "l2": "hi",
+   "g": "tetsan stetsub"
+  },
+  "kvs-nvs": {
+   "t": "reasoning*4 maths*4 computer*4 gk*3 current english*2 hindi*2",
+   "k": "kvs",
+   "g": "stetsub"
+  },
+  "iiser-iat": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2 jphy*2 jche*2 jmat*2 jfig",
+   "k": "iat",
+   "g": "sciall scideep"
+  },
+  "nest": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 bicell*2 biplant*2 bihum*2 bigen*2 bieco*2 jphy*2 jche*2 jmat*2 jfig",
+   "k": "nest",
+   "g": "sciall scideep"
+  },
+  "cusat-cat": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy jche jmat*2 jfig",
+   "k": "cusat",
+   "g": "sciall"
+  },
+  "nata": {
+   "t": "vizfig*5 absfig*3 dsgn*4 hmcoord hmtrig area reasoning*2 msdsgn",
+   "k": "nata",
+   "g": "drawpap"
+  },
+  "rpf": {
+   "t": "gk*4 science*2 maths*4 reasoning*4 current*2",
+   "k": "rpf",
+   "g": "later"
+  },
+  "ssc-stenographer": {
+   "t": "english*6 reasoning*3 gk*3 current",
+   "k": "steno",
+   "g": "later"
+  },
+  "ssc-je": {
+   "t": "reasoning*4 gk*4 current",
+   "k": "sscje",
+   "g": "engsub"
+  },
+  "bihar-police-constable": {
+   "t": "science*3 bihar*2 history geography polity economy maths*3 hindi*3 english*2 current*2",
+   "k": "bihpol",
+   "g": "statebud later"
+  },
+  "rajasthan-police-constable": {
+   "t": "rajasthan*5 womlaw*2 reasoning*4 computer*3 science gk*2 current",
+   "k": "rajpol",
+   "g": "statebud later"
   }
  }
 }

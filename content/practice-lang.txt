@@ -2224,6 +2224,16 @@ GATE General Aptitude: verbal | GATE जनरल एप्टीट्यूड
 GATE, CUET PG, IIT JAM, NEET PG and design | GATE, CUET PG, IIT JAM, NEET PG और डिज़ाइन | GATE, CUET PG, IIT JAM, NEET PG आणि डिझाइन
 1-mark questions | 1 अंक वाले प्रश्न | 1 गुणाचे प्रश्न
 2-mark questions | 2 अंक वाले प्रश्न | 2 गुणांचे प्रश्न
+Laws that protect women and children | महिलाओं और बच्चों की रक्षा के क़ानून | स्त्रिया आणि मुलांचे रक्षण करणारे कायदे
+Art of teaching | शिक्षण कला | अध्यापन कला
+Current affairs and general awareness | करेंट अफ़ेयर्स और सामान्य जानकारी | चालू घडामोडी आणि सामान्य माहिती
+History and Bihar | इतिहास और बिहार | इतिहास आणि बिहार
+Civics and economy | नागरिक शास्त्र और अर्थव्यवस्था | नागरिकशास्त्र आणि अर्थव्यवस्था
+Current affairs and Bihar | करेंट अफ़ेयर्स और बिहार | चालू घडामोडी आणि बिहार
+Social science | सामाजिक विज्ञान | सामाजिक शास्त्रे
+Shapes and space | आकृतियाँ और स्थान | आकृत्या आणि अवकाश
+Architecture and design | वास्तुकला और डिज़ाइन | वास्तुकला आणि डिझाइन
+Teacher tests and teacher jobs | शिक्षक परीक्षाएँ और शिक्षक भर्ती | शिक्षक परीक्षा आणि शिक्षक भरती
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2622,6 +2632,78 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= Bihar STET pattern: the common part
+h बिहार STET पैटर्न: साझा भाग
+m बिहार STET पॅटर्न: समान भाग
+= Both papers of Bihar STET have this common part of 50 questions. The other 100 questions are on your own subject and are not here. The real exam gives 2½ hours for all 150, so 50 minutes here is a good target.
+h बिहार STET के दोनों पेपरों में 50 प्रश्नों का यह साझा भाग होता है। बाक़ी 100 प्रश्न आपके अपने विषय पर हैं और यहाँ नहीं हैं। असली परीक्षा में सभी 150 के लिए 2½ घंटे मिलते हैं, इसलिए यहाँ 50 मिनट अच्छा लक्ष्य है।
+m बिहार STET च्या दोन्ही पेपरमध्ये 50 प्रश्नांचा हा समान भाग असतो. उरलेले 100 प्रश्न तुमच्या स्वतःच्या विषयावर असतात आणि इथे नाहीत. खऱ्या परीक्षेत सर्व 150 साठी 2½ तास मिळतात, म्हणून इथे 50 मिनिटे हे चांगले लक्ष्य आहे.
+= Bihar TRE-4 pattern (Classes 1 to 5)
+h बिहार TRE-4 पैटर्न (कक्षा 1 से 5)
+m बिहार TRE-4 पॅटर्न (इयत्ता 1 ते 5)
+= The first 30 questions are the language part. You need 30% in it, but its marks do not count for the merit list. The other 120 are General Studies. The number of questions in each subject is our own split. The marks and choice E are as reported from advertisement 15/2026.
+h पहले 30 प्रश्न भाषा भाग के हैं। उसमें 30% चाहिए, पर उसके अंक मेरिट सूची में नहीं जुड़ते। बाक़ी 120 सामान्य अध्ययन के हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। अंक और विकल्प E विज्ञापन 15/2026 की ख़बरों के अनुसार हैं।
+m पहिले 30 प्रश्न भाषा भागाचे आहेत. त्यात 30% हवेत, पण त्याचे गुण गुणवत्ता यादीत धरत नाहीत. उरलेले 120 सामान्य अध्ययनाचे आहेत. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. गुण आणि पर्याय E जाहिरात 15/2026 च्या बातम्यांनुसार आहेत.
+= KVS and NVS Tier 1 pattern
+h KVS और NVS टियर 1 पैटर्न
+m KVS आणि NVS टियर 1 पॅटर्न
+= This is the first test for PRT, TGT and PGT posts in the 2025 to 2026 round. It only picks people for Tier 2. The last 10 questions are in an Indian language that you choose. Here they are in Hindi. Tier 2 is on your own subject and is not here.
+h यह 2025 से 2026 के दौर में PRT, TGT और PGT पदों की पहली परीक्षा है। यह केवल टियर 2 के लिए लोगों को चुनती है। आख़िरी 10 प्रश्न आपकी चुनी हुई भारतीय भाषा के होते हैं। यहाँ वे हिन्दी के हैं। टियर 2 आपके अपने विषय पर है और यहाँ नहीं है।
+m ही 2025 ते 2026 च्या फेरीतील PRT, TGT आणि PGT पदांची पहिली परीक्षा आहे. ती फक्त टियर 2 साठी लोकांची निवड करते. शेवटचे 10 प्रश्न तुम्ही निवडलेल्या भारतीय भाषेचे असतात. इथे ते हिंदीचे आहेत. टियर 2 तुमच्या स्वतःच्या विषयावर असतो आणि इथे नाही.
+= IISER Aptitude Test (IAT) pattern
+h IISER एप्टीट्यूड टेस्ट (IAT) पैटर्न
+m IISER ॲप्टिट्यूड टेस्ट (IAT) पॅटर्न
+= This is the 2026 pattern. The IISERs say that the 2027 pattern will come soon. All four subjects count, even the one that you did not study in Class 12.
+h यह 2026 का पैटर्न है। IISER कहते हैं कि 2027 का पैटर्न जल्द आएगा। चारों विषय गिने जाते हैं, वह भी जो आपने कक्षा 12 में नहीं पढ़ा।
+m हा 2026 चा पॅटर्न आहे. IISER म्हणतात की 2027 चा पॅटर्न लवकरच येईल. चारही विषय धरले जातात, तुम्ही इयत्ता 12 मध्ये न शिकलेलाही.
+= NEST pattern
+h NEST पैटर्न
+m NEST पॅटर्न
+= In the real exam only your best three subjects count, so the merit list is out of 180. Here you see the marks of all four.
+h असली परीक्षा में आपके सबसे अच्छे तीन विषय ही गिने जाते हैं, इसलिए मेरिट सूची 180 में से बनती है। यहाँ आपको चारों के अंक दिखते हैं।
+m खऱ्या परीक्षेत तुमचे सर्वोत्तम तीन विषयच धरले जातात, म्हणून गुणवत्ता यादी 180 पैकी बनते. इथे तुम्हाला चारही विषयांचे गुण दिसतात.
+= CUSAT CAT pattern (BTech)
+h CUSAT CAT पैटर्न (BTech)
+m CUSAT CAT पॅटर्न (BTech)
+= You have only 48 seconds for a question here, so speed matters more than in JEE Main.
+h यहाँ एक प्रश्न के लिए केवल 48 सेकंड हैं, इसलिए JEE Main से ज़्यादा रफ़्तार चाहिए।
+m इथे एका प्रश्नासाठी फक्त 48 सेकंद आहेत, म्हणून JEE Main पेक्षा जास्त वेग हवा.
+= NATA Part B practice
+h NATA भाग B का अभ्यास
+m NATA भाग B चा सराव
+= The real Part B is also 50 questions in 90 minutes, for 120 marks, and it changes with your answers. NATA does not say how many questions come from each topic, so the split and the marks here are ours. Part A, the drawing test for 80 marks, is not here.
+h असली भाग B में भी 90 मिनट में 50 प्रश्न हैं, 120 अंकों के लिए, और वह आपके उत्तरों के हिसाब से बदलता है। NATA यह नहीं बताता कि किस विषय से कितने प्रश्न आते हैं, इसलिए यहाँ बँटवारा और अंक हमारे हैं। भाग A, यानी 80 अंकों की ड्रॉइंग परीक्षा, यहाँ नहीं है।
+m खऱ्या भाग B मध्येही 90 मिनिटांत 50 प्रश्न असतात, 120 गुणांसाठी, आणि तो तुमच्या उत्तरांनुसार बदलतो. कोणत्या विषयातून किती प्रश्न येतात हे NATA सांगत नाही, म्हणून इथली विभागणी आणि गुण आमचे आहेत. भाग A, म्हणजे 80 गुणांची चित्रकला चाचणी, इथे नाही.
+= RPF Constable and SI pattern
+h RPF कांस्टेबल और SI पैटर्न
+m RPF कॉन्स्टेबल आणि SI पॅटर्न
+= This is the paper of the last recruitment, in 2024 to 2025. The rules changed in October 2025, and the next one is to be held by the SSC, so its paper can be different.
+h यह 2024 से 2025 की पिछली भर्ती का पेपर है। नियम अक्टूबर 2025 में बदले, और अगली भर्ती SSC को करानी है, इसलिए उसका पेपर अलग हो सकता है।
+m हा 2024 ते 2025 च्या मागील भरतीचा पेपर आहे. नियम ऑक्टोबर 2025 मध्ये बदलले, आणि पुढील भरती SSC ने करायची आहे, म्हणून तिचा पेपर वेगळा असू शकतो.
+= SSC Stenographer pattern
+h SSC स्टेनोग्राफ़र पैटर्न
+m SSC स्टेनोग्राफर पॅटर्न
+= In the real exam the parts are reported to be locked to 30, 30 and 60 minutes. Here you have one clock, so try to keep to that yourself. The shorthand test comes later and is not here.
+h ख़बरों के अनुसार असली परीक्षा में भाग 30, 30 और 60 मिनट पर बंद होते हैं। यहाँ एक ही घड़ी है, इसलिए यह ख़ुद निभाने की कोशिश करें। आशुलिपि परीक्षा बाद में होती है और यहाँ नहीं है।
+m बातम्यांनुसार खऱ्या परीक्षेत भाग 30, 30 आणि 60 मिनिटांना बंद होतात. इथे एकच घड्याळ आहे, म्हणून ते स्वतः पाळायचा प्रयत्न करा. लघुलेखन चाचणी नंतर असते आणि इथे नाही.
+= SSC JE Paper 1: the common parts
+h SSC JE पेपर 1: साझा भाग
+m SSC JE पेपर 1: समान भाग
+= Paper 1 has 200 questions in 2 hours. The other 100 are on your own branch: civil, mechanical or electrical. They are not here.
+h पेपर 1 में 2 घंटे में 200 प्रश्न होते हैं। बाक़ी 100 आपकी अपनी शाखा पर हैं: सिविल, मैकेनिकल या इलेक्ट्रिकल। वे यहाँ नहीं हैं।
+m पेपर 1 मध्ये 2 तासांत 200 प्रश्न असतात. उरलेले 100 तुमच्या स्वतःच्या शाखेवर असतात: सिव्हिल, मेकॅनिकल किंवा इलेक्ट्रिकल. ते इथे नाहीत.
+= Bihar Police Constable pattern
+h बिहार पुलिस कांस्टेबल पैटर्न
+m बिहार पोलिस कॉन्स्टेबल पॅटर्न
+= The notice gives no number of questions for each subject, so the split is ours. You need 30%. This paper only picks people for the physical test, and the final list is made from the marks of the run, the high jump and the shot put.
+h नोटिस में हर विषय के प्रश्नों की संख्या नहीं दी गई है, इसलिए बँटवारा हमारा है। 30% चाहिए। यह पेपर केवल शारीरिक परीक्षा के लिए लोगों को चुनता है, और अंतिम सूची दौड़, ऊँची कूद और गोला फेंक के अंकों से बनती है।
+m सूचनेत प्रत्येक विषयाच्या प्रश्नांची संख्या दिलेली नाही, म्हणून विभागणी आमची आहे. 30% हवेत. हा पेपर फक्त शारीरिक चाचणीसाठी लोकांची निवड करतो, आणि अंतिम यादी धावणे, उंच उडी आणि गोळाफेक यांच्या गुणांवरून बनते.
+= Rajasthan Police Constable pattern
+h राजस्थान पुलिस कांस्टेबल पैटर्न
+m राजस्थान पोलिस कॉन्स्टेबल पॅटर्न
+= This is the 2025 pattern. Reasoning and computers have 60 questions together, and the split between them is ours.
+h यह 2025 का पैटर्न है। तर्कशक्ति और कंप्यूटर के मिलाकर 60 प्रश्न हैं, और दोनों के बीच का बँटवारा हमारा है।
+m हा 2025 चा पॅटर्न आहे. तर्कशक्ती आणि संगणकाचे मिळून 60 प्रश्न असतात, आणि दोन्हींमधील विभागणी आमची आहे.
 = Read the passage
 h गद्यांश पढ़ें
 m उतारा वाचा

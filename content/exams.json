@@ -5729,6 +5729,791 @@
    ],
    "v": false,
    "ck": "2026-12-29"
+  },
+  {
+   "id": "bihar-stet",
+   "n": "Bihar STET (Secondary Teacher Eligibility Test)",
+   "by": "Bihar School Examination Board (BSEB)",
+   "cat": "teach",
+   "st": "Bihar",
+   "for": "People who want to teach Classes 9 to 12 in Bihar. Paper 1 is for Classes 9 and 10, and Paper 2 for Classes 11 and 12.",
+   "url": "https://biharboardonline.bihar.gov.in/",
+   "src": "teaching exam news sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of STET 2026",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification (expected)",
+     "m": "2027-01"
+    },
+    {
+     "k": "exam",
+     "t": "Next exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "STET 2026 was held from 25 October to 22 November 2026. The first answer key came on 8 December. News reports say that the next notification can come in January 2027, but the Board has not said so yet.",
+   "pat": {
+    "h": "Each paper",
+    "r": [
+     [
+      "Your own subject",
+      100,
+      100
+     ],
+     [
+      "Art of teaching",
+      30,
+      30
+     ],
+     [
+      "Other skills: general knowledge, environment, maths and reasoning",
+      20,
+      20
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 50% in the general category. It is lower for the reserved categories."
+   },
+   "aka": [
+    "BSEB STET",
+    "Bihar Secondary TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "bpsc-tre-4",
+   "n": "Bihar TRE-4 (BPSC teacher recruitment)",
+   "by": "Bihar Public Service Commission (BPSC)",
+   "cat": "teach",
+   "st": "Bihar",
+   "for": "Trained teachers with CTET, Bihar TET or STET, for 33,320 teacher posts in Classes 1 to 12.",
+   "url": "https://bpsc.bihar.gov.in/",
+   "src": "news reports of the state education minister’s words of 28 December 2026, and of advertisement 15/2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Exam date from BPSC",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-04"
+    }
+   ],
+   "note": "The forms are closed. The education minister said on 28 December that the exam is likely in April 2027. BPSC has not given the date yet. Some websites still describe a prelims and a mains. That was the older advertisement 14/2026, which was cancelled. There is now only one exam.",
+   "pat": {
+    "h": "Classes 1 to 5",
+    "r": [
+     [
+      "Language (only to qualify)",
+      30,
+      30
+     ],
+     [
+      "General Studies",
+      120,
+      120
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false,
+    "x": "There are five choices. If you skip a question, mark E, because an empty row also loses ⅓ mark. You need 30% in the language part, and its marks do not count for the merit list. For Classes 6 to 12, General Studies has 40 questions and your own subject has 80."
+   },
+   "aka": [
+    "BPSC TRE 4.0",
+    "Bihar teacher vacancy",
+    "BPSC Shikshak"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "reet",
+   "n": "REET 2027 (Rajasthan)",
+   "by": "Board of Secondary Education, Rajasthan",
+   "cat": "teach",
+   "st": "Rajasthan",
+   "for": "People who want to teach Classes 1 to 8 in Rajasthan. The certificate is valid for life.",
+   "url": "https://rajeduboard.rajasthan.gov.in/",
+   "src": "Rajasthan exam news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Many websites give dates for REET 2027, but these are guesses. The Board has not announced it. The last REET was on 27 and 28 February 2025, and its notification came in December 2024. After REET there is a separate main exam for the teaching posts.",
+   "pat": {
+    "h": "Level 1 (Classes 1 to 5)",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none for a wrong answer, but a row left empty loses ⅓ mark",
+    "ok": false,
+    "x": "There are five choices, and the fifth is for a question that you skip. If more than 10% of the rows are empty, you can be left out. You need 60% in the general category. In Level 2 (Classes 6 to 8), Mathematics and Science, or Social Studies, has 60 questions."
+   },
+   "aka": [
+    "RTET",
+    "Rajasthan TET",
+    "REET Pre"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mp-tet",
+   "n": "MP TET 2027 (Varg 2 and Varg 3)",
+   "by": "Madhya Pradesh Employees Selection Board (MPESB)",
+   "cat": "teach",
+   "st": "Madhya Pradesh",
+   "for": "People who want to teach in Madhya Pradesh. Varg 3 is for primary classes and Varg 2 for middle classes.",
+   "url": "https://esb.mp.gov.in/",
+   "src": "news reports of the MPESB exam calendar of 4 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification and form",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Varg 2 and Varg 3 (tentative)",
+     "m": "2027-04"
+    }
+   ],
+   "note": "The new test is both the eligibility test and the selection test. The calendar speaks of about 8,000 posts in Varg 3 and 6,000 in Varg 2. We opened the MPESB website on 29 December, but parts of it were closed for repair, so we could not read the calendar there. The test of 20 December 2026 was only for teachers already in service.",
+   "pat": {
+    "h": "Varg 3 (primary), last pattern",
+    "r": [
+     [
+      "Child Development and Pedagogy",
+      30,
+      30
+     ],
+     [
+      "Language 1",
+      30,
+      30
+     ],
+     [
+      "Language 2",
+      30,
+      30
+     ],
+     [
+      "Mathematics",
+      30,
+      30
+     ],
+     [
+      "Environmental Studies",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "none, so answer every question",
+    "ok": false,
+    "x": "You need 60%, or 50% if you belong to a reserved category of Madhya Pradesh. In Varg 2, 30 questions are common and 120 are on your own subject. The rule book for 2027 is not out yet, so the pattern can change."
+   },
+   "aka": [
+    "MPTET",
+    "MP Shikshak Patrata Pariksha",
+    "MPESB teacher test"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "kvs-nvs",
+   "n": "KVS and NVS teacher posts (PRT, TGT and PGT)",
+   "by": "Kendriya Vidyalaya Sangathan and Navodaya Vidyalaya Samiti",
+   "cat": "teach",
+   "for": "Trained teachers, for posts in Kendriya Vidyalayas and Navodaya Vidyalayas all over India.",
+   "url": "https://kvs.gov.in/",
+   "src": "KVS website, read on 29 December 2026, and teaching news sites",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "⚠️ We read the first page of the KVS website on 29 December 2026: its latest notices speak only of the old recruitment 01/2025",
+   "note": "The last round, 01/2025, had 14,967 posts and is in its final stage. CBSE held its exams. No new round is announced, so do not trust a website that gives a last date for 2027. You usually need CTET, so keep your certificate ready.",
+   "pat": {
+    "h": "Tier 1 in the 2025 to 2026 round",
+    "r": [
+     [
+      "General Reasoning",
+      20,
+      60
+     ],
+     [
+      "Numeric Ability",
+      20,
+      60
+     ],
+     [
+      "Basic Computer Literacy",
+      20,
+      60
+     ],
+     [
+      "General Knowledge",
+      20,
+      60
+     ],
+     [
+      "English",
+      10,
+      30
+     ],
+     [
+      "One other Indian language",
+      10,
+      30
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "1 mark for a wrong answer",
+    "ok": false,
+    "x": "Tier 1 only picks people for Tier 2, which is on your own subject. After that comes an interview."
+   },
+   "aka": [
+    "KVS PRT",
+    "KVS TGT",
+    "KVS PGT",
+    "Kendriya Vidyalaya teacher",
+    "Navodaya teacher"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "iiser-iat",
+   "v": true,
+   "n": "IISER Aptitude Test (IAT) 2027",
+   "by": "the seven IISERs",
+   "cat": "entrance",
+   "for": "Class 12 science students who love science, for the five-year BS-MS course at the seven IISERs. Some IISERs also have BS and BTech courses.",
+   "url": "https://iiseradmission.in/",
+   "src": "IISER notice of 14 December 2026 and the eligibility page, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-06-06"
+    }
+   ],
+   "note": "You need 60% in all the subjects of Class 12 taken together, or 55% for SC, ST and disabled students. You must have passed in 2025 or 2026, or be in Class 12 in 2027, and you need at least three of Biology, Chemistry, Mathematics and Physics. There are 2,343 seats. Last year the form opened in March.",
+   "pat": {
+    "h": "2026 paper",
+    "r": [
+     [
+      "Biology",
+      15,
+      60
+     ],
+     [
+      "Chemistry",
+      15,
+      60
+     ],
+     [
+      "Mathematics",
+      15,
+      60
+     ],
+     [
+      "Physics",
+      15,
+      60
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 4",
+    "ok": false,
+    "x": "The IISERs say that the 2027 pattern and syllabus will be released soon."
+   },
+   "aka": [
+    "IAT",
+    "IISER entrance"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "nest",
+   "n": "NEST 2027 (NISER and CEBS)",
+   "by": "NISER Bhubaneswar and UM-DAE CEBS Mumbai",
+   "cat": "entrance",
+   "for": "Class 12 science students, for the five-year Integrated MSc at NISER Bhubaneswar and CEBS Mumbai.",
+   "url": "https://www.nestexam.in/",
+   "src": "nestexam.in, read on 29 December 2026; the 2026 exam was on 6 June",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Registration opens",
+     "m": "2027-01"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (expected)",
+     "m": "2027-06"
+    }
+   ],
+   "chk": "⚠️ We read nestexam.in on 29 December 2026: registration opens in January 2027, but there is no exam date yet. June is our estimate from last year",
+   "note": "Students of the course can get ₹60,000 a year as a scholarship. NISER has 200 seats and CEBS about 57. From 2027 NISER will also teach Computer Science and Earth and Planetary Sciences. You need 60% in Class 12, or 55% for SC, ST and disabled students. The syllabus for 2027 and old papers are on the NEST website, free.",
+   "pat": {
+    "h": "One paper",
+    "r": [
+     [
+      "Biology",
+      20,
+      60
+     ],
+     [
+      "Chemistry",
+      20,
+      60
+     ],
+     [
+      "Mathematics",
+      20,
+      60
+     ],
+     [
+      "Physics",
+      20,
+      60
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 3",
+    "ok": false,
+    "x": "Your best three subjects count, so the merit list is out of 180."
+   },
+   "aka": [
+    "National Entrance Screening Test",
+    "NISER entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "cusat-cat",
+   "v": true,
+   "n": "CUSAT CAT 2027",
+   "by": "Cochin University of Science and Technology",
+   "cat": "entrance",
+   "st": "Kerala",
+   "for": "Class 12 students, for BTech, Integrated MSc, law and other courses at CUSAT in Kochi.",
+   "url": "https://admissions.cusat.ac.in/",
+   "src": "CUSAT notice of 20 November 2026, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification and form",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam (tentative)",
+     "ds": [
+      "2027-05-08",
+      "2027-05-09",
+      "2027-05-10"
+     ]
+    }
+   ],
+   "note": "CUSAT itself calls these dates tentative. News sites expect the form in January 2027. Each course has its own test code, so look for the code of your course first.",
+   "pat": {
+    "h": "BTech paper (test code 101)",
+    "r": [
+     [
+      "Mathematics",
+      90,
+      360
+     ],
+     [
+      "Physics",
+      75,
+      300
+     ],
+     [
+      "Chemistry",
+      60,
+      240
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "1 mark for a wrong answer; a right answer gives 4",
+    "ok": false,
+    "x": "To get a rank you need at least 10 marks in Mathematics, and 10 marks in Physics and Chemistry together."
+   },
+   "aka": [
+    "Cochin University entrance"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "nata",
+   "n": "NATA 2027 (architecture)",
+   "by": "Council of Architecture",
+   "cat": "entrance",
+   "for": "Class 12 students with Maths, for the five-year BArch course at colleges all over India.",
+   "url": "https://www.nata.in/",
+   "src": "nata.in, read on 29 December 2026; last year’s tests began in April",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Registration",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "First tests (expected)",
+     "m": "2027-04"
+    }
+   ],
+   "chk": "⚠️ We read nata.in on 29 December 2026: it says that registration will commence soon, and gives no dates. April is our estimate from last year",
+   "note": "There are several test days, so you can choose. The IITs do not use NATA: for them you need JEE Main and JEE Advanced with the architecture test.",
+   "pat": {
+    "h": "One test",
+    "r": [
+     [
+      "Part A: drawing and composition, on paper",
+      3,
+      80
+     ],
+     [
+      "Part B: 42 with choices and 8 without, on computer",
+      50,
+      120
+     ]
+    ],
+    "t": "3 hours, 90 minutes for each part",
+    "neg": "none is reported",
+    "ok": false,
+    "x": "To qualify you need 20 of 80 in Part A, 30 of 120 in Part B, and 70 of 200 in all."
+   },
+   "aka": [
+    "National Aptitude Test in Architecture",
+    "BArch entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "rpf",
+   "n": "RPF Constable and Sub-Inspector",
+   "by": "Railway Protection Force; the next exam is to be held by the SSC",
+   "cat": "defence",
+   "for": "Class 10 pass for Constable, and graduates for Sub-Inspector, in the railway police force.",
+   "url": "https://ssc.gov.in/",
+   "src": "exam news sites on the RPF (Amendment) Rules of 17 October 2025",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Take care: some websites show a new RPF vacancy with a last date. No such notification is out. Since the rules of October 2025, the SSC is to hold this recruitment, so watch the SSC website. After the written test come a run, jumps and a height check.",
+   "pat": {
+    "h": "Paper of the last round (2024 to 2025)",
+    "r": [
+     [
+      "General Awareness",
+      50,
+      50
+     ],
+     [
+      "Arithmetic",
+      35,
+      35
+     ],
+     [
+      "Reasoning",
+      35,
+      35
+     ]
+    ],
+    "t": "90 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false,
+    "x": "The SSC can use another pattern for the next round."
+   },
+   "aka": [
+    "Railway Protection Force",
+    "RPF SI"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ssc-stenographer",
+   "n": "SSC Stenographer (Grade C and D)",
+   "by": "Staff Selection Commission",
+   "cat": "ssc",
+   "for": "Class 12 pass people who know shorthand, for stenographer posts in central offices.",
+   "url": "https://ssc.gov.in/",
+   "src": "SSC notice board, read on 29 December 2026, and news reports of the result note of 23 December",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Skill test, last week (tentative)",
+     "m": "2027-01"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next written exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The result of the 2026 computer test came on 23 December: 5,744 people for Grade C and 18,666 for Grade D go to the skill test. In it you take down 10 minutes of speech, at 100 words a minute for Grade C and 80 for Grade D, and then type it. The last notification came in April.",
+   "pat": {
+    "h": "Computer test",
+    "r": [
+     [
+      "General Intelligence and Reasoning",
+      50,
+      50
+     ],
+     [
+      "General Awareness",
+      50,
+      50
+     ],
+     [
+      "English Language and Comprehension",
+      100,
+      100
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "Half of the marks are for English."
+   },
+   "aka": [
+    "SSC Steno"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ssc-je",
+   "n": "SSC Junior Engineer (JE) 2026",
+   "by": "Staff Selection Commission",
+   "cat": "ssc",
+   "for": "People with a diploma or degree in civil, mechanical or electrical engineering, for Junior Engineer posts in central departments.",
+   "url": "https://ssc.gov.in/",
+   "src": "exam news sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of Paper 1",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Paper 1 was held from 2 to 6 November 2026, and for telecom from 30 November to 1 December. The notice had planned Paper 2 for December 2026. We found no Paper 1 result among the ten newest notices on the SSC website on 29 December, so Paper 2 will be later. The marks of Paper 1 only qualify you. Paper 2, with 300 marks, decides the merit list.",
+   "pat": {
+    "h": "Paper 1",
+    "r": [
+     [
+      "General Intelligence and Reasoning",
+      50,
+      50
+     ],
+     [
+      "General Awareness",
+      50,
+      50
+     ],
+     [
+      "Your engineering branch",
+      100,
+      100
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "You need 30% in the general category, 25% for OBC and EWS, and 20% for the others."
+   },
+   "aka": [
+    "SSC JE"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "bihar-police-constable",
+   "n": "Bihar Police Constable",
+   "by": "Central Selection Board of Constable (CSBC), Bihar",
+   "cat": "defence",
+   "st": "Bihar",
+   "for": "Class 12 pass, for Constable posts in the Bihar Police.",
+   "url": "https://csbc.bihar.gov.in/",
+   "src": "CSBC website, read on 29 December 2026, and exam news sites",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next written test",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "⚠️ We read the CSBC website on 29 December 2026: it has no new advertisement for general Constable posts",
+   "note": "Take care: some websites show a form for 19,450 posts that closed in December 2026. The Board’s website has no such notice. The last round had 19,838 posts, and its final result came on 27 May 2026. The next big round is expected in 2027, but there is no date.",
+   "pat": {
+    "h": "Written test in the last round",
+    "r": [
+     [
+      "Hindi, English, Maths, social science, science, general knowledge and current affairs",
+      100,
+      100
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "none is given in the notice",
+    "ok": false,
+    "x": "You need 30%. The written test only qualifies you. The final list is made from the physical test: 50 marks for the run, 25 for the shot put and 25 for the high jump."
+   },
+   "aka": [
+    "CSBC Constable",
+    "Bihar Police Sipahi"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "rajasthan-police-constable",
+   "n": "Rajasthan Police Constable",
+   "by": "Rajasthan Police",
+   "cat": "defence",
+   "st": "Rajasthan",
+   "for": "Class 12 pass people who have cleared the Rajasthan CET (senior secondary level), for Constable posts.",
+   "url": "https://police.rajasthan.gov.in/",
+   "src": "Rajasthan Police website, read on 29 December 2026, and exam news sites",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Next exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The Rajasthan Police website shows 10,810 empty Constable posts. News sites expect the notification in the first months of 2027, after the result of the CET that was held from 1 to 3 December 2026. The number of posts in it is not known yet.",
+   "pat": {
+    "h": "Written test in 2025",
+    "r": [
+     [
+      "Reasoning and basic computers",
+      60,
+      60
+     ],
+     [
+      "General knowledge, science, social science and current affairs",
+      35,
+      35
+     ],
+     [
+      "Laws on crimes against women and children",
+      10,
+      10
+     ],
+     [
+      "Rajasthan: history, culture, geography and government",
+      45,
+      45
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "You need 40%, or 36% for SC and ST. A run and a height check are also part of the selection."
+   },
+   "aka": [
+    "Raj Police Constable"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
   }
  ]
 }
