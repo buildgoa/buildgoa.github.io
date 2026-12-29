@@ -1851,6 +1851,8 @@ Uttar Pradesh | उत्तर प्रदेश | उत्तर प्र�
 Rajasthan | राजस्थान | राजस्थान
 Gujarat | गुजरात | गुजरात
 Karnataka | कर्नाटक | कर्नाटक
+Tamil Nadu | तमिलनाडु | तमिळनाडू
+West Bengal | पश्चिम बंगाल | पश्चिम बंगाल
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
 Andhra Pradesh general knowledge | आंध्र प्रदेश सामान्य ज्ञान | आंध्र प्रदेश सामान्य ज्ञान
 Madhya Pradesh general knowledge | मध्य प्रदेश सामान्य ज्ञान | मध्य प्रदेश सामान्य ज्ञान
@@ -1866,6 +1868,8 @@ Uttar Pradesh general knowledge | उत्तर प्रदेश साम�
 Rajasthan general knowledge | राजस्थान सामान्य ज्ञान | राजस्थान सामान्य ज्ञान
 Gujarat general knowledge | गुजरात सामान्य ज्ञान | गुजरात सामान्य ज्ञान
 Karnataka general knowledge | कर्नाटक सामान्य ज्ञान | कर्नाटक सामान्य ज्ञान
+Tamil Nadu general knowledge | तमिलनाडु सामान्य ज्ञान | तमिळनाडू सामान्य ज्ञान
+West Bengal general knowledge | पश्चिम बंगाल सामान्य ज्ञान | पश्चिम बंगाल सामान्य ज्ञान
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:

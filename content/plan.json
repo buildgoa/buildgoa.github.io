@@ -410,8 +410,8 @@
    "g": "statebud gsdeep"
   },
   "wbcs": {
-   "t": "maths reasoning gk*5 english current",
-   "g": "stategk gsdeep ownlang"
+   "t": "bengal*4 history*3 science*3 geography*3 polity*3 economy*3 english*2 maths*2 reasoning*2 current",
+   "g": "statebud gsdeep ownlang"
   },
   "gpsc-class-1-2": {
    "t": "gujarat*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
@@ -422,12 +422,12 @@
    "g": "stategk gsdeep ownlang"
   },
   "tnpsc-group-1": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep ownlang"
+   "t": "tamilnadu*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep ownlang"
   },
   "tnpsc-group-4": {
-   "t": "maths reasoning gk*4 current",
-   "g": "langpap stategk ownlang"
+   "t": "tamilnadu*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud langpap ownlang"
   },
   "tgpsc-group-1": {
    "t": "maths reasoning gk*4 current",
