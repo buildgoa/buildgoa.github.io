@@ -51,7 +51,10 @@ VIDS = json.loads(vm.group(1)) if vm else {}
 def clip(t, n=155):
     t = re.sub(r'<[^>]+>', ' ', t).replace('&nbsp;', ' ')
     t = re.sub(r'\s+', ' ', t).strip()
-    return t if len(t) <= n else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
+    if len(t) <= n: return t
+    c = t[:n + 12]; e = max(c.rfind(z) for z in ('. ', '। ', '? ', '! ')) # the last whole sentence, if it is long enough
+    if e >= 70: return c[:e + 1]
+    e = max(t[:n].rfind(z) for z in ('; ', ', ', ': ')); return t[:e] + '.' if e >= 90 else t[:n - 1].rsplit(' ', 1)[0].rstrip(',;:') + '…'
 
 # ================= Vidyavana Exams: the site inside the site (/exams/ and /practice/) =================
 XV = '21'  # version of css/exam.css and js/exam-app.js
@@ -213,7 +216,7 @@ for c in CH:
 {f'<h2>Try it: {E(t.get("t"))}</h2><p>{E(t.get("b"))}</p>' if t else ''}
 {cta(f"../../#gita-{n}", f"Take the chapter {n} quiz")}
 {nav}'''
-    page(f'gita/chapter-{n}/', f'Bhagavad Gita Chapter {n}: {c["en"]} ({c["yoga"]}) – summary, shlokas and meaning',
+    page(f'gita/chapter-{n}/', f'Bhagavad Gita Chapter {n} Summary and Meaning: {c["en"]}',
          clip(f'Bhagavad Gita chapter {n}, {c["en"]}: {c["sum"]} Key shlokas in Sanskrit with meaning, a story for children and simple practices.'),
          [('Home', ''), ('Bhagavad Gita', 'gita/'), (f'Chapter {n}', f'gita/chapter-{n}/')], body, kind='LearningResource')
 
@@ -569,6 +572,9 @@ def exam_pages(L):
     exjs = ('' if L == 'en' else f'<script src="{up}js/exam-{L}.js?v={XV}" defer></script>') + f'<script src="{up}js/exams.js?v=4" defer></script>'
     chp = lambda ks: '<ul class="tps">' + ''.join(f'<li><a href="{pl}#{"current" if k == "current" else "topic=" + k}" data-lv="{k}"><i></i>{tn_(k)}</a></li>' for k in ks) + '</ul>'
     long = lambda x: T(nm2(x['n'])[1]) if nm2(x['n'])[1] else ''
+    def more_hubs(x): # its type, its state and the months of its exams
+        h = ([(HCAT[x['cat']][0], T(HCAT[x['cat']][1]))] if x['cat'] in HCAT else []) + ([(hslug(x['st']), T('{n} exams 2027').replace('{n}', T(x['st'])))] if x.get('st') else []) + [(mslug(m), T('Exams in {n}').replace('{n}', MONL[L][int(m[5:]) - 1] + ' ' + m[:4])) for m in HMON if any(e['k'] == 'exam' and any(d[:7] == m for d in ev_days(e)) for e in x['ev'])][:3]
+        return f'<h3>{T("See also")}</h3><ul class="tps">' + ''.join(f'<li><a href="../{u}/">{E(n)}</a></li>' for u, n in h) + f'<li><a href="{pl}current-affairs/">{T("Current affairs with answers")}</a></li></ul>'
     for x in EX['exams']:
         rows = ''.join(f'<tr data-k="{e["k"]}" data-d="{ev_first(e)}" data-last="{(ev_days(e) or [ev_first(e)])[-1]}"{"" if ev_days(e) else " data-exp=1"}><td>{ET(e["t"])}</td><td><b>{E(when(e, L))}</b><span class="xleft"></span></td></tr>' for e in x['ev'])
         first = head(x); P = x.get('pat'); i = x['id']; pq = next((z for z in PLX if z['i'] == i), None)
@@ -607,9 +613,9 @@ def exam_pages(L):
 {smp}
 {patt}
 <section id="about"><h2>{T('About')}</h2><p>{ET(x['for'])}</p><p>{ET('Conducted by {n}.').replace('{n}', ET(x['by']))}</p><ul class="xr">{xrow(up + 'vina-ai/', 'chat', T('Ask Vina about this exam'), T('She plans, explains and solves doubts, also from a photo'))}{xrow('../tet/', 'book', T('Everything for teacher tests'), T('All papers, notes and mocks in one place')) if i in TETS else ''}{xrow('../mock-tests/', 'clock', T('All free mock tests'), T('Every mock test in one list'))}{xrow('../all/', 'cal', T('All exams'), T('Dates for every exam we follow'))}</ul>
-<h3>{T('Exams like this one')}</h3><ul class="tps">{''.join(f'<li><a href="../{z["id"]}/">{E(nm2(z["n"])[0])}</a></li>' for z in like(x))}</ul></section>
+<h3>{T('Exams like this one')}</h3><ul class="tps">{''.join(f'<li><a href="../{z["id"]}/">{E(nm2(z["n"])[0])}</a></li>' for z in like(x))}</ul>{more_hubs(x)}</section>
 </article>{exjs}"""
-        page(f'{X}{i}/', title, desc, [('Home', ''), ('Exam Desk', X), (nm2(x['n'])[0], f'{X}{i}/')], body, lang=L, alts=lalts(i + '/'))
+        hu, hn = home_hub(x); page(f'{X}{i}/', title, desc, [('Home', ''), ('Exam Desk', X)] + ([(T(hn) if hn else T('{n} exams 2027').replace('{n}', T(x['st'])), f'{X}{hu}/')] if hu else []) + [(nm2(x['n'])[0], f'{X}{i}/')], body, lang=L, alts=lalts(i + '/'))
     # the list, soonest first
     chips2 = f'<button type="button" data-c="" aria-pressed="true">{T("All")}</button>' + ''.join(f'<button type="button" data-c="{k}" aria-pressed="false">{ET(v)}</button>' for k, v in EX['cats'].items())
     def lrow(x, a, pick=0):
@@ -626,7 +632,7 @@ def exam_pages(L):
 <p>{T('Not sure yet?')} <a href="{u1}practice/{'' if L == 'en' else L + '/'}">{T('Just start practising')}</a></p></div>
 <div id="xapp" hidden></div>
 <h2>{T('Last dates to apply')}</h2><div id="xsoon"><ul class="xr">{''.join(lrow(x, '') for x in SOON)}</ul></div>
-<p><a href="all/">{T('See the dates of all {n} exams', len(EX['exams']))}</a></p><p><a href="mock-tests/">{T('All free mock tests')}</a></p></article>{lj}""", kind='CollectionPage', lang=L, alts=lalts(''))
+<p><a href="all/">{T('See the dates of all {n} exams', len(EX['exams']))}</a></p><p><a href="mock-tests/">{T('All free mock tests')}</a></p>{hub_links(L, u1)}</article>{lj}""", kind='CollectionPage', lang=L, alts=lalts(''))
     page(X + 'all/', 'Exam Calendar 2027: Last Dates and Exam Dates for UPSC, JEE, NEET, GATE, Banks, Railways | Vidyavana' if L == 'en' else T('Exam calendar 2027: last dates to apply and exam dates') + ' | ' + T('Vidyavana'),
          clip(T('Free exam calendar for 2027 with last dates to apply and exam dates for UPSC, JEE Main, NEET, GATE, CUET, banking, railways, defence, SSC and state exams, with official links and phone reminders.')),
          [('Home', ''), (T('Vidyavana Exams'), X), (T('All exams'), X + 'all/')],
@@ -650,7 +656,59 @@ def mock_page(L): # every mock test on one page that can be read without any scr
          [('Home', ''), (T('Vidyavana Exams'), X), (T('Free mock tests'), X + 'mock-tests/')],
          f'''{lnav(L, up, 'mock-tests/')}<article class="lesson exam"><h1>{T('Free mock tests')}</h1><p class="lead">{T('{n} mock tests, free and without sign-in. Marks at once, every answer explained, and a report of your weak topics. Most are also in Hindi and Marathi.', len(seen))}</p>
 {h}<p class="note">{T('The questions are written by Vidyavana and are not past papers. Some exams share a mock test because they ask the same subjects.')}</p></article>''', kind='CollectionPage', lang=L, alts=lalts('mock-tests/'))
-for L in ('en', 'hi', 'mr'): exam_pages(L); mock_page(L)
+# ---------- pages for what people search: "SSC exams 2027", "exams in January 2027", "Uttar Pradesh exams 2027" ----------
+HCAT = {'ssc': ('ssc-exams', 'SSC exams'), 'bank': ('bank-exams', 'Bank exams'), 'rail': ('railway-exams', 'Railway (RRB) exams'), 'civil': ('upsc-exams', 'UPSC exams'), 'defence': ('defence-police-exams', 'Defence and police exams'), 'engg': ('engineering-entrance-exams', 'Engineering entrance exams'), 'mba': ('mba-entrance-exams', 'MBA entrance exams'), 'entrance': ('college-entrance-exams', 'College entrance exams'), 'state': ('state-psc-exams', 'State PSC and state exams')}
+HST = {}
+for _x in EX['exams']:
+    if _x.get('st'): HST.setdefault(_x['st'], []).append(_x)
+hslug = lambda st: st.lower().replace(' ', '-') + '-exams'
+NEAST = {'Arunachal Pradesh', 'Sikkim', 'Meghalaya', 'Nagaland', 'Tripura', 'Mizoram', 'Manipur'}
+HGK = {t['n'].replace(' general knowledge', ''): t for t in PP0 if t['sec'] == 'state'}
+def gk_of(st): return HGK['North-East India'] if st in NEAST else HGK.get(st)
+HMON = sorted({e_[:7] for x in EX['exams'] for e in x['ev'] for e_ in [ev_first(e) or ''] if e_[:4] == '2027' and e_[:7] >= str(TODAY)[:7]}); HMON = [m for m in HMON if sum(1 for x in EX['exams'] for e in x['ev'] if ev_days(e) and any(d[:7] == m for d in ev_days(e))) >= 6]
+def mslug(m): return datetime.date.fromisoformat(m + '-01').strftime('%B-%Y').lower()
+def home_hub(x): return (hslug(x['st']), None) if x['cat'] == 'state' and x.get('st') else (HCAT[x['cat']][0], HCAT[x['cat']][1]) if x['cat'] in HCAT else (None, None)
+def hub_links(L, up, skip=''): # every hub links to every other hub, so that people and search engines find them all
+    T = lambda s, n=None: tr(s, L, n); X = xb(L); li = lambda u, n: '' if u == skip else f'<li><a href="{up}{X}{u}/">{E(n)}</a></li>'
+    return (f'<section class="hubs"><h2>{T("Find exams another way")}</h2><h3>{T("By month")}</h3><ul class="tps">' + ''.join(li(mslug(m), MONL[L][int(m[5:]) - 1] + ' ' + m[:4]) for m in HMON) + f'</ul><h3>{T("By type")}</h3><ul class="tps">' + ''.join(li(u, T(n)) for u, n in HCAT.values()) + f'<li><a href="{up}{X}tet/">{T("Teacher tests (TET)")}</a></li>' + f'</ul><h3>{T("By state")}</h3><ul class="tps">' + ''.join(li(hslug(z), T(z)) for z in sorted(HST)) + '</ul></section>')
+def hnames(xs): return '#' + '|'.join(nm2(x['n'])[0] for x in xs)
+def hdesc(d): # as many exam names as fit
+    a, b = d.split(' #'); o = ''
+    for n in b.split('|'):
+        if len(a) + len(o) + len(n) < 152: o += (', ' if o else ' ') + n
+    return a + (o + '.' if o else '')
+def hub_page(L, slug, h1, title, desc, lead, xs, ev=None, gk=None):
+    T = lambda s, n=None: tr(s, L, n); ET = lambda s, n=None: E(T(s, n)); up = '../' * (2 if L == 'en' else 3); pl = up + 'practice/' + ('' if L == 'en' else L + '/'); X = xb(L); nm = lambda x: nm2(x['n'])[0]
+    evs = ev if ev is not None else sorted(((ev_first(e), x, e) for x in xs for e in x['ev'] if ev_first(e) and (ev_days(e) or [ev_first(e)])[-1] >= str(TODAY)), key=lambda z: (z[0], nm(z[1]))) + [('', x, next(e for e in x['ev'] if e.get('w'))) for x in xs if any(e.get('w') for e in x['ev']) and not any(e['k'] == 'exam' and not e.get('w') for e in x['ev'])]
+    tab = f'<section id="dates"><h2>{T("Dates")}</h2><div class="tw"><table class="xt"><thead><tr><th>{T("Exam")}</th><th>{T("When")}</th></tr></thead><tbody>' + ''.join(f'<tr data-k="{e["k"]}"><td><a href="../{x["id"]}/">{E(nm(x))}</a><br><small>{ET(e["t"])}</small></td><td><b>{E(when(e, L))}</b></td></tr>' for _, x, e in evs) + f'</tbody></table></div><p class="note">{T("Some dates are reported by news sites and not yet seen on the official website. The page of each exam says which.")} {T("Checked on {n}.", dl(max(str(x.get("ck", EXCHK)) for x in xs), L))}</p></section>' if evs else ''
+    def card(x):
+        mk = ex_mocks(x['id']); lt = ''.join(xrow(f'{pl}#mock={k}', 'clock', T('Free mock test') if len(mk) == 1 else T(n), T(d)) for k, n, d in mk) or xrow(f'../{x["id"]}/#practise', 'list', T('Free practice'), '')
+        return f'<li class="mk"><h3><a href="../{x["id"]}/">{E(nm(x))}</a></h3><p>{ET(x["for"])}</p><ul class="xr">{lt}</ul></li>'
+    g = ''
+    if gk:
+        z = gk if L == 'en' else gk['tr'][L]; nq = sum(q['t'] == gk['k'] for q in json.load(open('data/practice-bank.json', encoding='utf-8')))
+        g = f'<section id="gk"><h2>{E(z["n"])}</h2><p>{T("{n} questions with reasons, and short notes to revise. Try these five first.", nq)}</p>' + ''.join(f'<details class="prv"><summary>{e["q"]}</summary><div><p>{T("Answer")}: <b>{E(e["o"][e["a"]])}</b></p>{"".join(f"<p>{y}</p>" for y in e["s"])}</div></details>' for e in z['ex'][-5:]) + f'<ul class="xr">{xrow(pl + gk["slug"] + "/", "book", T("Read the notes and examples"), "")}{xrow(pl + "#topic=" + gk["k"], "list", T("Practise all the questions"), "")}</ul></section>'
+    page(f'{X}{slug}/', title + ' | ' + T('Vidyavana'), hdesc(desc), [('Home', ''), (T('Vidyavana Exams'), X), (h1, f'{X}{slug}/')],
+         f"""{lnav(L, up, slug + '/')}<article class="lesson exam"><h1>{E(h1)}</h1><p class="lead">{lead}</p>
+{tab}
+<section id="tests"><h2>{T('Free mock tests and practice')}</h2><ul class="mks">{''.join(card(x) for x in xs)}</ul></section>
+{g}<ul class="xr">{xrow(pl + 'current-affairs/', 'list', T('Current affairs with answers'), T('For every exam that asks general knowledge'))}{xrow('../all/', 'cal', T('All exam dates'), '')}</ul>
+{hub_links(L, up, slug)}</article>""", kind='CollectionPage', lang=L, alts=lalts(slug + '/'))
+def hub_pages(L):
+    T = lambda s, n=None: tr(s, L, n)
+    for c, (u, n) in HCAT.items():
+        xs = [x for x in SXS if x['cat'] == c]; nx = [x for x in xs if ev_first(head(x)) and dated(x)][:3]
+        hub_page(L, u, f'{T(n)} 2027', T('{n} 2027: dates, free mock tests and practice').replace('{n}', T(n)), T('{n} 2027 on one page: exam dates, last dates to apply, free mock tests and notes. No sign-in.').replace('{n}', T(n)) + ' ' + hnames(xs), E(T('{n} exams on one page: the dates, the last dates to apply, free mock tests and notes. Everything is free, and you do not need to sign in.', len(xs))), xs)
+    for st, xs in HST.items():
+        n = T(st); code = STCODE[st]; xs = sorted(xs, key=nxt)
+        hub_page(L, hslug(st), T('{n} exams 2027').replace('{n}', n), T('{n} exams 2027: dates, free mock tests and GK').replace('{n}', n + (f' ({code})' if code in ('UP', 'MP', 'HP', 'AP') else '')), T('{n} exams 2027: exam dates, last dates to apply, free mock tests and state GK questions with answers.').replace('{n}', n) + ' ' + hnames(xs), E(T('State exams of {n}: the dates, free practice and mock tests, and general knowledge of the state with notes.').replace('{n}', n)), xs, gk=gk_of(st))
+    for m in HMON:
+        ev = sorted(((next(d for d in ev_days(e) if d[:7] == m), x, e) for x in EX['exams'] for e in x['ev'] if ev_days(e) and any(d[:7] == m for d in ev_days(e))), key=lambda z: (z[0], z[1]['n'])); xs = []
+        for _, x, e in ev:
+            if e['k'] == 'exam' and x not in xs: xs.append(x)
+        n = MONL[L][int(m[5:]) - 1] + ' ' + m[:4]
+        hub_page(L, mslug(m), T('Exams in {n}').replace('{n}', n), T('Exams in {n}: government and entrance exam dates').replace('{n}', n), T('All major exams in {n}: exam dates, last dates to apply and admit cards, with free mock tests.').replace('{n}', n) + ' ' + hnames(xs), E(T('{n} dates to remember this month: exams, last dates to apply, admit cards and results, day by day.', len(ev))), xs or [z[1] for z in ev][:12], ev=ev)
+for L in ('en', 'hi', 'mr'): exam_pages(L); mock_page(L); hub_pages(L)
 MOCK_TOTAL = len({k for x in EX['exams'] for k, _, _ in ex_mocks(x['id'])})
 # the index behind the search box and the exam home
 _kw = {'teach': 'teacher shikshak tet', 'ssc': 'staff selection', 'bank': 'banking', 'rail': 'railway', 'state': 'psc state', 'civil': 'ias upsc', 'defence': 'army navy air force police', 'entrance': 'college admission', 'engg': 'btech engineering college admission', 'med': 'medical doctor mbbs college admission', 'mba': 'management college admission', 'school': 'sainik navodaya school admission children'}
@@ -810,6 +868,12 @@ def asked(k, l, up): # up to eight exams that have this topic; a different set o
     if not e: return ''
     n = sum(map(ord, k)) % len(e); e = (e[n:] + e[:n])[:8]
     return f'<h2>{tr("Exams that ask this", l)}</h2><ul class="tps">' + ''.join(f'<li><a href="{up}{xb(l)}{x["id"]}/">{E(nm2(x["n"])[0])}</a></li>' for x in e) + '</ul>'
+def st_hub(t, l, up):
+    st = [z for z in HST if gk_of(z) is not None and gk_of(z)['k'] == t['k']] if t['sec'] == 'state' else []
+    return f'<h2>{tr("See also", l)}</h2><ul class="tps">' + ''.join(f'<li><a href="{up}{xb(l)}{hslug(z)}/">{E(tr("{n} exams 2027", l).replace("{n}", tr(z, l)))}</a></li>' for z in st) + '</ul>' if st else ''
+def quiz_ld(l, n, ex): # Google's "Education Q&A": plain questions whose answer can be read on the page
+    pt = lambda z: html.unescape(re.sub(r'<[^>]+>', '', z)).strip(); q = [e for e in ex if not re.search(r'<(svg|table|sup|sub|ul|br)', e['q']) and not e.get('p') and not e.get('r')]
+    return [{'@type': 'Quiz', 'name': n, 'inLanguage': l, 'about': {'@type': 'Thing', 'name': n}, 'educationalLevel': 'intermediate', 'hasPart': [{'@type': 'Question', 'eduQuestionType': 'Flashcard', 'text': pt(e['q']), 'acceptedAnswer': {'@type': 'Answer', 'text': pt(e['o'][e['a']]) + '. ' + pt(' '.join(e['s']))}} for e in q]}] if len(q) > 2 else None
 for l, w in PW.items():
     up = '../' * (2 if l == 'en' else 3); css = 'css/practice.css?v=18'
     def tx(t): return t if l == 'en' else t['tr'][l]
@@ -831,8 +895,9 @@ for l, w in PW.items():
 <h2>{w['worked']}</h2>{exs}
 {cta(f"../#topic={t['k']}", w['try'], w['sub1'] if made else w['sub2'])}
 {asked(t['k'], l, up)}
+{st_hub(t, l, up)}
 {f'<p class="note"><a href="../bihar-budget-schemes/">🏛 {STN[l]["h1"]} →</a></p>' if t['k'] == 'bihar' else ''}
-<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW])
+<p class="pn"><a href="../{pv['slug']}/">← {E(tx(pv)['n'])}</a> · <a href="../">{w['all']}</a> · <a href="../{nx2['slug']}/">{E(tx(nx2)['n'])} →</a></p></article>""", kind='LearningResource', lang=l, alts=[(q, f"{pbase(q)}{t['slug']}/") for q in PW], extra_ld=quiz_ld(l, n, x['ex']))
     tl2 = '<div class="pfold">' + ''.join(f'<details class="psecd"><summary>{w["sec"][c]}</summary><div class="ptopics2"><ul class="links">' + ''.join(f'<li><a href="{t["slug"]}/">{E(tx(t)["n"])}</a></li>' for t in PP if t['sec'] == c) + '</ul></div></details>' for c in w['sec']) + '</div>'
     up = '../' * (1 if l == 'en' else 2)
     page(pbase(l), w['title'], clip(w['desc']), [(w['home'], ''), (w['crumb'], pbase(l))],
@@ -927,7 +992,7 @@ def vina_page():
     one(r'<link rel="icon" type="image/png" sizes="32x32" href="[^"]*"><link rel="icon" type="image/png" sizes="192x192" href="[^"]*"><link rel="apple-touch-icon" href="[^"]*">', '<link rel="icon" type="image/png" sizes="32x32" href="/img/vina-fav-32.png?v=4"><link rel="icon" type="image/png" sizes="192x192" href="/img/vina-any-192.png?v=4"><link rel="apple-touch-icon" href="/img/vina-touch-180.png?v=4">')
     one(r'<link rel="manifest" href="/manifest.webmanifest">', '<link rel="manifest" href="/vina.webmanifest">'); one(r'<meta name="apple-mobile-web-app-title" content="Vidyavana">', '<meta name="apple-mobile-web-app-title" content="Vina AI">')
     one(r'<header class="hero band" id="top">.*?</header>', '<header class="hero band" id="top"></header>'); one(r'<section class="vidyaband".*?</section>', '') # the slideshow and the home page's words are not needed here
-    one(r'</head>', '<link rel="stylesheet" href="/css/vina.css?v=2"></head>'); one(r'(?<=<body>)', '<noscript><p style="padding:24px">Vina needs JavaScript. Please switch it on in your browser.</p></noscript>'); one(r'<script src="js/home\.js\?v=\d+" defer></script>\n', '')
+    one(r'</head>', '<link rel="stylesheet" href="/css/vina.css?v=2"></head>'); one(r'(?<=<body>)', '<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Vina AI: advanced free AI for studies, exams and work</h1><noscript><p style="padding:24px">Vina needs JavaScript. Please switch it on in your browser.</p></noscript>'); one(r'<script src="js/home\.js\?v=\d+" defer></script>\n', '')
     open('vina-ai/index.html', 'w', encoding='utf-8').write(h)
 # challenge links open here first, so WhatsApp shows a proper card; then the practice page takes over (kept out of the sitemap)
 for l, (t, d) in {'en': ('⚔️ Can you beat my score?', 'Same questions, both scores. Free exam practice, no sign-in.'), 'hi': ('⚔️ क्या आप मेरा स्कोर हरा सकते हैं?', 'वही प्रश्न, दोनों के अंक। मुफ़्त परीक्षा अभ्यास, साइन-इन की ज़रूरत नहीं।'), 'mr': ('⚔️ माझा स्कोअर मोडू शकाल का?', 'तेच प्रश्न, दोघांचे गुण. मोफत परीक्षा सराव, साइन-इनची गरज नाही.')}.items():
