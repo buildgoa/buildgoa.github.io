@@ -414,8 +414,8 @@
    "g": "stategk gsdeep ownlang"
   },
   "gpsc-class-1-2": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep ownlang"
+   "t": "gujarat*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep ownlang"
   },
   "opsc-ocs": {
    "t": "maths reasoning gk*4 current",
@@ -666,6 +666,10 @@
   "upsssc-pet": {
    "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 data*2",
    "g": "statebud rest"
+  },
+  "kpsc-kas": {
+   "t": "karnataka*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   }
  }
 }
