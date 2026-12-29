@@ -2955,6 +2955,12 @@ m <b>{1}</b> प्रश्नांत काहीच भरले नाह�
 = {n} marked E
 h {1} पर E
 m {1} ला E
+= UP Police Constable pattern
+h UP पुलिस कांस्टेबल पैटर्न
+m UP पोलिस कॉन्स्टेबल पॅटर्न
+= The total, the marks, the time and the pass marks are from the Board’s notice of December 2026. The share of each subject is as reported. To qualify you need 30%, or 25% for EWS and OBC, and 20% for SC and ST. The questions are Vidyavana’s own, not past papers.
+h कुल प्रश्न, अंक, समय और न्यूनतम अंक बोर्ड की दिसंबर 2026 की सूचना से हैं। हर विषय का हिस्सा ख़बरों के अनुसार है। पास होने के लिए 30% चाहिए, EWS और OBC के लिए 25%, और SC और ST के लिए 20%। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m एकूण प्रश्न, गुण, वेळ आणि किमान गुण मंडळाच्या डिसेंबर 2026 च्या सूचनेतून आहेत. प्रत्येक विषयाचा वाटा बातम्यांनुसार आहे. पात्र होण्यासाठी 30% हवेत, EWS आणि OBC साठी 25%, आणि SC आणि ST साठी 20%. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
 = MPSC Group C prelims pattern
 h MPSC ग्रुप C प्रारंभिक परीक्षा पैटर्न
 m MPSC गट क पूर्व परीक्षा पॅटर्न
@@ -2964,9 +2970,9 @@ m राजस्थान CET पॅटर्न (पदवी स्तर)
 = MPSC gives a fifth choice since March 2026, for a question that you skip. An empty row loses ¼ mark, as reported by many newspapers. The number of questions in each subject follows reports on the last papers. The questions are Vidyavana’s own, not past papers, and the monthly news of Maharashtra is not covered yet.
 h MPSC मार्च 2026 से छोड़े जाने वाले प्रश्न के लिए पाँचवाँ विकल्प देता है। कई अख़बारों के अनुसार खाली पंक्ति पर ¼ अंक कटता है। हर विषय के प्रश्नों की संख्या पिछले पेपरों की ख़बरों के अनुसार है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं, और महाराष्ट्र की मासिक ख़बरें अभी शामिल नहीं हैं।
 m MPSC मार्च 2026 पासून सोडलेल्या प्रश्नासाठी पाचवा पर्याय देते. अनेक वृत्तपत्रांनुसार रिकाम्या ओळीला ¼ गुण कापला जातो. प्रत्येक विषयाच्या प्रश्नांची संख्या मागच्या प्रश्नपत्रिकांच्या बातम्यांनुसार आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत, आणि महाराष्ट्राच्या मासिक बातम्या अजून यात नाहीत.
-= The marks, the time and choice E are as reported for the 2026 exam. You need at least 40%. If more than 10% of the rows are empty in the real exam, you can be left out, so always mark E when you skip. The real paper has General Hindi and English together; here that part is only English. The questions are Vidyavana’s own, not past papers.
-h अंक, समय और विकल्प E के नियम 2026 की परीक्षा की ख़बरों के अनुसार हैं। कम से कम 40% चाहिए। असली परीक्षा में 10% से ज़्यादा पंक्तियाँ खाली हों तो आप बाहर किए जा सकते हैं, इसलिए प्रश्न छोड़ते समय हमेशा E चुनें। असली पेपर में सामान्य हिंदी और अंग्रेज़ी साथ होती हैं; यहाँ वह भाग केवल अंग्रेज़ी का है। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
-m गुण, वेळ आणि पर्याय E चे नियम 2026 च्या परीक्षेच्या बातम्यांनुसार आहेत. किमान 40% हवेत. खऱ्या परीक्षेत 10% पेक्षा जास्त ओळी रिकाम्या असतील तर तुम्हाला बाद करू शकतात, म्हणून प्रश्न सोडताना नेहमी E निवडा. खऱ्या प्रश्नपत्रिकेत सामान्य हिंदी आणि इंग्रजी एकत्र असतात; इथे तो भाग फक्त इंग्रजीचा आहे. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= The marks, the time and choice E are as reported for the 2026 exam. You need at least 40%. If more than 10% of the rows are empty in the real exam, you can be left out, so always mark E when you skip. General Hindi and English have equal shares here. The questions are Vidyavana’s own, not past papers.
+h अंक, समय और विकल्प E के नियम 2026 की परीक्षा की ख़बरों के अनुसार हैं। कम से कम 40% चाहिए। असली परीक्षा में 10% से ज़्यादा पंक्तियाँ खाली हों तो आप बाहर किए जा सकते हैं, इसलिए प्रश्न छोड़ते समय हमेशा E चुनें। यहाँ सामान्य हिन्दी और अंग्रेज़ी के प्रश्न बराबर हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m गुण, वेळ आणि पर्याय E चे नियम 2026 च्या परीक्षेच्या बातम्यांनुसार आहेत. किमान 40% हवेत. खऱ्या परीक्षेत 10% पेक्षा जास्त ओळी रिकाम्या असतील तर तुम्हाला बाद करू शकतात, म्हणून प्रश्न सोडताना नेहमी E निवडा. इथे सामान्य हिंदी आणि इंग्रजीचे प्रश्न समान आहेत. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
 = Railway GK mock
 h रेलवे GK मॉक टेस्ट
 m रेल्वे GK सराव परीक्षा
