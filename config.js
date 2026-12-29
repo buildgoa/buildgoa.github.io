@@ -11,6 +11,7 @@ window.VV_CONFIG = {
   trialDays: 7,                           // free trial length when paywall is on (until online payment is added)
   admins: ['vidyavana.gurukul@gmail.com'],        // Google/email accounts that see the Acharya dashboard
   appCheckKey: '6LfDEk0uAAAAAHhbCCRa-e5gGbICTxqOfiBeWZsQ',   // public reCAPTCHA (Fraud Defense) site key for Firebase App Check; safe to publish
+  phoneOtp: false,                        // mobile OTP sign-in: hidden, because SMS is not switched on in Firebase. true shows it again
   push: true,                             // phone reminders (key days, riddle). Turn on (true) once the Worker with the /push routes and its cron triggers is deployed
   plus: false,                            // Vina Plus upgrade screen. Turn on (true) only after Razorpay KYC is approved and the Worker has its keys and prices (see worker/SETUP-PLUS.md)
   ai: { name: 'Vina', url: 'https://vidya.vidyavana.workers.dev/' },  // Vina AI: the Cloudflare Worker address goes here once it is set up (empty = hidden)
@@ -34,7 +35,7 @@ window.VV_CONFIG = {
   window.VV_CLOUD_READY = new Promise(function (r) { resolve = r; window.__vvCloudResolve = r; });
   function load() {
     if (loading) return; loading = true;
-    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=19';
+    var s = document.createElement('script'); s.type = 'module'; s.src = 'fb.js?v=20';
     s.onerror = function () { resolve(null); };
     document.head.appendChild(s);
     setTimeout(function () { resolve(null); }, 20000); // never leave the page waiting if Firebase can't load

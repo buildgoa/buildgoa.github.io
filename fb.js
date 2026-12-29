@@ -50,14 +50,14 @@ async function boot() {
   function inApp() { const u = navigator.userAgent || ''; return /WhatsApp/i.test(u) ? 'WhatsApp' : /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /; wv\)/.test(u) ? 'an app' : ''; }
   function signInView() {
     const forVina = window.VV_SIGNIN_FOR === 'vina';
-    open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google, an email link or a mobile OTP: 10 answers a day, 5 best answers a month, saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
+    open(head(forVina ? 'Sign in free to keep asking Vina' : 'Sign in to Vidyavana', forVina ? 'Free with Google or an email link: 10 answers a day, 5 best answers a month, saved chats and Teacher mode. Parents can also save each child’s progress.' : 'Parents sign in to save each child’s progress and join batches. Adults learning for themselves can sign in too.') + `
       ${inApp() ? `<div class="ainapp" style="background:#fbf1cf;border:1px solid #d6ae5c;border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.5"><b>Opened inside ${inApp()}?</b> Google sign-in does not work in this built-in browser. ${/Android/i.test(navigator.userAgent) ? '<button type="button" class="abtn2" id="aCh">Open in Chrome</button>' : 'Tap the ••• or share button and choose <b>Open in Safari</b> (or Chrome).'} Or sign in below with your <b>mobile number</b>, which works here too.</div>` : ''}
       <button class="abtn" id="aG"><span class="gmark">G</span> Continue with Google</button>
       <div class="aor"><span>or</span></div>
       <form id="aEf"><label for="aE">Email</label><input id="aE" type="email" autocomplete="email" required placeholder="you@example.com"><button class="ghost abtn2">Email me a sign-in link</button></form>
-      <div class="aor"><span>or</span></div>
+      ${(window.VV_CONFIG || {}).phoneOtp ? `<div class="aor"><span>or</span></div>
       <form id="aPf"><label for="aP">Mobile number</label><div class="phone"><span>+91</span><input id="aP" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98XXXXXXXX" maxlength="10" required></div><button class="ghost abtn2" id="aPb">Send OTP</button></form>
-      <div id="aOtp" hidden><label for="aC">Enter the 6-digit OTP</label><input id="aC" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="abtn2" id="aCb">Verify and sign in</button></div>
+      <div id="aOtp" hidden><label for="aC">Enter the 6-digit OTP</label><input id="aC" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="abtn2" id="aCb">Verify and sign in</button></div>` : ''}
       <div id="recap"></div><p id="aMsg" class="amsg" role="status"></p>
       <p class="note">By continuing you agree to our <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>.</p>`);
     wireX();
@@ -66,6 +66,7 @@ async function boot() {
       try { await A.signInWithPopup(auth, p); } catch (e) { if (/popup|cancelled-popup|operation-not-supported/.test(e.code || '')) { try { LS.set('vv-auth', 1); await A.signInWithRedirect(auth, p); } catch (e2) { msg(nice(e2), 1); } } else msg(nice(e), 1); } };
     $('aEf').onsubmit = async e => { e.preventDefault(); const em = $('aE').value.trim(); msg('Sending link…');
       try { await A.sendSignInLinkToEmail(auth, em, { url: location.origin + location.pathname, handleCodeInApp: true }); LS.set('vv-email', em); msg(`Link sent to ${em}. Open it on this phone to sign in. Check spam if you don’t see it.`); } catch (er) { msg(nice(er), 1); } };
+    if (!(window.VV_CONFIG || {}).phoneOtp) return; // mobile OTP is hidden until SMS sign-in is switched on (config.js, phoneOtp)
     let conf = null, verifier = null;
     $('aPf').onsubmit = async e => { e.preventDefault(); const n = $('aP').value.replace(/\D/g, ''); if (n.length !== 10) { msg('Enter your 10-digit mobile number.', 1); return; }
       msg('Sending OTP…'); $('aPb').disabled = true;
