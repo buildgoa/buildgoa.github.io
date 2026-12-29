@@ -3582,3 +3582,18 @@ m {1} प्रश्न सोडवले
 = {n} mock tests
 h {1} मॉक टेस्ट
 m {1} मॉक टेस्ट
+= Right answer
+h सही उत्तर
+m बरोबर उत्तर
+= Your answer
+h आपका उत्तर
+m तुमचे उत्तर
+= Correct
+h सही
+m बरोबर
+= Explanation
+h व्याख्या
+m स्पष्टीकरण
+= Step by step
+h एक-एक कदम
+m एकेक पायरी
