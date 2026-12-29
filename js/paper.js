@@ -111,7 +111,7 @@
   }
   document.querySelectorAll('.plangs a').forEach(function (a) { a.addEventListener('click', function () { P.lang = a.lang; save(); }); });
   function json(r) { if (!r.ok) throw 0; return r.json(); }
-  Promise.all([fetch('/data/practice-bank.json?v=25').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
+  Promise.all([fetch('/data/practice-bank.json?v=26').then(json), fetch('/data/current.json', { cache: 'no-cache' }).then(json).catch(function () { return { q: [] }; })]).then(function (z) {
     var d = new Date(), t = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); BANK = z[0]; G.bank(BANK); CUR = z[1].q.concat(z[1].st || []).filter(function (c) { return c.u >= t; }); G.current(CUR);
     if (!(location.hash.slice(0, 3) === '#1/' && open(decodeURIComponent(location.hash.slice(1))))) setup();
   }).catch(function () { app.innerHTML = '<p>' + W.fail + '</p>'; });
