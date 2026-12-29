@@ -712,6 +712,13 @@ for _l, _h, _w in (('hi', 'छोटे नोट्स', 'ये नोट्�
     _own = tet_notes(f'content/sci-notes.{_l}.txt', _h) if os.path.exists(f'content/sci-notes.{_l}.txt') else {}; assert set(_own) <= set(_sn['en'])
     _sn[_l] = {k: _own.get(k) or v.replace('>Short notes</h2>', f'>{_h}</h2><p class="note">{_w}</p>', 1).replace('<h3>', '<h3 lang="en">').replace('<table class="xt">', '<table class="xt" lang="en">').replace('<ul>', '<ul lang="en">') for k, v in _sn['en'].items()}
 for _l in TNL: TNL[_l].update(_sn[_l])
+for _l, _h, _w in (('en', 'Short notes to revise', 'Remember it like this'), ('hi', 'दोहराने के लिए छोटे नोट्स', 'ऐसे याद रखें'), ('mr', 'उजळणीसाठी छोट्या नोट्स', 'असे लक्षात ठेवा')):  # state topics: the idea cards of "Learn more" are also the notes of the topic page
+    _d = json.load(open(f'data/learn-{_l}.json', encoding='utf-8')); _bk = json.load(open('data/practice-bank.json', encoding='utf-8')); _by = {}
+    for _i, _n in _d['q'].items():
+        _q = _bk[int(_i[2:])]
+        if _q['s'] == 'state' and _n not in _by.setdefault(_q['t'], []): _by[_q['t']].append(_n)
+    for _k, _c in _by.items():
+        if _k not in TNL[_l]: TNL[_l][_k] = f'<h2 id="notes">{_h}</h2>' + ''.join(f"<h3>{E(_d['cards'][n]['t'])}</h3><ul>" + ''.join(f'<li>{E(x)}</li>' for x in _d['cards'][n]['f']) + f"</ul><p class=\"note\"><b>{_w}:</b> {E(_d['cards'][n]['m'])}</p>" for n in sorted(_c))
 NB = len(json.load(open('data/practice-bank.json', encoding='utf-8')))
 # every practice page exists in English, Hindi and Marathi: practice/<topic>/, practice/hi/<topic>/, practice/mr/<topic>/
 PW = {
