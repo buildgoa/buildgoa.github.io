@@ -4975,7 +4975,7 @@
      "d": "2027-01-24"
     }
    ],
-   "note": "The form is closed. The prelims were moved from 3 January to 24 January when posts were added. The admit card is expected about one week before the exam. The Group B mains and the Rajyaseva 2026 mains are reported as postponed.",
+   "note": "The form is closed. The prelims were moved from 3 January to 24 January when posts were added. The admit card is expected about one week before the exam. Every question has a fifth choice since March 2026. Mark it when you skip a question, because an empty row loses ¼ mark. The Group B mains and the Rajyaseva 2026 mains are reported as postponed.",
    "pat": {
     "h": "Prelims paper",
     "r": [
@@ -5032,7 +5032,7 @@
     "t": "3 hours",
     "neg": "⅓ of the marks for a wrong answer",
     "ok": false,
-    "x": "Every question has five options. Option E is for “not attempted”. Read the rule on empty questions in your admit card."
+    "x": "Every question has five options. Option E is for “not attempted”. An empty row loses the same marks as a wrong answer, and you can be left out if more than 10% of the rows are empty. You need at least 40%."
    },
    "aka": [
     "RSMSSB CET",

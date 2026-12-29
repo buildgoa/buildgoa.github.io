@@ -723,11 +723,13 @@
   },
   "mpsc-group-c": {
    "t": "maharashtra*3 history*2 geography*2 polity*2 economy*2 science*2 maths*2 reasoning*2 current*2",
-   "g": "statebud ownlang"
+   "g": "statebud ownlang",
+   "k": "mpscc"
   },
   "raj-cet": {
    "t": "rajasthan*4 history*2 geography*2 polity*2 science maths*2 reasoning*2 english*2 computer current",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "rjcet"
   },
   "ap-police": {
    "t": "andhra*2 history geography polity economy science*2 maths*3 reasoning*3 english*2 current",

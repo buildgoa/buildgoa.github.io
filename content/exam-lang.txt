@@ -4855,3 +4855,19 @@ Tripura Teacher Eligibility Test
 You choose the order of the three parts. Each part gives a score from 12 to 120.
 तीनों भागों का क्रम आप चुनते हैं। हर भाग का स्कोर 12 से 120 के बीच होता है।
 तीन भागांचा क्रम तुम्ही निवडता. प्रत्येक भागाचे गुण 12 ते 120 यांमध्ये असतात.
+
+100 questions, 60 minutes, with choice E
+100 प्रश्न, 60 मिनट, विकल्प E के साथ
+100 प्रश्न, 60 मिनिटे, पर्याय E सह
+
+150 questions, 3 hours, with choice E
+150 प्रश्न, 3 घंटे, विकल्प E के साथ
+150 प्रश्न, 3 तास, पर्याय E सह
+
+Every question has five options. Option E is for “not attempted”. An empty row loses the same marks as a wrong answer, and you can be left out if more than 10% of the rows are empty. You need at least 40%.
+हर प्रश्न में पाँच विकल्प होते हैं। विकल्प E “प्रयास नहीं किया” के लिए है। खाली पंक्ति पर गलत उत्तर जितने अंक कटते हैं, और 10% से ज़्यादा पंक्तियाँ खाली हों तो आप बाहर किए जा सकते हैं। कम से कम 40% चाहिए।
+प्रत्येक प्रश्नाला पाच पर्याय असतात. पर्याय E “प्रयत्न केला नाही” यासाठी आहे. रिकाम्या ओळीला चुकीच्या उत्तराइतकेच गुण कापतात, आणि 10% पेक्षा जास्त ओळी रिकाम्या असतील तर तुम्हाला बाद करू शकतात. किमान 40% हवेत.
+
+The form is closed. The prelims were moved from 3 January to 24 January when posts were added. The admit card is expected about one week before the exam. Every question has a fifth choice since March 2026. Mark it when you skip a question, because an empty row loses ¼ mark. The Group B mains and the Rajyaseva 2026 mains are reported as postponed.
+फ़ॉर्म बंद हो चुका है। पद बढ़ने पर प्रारंभिक परीक्षा 3 जनवरी से हटाकर 24 जनवरी को की गई। प्रवेश पत्र परीक्षा से लगभग एक हफ़्ते पहले आने की उम्मीद है। मार्च 2026 से हर प्रश्न में पाँचवाँ विकल्प है। प्रश्न छोड़ते समय उसे चुनें, क्योंकि खाली पंक्ति पर ¼ अंक कटता है। ख़बरों के अनुसार ग्रुप B की मुख्य परीक्षा और राज्यसेवा 2026 की मुख्य परीक्षा टाल दी गई हैं।
+अर्ज बंद झाला आहे. पदे वाढल्यावर पूर्व परीक्षा 3 जानेवारीवरून 24 जानेवारीला गेली. प्रवेशपत्र परीक्षेच्या सुमारे एक आठवडा आधी येण्याची अपेक्षा आहे. मार्च 2026 पासून प्रत्येक प्रश्नाला पाचवा पर्याय आहे. प्रश्न सोडताना तो निवडा, कारण रिकाम्या ओळीला ¼ गुण कापला जातो. बातम्यांनुसार गट B ची मुख्य परीक्षा आणि राज्यसेवा 2026 ची मुख्य परीक्षा पुढे ढकलल्या आहेत.
