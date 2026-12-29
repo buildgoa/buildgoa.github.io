@@ -396,6 +396,62 @@ async function payHook(req, env) {
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, n);
 
 
+/* ---------- "Request this exam" ----------
+   A visitor asks for an exam we do not have. We keep only the exam's name, how many asked, and the last day: no person, phone or network.
+   Optional details (state, language, a short note) are kept in wishmore, also without any link to a person.
+   "Tell me when it is ready" uses the phone alerts below: the phone's own list of exam alerts gets the word w-<key>-<language>.
+   The Acharya sees the list at /wishes and marks each one as added or hidden; an exact name match with a new exam is marked by itself in the evening. */
+const WISH_IP_DAY = 60, WISH_NEW_DAY = 300;
+let WISH_READY = false;
+async function wishDb(env) {
+  if (!WISH_READY) { await env.DB.prepare('CREATE TABLE IF NOT EXISTS wish (k TEXT PRIMARY KEY, q TEXT NOT NULL, n INTEGER NOT NULL, b INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL, done TEXT NOT NULL DEFAULT \'\', told INTEGER NOT NULL DEFAULT 0)').run(); await env.DB.prepare('CREATE TABLE IF NOT EXISTS wishmore (k TEXT NOT NULL, st TEXT NOT NULL, l TEXT NOT NULL, note TEXT NOT NULL, day TEXT NOT NULL)').run(); WISH_READY = true; }
+  return env.DB;
+}
+// "NID exam 2027" and "n.i.d" are the same wish
+const wishNorm = q => String(q).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').replace(/(^| )(exams?|examinations?|tests?|entrance|20\d\d|परीक्षा|एग्ज़ाम|एग्जाम)(?= |$)/g, ' ').replace(/ /g, '');
+const wishText = q => String(q || '').normalize('NFKC').replace(/[\u0000-\u001f<>"`\\]/g, ' ').replace(/\s+/g, ' ').trim();
+const wishKey = async w => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(w))).slice(0, 10);
+async function wishIn(req, env, h) {
+  if (!env.DB) return json({ error: 'off' }, 503, h);
+  let b; try { const t = await req.text(); if (t.length > 1000) throw 0; b = JSON.parse(t); } catch (e) { return json({ error: 'bad' }, 400, h); }
+  const q = wishText(b.q), w = wishNorm(q);
+  if (q.length > 60 || w.length < 2 || !/\p{L}\p{M}*\p{L}/u.test(w) || /@|https?:|www\.|\.(com|in|net|org)\b/i.test(q) || /\d{5}/.test(q.replace(/[\s-]/g, ''))) return json({ error: 'name' }, 400, h); // an exam's name only: no email, link or phone number
+  const k = await wishKey(w), day = today(), db = await wishDb(env), ip = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode((req.headers.get('CF-Connecting-IP') || 'x') + '|vv'))).slice(0, 24);
+  if ((await bump(env, `wi:${day}:${ip}`, 1)) > WISH_IP_DAY) return json({ error: 'many' }, 429, h);
+  const old = await db.prepare('SELECT done FROM wish WHERE k = ?1').bind(k).first();
+  if (b.bell) { if (old) await db.prepare('UPDATE wish SET b = b + 1 WHERE k = ?1').bind(k).run(); return json({ ok: true, k }, 200, h); }
+  if (old && old.done && old.done !== '-') return json({ ok: true, k, have: old.done }, 200, h);
+  if (!old && (await bump(env, `wn:${day}`, 1)) > WISH_NEW_DAY) return json({ error: 'many' }, 429, h);
+  await db.prepare('INSERT INTO wish (k, q, n, day) VALUES (?1, ?2, 1, ?3) ON CONFLICT(k) DO UPDATE SET n = n + 1, day = ?3').bind(k, q, day).run();
+  const st = /^[A-Za-z ,&]{3,45}$/.test(b.st || '') ? b.st : '', l = /^[a-z]{2,3}$/.test(b.l || '') ? b.l : '', note = wishText(b.note).replace(/\S*@\S*|https?:\S*|www\.\S*|\+?\d[\d\s-]{6,}\d/gi, '').slice(0, 160).trim(); // emails, links and phone numbers are taken out
+  if (st || l || note) await db.prepare('INSERT INTO wishmore (k, st, l, note, day) VALUES (?1, ?2, ?3, ?4, ?5)').bind(k, st, l, note, day).run();
+  return json({ ok: true, k }, 200, h);
+}
+async function wishDesk(req, env, h) {
+  let P; try { P = await verify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); } catch (e) { return json({ error: 'Please sign in again.' }, 401, h); }
+  if (!P.email_verified || !STAT_ADMINS.includes(String(P.email || '').toLowerCase())) return json({ error: 'Only the Acharya can see the requests.' }, 403, h);
+  if (!env.DB) return json({ rows: [] }, 200, h);
+  let b = {}; try { b = await req.json(); } catch (e) {}
+  const db = await wishDb(env);
+  if (/^[0-9a-f]{10}$/.test(b.k || '') && /^(-|[a-z0-9-]{2,32})?$/.test(b.done ?? 'x!')) await db.prepare('UPDATE wish SET done = ?2, told = 0 WHERE k = ?1').bind(b.k, b.done).run(); // '' = open again, '-' = hidden, else the exam's id
+  const r = await db.prepare('SELECT k, q, n, b, day, done, told FROM wish ORDER BY n DESC, day DESC LIMIT 300').all(), m = await db.prepare('SELECT k, st, l, note FROM wishmore ORDER BY rowid DESC LIMIT 1500').all();
+  return json({ rows: r.results || [], more: m.results || [] }, 200, h);
+}
+const wishAsk = { e: ['🎉 Now on Vidyavana: ', 'The exam you asked for is here. Tap to open it.'], h: ['🎉 अब विद्यावन पर: ', 'आपकी माँगी हुई परीक्षा आ गई है। खोलने के लिए टैप करें।'], m: ['🎉 आता विद्यावनवर: ', 'तुम्ही मागितलेली परीक्षा आली आहे. उघडण्यासाठी टॅप करा.'] };
+async function wishAlerts(env, ex, al) { // adds to al the alerts for exams that went live since yesterday evening
+  if (!env.DB) return;
+  try {
+    const db = await wishDb(env), rows = (await db.prepare("SELECT k, q, done FROM wish WHERE told = 0 AND done <> '-' LIMIT 500").all()).results || [], by = {}, ids = {};
+    for (const x of ex) { ids[x.id] = x; for (const n of [x.id, x.n, x.n.replace(/ *\([^()]*\)$/, ''), ...(x.a || [])]) by[wishNorm(n)] = x.id; }
+    for (const r of rows) {
+      const id = r.done || by[wishNorm(r.q)], x = ids[id]; if (!x) continue;
+      const name = x.n.replace(/ *\([^()]*\)$/, '');
+      for (const l of ['e', 'h', 'm']) al[`w-${r.k}-${l}`] = { title: wishAsk[l][0] + name, body: wishAsk[l][1], url: `/exams/${l === 'h' ? 'hi/' : l === 'm' ? 'mr/' : ''}${id}/`, tag: 'wish-' + id };
+      await db.prepare('UPDATE wish SET done = ?2, told = 1 WHERE k = ?1').bind(r.k, id).run();
+    }
+  } catch (e) {}
+}
+
 /* ---------- Phone reminders (Web Push) ----------
    No message content travels through the push services: the phone wakes up, then asks /push/msg what to show.
    The signing keys are made by this worker the first time and kept in KV, so no person ever handles them. */
@@ -461,6 +517,7 @@ async function examCron(env, dIST) {
       else if (e.k === 'exam' && first === t1) title = '✍️ ' + (ds.length > 1 ? 'Begins tomorrow: ' + x.n + ' (' + e.t + ')' : 'Tomorrow: ' + x.n);
       if (title && !al[x.id]) al[x.id] = { title, body: apply ? 'Apply on the official website before the last date. Tap for every date and the link.' : (ds.length > 1 ? 'Check your own exam day on your admit card. All the best! 🙏' : 'Keep your admit card and ID ready. All the best! 🙏'), url: '/exams/' + x.id + '/', tag: 'exam-' + x.id };
     }
+    await wishAlerts(env, ex, al);
     if (!Object.keys(al).length) { await env.VM.put(jk, JSON.stringify({ done: true }), { expirationTtl: 3 * 86400 }); return; }
     job = { al, cursor: null, sent: 0 };
   }
@@ -528,6 +585,8 @@ export default {
     if (path === '/tts') return ttsRoute(req, env, h);
     if (path === '/stat') return statIn(req, env, h, ctx);
     if (path === '/stats') return statOut(req, env, h);
+    if (path === '/wish') return wishIn(req, env, h);
+    if (path === '/wishes') return wishDesk(req, env, h);
 
     let user, ipKey = '';
     const authz = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
