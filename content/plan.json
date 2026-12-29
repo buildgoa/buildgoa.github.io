@@ -664,7 +664,7 @@
    "g": "later"
   },
   "upsssc-pet": {
-   "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 data*2",
+   "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 data*2 hindi*3",
    "g": "statebud rest"
   },
   "kpsc-kas": {
@@ -714,12 +714,12 @@
    "g": "statebud rest"
   },
   "up-police-constable": {
-   "t": "up*2 gk*3 polity maths*3 reasoning*4 current",
-   "g": "statebud ownlang rest"
+   "t": "up*2 gk*3 polity maths*3 reasoning*4 current hindi*4",
+   "g": "statebud rest"
   },
   "up-police-si": {
-   "t": "up gk*2 polity*3 maths*3 reasoning*4 data current",
-   "g": "statebud ownlang rest"
+   "t": "up gk*2 polity*3 maths*3 reasoning*4 data current hindi*4",
+   "g": "statebud rest"
   },
   "mpsc-group-c": {
    "t": "maharashtra*3 history*2 geography*2 polity*2 economy*2 science*2 maths*2 reasoning*2 current*2",
@@ -727,7 +727,7 @@
    "k": "mpscc"
   },
   "raj-cet": {
-   "t": "rajasthan*4 history*2 geography*2 polity*2 science maths*2 reasoning*2 english*2 computer current",
+   "t": "rajasthan*4 history*2 geography*2 polity*2 science maths*2 reasoning*2 english*2 computer current hindi*2",
    "g": "statebud rest",
    "k": "rjcet"
   },
@@ -736,8 +736,8 @@
    "g": "statebud rest"
   },
   "dsssb": {
-   "t": "delhi*2 gk*2 reasoning*3 maths*3 english*3 current",
-   "g": "statebud ownlang rest"
+   "t": "delhi*2 gk*2 reasoning*3 maths*3 english*3 current hindi*3",
+   "g": "statebud rest"
   },
   "appsc-arunachal": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",

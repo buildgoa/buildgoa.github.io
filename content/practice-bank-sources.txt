@@ -1396,3 +1396,4 @@ Who is often called the father of modern Hindi literature and wrote the play And
 Which poet wrote Padmavat in 1540? => Malik Muhammad Jayasi => Malik Muhammad Jayasi
 In which form of Hindi did the blind poet Surdas mostly write his songs of Krishna? => Braj => Surdas
 The railway engine factory at Varanasi was begun in 1956 to build diesel engines. What is it called since 2020? => Banaras Locomotive Works => Banaras Locomotive Works
+# General Hindi (120), 29 December 2026: standard school grammar and vocabulary, written by us and not looked up one by one; a Hindi teacher should read them

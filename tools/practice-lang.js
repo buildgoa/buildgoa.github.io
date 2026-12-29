@@ -15,7 +15,7 @@ const B = JSON.parse(fs.readFileSync(dir + 'data/practice-bank.json', 'utf8'));
 for (const L of ['hi', 'mr']) {
   const f = dir + 'content/practice-bank.' + L + '.txt'; if (!fs.existsSync(f)) continue;
   const rows = fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim() && l[0] !== '#'); if (rows.length !== B.length) { bad++; console.log(L, 'bank has', rows.length, 'lines, needs', B.length); }
-  P[L].bank = rows.map((l, i) => { const p = l.split('|').map(s => s.trim()), b = B[i]; if (!b) return; if (/^(teach|sci|ent|mba|pg|multi)$/.test(b.s) && p[0] === '-') return null; if (b.s === 'english') { if (p.length !== 1) { bad++; console.log(L, i, 'english line needs 1 part', l); } return p[0]; }
+  P[L].bank = rows.map((l, i) => { const p = l.split('|').map(s => s.trim()), b = B[i]; if (!b) return; if (/^(teach|sci|ent|mba|pg|multi|hindi)$/.test(b.s) && p[0] === '-') return null; if (b.s === 'english') { if (p.length !== 1) { bad++; console.log(L, i, 'english line needs 1 part', l); } return p[0]; }
     if (p.length !== 6 || p.some(s => !s) || new Set(p.slice(1, 5)).size !== 4) { bad++; console.log(L, i, 'needs 6 parts', l); }
     const N = s => (s.replace(/(\d),(\d)/g, '$1$2').match(/\d+/g) || []).join(); b.o.forEach((o, k) => { if (N(o) !== N(p[1 + k] || '')) { bad++; console.log(L, i, 'numbers differ:', o, '/', p[1 + k]); } }); return p; });
   fs.writeFileSync(dir + 'js/practice-' + L + '.js', '/* made by tools/practice-lang.js from content/practice-lang.txt */\n(typeof window!=="undefined"?window:module.exports).VVL=' + JSON.stringify(P[L]) + ';\n');
