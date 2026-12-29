@@ -3460,3 +3460,84 @@ readhi:h6 | छोटे भाई का तर्क क्या था? | �
 readhi:h6 | झगड़ा कैसे टूटा? | माँ अकेली मेड़ बाँधने लगी | पड़ोसियों ने समझाया | एक नई कुदाल आ गई | बारिश रुक गई | माँ को काम करते देख बड़े भाई ने कुदाल ले ली और छोटा मिट्टी ढोने लगा।
 readhi:h6 | पिता की बात का असली अर्थ क्या था? | भाई आपस में न बँटें | कुदाल बेची न जाए | खेत बड़ा किया जाए | माँ से काम न कराया जाए | आख़िरी पंक्ति कहती है कि उन्होंने कुदाल के बारे में कहा ही नहीं था।
 readhi:h6 | ‘मेड़’ किसे कहते हैं? | खेत के किनारे की ऊँची मिट्टी को | मिट्टी ढोने की टोकरी को | खेत के बीच के कुएँ को | फ़सल काटने के औज़ार को | मेड़ पानी को रोकती है, इसलिए नीचे वाला खेत बच गया।
+@state
+bihar | Into how many districts is Bihar divided? | 38 | 28 | 33 | 45 | They are grouped into 9 divisions.
+bihar | On which date is Bihar Diwas kept? | 22 March | 15 November | 1 May | 26 October | On this day in 1912 the province of Bihar and Orissa was made separate from Bengal.
+bihar | How many members are elected to the Bihar Legislative Assembly? | 243 | 200 | 294 | 324 | Bihar also has a Legislative Council, so it has two houses.
+bihar | Which is the state bird of Bihar? | House sparrow | Peacock | Sarus crane | Hill myna | The state tree is the peepal, and the state flower is the marigold.
+bihar | What is the Gandak river called in the plains of Nepal? | Narayani | Karnali | Mahakali | Bagmati | It joins the Ganga near Hajipur.
+bihar | The Mahatma Gandhi Setu over the Ganga joins Patna with which town? | Hajipur | Bhagalpur | Munger | Buxar | It is about 5.75 km long and joins the south of the state with the north.
+bihar | How was Kanwar Lake in Begusarai formed? | A bend of a river was cut off | A volcano went cold | A meteorite fell | A glacier melted | It is an oxbow lake, left behind by the Burhi Gandak.
+bihar | Which district is famous for Shahi litchi? | Muzaffarpur | Gaya | Rohtas | Jamui | Shahi litchi has a Geographical Indication tag.
+bihar | Bhagalpur is called the silk city. Which kind of silk is it known for? | Tussar | Mulberry | Muga | Eri | About 25,000 handlooms work there.
+bihar | What was set up at Jamalpur in 1862, the first of its kind in India? | A full railway workshop | A steel plant | A paper mill | An oil refinery | It still repairs and builds railway stock.
+bihar | Which was the first capital of the kingdom of Magadha? | Rajgir | Pataliputra | Vaishali | Champa | It is ringed by hills and by a very old wall of huge stones.
+bihar | Which eastern kingdom did King Bimbisara add to Magadha? | Anga | Avanti | Vatsa | Kosala | Anga lay around today’s Bhagalpur and Munger. Bimbisara was of the Haryanka line.
+bihar | Which king turned the village of Pataligrama into a fort, the beginning of Pataliputra? | Ajatashatru | Ashoka | Bimbisara | Mahapadma Nanda | He needed it in his long war against the Vajjis of Vaishali.
+bihar | Vaishali, capital of the Vajji league, is remembered as one of the world’s first | republics | universities | seaports | iron works | Its rulers met in an assembly and decided together.
+bihar | Where was the second Buddhist council held, about 100 years after the Buddha? | Vaishali | Rajgir | Pataliputra | Bodh Gaya | King Kalashoka was its patron.
+bihar | Which animal sits on top of the Ashokan pillar still standing at Vaishali? | One lion | Four lions | A bull | An elephant | The lion looks towards the north. It is one of the best kept pillars of Ashoka.
+bihar | The Kesaria Stupa, about 32 metres high, is in which district? | East Champaran | Nalanda | Gaya | Bhagalpur | Alexander Cunningham dug here in 1861-62.
+bihar | What stands at Lauriya Nandangarh in West Champaran? | A pillar of Ashoka | The tomb of Sher Shah | A Mughal garden | A Sikh fort | The village takes its name from the pillar, called laur.
+bihar | Sujata, after whom a stupa near Bodh Gaya is named, is remembered because she | gave the Buddha a bowl of milk-rice | led an army against Magadha | wrote the first Jataka tale | founded Nalanda | He took the food after years of fasting, and soon after found enlightenment.
+bihar | Which emperor is said to have built the first temple at Bodh Gaya, about 260 BCE? | Ashoka | Harsha | Samudragupta | Kanishka | The Mahabodhi Temple of today became a World Heritage Site in 2002.
+bihar | Which mathematician wrote his great book in 499 and called himself a man of Kusumapura, near Patna? | Aryabhata | Brahmagupta | Bhaskara II | Varahamihira | He said that the Earth turns on its axis. He was 23 years old then.
+bihar | Whose army burnt the Nalanda Mahavihara around the year 1200? | Bakhtiyar Khalji | Mahmud of Ghazni | Timur | Nadir Shah | Teaching went on there in a small way for some years after this.
+bihar | Which hill fort above the Son river did Sher Shah win by a trick, saying his family needed shelter? | Rohtasgarh | Chunar | Kalinjar | Munger | He had just lost Chunar to Humayun.
+bihar | Who commanded the Company’s army in the Battle of Buxar in 1764? | Hector Munro | Robert Clive | Arthur Wellesley | Eyre Coote | He beat the joined armies of Mir Qasim, Shuja-ud-Daula and Shah Alam II.
+bihar | To which town of Bihar did Nawab Mir Qasim move his capital from Murshidabad? | Munger | Patna | Gaya | Purnia | He wanted to be away from the Company, and raised an army there.
+bihar | Who designed the Golghar of Patna? | John Garstin | Edwin Lutyens | Le Corbusier | John Marshall | He was an engineer of the Bengal Army. The building was finished in July 1786.
+bihar | Dr Rajendra Prasad was born at Ziradei, which is now in which district? | Siwan | Saran | Vaishali | Darbhanga | He is the only President of India to serve two full terms.
+bihar | Which leader was called “Bihar Kesari”, the lion of Bihar? | Shri Krishna Sinha | Anugrah Narayan Sinha | Jayaprakash Narayan | Karpoori Thakur | He led Dalits into the Baidyanath temple at Deoghar. Anugrah Narayan Sinha was called “Bihar Vibhuti”.
+bihar | Who gave the call for “Total Revolution” in Patna in 1974? | Jayaprakash Narayan | Ram Manohar Lohia | Vinoba Bhave | Raj Narain | He received the Bharat Ratna in 1999, after his death.
+bihar | Which former Chief Minister of Bihar was given the Bharat Ratna in January 2024? | Karpoori Thakur | Bhola Paswan Shastri | Abdul Ghafoor | Binodanand Jha | He was born in Samastipur district, and worked for the backward classes.
+bihar | Who was the first president of the All India Kisan Sabha, formed at Lucknow in April 1936? | Swami Sahajanand Saraswati | N. G. Ranga | Yogendra Shukla | Rahul Sankrityayan | His ashram was at Bihta near Patna.
+bihar | Which language of Bihar was added to the Eighth Schedule in 2003? | Maithili | Bhojpuri | Magahi | Angika | The 92nd Amendment also added Bodo, Dogri and Santali.
+bihar | What is the old script of Maithili called? | Tirhuta | Kaithi | Modi | Sharada | Today the language is mostly written in Devanagari.
+bihar | Which part of nature is worshipped at Chhath? | The Sun | The Moon | The Ganga | The peepal tree | People stand in water and offer arghya to the setting and then the rising Sun.
+bihar | The poet Nagarjun, born Vaidyanath Mishra in Darbhanga, wrote in Maithili under which name? | Yatri | Dinkar | Renu | Beni | He wrote in Hindi as Nagarjun.
+bihar | Which film of 1966 was made from Phanishwar Nath Renu’s story “Maare Gaye Gulfam”? | Teesri Kasam | Do Bigha Zamin | Godaan | Bandini | Basu Bhattacharya directed it. Renu wrote the dialogues.
+bihar | What is the Khuda Bakhsh Library in Patna, opened to all in 1891, famous for? | Rare Persian and Arabic manuscripts | Old coins of the Guptas | Maps of the railways | Palm-leaf books in Tamil | It began with about 4,000 manuscripts.
+bihar | The Mundeshwari temple, thought to be among India’s oldest, stands in which district? | Kaimur | Gaya | Nawada | Banka | It is an eight-sided stone temple on a hill.
+bihar | Which Sikh ruler rebuilt Takht Sri Patna Sahib after a fire in the early 1800s? | Maharaja Ranjit Singh | Banda Singh Bahadur | Jassa Singh Ahluwalia | Duleep Singh | The gurdwara marks the birthplace of Guru Gobind Singh, born in 1666.
+bihar | Who threw bombs in the Central Assembly with Bhagat Singh in 1929, and lived in Patna after freedom? | Batukeshwar Dutt | Chandra Shekhar Azad | Sukhdev | Jatin Das | The bombs were meant to be heard, not to kill. The date was 8 April 1929.
+rajasthan | How many members are elected to the Rajasthan Legislative Assembly? | 200 | 182 | 230 | 243 | The state has only one house. It is the largest state of India by area.
+rajasthan | Which is the state bird of Rajasthan, now left in very small numbers in the desert? | Great Indian bustard | Peacock | Demoiselle crane | Painted stork | It is called godawan. The Desert National Park near Jaisalmer protects it.
+rajasthan | Sariska Tiger Reserve is in which district? | Alwar | Sawai Madhopur | Kota | Udaipur | It lost all its tigers by 2005, and new ones were brought from Ranthambore.
+rajasthan | From which barrage in Punjab does the Indira Gandhi Canal begin? | Harike | Ropar | Hussainiwala | Nangal | It is the longest canal in India, and carries water to the Thar desert.
+rajasthan | In which hills does the Banas river rise? | Khamnor hills, near Kumbhalgarh | Mukundra hills, near Kota | Naga hills, near Ajmer | Esrana hills, near Jalor | It flows wholly in Rajasthan and joins the Chambal.
+rajasthan | The Mahi Bajaj Sagar Dam on the Mahi river is near which town? | Banswara | Tonk | Pali | Barmer | It is named after Jamnalal Bajaj.
+rajasthan | The Bisalpur Dam, which gives drinking water to Jaipur and Ajmer, stands on which river? | Banas | Luni | Chambal | Mahi | It is near Deoli in Tonk district.
+rajasthan | Who built Jaisamand, also called Dhebar Lake, in the 1680s? | Maharana Jai Singh | Maharana Pratap | Rana Kumbha | Sawai Jai Singh II | It is one of the largest man-made lakes in India.
+rajasthan | Ana Sagar in Ajmer was built in the 12th century by which king? | Arnoraja Chauhan | Rana Sanga | Man Singh I | Maldeo Rathore | He was the grandfather of Prithviraj Chauhan. Jahangir later made a garden beside it.
+rajasthan | Which mineral does the Rampura Agucha mine in Bhilwara district produce? | Zinc and lead | Gold | Uranium | Diamond | It is one of the largest mines of its kind in the world.
+rajasthan | What is found at Mangala, Bhagyam and Aishwariya in Barmer? | Crude oil | Rock salt | Copper | Marble | They are the main oil fields of the Barmer basin.
+rajasthan | The nuclear power station of Rajasthan stands at which place on the Chambal? | Rawatbhata | Pokhran | Suratgarh | Chittorgarh | Its first two units were begun with help from Canada.
+rajasthan | In which city is CAZRI, the national institute for research on dry lands? | Jodhpur | Bikaner | Jaipur | Jaisalmer | It began in 1952 as a station for planting trees to hold the sand.
+rajasthan | The Ahar culture, about 4,000 years old, was found near which city? | Udaipur | Jaipur | Bikaner | Bharatpur | Its people worked copper from the Aravalli hills.
+rajasthan | At Bairat near Jaipur stood a round Buddhist temple. From the time of which king? | Ashoka | Kanishka | Harsha | Pushyamitra | Two of his small rock edicts were found close by.
+rajasthan | Six hill forts of Rajasthan became World Heritage in 2013. Which one of these is NOT among them? | Mehrangarh | Amber | Gagron | Kumbhalgarh | The six are Chittorgarh, Kumbhalgarh, Ranthambore, Gagron, Amber and Jaisalmer.
+rajasthan | Which fort is guarded by water on three sides, where the Ahu and Kali Sindh rivers meet? | Gagron | Junagarh | Amber | Jaisalmer | It is in Jhalawar district, both a hill fort and a water fort.
+rajasthan | Junagarh Fort, built on flat land and not on a hill, is in which city? | Bikaner | Jodhpur | Udaipur | Alwar | Raja Rai Singh built it in the late 1500s.
+rajasthan | In which year did Prithviraj Chauhan defeat Muhammad Ghori in the First Battle of Tarain? | 1191 | 1192 | 1206 | 1175 | The next year Ghori came back and won.
+rajasthan | “Prithviraj Raso” is said to be the work of which poet? | Chand Bardai | Padmanabha | Surdas | Amir Khusrau | It mixes history with legend, so historians use it with care.
+rajasthan | Who ordered the building of Adhai Din Ka Jhonpra in Ajmer in the 1190s? | Qutb-ud-din Aibak | Akbar | Alauddin Khalji | Balban | A Sanskrit college stood here before it.
+rajasthan | Khwaja Moinuddin Chishti of Ajmer is lovingly called | Gharib Nawaz | Mehboob-e-Ilahi | Chiragh-e-Dehli | Ganj-e-Shakar | It means “helper of the poor”. He died in 1236.
+rajasthan | Which king of Ranthambore gave shelter to a rebel general and died fighting Alauddin Khalji in 1301? | Hammir Dev Chauhan | Rawal Ratan Singh | Kanhad Dev | Rana Sanga | The general was Muhammad Shah, a Mongol.
+rajasthan | Which poem of 1540 made Queen Padmini of Chittor famous? | Padmavat | Prithviraj Raso | Ramcharitmanas | Hammir Raso | Malik Muhammad Jayasi wrote it in Awadhi.
+rajasthan | Which nurse gave up her own son to save the young prince Udai Singh of Mewar? | Panna Dhai | Karma Bai | Hadi Rani | Karnavati | Banvir had come to kill the prince. Her son’s name was Chandan.
+rajasthan | Who commanded Chittorgarh when Akbar attacked it in 1567-68? | Jaimal Rathore | Maharana Pratap | Rana Sanga | Durgadas Rathore | Rana Udai Singh had left for the hills. Patta fought beside Jaimal.
+rajasthan | Who led Akbar’s army against Maharana Pratap at Haldighati in 1576? | Man Singh of Amber | Todar Mal | Birbal | Bairam Khan | Jhala Man Singh held the enemy back so that Pratap could get away.
+rajasthan | Who gave his wealth to Maharana Pratap so that he could raise an army again? | Bhamashah | Jhala Man Singh | Jaimal | Hakim Khan Sur | He was a minister of Mewar. His name is still used for people who give generously.
+rajasthan | Who protected the child king Ajit Singh of Marwar from Aurangzeb? | Durgadas Rathore | Rao Maldeo | Amar Singh Rathore | Sawai Jai Singh II | He fought for nearly thirty years, until Marwar was free.
+rajasthan | Which Maharaja of Bikaner signed the Treaty of Versailles in 1919 for India? | Ganga Singh | Rai Singh | Sadul Singh | Karni Singh | He also brought the Gang Canal to his dry state in 1927.
+rajasthan | “Chetavani ra Chungatya”, 13 verses that stopped the Maharana of Mewar from going to the Delhi Durbar of 1903, were written by | Kesari Singh Barahath | Suryamall Mishran | Vijay Singh Pathik | Kanhaiyalal Sethia | The Maharana was Fateh Singh. Lord Curzon had called the durbar.
+rajasthan | Which man from near Sikar did Gandhiji call his fifth son? | Jamnalal Bajaj | Ghanshyam Das Birla | Hiralal Shastri | Gokulbhai Bhatt | He gave up the title of Rai Bahadur in 1921.
+rajasthan | Who was Chief Minister of Rajasthan for about 17 years, from 1954 to 1971? | Mohan Lal Sukhadia | Jai Narayan Vyas | Bhairon Singh Shekhawat | Tika Ram Paliwal | He was only 38 when he took office.
+rajasthan | Which folk god, born at Kharnal in Nagaur, is prayed to against snake bite and is remembered for saving cows? | Tejaji | Ramdevji | Pabuji | Harbuji | His fair is held on Teja Dashami.
+rajasthan | Baba Ramdev Pir, honoured by both Hindus and Muslims, took samadhi at Ramdevra near which town? | Pokhran | Pushkar | Nathdwara | Deshnok | A great fair is held there in the month of Bhadrapada.
+rajasthan | In the Karni Mata temple at Deshnok near Bikaner, which animals run free and are thought holy? | Rats | Monkeys | Peacocks | Cobras | They are called kaba.
+rajasthan | The great Jain temple at Ranakpur, known for its many carved pillars, honours which Tirthankara? | Adinath | Mahavira | Parshvanath | Neminath | Dharna Shah built it with the help of Rana Kumbha.
+rajasthan | What is unusual about the blue pottery of Jaipur? | No clay is used in it | It is fired in sand dunes | It is made only by hand, never painted | It is made of marble | Its dough is quartz powder, powdered glass, fuller’s earth and gum. The style came from Persia.
+rajasthan | The song “Kesariya Balam” is most closely linked with which singer of Bikaner? | Allah Jilai Bai | Gauhar Jaan | Begum Akhtar | Teejan Bai | She sang in the Maand style, and received the Padma Shri in 1982.
+rajasthan | Bhoop Singh took a new name after the Lahore Conspiracy Case of 1915 and led the farmers of Bijolia. By what name do we know him? | Vijay Singh Pathik | Manikya Lal Verma | Jai Narayan Vyas | Sadhu Sitaram Das | The farmers were protesting against heavy taxes and forced labour.
