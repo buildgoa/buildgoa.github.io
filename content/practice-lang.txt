@@ -5,6 +5,133 @@
 #    {2~} = ordinal; {2#k} = the word's other form (from "word#k")
 # The first rule that fits wins, so keep the more exact sentence above the more general one.
 @q
+# Graphs and tables with five questions
+= Marks out of 100 in four subjects. {}
+h चार विषयों में 100 में से अंक। {1}
+m चार विषयांत 100 पैकी गुण. {1}
+= Things sold by four shops in one day. {}
+h चार दुकानों में एक दिन में बिकी चीज़ें। {1}
+m चार दुकानांत एका दिवसात विकलेल्या वस्तू. {1}
+= The family spends {} a month. {}
+h परिवार महीने में {1} ख़र्च करता है। {2}
+m कुटुंब महिन्याला {1} खर्च करते. {2}
+= What is the average for one year?
+h एक वर्ष का औसत कितना है?
+m एका वर्षाची सरासरी किती?
+= By what percentage did the number grow from {n} to {n}?
+h {1} से {2} तक संख्या कितने प्रतिशत बढ़ी?
+m {1} पासून {2} पर्यंत संख्या किती टक्क्यांनी वाढली?
+= What is the difference between the highest and the lowest number?
+h सबसे बड़ी और सबसे छोटी संख्या का अंतर कितना है?
+m सर्वांत मोठी आणि सर्वांत लहान संख्या यांत किती फरक आहे?
+= What is the ratio of the number in {n} to the number in {n}?
+h {1} की संख्या और {2} की संख्या का अनुपात क्या है?
+m {1} मधील संख्या आणि {2} मधील संख्या यांचे गुणोत्तर किती?
+= In how many years was the number above the average of the five years?
+h कितने वर्षों में संख्या पाँचों वर्षों के औसत से ज़्यादा थी?
+m किती वर्षांत संख्या पाचही वर्षांच्या सरासरीपेक्षा जास्त होती?
+= Highest: {n}. Lowest: {n}.
+h सबसे ज़्यादा: {1}। सबसे कम: {2}।
+m सर्वांत जास्त: {1}. सर्वांत कमी: {2}.
+= The average is {}.
+h औसत है {1}।
+m सरासरी आहे {1}.
+= Count the years above it: <b>{n}</b>
+h इससे ऊपर वाले वर्ष गिनिए: <b>{1}</b>
+m याहून जास्त असलेली वर्षे मोजा: <b>{1}</b>
+= Divide by the number in the earlier year: {}
+h पहले वाले वर्ष की संख्या से भाग दें: {1}
+m आधीच्या वर्षाच्या संख्येने भागा: {1}
+= How many {} are there in all five together?
+h पाँचों में मिलाकर {1#ob} की संख्या कितनी है?
+m पाचही मिळून {1#ob} संख्या किती?
+= In which one is the gap between {} and {} the largest?
+h {1#ob} और {2#ob} की संख्या का अंतर सबसे ज़्यादा किसमें है?
+m {1#ob} आणि {2#ob} संख्या यांत सर्वांत जास्त फरक कशात आहे?
+= Look for the pair of bars whose heights differ the most.
+h वह जोड़ी देखिए जिसके दोनों स्तंभों की ऊँचाई में सबसे ज़्यादा अंतर है।
+m ज्या जोडीतील दोन स्तंभांच्या उंचीत सर्वांत जास्त फरक आहे ती जोडी पाहा.
+= In {} the gap is {}, so the answer is <b>{}</b>
+h {1} में अंतर {2} है, इसलिए उत्तर <b>{3}</b> है
+m {1} मध्ये फरक {2} आहे, म्हणून उत्तर <b>{3}</b> आहे
+= What is the ratio of all {} to all {}?
+h कुल {1#ob} और कुल {2#ob} की संख्या का अनुपात क्या है?
+m एकूण {1} आणि एकूण {2} यांचे गुणोत्तर किती?
+= All {}: {n}. All {}: {n}.
+h कुल {1}: {2}। कुल {3}: {4}।
+m एकूण {1}: {2}. एकूण {3}: {4}.
+= What percentage of the people in {} are {}?
+h {1} के लोगों में {2} कितने प्रतिशत हैं?
+m {1} मधील लोकांत {2} किती टक्के आहेत?
+= People in {}: {}.
+h {1} के लोग: {2}।
+m {1} मधील लोक: {2}.
+= How many more {} than {} are there in {}?
+h {3} में {1#ob} की संख्या {2#ob} से कितनी ज़्यादा है?
+m {3} मध्ये {1#ob} संख्या {2#oc} संख्येपेक्षा कितीने जास्त आहे?
+= How much of it is for {}?
+h इसमें से {1} पर कितना ख़र्च होता है?
+m त्यातील {1} यासाठी किती खर्च होतो?
+= What is the angle at the centre for {}?
+h केंद्र पर {1} का कोण कितना है?
+m केंद्रापाशी {1} याचा कोन किती?
+= How much more is spent on {} than on {}?
+h {1} पर {2} से कितना ज़्यादा ख़र्च होता है?
+m {1} यावर {2} यापेक्षा किती जास्त खर्च होतो?
+= What is the ratio of spending on {} to spending on {}?
+h {1} के ख़र्च और {2} के ख़र्च का अनुपात क्या है?
+m {1} आणि {2} यांवरील खर्चाचे गुणोत्तर किती?
+= If it spends {} a month with the same shares, how much will be for {}?
+h अगर हिस्से वही रहें और महीने का ख़र्च {1} हो, तो {2} पर कितना ख़र्च होगा?
+m वाटे तेच राहिले आणि महिन्याचा खर्च {1} झाला, तर {2} यासाठी किती खर्च होईल?
+= Its share is {n}%.
+h इसका हिस्सा {1}% है।
+m याचा वाटा {1}% आहे.
+= The whole circle is 360° and stands for 100%, so 1% is 3.6°.
+h पूरा वृत्त 360° का है और 100% दिखाता है, इसलिए 1% यानी 3.6°।
+m पूर्ण वर्तुळ 360° चे आहे आणि 100% दाखवते, म्हणून 1% म्हणजे 3.6°.
+= The shares differ by {}.
+h हिस्सों का अंतर: {1}।
+m वाट्यांतील फरक: {1}.
+= The shares are enough. You do not need the amount in rupees.
+h हिस्से ही काफ़ी हैं। रुपयों की ज़रूरत नहीं।
+m वाटे पुरेसे आहेत. रुपयांची गरज नाही.
+= The share stays {n}%.
+h हिस्सा {1}% ही रहता है।
+m वाटा {1}% च राहतो.
+= What is the total for {}?
+h {1} का कुल कितना है?
+m {1} ची एकूण बेरीज किती?
+= What is the average of the {} column?
+h {1} के स्तंभ का औसत कितना है?
+m {1} स्तंभाची सरासरी किती?
+= Add the column: {}.
+h स्तंभ को जोड़िए: {1}।
+m स्तंभाची बेरीज करा: {1}.
+= Which row has the highest total?
+h किस पंक्ति का कुल सबसे ज़्यादा है?
+m कोणत्या ओळीची बेरीज सर्वांत जास्त आहे?
+= The four totals are {}.
+h चारों के कुल हैं {1}।
+m चारही बेरजा आहेत {1}.
+= The highest is {n}, so the answer is <b>{}</b>
+h सबसे ज़्यादा {1} है, इसलिए उत्तर <b>{2}</b> है
+m सर्वांत जास्त {1} आहे, म्हणून उत्तर <b>{2}</b> आहे
+= By how much is the {} total more than the {} total?
+h {1} का कुल {2} के कुल से कितना ज़्यादा है?
+m {1} ची बेरीज {2} च्या बेरजेपेक्षा कितीने जास्त आहे?
+= {} total: {n}. {} total: {n}.
+h {1} का कुल: {2}। {3} का कुल: {4}।
+m {1} ची बेरीज: {2}. {3} ची बेरीज: {4}.
+= In the {} column, by what percentage is {} ahead of {}?
+h {1} के स्तंभ में {2}, {3} से कितने प्रतिशत आगे है?
+m {1} स्तंभात {2}, {3} पेक्षा किती टक्क्यांनी पुढे आहे?
+= Gap: {}.
+h अंतर: {1}।
+m फरक: {1}.
+= Divide by the smaller number: {}
+h छोटी संख्या से भाग दें: {1}
+m लहान संख्येने भागा: {1}
 # Class 11–12 physics, chemistry and maths
 = The graph shows the speed of a car. How far does it go in {n} s?
 h ग्राफ़ में एक कार की चाल दिखाई गई है। वह {1} s में कितनी दूर जाती है?
@@ -1602,6 +1729,51 @@ m a = {1}, म्हणून c = {2}
 h द्रव्यमान = {1}
 m वस्तुमान = {1}
 @w
+Graphs and pie charts | ग्राफ़ और पाई चार्ट | आलेख आणि वृत्तालेख
+Tables with five questions | पाँच प्रश्नों वाली तालिकाएँ | पाच प्रश्नांचे तक्ते
+boys | लड़के | मुले
+boys#ob | लड़कों | मुलांची
+boys#oc | लड़कों | मुलांच्या
+girls | लड़कियाँ | मुली
+girls#ob | लड़कियों | मुलींची
+girls#oc | लड़कियों | मुलींच्या
+men | पुरुष | पुरुष
+men#ob | पुरुषों | पुरुषांची
+men#oc | पुरुषों | पुरुषांच्या
+women | महिलाएँ | महिला
+women#ob | महिलाओं | महिलांची
+women#oc | महिलाओं | महिलांच्या
+Boys | लड़के | मुले
+Girls | लड़कियाँ | मुली
+Men | पुरुष | पुरुष
+Women | महिलाएँ | महिला
+Boys and girls in five classes | पाँच कक्षाओं के लड़के और लड़कियाँ | पाच वर्गांतील मुले आणि मुली
+Men and women in five offices | पाँच दफ़्तरों के पुरुष और महिलाएँ | पाच कार्यालयांतील पुरुष आणि महिला
+Trees planted in a town | एक नगर में लगाए गए पेड़ | एका गावात लावलेली झाडे
+Books sold by a shop | एक दुकान में बिकी किताबें | एका दुकानात विकलेली पुस्तके
+Visitors to a museum | संग्रहालय में आए लोग | संग्रहालयाला भेट देणारे लोक
+Cars made by a factory | कारख़ाने में बनी कारें | कारखान्यात बनलेल्या मोटारी
+Students in a school | स्कूल के विद्यार्थी | शाळेतील विद्यार्थी
+Food | भोजन | जेवण
+Rent | किराया | भाडे
+Study | पढ़ाई | शिक्षण
+Travel | यात्रा | प्रवास
+Other | बाक़ी | इतर
+food | भोजन | जेवण
+rent | किराया | भाडे
+study | पढ़ाई | शिक्षण
+travel | यात्रा | प्रवास
+other things | बाक़ी सामान | इतर गोष्टी
+Hindi | हिन्दी | हिंदी
+Science | विज्ञान | विज्ञान
+Pens | पेन | पेन
+Books | किताबें | पुस्तके
+Bags | बैग | पिशव्या
+Caps | टोपियाँ | टोप्या
+Shop A | दुकान A | दुकान A
+Shop B | दुकान B | दुकान B
+Shop C | दुकान C | दुकान C
+Shop D | दुकान D | दुकान D
 # word | Hindi | Marathi
 Asha | आशा | आशा
 Ravi | रवि | रवी
@@ -1999,6 +2171,11 @@ Section 3 | भाग 3 | विभाग 3
 Mathematics (MA) | गणित (MA) | गणित (MA)
 Physics (PH) | भौतिकी (PH) | भौतिकशास्त्र (PH)
 Chemistry (CY) | रसायन (CY) | रसायनशास्त्र (CY)
+Basic law and citizens’ rights | बुनियादी क़ानून और नागरिकों के अधिकार | मूलभूत कायदे आणि नागरिकांचे हक्क
+Basic law, Constitution and general knowledge | बुनियादी क़ानून, संविधान और सामान्य ज्ञान | मूलभूत कायदे, संविधान आणि सामान्य ज्ञान
+History and freedom movement | इतिहास और स्वतंत्रता आंदोलन | इतिहास आणि स्वातंत्र्य चळवळ
+Hindi passages | हिन्दी गद्यांश | हिंदी उतारे
+Reading graphs | ग्राफ़ पढ़ना | आलेख वाचन
 General Hindi | सामान्य हिन्दी | सामान्य हिंदी
 Hindi: opposites | विलोम शब्द | हिंदी: विरुद्धार्थी शब्द
 Hindi: synonyms | पर्यायवाची शब्द | हिंदी: समानार्थी शब्द
@@ -2075,6 +2252,21 @@ m एका मुलाकडे बोट दाखवून {a} (एक प�
 h एक तस्वीर की ओर इशारा करके {a} (एक पुरुष) कहता है, “वह मेरे दादाजी के इकलौते बेटे की बेटी है।” ^ उस लड़की का {a} से क्या संबंध है? ^ बहन ^ चचेरी बहन; बेटी; बुआ ^ दादाजी का इकलौता बेटा {a} के अपने पिता हैं। पिता की बेटी बहन होती है।
 m एका फोटोकडे बोट दाखवून {a} (एक पुरुष) म्हणतो, “ती माझ्या आजोबांच्या (वडिलांच्या वडिलांच्या) एकुलत्या एका मुलाची मुलगी आहे.” ^ त्या मुलीचे {a} शी नाते काय? ^ बहीण ^ चुलत बहीण; मुलगी; आत्या ^ आजोबांचा एकुलता एक मुलगा म्हणजे {a} चे वडील. वडिलांची मुलगी म्हणजे बहीण.
 @tips
+= Read the title, the two axes and the size of one step before the first question.
+h पहले प्रश्न से पहले शीर्षक, दोनों अक्ष और एक खाने का मान पढ़ लें।
+m पहिल्या प्रश्नाआधी शीर्षक, दोन्ही अक्ष आणि एका घराची किंमत वाचा.
+= In a pie chart, 1% is 3.6° and 25% is a quarter turn.
+h पाई चार्ट में 1% यानी 3.6° और 25% यानी चौथाई चक्कर।
+m वृत्तालेखात 1% म्हणजे 3.6° आणि 25% म्हणजे पाव वर्तुळ.
+= One picture has five questions, so write its numbers down once.
+h एक चित्र पर पाँच प्रश्न आते हैं, इसलिए उसकी संख्याएँ एक बार लिख लें।
+m एका चित्रावर पाच प्रश्न येतात, म्हणून त्याचे आकडे एकदाच लिहून घ्या.
+= Write the total of each row and each column at the edge first. Many questions need only those.
+h पहले हर पंक्ति और हर स्तंभ का कुल किनारे पर लिख लें। कई प्रश्नों में बस वही चाहिए।
+m आधी प्रत्येक ओळीची आणि स्तंभाची बेरीज कडेला लिहा. अनेक प्रश्नांना तेवढेच पुरते.
+= % more = gap ÷ the number after “than” or “ahead of” × 100.
+h % ज़्यादा = अंतर ÷ जिससे तुलना है वह संख्या × 100।
+m % जास्त = फरक ÷ ज्याच्याशी तुलना आहे ती संख्या × 100.
 = v = u + at; s = ut + ½at²; v² = u² + 2as.
 h v = u + at; s = ut + ½at²; v² = u² + 2as.
 m v = u + at; s = ut + ½at²; v² = u² + 2as.
@@ -2955,6 +3147,18 @@ m <b>{1}</b> प्रश्नांत काहीच भरले नाह�
 = {n} marked E
 h {1} पर E
 m {1} ला E
+= UP Police Sub-Inspector pattern
+h UP पुलिस दरोगा (SI) पैटर्न
+m UP पोलिस उपनिरीक्षक (SI) पॅटर्न
+= UPSSSC PET pattern
+h UPSSSC PET पैटर्न
+m UPSSSC PET पॅटर्न
+= The subjects and the marks are from the Board’s notice of December 2026. The time, and the pass marks of 35% in each subject and 50% in all, are as reported. The questions are Vidyavana’s own, not past papers.
+h विषय और अंक बोर्ड की दिसंबर 2026 की सूचना से हैं। समय, और हर विषय में 35% और कुल 50% के न्यूनतम अंक ख़बरों के अनुसार हैं। प्रश्न विद्यावन के अपने हैं, पुराने पेपर के नहीं।
+m विषय आणि गुण मंडळाच्या डिसेंबर 2026 च्या सूचनेतून आहेत. वेळ, आणि प्रत्येक विषयात 35% आणि एकूण 50% हे किमान गुण बातम्यांनुसार आहेत. प्रश्न विद्यावनचे स्वतःचे आहेत, जुन्या पेपरमधील नाहीत.
+= As in the real paper, there are two Hindi passages, two graphs and two tables, with five questions on each. Together they carry 30 of the 100 marks.
+h असली पेपर की तरह इसमें दो हिन्दी गद्यांश, दो ग्राफ़ और दो तालिकाएँ हैं, और हर एक पर पाँच प्रश्न। इन पर 100 में से 30 अंक हैं।
+m खऱ्या प्रश्नपत्रिकेप्रमाणे यात दोन हिंदी उतारे, दोन आलेख आणि दोन तक्ते आहेत, आणि प्रत्येकावर पाच प्रश्न. त्यांना 100 पैकी 30 गुण आहेत.
 = UP Police Constable pattern
 h UP पुलिस कांस्टेबल पैटर्न
 m UP पोलिस कॉन्स्टेबल पॅटर्न

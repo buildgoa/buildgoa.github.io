@@ -1397,3 +1397,45 @@ Which poet wrote Padmavat in 1540? => Malik Muhammad Jayasi => Malik Muhammad Ja
 In which form of Hindi did the blind poet Surdas mostly write his songs of Krishna? => Braj => Surdas
 The railway engine factory at Varanasi was begun in 1956 to build diesel engines. What is it called since 2020? => Banaras Locomotive Works => Banaras Locomotive Works
 # General Hindi (120), 29 December 2026: standard school grammar and vocabulary, written by us and not looked up one by one; a Hindi teacher should read them
+# Basic law and rights (40), 29 December 2026: question => answer => source
+Which old law did the Bharatiya Nyaya Sanhita (BNS) replace? => Indian Penal Code => Bharatiya Nyaya Sanhita
+From which date have India’s three new criminal laws been in force? => 1 July 2024 => Bharatiya Nyaya Sanhita
+The Bharatiya Nagarik Suraksha Sanhita (BNSS) took the place of which law? => Code of Criminal Procedure => Bharatiya Nagarik Suraksha Sanhita
+Which new law now has the rules about evidence in court? => Bharatiya Sakshya Adhiniyam, 2023 => Bharatiya Sakshya Act, 2023
+Which punishment did the BNS add for some small offences? => Community service => Bharatiya Nyaya Sanhita, taxmann.com
+Section 103 of the BNS gives the punishment for which crime? => Murder => allahabadhighcourt.in, comparison of BNS and IPC
+A thief suddenly grabs a phone from a person’s hand and runs. Which new offence of the BNS is this? => Snatching => nishithdesai.com on BNS section 304
+What is a Zero FIR? => An FIR lodged at any police station, whatever the area => Bharatiya Nagarik Suraksha Sanhita
+Which section of the BNSS is about giving information of a serious crime to the police, that is, the FIR? => 173 => Bharatiya Nagarik Suraksha Sanhita
+In a cognizable offence, the police can => arrest without a warrant => Cognisable offence
+Within how many hours must an arrested person be brought before a Magistrate? => 24 => taxmann.com on BNSS section 58, prsindia.org
+Under the BNSS, forensic experts must visit the scene when the crime can bring how many years in prison? => 7 years or more => prsindia.org on the BNSS
+How much does the person who lodges an FIR pay for a copy of it? => Nothing, it is free => First information report
+When does a person ask for anticipatory bail? => Before being arrested => Anticipatory bail
+Which offence of the old IPC was left out by that name in the BNS? => Sedition => Bharatiya Nyaya Sanhita
+Which judge, with Justice V. R. Krishna Iyer, opened the courts to public interest cases? => P. N. Bhagwati => Public interest litigation in India
+What is true of a decision given by a Lok Adalat? => It is final and binds both sides => Lok Adalat
+Village courts under the law of 2008, which came into force on 2 October 2009, are called => Gram Nyayalayas => Gram Nyayalaya
+In which year was the National Human Rights Commission set up? => 1993 => National Human Rights Commission of India
+Who of these can be the chairperson of the National Human Rights Commission? => A former Supreme Court judge => National Human Rights Commission of India (2019 change: known fact)
+On which date is Human Rights Day kept? => 10 December => Universal Declaration of Human Rights
+Within how many days must a public office answer an ordinary RTI request? => 30 => Right to Information Act, 2005
+The POCSO Act protects children below which age from sexual offences? => 18 => Protection of Children from Sexual Offences Act
+Under the Dowry Prohibition Act of 1961, who can be punished? => Both giver and taker => Dowry Prohibition Act (giver and taker: known fact)
+By law, what is the lowest age of marriage for a woman and for a man in India? => 18 and 21 => Prohibition of Child Marriage Act, 2006 (ages: known fact)
+Under the Juvenile Justice Act of 2015, a person aged 16 to 18 can be tried as an adult for => heinous offences => Juvenile Justice (Care and Protection of Children) Act, 2015
+The Vishaka guidelines of the Supreme Court were about => sexual harassment of women at work => Sexual Harassment of Women at Workplace Act, 2013
+An office must have an Internal Committee for complaints of sexual harassment if it has at least how many workers? => 10 => Sexual Harassment of Women at Workplace Act, 2013 (Local Committee: known fact)
+Which is the main law of India on cyber crime and electronic commerce? => Information Technology Act, 2000 => Information Technology Act, 2000
+Which helpline should you call at once if money is stolen from you online? => 1930 => known fact, not looked up
+Which single number works across India for police, fire and medical emergencies? => 112 => 112 (emergency telephone number)
+The National Investigation Agency (NIA) was set up after which event? => The Mumbai attacks of 2008 => National Investigation Agency
+The CBI gets its powers from which law? => Delhi Special Police Establishment Act, 1946 => Central Bureau of Investigation
+Under the National Security Act of 1980, a person can be detained for at most => 12 months => National Security Act (India)
+The Prevention of Corruption Act of 1988 deals mainly with bribes taken by => public servants => Prevention of Corruption Act, 1988
+Which insurance must every motor vehicle on the road have by law? => Third-party insurance => Motor Vehicles Act (third party: known fact)
+The Police Act that still guides many state police forces dates from which year? => 1861 => Uttar Pradesh Police
+What kind of complaints does the Lokpal look into? => Corruption by public officials => Lokpal
+Except in special cases, a woman cannot be arrested => after sunset and before sunrise => known fact, BNSS section 43
+The NDPS Act of 1985 is meant to stop => the trade and use of narcotic drugs => Narcotic Drugs and Psychotropic Substances Act, 1985
+# Hindi passages h4 to h6 and their 15 questions: written by Vidyavana

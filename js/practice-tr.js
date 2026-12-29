@@ -23,7 +23,7 @@
       var R = rules(set), m, i;
       for (i = 0; i < R.length; i++) if ((m = R[i][0].exec(s))) return R[i][1].replace(/\{(\d)(?:\?([^|}]*)\|([^}]*)|(~)|#(\w+))?\}/g, function (_, n, a, b, o, k) { var v = m[n]; return a !== undefined ? (FEM.test(v) ? b : a) : o ? ord(v) : tr(v, set, k); });
       if (set === 'q' && s.indexOf('<table') === 0) { i = s.indexOf('</table>') + 8; return s.slice(0, i).replace(/<th>([^<]+)<\/th>/g, function (_, w) { return '<th>' + tr(w, set) + '</th>'; }) + tr(s.slice(i), set); }
-      if (set === 'q' && s.indexOf('<svg') === 0) { i = s.indexOf('</svg>') + 6; return s.slice(0, i) + tr(s.slice(i), set); }
+      if (set === 'q' && s.indexOf('<svg') === 0) { i = s.indexOf('</svg>') + 6; var g = s.slice(0, i); if (g.indexOf('class="fg tl"') > 0) g = g.replace(/(<text[^>]*>)([^<]*[a-z]{2}[^<]*)(<)/g, function (_, a, w, b) { return a + tr(w, set) + b; }); return g + tr(s.slice(i), set); }
       if (s.indexOf('<li>') === 0) return s.replace(/<li>(.*?)<\/li>/g, function (_, w) { return '<li>' + tr(w, set) + '</li>'; });
       var sep = s.indexOf(' · ') > 0 ? ' · ' : ', ', l = s.split(sep); if (l.length > 1 && (sep !== ', ' || l.every(function (w) { return P.w[w]; }))) return l.map(function (w) { return tr(w, set); }).join(sep);
       return /[a-z]{2}/.test(s) ? s : dot(s);

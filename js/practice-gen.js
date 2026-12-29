@@ -1021,6 +1021,76 @@
     return several(x, 'Which of these functions can be differentiated at x = 0?', l.map(function (z) { return [z[0], !!z[2]]; }), ['Look at (f(h) − f(0)) ÷ h as h goes to 0 from the left and from the right.', 'If the two limits agree, the function can be differentiated there. |x| gives −1 and 1, so it cannot.']);
   }];
 
+  /* ---------- One graph or one table with five questions, as in UPSSSC PET, bank and railway papers.
+     dgraph:N and dtable:N come in fives: 5m to 5m + 4 share one picture. y = the random stream of the picture, x = of the question ---------- */
+  function rat(a, b) { var z = gcd(a, b); return a / z + ' : ' + b / z; }
+  function ratq(a, b, u) { var v = rat(a, b), s = {}, w = []; s[v] = 1; [[b, a], [a + u, b], [a, b + u], [a + u, b + u], [a, b + 2 * u], [a + 2 * u, b], [a + 3 * u, b], [a, b + 3 * u]].forEach(function (z) { var t = rat(z[0], z[1]); if (w.length < 3 && !s[t]) { s[t] = 1; w.push(t); } }); return { a: v, w: w }; }
+  function sum(l) { return l.reduce(function (p, c) { return p + c; }, 0); }
+  function pc(z) { return N(z) + '%'; }
+  function ratS(a, b) { return [N(a) + ' : ' + N(b) + '. Divide both by ' + N(gcd(a, b)) + '.', '= <b>' + rat(a, b) + '</b>. Keep the order asked in the question.']; }
+  function grid(st, cats, inner, t, more) { // 10 units high, 14 px each
+    var o = tx(166, 14, t), i; for (i = 0; i <= 10; i++) { o += '<path class="gl" d="M44 ' + (178 - i * 14) + 'H322"/>'; if (i % 2 === 0) o += '<text class="ra" x="38" y="' + (182 - i * 14) + '">' + N(i * st) + '</text>'; }
+    cats.forEach(function (c, j) { o += tx(74 + j * 56, 194, c); }); return o + inner + '<path d="M44 178H322"/>' + (more || '');
+  }
+  function tl(s) { return s.replace('class="fg"', 'class="fg tl"'); } // words inside this drawing are translated too
+  function pict(y) {
+    var k = y.i(0, 3), Y = [2021, 2022, 2023, 2024, 2025], st = y.p([10, 20, 50, 100]), P = { k: k }, v, i, ok, five = [0, 1, 2, 3, 4];
+    if (k < 2) {
+      do { v = five.map(function () { return y.i(2, 10); }); ok = [0, 1, 2, 3].filter(function (i) { return v[i + 1] > v[i] && (v[i + 1] - v[i]) * 100 % v[i] === 0; }); } while (!ok.length || new Set(v).size < 5);
+      P.v = v.map(function (z) { return z * st; }); P.g = y.p(ok); P.st = st; P.Y = Y; var t = y.p(['Trees planted in a town', 'Books sold by a shop', 'Visitors to a museum', 'Cars made by a factory', 'Students in a school']);
+      var d = k ? '<path class="b" d="' + v.map(function (z, j) { return (j ? 'L' : 'M') + (74 + j * 56) + ' ' + (178 - z * 14); }).join('') + '"/>' + v.map(function (z, j) { return '<circle class="g1" cx="' + (74 + j * 56) + '" cy="' + (178 - z * 14) + '" r="4.5"/>'; }).join('') : v.map(function (z, j) { return '<rect class="g1" x="' + (58 + j * 56) + '" y="' + (178 - z * 14) + '" width="32" height="' + z * 14 + '"/>'; }).join('');
+      P.d = tl(fig(332, 200, (k ? 'Line graph' : 'Bar graph') + ', ' + t + ': ' + Y.map(function (z, j) { return z + ' ' + P.v[j]; }).join(', '), grid(st, Y, d, t))); return P;
+    }
+    if (k === 2) {
+      var C = ['A', 'B', 'C', 'D', 'E'], T = y.p([['Boys and girls in five classes', 'boys', 'girls', 'Boys', 'Girls'], ['Men and women in five offices', 'men', 'women', 'Men', 'Women']]), a, b, gap;
+      do { a = five.map(function () { return y.i(2, 10); }); b = five.map(function () { return y.i(2, 10); }); gap = five.map(function (i) { return Math.abs(a[i] - b[i]); }); ok = five.filter(function (i) { return b[i] * 100 % (a[i] + b[i]) === 0 && a[i] !== b[i]; }); i = gap.slice().sort(function (p, q) { return q - p; }); } while (!ok.length || i[0] === i[1] || sum(a) === sum(b));
+      P.a = a.map(function (z) { return z * st; }); P.b = b.map(function (z) { return z * st; }); P.C = C; P.T = T; P.st = st; P.pc = y.p(ok); P.gap = gap.indexOf(i[0]);
+      var e = five.map(function (j) { return '<rect class="g1" x="' + (54 + j * 56) + '" y="' + (178 - a[j] * 14) + '" width="19" height="' + a[j] * 14 + '"/><rect class="g2" x="' + (75 + j * 56) + '" y="' + (178 - b[j] * 14) + '" width="19" height="' + b[j] * 14 + '"/>'; }).join('');
+      P.d = tl(fig(332, 220, 'Bar graph, ' + T[0] + ': ' + C.map(function (c, j) { return c + ' ' + P.a[j] + ' ' + T[1] + ', ' + P.b[j] + ' ' + T[2]; }).join('; '), grid(st, C, e, T[0], '<path class="g1" d="M84 206h11v11h-11z"/><text class="la" x="101" y="216">' + T[3] + '</text><path class="g2" d="M190 206h11v11h-11z"/><text class="la" x="207" y="216">' + T[4] + '</text>'))); return P;
+    }
+    var I = ['Food', 'Rent', 'Study', 'Travel', 'Other'], p = y.sh(y.p([[10, 15, 20, 25, 30], [5, 15, 20, 25, 35], [5, 10, 20, 25, 40]])), at = -90, D = ''; P.p = p; P.I = I; P.t = y.p([20000, 24000, 30000, 36000, 40000, 48000, 60000]);
+    var pt = function (g, r) { return [Math.round((166 + r * Math.cos(g * Math.PI / 180)) * 10) / 10, Math.round((106 + r * Math.sin(g * Math.PI / 180)) * 10) / 10]; };
+    p.forEach(function (z, j) { var q = at + z * 3.6, A = pt(at, 66), B = pt(q, 66), m = pt((at + q) / 2, 80), an = m[0] > 176 ? 'la' : m[0] < 156 ? 'ra' : ''; D += '<path class="p' + (j + 1) + '" d="M166 106L' + A.join(' ') + 'A66 66 0 0 1 ' + B.join(' ') + 'z"/><text' + (an ? ' class="' + an + '"' : '') + ' x="' + m[0] + '" y="' + (m[1] + (m[1] > 106 ? 8 : 0)) + '">' + I[j] + '</text><text class="' + (an + ' pn').trim() + '" x="' + m[0] + '" y="' + (m[1] + (m[1] > 106 ? 22 : 14)) + '">' + z + '%</text>'; at = q; });
+    P.d = tl(fig(332, 206, 'Pie chart of a family’s spending: ' + I.map(function (z, j) { return z + ' ' + p[j] + '%'; }).join(', '), D)); return P;
+  }
+  G.dgraph = [0, 1, 2, 3, 4].map(function (n) { return function (y, x) {
+    var P = pict(y), v, w, i, j, m, s, a, b;
+    if (P.k < 2) { v = P.v; s = sum(v); m = s / 5;
+      if (n === 0) return out(P.d + 'What is the average for one year?', num(x, m, [s / 4, v[2], (v[0] + v[4]) / 2], N, P.st), ['Add all five years: ' + N(s) + '.', N(s) + ' ÷ 5 = <b>' + N(m) + '</b>']);
+      if (n === 1) { i = P.g; a = v[i + 1] - v[i]; b = a / v[i] * 100; return out(P.d + 'By what percentage did the number grow from ' + P.Y[i] + ' to ' + P.Y[i + 1] + '?', num(x, b, [Math.round(a / v[i + 1] * 100), Math.round(v[i + 1] / v[i] * 100), b + 10], pc, 5), ['Growth = ' + N(v[i + 1]) + ' − ' + N(v[i]) + ' = ' + N(a) + '.', 'Divide by the number in the earlier year: ' + N(a) + ' ÷ ' + N(v[i]) + ' × 100 = <b>' + b + '%</b>']); }
+      if (n === 2) { a = Math.max.apply(null, v); b = Math.min.apply(null, v); return out(P.d + 'What is the difference between the highest and the lowest number?', num(x, a - b, [Math.abs(v[4] - v[0]), a, a - v[2]], N, P.st), ['Highest: ' + N(a) + '. Lowest: ' + N(b) + '.', 'Difference = <b>' + N(a - b) + '</b>']); }
+      if (n === 3) { i = x.i(0, 3); j = x.i(i + 1, 4); return out(P.d + 'What is the ratio of the number in ' + P.Y[i] + ' to the number in ' + P.Y[j] + '?', ratq(v[i], v[j], P.st), ratS(v[i], v[j])); }
+      a = v.filter(function (z) { return z > m; }).length; return { q: P.d + 'In how many years was the number above the average of the five years?', a: String(a), w: [1, 2, 3, 4].filter(function (z) { return z !== a; }).map(String), s: ['The average is ' + N(s) + ' ÷ 5 = ' + N(m) + '.', 'Count the years above it: <b>' + a + '</b>'] }; }
+    if (P.k === 2) { a = P.a; b = P.b; var T = P.T, sa = sum(a), sb = sum(b);
+      if (n === 0) { i = x.i(0, 1); w = i ? b : a; s = sum(w); return out(P.d + 'How many ' + T[1 + i] + ' are there in all five together?', num(x, s, [i ? sa : sb, sa + sb, s - w[4]], N, P.st), [w.map(N).join(' + ') + ' = <b>' + N(s) + '</b>']); }
+      if (n === 1) { i = P.gap; return { q: P.d + 'In which one is the gap between ' + T[1] + ' and ' + T[2] + ' the largest?', a: P.C[i], w: x.sh(P.C.filter(function (c) { return c !== P.C[i]; })).slice(0, 3), s: ['Look for the pair of bars whose heights differ the most.', 'In ' + P.C[i] + ' the gap is ' + N(Math.max(a[i], b[i])) + ' − ' + N(Math.min(a[i], b[i])) + ' = ' + N(Math.abs(a[i] - b[i])) + ', so the answer is <b>' + P.C[i] + '</b>'] }; }
+      if (n === 2) return out(P.d + 'What is the ratio of all ' + T[1] + ' to all ' + T[2] + '?', ratq(sa, sb, P.st), ['All ' + T[1] + ': ' + N(sa) + '. All ' + T[2] + ': ' + N(sb) + '.'].concat(ratS(sa, sb)));
+      if (n === 3) { i = P.pc; s = a[i] + b[i]; m = b[i] / s * 100; return out(P.d + 'What percentage of the people in ' + P.C[i] + ' are ' + T[2] + '?', num(x, m, [100 - m, Math.round(b[i] / a[i] * 100), m + 10], pc, 5), ['People in ' + P.C[i] + ': ' + N(a[i]) + ' + ' + N(b[i]) + ' = ' + N(s) + '.', N(b[i]) + ' ÷ ' + N(s) + ' × 100 = <b>' + N(m) + '%</b>']); }
+      w = [0, 1, 2, 3, 4].filter(function (z) { return a[z] !== b[z]; }); i = x.p(w); j = a[i] > b[i] ? 1 : 2; m = Math.abs(a[i] - b[i]); return out(P.d + 'How many more ' + T[j] + ' than ' + T[3 - j] + ' are there in ' + P.C[i] + '?', num(x, m, [m + P.st, a[i], b[i]], N, P.st), [N(Math.max(a[i], b[i])) + ' − ' + N(Math.min(a[i], b[i])) + ' = <b>' + N(m) + '</b>']); }
+    var p = P.p, I = ['food', 'rent', 'study', 'travel', 'other things'], t = P.t, hd = P.d + 'The family spends ' + rup(t) + ' a month. '; i = x.i(0, 4); m = t * p[i] / 100;
+    if (n === 0) return out(hd + 'How much of it is for ' + I[i] + '?', num(x, m, [t * (p[i] + 5) / 100, t / 5, p[i] * 100], rup, t / 20), ['Its share is ' + p[i] + '%.', p[i] + '/100 × ' + rup(t) + ' = <b>' + rup(m) + '</b>']);
+    if (n === 1) { m = p[i] * 3.6; m = Math.round(m); return out(hd + 'What is the angle at the centre for ' + I[i] + '?', num(x, m, [p[i], p[i] * 2, m + 18], function (z) { return N(z) + '°'; }, 18), ['The whole circle is 360° and stands for 100%, so 1% is 3.6°.', p[i] + ' × 3.6° = <b>' + m + '°</b>']); }
+    do { j = x.i(0, 4); } while (j === i); if (n !== 3 && p[j] > p[i]) { a = i; i = j; j = a; }
+    if (n === 2) { m = t * (p[i] - p[j]) / 100; return out(hd + 'How much more is spent on ' + I[i] + ' than on ' + I[j] + '?', num(x, m, [t * p[i] / 100, t * p[j] / 100, t * (p[i] + p[j]) / 100], rup, t / 20), ['The shares differ by ' + p[i] + ' − ' + p[j] + ' = ' + (p[i] - p[j]) + '%.', (p[i] - p[j]) + '/100 × ' + rup(t) + ' = <b>' + rup(m) + '</b>']); }
+    if (n === 3) return out(hd + 'What is the ratio of spending on ' + I[i] + ' to spending on ' + I[j] + '?', ratq(p[i], p[j], 5), ['The shares are enough. You do not need the amount in rupees.'].concat(ratS(p[i], p[j])));
+    b = t * x.p([1.1, 1.2, 1.5]); b = Math.round(b); m = b * p[i] / 100; return out(hd + 'If it spends ' + rup(b) + ' a month with the same shares, how much will be for ' + I[i] + '?', num(x, m, [t * p[i] / 100, b * (p[i] - 5) / 100, b / 5], rup, b / 20), ['The share stays ' + p[i] + '%.', p[i] + '/100 × ' + rup(b) + ' = <b>' + rup(m) + '</b>']);
+  }; });
+  function tabl(y) {
+    var m = y.b(), P = { c: m ? ['Hindi', 'English', 'Maths', 'Science'] : ['Pens', 'Books', 'Bags', 'Caps'], r: m ? y.sh(NAMES).slice(0, 4) : ['Shop A', 'Shop B', 'Shop C', 'Shop D'], m: m }, v, t, s, ok, l, I = [0, 1, 2, 3];
+    do { v = I.map(function () { return I.map(function () { return y.i(m ? 8 : 4, 19) * 5; }); }); t = v.map(sum); s = I.map(function (j) { return sum(v.map(function (z) { return z[j]; })); }); l = t.slice().sort(function (a, b) { return b - a; }); ok = [];
+      I.forEach(function (c) { I.forEach(function (a) { I.forEach(function (b) { if (v[a][c] > v[b][c] && (v[a][c] - v[b][c]) * 100 % v[b][c] === 0) ok.push([c, a, b]); }); }); }); P.av = I.filter(function (j) { return s[j] % 4 === 0; });
+    } while (l[0] === l[1] || !ok.length || !P.av.length || new Set(s).size < 4);
+    P.v = v; P.t = t; P.s = s; P.p = y.p(ok); P.d = '<table class="qt"><tr><th></th>' + P.c.map(function (z) { return '<th>' + z + '</th>'; }).join('') + '</tr>' + P.r.map(function (z, i) { return '<tr><th>' + z + '</th>' + v[i].map(function (q) { return '<td>' + q + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' + (m ? 'Marks out of 100 in four subjects. ' : 'Things sold by four shops in one day. '); return P;
+  }
+  G.dtable = [0, 1, 2, 3, 4].map(function (n) { return function (y, x) {
+    var P = tabl(y), i = x.i(0, 3), j, l, m, a, b;
+    if (n === 0) { m = P.t[i]; return out(P.d + 'What is the total for ' + P.r[i] + '?', num(x, m, [P.t[(i + 1) % 4], P.s[i], m - P.v[i][3]], N, 5), [P.v[i].join(' + ') + ' = <b>' + N(m) + '</b>']); }
+    if (n === 1) { j = x.p(P.av); l = P.v.map(function (z) { return z[j]; }); m = P.s[j] / 4; return out(P.d + 'What is the average of the ' + P.c[j] + ' column?', num(x, m, [l[1], (Math.max.apply(null, l) + Math.min.apply(null, l)) / 2, P.s[j] / 5], N, 5), ['Add the column: ' + l.join(' + ') + ' = ' + N(P.s[j]) + '.', N(P.s[j]) + ' ÷ 4 = <b>' + N(m) + '</b>']); }
+    if (n === 2) { j = P.t.indexOf(Math.max.apply(null, P.t)); return { q: P.d + 'Which row has the highest total?', a: P.r[j], w: P.r.filter(function (z, k) { return k !== j; }), s: ['The four totals are ' + P.t.map(N).join(', ') + '.', 'The highest is ' + N(P.t[j]) + ', so the answer is <b>' + P.r[j] + '</b>'] }; }
+    if (n === 3) { do { j = x.i(0, 3); } while (j === i); if (P.s[j] > P.s[i]) { a = i; i = j; j = a; } m = P.s[i] - P.s[j]; return out(P.d + 'By how much is the ' + P.c[i] + ' total more than the ' + P.c[j] + ' total?', num(x, m, [m + 10, m + 5, m + 20], N, 5), [P.c[i] + ' total: ' + N(P.s[i]) + '. ' + P.c[j] + ' total: ' + N(P.s[j]) + '.', 'Difference = <b>' + N(m) + '</b>']); }
+    j = P.p[0]; a = P.v[P.p[1]][j]; b = P.v[P.p[2]][j]; m = (a - b) / b * 100; return out(P.d + 'In the ' + P.c[j] + ' column, by what percentage is ' + P.r[P.p[1]] + ' ahead of ' + P.r[P.p[2]] + '?', num(x, m, [a - b, Math.round((a - b) / a * 100), m + 10], pc, 5), ['Gap: ' + a + ' − ' + b + ' = ' + (a - b) + '.', 'Divide by the smaller number: ' + (a - b) + ' ÷ ' + b + ' × 100 = <b>' + N(m) + '%</b>']);
+  }; });
+
   var TOPICS = [
     ['percent', 'maths', 'Percentage', ['x% of n = x × n ÷ 100. To do it fast: 10% is the number with one zero less, 5% is half of that.', '% change = change ÷ <b>old value</b> × 100.', 'A rise of a% and then b% is a + b + ab/100 (use minus for a fall).']],
     ['profit', 'maths', 'Profit, loss and discount', ['Profit % and loss % are always on the <b>cost price</b>. Discount % is on the <b>marked price</b>.', 'Selling price = cost × (100 + profit%) ÷ 100.', 'Cost = selling price × 100 ÷ (100 + profit%).']],
@@ -1034,6 +1104,8 @@
     ['algebra', 'maths', 'Basic algebra', ['(a + b)² = a² + b² + 2ab.', 'If x + 1/x = k, then x² + 1/x² = k² − 2.', 'Do the same thing to both sides of an equation.']],
     ['area', 'maths', 'Area, volume and triangles', ['Rectangle: l × b. Circle: πr², around it 2πr. Cylinder: πr²h.', 'Right triangle: a² + b² = c². Know 3-4-5, 5-12-13, 8-15-17, 7-24-25.']],
     ['data', 'maths', 'Reading tables (data interpretation)', ['Read the question first, then only the numbers you need.', 'Growth % = change ÷ earlier value × 100.', 'Keep the order asked in a ratio.']],
+    ['dgraph', 'maths', 'Graphs and pie charts', ['Read the title, the two axes and the size of one step before the first question.', 'In a pie chart, 1% is 3.6° and 25% is a quarter turn.', 'One picture has five questions, so write its numbers down once.']],
+    ['dtable', 'maths', 'Tables with five questions', ['Write the total of each row and each column at the edge first. Many questions need only those.', '% more = gap ÷ the number after “than” or “ahead of” × 100.']],
     ['series', 'reasoning', 'Number and letter series', ['Write the gaps between the numbers. If they are not equal, look at the gaps of the gaps.', 'Then try × 2 + something, squares and cubes.']],
     ['coding', 'reasoning', 'Coding and decoding', ['Write each letter’s place: A = 1 … Z = 26. EJOTY = 5, 10, 15, 20, 25 helps.', 'Check for a shift, then a shift with the word reversed.']],
     ['odd', 'reasoning', 'Odd one out', ['Count the jumps between the letters in every group.', 'Do not pick by looks; test one rule on all four.']],
@@ -1074,17 +1146,19 @@
   function make(id, lang) { // "n:" in front of any id = the same question with a typed answer
     if (id.slice(0, 2) !== 'n:') return make1(id, lang); var z = make1(id.slice(2), lang); if (!z) return null; z.id = id; if (numeric(z)) z.nat = +z.o[z.a].replace(/,/g, '').match(/\d+(\.\d+)?/)[0]; return z;
   }
+  var SET5 = { dgraph: 1, dtable: 1 };
+  function pidx(id) { var p = id.split(':'); return SET5[p[0]] ? +p[1] % 5 : hash(id + 'v') % G[p[0]].length; } // which question pattern
   function make1(id, lang) {
     var p = id.split(':'), x = R(rng(hash(id))), o, d;
     if (p[0] === 'b') { var b = BANK[+p[1]]; if (!b) return null; d = { q: b.q, a: b.o[0], w: b.o.slice(1), s: [b.e] }; o = x.sh(b.o); return many({ id: id, topic: b.t, sec: b.s, q: d.q, o: o, a: o.indexOf(d.a), s: d.s }, b.r && b.o.slice(0, b.r)); }
     if (p[0] === 'c') { var c = CUR[p[1]]; if (!c) return null; var l = c[lang] || c.en, ix = x.sh([0, 1, 2, 3]); return { id: id, topic: c.t || 'current', sec: c.t ? 'state' : 'gk', q: l[0], o: ix.map(function (j) { return l[1 + j]; }), a: ix.indexOf(0), s: [l[5]], m: c.m }; }
-    var g = G[p[0]]; if (!g) return null; d = g[hash(id + 'v') % g.length](x);
+    var g = G[p[0]]; if (!g) return null; d = g[pidx(id)](SET5[p[0]] ? R(rng(hash(p[0] + '/' + Math.floor(p[1] / 5)))) : x, x);
     if (d.r) d.a = d.r[0]; o = d.keep || x.sh((d.r || [d.a]).concat(d.w)); var T = TOPICS.filter(function (t) { return t.k === p[0]; })[0];
-    return many({ id: id, topic: p[0], sec: T.sec, q: d.q, o: o, a: o.indexOf(d.a), s: d.s, v: hash(id + 'v') % g.length, meta: d.meta }, d.r);
+    return many({ id: id, topic: p[0], sec: T.sec, q: d.q, o: o, a: o.indexOf(d.a), s: d.s, v: pidx(id), meta: d.meta }, d.r);
   }
   // "same kind, new numbers": the next seed that uses the same question pattern
   function many(z, r) { if (r) { z.r = r.map(function (t) { return z.o.indexOf(t); }).sort(); z.a = z.r[0]; } return z; } // z.r: every right option
-  function similar(id) { if (id.slice(0, 2) === 'n:') return 'n:' + similar(id.slice(2)); var p = id.split(':'); if (p[0] === 'b' || p[0] === 'c') return id; var v = hash(id + 'v') % G[p[0]].length, s = +p[1] + 1; while (hash(p[0] + ':' + s + 'v') % G[p[0]].length !== v) s++; return p[0] + ':' + s; }
-  var api = { make: make, numeric: numeric, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, current: function (l) { CUR = {}; l.forEach(function (c) { CUR[c.i] = c; }); }, src: function (i) { return BANK[i]; }, holds: holds };
+  function similar(id) { if (id.slice(0, 2) === 'n:') return 'n:' + similar(id.slice(2)); var p = id.split(':'); if (p[0] === 'b' || p[0] === 'c') return id; var v = pidx(id), s = +p[1] + 1; while (pidx(p[0] + ':' + s) !== v) s++; return p[0] + ':' + s; }
+  var api = { make: make, numeric: numeric, sets: SET5, similar: similar, topics: TOPICS, rng: rng, hash: hash, patterns: function (t) { return G[t].length; }, bank: function (b) { BANK = b; }, current: function (l) { CUR = {}; l.forEach(function (c) { CUR[c.i] = c; }); }, src: function (i) { return BANK[i]; }, holds: holds };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.VVGen = api;
 })(typeof window !== 'undefined' ? window : this);

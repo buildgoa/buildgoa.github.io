@@ -664,8 +664,9 @@
    "g": "later"
   },
   "upsssc-pet": {
-   "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 data*2 hindi*3",
-   "g": "statebud rest"
+   "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 dgraph*2 dtable*2 readhi*2 hindi*3",
+   "g": "statebud",
+   "k": "uppet"
   },
   "kpsc-kas": {
    "t": "karnataka*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
@@ -714,13 +715,14 @@
    "g": "statebud rest"
   },
   "up-police-constable": {
-   "t": "up*2 gk*3 polity maths*3 reasoning*4 current hindi*4",
+   "t": "up*2 gk*3 polity maths*3 reasoning*4 current hindi*4 baslaw",
    "g": "statebud rest",
    "k": "uppc"
   },
   "up-police-si": {
-   "t": "up gk*2 polity*3 maths*3 reasoning*4 data current hindi*4",
-   "g": "statebud rest"
+   "t": "up baslaw*2 gk*2 polity*3 maths*3 reasoning*4 data current hindi*4",
+   "g": "statebud rest",
+   "k": "upsi"
   },
   "mpsc-group-c": {
    "t": "maharashtra*3 history*2 geography*2 polity*2 economy*2 science*2 maths*2 reasoning*2 current*2",

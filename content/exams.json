@@ -4418,9 +4418,9 @@
    "src": "news and coaching sites, December 2026",
    "ev": [
     {
-     "k": "notice",
-     "t": "Next PET notification",
-     "w": "Not announced yet"
+     "k": "result",
+     "t": "PET 2026 result",
+     "w": "Awaited; the final answer key came on 15 December"
     },
     {
      "k": "exam",
@@ -4432,19 +4432,19 @@
      ]
     }
    ],
-   "note": "The Commission’s calendar of 1 December 2026 covers January to March 2027 and does not list a new PET. It says its dates can change.",
+   "note": "PET 2026 was held on 25 and 30 October and 1 November 2026. The PET score is needed to fill the forms of most Group C posts in Uttar Pradesh. The Commission’s calendar of 1 December covers January to March 2027 and does not list a new PET.",
    "pat": {
     "h": "PET paper (last exam)",
     "r": [
      [
-      "General awareness and current affairs",
-      20,
-      20
+      "Indian history and freedom movement",
+      10,
+      10
      ],
      [
-      "History, geography, economy, polity and science",
-      30,
-      30
+      "Geography, economy, polity and science",
+      20,
+      20
      ],
      [
       "Maths and reasoning",
@@ -4457,14 +4457,24 @@
       10
      ],
      [
-      "Unseen Hindi passages",
+      "Current affairs and general awareness",
+      20,
+      20
+     ],
+     [
+      "Two unseen Hindi passages",
       10,
       10
      ],
      [
-      "Graphs and tables",
-      20,
-      20
+      "Two graphs",
+      10,
+      10
+     ],
+     [
+      "Two tables",
+      10,
+      10
      ]
     ],
     "t": "2 hours",
@@ -4947,7 +4957,7 @@
     "t": "2 hours, as reported",
     "neg": "No marks are cut, as reported",
     "ok": true,
-    "x": "The paper has 400 marks in all.",
+    "x": "The paper has 400 marks in all. You need at least 35% in each subject and 50% in all, as reported.",
     "src": "notice of 4 December 2026"
    },
    "aka": [
