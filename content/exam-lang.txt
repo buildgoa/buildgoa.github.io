@@ -4923,3 +4923,7 @@ Two tables
 Two unseen Hindi passages
 दो अपठित हिन्दी गद्यांश
 दोन अपठित हिंदी उतारे
+
+Entrance and competitive exams: which one is yours?
+प्रवेश और प्रतियोगी परीक्षाएँ: आपकी कौन सी है?
+प्रवेश आणि स्पर्धा परीक्षा: तुमची कोणती?
