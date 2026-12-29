@@ -398,16 +398,16 @@
    "g": "statebud gsdeep ownlang"
   },
   "uppsc-pcs": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "up*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "mpsc-rajyaseva": {
    "t": "maharashtra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
    "g": "statebud gsdeep"
   },
   "rpsc-ras": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep"
+   "t": "rajasthan*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
   },
   "wbcs": {
    "t": "maths reasoning gk*5 english current",

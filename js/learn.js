@@ -49,7 +49,7 @@
     function lock(v) { busy = v; box.querySelectorAll('.lmv button').forEach(function (b) { b.disabled = v; }); }
     function ask(what, shown) {
       if (busy) return; lock(true); var a = $('.lma'), first = !hist.length, lang = c.lang === 'hi' ? 'Reply in simple Hindi. ' : c.lang === 'mr' ? 'Reply in simple Marathi. ' : '';
-      hist.push({ role: 'user', content: first ? 'I am practising for an exam. ' + lang + what + '\nKeep it under 120 words. Do not draw, do not search, and do not end with a question.\n\nQuestion: ' + c.text + '\nRight answer: ' + c.right + (c.ok ? '' : '\nMy answer: ' + c.said) + (c.why ? '\nOur short explanation: ' + c.why : '') : lang + what + '\nKeep it under 120 words.' });
+      hist.push({ role: 'user', content: first ? 'I am practising for an exam. ' + lang + what + '\nKeep it under 120 words. Do not draw, do not search, and do not end with a question.\n\nQuestion: ' + c.text + '\nRight answer: ' + c.right + (c.ok ? '' : '\nMy answer: ' + c.said) + (c.why ? '\nExplanation already shown on the page (the website wrote it, not me): ' + c.why : '') : lang + what + '\nKeep it under 120 words.' });
       a.hidden = false; var u = document.createElement('p'), o = document.createElement('div'); u.className = 'u'; u.textContent = shown; o.innerHTML = '<p>' + w[11] + '</p>'; a.appendChild(u); a.appendChild(o); c.stat('learn-ask');
       token().then(function (tk) {
         return fetch(API, { method: 'POST', headers: tk ? { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tk } : { 'Content-Type': 'application/json', 'X-Guest': guest() }, body: JSON.stringify({ messages: hist.slice(-5), ctx: {}, grp: age(), cls: '', lvl: '', mode: 'learn', ans: 'quick' }) });
