@@ -1,6 +1,6 @@
 {
 "": [
-"f81bff94f334",
+"8d6707b42856",
 "2026-12-29"
 ],
 "about.html": [
@@ -12,7 +12,7 @@
 "2026-12-28"
 ],
 "exams/": [
-"c797a741ae45",
+"f7c367585b7a",
 "2026-12-29"
 ],
 "exams/afcat-1/": [
@@ -20,7 +20,7 @@
 "2026-12-28"
 ],
 "exams/all/": [
-"cb9ab6d288e3",
+"211aff478836",
 "2026-12-29"
 ],
 "exams/ap-eapcet/": [
@@ -28,15 +28,15 @@
 "2026-12-29"
 ],
 "exams/appsc-group-1/": [
-"e191384bc75e",
+"47370677539b",
 "2026-12-29"
 ],
 "exams/appsc-group-2/": [
-"52ff5129a9ea",
+"ef291c5a82c6",
 "2026-12-29"
 ],
 "exams/apsc-cce/": [
-"0e7fda421993",
+"5d20b2abad43",
 "2026-12-29"
 ],
 "exams/assam-tet/": [
@@ -60,20 +60,20 @@
 "2026-12-28"
 ],
 "exams/cat/": [
-"562f51e315ff",
-"2026-12-28"
+"0dca260aea22",
+"2026-12-29"
 ],
 "exams/cg-tet/": [
 "0e18dcf25ad4",
 "2026-12-29"
 ],
 "exams/cgpsc-sse/": [
-"c7b1261b3c2e",
+"8e7a67b8a16e",
 "2026-12-29"
 ],
 "exams/clat/": [
-"6c147fda2478",
-"2026-12-28"
+"f34e597a4eba",
+"2026-12-29"
 ],
 "exams/cmat/": [
 "fbbe0df53b74",
@@ -124,7 +124,7 @@
 "2026-12-29"
 ],
 "exams/hi/": [
-"da665b2bd1fd",
+"3327db3baf1d",
 "2026-12-29"
 ],
 "exams/hi/afcat-1/": [
@@ -132,7 +132,7 @@
 "2026-12-28"
 ],
 "exams/hi/all/": [
-"fffc9e4361a3",
+"2df091a76e60",
 "2026-12-29"
 ],
 "exams/hi/ap-eapcet/": [
@@ -148,7 +148,7 @@
 "2026-12-29"
 ],
 "exams/hi/apsc-cce/": [
-"1718a6b8e42a",
+"808e19766f9c",
 "2026-12-29"
 ],
 "exams/hi/assam-tet/": [
@@ -180,7 +180,7 @@
 "2026-12-29"
 ],
 "exams/hi/cgpsc-sse/": [
-"dd7204af94d2",
+"c6db272fad9c",
 "2026-12-29"
 ],
 "exams/hi/clat/": [
@@ -236,11 +236,11 @@
 "2026-12-29"
 ],
 "exams/hi/hpsc-hcs/": [
-"5a475982ec4f",
+"eb21d1bf2d83",
 "2026-12-29"
 ],
 "exams/hi/hssc-group-d/": [
-"d77fb9a8f2b9",
+"34b419975391",
 "2026-12-29"
 ],
 "exams/hi/htet/": [
@@ -276,7 +276,7 @@
 "2026-12-28"
 ],
 "exams/hi/jpsc-ccs/": [
-"fbf70c4df074",
+"664b6db2fc88",
 "2026-12-29"
 ],
 "exams/hi/jtet/": [
@@ -289,6 +289,10 @@
 ],
 "exams/hi/keam/": [
 "7c83cf514508",
+"2026-12-29"
+],
+"exams/hi/kerala-psc/": [
+"aee8d8491fc7",
 "2026-12-29"
 ],
 "exams/hi/kpsc-kas/": [
@@ -360,7 +364,7 @@
 "2026-12-29"
 ],
 "exams/hi/punjab-pcs/": [
-"79cd09246fa1",
+"855720d88eb5",
 "2026-12-29"
 ],
 "exams/hi/rbi-grade-a/": [
@@ -492,11 +496,11 @@
 "2026-12-28"
 ],
 "exams/hpsc-hcs/": [
-"c40e476480da",
+"224e3d9d6b4a",
 "2026-12-29"
 ],
 "exams/hssc-group-d/": [
-"35d7253186dd",
+"956311c7245d",
 "2026-12-29"
 ],
 "exams/htet/": [
@@ -532,7 +536,7 @@
 "2026-12-28"
 ],
 "exams/jpsc-ccs/": [
-"38508b5597b8",
+"75cacb9169d1",
 "2026-12-29"
 ],
 "exams/jtet/": [
@@ -545,6 +549,10 @@
 ],
 "exams/keam/": [
 "c20ab0fc4c2f",
+"2026-12-29"
+],
+"exams/kerala-psc/": [
+"f585411b9be9",
 "2026-12-29"
 ],
 "exams/kpsc-kas/": [
@@ -572,7 +580,7 @@
 "2026-12-29"
 ],
 "exams/mppsc-sse/": [
-"5f5bfee2345f",
+"1f0e16e52daf",
 "2026-12-29"
 ],
 "exams/mpsc-rajyaseva/": [
@@ -580,7 +588,7 @@
 "2026-12-28"
 ],
 "exams/mr/": [
-"dbffb9885bb9",
+"6d2010ace6f8",
 "2026-12-29"
 ],
 "exams/mr/afcat-1/": [
@@ -588,7 +596,7 @@
 "2026-12-28"
 ],
 "exams/mr/all/": [
-"e8d50322a99d",
+"62738f3e9161",
 "2026-12-29"
 ],
 "exams/mr/ap-eapcet/": [
@@ -604,7 +612,7 @@
 "2026-12-29"
 ],
 "exams/mr/apsc-cce/": [
-"784e32f1d4f7",
+"9ee3ddc28f46",
 "2026-12-29"
 ],
 "exams/mr/assam-tet/": [
@@ -636,7 +644,7 @@
 "2026-12-29"
 ],
 "exams/mr/cgpsc-sse/": [
-"248411b71898",
+"396b5a3fa1ee",
 "2026-12-29"
 ],
 "exams/mr/clat/": [
@@ -692,11 +700,11 @@
 "2026-12-29"
 ],
 "exams/mr/hpsc-hcs/": [
-"d202dd43f1c4",
+"c7f40a0287bf",
 "2026-12-29"
 ],
 "exams/mr/hssc-group-d/": [
-"d55b9a1dec4b",
+"c3e6c3b9d269",
 "2026-12-29"
 ],
 "exams/mr/htet/": [
@@ -732,7 +740,7 @@
 "2026-12-28"
 ],
 "exams/mr/jpsc-ccs/": [
-"18553ebc10a0",
+"d9d8d906ab64",
 "2026-12-29"
 ],
 "exams/mr/jtet/": [
@@ -745,6 +753,10 @@
 ],
 "exams/mr/keam/": [
 "0518fb547fed",
+"2026-12-29"
+],
+"exams/mr/kerala-psc/": [
+"6160df47a8f1",
 "2026-12-29"
 ],
 "exams/mr/kpsc-kas/": [
@@ -816,7 +828,7 @@
 "2026-12-29"
 ],
 "exams/mr/punjab-pcs/": [
-"98002f2b3d67",
+"f63629113299",
 "2026-12-29"
 ],
 "exams/mr/rbi-grade-a/": [
@@ -984,16 +996,16 @@
 "2026-12-29"
 ],
 "exams/punjab-pcs/": [
-"173e1ab3eb63",
+"9502d1619764",
 "2026-12-29"
 ],
 "exams/rbi-grade-a/": [
-"aab93d502960",
-"2026-12-28"
+"914d196f57a7",
+"2026-12-29"
 ],
 "exams/rbi-grade-b/": [
-"eb77a524d850",
-"2026-12-28"
+"56306530a85c",
+"2026-12-29"
 ],
 "exams/rpsc-ras/": [
 "167928fe026d",
@@ -1064,12 +1076,12 @@
 "2026-12-28"
 ],
 "exams/uceed-ceed/": [
-"1043572eaacd",
-"2026-12-28"
+"a12f9bcde08e",
+"2026-12-29"
 ],
 "exams/ugc-net/": [
-"3523749d9e72",
-"2026-12-28"
+"6d7eff13c92c",
+"2026-12-29"
 ],
 "exams/uppsc-pcs/": [
 "b43305f884b8",
@@ -1312,11 +1324,11 @@
 "2026-12-29"
 ],
 "practice/": [
-"f110ef1d508b",
+"5c3de93739c0",
 "2026-12-29"
 ],
 "practice/algebra/": [
-"54dfd508e021",
+"069efb95c370",
 "2026-12-29"
 ],
 "practice/andhra-pradesh-gk/": [
@@ -1324,23 +1336,23 @@
 "2026-12-28"
 ],
 "practice/antonyms/": [
-"ac7ca5ae60a9",
+"2c37838bf798",
 "2026-12-29"
 ],
 "practice/area-and-volume/": [
-"eac28b5171f6",
+"8200e41e889c",
 "2026-12-29"
 ],
 "practice/arts-and-culture/": [
-"0fd61d1aa0b2",
+"34d8b6240c98",
 "2026-12-29"
 ],
 "practice/assam-gk/": [
-"554611e49185",
+"80db0ae9f63f",
 "2026-12-29"
 ],
 "practice/average/": [
-"a52b8fc052d5",
+"d6d169597297",
 "2026-12-29"
 ],
 "practice/bihar-budget-schemes/": [
@@ -1372,7 +1384,7 @@
 "2026-12-28"
 ],
 "practice/blood-relations/": [
-"f4743209c260",
+"24b0869d3d60",
 "2026-12-29"
 ],
 "practice/cat-reading-comprehension/": [
@@ -1396,7 +1408,7 @@
 "2026-12-28"
 ],
 "practice/clock-and-calendar/": [
-"97497b634feb",
+"2d03bfe05885",
 "2026-12-29"
 ],
 "practice/cmat-innovation-and-entrepreneurship/": [
@@ -1404,7 +1416,7 @@
 "2026-12-28"
 ],
 "practice/coding-decoding/": [
-"2ecb4c729bdf",
+"f4f243d78a1b",
 "2026-12-29"
 ],
 "practice/computer-awareness/": [
@@ -1420,7 +1432,7 @@
 "2026-12-28"
 ],
 "practice/data-interpretation/": [
-"f26a11412a08",
+"ec7bc9878908",
 "2026-12-29"
 ],
 "practice/diagram-and-graph-questions/": [
@@ -1428,15 +1440,15 @@
 "2026-12-29"
 ],
 "practice/direction-sense/": [
-"aef73944ed0f",
+"e7e247455ae7",
 "2026-12-29"
 ],
 "practice/economy/": [
-"ec562e1b50eb",
+"4088c0666f27",
 "2026-12-29"
 ],
 "practice/english-grammar/": [
-"edad04843e1a",
+"68f5f67de6a0",
 "2026-12-29"
 ],
 "practice/figure-series-abstract-reasoning/": [
@@ -1448,11 +1460,11 @@
 "2026-12-28"
 ],
 "practice/general-science/": [
-"052a56f3977d",
+"44d0b783bd3f",
 "2026-12-29"
 ],
 "practice/geography/": [
-"7efecdad78ef",
+"e8d066c2790d",
 "2026-12-29"
 ],
 "practice/haryana-gk/": [
@@ -1460,11 +1472,11 @@
 "2026-12-29"
 ],
 "practice/hi/": [
-"326975d731a1",
+"4a76da477b58",
 "2026-12-29"
 ],
 "practice/hi/algebra/": [
-"cb79ab7551d0",
+"0570dd39ebdf",
 "2026-12-29"
 ],
 "practice/hi/andhra-pradesh-gk/": [
@@ -1472,23 +1484,23 @@
 "2026-12-28"
 ],
 "practice/hi/antonyms/": [
-"76317cc28b2f",
+"2a5bb0d1f698",
 "2026-12-29"
 ],
 "practice/hi/area-and-volume/": [
-"e2416b9d2ea7",
+"cddd78d0ff64",
 "2026-12-29"
 ],
 "practice/hi/arts-and-culture/": [
-"8d3ff42b01a9",
+"2d61f85467e5",
 "2026-12-29"
 ],
 "practice/hi/assam-gk/": [
-"2b18ca924853",
+"37c3503eca88",
 "2026-12-29"
 ],
 "practice/hi/average/": [
-"95a50cf678a5",
+"418943541cee",
 "2026-12-29"
 ],
 "practice/hi/bihar-budget-schemes/": [
@@ -1520,7 +1532,7 @@
 "2026-12-28"
 ],
 "practice/hi/blood-relations/": [
-"51b8af710564",
+"6c7964c78bf7",
 "2026-12-29"
 ],
 "practice/hi/cat-reading-comprehension/": [
@@ -1544,7 +1556,7 @@
 "2026-12-28"
 ],
 "practice/hi/clock-and-calendar/": [
-"66aa9cfbf15e",
+"de21ad0cd5d6",
 "2026-12-29"
 ],
 "practice/hi/cmat-innovation-and-entrepreneurship/": [
@@ -1552,7 +1564,7 @@
 "2026-12-28"
 ],
 "practice/hi/coding-decoding/": [
-"6d08f0ae7237",
+"4d2b6ae2898e",
 "2026-12-29"
 ],
 "practice/hi/computer-awareness/": [
@@ -1568,7 +1580,7 @@
 "2026-12-28"
 ],
 "practice/hi/data-interpretation/": [
-"0b7cb80a4b93",
+"fa3df12ae86b",
 "2026-12-29"
 ],
 "practice/hi/diagram-and-graph-questions/": [
@@ -1576,15 +1588,15 @@
 "2026-12-29"
 ],
 "practice/hi/direction-sense/": [
-"9c98fc5af5d7",
+"50bcd299eca2",
 "2026-12-29"
 ],
 "practice/hi/economy/": [
-"fbc43b914354",
+"5392393018dc",
 "2026-12-29"
 ],
 "practice/hi/english-grammar/": [
-"f847a9c1c7f8",
+"38c5f5f398fc",
 "2026-12-29"
 ],
 "practice/hi/figure-series-abstract-reasoning/": [
@@ -1596,11 +1608,11 @@
 "2026-12-28"
 ],
 "practice/hi/general-science/": [
-"0e8e2d6fc208",
+"3d9864daf314",
 "2026-12-29"
 ],
 "practice/hi/geography/": [
-"9ab1c0f5f824",
+"ee32febb938d",
 "2026-12-29"
 ],
 "practice/hi/haryana-gk/": [
@@ -1624,7 +1636,7 @@
 "2026-12-29"
 ],
 "practice/hi/idioms/": [
-"33517da56a35",
+"26a36fc06f88",
 "2026-12-29"
 ],
 "practice/hi/iit-jam-chemistry-problems/": [
@@ -1652,15 +1664,15 @@
 "2026-12-28"
 ],
 "practice/hi/indian-constitution/": [
-"254faec2ca0a",
+"084a2a7b8ea1",
 "2026-12-29"
 ],
 "practice/hi/indian-history/": [
-"bd700744c23b",
+"a0432cf7abc6",
 "2026-12-29"
 ],
 "practice/hi/inequality/": [
-"a4f947d69093",
+"265f8312cd19",
 "2026-12-29"
 ],
 "practice/hi/inorganic-chemistry/": [
@@ -1695,6 +1707,10 @@
 "a76964bbf86a",
 "2026-12-29"
 ],
+"practice/hi/kerala-gk/": [
+"9b3d62d9dc4c",
+"2026-12-29"
+],
 "practice/hi/madhya-pradesh-gk/": [
 "a6741f9b8745",
 "2026-12-29"
@@ -1724,23 +1740,23 @@
 "2026-12-28"
 ],
 "practice/hi/number-series/": [
-"f23e664fb0be",
+"880e17d4837b",
 "2026-12-29"
 ],
 "practice/hi/number-system-hcf-lcm/": [
-"1cc1e83b7c04",
+"3385444fdee5",
 "2026-12-29"
 ],
 "practice/hi/odd-one-out/": [
-"068fd125ec98",
+"01fe8f987cd1",
 "2026-12-29"
 ],
 "practice/hi/one-word-substitution/": [
-"a147593793c2",
+"591ce9efe925",
 "2026-12-29"
 ],
 "practice/hi/order-and-ranking/": [
-"10bc44b73dbf",
+"081e92653a16",
 "2026-12-29"
 ],
 "practice/hi/organic-chemistry/": [
@@ -1752,7 +1768,7 @@
 "2026-12-28"
 ],
 "practice/hi/percentage/": [
-"0c334077a53d",
+"b0bdfd56057b",
 "2026-12-29"
 ],
 "practice/hi/physical-chemistry/": [
@@ -1792,47 +1808,51 @@
 "2026-12-29"
 ],
 "practice/hi/profit-and-loss/": [
-"14fc3870eb94",
+"10399094d871",
+"2026-12-29"
+],
+"practice/hi/punjab-gk/": [
+"be69b7bcc77c",
 "2026-12-29"
 ],
 "practice/hi/ratio-and-ages/": [
-"6d0976ea670d",
+"5e3aedc4545c",
 "2026-12-29"
 ],
 "practice/hi/seating-arrangement/": [
-"eae9586831ec",
+"ffe37172beb9",
 "2026-12-29"
 ],
 "practice/hi/simple-and-compound-interest/": [
-"3bfd54f344a4",
+"03376961302f",
 "2026-12-29"
 ],
 "practice/hi/simplification/": [
-"832a13ab0280",
+"915f286ce7a3",
 "2026-12-29"
 ],
 "practice/hi/speed-time-and-trains/": [
-"3dd821a400b0",
+"53fb436ad60b",
 "2026-12-29"
 ],
 "practice/hi/spelling/": [
-"7da7ecd70dfb",
+"abf5bb14b628",
 "2026-12-29"
 ],
 "practice/hi/static-gk/": [
-"1148c7b5901a",
+"c51973dd9e05",
 "2026-12-29"
 ],
 "practice/hi/syllogism/": [
-"045433823e7e",
+"423dbdda2493",
 "2026-12-29"
 ],
 "practice/hi/synonyms/": [
-"e559c2bad3db",
+"adcb5d643bb9",
 "2026-12-29"
 ],
 "practice/hi/tet-child-development/": [
-"9a05235b6e35",
+"ff0c260d392f",
 "2026-12-29"
 ],
 "practice/hi/tet-curriculum-and-evaluation/": [
@@ -1896,11 +1916,11 @@
 "2026-12-29"
 ],
 "practice/hi/textiles-crafts-and-fashion-gk/": [
-"585bcfeb133f",
+"243bff516b58",
 "2026-12-29"
 ],
 "practice/hi/time-and-work/": [
-"026c1e441daa",
+"7cc06964d204",
 "2026-12-29"
 ],
 "practice/hi/uceed-ceed-design-and-observation/": [
@@ -1968,7 +1988,7 @@
 "2026-12-29"
 ],
 "practice/idioms/": [
-"92ee1b88cb78",
+"8f0c9fa3e9a3",
 "2026-12-29"
 ],
 "practice/iit-jam-chemistry-problems/": [
@@ -1996,15 +2016,15 @@
 "2026-12-28"
 ],
 "practice/indian-constitution/": [
-"d681787991f0",
+"38fba933444f",
 "2026-12-29"
 ],
 "practice/indian-history/": [
-"bcae5152752a",
+"0491d0c04b27",
 "2026-12-29"
 ],
 "practice/inequality/": [
-"dafdcc4feac6",
+"101b003559db",
 "2026-12-29"
 ],
 "practice/inorganic-chemistry/": [
@@ -2039,6 +2059,10 @@
 "f6ed13a75dac",
 "2026-12-29"
 ],
+"practice/kerala-gk/": [
+"60811731e41a",
+"2026-12-29"
+],
 "practice/madhya-pradesh-gk/": [
 "23daed6d2db4",
 "2026-12-29"
@@ -2052,11 +2076,11 @@
 "2026-12-28"
 ],
 "practice/mr/": [
-"cda80ed573a0",
+"0952d5609856",
 "2026-12-29"
 ],
 "practice/mr/algebra/": [
-"b17fd1add27a",
+"5a085b9e0fb3",
 "2026-12-29"
 ],
 "practice/mr/andhra-pradesh-gk/": [
@@ -2064,23 +2088,23 @@
 "2026-12-28"
 ],
 "practice/mr/antonyms/": [
-"c535451a9a9f",
+"dd9288133ff0",
 "2026-12-29"
 ],
 "practice/mr/area-and-volume/": [
-"6cff866637c5",
+"a410b7eca2a7",
 "2026-12-29"
 ],
 "practice/mr/arts-and-culture/": [
-"473fc8f54700",
+"e7666cd6a75a",
 "2026-12-29"
 ],
 "practice/mr/assam-gk/": [
-"42bd2e6aef4a",
+"853480d554c6",
 "2026-12-29"
 ],
 "practice/mr/average/": [
-"6f3160c0c640",
+"62e1616a7295",
 "2026-12-29"
 ],
 "practice/mr/bihar-budget-schemes/": [
@@ -2112,7 +2136,7 @@
 "2026-12-28"
 ],
 "practice/mr/blood-relations/": [
-"af3bfae78c24",
+"089f2ec603e5",
 "2026-12-29"
 ],
 "practice/mr/cat-reading-comprehension/": [
@@ -2136,7 +2160,7 @@
 "2026-12-28"
 ],
 "practice/mr/clock-and-calendar/": [
-"a5da9e52c6b4",
+"dfe7efcf4312",
 "2026-12-29"
 ],
 "practice/mr/cmat-innovation-and-entrepreneurship/": [
@@ -2144,7 +2168,7 @@
 "2026-12-28"
 ],
 "practice/mr/coding-decoding/": [
-"6a9daf5aec29",
+"33f6f5e08c3d",
 "2026-12-29"
 ],
 "practice/mr/computer-awareness/": [
@@ -2160,7 +2184,7 @@
 "2026-12-28"
 ],
 "practice/mr/data-interpretation/": [
-"b90f4998d5fe",
+"2b04c3881ad5",
 "2026-12-29"
 ],
 "practice/mr/diagram-and-graph-questions/": [
@@ -2168,15 +2192,15 @@
 "2026-12-29"
 ],
 "practice/mr/direction-sense/": [
-"b65a8a3e271d",
+"7dcce7ccf497",
 "2026-12-29"
 ],
 "practice/mr/economy/": [
-"4c1f347eaa4c",
+"760804816efc",
 "2026-12-29"
 ],
 "practice/mr/english-grammar/": [
-"73b45dbdf9fb",
+"5ef0819f5fee",
 "2026-12-29"
 ],
 "practice/mr/figure-series-abstract-reasoning/": [
@@ -2188,11 +2212,11 @@
 "2026-12-28"
 ],
 "practice/mr/general-science/": [
-"bb5c5cf5f8bf",
+"0295feed787f",
 "2026-12-29"
 ],
 "practice/mr/geography/": [
-"ee74ebe9cec4",
+"0c537b6c239c",
 "2026-12-29"
 ],
 "practice/mr/haryana-gk/": [
@@ -2216,7 +2240,7 @@
 "2026-12-29"
 ],
 "practice/mr/idioms/": [
-"49f7a80b25df",
+"c2461709bf0e",
 "2026-12-29"
 ],
 "practice/mr/iit-jam-chemistry-problems/": [
@@ -2244,15 +2268,15 @@
 "2026-12-28"
 ],
 "practice/mr/indian-constitution/": [
-"1c4f006a5d32",
+"b08821513bcc",
 "2026-12-29"
 ],
 "practice/mr/indian-history/": [
-"c18d1b786937",
+"fa720bc87908",
 "2026-12-29"
 ],
 "practice/mr/inequality/": [
-"d6fed3441b34",
+"068fc3159154",
 "2026-12-29"
 ],
 "practice/mr/inorganic-chemistry/": [
@@ -2287,6 +2311,10 @@
 "6bab354c98f0",
 "2026-12-29"
 ],
+"practice/mr/kerala-gk/": [
+"7510e2a224dc",
+"2026-12-29"
+],
 "practice/mr/madhya-pradesh-gk/": [
 "e1c50ea6b4d4",
 "2026-12-29"
@@ -2316,23 +2344,23 @@
 "2026-12-28"
 ],
 "practice/mr/number-series/": [
-"52e931972676",
+"940c3fe0994d",
 "2026-12-29"
 ],
 "practice/mr/number-system-hcf-lcm/": [
-"38d310a964f8",
+"48bc2b5d2f97",
 "2026-12-29"
 ],
 "practice/mr/odd-one-out/": [
-"f2790b86da10",
+"c032d5d726f9",
 "2026-12-29"
 ],
 "practice/mr/one-word-substitution/": [
-"c01b15356d43",
+"1de8ad2e9600",
 "2026-12-29"
 ],
 "practice/mr/order-and-ranking/": [
-"3957c12374bf",
+"eb9b36472e05",
 "2026-12-29"
 ],
 "practice/mr/organic-chemistry/": [
@@ -2344,7 +2372,7 @@
 "2026-12-28"
 ],
 "practice/mr/percentage/": [
-"13cbc6e1386c",
+"8f364cbc5591",
 "2026-12-29"
 ],
 "practice/mr/physical-chemistry/": [
@@ -2384,47 +2412,51 @@
 "2026-12-29"
 ],
 "practice/mr/profit-and-loss/": [
-"7e2c05262886",
+"0e62d2929bd4",
+"2026-12-29"
+],
+"practice/mr/punjab-gk/": [
+"b2fd8368fcc6",
 "2026-12-29"
 ],
 "practice/mr/ratio-and-ages/": [
-"4e7473de8845",
+"33465e9bac7c",
 "2026-12-29"
 ],
 "practice/mr/seating-arrangement/": [
-"191b5b585259",
+"100d63d73896",
 "2026-12-29"
 ],
 "practice/mr/simple-and-compound-interest/": [
-"a8671afeeae3",
+"0e28ac6280b2",
 "2026-12-29"
 ],
 "practice/mr/simplification/": [
-"eaabfd8fa82d",
+"5384bed52894",
 "2026-12-29"
 ],
 "practice/mr/speed-time-and-trains/": [
-"ff1b5fb126e7",
+"37852b6940a4",
 "2026-12-29"
 ],
 "practice/mr/spelling/": [
-"3dfe5d1acd47",
+"605cae5dd0aa",
 "2026-12-29"
 ],
 "practice/mr/static-gk/": [
-"3f57b9e8266a",
+"0290ad343d2e",
 "2026-12-29"
 ],
 "practice/mr/syllogism/": [
-"e984f53fe3aa",
+"36795ce06c57",
 "2026-12-29"
 ],
 "practice/mr/synonyms/": [
-"0bb843ce4b24",
+"35fbf7229be2",
 "2026-12-29"
 ],
 "practice/mr/tet-child-development/": [
-"b9b38120d025",
+"47e6e438516d",
 "2026-12-29"
 ],
 "practice/mr/tet-curriculum-and-evaluation/": [
@@ -2488,11 +2520,11 @@
 "2026-12-29"
 ],
 "practice/mr/textiles-crafts-and-fashion-gk/": [
-"658a537a7f62",
+"fb91e6e6ff8c",
 "2026-12-29"
 ],
 "practice/mr/time-and-work/": [
-"e2d622f29fd0",
+"65ecb7526c32",
 "2026-12-29"
 ],
 "practice/mr/uceed-ceed-design-and-observation/": [
@@ -2560,23 +2592,23 @@
 "2026-12-28"
 ],
 "practice/number-series/": [
-"866e22e3ec93",
+"4f30362da54e",
 "2026-12-29"
 ],
 "practice/number-system-hcf-lcm/": [
-"83e3521455ab",
+"2375b9e8ea10",
 "2026-12-29"
 ],
 "practice/odd-one-out/": [
-"882f3faa3a49",
+"6db21258c1b5",
 "2026-12-29"
 ],
 "practice/one-word-substitution/": [
-"b1709a2a770a",
+"d05b2286d288",
 "2026-12-29"
 ],
 "practice/order-and-ranking/": [
-"e12bb58196e1",
+"383c732c18d5",
 "2026-12-29"
 ],
 "practice/organic-chemistry/": [
@@ -2588,7 +2620,7 @@
 "2026-12-28"
 ],
 "practice/percentage/": [
-"625d8cc2fa88",
+"99feae16cc21",
 "2026-12-29"
 ],
 "practice/physical-chemistry/": [
@@ -2628,47 +2660,51 @@
 "2026-12-29"
 ],
 "practice/profit-and-loss/": [
-"8c5f7ac79fb6",
+"85a174402965",
+"2026-12-29"
+],
+"practice/punjab-gk/": [
+"624d41e3c13d",
 "2026-12-29"
 ],
 "practice/ratio-and-ages/": [
-"8ea23e444497",
+"c68fee34cb43",
 "2026-12-29"
 ],
 "practice/seating-arrangement/": [
-"d563e991d2c9",
+"9adbfd29c398",
 "2026-12-29"
 ],
 "practice/simple-and-compound-interest/": [
-"a443af8fc604",
+"f3d3471b415f",
 "2026-12-29"
 ],
 "practice/simplification/": [
-"473f2d29c521",
+"7d8538b25312",
 "2026-12-29"
 ],
 "practice/speed-time-and-trains/": [
-"9cb3a1972c4b",
+"c936361e7034",
 "2026-12-29"
 ],
 "practice/spelling/": [
-"8570cc167441",
+"701436e5007a",
 "2026-12-29"
 ],
 "practice/static-gk/": [
-"fde7954ba4f0",
+"ab786aa350e5",
 "2026-12-29"
 ],
 "practice/syllogism/": [
-"138c0cbe8a34",
+"07d449200700",
 "2026-12-29"
 ],
 "practice/synonyms/": [
-"a52aa4f992a4",
+"08b8b8094903",
 "2026-12-29"
 ],
 "practice/tet-child-development/": [
-"09ee6964757b",
+"9ad133a1ae7c",
 "2026-12-29"
 ],
 "practice/tet-curriculum-and-evaluation/": [
@@ -2732,11 +2768,11 @@
 "2026-12-29"
 ],
 "practice/textiles-crafts-and-fashion-gk/": [
-"8b5845433ca5",
+"c56f18c77db6",
 "2026-12-29"
 ],
 "practice/time-and-work/": [
-"22fad7c6bc18",
+"2e0af9f9e72d",
 "2026-12-29"
 ],
 "practice/uceed-ceed-design-and-observation/": [

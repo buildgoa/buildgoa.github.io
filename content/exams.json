@@ -3628,6 +3628,57 @@
    ],
    "v": false,
    "ck": "2026-12-29"
+  },
+  {
+   "id": "kerala-psc",
+   "n": "Kerala PSC exams (Clerk, Last Grade, Degree Level)",
+   "by": "Kerala Public Service Commission",
+   "cat": "state",
+   "st": "Kerala",
+   "for": "People who want a job in the Kerala government. Class 10, Plus Two and degree level posts have their own exams.",
+   "url": "https://www.keralapsc.gov.in/",
+   "src": "Kerala PSC exam programme for February 2027",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exams for Agricultural Assistant, some Clerk posts and others",
+     "ds": [
+      "2027-02-11",
+      "2027-02-16",
+      "2027-02-18",
+      "2027-02-24",
+      "2027-02-25",
+      "2027-02-26"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Dates of the common Class 10, Plus Two and Degree Level exams for 2027",
+     "w": "Not announced yet"
+    }
+   ],
+   "chk": "✅ We read the February 2027 programme of Kerala PSC",
+   "note": "The February exams are only for people who applied for those posts, and who confirmed by 16 December 2026 if the PSC asked for it. Look at your profile on the PSC website for your own date and hall ticket.",
+   "pat": {
+    "h": "Most one-paper exams",
+    "r": [
+     [
+      "Subjects are in the syllabus of your post",
+      100,
+      100
+     ]
+    ],
+    "t": "1 hour 15 minutes or 1 hour 30 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": true,
+    "src": "Kerala PSC question booklets and exam programme"
+   },
+   "v": true,
+   "ck": "2026-12-29",
+   "aka": [
+    "KPSC Kerala",
+    "Kerala LDC and LGS"
+   ]
   }
  ]
 }

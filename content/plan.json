@@ -584,8 +584,8 @@
    "g": "tetl1"
   },
   "punjab-pcs": {
-   "t": "maths reasoning gk*4 current",
-   "g": "stategk gsdeep ownlang"
+   "t": "punjab*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
+   "g": "statebud gsdeep ownlang"
   },
   "hpsc-hcs": {
    "t": "haryana*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
@@ -606,6 +606,10 @@
   "hssc-group-d": {
    "t": "haryana*2 maths reasoning english gk current",
    "g": "statebud rest"
+  },
+  "kerala-psc": {
+   "t": "kerala*4 history*2 science*2 geography*2 polity*2 economy culture computer maths*2 reasoning*2 english*2 current",
+   "g": "statebud rest ownlang"
   }
  }
 }

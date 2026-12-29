@@ -1843,6 +1843,8 @@ Haryana | हरियाणा | हरियाणा
 Jharkhand | झारखंड | झारखंड
 Chhattisgarh | छत्तीसगढ़ | छत्तीसगड
 Assam | असम | आसाम
+Kerala | केरल | केरळ
+Punjab | पंजाब | पंजाब
 Bihar general knowledge | बिहार सामान्य ज्ञान | बिहार सामान्य ज्ञान
 Andhra Pradesh general knowledge | आंध्र प्रदेश सामान्य ज्ञान | आंध्र प्रदेश सामान्य ज्ञान
 Madhya Pradesh general knowledge | मध्य प्रदेश सामान्य ज्ञान | मध्य प्रदेश सामान्य ज्ञान
@@ -1850,6 +1852,8 @@ Haryana general knowledge | हरियाणा सामान्य ज्�
 Jharkhand general knowledge | झारखंड सामान्य ज्ञान | झारखंड सामान्य ज्ञान
 Chhattisgarh general knowledge | छत्तीसगढ़ सामान्य ज्ञान | छत्तीसगड सामान्य ज्ञान
 Assam general knowledge | असम सामान्य ज्ञान | आसाम सामान्य ज्ञान
+Kerala general knowledge | केरल सामान्य ज्ञान | केरळ सामान्य ज्ञान
+Punjab general knowledge | पंजाब सामान्य ज्ञान | पंजाब सामान्य ज्ञान
 General awareness | सामान्य जागरूकता | सामान्य जागरूकता
 Current affairs | करेंट अफ़ेयर्स | चालू घडामोडी
 Table: | तालिका: | तक्ता:
