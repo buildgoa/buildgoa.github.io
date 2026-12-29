@@ -12,7 +12,7 @@
 "2026-12-28"
 ],
 "exams/": [
-"2a6b91650c61",
+"a8b13b1a920a",
 "2026-12-29"
 ],
 "exams/afcat-1/": [
@@ -28,7 +28,7 @@
 "2026-12-29"
 ],
 "exams/all/": [
-"9726795ac290",
+"0983e2972a8c",
 "2026-12-29"
 ],
 "exams/ap-eapcet/": [
@@ -52,12 +52,12 @@
 "2026-12-29"
 ],
 "exams/bitsat/": [
-"00f2ee285aaa",
+"e51ac4e1feac",
 "2026-12-29"
 ],
 "exams/bpsc-72/": [
 "b51f0538baf4",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/bsf-si-ldce/": [
 "f400cdfb4f5c",
@@ -100,20 +100,20 @@
 "2026-12-29"
 ],
 "exams/ctet/": [
-"87ccdd1a7050",
+"937a8d0eadec",
 "2026-12-29"
 ],
 "exams/cuet-pg/": [
 "d9774ef95168",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/cuet-ug/": [
-"b9b16339fef5",
+"c01036aee899",
 "2026-12-29"
 ],
 "exams/gate/": [
 "ebfc0a2ed932",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/gpsc-class-1-2/": [
 "fb58d1e83744",
@@ -129,7 +129,7 @@
 ],
 "exams/gtet/": [
 "a442a93ce4ce",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/gujarat-tet-1/": [
 "ec8f365fcea4",
@@ -140,7 +140,7 @@
 "2026-12-29"
 ],
 "exams/hi/": [
-"aef5bd1413b8",
+"3689e5d91b28",
 "2026-12-29"
 ],
 "exams/hi/afcat-1/": [
@@ -156,7 +156,7 @@
 "2026-12-29"
 ],
 "exams/hi/all/": [
-"5dd626b737e3",
+"2ef9dfb814cb",
 "2026-12-29"
 ],
 "exams/hi/ap-eapcet/": [
@@ -180,12 +180,12 @@
 "2026-12-29"
 ],
 "exams/hi/bitsat/": [
-"583697bab774",
+"1ee5d3494d86",
 "2026-12-29"
 ],
 "exams/hi/bpsc-72/": [
 "8520ec392d4b",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/bsf-si-ldce/": [
 "2bcb502a0dac",
@@ -228,20 +228,20 @@
 "2026-12-29"
 ],
 "exams/hi/ctet/": [
-"5a66f0a02bfb",
+"66028803e106",
 "2026-12-29"
 ],
 "exams/hi/cuet-pg/": [
 "283805dc670d",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/cuet-ug/": [
-"9c656af26cd4",
+"832293835837",
 "2026-12-29"
 ],
 "exams/hi/gate/": [
 "7619628e0fdc",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/gpsc-class-1-2/": [
 "b0049d49cabc",
@@ -257,7 +257,7 @@
 ],
 "exams/hi/gtet/": [
 "396879146999",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/gujarat-tet-1/": [
 "13bf5f7cfd90",
@@ -276,7 +276,7 @@
 "2026-12-29"
 ],
 "exams/hi/htet/": [
-"f87dd836ec5f",
+"bc721643a195",
 "2026-12-29"
 ],
 "exams/hi/ibps-clerk/": [
@@ -285,11 +285,11 @@
 ],
 "exams/hi/ibps-po/": [
 "1839878dae1a",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/ibps-rrb-oa/": [
 "db2f3403f3c8",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/iit-jam/": [
 "f25179ea0b09",
@@ -304,8 +304,8 @@
 "2026-12-28"
 ],
 "exams/hi/jee-main/": [
-"87890d3b5fda",
-"2026-12-28"
+"2a1ddbcad686",
+"2026-12-29"
 ],
 "exams/hi/jnvst/": [
 "331943e94e1b",
@@ -368,7 +368,7 @@
 "2026-12-28"
 ],
 "exams/hi/mock-tests/": [
-"2c1e1c363bf5",
+"06bffce1c36b",
 "2026-12-29"
 ],
 "exams/hi/mppsc-sse/": [
@@ -381,7 +381,7 @@
 ],
 "exams/hi/nabard-grade-a/": [
 "50b7d81790dd",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/nchm-jee/": [
 "586a772b46fb",
@@ -412,7 +412,7 @@
 "2026-12-29"
 ],
 "exams/hi/otet/": [
-"51a6f742744b",
+"0f17fc6c90ea",
 "2026-12-29"
 ],
 "exams/hi/pstet/": [
@@ -425,34 +425,34 @@
 ],
 "exams/hi/rbi-grade-a/": [
 "c13edf67ff9b",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/rbi-grade-b/": [
 "635ec7e549e7",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/rpsc-ras/": [
 "9f48a277a96f",
 "2026-12-29"
 ],
 "exams/hi/rrb-alp/": [
-"d5d780b9f04a",
+"ba460547fee4",
 "2026-12-29"
 ],
 "exams/hi/rrb-group-d/": [
-"fe1293071222",
+"67a8810976cd",
 "2026-12-29"
 ],
 "exams/hi/rrb-je/": [
-"abbe11e07dd5",
+"24c87b90526f",
 "2026-12-29"
 ],
 "exams/hi/rrb-ntpc-ug/": [
-"23d431ae17c0",
+"cb1536372397",
 "2026-12-29"
 ],
 "exams/hi/rrb-technician/": [
-"6a8429c42a31",
+"d401c1b443b8",
 "2026-12-29"
 ],
 "exams/hi/sbi-clerk/": [
@@ -461,7 +461,7 @@
 ],
 "exams/hi/sbi-po/": [
 "0d6aec686446",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/srmjeee/": [
 "55e1b7bb9811",
@@ -469,7 +469,7 @@
 ],
 "exams/hi/ssc-cgl/": [
 "697077194d09",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/ssc-chsl/": [
 "5a7a84bba742",
@@ -477,18 +477,18 @@
 ],
 "exams/hi/ssc-cpo/": [
 "21f2c17b9939",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/ssc-gd/": [
-"61b924727354",
-"2026-12-28"
+"a7a28b258fcc",
+"2026-12-29"
 ],
 "exams/hi/ssc-mts/": [
 "63b38d6d8141",
 "2026-12-29"
 ],
 "exams/hi/tet/": [
-"ed73c9206b61",
+"c5d1f331b851",
 "2026-12-29"
 ],
 "exams/hi/tg-eapcet/": [
@@ -500,7 +500,7 @@
 "2026-12-29"
 ],
 "exams/hi/tgtet/": [
-"70654b1cfe2a",
+"843cf3f05137",
 "2026-12-29"
 ],
 "exams/hi/tnpsc-group-1/": [
@@ -525,23 +525,23 @@
 ],
 "exams/hi/upsc-cms/": [
 "ce7f28f2cbf6",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/upsc-cse/": [
 "509492e2bc93",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/upsc-ese/": [
 "9401fc0a2add",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/upsc-geo/": [
 "7c3695e86e56",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/upsc-ies-iss/": [
 "706670e99b5e",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/hi/upsssc-pet/": [
 "e5a098cc8cfd",
@@ -576,7 +576,7 @@
 "2026-12-29"
 ],
 "exams/htet/": [
-"3802d5c6b609",
+"0bfd315adbfd",
 "2026-12-29"
 ],
 "exams/ibps-clerk/": [
@@ -585,11 +585,11 @@
 ],
 "exams/ibps-po/": [
 "91d566cb6112",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/ibps-rrb-oa/": [
 "3f9b065e91c9",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/iit-jam/": [
 "439479e0d577",
@@ -604,8 +604,8 @@
 "2026-12-28"
 ],
 "exams/jee-main/": [
-"1bba4aaf6174",
-"2026-12-28"
+"bb5cb7322be4",
+"2026-12-29"
 ],
 "exams/jnvst/": [
 "1c9f742a3e60",
@@ -668,7 +668,7 @@
 "2026-12-28"
 ],
 "exams/mock-tests/": [
-"90b0a1daa055",
+"f2d1f83b4703",
 "2026-12-29"
 ],
 "exams/mppsc-sse/": [
@@ -680,7 +680,7 @@
 "2026-12-29"
 ],
 "exams/mr/": [
-"7baa31255dcc",
+"fdba09c047c5",
 "2026-12-29"
 ],
 "exams/mr/afcat-1/": [
@@ -696,7 +696,7 @@
 "2026-12-29"
 ],
 "exams/mr/all/": [
-"c9b868cf6896",
+"f70f8de56ca5",
 "2026-12-29"
 ],
 "exams/mr/ap-eapcet/": [
@@ -720,12 +720,12 @@
 "2026-12-29"
 ],
 "exams/mr/bitsat/": [
-"0e50f65a7b4e",
+"323ab7801b32",
 "2026-12-29"
 ],
 "exams/mr/bpsc-72/": [
 "bbb649dec38e",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/bsf-si-ldce/": [
 "b81887cd0432",
@@ -768,20 +768,20 @@
 "2026-12-29"
 ],
 "exams/mr/ctet/": [
-"1e937c1e71a7",
+"b859a0c332b0",
 "2026-12-29"
 ],
 "exams/mr/cuet-pg/": [
 "1ea1ae685246",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/cuet-ug/": [
-"77d5cd55a7b8",
+"ff7f6e2d3ed1",
 "2026-12-29"
 ],
 "exams/mr/gate/": [
 "46eba9b854e5",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/gpsc-class-1-2/": [
 "94cf9ddab7e5",
@@ -797,7 +797,7 @@
 ],
 "exams/mr/gtet/": [
 "60d939094c0e",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/gujarat-tet-1/": [
 "d435921ba22f",
@@ -816,7 +816,7 @@
 "2026-12-29"
 ],
 "exams/mr/htet/": [
-"29972b135481",
+"3dfd956cf1db",
 "2026-12-29"
 ],
 "exams/mr/ibps-clerk/": [
@@ -825,11 +825,11 @@
 ],
 "exams/mr/ibps-po/": [
 "bf33435a0576",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/ibps-rrb-oa/": [
 "1f310ddd3551",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/iit-jam/": [
 "d897d82ff0bf",
@@ -844,8 +844,8 @@
 "2026-12-28"
 ],
 "exams/mr/jee-main/": [
-"d119eb562436",
-"2026-12-28"
+"a9df0083742b",
+"2026-12-29"
 ],
 "exams/mr/jnvst/": [
 "81af624ff4bf",
@@ -908,7 +908,7 @@
 "2026-12-28"
 ],
 "exams/mr/mock-tests/": [
-"57e6d2c3d265",
+"21b3af4450b0",
 "2026-12-29"
 ],
 "exams/mr/mppsc-sse/": [
@@ -921,7 +921,7 @@
 ],
 "exams/mr/nabard-grade-a/": [
 "4bb456914847",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/nchm-jee/": [
 "fe17d70e38f4",
@@ -952,7 +952,7 @@
 "2026-12-29"
 ],
 "exams/mr/otet/": [
-"b90f4c9a6697",
+"821cbffd5762",
 "2026-12-29"
 ],
 "exams/mr/pstet/": [
@@ -965,34 +965,34 @@
 ],
 "exams/mr/rbi-grade-a/": [
 "ae1d8f6a40ce",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/rbi-grade-b/": [
 "d97f9eff165d",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/rpsc-ras/": [
 "a186b8e40738",
 "2026-12-29"
 ],
 "exams/mr/rrb-alp/": [
-"b2a534c56e11",
+"20eada8ee204",
 "2026-12-29"
 ],
 "exams/mr/rrb-group-d/": [
-"3e9a15650544",
+"ad2a41b35e5d",
 "2026-12-29"
 ],
 "exams/mr/rrb-je/": [
-"0ce7586cf6a6",
+"74a07bbbe422",
 "2026-12-29"
 ],
 "exams/mr/rrb-ntpc-ug/": [
-"19fb037c4f8a",
+"97eb92f78d20",
 "2026-12-29"
 ],
 "exams/mr/rrb-technician/": [
-"2a0b86f34d1f",
+"d8bc4d1ee55c",
 "2026-12-29"
 ],
 "exams/mr/sbi-clerk/": [
@@ -1001,7 +1001,7 @@
 ],
 "exams/mr/sbi-po/": [
 "ca7a3948d0ed",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/srmjeee/": [
 "e4c3ff3d4014",
@@ -1009,7 +1009,7 @@
 ],
 "exams/mr/ssc-cgl/": [
 "2859fe8a6e34",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/ssc-chsl/": [
 "04b2a52c0427",
@@ -1017,18 +1017,18 @@
 ],
 "exams/mr/ssc-cpo/": [
 "ceacf271be84",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/ssc-gd/": [
-"466172e68f08",
-"2026-12-28"
+"5ade9633111c",
+"2026-12-29"
 ],
 "exams/mr/ssc-mts/": [
 "f5df7a5ad27a",
 "2026-12-29"
 ],
 "exams/mr/tet/": [
-"ed78d34a510f",
+"8fd1bfdb9aeb",
 "2026-12-29"
 ],
 "exams/mr/tg-eapcet/": [
@@ -1040,7 +1040,7 @@
 "2026-12-29"
 ],
 "exams/mr/tgtet/": [
-"89634ce5bf66",
+"754c66e2d591",
 "2026-12-29"
 ],
 "exams/mr/tnpsc-group-1/": [
@@ -1065,23 +1065,23 @@
 ],
 "exams/mr/upsc-cms/": [
 "a052f643672b",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/upsc-cse/": [
 "7484ec0a326b",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/upsc-ese/": [
 "dabb962496d0",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/upsc-geo/": [
 "6f250006d2c8",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/upsc-ies-iss/": [
 "629ff9a4b311",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/mr/upsssc-pet/": [
 "394bef6813fc",
@@ -1109,7 +1109,7 @@
 ],
 "exams/nabard-grade-a/": [
 "c09143869fd3",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/nchm-jee/": [
 "c9e461269051",
@@ -1140,7 +1140,7 @@
 "2026-12-29"
 ],
 "exams/otet/": [
-"34a1517930aa",
+"07f7ee1a52a2",
 "2026-12-29"
 ],
 "exams/pstet/": [
@@ -1164,23 +1164,23 @@
 "2026-12-29"
 ],
 "exams/rrb-alp/": [
-"8902682bafbe",
+"e0a38f1d1ca8",
 "2026-12-29"
 ],
 "exams/rrb-group-d/": [
-"00e01a409f7e",
+"d5f3af2d4931",
 "2026-12-29"
 ],
 "exams/rrb-je/": [
-"d494c9a560b4",
+"433f175bb5e8",
 "2026-12-29"
 ],
 "exams/rrb-ntpc-ug/": [
-"9b889ab4b043",
+"cbdb98ef539b",
 "2026-12-29"
 ],
 "exams/rrb-technician/": [
-"93942d99ed66",
+"ef0feb8c7c34",
 "2026-12-29"
 ],
 "exams/sbi-clerk/": [
@@ -1189,7 +1189,7 @@
 ],
 "exams/sbi-po/": [
 "58893a3b270d",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/srmjeee/": [
 "73911de7f445",
@@ -1197,7 +1197,7 @@
 ],
 "exams/ssc-cgl/": [
 "678048c5d2c0",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/ssc-chsl/": [
 "d8a097916cfa",
@@ -1205,18 +1205,18 @@
 ],
 "exams/ssc-cpo/": [
 "ea7510e037f9",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/ssc-gd/": [
-"21461483c3ba",
-"2026-12-28"
+"34f126a871a4",
+"2026-12-29"
 ],
 "exams/ssc-mts/": [
 "680d455dcaba",
 "2026-12-29"
 ],
 "exams/tet/": [
-"66dd2a5c20af",
+"561e421d3ba0",
 "2026-12-29"
 ],
 "exams/tg-eapcet/": [
@@ -1228,7 +1228,7 @@
 "2026-12-29"
 ],
 "exams/tgtet/": [
-"9904748919d0",
+"b38517ddddbc",
 "2026-12-29"
 ],
 "exams/tnpsc-group-1/": [
@@ -1253,23 +1253,23 @@
 ],
 "exams/upsc-cms/": [
 "1fdb648ba436",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/upsc-cse/": [
 "8e26ebd55439",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/upsc-ese/": [
 "2e27b2cc2e2b",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/upsc-geo/": [
 "c28d4c0b378a",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/upsc-ies-iss/": [
 "c2a5fefcf1de",
-"2026-12-28"
+"2026-12-29"
 ],
 "exams/upsssc-pet/": [
 "9beecd1b4cc9",
@@ -1512,7 +1512,7 @@
 "2026-12-29"
 ],
 "practice/arts-and-culture/": [
-"9e1fc637787f",
+"f71d24043fca",
 "2026-12-29"
 ],
 "practice/assam-gk/": [
@@ -1608,7 +1608,7 @@
 "2026-12-29"
 ],
 "practice/direction-sense/": [
-"06ef3a7894ca",
+"f536364f6ef5",
 "2026-12-29"
 ],
 "practice/economy/": [
@@ -1664,7 +1664,7 @@
 "2026-12-29"
 ],
 "practice/hi/arts-and-culture/": [
-"84f9b08fe1fb",
+"c973f2ae3643",
 "2026-12-29"
 ],
 "practice/hi/assam-gk/": [
@@ -1760,7 +1760,7 @@
 "2026-12-29"
 ],
 "practice/hi/direction-sense/": [
-"615737f47c25",
+"70d99edeebd3",
 "2026-12-29"
 ],
 "practice/hi/economy/": [
@@ -2008,7 +2008,7 @@
 "2026-12-29"
 ],
 "practice/hi/simple-and-compound-interest/": [
-"faa9bd0602dd",
+"d52dc1bc6b2e",
 "2026-12-29"
 ],
 "practice/hi/simplification/": [
@@ -2016,7 +2016,7 @@
 "2026-12-29"
 ],
 "practice/hi/speed-time-and-trains/": [
-"9b92fe24cac4",
+"63c7b9ab37de",
 "2026-12-29"
 ],
 "practice/hi/spelling/": [
@@ -2024,7 +2024,7 @@
 "2026-12-29"
 ],
 "practice/hi/static-gk/": [
-"d907d45303a3",
+"7796d02487d5",
 "2026-12-29"
 ],
 "practice/hi/syllogism/": [
@@ -2288,7 +2288,7 @@
 "2026-12-29"
 ],
 "practice/mr/arts-and-culture/": [
-"d9ba0cdfcdc7",
+"6e802ac8f131",
 "2026-12-29"
 ],
 "practice/mr/assam-gk/": [
@@ -2384,7 +2384,7 @@
 "2026-12-29"
 ],
 "practice/mr/direction-sense/": [
-"4a752e2f3b8c",
+"555658a3f6ea",
 "2026-12-29"
 ],
 "practice/mr/economy/": [
@@ -2632,7 +2632,7 @@
 "2026-12-29"
 ],
 "practice/mr/simple-and-compound-interest/": [
-"32edf475b2d4",
+"bb966264358a",
 "2026-12-29"
 ],
 "practice/mr/simplification/": [
@@ -2640,7 +2640,7 @@
 "2026-12-29"
 ],
 "practice/mr/speed-time-and-trains/": [
-"bf5bbc2c15dd",
+"ba9603cf8538",
 "2026-12-29"
 ],
 "practice/mr/spelling/": [
@@ -2648,7 +2648,7 @@
 "2026-12-29"
 ],
 "practice/mr/static-gk/": [
-"8ddfe228c7b8",
+"932b120f3c41",
 "2026-12-29"
 ],
 "practice/mr/syllogism/": [
@@ -2888,7 +2888,7 @@
 "2026-12-29"
 ],
 "practice/simple-and-compound-interest/": [
-"253e8ea26839",
+"5ddfd6cc44e0",
 "2026-12-29"
 ],
 "practice/simplification/": [
@@ -2896,7 +2896,7 @@
 "2026-12-29"
 ],
 "practice/speed-time-and-trains/": [
-"8fca8b7d92ea",
+"11ab14de1937",
 "2026-12-29"
 ],
 "practice/spelling/": [
@@ -2904,7 +2904,7 @@
 "2026-12-29"
 ],
 "practice/static-gk/": [
-"7bfeb7658329",
+"af519bea7881",
 "2026-12-29"
 ],
 "practice/syllogism/": [

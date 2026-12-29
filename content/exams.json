@@ -26,6 +26,11 @@
    "src": "NTA revised exam calendar, and the JEE Main Session 1 notice of 24 October 2026",
    "ev": [
     {
+     "k": "notice",
+     "t": "Session 1 exam city slip (as reported)",
+     "d": "2026-12-30"
+    },
+    {
      "k": "admit",
      "t": "Session 1 admit card",
      "d": "2027-01-13"
@@ -80,7 +85,8 @@
     "neg": "1 mark for a wrong answer; a right answer gives 4",
     "x": "In each subject, 20 questions have four choices and 5 need a number typed in. All 75 are compulsory.",
     "ok": false
-   }
+   },
+   "ck": "2026-12-29"
   },
   {
    "id": "neet-ug",
@@ -705,8 +711,9 @@
      ]
     }
    ],
-   "note": "Your exam city comes 10 days before, and your e-call letter 4 days before, your own exam date.",
-   "v": false
+   "note": "City slips are coming out date by date: reports say that the first ones came on 24 and 25 December. Your e-call letter comes 4 days before your own exam date.",
+   "v": false,
+   "ck": "2026-12-29"
   },
   {
    "id": "ssc-gd",
@@ -723,8 +730,9 @@
      "m": "2027-01"
     }
    ],
-   "note": "SSC's calendar planned the exam for January to March 2027, but the notice is running late: none was out by mid-December. Watch ssc.gov.in.",
-   "v": false
+   "note": "SSC's calendar planned the exam for January to March 2027, but the notice is running late: we found no report of it by 29 December. Watch ssc.gov.in.",
+   "v": false,
+   "ck": "2026-12-29"
   },
   {
    "id": "gssc-group-c",
@@ -1227,17 +1235,22 @@
   },
   {
    "id": "rrb-group-d",
-   "n": "RRB Group D (Level 1) 2026-27",
+   "n": "RRB Group D (Level 1), CEN 10/2026",
    "by": "Railway Recruitment Boards",
    "cat": "rail",
    "for": "Class 10 pass or ITI candidates, for track maintainer, helper and other Level 1 posts in Indian Railways.",
    "url": "https://rrb.indianrailways.gov.in/",
-   "src": "News and coaching reports, December 2026",
+   "src": "news reports of the RRB short notice CEN 10/2026",
    "ev": [
     {
      "k": "notice",
-     "t": "Notification",
-     "w": "Not announced yet"
+     "t": "Application form opens",
+     "d": "2027-01-05"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-02-03"
     },
     {
      "k": "exam",
@@ -1245,8 +1258,8 @@
      "w": "Not announced yet"
     }
    ],
-   "chk": "⚠️ Reported by news and coaching sites; we have not found an official notice yet",
-   "note": "The Railways are reported to have approved about 35,600 posts on 18 December 2026. No form, last date or exam date is out, so do not pay anyone for a form.",
+   "chk": "⚠️ Many news sites reported the short notice on 28 December 2026. It was not yet on the RRB web page that we opened on 29 December",
+   "note": "About 35,600 posts. The dates are tentative, and the full notice is expected at the start of January. Apply only on the official website, and do not pay anyone for a form.",
    "pat": {
     "h": "Computer test (last exam)",
     "r": [
@@ -1275,7 +1288,8 @@
     "neg": "⅓ mark for a wrong answer",
     "ok": false
    },
-   "v": false
+   "v": false,
+   "ck": "2026-12-29"
   },
   {
    "id": "rrb-alp",
@@ -1420,8 +1434,8 @@
    "ev": [
     {
      "k": "admit",
-     "t": "Hall ticket download starts",
-     "d": "2026-12-28"
+     "t": "Hall ticket",
+     "w": "Out: download it now"
     },
     {
      "k": "exam",
@@ -1483,7 +1497,8 @@
    "aka": [
     "TS TET",
     "Telangana TET"
-   ]
+   ],
+   "ck": "2026-12-29"
   },
   {
    "id": "otet",
@@ -1497,8 +1512,8 @@
    "ev": [
     {
      "k": "apply",
-     "t": "Last date to apply",
-     "d": "2026-12-28"
+     "t": "Last date to apply (extended, as reported)",
+     "d": "2027-01-05"
     },
     {
      "k": "admit",
@@ -1516,7 +1531,8 @@
    "v": false,
    "aka": [
     "Odisha TET"
-   ]
+   ],
+   "ck": "2026-12-29"
   },
   {
    "id": "gujarat-tet-1",
@@ -1694,7 +1710,7 @@
     }
    ],
    "chk": "✅ We read ctet.nic.in: there is no 2027 notice yet",
-   "note": "The 22nd CTET was held on 12 and 13 December 2026. Paper 1 is for teaching Classes 1 to 5 and Paper 2 for Classes 6 to 8. The pass mark is 60%.",
+   "note": "The 22nd CTET was held on 12 and 13 December 2026. CBSE had not given a date for the answer key or the result by 29 December. Paper 1 is for teaching Classes 1 to 5 and Paper 2 for Classes 6 to 8. The pass mark is 60%.",
    "pat": {
     "h": "Paper 1 (Classes 1 to 5)",
     "r": [
@@ -1730,7 +1746,8 @@
     "ok": true,
     "src": "CTET information bulletin, 2026"
    },
-   "v": true
+   "v": true,
+   "ck": "2026-12-29"
   },
   {
    "id": "cuet-ug",
@@ -1752,8 +1769,8 @@
      "m": "2027-05"
     }
    ],
-   "chk": "⚠️ We read NTA's CUET page: it says the 2027 details are yet to be published. May is our estimate from last year",
-   "note": "Some websites say forms opened on 10 December 2026. NTA's own page does not show any 2027 form yet.",
+   "chk": "⚠️ We read NTA's CUET page again on 29 December 2026: it says that the 2027 details are yet to be published. May is our estimate from last year",
+   "note": "No form is open yet. News sites expect it in January or February 2027. NTA now has one “My NTA Profile” for all its exams, so you can make that first.",
    "pat": {
     "h": "Each paper (2026)",
     "r": [
@@ -1767,7 +1784,8 @@
     "neg": "1 mark for a wrong answer; a right answer gives 5",
     "ok": false
    },
-   "v": false
+   "v": false,
+   "ck": "2026-12-29"
   },
   {
    "id": "bpsc-72",
@@ -2572,26 +2590,38 @@
    "cat": "engg",
    "for": "Class 12 science students, for B.E./B.Tech, B.Pharm and M.Sc. at BITS Pilani, Goa and Hyderabad.",
    "url": "https://admissions.bits-pilani.ac.in/",
-   "src": "BITS admissions website; the exam months are from 2026",
+   "src": "BITS Pilani admissions website, 29 December 2026",
    "ev": [
     {
-     "k": "notice",
-     "t": "Application form opens (tentative)",
-     "d": "2026-12-28"
+     "k": "apply",
+     "t": "Last date to apply (Session 1 or both sessions)",
+     "d": "2027-03-23"
     },
     {
      "k": "exam",
-     "t": "Session 1 (expected)",
-     "m": "2027-04"
+     "t": "Session 1",
+     "ds": [
+      "2027-04-20",
+      "2027-04-21",
+      "2027-04-22"
+     ]
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply (Session 2 only)",
+     "d": "2027-05-03"
     },
     {
      "k": "exam",
-     "t": "Session 2 (expected)",
-     "m": "2027-05"
+     "t": "Session 2",
+     "ds": [
+      "2027-05-27",
+      "2027-05-28",
+      "2027-05-29"
+     ]
     }
    ],
-   "v": false,
-   "chk": "⚠️ We read the BITS website on 28 December 2026: the form is to open by 28 December. The exam months are our estimate from last year",
+   "v": true,
    "pat": {
     "h": "The paper (2026)",
     "r": [
@@ -2625,7 +2655,8 @@
     "neg": "1 mark for a wrong answer; a right answer gives 3",
     "ok": false
    },
-   "ck": "2026-12-28"
+   "ck": "2026-12-29",
+   "note": "The form opened on 28 December 2026. The form for Session 2 only is open from 21 April to 3 May."
   },
   {
    "id": "gujcet",
@@ -3406,7 +3437,7 @@
      "w": "Not announced yet"
     }
    ],
-   "note": "HTET 2026 was on 26 and 27 December 2026. The form for the special test closed on 21 December.",
+   "note": "HTET 2026 was on 26 and 27 December 2026. The draft answer key is out, and objections close at 5 pm on 30 December. The form for the special test is closed.",
    "aka": [
     "Haryana TET"
    ],
@@ -4270,7 +4301,7 @@
    "ev": [
     {
      "k": "result",
-     "t": "Result of the October 2026 exam",
+     "t": "Grade 3 result",
      "w": "Not announced yet"
     },
     {
@@ -4279,7 +4310,7 @@
      "w": "Not announced yet"
     }
    ],
-   "note": "The last exam is reported to have been held from 6 to 9 October 2026.",
+   "note": "The Grade 1 (Signal) result is reported to be out since 28 December 2026. Score cards can be seen until 11 January 2027.",
    "pat": {
     "h": "Grade 3 paper",
     "r": [
