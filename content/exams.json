@@ -4787,7 +4787,7 @@
      "w": "Not announced yet"
     }
    ],
-   "note": "The Constable forms open on 30 January, 8 February and 15 February. We read the Sub-Inspector dates in the official advertisement; the Constable dates are from news reports. The questions are in English only, and ¼ of the marks are cut for a wrong answer. After the written test come a height check, a run and a medical check.",
+   "note": "The Constable forms open on 30 January, 8 February and 15 February. We read the dates for Sub-Inspector and for Constable (Telecom and Photographer) in the official advertisements. The other two are from news reports. The questions are in English only, and ¼ of the marks are cut for a wrong answer. After the written test come a height check, a run and a medical check.",
    "aka": [
     "JKSSB SI",
     "Jammu Kashmir Police",
@@ -4817,6 +4817,551 @@
     "JKBOPEE CET"
    ],
    "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "up-police-constable",
+   "v": true,
+   "n": "UP Police Constable 2026",
+   "by": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+   "cat": "defence",
+   "st": "Uttar Pradesh",
+   "for": "Class 12 pass, for Constable (Civil Police) and Constable (Special Security Force): 2,954 posts in all.",
+   "url": "https://uppbpb.gov.in/",
+   "src": "UPPRPB notice of 10 December 2026, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-01-10"
+    },
+    {
+     "k": "exam",
+     "t": "Written test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "You must finish the Board’s One Time Registration before you fill the form. After the written test come a check of papers, a height and chest check, and a run.",
+   "pat": {
+    "h": "Written test",
+    "r": [
+     [
+      "General Knowledge, General Hindi, Maths and Mental Ability, Reasoning",
+      150,
+      300
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "No marks are cut, as reported. The written test part of the notice does not speak of any cut",
+    "ok": true,
+    "x": "To qualify you need at least 30%. It is 25% for EWS and OBC, and 20% for SC and ST. The paper is on an OMR sheet.",
+    "src": "notice of 10 December 2026"
+   },
+   "aka": [
+    "UPP Constable",
+    "Uttar Pradesh Police Constable",
+    "UPPRPB"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "up-police-si",
+   "v": true,
+   "n": "UP Police Sub-Inspector 2026",
+   "by": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
+   "cat": "defence",
+   "st": "Uttar Pradesh",
+   "for": "Graduates, for Sub-Inspector (Civil Police), Platoon Commander PAC and Special Security Force posts (1,668 posts).",
+   "url": "https://uppbpb.gov.in/",
+   "src": "UPPRPB notice of 4 December 2026, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-01-04"
+    },
+    {
+     "k": "exam",
+     "t": "Written test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "You must finish the Board’s One Time Registration before you fill the form. Many men’s posts are in the PAC.",
+   "pat": {
+    "h": "Written test",
+    "r": [
+     [
+      "General Hindi",
+      40,
+      100
+     ],
+     [
+      "Basic law, Constitution and General Knowledge",
+      40,
+      100
+     ],
+     [
+      "Numerical and mental ability",
+      40,
+      100
+     ],
+     [
+      "Mental aptitude, IQ and reasoning",
+      40,
+      100
+     ]
+    ],
+    "t": "2 hours, as reported",
+    "neg": "No marks are cut, as reported",
+    "ok": true,
+    "x": "The paper has 400 marks in all.",
+    "src": "notice of 4 December 2026"
+   },
+   "aka": [
+    "UP SI",
+    "UPSI",
+    "UP Daroga",
+    "Platoon Commander PAC"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mpsc-group-c",
+   "v": false,
+   "n": "MPSC Group C Combined Prelims 2026 (Maharashtra)",
+   "by": "Maharashtra Public Service Commission",
+   "cat": "state",
+   "st": "Maharashtra",
+   "for": "For Clerk-Typist, Tax Assistant, Excise Sub-Inspector and other Group C posts (16,717 posts reported).",
+   "url": "https://mpsc.gov.in/",
+   "src": "MPSC notice of 6 November 2026, as reported by exam news sites",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Prelims",
+     "d": "2027-01-24"
+    }
+   ],
+   "note": "The form is closed. The prelims were moved from 3 January to 24 January when posts were added. The admit card is expected about one week before the exam. The Group B mains and the Rajyaseva 2026 mains are reported as postponed.",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Aptitude Test",
+      100,
+      100
+     ]
+    ],
+    "t": "1 hour",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false,
+    "x": "The questions are in Marathi and English. The subjects are current affairs, history, geography, economy, polity, science, maths and reasoning."
+   },
+   "aka": [
+    "MPSC Combine",
+    "MPSC Clerk",
+    "Tax Assistant",
+    "Maharashtra Group C"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "raj-cet",
+   "v": false,
+   "n": "Rajasthan CET Graduation Level 2026",
+   "by": "Rajasthan Staff Selection Board (RSSB)",
+   "cat": "state",
+   "st": "Rajasthan",
+   "for": "Graduates who filled the form. The CET score is needed to apply for posts such as Patwari, Village Development Officer and Junior Accountant.",
+   "url": "https://rssb.rajasthan.gov.in/",
+   "src": "RSSB notice of 16 December 2026, as reported by several exam news sites",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "CET Graduation Level",
+     "ds": [
+      "2027-01-16",
+      "2027-01-17",
+      "2027-01-18"
+     ]
+    }
+   ],
+   "note": "There are five shifts: two each on 16 and 17 January, and one on 18 January. The RSSB website did not open for us on 29 December, so check your shift and admit card there. The Class 12 level CET was held from 1 to 3 December 2026.",
+   "pat": {
+    "h": "CET paper",
+    "r": [
+     [
+      "One paper on all subjects",
+      150,
+      300
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false,
+    "x": "Every question has five options. Option E is for “not attempted”. Read the rule on empty questions in your admit card."
+   },
+   "aka": [
+    "RSMSSB CET",
+    "RSSB CET",
+    "Rajasthan Common Eligibility Test"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ap-police",
+   "v": true,
+   "n": "AP Police Constable and Sub-Inspector 2026",
+   "by": "State Level Police Recruitment Board, Andhra Pradesh (SLPRB)",
+   "cat": "defence",
+   "st": "Andhra Pradesh",
+   "for": "People who filled the form for Constable, Fireman, Warder, Sub-Inspector and similar posts in Andhra Pradesh.",
+   "url": "https://slprb.ap.gov.in/",
+   "src": "SLPRB press note of 21 December 2026, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Constable prelims",
+     "d": "2027-02-28"
+    },
+    {
+     "k": "exam",
+     "t": "Sub-Inspector prelims",
+     "d": "2027-03-28"
+    }
+   ],
+   "note": "The dates were moved. The Constable prelims were first set for 31 January, and the Sub-Inspector prelims for 28 February. The Constable paper is from 10 am to 1 pm. Sub-Inspector has two papers on the same day: 10 am to 1 pm, and 2.30 pm to 5.30 pm.",
+   "pat": {
+    "h": "Constable prelims paper",
+    "r": [
+     [
+      "English, maths, reasoning, science, history, geography, polity, economy and current affairs",
+      200,
+      200
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "No marks are cut, as reported",
+    "ok": false
+   },
+   "aka": [
+    "SLPRB",
+    "AP Constable",
+    "AP SI",
+    "Andhra Pradesh Police"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "dsssb",
+   "v": true,
+   "n": "DSSSB Delhi: MTS, JE, courts and teachers",
+   "by": "Delhi Subordinate Services Selection Board",
+   "cat": "state",
+   "st": "Delhi",
+   "for": "Class 10 pass, Class 12 pass and graduates, for posts in the departments, courts and schools of the Delhi government.",
+   "url": "https://dsssb.delhi.gov.in/",
+   "src": "DSSSB website, read on 29 December 2026, and news reports",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "MTS and Junior Engineer (advertisement 06/2026)",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "District Courts (advertisement 04/2026)",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "result",
+     "t": "Results of many exams, by the Board’s tentative plan",
+     "m": "2027-02"
+    }
+   ],
+   "note": "Both forms are closed: the MTS and JE form on 11 December, and the District Courts form on 4 November 2026. The Board has put a tentative plan of results from December 2026 to February 2027 on its website. New advertisements come through the year, so look there often.",
+   "pat": {
+    "h": "Common one-paper test",
+    "r": [
+     [
+      "General awareness",
+      40,
+      40
+     ],
+     [
+      "Reasoning",
+      40,
+      40
+     ],
+     [
+      "Maths",
+      40,
+      40
+     ],
+     [
+      "Hindi",
+      40,
+      40
+     ],
+     [
+      "English",
+      40,
+      40
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "0.25 mark for a wrong answer",
+    "ok": false,
+    "x": "Teaching and technical posts have a second part on the subject. Read the plan for your post in its advertisement."
+   },
+   "aka": [
+    "Delhi SSSB",
+    "DSSSB MTS",
+    "DSSSB PRT",
+    "DSSSB TGT",
+    "Delhi government jobs"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "appsc-arunachal",
+   "v": true,
+   "n": "APPSC Combined Competitive Exam 2026 (Arunachal Pradesh)",
+   "by": "Arunachal Pradesh Public Service Commission",
+   "cat": "state",
+   "st": "Arunachal Pradesh",
+   "for": "Graduates who passed the prelims, for the civil, police and other services of Arunachal Pradesh (135 posts reported).",
+   "url": "https://appsc.gov.in/",
+   "src": "APPSC exam calendar for 2027, dated 28 December 2026, and its website",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains",
+     "ds": [
+      "2027-04-18",
+      "2027-04-19",
+      "2027-04-20",
+      "2027-04-21",
+      "2027-04-22",
+      "2027-04-23",
+      "2027-04-24"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Sub-Inspector and Assistant Jailor exam (tentative)",
+     "m": "2027-06"
+    },
+    {
+     "k": "exam",
+     "t": "Next prelims, APPSCCE 2027 (tentative)",
+     "m": "2027-12"
+    }
+   ],
+   "note": "The prelims of the 2026 round were on 6 December, and the result is on the website. News sites say that 1,568 people qualified for the mains. The Commission says that the months in its calendar can change.",
+   "aka": [
+    "APPSCCE",
+    "Arunachal PSC",
+    "APPSC Itanagar",
+    "Arunachal civil services"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "sikkim-spsc",
+   "v": true,
+   "n": "Sikkim State Civil Service (Under Secretary) 2026",
+   "by": "Sikkim Public Service Commission",
+   "cat": "state",
+   "st": "Sikkim",
+   "for": "Graduates who passed the prelims, for 25 posts of Under Secretary in the Sikkim State Civil Service.",
+   "url": "https://spsc.sikkim.gov.in/",
+   "src": "SPSC notice of 24 November 2026, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Mains",
+     "ds": [
+      "2027-02-13",
+      "2027-02-14"
+     ]
+    }
+   ],
+   "note": "The mains were moved to these dates because of the CBSE board exams. The interviews are planned for April 2027. The notice says that these dates can change.",
+   "aka": [
+    "SPSC",
+    "Sikkim PSC",
+    "Sikkim civil service"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "meghalaya-mcs",
+   "v": true,
+   "n": "Meghalaya Civil Service (MCS) 2026",
+   "by": "Meghalaya Public Service Commission",
+   "cat": "state",
+   "st": "Meghalaya",
+   "for": "Graduates, for the Meghalaya Civil Service (36 posts reported).",
+   "url": "https://mpsc.meghalaya.gov.in/",
+   "src": "MPSC website and its MCS syllabus, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Prelims result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The prelims were on 26 September 2026, and the answer keys came on 23 October. We did not see the result on the website on 29 December. The mains have six papers of 250 marks each and an English paper that you only need to pass. The interview is for 150 marks.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies, with Meghalaya",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "See your admit card",
+    "ok": false,
+    "x": "The marks and the time are from the official syllabus. The number of questions is from past papers. Paper 2 only needs a pass, which is 33%."
+   },
+   "aka": [
+    "MCS exam",
+    "Meghalaya PSC",
+    "Shillong MPSC"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "nagaland-ncs",
+   "v": true,
+   "n": "Nagaland NCS and NPS (NPSC Combined Exam)",
+   "by": "Nagaland Public Service Commission",
+   "cat": "state",
+   "st": "Nagaland",
+   "for": "Graduates, for the Nagaland Civil Service, Police Service and other state services.",
+   "url": "https://npsc.nagaland.gov.in/",
+   "src": "NPSC website, read on 29 December 2026, and news reports",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next combined exam notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last round is over: its mains result came on 6 July 2026 and the interviews began on 21 July. A new pattern is reported from the next notification, with one prelims paper and six mains papers of 1,200 marks. Read it in the notification before you plan.",
+   "aka": [
+    "NPSC",
+    "NCS exam",
+    "Nagaland civil service"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "tripura-tcs",
+   "v": true,
+   "n": "Tripura TCS and TPS Grade II (TPSC)",
+   "by": "Tripura Public Service Commission",
+   "cat": "state",
+   "st": "Tripura",
+   "for": "Graduates, for the Tripura Civil Service and Tripura Police Service.",
+   "url": "https://tpsc.tripura.gov.in/",
+   "src": "TPSC website, read on 29 December 2026, and news reports",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next TCS and TPS notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "We found no notification for a new combined exam. The latest news on the Commission’s website is about other posts.",
+   "aka": [
+    "TPSC",
+    "TCS TPS",
+    "Tripura PSC",
+    "Tripura civil service"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mizoram-mcs",
+   "v": true,
+   "n": "Mizoram Civil Services Combined Exam (MCS)",
+   "by": "Mizoram Public Service Commission",
+   "cat": "state",
+   "st": "Mizoram",
+   "for": "Graduates, for the Mizoram Civil Service, Police Service and other state services.",
+   "url": "https://mpsc.mizoram.gov.in/",
+   "src": "MPSC website, read on 29 December 2026, and news reports",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next combined exam notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The final result of the last round is reported to have come on 9 February 2026. The latest news on the Commission’s website is about other posts.",
+   "aka": [
+    "MCS Mizoram",
+    "Mizoram PSC",
+    "Aizawl MPSC"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "manipur-mcs",
+   "v": true,
+   "n": "Manipur Civil Services Combined Exam (MCSCCE)",
+   "by": "Manipur Public Service Commission",
+   "cat": "state",
+   "st": "Manipur",
+   "for": "Graduates, for the Manipur Civil Service, Police Service and other state services.",
+   "url": "https://mpscmanipur.gov.in/",
+   "src": "MPSC website, read on 29 December 2026, and news reports",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next combined exam notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The mains result of the 2022 round is reported to have come on 13 March 2026. The latest news on the Commission’s website is about other posts.",
+   "pat": {
+    "h": "Prelims papers (last round, as reported)",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "0.33 of the marks for a wrong answer",
+    "ok": false,
+    "x": "Check the marks and rules in the next notification."
+   },
+   "aka": [
+    "MCSCCE",
+    "Manipur PSC",
+    "Imphal MPSC"
+   ],
    "ck": "2026-12-29"
   }
  ]

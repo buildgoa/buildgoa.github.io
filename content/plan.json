@@ -712,6 +712,58 @@
   "jk-police": {
    "t": "jammukashmir*3 gk*2 science maths*2 reasoning*2 english current",
    "g": "statebud rest"
+  },
+  "up-police-constable": {
+   "t": "up*2 gk*3 polity maths*3 reasoning*4 current",
+   "g": "statebud ownlang rest"
+  },
+  "up-police-si": {
+   "t": "up gk*2 polity*3 maths*3 reasoning*4 data current",
+   "g": "statebud ownlang rest"
+  },
+  "mpsc-group-c": {
+   "t": "maharashtra*3 history*2 geography*2 polity*2 economy*2 science*2 maths*2 reasoning*2 current*2",
+   "g": "statebud ownlang"
+  },
+  "raj-cet": {
+   "t": "rajasthan*4 history*2 geography*2 polity*2 science maths*2 reasoning*2 english*2 computer current",
+   "g": "statebud rest"
+  },
+  "ap-police": {
+   "t": "andhra*2 history geography polity economy science*2 maths*3 reasoning*3 english*2 current",
+   "g": "statebud rest"
+  },
+  "dsssb": {
+   "t": "gk*3 reasoning*3 maths*3 english*3 current",
+   "g": "ownlang rest"
+  },
+  "appsc-arunachal": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "sikkim-spsc": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "meghalaya-mcs": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "nagaland-ncs": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "tripura-tcs": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "mizoram-mcs": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
+  },
+  "manipur-mcs": {
+   "t": "history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "gsdeep"
   }
  }
 }
