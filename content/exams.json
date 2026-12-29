@@ -4445,6 +4445,379 @@
    ],
    "v": false,
    "ck": "2026-12-29"
+  },
+  {
+   "id": "hppsc-hpas",
+   "v": true,
+   "n": "HPAS 2026 (Himachal Pradesh Administrative Service)",
+   "by": "Himachal Pradesh Public Service Commission (HPPSC)",
+   "cat": "state",
+   "st": "Himachal Pradesh",
+   "for": "Graduates, for HPAS, Tehsildar, Block Development Officer and other state posts (22 posts in this round).",
+   "url": "https://hppsc.hp.gov.in/",
+   "src": "HPPSC website, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Prelims result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The prelims were on 13 December 2026, and the first answer key is on the website. News sites say that objections closed on 21 December.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false,
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains."
+   },
+   "aka": [
+    "HAS",
+    "HPPSC HAS",
+    "Himachal civil services"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "hp-allied",
+   "v": true,
+   "n": "HP Subordinate Allied Services 2026",
+   "by": "Himachal Pradesh Public Service Commission (HPPSC)",
+   "cat": "state",
+   "st": "Himachal Pradesh",
+   "for": "Graduates, for Assistant State Taxes and Excise Officer and Election Kanungo posts (52 posts).",
+   "url": "https://hppsc.hp.gov.in/",
+   "src": "HPPSC advertisement 71/12-2026 and press note of 23 December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-01-18"
+    },
+    {
+     "k": "exam",
+     "t": "Prelims (tentative)",
+     "d": "2027-04-25"
+    }
+   ],
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Knowledge",
+      200,
+      200
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "0.25 mark for a wrong answer",
+    "ok": false,
+    "x": "The mains have three written papers: English, Hindi and General Knowledge."
+   },
+   "aka": [
+    "HP Allied Services",
+    "HPPSC Allied Services",
+    "Excise officer Himachal"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "hptet",
+   "n": "HP TET (Himachal Pradesh Teacher Eligibility Test)",
+   "by": "Himachal Pradesh Board of School Education (HPBOSE)",
+   "cat": "teach",
+   "st": "Himachal Pradesh",
+   "for": "People who want to teach in schools in Himachal Pradesh. There are separate papers for JBT, TGT and language teachers.",
+   "url": "https://www.hpbose.org/",
+   "src": "teaching exam news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next HP TET notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last HP TET was held on 22 and 29 November and 6 December 2026. The test has usually come twice a year, so the next one may be in June 2027. That is our guess, not a date from the Board. Each paper has 150 questions for 150 marks in 2 hours 30 minutes, and no marks are cut.",
+   "aka": [
+    "Himachal TET",
+    "JBT TET",
+    "TGT TET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "hpcet",
+   "n": "HPCET 2027 (Himachal Pradesh)",
+   "by": "Himachal Pradesh Technical University",
+   "cat": "engg",
+   "st": "Himachal Pradesh",
+   "for": "Students who want B.Tech, B.Pharm, MBA, MCA and other courses at colleges of the university.",
+   "url": "https://www.himtu.ac.in/",
+   "src": "college admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Exam date and application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last HPCET was on 9 and 10 May 2026, and its form closed on 19 April. Read the pattern and marks in the new prospectus when it comes out.",
+   "aka": [
+    "HP CET",
+    "HPTU entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ukpsc-pcs",
+   "v": true,
+   "n": "UKPSC Upper and Lower PCS 2026 (Uttarakhand)",
+   "by": "Uttarakhand Public Service Commission",
+   "cat": "state",
+   "st": "Uttarakhand",
+   "for": "Graduates. Upper PCS is for Deputy Collector, DSP and other posts (67 posts). Lower PCS is for Nayab Tehsildar and other posts (54 posts).",
+   "url": "https://psc.uk.gov.in/",
+   "src": "UKPSC website, read on 29 December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Prelims results",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Mains",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The Upper PCS prelims were on 29 November 2026, and the first answer key came on 22 December. The Lower PCS prelims were on 27 December, and the Commission has opened objections. The RO and ARO prelims are reported for 30 May 2027.",
+   "pat": {
+    "h": "Upper PCS prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      150,
+      150
+     ],
+     [
+      "Paper 2: General Aptitude Test",
+      100,
+      150
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "¼ of the marks for a wrong answer",
+    "ok": false,
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains."
+   },
+   "aka": [
+    "Uttarakhand PCS",
+    "UKPCS",
+    "Lower PCS",
+    "RO ARO Uttarakhand"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "utet",
+   "n": "UTET (Uttarakhand Teacher Eligibility Test)",
+   "by": "Uttarakhand Board of School Education (UBSE)",
+   "cat": "teach",
+   "st": "Uttarakhand",
+   "for": "People who want to teach in Uttarakhand. UTET 1 is for Classes 1 to 5 and UTET 2 for Classes 6 to 8.",
+   "url": "https://ubse.uk.gov.in/",
+   "src": "teaching exam news sites, November 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next UTET notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "UTET 2026 was held on 29 September 2026, and its result came on 13 November. The form last time was open in July and August.",
+   "aka": [
+    "Uttarakhand TET",
+    "UKTET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jkpsc-cce",
+   "n": "JKPSC Combined Competitive Exam (KAS)",
+   "by": "Jammu and Kashmir Public Service Commission",
+   "cat": "state",
+   "st": "Jammu and Kashmir",
+   "for": "Graduates, for the Administrative, Police and Accounts services of Jammu and Kashmir (80 posts in the present round).",
+   "url": "https://jkpsc.nic.in/",
+   "src": "exam news sites, 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of the present round",
+     "w": "We found no confirmed date"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The present round had its prelims on 7 December 2025 and its mains from 23 June to 1 July 2026. On 29 December we opened the home page of the Commission’s website and did not see the mains result there.",
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false,
+    "x": "Paper 2 only needs a pass, which is 33%. Websites differ on the number of questions in Paper 2, so check the notification."
+   },
+   "aka": [
+    "KAS",
+    "JKAS",
+    "JKPSC KAS"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jkssb-ja",
+   "v": true,
+   "n": "JKSSB Junior Assistant 2026",
+   "by": "Jammu and Kashmir Services Selection Board (JKSSB)",
+   "cat": "state",
+   "st": "Jammu and Kashmir",
+   "for": "Graduates who live in Jammu and Kashmir and can type 35 words a minute (334 Junior Assistant and 75 Junior Secretariat Assistant posts).",
+   "url": "https://jkssb.nic.in/",
+   "src": "JKSSB advertisement 13 of 2026 (listed on its website) and news reports of its dates",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Application form opens",
+     "d": "2027-01-05"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-02-03"
+    },
+    {
+     "k": "exam",
+     "t": "Written test (tentative)",
+     "m": "2027-11"
+    }
+   ],
+   "note": "The Board’s calendar for 2027 is on its website. It is reported to put this written test in November or December 2027 and the typing test in January 2028. The written test is for 80 marks and the typing test for 20. You need a domicile certificate.",
+   "aka": [
+    "JKSSB",
+    "Junior Secretariat Assistant",
+    "JK clerk exam"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jk-police",
+   "v": true,
+   "n": "JK Police Sub-Inspector and Constable 2026",
+   "by": "Jammu and Kashmir Services Selection Board (JKSSB)",
+   "cat": "defence",
+   "st": "Jammu and Kashmir",
+   "for": "Graduates for Sub-Inspector (274 posts), and Class 10 pass and above for Constable (2,644 posts), who live in Jammu and Kashmir.",
+   "url": "https://jkssb.nic.in/",
+   "src": "JKSSB advertisements 14 to 17 of 2026 (listed on its website) and news reports",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Sub-Inspector form opens",
+     "d": "2027-01-22"
+    },
+    {
+     "k": "apply",
+     "t": "Sub-Inspector: last date to apply",
+     "d": "2027-02-20"
+    },
+    {
+     "k": "apply",
+     "t": "Constable (Telecom and Photographer): last date to apply",
+     "d": "2027-02-28"
+    },
+    {
+     "k": "apply",
+     "t": "Constable (Executive): last date to apply",
+     "d": "2027-03-09"
+    },
+    {
+     "k": "apply",
+     "t": "Constable (Armed and SDRF): last date to apply",
+     "d": "2027-03-16"
+    },
+    {
+     "k": "exam",
+     "t": "Written test",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The Constable forms open on 30 January, 8 February and 15 February. We read the Sub-Inspector dates in the official advertisement; the Constable dates are from news reports. The questions are in English only, and ¼ of the marks are cut for a wrong answer. After the written test come a height check, a run and a medical check.",
+   "aka": [
+    "JKSSB SI",
+    "Jammu Kashmir Police",
+    "JKSSB Constable"
+   ],
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jkcet",
+   "n": "JKCET 2027 (Jammu and Kashmir engineering)",
+   "by": "Jammu and Kashmir Board of Professional Entrance Examinations (JKBOPEE)",
+   "cat": "engg",
+   "st": "Jammu and Kashmir",
+   "for": "Class 12 science students, for B.E. and B.Tech seats in colleges of Jammu and Kashmir.",
+   "url": "https://jkbopee.jk.gov.in/",
+   "src": "college admission news sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Exam date and application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last JKCET was on 19 April 2026. The notification for 2027 is expected around March. That is a guess from last year.",
+   "aka": [
+    "JK CET",
+    "JKBOPEE CET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
   }
  ]
 }

@@ -670,6 +670,48 @@
   "kpsc-kas": {
    "t": "karnataka*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
    "g": "statebud gsdeep"
+  },
+  "hptet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "utet": {
+   "t": "",
+   "p": "1 2m 2s",
+   "g": "tetl1"
+  },
+  "hpcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall"
+  },
+  "jkcet": {
+   "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
+   "g": "sciall"
+  },
+  "hppsc-hpas": {
+   "t": "himachal*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
+  },
+  "hp-allied": {
+   "t": "himachal*4 history*2 polity*2 geography*2 economy*2 science*2 culture current maths reasoning",
+   "g": "statebud gsdeep"
+  },
+  "ukpsc-pcs": {
+   "t": "uttarakhand*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
+  },
+  "jkpsc-cce": {
+   "t": "jammukashmir*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
+   "g": "statebud gsdeep"
+  },
+  "jkssb-ja": {
+   "t": "jammukashmir*3 english*2 maths*2 reasoning*2 computer*2 gk current",
+   "g": "statebud rest"
+  },
+  "jk-police": {
+   "t": "jammukashmir*3 gk*2 science maths*2 reasoning*2 english current",
+   "g": "statebud rest"
   }
  }
 }

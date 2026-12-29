@@ -52,7 +52,7 @@
     };
     var up = function (L) { return L.map(function (x) { return { i: x[0], n: x[1], b: near(x[2]) }; }).filter(function (x) { return x.b; }).sort(function (a, b) { return a.b[0] - b.b[0]; }); };
     var put = function (a, x) { a.href = 'exams/' + x.i + '/'; a.firstElementChild.textContent = x.n; a.lastElementChild.textContent = x.b[1]; };
-    var on = 0, N = up(D.x).filter(function (x) { return x.b[1] !== 'on now' || !on++; }), same = { TS: 'TG', OR: 'OD', CT: 'CG' };
+    var on = 0, N = up(D.x).filter(function (x) { return x.b[1] !== 'on now' || !on++; }), same = { TS: 'TG', OR: 'OD', CT: 'CG', UT: 'UK', UA: 'UK' };
     D.x.forEach(function (x) { if (!near(x[2])) N.push({ i: x[0], n: x[1], b: [0, 'dates soon'] }); }); // only when too few dates are left
     // the third place goes to the nearest exam of the visitor's own state: the state they chose, or a guess that they can correct
     var SEL = document.getElementById('dxS');
