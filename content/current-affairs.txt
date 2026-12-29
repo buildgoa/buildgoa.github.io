@@ -4,7 +4,22 @@
 # Rules: each fact read on an official page or in at least two sources; it must still be true on the day it is asked.
 # Posts, rates and ranks change: give them a short last day. Never reuse an id, and never change what an id asks.
 # First set checked on 27 December 2026.
-# Nine more checked on 29 December 2026.
+# Twelve more checked on 29 December 2026.
+
+1223 @ 2026-12 @ 2027-12-31 @ The Tribune (ANI), 25 November 2026; India TV, 26 November 2026
+en: Which city will host the finals of the Thomas Cup and the Uber Cup of badminton in 2028? | New Delhi | Hyderabad | Jakarta | Kuala Lumpur | It hosted them before in 2014. India won the Thomas Cup, the men’s team title, in 2022.
+hi: 2028 में बैडमिंटन के थॉमस कप और उबर कप के फ़ाइनल किस शहर में होंगे? | नई दिल्ली | हैदराबाद | जकार्ता | कुआलालंपुर | यहाँ पहले 2014 में ये मुक़ाबले हुए थे। भारत ने पुरुष टीम का ख़िताब, थॉमस कप, 2022 में जीता।
+mr: 2028 मध्ये बॅडमिंटनच्या थॉमस कप आणि उबर कपच्या अंतिम फेऱ्या कोणत्या शहरात होतील? | नवी दिल्ली | हैदराबाद | जकार्ता | क्वालालंपूर | येथे याआधी 2014 मध्ये या स्पर्धा झाल्या होत्या. भारताने पुरुष संघाचे विजेतेपद, थॉमस कप, 2022 मध्ये जिंकले.
+
+1224 @ 2026-12 @ 2027-11-30 @ Assam Tribune, 27 December 2026; Telangana Today, 26 December 2026
+en: Who was chosen again in December 2026 as president of the Badminton Association of India? | Himanta Biswa Sarma | Pullela Gopichand | P. T. Usha | Prakash Padukone | It is his third term in a row. He is also the Chief Minister of Assam.
+hi: दिसंबर 2026 में भारतीय बैडमिंटन संघ के अध्यक्ष फिर से कौन चुने गए? | हिमंत बिस्वा सरमा | पुलेला गोपीचंद | पी. टी. उषा | प्रकाश पादुकोण | यह उनका लगातार तीसरा कार्यकाल है। वे असम के मुख्यमंत्री भी हैं।
+mr: डिसेंबर 2026 मध्ये भारतीय बॅडमिंटन संघटनेच्या अध्यक्षपदी पुन्हा कोण निवडून आले? | हिमंता बिस्वा सरमा | पुलेला गोपीचंद | पी. टी. उषा | प्रकाश पदुकोण | हा त्यांचा सलग तिसरा कार्यकाळ आहे. ते आसामचे मुख्यमंत्रीही आहेत.
+
+1225 @ 2026-12 @ 2027-12-20 @ Insights IAS, 28 December 2026; ReadingRoomz, 28 December 2026
+en: How many children received the Pradhan Mantri Rashtriya Bal Puraskar in December 2026? | 22 | 11 | 35 | 50 | The President gave the awards on Veer Bal Diwas, 26 December.
+hi: दिसंबर 2026 में कितने बच्चों को प्रधानमंत्री राष्ट्रीय बाल पुरस्कार मिला? | 22 | 11 | 35 | 50 | राष्ट्रपति ने वीर बाल दिवस, 26 दिसंबर को ये पुरस्कार दिए।
+mr: डिसेंबर 2026 मध्ये किती मुलांना प्रधानमंत्री राष्ट्रीय बाल पुरस्कार मिळाला? | 22 | 11 | 35 | 50 | राष्ट्रपतींनी वीर बाल दिवस, 26 डिसेंबरला हे पुरस्कार दिले.
 
 1214 @ 2026-12 @ 2027-12-31 @ Deccan Herald, 22 December 2026; Bar and Bench; SCC Online
 en: What is the full strength of the Supreme Court of India, raised by law in 2026 and reached in December? | 38 judges | 34 judges | 31 judges | 40 judges | The number counts the Chief Justice of India. It was 34 before. Two new judges took oath on 22 December 2026.
