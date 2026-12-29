@@ -1791,6 +1791,9 @@ body.askinview .vmfab{opacity:0;pointer-events:none;transform:translateY(12px)}.
  // the big entry points of the home page lead to Vina's page; the small box stays for help in the middle of a lesson or a test
  function toPage(o){o=o||{};if(o.mode){try{localStorage.setItem('vv2-vm-picked','1')}catch(e){}if(!busy&&curMode()!==o.mode){hist=[];newId();save()}mode=o.mode;try{localStorage.setItem('vv2-vm-mode',mode)}catch(e){}}
   if(o.text){try{sessionStorage.setItem('vv2-vm-pend',JSON.stringify({text:o.text,send:!!o.send}))}catch(e){}}location.href='/vina-ai/'}
+ // photo buttons of the home page: choose the photo here, then go to Vina's page with it
+ function camPage(m){const f=document.createElement('input');f.type='file';f.accept='image/*,application/pdf';f.onchange=async()=>{if(!f.files[0])return;photo=null;await addPhoto(f.files[0]);if(!photo)return;
+   try{sessionStorage.setItem('vv2-vm-photo',JSON.stringify(photo.pdf?photo:{full:photo.full,thumb:photo.thumb}))}catch(e){return openWith({mode:m})}toPage({mode:m})};f.click()}
  const OV=[['reader','rdTitle'],['gt','gtT'],['kp','kpT']];
  function context(){for(const [id,t] of OV){const e=document.getElementById(id);if(e&&!e.hidden){const ti=document.getElementById(t),where=(ti?ti.textContent:'').trim().slice(0,120);
    let tx=(e.innerText||'').replace(/\n{3,}/g,'\n\n').trim();tx=tx.replace(/^←\s*Back\s*/,'');if(where)tx=tx.replace(where,'').trim();return {where:where||id,text:tx.slice(0,3000)}}}
@@ -1852,7 +1855,7 @@ const grpNow=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{})
   // if the sign-in sheet is closed without signing in, go straight back to the same chat with the question kept
   let seen=false;const t0=Date.now(),w=setInterval(()=>{const a=document.getElementById('acct');if(!a){if(Date.now()-t0>20000)clearInterval(w);return}if(!a.hidden)seen=true;else if(seen){clearInterval(w);window.VV_SIGNIN_FOR='';if(!cloudMode){try{sessionStorage.removeItem('vv2-resume')}catch(e){}openWith({text:d})}}if(Date.now()-t0>600000)clearInterval(w)},300)}
  (async()=>{let r=null;try{r=JSON.parse(sessionStorage.getItem('vv2-resume')||'null')}catch(e){}if(!r||Date.now()-r.at>15*60e3)return;
-  try{await window.VV_CLOUD_READY}catch(e){}await new Promise(x=>setTimeout(x,700));if(!cloudMode)return;
+  try{await window.VV_CLOUD_READY}catch(e){}await new Promise(x=>setTimeout(x,700));if(!cloudMode)return;if(!VP&&!inLesson()){location.href='/vina-ai/';return}
   try{sessionStorage.removeItem('vv2-resume')}catch(e){}hist=hist.filter(m=>!(m.role==='user'&&m===hist[hist.length-1]&&m.content===r.d));openWith({text:r.d||''})})();
  function wall(why){inn.innerHTML=head()+`<div class="vmw"><p style="font-size:42px;margin:0">🪔</p>${why==='guest'?`<h3>Enjoying ${esc(NM)}?</h3><p>You have used today’s free guest questions. Sign in free (it takes a few seconds with Google) for 10 answers a day, 5 best answers a month, and to keep your chats.</p><button type="button" id="vmIn2">Sign in free</button></div>`:`<h3>Sign in to ask ${esc(NM)}</h3><p>${esc(NM)} is the Vidyavana AI. It explains things in simple words. It helps with school homework in every subject, even from a photo, and answers everyday questions for the whole family, from writing a letter to explaining the Gita. It is free for signed-in families, with a parent's permission.</p><button type="button" id="vmIn2">Sign in free</button></div>`}`;
   inn.querySelector('#vmX').onclick=close;inn.querySelector('#vmIn2').onclick=()=>signIn()}
@@ -2200,7 +2203,8 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
   if(!cloudMode&&localStorage.getItem('vv-auth')&&window.VV_CLOUD_READY){inn.innerHTML=head()+'<div class="vmw"><p>Connecting…</p></div>';inn.querySelector('#vmX').onclick=close;try{await window.VV_CLOUD_READY}catch(e){}await new Promise(r=>setTimeout(r,300))}
   if(sh.hidden)return;
   chat();if(VP){sideDraw();sideLoad()}if(cloudMode&&!PL)await Promise.race([plusLoad(),new Promise(z=>setTimeout(z,2500))]);else plusLoad();pendGo()}
- function pendGo(){let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
+ function pendGo(){try{const p=JSON.parse(sessionStorage.getItem('vv2-vm-photo')||'null');sessionStorage.removeItem('vv2-vm-photo');if(p){photo=p.pdf?p:{data:p.full.split(',')[1],thumb:p.thumb,full:p.full};drawPhoto()}}catch(e){}
+  let pend=null;try{pend=JSON.parse(sessionStorage.getItem('vv2-vm-pend'))}catch(e){}try{sessionStorage.removeItem('vv2-vm-pend')}catch(e){}
   if(pend&&pend.text){if(pend.text==='📷'){inn.querySelector('#vmCam').click()}else if(pend.send&&!busy)ask(pend.text);else{const q=inn.querySelector('#vmQ');q.value=pend.text;q.dispatchEvent(new Event('input'))}}}
  const MTAG={learn:'📚 Student mode',teach:'🧑‍🏫 Teacher mode',ask:'💬 General mode'};
  // first time: let each person choose how they want to use Vina (changeable any time from the switch at the top)
@@ -2246,15 +2250,16 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
  if('IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.body.classList.toggle('askinview',seen.size>0)});document.querySelectorAll('.heroask,.doors').forEach(f=>io.observe(f))}
  document.querySelectorAll('[data-vidya-only]').forEach(e=>e.hidden=false);
  document.querySelectorAll('[data-vidya-open]').forEach(b=>b.addEventListener('click',()=>toPage()));
- document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>(b.dataset.vq==='📷'?openWith:toPage)({text:b.dataset.vq,mode:b.dataset.vm,send:b.dataset.vq!=='📷'})));
+ document.querySelectorAll('[data-vq]').forEach(b=>b.addEventListener('click',()=>b.dataset.vq==='📷'?camPage(b.dataset.vm):toPage({text:b.dataset.vq,mode:b.dataset.vm,send:true})));
  document.querySelectorAll('[data-vo]').forEach(b=>b.addEventListener('click',()=>toPage({mode:b.dataset.vo})));
  document.querySelectorAll('[data-vidya-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const q=f.querySelector('input'),t=q.value.trim();q.value='';toPage({text:t,send:!!t})}));
- document.querySelectorAll('[data-vidya-cam]').forEach(b=>b.addEventListener('click',()=>openWith({text:'📷'})));
+ document.querySelectorAll('[data-vidya-cam]').forEach(b=>b.addEventListener('click',()=>camPage()));
  const hashOpen=()=>{if(location.hash==='#vidya'||location.hash==='#vina'){if(!VP){location.replace('/vina-ai/');return}history.replaceState(null,'',location.pathname+location.search)}};addEventListener('hashchange',hashOpen);if(VP){sh.querySelector('#vxVeil').onclick=()=>sideOpen(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')sideOpen(false)});sideDraw();open()}else setTimeout(hashOpen,600);
  // phones: keep the chat exactly the visible height, so the keyboard never hides the typing box
  if(window.visualViewport){const fit=()=>{if(sh.hidden||innerWidth>599){inn.style.height='';return}const v=visualViewport;inn.style.height=Math.round(v.height)+'px';sh.style.top=Math.round(v.offsetTop)+'px';sh.style.bottom='auto';sh.style.height=Math.round(v.height)+'px';const L=inn.querySelector('#vmL');if(L&&document.activeElement&&document.activeElement.id==='vmQ')L.scrollTop=L.scrollHeight};
   visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);new MutationObserver(fit).observe(sh,{attributes:true,attributeFilter:['hidden']})}
- fab.onclick=open;
+ // the floating button leads to Vina's own page too. Only in the middle of an open lesson or test does the small box open, so nobody loses their place
+ fab.onclick=()=>inLesson()?open():toPage();
  // keep the button clear of the phone toolbar except inside the full-screen readers
  const sync=()=>document.body.classList.toggle('rdopen',OV.some(([id])=>{const e=document.getElementById(id);return e&&!e.hidden}));
  new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});sync();
@@ -2265,7 +2270,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=134;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=135;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
