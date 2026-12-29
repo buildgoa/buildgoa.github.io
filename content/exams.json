@@ -12,7 +12,8 @@
   "defence": "Defence and police",
   "ssc": "SSC",
   "teach": "Teaching",
-  "state": "State exams"
+  "state": "State exams",
+  "school": "School entrance (Classes 6, 9 and 11)"
  },
  "exams": [
   {
@@ -3679,6 +3680,740 @@
     "KPSC Kerala",
     "Kerala LDC and LGS"
    ]
+  },
+  {
+   "id": "aissee",
+   "n": "AISSEE 2027 (Sainik School entrance)",
+   "by": "National Testing Agency, for the Sainik Schools Society",
+   "cat": "school",
+   "for": "Boys and girls who want to join Class 6 or Class 9 in a Sainik School or a New Sainik School.",
+   "url": "https://exams.nta.nic.in/sainik-school-society/",
+   "src": "news sites quoting the NTA notice, and NTA’s exam calendar",
+   "ev": [
+    {
+     "k": "admit",
+     "t": "Admit card",
+     "d": "2027-01-25"
+    },
+    {
+     "k": "exam",
+     "t": "Written exam, 2 pm",
+     "d": "2027-01-31"
+    }
+   ],
+   "note": "The city slip is due on 11 January. Forms have closed. The paper is on a printed answer sheet.",
+   "pat": {
+    "h": "Class 6 paper",
+    "r": [
+     [
+      "Mathematics",
+      50,
+      150
+     ],
+     [
+      "Intelligence",
+      25,
+      50
+     ],
+     [
+      "Language",
+      25,
+      50
+     ],
+     [
+      "General Knowledge",
+      25,
+      50
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false,
+    "x": "The Class 9 paper has 150 questions for 400 marks in 3 hours: Mathematics, Intelligence, English, General Science and Social Science."
+   },
+   "aka": [
+    "Sainik School Class 6",
+    "Sainik School Class 9",
+    "Military school entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "jnvst",
+   "n": "JNVST 2027 (Navodaya Vidyalaya, Classes 9 and 11)",
+   "by": "Navodaya Vidyalaya Samiti",
+   "cat": "school",
+   "for": "Students who want one of the empty seats in Class 9 or Class 11 of a Jawahar Navodaya Vidyalaya. Study and hostel are free or nearly free.",
+   "url": "https://navodaya.gov.in/",
+   "src": "exam sites that read navodaya.gov.in",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Class 9 and Class 11 selection test",
+     "d": "2027-04-10"
+    },
+    {
+     "k": "result",
+     "t": "Class 6 result (test was on 28 November 2026)",
+     "m": "2027-03"
+    }
+   ],
+   "note": "Forms for 2027 have closed. The form for Class 6 usually opens in June or July, so children now in Class 5 can start preparing.",
+   "pat": {
+    "h": "Class 9 paper",
+    "r": [
+     [
+      "Mathematics",
+      35,
+      35
+     ],
+     [
+      "General Science",
+      35,
+      35
+     ],
+     [
+      "English",
+      15,
+      15
+     ],
+     [
+      "Hindi",
+      15,
+      15
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false,
+    "x": "Class 11 has 20 questions each of Mental Ability, English, Science, Social Science and Mathematics. Class 6 has 80 questions in 2 hours."
+   },
+   "aka": [
+    "Navodaya entrance",
+    "JNV"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "ca-foundation",
+   "n": "CA Foundation, January 2027",
+   "by": "Institute of Chartered Accountants of India (ICAI)",
+   "cat": "entrance",
+   "for": "Class 12 pass students who want to become a chartered accountant.",
+   "url": "https://www.icai.org/",
+   "src": "news sites quoting the ICAI announcement of 23 September 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Four papers, from 2 pm",
+     "ds": [
+      "2027-01-03",
+      "2027-01-05",
+      "2027-01-07",
+      "2027-01-09"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "May 2027 exam form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Paper 1 is Accounting, Paper 2 Business Laws, Paper 3 Quantitative Aptitude and Paper 4 Business Economics. Papers 1 and 2 are written answers. The exam is held in January, May and September.",
+   "pat": {
+    "h": "The two objective papers",
+    "r": [
+     [
+      "Paper 3: Quantitative Aptitude",
+      100,
+      100
+     ],
+     [
+      "Paper 4: Business Economics",
+      100,
+      100
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "0.25 mark for a wrong answer in Papers 3 and 4",
+    "ok": false
+   },
+   "aka": [
+    "Chartered accountant entrance",
+    "CA exam"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "cseet",
+   "n": "CSEET, February 2027 (Company Secretary)",
+   "by": "Institute of Company Secretaries of India (ICSI)",
+   "cat": "entrance",
+   "for": "Class 12 pass students who want to become a company secretary.",
+   "url": "https://www.icsi.edu/",
+   "src": "news and coaching sites quoting the ICSI timetable",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Four papers, from 2 pm",
+     "ds": [
+      "2027-02-01",
+      "2027-02-02",
+      "2027-02-03",
+      "2027-02-04"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Next session after February",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The exam has a new shape since June 2026: four papers of 100 marks each, written offline on four days. Older guides that speak of one online paper are out of date.",
+   "aka": [
+    "CS entrance",
+    "Company secretary exam"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mah-llb-cet",
+   "n": "MAH LLB CET 2027 (5-year and 3-year law)",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "entrance",
+   "st": "Maharashtra",
+   "for": "Class 12 pass students for the 5-year law course, and graduates for the 3-year course, in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "news sites quoting the CET Cell calendar of November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "5-year LLB, first attempt",
+     "ds": [
+      "2027-03-28",
+      "2027-03-29"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "3-year LLB",
+     "ds": [
+      "2027-05-04",
+      "2027-05-05"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "5-year LLB, second attempt",
+     "d": "2027-05-24"
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The 5-year course has two attempts in 2027. The 3-year course has only one.",
+   "pat": {
+    "h": "5-year LLB paper (last exam)",
+    "r": [
+     [
+      "Legal Aptitude and Legal Reasoning",
+      32,
+      32
+     ],
+     [
+      "General Knowledge with Current Affairs",
+      24,
+      24
+     ],
+     [
+      "Logical and Analytical Reasoning",
+      32,
+      32
+     ],
+     [
+      "English",
+      24,
+      24
+     ],
+     [
+      "Basic Mathematics",
+      8,
+      8
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "MH CET Law",
+    "Maharashtra law entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mah-bba-cet",
+   "n": "MAH BBA, BCA, BMS and BHMCT CET 2027",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "entrance",
+   "st": "Maharashtra",
+   "for": "Class 12 pass students for BBA, BCA, BMS, BBM and hotel management degree courses in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "news sites quoting the CET Cell calendar of November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "First attempt",
+     "ds": [
+      "2027-04-28",
+      "2027-04-29",
+      "2027-04-30"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Second attempt",
+     "ds": [
+      "2027-05-27",
+      "2027-05-28"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "pat": {
+    "h": "BBA, BCA, BMS and BBM paper (last exam)",
+    "r": [
+     [
+      "English",
+      40,
+      40
+     ],
+     [
+      "Reasoning",
+      30,
+      30
+     ],
+     [
+      "General Knowledge and Awareness",
+      15,
+      15
+     ],
+     [
+      "Computer Basics",
+      15,
+      15
+     ]
+    ],
+    "t": "1 hour 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "BCA CET",
+    "BMS CET",
+    "MAH BBA BCA CET"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mah-mca-cet",
+   "n": "MAH MCA CET 2027",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "mba",
+   "st": "Maharashtra",
+   "for": "Graduates who had maths in Class 12 or in their degree, for MCA courses in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "news sites quoting the CET Cell calendar of November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Exam",
+     "d": "2027-03-27"
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The paper has maths and statistics, reasoning, English and computer questions. Read the marks and negative marking in the official brochure.",
+   "aka": [
+    "MCA entrance Maharashtra"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "mah-bed-cet",
+   "n": "MAH B.Ed CET 2027",
+   "by": "State CET Cell, Maharashtra",
+   "cat": "entrance",
+   "st": "Maharashtra",
+   "for": "Graduates who want to join a two-year B.Ed course in Maharashtra.",
+   "url": "https://cetcell.mahacet.org/",
+   "src": "news sites quoting the CET Cell calendar of November 2026 (dates are tentative)",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "B.Ed and B.Ed ELCT",
+     "ds": [
+      "2027-06-08",
+      "2027-06-09",
+      "2027-06-10"
+     ]
+    },
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Those who want to teach in English also write the ELCT, a short English test.",
+   "pat": {
+    "h": "B.Ed paper (last exam)",
+    "r": [
+     [
+      "Mental Ability",
+      40,
+      40
+     ],
+     [
+      "General Knowledge",
+      30,
+      30
+     ],
+     [
+      "Teacher Aptitude",
+      30,
+      30
+     ]
+    ],
+    "t": "1 hour 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "B.Ed entrance Maharashtra"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "nchm-jee",
+   "n": "NCHM JEE 2027 (hotel management)",
+   "by": "National Testing Agency, for NCHMCT",
+   "cat": "entrance",
+   "for": "Class 12 pass students, for the B.Sc. in Hospitality and Hotel Administration at the Institutes of Hotel Management.",
+   "url": "https://exams.nta.nic.in/nchm-jee/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Application form",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Exam",
+     "m": "2027-04"
+    }
+   ],
+   "note": "NTA’s calendar runs only to March 2027, so April is a guess from last year. The paper changed in 2026: read the pattern in the new bulletin.",
+   "aka": [
+    "Hotel management entrance",
+    "IHM entrance",
+    "NCHMCT JEE"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "srmjeee",
+   "n": "SRMJEEE 2027 (SRM B.Tech)",
+   "by": "SRM Institute of Science and Technology",
+   "cat": "engg",
+   "for": "Class 12 science students, for B.Tech at the SRM campuses.",
+   "url": "https://www.srmist.edu.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "apply",
+     "t": "Last date to apply (first phase)",
+     "d": "2027-04-02"
+    },
+    {
+     "k": "exam",
+     "t": "First phase begins",
+     "d": "2027-04-17"
+    }
+   ],
+   "note": "SRM holds the test in phases. We could not open its website, so check the dates there before you plan.",
+   "pat": {
+    "h": "Paper (last exam)",
+    "r": [
+     [
+      "Mathematics or Biology",
+      40,
+      40
+     ],
+     [
+      "Physics",
+      35,
+      35
+     ],
+     [
+      "Chemistry",
+      35,
+      35
+     ],
+     [
+      "Aptitude",
+      10,
+      10
+     ],
+     [
+      "English",
+      5,
+      5
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "SRM entrance"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "rrb-je",
+   "n": "RRB Junior Engineer (CEN 04/2026)",
+   "by": "Railway Recruitment Boards",
+   "cat": "rail",
+   "for": "Diploma and degree engineers who applied for Junior Engineer, Depot Material Superintendent and Chemical and Metallurgical Assistant posts.",
+   "url": "https://rrb.indianrailways.gov.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "CBT-1 result",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "CBT-2",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "CBT-1 is reported to have been held on 27 and 28 October 2026.",
+   "pat": {
+    "h": "CBT-2 paper",
+    "r": [
+     [
+      "Technical Abilities (your branch)",
+      100,
+      100
+     ],
+     [
+      "General Awareness",
+      15,
+      15
+     ],
+     [
+      "Physics and Chemistry",
+      15,
+      15
+     ],
+     [
+      "Basics of Computers",
+      10,
+      10
+     ],
+     [
+      "Environment and Pollution Control",
+      10,
+      10
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "Railway JE exam"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "rrb-technician",
+   "n": "RRB Technician (Grade 1 and Grade 3)",
+   "by": "Railway Recruitment Boards",
+   "cat": "rail",
+   "for": "Class 10 pass candidates with ITI for Grade 3, and science graduates or diploma holders for Grade 1 Signal.",
+   "url": "https://rrb.indianrailways.gov.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of the October 2026 exam",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "Next notification",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The last exam is reported to have been held from 6 to 9 October 2026.",
+   "pat": {
+    "h": "Grade 3 paper",
+    "r": [
+     [
+      "General Science",
+      40,
+      40
+     ],
+     [
+      "Mathematics",
+      25,
+      25
+     ],
+     [
+      "General Intelligence and Reasoning",
+      25,
+      25
+     ],
+     [
+      "General Awareness",
+      10,
+      10
+     ]
+    ],
+    "t": "1 hour 30 minutes",
+    "neg": "⅓ mark for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "Railway technician exam"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "agniveer-army",
+   "n": "Agniveer Army (online exam)",
+   "by": "Indian Army",
+   "cat": "defence",
+   "for": "Young men and women who want to join the Army for four years under the Agnipath scheme. Each post has its own age and class rules.",
+   "url": "https://joinindianarmy.nic.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Registration for recruiting year 2028",
+     "m": "2027-02"
+    },
+    {
+     "k": "exam",
+     "t": "Online Common Entrance Exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "For recruiting year 2027, registration ran from 13 February to 10 April 2026, and the exam was from 1 to 16 June 2026. February is our guess for the next one. After the exam come a run, physical tests and a medical check.",
+   "aka": [
+    "Army GD",
+    "Agnipath",
+    "Agniveer CEE"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
+  },
+  {
+   "id": "upsssc-pet",
+   "n": "UPSSSC PET (Uttar Pradesh)",
+   "by": "Uttar Pradesh Subordinate Services Selection Commission",
+   "cat": "state",
+   "st": "Uttar Pradesh",
+   "for": "Class 10 pass and above. The PET score is needed to apply for most Group C posts in Uttar Pradesh, such as Lekhpal, VDO and Junior Assistant.",
+   "url": "https://upsssc.gov.in/",
+   "src": "news and coaching sites, December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Next PET notification",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "exam",
+     "t": "Main exams for Junior Engineer posts (PET 2025 score)",
+     "ds": [
+      "2027-01-10",
+      "2027-01-17",
+      "2027-01-31"
+     ]
+    }
+   ],
+   "note": "The Commission’s calendar of 1 December 2026 covers January to March 2027 and does not list a new PET. It says its dates can change.",
+   "pat": {
+    "h": "PET paper (last exam)",
+    "r": [
+     [
+      "General awareness and current affairs",
+      20,
+      20
+     ],
+     [
+      "History, geography, economy, polity and science",
+      30,
+      30
+     ],
+     [
+      "Maths and reasoning",
+      10,
+      10
+     ],
+     [
+      "Hindi and English",
+      10,
+      10
+     ],
+     [
+      "Unseen Hindi passages",
+      10,
+      10
+     ],
+     [
+      "Graphs and tables",
+      20,
+      20
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false
+   },
+   "aka": [
+    "UP PET",
+    "UP Lekhpal",
+    "UP VDO"
+   ],
+   "v": false,
+   "ck": "2026-12-29"
   }
  ]
 }
