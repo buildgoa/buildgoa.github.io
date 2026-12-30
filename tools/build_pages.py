@@ -360,6 +360,11 @@ def frow(x):
     diff = '; '.join(f'{c}: {dfmt(d, False)}' for c, d in x['differs'])
     return (f'<tr><td><b>{dfmt(x["date"], False)}</b></td><td>{E(x["tithi"])}, {E(x["masa"])}</td>'
             f'<td>{E(tfmt(sp["start"]) + " to " + tfmt(sp["end"])) if sp else (E("Sun enters Makara: " + tfmt(x["sankranti"])) if x.get("sankranti") else "")}</td><td>{E(diff) if diff else "Same across India"}</td></tr>')
+# Festival videos, by festival slug: (YouTube ID, title)
+FEST_VIDS = {
+ 'makar-sankranti': ('GG4s_MLFEeA', 'Makar Sankranti & Haldi-Kumkum · The Festival of the Sun and Sweet Words'),
+}
+
 upcoming = sorted(((k, v) for k, v in FD.items() if v['dates']), key=lambda kv: kv[1]['dates'][0]['date'])
 for i, (k, v) in enumerate(upcoming):
     t, nx = FT[k], v['dates'][0]
@@ -371,6 +376,10 @@ for i, (k, v) in enumerate(upcoming):
             f'{t["t"]} follows the Sun: it is kept on the day the Sun enters Makara (sidereal Capricorn). When that happens after sunset, as it often does, the festival moves to the next day.' if v['moment'] == 'sun' else
             f'{t["t"]} falls on {v["tithi"]} of {v["masa"]} (the lunar month named the amanta way, as in Goa, Maharashtra, Gujarat and the south). It is kept on {RULE[v["moment"]]}.')
     any_diff = any(x['differs'] for x in v['dates'])
+    fvid = ''
+    if k in FEST_VIDS:
+        ft = E(FEST_VIDS[k][1])
+        fvid = '<h2>Watch: ' + ft + '</h2><div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + FEST_VIDS[k][0] + '" title="' + ft + '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' + '\n'
     prevk, nextk = upcoming[i - 1][0], upcoming[(i + 1) % len(upcoming)][0]
     body = f"""<article class="lesson">
 <p class="eyebrow">{'Solar festival · ' + E(nx['masa']) if v['moment'] == 'sun' else 'Festival · ' + E(v['masa'])}</p>
@@ -381,7 +390,7 @@ for i, (k, v) in enumerate(upcoming):
 <div class="rmb"><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ WhatsApp greeting</button><div id="remind" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{nx['date']}"></div></div>
 {"<p>" + E('Date by city: ' + '; '.join(f'{c}: {dfmt(d, False)}' for c, d in nx['differs'])) + ". Other cities follow Panaji's date.</p>" if nx['differs'] else "<p>The date is the same in Delhi, Mumbai, Kolkata, Chennai, Bengaluru and Panaji.</p>"}</div>
 <h2>What is {E(t['t'])}?</h2><p>{E(t['what'])}</p>
-<h2>How it is celebrated</h2><p>{E(t['how'])}</p>
+{fvid}<h2>How it is celebrated</h2><p>{E(t['how'])}</p>
 {f"<h2>In Goa</h2><p>{E(t['goa'])}</p>" if t['goa'] else ""}
 <h2>{E(t['t'])} dates up to 2029</h2>
 <div class="tw"><table><thead><tr><th>Date</th><th>Tithi and month</th><th>Tithi runs (IST)</th><th>Other cities</th></tr></thead><tbody>{''.join(frow(x) for x in v['dates'])}</tbody></table></div>
