@@ -227,7 +227,8 @@ def part(sid, p):
     return json.load(open(f, encoding='utf-8')) if os.path.exists(f) else None
 
 rows = ''
-for sid, s in S.items():
+NEW5 = ('chitrakala', 'rasashastra', 'vrikshayurveda', 'pakashastra', 'nauka') # newest first, the same order as the cards (CARDS in app.js)
+for sid, s in sorted(S.items(), key=lambda z: NEW5.index(z[0]) if z[0] in NEW5 else 9):
     rows += f'<li><a href="{sid}/"><b>{E(s["n"])}</b> <span class="dv" lang="sa">{E(s["d"])}</span><br>{E(s["p"])}</a></li>'
 page('subjects/', 'Twenty subjects of Indian knowledge: free lessons for all ages | Vidyavana',
      'Free illustrated lessons in 20 traditional Indian subjects, from Vedas, Sanskrit, Yoga and Ayurveda to painting, early chemistry, plant science, cooking and seafaring.',

@@ -1492,8 +1492,10 @@ const lvId=(s,p)=>(LESSON_VIDS[s]||[])[p-1]||'';
 const lvCount=s=>rng(NP(s)).filter(p=>lvId(s,p)).length;
 function lvHTML(sid,p,t){const v=lvId(sid,p);if(!v)return '';return `<section id="r-video" class="rsec"><h3>Watch the lesson</h3><div class="lvbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v}?rel=0&modestbranding=1" title="${esc((t||S[sid].n)+' · video lesson')}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="note lvn">Free for everyone · <a href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener">Open on YouTube</a></p></section>`}
 const chName=k=>{const s=subOf(k),p=partOf(k);return S[s]?(S[s].n+(p>1?' · Part '+p:'')):k};
+// the subject cards, and "Next subject": the five newest subjects come first (their videos are the quickest), then the rest in the old order. ORDER itself is left alone, because results and saved paths use it.
+const CARDS=['chitrakala','rasashastra','vrikshayurveda','pakashastra','nauka'];CARDS.push(...ORDER.filter(k=>!CARDS.includes(k)));
 function drawSubs(){
- document.getElementById('subGrid').innerHTML=ORDER.map(k=>{const s=S[k],n=partsDone(k);
+ document.getElementById('subGrid').innerHTML=CARDS.map(k=>{const s=S[k],n=partsDone(k);
   const lab=n>=NP(k)?'Course complete ✓':n?`Part ${n+1} of ${NP(k)} →`:'Start reading →';
   const v=lvId(k,1),vc=lvCount(k);return `<button class="sub" data-learn="${k}" style="--kc:${K[s.k].c}"><span class="stop"><span class="slock">${subMed(k)}<span class="dv sdv">${s.d}</span></span>${v?`<span class="svid" data-vid="${k}" title="Watch the ${esc(s.n)} ${vc===1?'Part 1 video lesson':'video lessons'}"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/${v}/mqdefault.jpg" alt=""><i class="svp" aria-hidden="true"></i><em aria-hidden="true">▶ ${vc===1?'1 video':vc+' videos'}</em></span>`:`<span class="svid soon" aria-hidden="true"><em>▶ Videos coming soon</em></span>`}</span><b>${s.n}</b>${v?`<span class="vh"> · ${vc===1?'1 video lesson (Part 1)':vc+' video lessons'}</span>`:''}<p>${s.p}</p><span class="pbar" aria-hidden="true">${rng(NP(k)).map(p=>`<i class="${prog.read[keyOf(k,p)]?'on':''}"></i>`).join('')}</span><span class="sfoot${n?'':' new'}"><span class="kt"><i style="background:${K[s.k].c}"></i>${K[s.k].n}</span><span class="rs${n===PARTS?' done':''}">${lab}</span></span></button>`}).join('');
 }
@@ -1538,7 +1540,7 @@ function closeReader(){if(rd.hidden)return;const wasPj=rdId==='pj',wasM=rdId==='
 document.getElementById('rdClose').onclick=closeReader;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!rd.hidden)closeReader()});
 function renderReader(d){
- const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k],i=ORDER.indexOf(sid),nxs=ORDER[(i+1)%ORDER.length],r=prog.read[d.id];
+ const sid=subOf(d.id),p=partOf(d.id),s=S[sid],k=K[s.k],i=CARDS.indexOf(sid),nxs=CARDS[(i+1)%CARDS.length],r=prog.read[d.id];
  const words=[...d.intro,...d.ideas.map(x=>x.b),d.example.b,d.try.b].join(' ').split(/\s+/).length,mins=Math.max(3,Math.round(words/170)+1);
  const secs=(lvId(sid,p)?[['r-video','Video']]:[]).concat([['r-intro','Introduction']]).concat(p===1||d.anim?[['r-see','See it']]:[]).concat([['r-ideas','Key ideas'],['r-ex','Example'],['r-try','Try it'],['r-quiz','Quiz']]).concat(d.deeper?[['r-more','Go deeper']]:[]);
  const nextBtn=p<NP(sid)?`<button id="rdNext" ${r?'':'disabled'}>${r?`Next: Part ${p+1} →`:`Finish the quiz to unlock Part ${p+1}`}</button>`:`<button id="rdNext">Next subject: ${S[nxs].n} →</button>`;
@@ -2318,7 +2320,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=140;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=141;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};
