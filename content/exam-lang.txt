@@ -6096,13 +6096,13 @@ Screening test: full mock
 100 प्रश्न, 2 घंटे, विकल्प E
 100 प्रश्न, 2 तास, पर्याय E
 
-Paper 2, Jharkhand: short mock
-पेपर 2, झारखंड: छोटा मॉक
-पेपर 2, झारखंड: छोटी मॉक
+Paper 2, Jharkhand: mock test
+पेपर 2, झारखंड: मॉक टेस्ट
+पेपर 2, झारखंड: मॉक टेस्ट
 
-40 questions, 48 minutes
-40 प्रश्न, 48 मिनट
-40 प्रश्न, 48 मिनिटे
+80 questions, 96 minutes
+80 प्रश्न, 96 मिनट
+80 प्रश्न, 96 मिनिटे
 
 General Studies paper: full mock
 सामान्य अध्ययन पेपर: पूरा मॉक

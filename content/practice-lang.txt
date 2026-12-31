@@ -2917,18 +2917,18 @@ m JPSC पूर्व परीक्षा पेपर 1 पॅटर्न
 = Most reports on the paper of April 2026 say that no marks were cut. One or two say ⅓, so read the JPSC notice. The number of questions in each subject is our own split.
 h अप्रैल 2026 के पेपर की ज़्यादातर ख़बरों में कोई अंक न कटने की बात है। एक-दो में ⅓ लिखा है, इसलिए JPSC का नोटिस पढ़ें। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
 m एप्रिल 2026 च्या पेपरच्या बहुतेक बातम्यांत गुण कापले नाहीत असे आहे. एक-दोन ठिकाणी ⅓ लिहिले आहे, म्हणून JPSC ची सूचना वाचा. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
-= JPSC Paper 2: short Jharkhand mock
-h JPSC पेपर 2: झारखंड का छोटा मॉक
-m JPSC पेपर 2: झारखंडची छोटी मॉक
-= The real Paper 2 has 100 questions, all on Jharkhand, in 2 hours. This is a short one with the 40 questions that we have so far.
-h असली पेपर 2 में 2 घंटे में 100 प्रश्न होते हैं, सब झारखंड पर। यह छोटा है, उन 40 प्रश्नों के साथ जो अभी हमारे पास हैं।
-m खऱ्या पेपर 2 मध्ये 2 तासांत 100 प्रश्न असतात, सर्व झारखंडवर. ही छोटी आहे, सध्या आमच्याकडे असलेल्या 40 प्रश्नांची.
+= JPSC Paper 2: Jharkhand mock
+h JPSC पेपर 2: झारखंड मॉक
+m JPSC पेपर 2: झारखंड मॉक
+= The real Paper 2 has 100 questions, all on Jharkhand, in 2 hours. This one has the 80 that we have so far, so 96 minutes is the right time.
+h असली पेपर 2 में 2 घंटे में 100 प्रश्न होते हैं, सब झारखंड पर। इसमें वे 80 हैं जो अभी हमारे पास हैं, इसलिए 96 मिनट सही समय है।
+m खऱ्या पेपर 2 मध्ये 2 तासांत 100 प्रश्न असतात, सर्व झारखंडवर. हिच्यात सध्या आमच्याकडे असलेले 80 आहेत, म्हणून 96 मिनिटे ही योग्य वेळ आहे.
 = CGPSC prelims Paper 1 pattern
 h CGPSC प्रारंभिक पेपर 1 पैटर्न
 m CGPSC पूर्व परीक्षा पेपर 1 पॅटर्न
-= In the real paper about half of the questions are on Chhattisgarh. Here it is 40, all that we have so far. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet.
-h असली पेपर में लगभग आधे प्रश्न छत्तीसगढ़ पर होते हैं। यहाँ 40 हैं, अभी हमारे पास इतने ही हैं। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
-m खऱ्या पेपरमध्ये जवळपास निम्मे प्रश्न छत्तीसगडवर असतात. इथे 40 आहेत, सध्या आमच्याकडे तेवढेच आहेत. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= In the real paper about half of the questions are on Chhattisgarh, as here. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet.
+h असली पेपर में लगभग आधे प्रश्न छत्तीसगढ़ पर होते हैं, जैसे यहाँ। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या पेपरमध्ये जवळपास निम्मे प्रश्न छत्तीसगडवर असतात, जसे इथे आहेत. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
 = APSC CCE prelims Paper 1 pattern
 h APSC CCE प्रारंभिक पेपर 1 पैटर्न
 m APSC CCE पूर्व परीक्षा पेपर 1 पॅटर्न

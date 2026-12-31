@@ -3640,3 +3640,83 @@ banking | A customer’s complaint against a bank is not settled by the bank. Wh
 banking | The New Development Bank, started by the BRICS countries, has its head office in | Shanghai | Manila | Washington | Geneva | India proposed the bank at the BRICS summit of 2012 in New Delhi.
 banking | What does the Financial Action Task Force (FATF), formed in 1989, work against? | Money laundering | Air pollution | Child labour | Bank strikes | Money laundering means making money from crime look honest. Its office is in Paris.
 banking | How does an investor earn on a treasury bill, which pays no interest? | It is bought below its face value | It is bought above its face value | It gives a yearly bonus | It gives free shares | On the last day the full face value is paid. The difference is the gain.
+jharkhand | In which year did the Santhal rebellion begin? | 1855 | 1757 | 1831 | 1900 | It began on 30 June and was put down by January 1856.
+jharkhand | Which brothers were the main leaders of the Santhal rebellion? | Sidhu and Kanhu | Nilambar and Pitambar | Budhu and Jatra | Tilka and Telanga | Their brothers Chand and Bhairav were with them. A university at Dumka has their name.
+jharkhand | Damin-i-koh, set apart by the British in 1832 for the Santhals to settle, lay around which hills? | Rajmahal Hills | Dalma Hills | Parasnath Hill | Netarhat Hills | It covered parts of today’s Sahibganj, Pakur and Godda districts.
+jharkhand | Who began the Tana Bhagat movement in 1914? | Jatra Bhagat | Sidhu Murmu | Lako Bodra | Tilka Majhi | He was born in 1888 in what is now Gumla district.
+jharkhand | Which leader formed 13 “jury panchayats” in the villages around Gumla and Simdega against British rule? | Telanga Kharia | Jaipal Singh Munda | Medini Ray | Albert Ekka | He organised the people in the 1850s. He died in 1880.
+jharkhand | What is the name of the faith that Birsa Munda started? | Birsait | Sarna | Tana | Satnami | His followers called him “Dharti Aba”, father of the earth.
+jharkhand | Birsa Munda died on 9 June of which year, at the age of only 24? | 1900 | 1857 | 1885 | 1914 | He was born on 15 November 1875.
+jharkhand | After independence, the Adivasi Mahasabha of Jaipal Singh Munda became which party? | Jharkhand Party | Congress Party | Swatantra Party | Praja Socialist Party | The new party also took in people who were not from the tribes.
+jharkhand | On which date in 1948 were many Adivasis killed in the police firing at Kharsawan? | 1 January | 26 January | 15 August | 15 November | Kharsawan was a small state that had just been joined to Orissa.
+jharkhand | Who was the president of the Congress session held at Ramgarh in 1940? | Maulana Abul Kalam Azad | Subhas Chandra Bose | Jawaharlal Nehru | Rajendra Prasad | It was the 53rd session, held in March 1940.
+jharkhand | Which town of today’s Jharkhand did Raja Man Singh make the capital of Mughal Bengal? | Rajmahal | Ranchi | Dumka | Hazaribagh | He chose it in 1595–96 because it stands on the Ganga near an important pass.
+jharkhand | Raja Man Singh gave Rajmahal which new name, in honour of the emperor? | Akbarnagar | Shahjahanabad | Jahangirnagar | Fatehpur | He also built a palace, a garden and a mosque there.
+jharkhand | Raja Medini Ray, who built the new fort of Palamu, belonged to which ruling family? | Chero | Nagvanshi | Kalachuri | Chandel | Under him, in the 17th century, the kingdom reached its greatest size.
+jharkhand | Medininagar, on the Koel river, is the headquarters of which district? | Palamu | Latehar | Garhwa | Chatra | The town was earlier called Daltonganj.
+jharkhand | How many districts does Jharkhand have? | 24 | 18 | 28 | 33 | There were 18 when the state was formed in 2000.
+jharkhand | How many members are elected to the Jharkhand Legislative Assembly? | 81 | 60 | 90 | 243 | The last election to it was held in November 2024.
+jharkhand | Before November 2000, the area of Jharkhand was under which High Court? | Patna High Court | Calcutta High Court | Orissa High Court | Allahabad High Court | The Jharkhand High Court at Ranchi began on 15 November 2000.
+jharkhand | Which is the only tiger reserve of Jharkhand? | Palamau | Dalma | Hazaribagh | Udhwa | It was one of the first nine tiger reserves of India, in 1973.
+jharkhand | The Dassam Falls near Ranchi are on which river? | Kanchi | Barakar | Damodar | Sankh | The Kanchi flows into the Subarnarekha.
+jharkhand | Which river, rising in Jharkhand, was called the “Sorrow of Bengal” for its floods? | Damodar | Subarnarekha | Barakar | Ajay | The great flood of 1943 led to the Damodar Valley Corporation in 1948.
+jharkhand | The Damodar river ends by joining which river? | Hooghly | Mahanadi | Son | Brahmani | It is about 592 km long and meets it in Howrah district of West Bengal.
+jharkhand | The Panchet dam in Dhanbad district is on which river? | Damodar | Konar | Subarnarekha | North Koel | It opened in 1959, the last of the first four dams of the Damodar Valley Corporation.
+jharkhand | The Konar dam, opened in 1955, is in which district? | Hazaribagh | Ranchi | Dumka | Gumla | The Konar river flows into the Damodar.
+jharkhand | The North Koel river flows north and joins which river? | Son | Ganga | Damodar | Mahanadi | It rises on the Chota Nagpur plateau and is about 260 km long.
+jharkhand | Jamshedpur stands where the Subarnarekha meets which river? | Kharkai | Kanchi | Barakar | Bhairavi | The meeting place is called Domuhani.
+jharkhand | Parasnath hill is in which district? | Giridih | Bokaro | Koderma | Deoghar | At 1,365 metres it is the highest peak of the state.
+jharkhand | Which city is called the “Coal Capital of India”? | Dhanbad | Bokaro | Ranchi | Korba | The Jharia coalfield is close to it.
+jharkhand | The coalfield where fires have been burning under the ground for about a hundred years is | Jharia | Raniganj | Singrauli | Talcher | The fire is known since at least 1916. Jharia has the coking coal that steel plants need.
+jharkhand | The Heavy Engineering Corporation, set up in 1958, is in which city? | Ranchi | Dhanbad | Jamshedpur | Deoghar | It makes large machines, for example for steel plants and mines.
+jharkhand | The IIT at Dhanbad began in 1926 as a school of | Mines | Medicine | Farming | Music | It became an IIT in 2016. Many still call it ISM.
+jharkhand | Kanke, near Ranchi, has which university, opened by Indira Gandhi in 1981? | Birsa Agricultural University | Vinoba Bhave University | Kolhan University | Sido Kanhu Murmu University | It teaches farming, animal care and forestry.
+jharkhand | Lance Naik Albert Ekka of Gumla district won which award for his bravery in the war of 1971? | Param Vir Chakra | Ashoka Chakra | Bharat Ratna | Arjuna Award | He died in the Battle of Gangasagar. The award was given after his death.
+jharkhand | Deepika Kumari, born in Ranchi, is famous in which sport? | Archery | Hockey | Boxing | Badminton | She has been world number one and received the Padma Shri in 2016.
+jharkhand | Which district is called the cradle of hockey in Jharkhand? | Simdega | Koderma | Pakur | Garhwa | Several players of the Indian team have come from its schools.
+jharkhand | The spring festival Sarhul marks the new year and is linked with the flowers of which tree? | Sal | Mango | Palash | Neem | People dance with these flowers in their hands.
+jharkhand | Sohrai, a harvest festival of Jharkhand, honours which animals? | Cattle | Elephants | Horses | Tigers | It is also called the cattle festival. The wall paintings named Sohrai go with it.
+jharkhand | In the legend of the Baidyanath temple at Deoghar, who was carrying Shiva’s linga to Lanka? | Ravana | Hanuman | Rama | Vibhishana | The temple is one of the twelve Jyotirlingas.
+jharkhand | Which airport of Jharkhand was opened in July 2022? | Deoghar | Bokaro | Dumka | Hazaribagh | It opened on 12 July 2022 and made the journey to the Baidyanath temple easier.
+jharkhand | The boarding school on the Netarhat hills, known for its results, was opened in which year? | 1954 | 1912 | 1975 | 2000 | It opened on 15 November 1954, when the area was a part of Bihar.
+jharkhand | Which river rises at Trikut hill, near Deoghar? | Mayurakshi | Subarnarekha | Barakar | Sankh | It then flows into West Bengal.
+chhattisgarh | On which date did Chhattisgarh become a state? | 1 November 2000 | 15 November 2000 | 9 November 2000 | 1 May 1960 | Jharkhand and Uttarakhand were formed in the same month.
+chhattisgarh | Chhattisgarh was a part of which state for 44 years before it was formed? | Madhya Pradesh | Odisha | Maharashtra | Andhra Pradesh | It was placed there by the States Reorganisation Act of 1956.
+chhattisgarh | According to the most popular story, the name Chhattisgarh comes from 36 | forts | rivers | kings | temples | “Chhattis” means thirty-six and “garh” means fort. Many historians doubt the story.
+chhattisgarh | By which old name was the plain of Chhattisgarh known? | Dakshina Kosala | Magadha | Vatsa | Avanti | Sirpur was once its capital.
+chhattisgarh | How many districts does Chhattisgarh have since September 2022? | 33 | 16 | 24 | 27 | It had 16 districts in 2000. Five new ones began in September 2022.
+chhattisgarh | How many seats does the Chhattisgarh Legislative Assembly have? | 90 | 81 | 117 | 230 | The last election to it was in November 2023.
+chhattisgarh | What is the state song of Chhattisgarh? | Arpa Pairi Ke Dhar | Bande Utkala Janani | Jaya Jaya He Telangana | Mere Bharat Ke Kanth Haar | It was adopted in November 2019. Arpa and Pairi are rivers.
+chhattisgarh | Who wrote the state song of Chhattisgarh? | Narendra Dev Verma | Habib Tanvir | Madhavrao Sapre | Mukutdhar Pandey | He was born in 1939. The song praises the land and its rivers.
+chhattisgarh | Which city is called “Nyayadhani”, because the High Court is there? | Bilaspur | Raipur | Durg | Jagdalpur | Nyaya means justice. The court is at Bodri.
+chhattisgarh | Bilaspur is the headquarters of which railway zone? | South East Central Railway | South Central Railway | East Coast Railway | West Central Railway | South Eastern Coalfields also has its head office in the city.
+chhattisgarh | Which town was the capital of the old princely state of Bastar? | Jagdalpur | Kanker | Raigarh | Ambikapur | It stands near the Indravati river.
+chhattisgarh | The Teerathgarh waterfall in Bastar is on a stream of which river valley? | Kanger | Hasdeo | Arpa | Rihand | The water falls about 300 feet down a hillside shaped like steps.
+chhattisgarh | What does the name Abujhmarh mean in the Gondi language? | Unknown hills | Land of gold | Three rivers | Old fort | It is a forest area of about 4,000 square km around Narayanpur.
+chhattisgarh | The Barnawapara sanctuary takes its name from | two forest villages | a tiger | a river | a Gond king | They are Bar and Nawapara. The sanctuary was set up in 1976.
+chhattisgarh | Which sanctuary, near Amarkantak, became a tiger reserve in 2009? | Achanakmar | Barnawapara | Sitanadi | Pamed | It is part of the Achanakmar-Amarkantak Biosphere Reserve.
+chhattisgarh | Which tiger reserve is spread over Korea, Surajpur and Balrampur districts in the north of the state? | Guru Ghasidas–Tamor Pingla | Udanti–Sitanadi | Indravati | Achanakmar | It joins a national park and a sanctuary, in about 2,829 square km.
+chhattisgarh | In 2020 and 2023, wild buffaloes were brought to Barnawapara to save the state animal. From which state? | Assam | Gujarat | Kerala | Punjab | They came from Manas National Park. Only very few wild buffaloes are left in Chhattisgarh.
+chhattisgarh | The Hasdeo river joins which river? | Mahanadi | Godavari | Son | Narmada | It rises near Sonhat in Koriya district and flows past Korba.
+chhattisgarh | The Rihand river rises in the hills of which part of Chhattisgarh? | Surguja | Bastar | Raipur | Rajnandgaon | It rises in the Matiranga hills near the Mainpat plateau and flows north.
+chhattisgarh | The Indravati river, the lifeline of Bastar, rises in which state? | Odisha | Maharashtra | Telangana | Jharkhand | Its source is in Kalahandi district.
+chhattisgarh | The Bhilai steel plant gets its iron ore mainly from the mines of | Dalli Rajhara | Gevra | Kusmunda | Jharia | The mining town is in Balod district.
+chhattisgarh | BALCO, started in 1965 as India’s first public company for a metal, makes which metal at Korba? | Aluminium | Copper | Zinc | Lead | Its full name is Bharat Aluminium Company.
+chhattisgarh | The steel plant at Nagarnar, near Jagdalpur, was built by which company? | NMDC | Tata Steel | SAIL | BALCO | The iron ore of Bailadila is mined by the same company.
+chhattisgarh | The Bamleshwari temple, on a hill about 1,600 feet high, is at | Dongargarh | Ratanpur | Rajim | Sirpur | A smaller temple of the goddess stands lower down.
+chhattisgarh | The Rajiv Lochan temple at Rajim is dedicated to which god? | Vishnu | Shiva | Surya | Ganesha | The image has four arms. The town stands where three rivers meet.
+chhattisgarh | According to legend, which part of Sati fell at the place of the Danteshwari temple? | A tooth | An eye | A finger | The tongue | “Dant” means tooth. The temple is honoured as a Shakti Peeth.
+chhattisgarh | In which script are the very old writings in the Jogimara cave? | Brahmi | Devanagari | Kharosthi | Persian | They are more than 2,000 years old, and one may speak of a dancer named Sutanuka.
+chhattisgarh | The old monuments of Sirpur belong to which faiths? | Hindu, Buddhist and Jain | Only Hindu | Only Buddhist | Sikh and Jain | They were made between the 5th and the 12th centuries.
+chhattisgarh | What was the main reason for the Bastar rebellion of 1910? | New rules on the use of forests | A tax on salt | Recruitment for the army | Closing of schools | People were losing the forests that they lived from.
+chhattisgarh | At which chowk in Raipur was Veer Narayan Singh hanged on 10 December 1857? | Jaistambh Chowk | Shastri Chowk | Ghadi Chowk | Gandhi Chowk | He had opened a trader’s grain store for hungry people in the famine of 1856.
+chhattisgarh | Who started the Kandel canal satyagraha near Dhamtari in 1920? | Pandit Sundarlal Sharma | Khubchand Baghel | Guru Ghasidas | Gunda Dhur | The villagers refused an unfair charge for canal water.
+chhattisgarh | Which freedom fighter was one of the first to ask for a separate Chhattisgarh state? | Khubchand Baghel | Ajit Jogi | Habib Tanvir | Chakradhar Singh | He lived from 1900 to 1969.
+chhattisgarh | Pandit Ravishankar Shukla, honoured in the name of Raipur’s university, was the first Chief Minister of | Madhya Pradesh | Chhattisgarh | Bihar | Uttar Pradesh | He died on 31 December 1956, two months after the new state was made.
+chhattisgarh | Which Hindi writer was the first person from Chhattisgarh to receive the Jnanpith Award? | Vinod Kumar Shukla | Madhavrao Sapre | Mukutdhar Pandey | Padumlal Punnalal Bakshi | He had also received the PEN/Nabokov Award for world literature.
+chhattisgarh | Padumlal Punnalal Bakshi of Khairagarh was the editor of which famous Hindi magazine from 1920? | Saraswati | Chhattisgarh Mitra | Kesari | Hans | He is also remembered for his essays, such as “Kya Likhun?”.
+chhattisgarh | “Chand Ka Munh Tedha Hai” is a well-known book of long poems by which poet, who has a memorial at Rajnandgaon? | Gajanan Madhav Muktibodh | Vinod Kumar Shukla | Habib Tanvir | Narendra Dev Verma | His poem “Andhere Mein” is also in it. The book came out in 1964.
+chhattisgarh | The National Law University at Nava Raipur is named after Mohammad Hidayatullah, who was | Chief Justice of India | Governor of the RBI | Chief Minister | Chief of the Army | He also acted as President of India for a short time in 1969.
+chhattisgarh | In which city did a “garbage cafe”, which gives food in return for plastic waste, open in 2019? | Ambikapur | Bhilai | Jagdalpur | Raigarh | The city is known in India for how well it handles waste.
+chhattisgarh | People from which land were given a new home at Mainpat in 1962–63? | Tibet | Sri Lanka | Burma | Afghanistan | They had left their country after China took control of it.
+chhattisgarh | Hareli, a festival of the farmers of Chhattisgarh, is known as | the first festival of the farming year | the last day of harvest | a fair of elephants | the birthday of a king | It comes in the rainy month of Shravan, and farmers worship their tools.
