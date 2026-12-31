@@ -1017,6 +1017,16 @@
    "t": "gk*4 current*2 science*2",
    "g": "stetsub descr",
    "k": "cse"
+  },
+  "upsc-ese": {
+   "t": "hmalg hmcalc maths*2 reasoning*2 current*2 ntenv ntict",
+   "g": "engsub descr",
+   "k": "ese"
+  },
+  "bsf-si-ldce": {
+   "t": "reasoning*3 english*3 maths*3 gk*2 current",
+   "g": "rest",
+   "k": "ldce"
   }
  }
 }

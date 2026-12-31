@@ -422,7 +422,25 @@
      "d": "2027-06-18"
     }
    ],
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies and Engineering Aptitude",
+      100,
+      200
+     ],
+     [
+      "Paper 2: your engineering branch",
+      150,
+      300
+     ]
+    ],
+    "t": "2 hours for Paper 1 and 3 hours for Paper 2",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "upsc-geo",

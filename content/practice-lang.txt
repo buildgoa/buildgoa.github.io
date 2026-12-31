@@ -2255,6 +2255,8 @@ Intelligence | मानसिक योग्यता | बौद्धिक 
 Business maths | व्यावसायिक गणित | व्यावसायिक गणित
 Maths and data | गणित और आँकड़े | गणित आणि माहिती
 Analytical reasoning | विश्लेषणात्मक तर्क | विश्लेषणात्मक तर्कशक्ती
+Engineering maths | इंजीनियरिंग गणित | अभियांत्रिकी गणित
+Aptitude | अभिरुचि | अभियोग्यता
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2653,6 +2655,18 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= UPSC ESE Paper 1: half of the paper
+h UPSC ESE पेपर 1: आधा पेपर
+m UPSC ESE पेपर 1: अर्धा पेपर
+= The real Paper 1 has 100 questions in 2 hours. Design and safety, standards, project management, material science and engineering ethics are not here yet. Paper 2, on your branch, is not here either.
+h असली पेपर 1 में 2 घंटे में 100 प्रश्न होते हैं। डिज़ाइन और सुरक्षा, मानक, परियोजना प्रबंधन, पदार्थ विज्ञान और इंजीनियरिंग नैतिकता अभी यहाँ नहीं हैं। आपकी शाखा का पेपर 2 भी यहाँ नहीं है।
+m खऱ्या पेपर 1 मध्ये 2 तासांत 100 प्रश्न असतात. डिझाइन आणि सुरक्षा, मानके, प्रकल्प व्यवस्थापन, पदार्थविज्ञान आणि अभियांत्रिकी नीती अजून इथे नाहीत. तुमच्या शाखेचा पेपर 2 ही इथे नाही.
+= CAPF Sub-Inspector LDCE practice test
+h CAPF सब-इंस्पेक्टर LDCE अभ्यास टेस्ट
+m CAPF सब-इन्स्पेक्टर LDCE सराव चाचणी
+= The real test has four parts of 50 marks each in 3½ hours. We did not find the number of questions or the rule for wrong answers, so this is a practice test and not a copy of the paper. Professional knowledge of the force is not here.
+h असली परीक्षा में 3½ घंटे में 50-50 अंकों के चार भाग हैं। प्रश्नों की संख्या और ग़लत उत्तर का नियम हमें नहीं मिला, इसलिए यह अभ्यास टेस्ट है, पेपर की नक़ल नहीं। बल का पेशेवर ज्ञान यहाँ नहीं है।
+m खऱ्या परीक्षेत 3½ तासांत प्रत्येकी 50 गुणांचे चार भाग असतात. प्रश्नांची संख्या आणि चुकीच्या उत्तराचा नियम आम्हाला सापडला नाही, म्हणून ही सराव चाचणी आहे, पेपरची नक्कल नाही. दलाचे व्यावसायिक ज्ञान इथे नाही.
 = CUET, UGC NET, law and other courses
 h CUET, UGC NET, विधि और दूसरे कोर्स
 m CUET, UGC NET, विधी आणि इतर अभ्यासक्रम
