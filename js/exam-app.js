@@ -270,7 +270,10 @@
     var id = mk.dataset.make, pm = function () { if (mine === id) { mk.textContent = mk.dataset.plan ? _('Open today’s list') : _('Your exam'); mk.href = mk.dataset.plan ? PRAC + '#plan=' + id : EXB; } };
     pm(); bar(); mk.addEventListener('click', function (e) { if (mine === id) return; e.preventDefault(); index().then(function (IX) { choose(id, IX); location.href = EXB; }).catch(function () { put('vv2-exam', id); location.href = EXB; }); });
     $$('[data-lv]').forEach(function (a) { var z = (P.top || {})[a.dataset.lv], r = z && z.r || '', c = r.split('1').length - 1; if (r.length < 6) return; var p = c / r.length; $('i', a).className = p >= .8 ? 'strong' : p >= .6 ? 'fair' : 'weak'; });
-    var tabs = $$('.xsec a'); if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) tabs.forEach(function (a) { if (a.hash === '#' + e.target.id) { a.setAttribute('aria-current', 'true'); a.parentNode.scrollLeft = a.offsetLeft - 60; } else a.removeAttribute('aria-current'); }); }); }, { rootMargin: '-25% 0px -65%' }); $$('main section[id]').forEach(function (s) { io.observe(s); }); }
+    var tabs = $$('.xsec a'); if ('IntersectionObserver' in window && tabs.length) { // the tab of the part on screen; at the top of the page always the first one
+      var tab = function (h) { if (window.scrollY < 80) h = tabs[0].hash; if (!tabs.some(function (a) { return a.hash === h; })) return; tabs.forEach(function (a) { if (a.hash !== h) a.removeAttribute('aria-current'); else if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); a.parentNode.scrollLeft = a.offsetLeft - 60; } }); };
+      var io = new IntersectionObserver(function (E) { E.forEach(function (e) { if (e.isIntersecting) tab('#' + e.target.id); }); }, { rootMargin: '-25% 0px -65%' }); $$('main section[id]').forEach(function (s) { io.observe(s); });
+      window.addEventListener('scroll', function () { if (window.scrollY < 80) tab(''); }, { passive: true }); tab(''); }
   }
 
   /* ---------- languages: the choice is remembered, and the place on the page is kept ---------- */

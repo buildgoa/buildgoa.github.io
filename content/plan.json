@@ -431,47 +431,58 @@
   },
   "appsc-group-1": {
    "t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "apg1"
   },
   "appsc-group-2": {
    "t": "andhra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning*3 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "apg2"
   },
   "uppsc-pcs": {
    "t": "up*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "uppcs"
   },
   "mpsc-rajyaseva": {
    "t": "maharashtra*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "mpscr"
   },
   "rpsc-ras": {
    "t": "rajasthan*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "ras"
   },
   "wbcs": {
    "t": "bengal*4 history*3 science*3 geography*3 polity*3 economy*3 english*2 maths*2 reasoning*2 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "wbcs"
   },
   "gpsc-class-1-2": {
    "t": "gujarat*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "gpsc"
   },
   "opsc-ocs": {
    "t": "odisha*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "opsc"
   },
   "tnpsc-group-1": {
    "t": "tamilnadu*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "tnp1"
   },
   "tnpsc-group-4": {
    "t": "tamilnadu*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud langpap ownlang"
+   "g": "statebud langpap ownlang",
+   "k": "tnp4"
   },
   "tgpsc-group-1": {
    "t": "telangana*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "tgp1"
   },
   "jee-main": {
    "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 jphy*2 jche*2 jmat*3 jfig*2",
@@ -625,31 +636,38 @@
   },
   "punjab-pcs": {
    "t": "punjab*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "ppcs"
   },
   "hpsc-hcs": {
    "t": "haryana*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "hcs"
   },
   "jpsc-ccs": {
    "t": "jharkhand*10 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "jpsc"
   },
   "cgpsc-sse": {
    "t": "chhattisgarh*8 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
-   "g": "statebud gsdeep ownlang"
+   "g": "statebud gsdeep ownlang",
+   "k": "cgpsc"
   },
   "apsc-cce": {
    "t": "assam*5 history*3 science*3 geography*3 polity*3 economy*3 culture maths reasoning current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "apsc"
   },
   "hssc-group-d": {
    "t": "haryana*2 maths reasoning english gk current",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "hssd"
   },
   "kerala-psc": {
    "t": "kerala*4 history*2 science*2 geography*2 polity*2 economy culture computer maths*2 reasoning*2 english*2 current",
-   "g": "statebud rest ownlang"
+   "g": "statebud rest ownlang",
+   "k": "kpsc"
   },
   "aissee": {
    "t": "maths*3 reasoning*2 english gk science",
@@ -712,7 +730,8 @@
   },
   "kpsc-kas": {
    "t": "karnataka*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "kas1"
   },
   "hptet": {
    "t": "",
@@ -734,27 +753,33 @@
   },
   "hppsc-hpas": {
    "t": "himachal*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "hpas"
   },
   "hp-allied": {
    "t": "himachal*4 history*2 polity*2 geography*2 economy*2 science*2 culture current maths reasoning",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "hpall"
   },
   "ukpsc-pcs": {
    "t": "uttarakhand*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "ukpcs"
   },
   "jkpsc-cce": {
    "t": "jammukashmir*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "jkas"
   },
   "jkssb-ja": {
    "t": "jammukashmir*3 english*2 maths*2 reasoning*2 computer*2 gk current",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "jkja"
   },
   "jk-police": {
    "t": "jammukashmir*3 gk*2 science maths*2 reasoning*2 english current",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "jkpol"
   },
   "up-police-constable": {
    "t": "up*2 gk*3 polity maths*3 reasoning*4 current hindi*4 baslaw",
@@ -778,39 +803,48 @@
   },
   "ap-police": {
    "t": "andhra*2 history geography polity economy science*2 maths*3 reasoning*3 english*2 current",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "appol"
   },
   "dsssb": {
    "t": "delhi*2 gk*2 reasoning*3 maths*3 english*3 current hindi*3",
-   "g": "statebud rest"
+   "g": "statebud rest",
+   "k": "dsssb"
   },
   "appsc-arunachal": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "sikkim-spsc": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "meghalaya-mcs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "nagaland-ncs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "tripura-tcs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "tcs"
   },
   "mizoram-mcs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "manipur-mcs": {
    "t": "northeast*4 history*3 science*3 geography*3 polity*3 economy*3 culture maths*2 reasoning*2 current",
-   "g": "statebud gsdeep"
+   "g": "statebud gsdeep",
+   "k": "nepcs"
   },
   "snap": {
    "t": "reasoning*4 catq maths*2 data*2 english*2 catv",

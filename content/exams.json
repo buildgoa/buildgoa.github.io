@@ -2262,7 +2262,8 @@
     ],
     "t": "3 hours",
     "neg": "⅓ of the marks for a wrong answer",
-    "ok": false
+    "ok": false,
+    "x": "Every question has a fifth choice, E, for “not attempted”. If you leave a row empty, you lose marks too, and with more than 10% of the rows empty you are out, as reported."
    },
    "v": true,
    "aka": [
@@ -2345,8 +2346,21 @@
      "w": "Not announced yet"
     }
    ],
-   "note": "The mains were first planned for October 2026. We do not show a prelims pattern here, because websites disagree about it: read it in the GPSC advertisement.",
-   "v": true
+   "note": "The mains were first planned for October 2026. Some websites still describe an older plan with two prelims papers, so read the GPSC advertisement.",
+   "v": true,
+   "pat": {
+    "h": "Prelims paper (June 2026, as reported)",
+    "r": [
+     [
+      "General Studies",
+      200,
+      200
+     ]
+    ],
+    "t": "3 hours",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "appsc-group-1",
@@ -3603,7 +3617,25 @@
     "Haryana CET Group D"
    ],
    "v": false,
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "The paper",
+    "r": [
+     [
+      "Haryana general knowledge",
+      25,
+      25
+     ],
+     [
+      "General awareness, reasoning, maths, science, English and Hindi",
+      75,
+      75
+     ]
+    ],
+    "t": "1 hour 45 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "htet",
@@ -3670,7 +3702,7 @@
      ]
     ],
     "t": "2 hours for each paper",
-    "neg": "websites do not agree, so read the JPSC notice",
+    "neg": "none in April 2026, as most reports say; read the JPSC notice",
     "x": "Paper 2 is about Jharkhand: its history, movements, land laws, languages, geography and schemes.",
     "ok": false
    },
@@ -4942,7 +4974,35 @@
     "Junior Secretariat Assistant",
     "JK clerk exam"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Written test (April 2026)",
+    "r": [
+     [
+      "General English",
+      20,
+      20
+     ],
+     [
+      "General Awareness, mostly on Jammu and Kashmir",
+      20,
+      20
+     ],
+     [
+      "Numerical and Reasoning Ability",
+      20,
+      20
+     ],
+     [
+      "Basics of Computers",
+      20,
+      20
+     ]
+    ],
+    "t": "80 minutes",
+    "neg": "0.25 mark for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "jk-police",
@@ -4992,7 +5052,41 @@
     "Jammu Kashmir Police",
     "JKSSB Constable"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Constable (Executive) paper, last round",
+    "r": [
+     [
+      "General English",
+      25,
+      25
+     ],
+     [
+      "General Knowledge and Current Affairs",
+      25,
+      25
+     ],
+     [
+      "Jammu and Kashmir",
+      10,
+      10
+     ],
+     [
+      "Numerical and Reasoning Ability",
+      25,
+      25
+     ],
+     [
+      "Basics of Computers",
+      15,
+      15
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "0.25 mark for a wrong answer",
+    "x": "The last Sub-Inspector paper had 100 questions for 200 marks in 2 hours.",
+    "ok": false
+   }
   },
   {
    "id": "jkcet",
@@ -5364,7 +5458,26 @@
     "APPSC Itanagar",
     "Arunachal civil services"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Prelims papers (2026)",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%.",
+    "ok": false
+   }
   },
   {
    "id": "sikkim-spsc",
@@ -5392,7 +5505,25 @@
     "Sikkim PSC",
     "Sikkim civil service"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Prelims papers, as reported",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "meghalaya-mcs",
@@ -5466,7 +5597,21 @@
     "NCS exam",
     "Nagaland civil service"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Prelims paper (new pattern from 2026)",
+    "r": [
+     [
+      "General Studies",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "The new mains has six papers. One of them is only on Nagaland.",
+    "ok": false
+   }
   },
   {
    "id": "tripura-tcs",
@@ -5492,7 +5637,20 @@
     "Tripura PSC",
     "Tripura civil service"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Prelims paper",
+    "r": [
+     [
+      "General Studies",
+      200,
+      200
+     ]
+    ],
+    "t": "2 hours 30 minutes",
+    "neg": "¼ mark for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "mizoram-mcs",
@@ -5517,7 +5675,26 @@
     "Mizoram PSC",
     "Aizawl MPSC"
    ],
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Prelims papers, as reported",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: Aptitude Test",
+      100,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%.",
+    "ok": false
+   }
   },
   {
    "id": "manipur-mcs",

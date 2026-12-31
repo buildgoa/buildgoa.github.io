@@ -2239,6 +2239,11 @@ Freedom movement and culture | स्वतंत्रता आंदोलन
 Constitution and economy | संविधान और अर्थव्यवस्था | राज्यघटना आणि अर्थव्यवस्था
 General aptitude | सामान्य अभिरुचि | सामान्य अभियोग्यता
 Physics and Chemistry | भौतिकी और रसायन | भौतिकशास्त्र आणि रसायनशास्त्र
+History and culture | इतिहास और संस्कृति | इतिहास आणि संस्कृती
+Maths and reasoning | गणित और तर्कशक्ति | गणित आणि बुद्धिमत्ता
+History and national movement | इतिहास और राष्ट्रीय आंदोलन | इतिहास आणि राष्ट्रीय चळवळ
+Graphs and tables | ग्राफ़ और तालिकाएँ | आलेख आणि तक्ते
+Jammu and Kashmir and general awareness | जम्मू-कश्मीर और सामान्य जागरूकता | जम्मू-काश्मीर आणि सामान्य जागरूकता
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2637,6 +2642,189 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= UPPSC PCS prelims Paper 1 pattern
+h UPPSC PCS प्रारंभिक पेपर 1 पैटर्न
+m UPPSC PCS पूर्व परीक्षा पेपर 1 पॅटर्न
+= The number of questions in each subject follows published estimates of the last paper. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet.
+h हर विषय में प्रश्नों की संख्या पिछले पेपर के प्रकाशित अनुमानों के अनुसार है। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या मागील पेपरच्या प्रसिद्ध अंदाजांनुसार आहे. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= MPSC Rajyaseva prelims Paper 1 pattern
+h MPSC राज्यसेवा प्रारंभिक पेपर 1 पैटर्न
+m MPSC राज्यसेवा पूर्व परीक्षा पेपर 1 पॅटर्न
+= The number of questions in each subject is our own split. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet. MPSC has added a fifth choice in some of its exams since March 2026, so read the instructions on your paper.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं। MPSC ने मार्च 2026 से अपनी कुछ परीक्षाओं में पाँचवाँ विकल्प जोड़ा है, इसलिए अपने पेपर के निर्देश पढ़ें।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत. MPSC ने मार्च 2026 पासून आपल्या काही परीक्षांमध्ये पाचवा पर्याय जोडला आहे, म्हणून तुमच्या पेपरवरील सूचना वाचा.
+= WBCS prelims pattern
+h WBCS प्रारंभिक पैटर्न
+m WBCS पूर्व परीक्षा पॅटर्न
+= The real paper has eight subjects of 25 questions. History and the national movement are two of them, and here they are in one part of 50. Your state’s budget, schemes and monthly news are not covered yet.
+h असली पेपर में 25-25 प्रश्नों के आठ विषय हैं। इतिहास और राष्ट्रीय आंदोलन उनमें से दो हैं, और यहाँ वे 50 प्रश्नों के एक भाग में हैं। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या पेपरमध्ये प्रत्येकी 25 प्रश्नांचे आठ विषय असतात. इतिहास आणि राष्ट्रीय चळवळ हे त्यांपैकी दोन आहेत, आणि इथे ते 50 प्रश्नांच्या एका भागात आहेत. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= TNPSC Group 1 prelims pattern
+h TNPSC ग्रुप 1 प्रारंभिक पैटर्न
+m TNPSC ग्रुप 1 पूर्व परीक्षा पॅटर्न
+= The real paper has 175 questions on general studies and 25 on aptitude, as here. The split inside general studies is ours. Your state’s budget, schemes and monthly news are not covered yet.
+h असली पेपर में सामान्य अध्ययन के 175 और अभियोग्यता के 25 प्रश्न होते हैं, जैसे यहाँ। सामान्य अध्ययन के अंदर का बँटवारा हमारा है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या पेपरमध्ये सामान्य अध्ययनाचे 175 आणि अभियोग्यतेचे 25 प्रश्न असतात, जसे इथे आहेत. सामान्य अध्ययनातील विभागणी आमची आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= TNPSC Group 4: General Studies and aptitude
+h TNPSC ग्रुप 4: सामान्य अध्ययन और अभियोग्यता
+m TNPSC ग्रुप 4: सामान्य अध्ययन आणि अभियोग्यता
+= The real paper gives 3 hours for 200 questions. The other 100 are on Tamil, and you need 40% in them. They are not here. The number of questions in each subject is our own split.
+h असली पेपर में 200 प्रश्नों के लिए 3 घंटे मिलते हैं। बाक़ी 100 तमिल भाषा पर हैं, और उनमें 40% चाहिए। वे यहाँ नहीं हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m खऱ्या पेपरमध्ये 200 प्रश्नांसाठी 3 तास असतात. उरलेले 100 तमिळ भाषेवर असतात, आणि त्यांत 40% हवेत. ते इथे नाहीत. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= RPSC RAS prelims pattern
+h RPSC RAS प्रारंभिक पैटर्न
+m RPSC RAS पूर्व परीक्षा पॅटर्न
+= Choice E and the cut for an empty row are as reported for RAS 2026. There, leaving more than 10% of the rows empty puts you out of the exam. The number of questions in each subject is our own split. Your state’s budget, schemes and monthly news are not covered yet.
+h विकल्प E और ख़ाली पंक्ति पर कटौती RAS 2026 के लिए जैसा बताया गया वैसा है। वहाँ 10% से ज़्यादा पंक्तियाँ ख़ाली छोड़ने पर आप परीक्षा से बाहर हो जाते हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m पर्याय E आणि रिकाम्या ओळीची गुणकपात RAS 2026 साठी सांगितल्याप्रमाणे आहे. तिथे 10% पेक्षा जास्त ओळी रिकाम्या सोडल्यास तुम्ही परीक्षेतून बाद होता. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= KPSC KAS prelims Paper 1 pattern
+h KPSC KAS प्रारंभिक पेपर 1 पैटर्न
+m KPSC KAS पूर्व परीक्षा पेपर 1 पॅटर्न
+= The number of questions in each subject is our own split. Karnataka, science and mental ability are in Paper 2, which has its own mock test. The real paper has more questions with several statements to judge. Ours are mostly direct.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। कर्नाटक, विज्ञान और मानसिक योग्यता पेपर 2 में हैं, जिसका अलग मॉक टेस्ट है। असली पेपर में कई कथनों को परखने वाले प्रश्न ज़्यादा होते हैं। हमारे प्रश्न ज़्यादातर सीधे हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. कर्नाटक, विज्ञान आणि बौद्धिक क्षमता पेपर 2 मध्ये आहेत, ज्याची वेगळी मॉक टेस्ट आहे. खऱ्या पेपरमध्ये अनेक विधाने तपासण्याचे प्रश्न जास्त असतात. आमचे प्रश्न बहुतेक थेट आहेत.
+= KPSC KAS prelims Paper 2 pattern
+h KPSC KAS प्रारंभिक पेपर 2 पैटर्न
+m KPSC KAS पूर्व परीक्षा पेपर 2 पॅटर्न
+= The number of questions in each subject is our own split. Your state’s budget, schemes and monthly news are not covered yet.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= GPSC Class 1 and 2 prelims pattern
+h GPSC वर्ग 1 और 2 प्रारंभिक पैटर्न
+m GPSC वर्ग 1 आणि 2 पूर्व परीक्षा पॅटर्न
+= Most websites now describe one paper of 200 questions in 3 hours, as in June 2026. A few still describe an older plan, so read the GPSC advertisement. The number of questions in each subject is our own split.
+h ज़्यादातर वेबसाइटें अब 3 घंटे में 200 प्रश्नों का एक पेपर बताती हैं, जैसा जून 2026 में था। कुछ अब भी पुराना पैटर्न बताती हैं, इसलिए GPSC का विज्ञापन पढ़ें। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m बहुतेक वेबसाइट आता 3 तासांत 200 प्रश्नांचा एक पेपर सांगतात, जसा जून 2026 मध्ये होता. काही अजूनही जुना पॅटर्न सांगतात, म्हणून GPSC ची जाहिरात वाचा. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= APPSC Group 1 screening test Paper 1 pattern
+h APPSC ग्रुप 1 स्क्रीनिंग टेस्ट पेपर 1 पैटर्न
+m APPSC ग्रुप 1 स्क्रीनिंग टेस्ट पेपर 1 पॅटर्न
+= The four subjects are from the 2026 notification. We gave each of them 30 questions and put Andhra Pradesh inside them. The real paper has more questions with several statements to judge. Ours are mostly direct.
+h चारों विषय 2026 की अधिसूचना से हैं। हमने हर विषय को 30 प्रश्न दिए हैं और आंध्र प्रदेश को इनके अंदर रखा है। असली पेपर में कई कथनों को परखने वाले प्रश्न ज़्यादा होते हैं। हमारे प्रश्न ज़्यादातर सीधे हैं।
+m चारही विषय 2026 च्या अधिसूचनेतील आहेत. आम्ही प्रत्येक विषयाला 30 प्रश्न दिले आहेत आणि आंध्र प्रदेश त्यांच्या आत ठेवले आहे. खऱ्या पेपरमध्ये अनेक विधाने तपासण्याचे प्रश्न जास्त असतात. आमचे प्रश्न बहुतेक थेट आहेत.
+= APPSC Group 1 screening test Paper 2 pattern
+h APPSC ग्रुप 1 स्क्रीनिंग टेस्ट पेपर 2 पैटर्न
+m APPSC ग्रुप 1 स्क्रीनिंग टेस्ट पेपर 2 पॅटर्न
+= The subjects are from the 2026 notification. The number of questions in each subject is our own split.
+h विषय 2026 की अधिसूचना से हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m विषय 2026 च्या अधिसूचनेतील आहेत. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= APPSC Group 2 screening test pattern
+h APPSC ग्रुप 2 स्क्रीनिंग टेस्ट पैटर्न
+m APPSC ग्रुप 2 स्क्रीनिंग टेस्ट पॅटर्न
+= The total, the time and the marks are from the 2026 notification. The number of questions in each subject is our own split. Your state’s budget, schemes and monthly news are not covered yet.
+h कुल प्रश्न, समय और अंक 2026 की अधिसूचना से हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m एकूण प्रश्न, वेळ आणि गुण 2026 च्या अधिसूचनेतील आहेत. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= OPSC OCS prelims Paper 1 pattern
+h OPSC OCS प्रारंभिक पेपर 1 पैटर्न
+m OPSC OCS पूर्व परीक्षा पेपर 1 पॅटर्न
+= The number of questions in each subject is our own split. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= TGPSC Group 1 prelims pattern
+h TGPSC ग्रुप 1 प्रारंभिक पैटर्न
+m TGPSC ग्रुप 1 पूर्व परीक्षा पॅटर्न
+= This is the pattern of the last prelims. The number of questions in each subject is our own split. Your state’s budget, schemes and monthly news are not covered yet.
+h यह पिछली प्रारंभिक परीक्षा का पैटर्न है। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m हा मागील पूर्व परीक्षेचा पॅटर्न आहे. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= Punjab PCS prelims Paper 1 pattern
+h पंजाब PCS प्रारंभिक पेपर 1 पैटर्न
+m पंजाब PCS पूर्व परीक्षा पेपर 1 पॅटर्न
+= Haryana HCS prelims Paper 1 pattern
+h हरियाणा HCS प्रारंभिक पेपर 1 पैटर्न
+m हरियाणा HCS पूर्व परीक्षा पेपर 1 पॅटर्न
+= JPSC prelims Paper 1 pattern
+h JPSC प्रारंभिक पेपर 1 पैटर्न
+m JPSC पूर्व परीक्षा पेपर 1 पॅटर्न
+= Most reports on the paper of April 2026 say that no marks were cut. One or two say ⅓, so read the JPSC notice. The number of questions in each subject is our own split.
+h अप्रैल 2026 के पेपर की ज़्यादातर ख़बरों में कोई अंक न कटने की बात है। एक-दो में ⅓ लिखा है, इसलिए JPSC का नोटिस पढ़ें। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m एप्रिल 2026 च्या पेपरच्या बहुतेक बातम्यांत गुण कापले नाहीत असे आहे. एक-दोन ठिकाणी ⅓ लिहिले आहे, म्हणून JPSC ची सूचना वाचा. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= JPSC Paper 2: short Jharkhand mock
+h JPSC पेपर 2: झारखंड का छोटा मॉक
+m JPSC पेपर 2: झारखंडची छोटी मॉक
+= The real Paper 2 has 100 questions, all on Jharkhand, in 2 hours. This is a short one with the 40 questions that we have so far.
+h असली पेपर 2 में 2 घंटे में 100 प्रश्न होते हैं, सब झारखंड पर। यह छोटा है, उन 40 प्रश्नों के साथ जो अभी हमारे पास हैं।
+m खऱ्या पेपर 2 मध्ये 2 तासांत 100 प्रश्न असतात, सर्व झारखंडवर. ही छोटी आहे, सध्या आमच्याकडे असलेल्या 40 प्रश्नांची.
+= CGPSC prelims Paper 1 pattern
+h CGPSC प्रारंभिक पेपर 1 पैटर्न
+m CGPSC पूर्व परीक्षा पेपर 1 पॅटर्न
+= In the real paper about half of the questions are on Chhattisgarh. Here it is 40, all that we have so far. Paper 2, the aptitude paper, has its own mock test here. Your state’s budget, schemes and monthly news are not covered yet.
+h असली पेपर में लगभग आधे प्रश्न छत्तीसगढ़ पर होते हैं। यहाँ 40 हैं, अभी हमारे पास इतने ही हैं। पेपर 2, यानी अभियोग्यता पेपर, का यहाँ अलग मॉक टेस्ट है। आपके राज्य का बजट, योजनाएँ और महीने की ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या पेपरमध्ये जवळपास निम्मे प्रश्न छत्तीसगडवर असतात. इथे 40 आहेत, सध्या आमच्याकडे तेवढेच आहेत. पेपर 2, म्हणजे अभियोग्यता पेपर, याची इथे वेगळी मॉक टेस्ट आहे. तुमच्या राज्याचा अर्थसंकल्प, योजना आणि महिन्याच्या बातम्या अजून समाविष्ट नाहीत.
+= APSC CCE prelims Paper 1 pattern
+h APSC CCE प्रारंभिक पेपर 1 पैटर्न
+m APSC CCE पूर्व परीक्षा पेपर 1 पॅटर्न
+= HPAS prelims Paper 1 pattern
+h HPAS प्रारंभिक पेपर 1 पैटर्न
+m HPAS पूर्व परीक्षा पेपर 1 पॅटर्न
+= HP Allied Services prelims pattern
+h HP अलाइड सर्विसेज़ प्रारंभिक पैटर्न
+m HP अलाइड सर्व्हिसेस पूर्व परीक्षा पॅटर्न
+= UKPSC Upper PCS prelims Paper 1 pattern
+h UKPSC अपर PCS प्रारंभिक पेपर 1 पैटर्न
+m UKPSC अपर PCS पूर्व परीक्षा पेपर 1 पॅटर्न
+= JKPSC KAS prelims Paper 1 pattern
+h JKPSC KAS प्रारंभिक पेपर 1 पैटर्न
+m JKPSC KAS पूर्व परीक्षा पेपर 1 पॅटर्न
+= North-East civil service prelims pattern
+h पूर्वोत्तर सिविल सेवा प्रारंभिक पैटर्न
+m ईशान्य नागरी सेवा पूर्व परीक्षा पॅटर्न
+= Arunachal Pradesh, Sikkim, Nagaland, Mizoram and Manipur are all reported to have 100 questions in 2 hours, with ⅓ cut. For Meghalaya, read the rule on your admit card. The North-East questions are on all eight states. Your own state has more of them in the real paper. The number of questions in each subject is our own split.
+h अरुणाचल प्रदेश, सिक्किम, नागालैंड, मिज़ोरम और मणिपुर, सभी में 2 घंटे में 100 प्रश्न और ⅓ कटौती बताई गई है। मेघालय के लिए अपने प्रवेश पत्र का नियम पढ़ें। पूर्वोत्तर के प्रश्न आठों राज्यों पर हैं। असली पेपर में आपके अपने राज्य के प्रश्न ज़्यादा होते हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m अरुणाचल प्रदेश, सिक्कीम, नागालँड, मिझोराम आणि मणिपूर, सर्वांमध्ये 2 तासांत 100 प्रश्न आणि ⅓ कपात असल्याचे सांगितले जाते. मेघालयासाठी तुमच्या प्रवेशपत्रावरील नियम वाचा. ईशान्येचे प्रश्न आठही राज्यांवर आहेत. खऱ्या पेपरमध्ये तुमच्या स्वतःच्या राज्याचे प्रश्न जास्त असतात. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= Tripura TCS and TPS prelims pattern
+h त्रिपुरा TCS और TPS प्रारंभिक पैटर्न
+m त्रिपुरा TCS आणि TPS पूर्व परीक्षा पॅटर्न
+= English, science, reasoning and maths have the reported number of questions. The split of the other 110 is ours. The North-East questions are on all eight states, not only Tripura.
+h अंग्रेज़ी, विज्ञान, तर्कशक्ति और गणित में बताई गई संख्या है। बाक़ी 110 का बँटवारा हमारा है। पूर्वोत्तर के प्रश्न आठों राज्यों पर हैं, केवल त्रिपुरा पर नहीं।
+m इंग्रजी, विज्ञान, तर्कशक्ती आणि गणितात सांगितलेली संख्या आहे. उरलेल्या 110 ची विभागणी आमची आहे. ईशान्येचे प्रश्न आठही राज्यांवर आहेत, फक्त त्रिपुरावर नाहीत.
+= CSAT aptitude paper pattern
+h CSAT अभियोग्यता पेपर पैटर्न
+m CSAT अभियोग्यता पेपर पॅटर्न
+= This is the UPSC pattern: 80 questions, and you only need a pass, which is 33%. Several states have 100 questions, a different cut or a different pass mark, so read your notification.
+h यह UPSC का पैटर्न है: 80 प्रश्न, और केवल पास होना है, यानी 33%। कई राज्यों में 100 प्रश्न, अलग कटौती या अलग पास अंक होते हैं, इसलिए अपनी अधिसूचना पढ़ें।
+m हा UPSC चा पॅटर्न आहे: 80 प्रश्न, आणि फक्त उत्तीर्ण व्हायचे असते, म्हणजे 33%. अनेक राज्यांत 100 प्रश्न, वेगळी कपात किंवा वेगळे उत्तीर्ण गुण असतात, म्हणून तुमची अधिसूचना वाचा.
+= Kerala PSC pattern
+h केरल PSC पैटर्न
+m केरळ PSC पॅटर्न
+= The total, the time and the cut are from Kerala PSC. The subjects change with the post, so the split is ours. Malayalam is not here.
+h कुल प्रश्न, समय और कटौती केरल PSC के हैं। विषय पद के साथ बदलते हैं, इसलिए बँटवारा हमारा है। मलयालम यहाँ नहीं है।
+m एकूण प्रश्न, वेळ आणि कपात केरळ PSC च्या आहेत. विषय पदानुसार बदलतात, म्हणून विभागणी आमची आहे. मल्याळम इथे नाही.
+= AP Police Constable prelims pattern
+h AP पुलिस कांस्टेबल प्रारंभिक पैटर्न
+m AP पोलिस कॉन्स्टेबल पूर्व परीक्षा पॅटर्न
+= The number of questions in each subject is our own split. The Sub-Inspector prelims is different: it has two papers.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। सब-इंस्पेक्टर की प्रारंभिक परीक्षा अलग है: उसमें दो पेपर होते हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. सब-इन्स्पेक्टरची पूर्व परीक्षा वेगळी असते: तिच्यात दोन पेपर असतात.
+= DSSSB one-paper test pattern
+h DSSSB एक पेपर वाली परीक्षा पैटर्न
+m DSSSB एका पेपरची परीक्षा पॅटर्न
+= This is for one-paper posts. Teaching and technical posts also have questions on the subject, and those are not here.
+h यह एक पेपर वाले पदों के लिए है। शिक्षक और तकनीकी पदों में विषय के प्रश्न भी होते हैं, और वे यहाँ नहीं हैं।
+m हे एका पेपरच्या पदांसाठी आहे. शिक्षक आणि तांत्रिक पदांसाठी विषयाचे प्रश्नही असतात, आणि ते इथे नाहीत.
+= Haryana CET Group D pattern
+h हरियाणा CET ग्रुप D पैटर्न
+m हरियाणा CET ग्रुप D पॅटर्न
+= The 25 questions on Haryana are as reported. The split of the other 75 is ours. Some reports speak of a fifth choice for a question that you skip, so read your admit card.
+h हरियाणा के 25 प्रश्न जैसा बताया गया वैसे हैं। बाक़ी 75 का बँटवारा हमारा है। कुछ ख़बरों में छोड़े गए प्रश्न के लिए पाँचवें विकल्प की बात है, इसलिए अपना प्रवेश पत्र पढ़ें।
+m हरियाणाचे 25 प्रश्न सांगितल्याप्रमाणे आहेत. उरलेल्या 75 ची विभागणी आमची आहे. काही बातम्यांत सोडलेल्या प्रश्नासाठी पाचव्या पर्यायाचा उल्लेख आहे, म्हणून तुमचे प्रवेशपत्र वाचा.
+= JKSSB Junior Assistant pattern
+h JKSSB जूनियर असिस्टेंट पैटर्न
+m JKSSB ज्युनिअर असिस्टंट पॅटर्न
+= This is the pattern of April 2026. The typing test, for 20 marks, comes later.
+h यह अप्रैल 2026 का पैटर्न है। 20 अंकों की टाइपिंग परीक्षा बाद में होती है।
+m हा एप्रिल 2026 चा पॅटर्न आहे. 20 गुणांची टायपिंग परीक्षा नंतर होते.
+= JK Police Constable pattern
+h JK पुलिस कांस्टेबल पैटर्न
+m JK पोलिस कॉन्स्टेबल पॅटर्न
+= This is the pattern of the last Constable (Executive) test. The Telecommunication test also has 40 technical questions, which are not here.
+h यह पिछली कांस्टेबल (कार्यकारी) परीक्षा का पैटर्न है। दूरसंचार वाली परीक्षा में 40 तकनीकी प्रश्न भी होते हैं, जो यहाँ नहीं हैं।
+m हा मागील कॉन्स्टेबल (कार्यकारी) परीक्षेचा पॅटर्न आहे. दूरसंचारच्या परीक्षेत 40 तांत्रिक प्रश्नही असतात, ते इथे नाहीत.
+= JK Police Sub-Inspector pattern
+h JK पुलिस सब-इंस्पेक्टर पैटर्न
+m JK पोलिस सब-इन्स्पेक्टर पॅटर्न
+= This is the pattern of the last exam. Maths there is in two parts of 15 questions.
+h यह पिछली परीक्षा का पैटर्न है। वहाँ गणित 15-15 प्रश्नों के दो भागों में होता है।
+m हा मागील परीक्षेचा पॅटर्न आहे. तिथे गणित प्रत्येकी 15 प्रश्नांच्या दोन भागांत असते.
 = Railway, SSC and bank exams
 h रेलवे, SSC और बैंक परीक्षाएँ
 m रेल्वे, SSC आणि बँक परीक्षा
