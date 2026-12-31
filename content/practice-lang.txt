@@ -2258,6 +2258,9 @@ Maths and data | गणित और आँकड़े | गणित आणि
 Analytical reasoning | विश्लेषणात्मक तर्क | विश्लेषणात्मक तर्कशक्ती
 Engineering maths | इंजीनियरिंग गणित | अभियांत्रिकी गणित
 Aptitude | अभिरुचि | अभियोग्यता
+Child Development and Pedagogy | बाल विकास और शिक्षाशास्त्र | बालविकास आणि अध्यापनशास्त्र
+Environmental Studies | पर्यावरण अध्ययन | परिसर अभ्यास
+Social Studies | सामाजिक अध्ययन | सामाजिक अभ्यास
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2656,6 +2659,18 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= TG TET Paper 1 pattern
+h TG TET पेपर 1 पैटर्न
+m TG TET पेपर 1 पॅटर्न
+= The number of content and teaching questions in each part is from the official syllabus of the Telangana TET. Language 1, such as Telugu, has 30 questions in the real paper. It is not here, so this test has 120 questions in 2 hours.
+h हर भाग में विषय और शिक्षण के प्रश्नों की संख्या तेलंगाना TET के आधिकारिक पाठ्यक्रम से है। भाषा 1, जैसे तेलुगु, के असली पेपर में 30 प्रश्न होते हैं। वह यहाँ नहीं है, इसलिए इस टेस्ट में 2 घंटे में 120 प्रश्न हैं।
+m प्रत्येक भागातील विषय आणि अध्यापन प्रश्नांची संख्या तेलंगणा TET च्या अधिकृत अभ्यासक्रमातून आहे. भाषा 1, जसे तेलुगू, हिचे खऱ्या पेपरमध्ये 30 प्रश्न असतात. ती इथे नाही, म्हणून या चाचणीत 2 तासांत 120 प्रश्न आहेत.
+= TG TET Paper 2: Maths and Science pattern
+h TG TET पेपर 2: गणित और विज्ञान पैटर्न
+m TG TET पेपर 2: गणित आणि विज्ञान पॅटर्न
+= TG TET Paper 2: Social Studies pattern
+h TG TET पेपर 2: सामाजिक अध्ययन पैटर्न
+m TG TET पेपर 2: सामाजिक अभ्यास पॅटर्न
 = UPSC ESE Paper 1: half of the paper
 h UPSC ESE पेपर 1: आधा पेपर
 m UPSC ESE पेपर 1: अर्धा पेपर

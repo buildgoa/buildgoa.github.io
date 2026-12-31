@@ -53,7 +53,16 @@
   function near(a, b) { // one letter wrong, missing, extra, or two swapped
     if (Math.abs(a.length - b.length) > 1) return false; var i = 0; while (i < a.length && a[i] === b[i]) i++; var x = a.slice(i), y = b.slice(i); return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
   }
+  // words people add to an exam's name ("TG TET Paper 2 Social Telugu 2027"): left out only when the full words find nothing
+  var FILL = ('paper papers exam exams examination test tests mock previous old question questions answer key syllabus date dates hall ticket admit card result notification free online practice study material notes model set shift january february march april may june july august september october november december first second level class classes subject '
+    + 'social studies science maths mathematics english hindi marathi telugu tamil kannada malayalam bengali bangla urdu gujarati odia punjabi assamese konkani medium language पेपर परीक्षा मॉक टेस्ट प्रश्न सिलेबस हिंदी मराठी अंग्रेज़ी इंग्रजी गणित विज्ञान सामाजिक').split(' ').map(norm);
   function search(IX, q) {
+    var w = norm(q).split(' ').filter(function (a) { return !/^(\d+|i{1,3}|iv)$/.test(a) && !FILL.some(function (z) { return z === a || (a.length > 4 && near(a, z)); }); }).join(' ');
+    var r = find(IX, q); if (!w || w === norm(q)) return r;
+    var l = find(IX, w), W = w.split(' '), top = l.filter(function (s) { return s[0] === 'exam' && W.every(function (a) { return s.h.indexOf(a) >= 0; }); }).slice(0, 3); // the exam itself first
+    return top.concat((r.length ? r : l).filter(function (s) { return top.indexOf(s) < 0; })).slice(0, 14);
+  }
+  function find(IX, q) {
     var w = norm(q).split(' ').filter(Boolean); if (!w.length) return [];
     return IX.s.map(function (s) {
       if (!s.h) { s.h = norm(s.slice(1, 4).join(' ') + ' ' + s[5]).split(' '); s.t = norm(s[1 + LI] || s[1]); }

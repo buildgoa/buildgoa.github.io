@@ -1692,8 +1692,8 @@
    "cat": "teach",
    "st": "Telangana",
    "for": "People who want to teach Classes 1 to 8 in Telangana. The certificate is valid for life.",
-   "url": "https://schooledu.telangana.gov.in/",
-   "src": "TG TET January 2027 information bulletin",
+   "url": "https://tgtet.aptonline.in/",
+   "src": "TG TET January 2027 examination schedule and information bulletin",
    "ev": [
     {
      "k": "admit",
@@ -1702,25 +1702,30 @@
     },
     {
      "k": "exam",
-     "t": "Computer-based test, two sessions a day",
+     "t": "Paper 1 (Classes 1 to 5)",
      "ds": [
       "2027-01-03",
+      "2027-01-05"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2: Social Studies",
+     "ds": [
       "2027-01-04",
-      "2027-01-05",
+      "2027-01-06"
+     ]
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2: Mathematics and Science",
+     "ds": [
       "2027-01-06",
-      "2027-01-07",
-      "2027-01-08",
-      "2027-01-09",
-      "2027-01-10",
-      "2027-01-11",
-      "2027-01-12",
-      "2027-01-13",
-      "2027-01-14",
-      "2027-01-15"
+      "2027-01-07"
      ]
     }
    ],
-   "note": "Applications closed in December. Your own day and session are on your hall ticket.",
+   "note": "Morning session 9:00 to 11:30, afternoon session 2:00 to 4:30. Other languages, such as Hindi, Urdu, Marathi and Kannada, are on 3 January afternoon for Paper 1 and on 6 January morning for Paper 2. Your own day and session are on your hall ticket.",
    "pat": {
     "h": "Paper 1 (Classes 1 to 5)",
     "r": [
@@ -1752,16 +1757,17 @@
     ],
     "t": "2 hours 30 minutes",
     "neg": "none, so answer every question",
-    "x": "Language 2 is English for everyone. To pass you need 60% in the general and EWS categories, 50% for BC, and 40% for SC, ST and differently abled candidates. In Paper 2 (Classes 6 to 8), Mathematics and Science, or Social Studies (60 questions), takes the place of Mathematics and Environmental Studies.",
+    "x": "Language 2 is English for everyone. To pass you need 60% in the general and EWS categories, 50% for BC, and 40% for SC, ST and differently abled candidates. In each subject except Child Development, 24 of 30 questions are on the subject and 6 on how to teach it. In Paper 2, Mathematics and Science, or Social Studies (48 questions on the subject and 12 on teaching), takes the place of Mathematics and Environmental Studies.",
     "ok": true,
     "src": "TG TET January 2027 information bulletin"
    },
    "v": true,
    "aka": [
     "TS TET",
+    "TGTET",
     "Telangana TET"
    ],
-   "ck": "2026-12-29"
+   "ck": "2027-01-01"
   },
   {
    "id": "otet",
