@@ -2234,6 +2234,7 @@ Social science | सामाजिक विज्ञान | सामाज�
 Shapes and space | आकृतियाँ और स्थान | आकृत्या आणि अवकाश
 Architecture and design | वास्तुकला और डिज़ाइन | वास्तुकला आणि डिझाइन
 Teacher tests and teacher jobs | शिक्षक परीक्षाएँ और शिक्षक भर्ती | शिक्षक परीक्षा आणि शिक्षक भरती
+Banking awareness | बैंकिंग जागरूकता | बँकिंग ज्ञान
 Labour laws and social security | श्रम क़ानून और सामाजिक सुरक्षा | कामगार कायदे आणि सामाजिक सुरक्षा
 Freedom movement and culture | स्वतंत्रता आंदोलन और संस्कृति | स्वातंत्र्यलढा आणि संस्कृती
 Constitution and economy | संविधान और अर्थव्यवस्था | राज्यघटना आणि अर्थव्यवस्था
@@ -3033,21 +3034,21 @@ m 2026 मध्ये तर्कशक्तीसाठी 25 मिनि�
 = IBPS RRB Office Assistant mains pattern
 h IBPS RRB ऑफ़िस असिस्टेंट मुख्य परीक्षा पैटर्न
 m IBPS RRB ऑफिस असिस्टंट मुख्य परीक्षा पॅटर्न
-= The real mains has 40 questions in every part. Computers has 35 here, because that is all we have so far. Banking awareness beyond this is not covered yet.
-h असली मुख्य परीक्षा के हर भाग में 40 प्रश्न होते हैं। यहाँ कंप्यूटर के 35 हैं, क्योंकि अभी हमारे पास इतने ही हैं। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
-m खऱ्या मुख्य परीक्षेच्या प्रत्येक भागात 40 प्रश्न असतात. इथे संगणकाचे 35 आहेत, कारण सध्या आमच्याकडे तेवढेच आहेत. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= The real mains has 40 questions in every part. Computers has 35 here, because that is all we have so far. The banking news of the last months is not covered yet.
+h असली मुख्य परीक्षा के हर भाग में 40 प्रश्न होते हैं। यहाँ कंप्यूटर के 35 हैं, क्योंकि अभी हमारे पास इतने ही हैं। पिछले महीनों की बैंकिंग ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या मुख्य परीक्षेच्या प्रत्येक भागात 40 प्रश्न असतात. इथे संगणकाचे 35 आहेत, कारण सध्या आमच्याकडे तेवढेच आहेत. मागील महिन्यांच्या बँकिंगच्या बातम्या अजून समाविष्ट नाहीत.
 = RBI Grade A Paper 1 pattern
 h RBI ग्रेड A पेपर 1 पैटर्न
 m RBI ग्रेड A पेपर 1 पॅटर्न
-= In the real exam the parts are reported to be locked to 45, 45, 15 and 30 minutes. Paper 2 is written English, for 30 marks, and is not here. Banking awareness beyond this is not covered yet.
-h असली परीक्षा में भागों के लिए 45, 45, 15 और 30 मिनट तय बताए गए हैं। पेपर 2 लिखित अंग्रेज़ी है, 30 अंकों का, और यहाँ नहीं है। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
-m खऱ्या परीक्षेत भागांसाठी 45, 45, 15 आणि 30 मिनिटे ठरलेली असल्याचे सांगितले जाते. पेपर 2 लेखी इंग्रजीचा आहे, 30 गुणांचा, आणि तो इथे नाही. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= In the real exam the parts are reported to be locked to 45, 45, 15 and 30 minutes. Paper 2 is written English, for 30 marks, and is not here. The banking news of the last months is not covered yet.
+h असली परीक्षा में भागों के लिए 45, 45, 15 और 30 मिनट तय बताए गए हैं। पेपर 2 लिखित अंग्रेज़ी है, 30 अंकों का, और यहाँ नहीं है। पिछले महीनों की बैंकिंग ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या परीक्षेत भागांसाठी 45, 45, 15 आणि 30 मिनिटे ठरलेली असल्याचे सांगितले जाते. पेपर 2 लेखी इंग्रजीचा आहे, 30 गुणांचा, आणि तो इथे नाही. मागील महिन्यांच्या बँकिंगच्या बातम्या अजून समाविष्ट नाहीत.
 = RBI Grade B Phase 1 pattern
 h RBI ग्रेड B चरण 1 पैटर्न
 m RBI ग्रेड B टप्पा 1 पॅटर्न
-= In the real exam the parts are reported to be locked to 25, 45, 25 and 25 minutes. General awareness there leans on banking and finance news of the last months. Banking awareness beyond this is not covered yet.
-h असली परीक्षा में भागों के लिए 25, 45, 25 और 25 मिनट तय बताए गए हैं। वहाँ सामान्य जागरूकता में पिछले महीनों की बैंकिंग और वित्त की ख़बरें ज़्यादा होती हैं। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
-m खऱ्या परीक्षेत भागांसाठी 25, 45, 25 आणि 25 मिनिटे ठरलेली असल्याचे सांगितले जाते. तिथे सामान्य जागरूकतेत मागील महिन्यांच्या बँकिंग आणि वित्तविषयक बातम्या जास्त असतात. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= In the real exam the parts are reported to be locked to 25, 45, 25 and 25 minutes. General awareness there leans on banking and finance news of the last months. The banking news of the last months is not covered yet.
+h असली परीक्षा में भागों के लिए 25, 45, 25 और 25 मिनट तय बताए गए हैं। वहाँ सामान्य जागरूकता में पिछले महीनों की बैंकिंग और वित्त की ख़बरें ज़्यादा होती हैं। पिछले महीनों की बैंकिंग ख़बरें अभी शामिल नहीं हैं।
+m खऱ्या परीक्षेत भागांसाठी 25, 45, 25 आणि 25 मिनिटे ठरलेली असल्याचे सांगितले जाते. तिथे सामान्य जागरूकतेत मागील महिन्यांच्या बँकिंग आणि वित्तविषयक बातम्या जास्त असतात. मागील महिन्यांच्या बँकिंगच्या बातम्या अजून समाविष्ट नाहीत.
 = NABARD Grade A prelims: six of the eight parts
 h NABARD ग्रेड A प्रारंभिक: आठ में से छह भाग
 m NABARD ग्रेड A पूर्व परीक्षा: आठपैकी सहा भाग

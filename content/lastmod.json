@@ -28,7 +28,7 @@
 "2026-12-31"
 ],
 "exams/aissee/": [
-"35085d84ca2f",
+"639e57d29c05",
 "2026-12-31"
 ],
 "exams/all/": [
@@ -44,7 +44,7 @@
 "2026-12-29"
 ],
 "exams/ap-police/": [
-"e658e6a7db68",
+"a4c2de75dbdf",
 "2026-12-31"
 ],
 "exams/ap-tet/": [
@@ -92,7 +92,7 @@
 "2026-12-29"
 ],
 "exams/bihar-police-constable/": [
-"c6c5fc2f22f3",
+"0090e0d3a29d",
 "2026-12-31"
 ],
 "exams/bihar-stet/": [
@@ -108,7 +108,7 @@
 "2026-12-31"
 ],
 "exams/bpsc-tre-4/": [
-"fc14a22ecd6d",
+"321d514463f3",
 "2026-12-31"
 ],
 "exams/bsf-si-ldce/": [
@@ -160,7 +160,7 @@
 "2026-12-31"
 ],
 "exams/csir-net/": [
-"2de183183ad3",
+"347322ccefbf",
 "2026-12-31"
 ],
 "exams/ctet/": [
@@ -188,7 +188,7 @@
 "2026-12-31"
 ],
 "exams/delhi-police-constable/": [
-"64ce3bca97e4",
+"6e1b4fac1cf5",
 "2026-12-31"
 ],
 "exams/dsssb/": [
@@ -260,7 +260,7 @@
 "2026-12-31"
 ],
 "exams/hi/aissee/": [
-"45c861d7b958",
+"6be7ca60805f",
 "2026-12-31"
 ],
 "exams/hi/all/": [
@@ -276,7 +276,7 @@
 "2026-12-29"
 ],
 "exams/hi/ap-police/": [
-"e7ab4b86508c",
+"c315b25e8d26",
 "2026-12-31"
 ],
 "exams/hi/ap-tet/": [
@@ -324,7 +324,7 @@
 "2026-12-29"
 ],
 "exams/hi/bihar-police-constable/": [
-"f53db30b8e38",
+"77cfb3732db4",
 "2026-12-31"
 ],
 "exams/hi/bihar-stet/": [
@@ -340,7 +340,7 @@
 "2026-12-31"
 ],
 "exams/hi/bpsc-tre-4/": [
-"29f35ebcd57f",
+"9efbc50c2d85",
 "2026-12-31"
 ],
 "exams/hi/bsf-si-ldce/": [
@@ -392,7 +392,7 @@
 "2026-12-31"
 ],
 "exams/hi/csir-net/": [
-"460dfe27ac93",
+"e5daec6de100",
 "2026-12-31"
 ],
 "exams/hi/ctet/": [
@@ -420,7 +420,7 @@
 "2026-12-31"
 ],
 "exams/hi/delhi-police-constable/": [
-"dcee82b109f3",
+"bc257f257a2f",
 "2026-12-31"
 ],
 "exams/hi/dsssb/": [
@@ -508,19 +508,19 @@
 "2026-12-29"
 ],
 "exams/hi/ibps-clerk/": [
-"71d2705b51b7",
-"2026-12-29"
+"9d0bd0122391",
+"2026-12-31"
 ],
 "exams/hi/ibps-po/": [
-"823fb25e05da",
+"3de35bce530f",
 "2026-12-31"
 ],
 "exams/hi/ibps-rrb-oa/": [
-"38985c8faf2b",
+"ef0db25c8c6a",
 "2026-12-31"
 ],
 "exams/hi/ibps-so/": [
-"8637b46d458d",
+"27466d4dfd8f",
 "2026-12-31"
 ],
 "exams/hi/iiser-iat/": [
@@ -556,7 +556,7 @@
 "2026-12-31"
 ],
 "exams/hi/jk-police/": [
-"842398492c87",
+"ba748580a78d",
 "2026-12-31"
 ],
 "exams/hi/jkcet/": [
@@ -564,15 +564,15 @@
 "2026-12-29"
 ],
 "exams/hi/jkpsc-cce/": [
-"52b3f73cda1f",
+"b5e0e9db365d",
 "2026-12-31"
 ],
 "exams/hi/jkssb-ja/": [
-"6910d9d12778",
+"1176094a166d",
 "2026-12-31"
 ],
 "exams/hi/jnvst/": [
-"b9d31dfac126",
+"259a9554daba",
 "2026-12-31"
 ],
 "exams/hi/jpsc-ccs/": [
@@ -620,11 +620,11 @@
 "2026-12-29"
 ],
 "exams/hi/kvs-nvs/": [
-"4ac94ae43810",
+"0b2999da586d",
 "2026-12-31"
 ],
 "exams/hi/lic-aao/": [
-"24cdbdd0717c",
+"91020d352924",
 "2026-12-31"
 ],
 "exams/hi/madhya-pradesh-exams/": [
@@ -632,11 +632,11 @@
 "2026-12-29"
 ],
 "exams/hi/mah-bba-cet/": [
-"35f05b540e26",
+"7f23e9118118",
 "2026-12-31"
 ],
 "exams/hi/mah-bed-cet/": [
-"d20cd9f03b95",
+"829457d4b7ea",
 "2026-12-31"
 ],
 "exams/hi/mah-llb-cet/": [
@@ -648,7 +648,7 @@
 "2026-12-29"
 ],
 "exams/hi/mah-mca-cet/": [
-"7a9c3ce87602",
+"1de07960d0bb",
 "2026-12-31"
 ],
 "exams/hi/maharashtra-exams/": [
@@ -720,7 +720,7 @@
 "2026-12-31"
 ],
 "exams/hi/nabard-grade-a/": [
-"e8a2eef5dc5d",
+"fa66a154a001",
 "2026-12-31"
 ],
 "exams/hi/nagaland-exams/": [
@@ -736,7 +736,7 @@
 "2026-12-29"
 ],
 "exams/hi/nchm-jee/": [
-"0635fc59ede2",
+"e403ad225b99",
 "2026-12-31"
 ],
 "exams/hi/nda-cds-1/": [
@@ -804,19 +804,19 @@
 "2026-12-31"
 ],
 "exams/hi/rajasthan-police-constable/": [
-"5d7186491446",
-"2026-12-29"
+"0217155c2eec",
+"2026-12-31"
 ],
 "exams/hi/rbi-assistant/": [
-"db796c420f08",
+"f0b4de6ae925",
 "2026-12-31"
 ],
 "exams/hi/rbi-grade-a/": [
-"cff0eaeb259c",
+"b82f05f63963",
 "2026-12-31"
 ],
 "exams/hi/rbi-grade-b/": [
-"f03a4a9c0773",
+"8776b013bea4",
 "2026-12-31"
 ],
 "exams/hi/reet/": [
@@ -824,11 +824,11 @@
 "2026-12-29"
 ],
 "exams/hi/rpf/": [
-"158c2754c676",
+"6cc92eb93931",
 "2026-12-31"
 ],
 "exams/hi/rpsc-ras/": [
-"0c7152437e67",
+"b2f6c0a75da2",
 "2026-12-31"
 ],
 "exams/hi/rrb-alp/": [
@@ -840,7 +840,7 @@
 "2026-12-31"
 ],
 "exams/hi/rrb-je/": [
-"00b5cfee2c92",
+"74fe8d90b711",
 "2026-12-31"
 ],
 "exams/hi/rrb-ntpc-ug/": [
@@ -848,15 +848,15 @@
 "2026-12-31"
 ],
 "exams/hi/rrb-technician/": [
-"bb36b174f58c",
+"bd54e4d807de",
 "2026-12-31"
 ],
 "exams/hi/sbi-clerk/": [
-"a4b2211cc845",
+"a5a714403e5b",
 "2026-12-31"
 ],
 "exams/hi/sbi-po/": [
-"74f12f2eda69",
+"2f9a27ce4db1",
 "2026-12-31"
 ],
 "exams/hi/sikkim-exams/": [
@@ -872,7 +872,7 @@
 "2026-12-31"
 ],
 "exams/hi/snap/": [
-"f234b54ad11e",
+"337693fcab64",
 "2026-12-31"
 ],
 "exams/hi/srmjeee/": [
@@ -896,11 +896,11 @@
 "2026-12-31"
 ],
 "exams/hi/ssc-gd/": [
-"16fb966af5ff",
+"defef159d29e",
 "2026-12-31"
 ],
 "exams/hi/ssc-je/": [
-"7902be575013",
+"7826c62cfcfc",
 "2026-12-31"
 ],
 "exams/hi/ssc-mts/": [
@@ -980,7 +980,7 @@
 "2026-12-29"
 ],
 "exams/hi/up-police-si/": [
-"50a48e09b5e6",
+"fd6e9da02ce0",
 "2026-12-31"
 ],
 "exams/hi/uppsc-pcs/": [
@@ -1092,19 +1092,19 @@
 "2026-12-29"
 ],
 "exams/ibps-clerk/": [
-"1d97b6cc45a3",
-"2026-12-29"
+"c1d3c2516b1e",
+"2026-12-31"
 ],
 "exams/ibps-po/": [
-"58aca2c1d925",
+"fd862a4f073e",
 "2026-12-31"
 ],
 "exams/ibps-rrb-oa/": [
-"435f77d9e94c",
+"55f24847474d",
 "2026-12-31"
 ],
 "exams/ibps-so/": [
-"ebbfe162238e",
+"421526ab4822",
 "2026-12-31"
 ],
 "exams/iiser-iat/": [
@@ -1140,7 +1140,7 @@
 "2026-12-31"
 ],
 "exams/jk-police/": [
-"fc99b881a89f",
+"047505d0b364",
 "2026-12-31"
 ],
 "exams/jkcet/": [
@@ -1148,15 +1148,15 @@
 "2026-12-29"
 ],
 "exams/jkpsc-cce/": [
-"0f3505755499",
+"c73e3cdc4d12",
 "2026-12-31"
 ],
 "exams/jkssb-ja/": [
-"037fe94fcb52",
+"a95e0aa1308d",
 "2026-12-31"
 ],
 "exams/jnvst/": [
-"600d87306a52",
+"c214ef610b36",
 "2026-12-31"
 ],
 "exams/jpsc-ccs/": [
@@ -1204,11 +1204,11 @@
 "2026-12-29"
 ],
 "exams/kvs-nvs/": [
-"049db80f3451",
+"5a0d878215ee",
 "2026-12-31"
 ],
 "exams/lic-aao/": [
-"913179897c57",
+"d737067237a5",
 "2026-12-31"
 ],
 "exams/madhya-pradesh-exams/": [
@@ -1216,11 +1216,11 @@
 "2026-12-29"
 ],
 "exams/mah-bba-cet/": [
-"1d5cb476b69f",
+"c7e7f4a93efc",
 "2026-12-31"
 ],
 "exams/mah-bed-cet/": [
-"0c850511d85f",
+"e7b53e6df163",
 "2026-12-31"
 ],
 "exams/mah-llb-cet/": [
@@ -1232,7 +1232,7 @@
 "2026-12-29"
 ],
 "exams/mah-mca-cet/": [
-"1484e97ec4da",
+"0bc9f5eb1769",
 "2026-12-31"
 ],
 "exams/maharashtra-exams/": [
@@ -1320,7 +1320,7 @@
 "2026-12-31"
 ],
 "exams/mr/aissee/": [
-"fe6630e87e57",
+"d5c894d499f5",
 "2026-12-31"
 ],
 "exams/mr/all/": [
@@ -1336,7 +1336,7 @@
 "2026-12-29"
 ],
 "exams/mr/ap-police/": [
-"78332c0ddd0c",
+"bcc7d52af63a",
 "2026-12-31"
 ],
 "exams/mr/ap-tet/": [
@@ -1384,7 +1384,7 @@
 "2026-12-29"
 ],
 "exams/mr/bihar-police-constable/": [
-"a489bf738d8a",
+"927494a49ccd",
 "2026-12-31"
 ],
 "exams/mr/bihar-stet/": [
@@ -1400,7 +1400,7 @@
 "2026-12-31"
 ],
 "exams/mr/bpsc-tre-4/": [
-"64af2d8d1bcd",
+"2cc0794099c5",
 "2026-12-31"
 ],
 "exams/mr/bsf-si-ldce/": [
@@ -1452,7 +1452,7 @@
 "2026-12-31"
 ],
 "exams/mr/csir-net/": [
-"f805bf9a4031",
+"7dacf6a9639d",
 "2026-12-31"
 ],
 "exams/mr/ctet/": [
@@ -1480,7 +1480,7 @@
 "2026-12-31"
 ],
 "exams/mr/delhi-police-constable/": [
-"bc57cdae17d3",
+"d3550722e0fa",
 "2026-12-31"
 ],
 "exams/mr/dsssb/": [
@@ -1568,19 +1568,19 @@
 "2026-12-29"
 ],
 "exams/mr/ibps-clerk/": [
-"74bdcacf606f",
-"2026-12-29"
+"98052ff6a7ff",
+"2026-12-31"
 ],
 "exams/mr/ibps-po/": [
-"13061f843550",
+"fa7abbf2e0fc",
 "2026-12-31"
 ],
 "exams/mr/ibps-rrb-oa/": [
-"d9b4a55284c6",
+"5196d2bd24a2",
 "2026-12-31"
 ],
 "exams/mr/ibps-so/": [
-"69b1ffd66661",
+"855c2ad0278c",
 "2026-12-31"
 ],
 "exams/mr/iiser-iat/": [
@@ -1616,7 +1616,7 @@
 "2026-12-31"
 ],
 "exams/mr/jk-police/": [
-"7d60861c2bb7",
+"e8262e9fad69",
 "2026-12-31"
 ],
 "exams/mr/jkcet/": [
@@ -1624,15 +1624,15 @@
 "2026-12-29"
 ],
 "exams/mr/jkpsc-cce/": [
-"4b79db28038c",
+"bad62f85581a",
 "2026-12-31"
 ],
 "exams/mr/jkssb-ja/": [
-"edb4e8ffbf06",
+"9b4a773c70df",
 "2026-12-31"
 ],
 "exams/mr/jnvst/": [
-"48a94937de60",
+"8bad716234ff",
 "2026-12-31"
 ],
 "exams/mr/jpsc-ccs/": [
@@ -1680,11 +1680,11 @@
 "2026-12-29"
 ],
 "exams/mr/kvs-nvs/": [
-"315b164619c2",
+"b8bcb54871e3",
 "2026-12-31"
 ],
 "exams/mr/lic-aao/": [
-"1ec306d73b6c",
+"1f7bb4a9db47",
 "2026-12-31"
 ],
 "exams/mr/madhya-pradesh-exams/": [
@@ -1692,11 +1692,11 @@
 "2026-12-29"
 ],
 "exams/mr/mah-bba-cet/": [
-"93daf27c8fc6",
+"74e073f2b382",
 "2026-12-31"
 ],
 "exams/mr/mah-bed-cet/": [
-"1cfda078d6b4",
+"06c722547df5",
 "2026-12-31"
 ],
 "exams/mr/mah-llb-cet/": [
@@ -1708,7 +1708,7 @@
 "2026-12-29"
 ],
 "exams/mr/mah-mca-cet/": [
-"b0f8749d28a2",
+"a36e5d19a50a",
 "2026-12-31"
 ],
 "exams/mr/maharashtra-exams/": [
@@ -1780,7 +1780,7 @@
 "2026-12-31"
 ],
 "exams/mr/nabard-grade-a/": [
-"1daa4bb0293a",
+"acbf64b6e483",
 "2026-12-31"
 ],
 "exams/mr/nagaland-exams/": [
@@ -1796,7 +1796,7 @@
 "2026-12-29"
 ],
 "exams/mr/nchm-jee/": [
-"ad6bd865c3ae",
+"13f5f5c4c186",
 "2026-12-31"
 ],
 "exams/mr/nda-cds-1/": [
@@ -1864,19 +1864,19 @@
 "2026-12-31"
 ],
 "exams/mr/rajasthan-police-constable/": [
-"ca49e9cd1625",
-"2026-12-29"
+"8a1e76ee0f8d",
+"2026-12-31"
 ],
 "exams/mr/rbi-assistant/": [
-"abc8dcf1f6be",
+"b76966b042d0",
 "2026-12-31"
 ],
 "exams/mr/rbi-grade-a/": [
-"ac501db3f29a",
+"81a90261b7a2",
 "2026-12-31"
 ],
 "exams/mr/rbi-grade-b/": [
-"4ebd852e6206",
+"4fc2e067057d",
 "2026-12-31"
 ],
 "exams/mr/reet/": [
@@ -1884,11 +1884,11 @@
 "2026-12-29"
 ],
 "exams/mr/rpf/": [
-"59fc6b20974d",
+"72903da24918",
 "2026-12-31"
 ],
 "exams/mr/rpsc-ras/": [
-"4a702786af2c",
+"c87357fdd22b",
 "2026-12-31"
 ],
 "exams/mr/rrb-alp/": [
@@ -1900,7 +1900,7 @@
 "2026-12-31"
 ],
 "exams/mr/rrb-je/": [
-"1e91626cf76a",
+"32c003100bfc",
 "2026-12-31"
 ],
 "exams/mr/rrb-ntpc-ug/": [
@@ -1908,15 +1908,15 @@
 "2026-12-31"
 ],
 "exams/mr/rrb-technician/": [
-"d1deb69b8da5",
+"5cffb9eb1c1b",
 "2026-12-31"
 ],
 "exams/mr/sbi-clerk/": [
-"85afd468dcfc",
+"fe44e0660b76",
 "2026-12-31"
 ],
 "exams/mr/sbi-po/": [
-"93cd738509d9",
+"1f68999b397a",
 "2026-12-31"
 ],
 "exams/mr/sikkim-exams/": [
@@ -1932,7 +1932,7 @@
 "2026-12-31"
 ],
 "exams/mr/snap/": [
-"40ce364b2c58",
+"2e935339613f",
 "2026-12-31"
 ],
 "exams/mr/srmjeee/": [
@@ -1956,11 +1956,11 @@
 "2026-12-31"
 ],
 "exams/mr/ssc-gd/": [
-"8dfff7b36768",
+"03ba0588b7a3",
 "2026-12-31"
 ],
 "exams/mr/ssc-je/": [
-"fbb8f1dd4344",
+"7ee0f3eb9e06",
 "2026-12-31"
 ],
 "exams/mr/ssc-mts/": [
@@ -2040,7 +2040,7 @@
 "2026-12-29"
 ],
 "exams/mr/up-police-si/": [
-"bb3d3e1823cb",
+"c7a4f3e5fc83",
 "2026-12-31"
 ],
 "exams/mr/uppsc-pcs/": [
@@ -2120,7 +2120,7 @@
 "2026-12-29"
 ],
 "exams/nabard-grade-a/": [
-"9c2de6239f7c",
+"2b7a2f8c0de5",
 "2026-12-31"
 ],
 "exams/nagaland-exams/": [
@@ -2136,7 +2136,7 @@
 "2026-12-29"
 ],
 "exams/nchm-jee/": [
-"22034c3a5089",
+"d81630070efd",
 "2026-12-31"
 ],
 "exams/nda-cds-1/": [
@@ -2204,19 +2204,19 @@
 "2026-12-31"
 ],
 "exams/rajasthan-police-constable/": [
-"84e7f7a8591c",
-"2026-12-29"
+"bd9d2cb5a428",
+"2026-12-31"
 ],
 "exams/rbi-assistant/": [
-"2fe1ca1cf6fe",
+"0efc56d1c0d1",
 "2026-12-31"
 ],
 "exams/rbi-grade-a/": [
-"e843166edc7a",
+"7cc346c31881",
 "2026-12-31"
 ],
 "exams/rbi-grade-b/": [
-"c1966accfacf",
+"37384ae918ce",
 "2026-12-31"
 ],
 "exams/reet/": [
@@ -2224,11 +2224,11 @@
 "2026-12-29"
 ],
 "exams/rpf/": [
-"9109bc8637ad",
+"992be339a6ac",
 "2026-12-31"
 ],
 "exams/rpsc-ras/": [
-"4e9ec2dcf23a",
+"e7af57910175",
 "2026-12-31"
 ],
 "exams/rrb-alp/": [
@@ -2240,7 +2240,7 @@
 "2026-12-31"
 ],
 "exams/rrb-je/": [
-"bec0a5f0d932",
+"6d59031da65b",
 "2026-12-31"
 ],
 "exams/rrb-ntpc-ug/": [
@@ -2248,15 +2248,15 @@
 "2026-12-31"
 ],
 "exams/rrb-technician/": [
-"5e08110060fd",
+"e972ee4fa5fe",
 "2026-12-31"
 ],
 "exams/sbi-clerk/": [
-"3771a72d54c9",
+"a6b801f619a3",
 "2026-12-31"
 ],
 "exams/sbi-po/": [
-"5b3b5fa66c89",
+"d1b0c36b2b8c",
 "2026-12-31"
 ],
 "exams/sikkim-exams/": [
@@ -2272,7 +2272,7 @@
 "2026-12-31"
 ],
 "exams/snap/": [
-"9f20b562c575",
+"d40fe8eb1bc8",
 "2026-12-31"
 ],
 "exams/srmjeee/": [
@@ -2296,11 +2296,11 @@
 "2026-12-31"
 ],
 "exams/ssc-gd/": [
-"69ce8ff5671e",
+"928e3fe1ad9c",
 "2026-12-31"
 ],
 "exams/ssc-je/": [
-"7096690a2745",
+"1238bfdbb1db",
 "2026-12-31"
 ],
 "exams/ssc-mts/": [
@@ -2380,7 +2380,7 @@
 "2026-12-29"
 ],
 "exams/up-police-si/": [
-"8d21e305075a",
+"d925e822f4a3",
 "2026-12-31"
 ],
 "exams/uppsc-pcs/": [
@@ -2656,8 +2656,8 @@
 "2026-12-29"
 ],
 "practice/": [
-"096c44a21e60",
-"2026-12-29"
+"f2c919fecfe5",
+"2026-12-31"
 ],
 "practice/algebra/": [
 "478510c1a411",
@@ -2685,6 +2685,10 @@
 ],
 "practice/average/": [
 "f1d718c34a96",
+"2026-12-31"
+],
+"practice/banking-awareness/": [
+"9c443b8f3785",
 "2026-12-31"
 ],
 "practice/basic-law-and-citizens-rights/": [
@@ -2812,7 +2816,7 @@
 "2026-12-31"
 ],
 "practice/graphs-and-pie-charts/": [
-"e4fd60547e85",
+"f4be0168c0b6",
 "2026-12-31"
 ],
 "practice/gujarat-gk/": [
@@ -2824,8 +2828,8 @@
 "2026-12-29"
 ],
 "practice/hi/": [
-"95eec51d3d59",
-"2026-12-29"
+"799703f9ecf6",
+"2026-12-31"
 ],
 "practice/hi/algebra/": [
 "115a097dfeb6",
@@ -2853,6 +2857,10 @@
 ],
 "practice/hi/average/": [
 "2a9d04f2f8c9",
+"2026-12-31"
+],
+"practice/hi/banking-awareness/": [
+"7ced450118c0",
 "2026-12-31"
 ],
 "practice/hi/basic-law-and-citizens-rights/": [
@@ -2980,7 +2988,7 @@
 "2026-12-31"
 ],
 "practice/hi/graphs-and-pie-charts/": [
-"4a162d929f25",
+"bff59ab2cdb0",
 "2026-12-31"
 ],
 "practice/hi/gujarat-gk/": [
@@ -3120,8 +3128,8 @@
 "2026-12-29"
 ],
 "practice/hi/labour-laws-and-social-security/": [
-"35288234ccbe",
-"2026-12-29"
+"ba17038cb37e",
+"2026-12-31"
 ],
 "practice/hi/laws-that-protect-women-and-children/": [
 "66298a11e047",
@@ -3556,8 +3564,8 @@
 "2026-12-29"
 ],
 "practice/labour-laws-and-social-security/": [
-"42a3d241152f",
-"2026-12-29"
+"76b9edef57eb",
+"2026-12-31"
 ],
 "practice/laws-that-protect-women-and-children/": [
 "821cd40ce0ad",
@@ -3580,8 +3588,8 @@
 "2026-12-29"
 ],
 "practice/mr/": [
-"38e57b9a0075",
-"2026-12-29"
+"18604e396b1b",
+"2026-12-31"
 ],
 "practice/mr/algebra/": [
 "ff60d450eecf",
@@ -3609,6 +3617,10 @@
 ],
 "practice/mr/average/": [
 "5e922c74a5ce",
+"2026-12-31"
+],
+"practice/mr/banking-awareness/": [
+"077e29fb57a1",
 "2026-12-31"
 ],
 "practice/mr/basic-law-and-citizens-rights/": [
@@ -3736,7 +3748,7 @@
 "2026-12-31"
 ],
 "practice/mr/graphs-and-pie-charts/": [
-"f00466f7dd69",
+"84fc01811585",
 "2026-12-31"
 ],
 "practice/mr/gujarat-gk/": [
@@ -3876,8 +3888,8 @@
 "2026-12-29"
 ],
 "practice/mr/labour-laws-and-social-security/": [
-"a6c43948013a",
-"2026-12-29"
+"6beb4507f901",
+"2026-12-31"
 ],
 "practice/mr/laws-that-protect-women-and-children/": [
 "166c7dc2c1e8",

@@ -63,9 +63,9 @@
    "पुढचे टप्पे, जसे दुसरा पेपर, टायपिंग किंवा शारीरिक चाचणी"
   ],
   "bankga": [
-   "banking awareness",
-   "बैंकिंग जागरूकता",
-   "बँकिंग ज्ञान"
+   "the banking news of the last months",
+   "पिछले महीनों की बैंकिंग ख़बरें",
+   "मागील महिन्यांच्या बँकिंगच्या बातम्या"
   ],
   "descr": [
    "written answers and the interview",
@@ -285,43 +285,43 @@
    "k": "cpo"
   },
   "sbi-clerk": {
-   "t": "maths reasoning english",
+   "t": "maths reasoning english banking",
    "k": "bank",
    "g": "bankga later"
   },
   "ibps-clerk": {
-   "t": "maths reasoning english",
+   "t": "maths reasoning english banking",
    "k": "bank",
    "g": "bankga later"
   },
   "sbi-po": {
-   "t": "maths reasoning english",
+   "t": "maths reasoning english banking",
    "g": "bankga descr",
    "k": "sbipo"
   },
   "ibps-po": {
-   "t": "maths reasoning english",
+   "t": "maths reasoning english banking",
    "g": "bankga descr",
    "k": "ibpo"
   },
   "ibps-rrb-oa": {
-   "t": "maths*3 reasoning*3 english*3 computer current",
+   "t": "maths*3 reasoning*3 english*3 computer current banking",
    "g": "bankga",
    "mains": true,
    "k": "rrboa"
   },
   "nabard-grade-a": {
-   "t": "maths*3 reasoning*3 english*3 computer current",
+   "t": "maths*3 reasoning*3 english*3 computer current banking",
    "g": "esi descr",
    "k": "nabard"
   },
   "rbi-grade-a": {
-   "t": "maths*2 reasoning*2 english economy*2 current*2",
+   "t": "maths*2 reasoning*2 english economy*2 current*2 banking*3",
    "g": "bankga descr",
    "k": "rbia"
   },
   "rbi-grade-b": {
-   "t": "economy*2 current*2 polity geography reasoning*2 maths english",
+   "t": "economy*2 current*2 polity geography reasoning*2 maths english banking*3",
    "g": "bankga fin descr",
    "k": "rbib"
   },
@@ -887,7 +887,7 @@
    "g": "tetl1"
   },
   "rbi-assistant": {
-   "t": "maths reasoning english",
+   "t": "maths reasoning english banking",
    "k": "bank",
    "g": "bankga later"
   },
@@ -989,7 +989,7 @@
    "g": "later"
   },
   "lic-aao": {
-   "t": "reasoning*5 maths*5 english*3 current",
+   "t": "reasoning*5 maths*5 english*3 current banking",
    "k": "aao",
    "g": "insur descr"
   },

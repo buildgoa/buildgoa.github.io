@@ -1581,3 +1581,44 @@ The Atal Pension Yojana of 2015 is meant mostly for whom? => Workers in the unor
 Under the Pradhan Mantri Shram Yogi Maandhan scheme, what monthly pension does a worker get after 60? => ₹3,000 => Pradhan Mantri Shram Yogi Mandhan
 Which body looks after the National Pension System (NPS)? => PFRDA => National Pension System
 Which union did Gandhiji help to start for the mill workers of Ahmedabad? => Textile Labour Association => SEWA, Textile Labour Association (Anasuya Sarabhai: known fact)
+# Banking awareness, 40, 31 December 2026: question => answer => source
+The Reserve Bank of India was set up on the advice of which commission? => Hilton Young Commission => Reserve Bank of India
+Where was the central office of the RBI before it moved to Mumbai in 1937? => Kolkata => Reserve Bank of India
+Who was the first Indian to become Governor of the RBI? => C. D. Deshmukh => C. D. Deshmukh
+In which year did the government take over the ownership of the RBI? => 1949 => Reserve Bank of India
+How many members does the Monetary Policy Committee, which decides the repo rate, have? => Six => Monetary Policy Committee (India)
+Banks must keep a part of their deposits with themselves as cash, gold or approved securities. What is this share called? => Statutory Liquidity Ratio => Statutory liquidity ratio
+On which date did NABARD come into existence? => 12 July 1982 => National Bank for Agriculture and Rural Development
+SIDBI, the development bank for small industries, has its head office in => Lucknow => Small Industries Development Bank of India
+What is the main work of the EXIM Bank of India? => Finance for foreign trade => Exim Bank of India
+The National Housing Bank began its work in which year? => 1988 => National Housing Bank (India)
+The first Regional Rural Banks were opened on which date? => 2 October 1975 => Regional rural bank
+How is the ownership of a Regional Rural Bank shared by the Centre, the sponsor bank and the State? => 50%, 35% and 15% => Regional rural bank
+Up to what amount are the deposits of one person in one bank insured in India? => ₹5 lakh => DICGC website and FAQ, 2026
+Which body insures the deposits that people keep in banks? => DICGC => DICGC
+Meera has ₹4 lakh in each of two branches of the same bank. How much of her money is insured? => ₹5 lakh => DICGC FAQ
+Which of these is a payments bank NOT allowed to do? => Give loans => Payments bank
+What is the most that one customer can keep in a payments bank? => ₹2 lakh => Banking in India
+Payments banks were suggested by a committee headed by => Nachiket Mor => Payments bank
+How many characters does an IFSC code have? => 11 => Indian Financial System Code
+What is always the fifth character of an IFSC code? => 0 (zero) => Indian Financial System Code
+Since December 2019, at what times can money be sent by NEFT? => At any time, every day => National Electronic Funds Transfer
+Which law of 2002 lets a bank take over and sell the property given as security for a bad loan? => SARFAESI Act => SARFAESI Act, 2002
+After how many days without payment does a normal bank loan become a non-performing asset (NPA)? => 90 days => Non-performing asset
+India’s single law for companies and people who cannot pay their debts, the Insolvency and Bankruptcy Code, is of which year? => 2016 => Insolvency and Bankruptcy Code, 2016
+The Basel norms are rules about => keeping banks safe with enough capital => Basel Committee on Banking Supervision
+Which Act took the place of FERA, the older law on foreign exchange? => FEMA, 1999 => Foreign Exchange Management Act
+Which law of 1881 deals with cheques, bills of exchange and promissory notes? => Negotiable Instruments Act => Negotiable Instruments Act, 1881
+What do two parallel lines across a cheque mean? => It is paid only through a bank account => Crossing of cheques
+Between which two numbers does a CIBIL score lie? => 300 and 900 => TransUnion CIBIL
+Which class of Mudra loan is for the smallest amounts, up to ₹50,000? => Shishu => Pradhan Mantri Mudra Yojana
+Which scheme, begun on 28 August 2014, opened bank accounts for people who had none? => Pradhan Mantri Jan Dhan Yojana => Pradhan Mantri Jan Dhan Yojana
+Stand-Up India gives loans of ₹10 lakh to ₹1 crore to women and to => the SC and ST communities => Stand-Up India
+In which year did the Kisan Credit Card begin? => 1998 => Kisan Credit Card
+Who issues the digital rupee (e-rupee)? => Reserve Bank of India => Digital rupee
+The BHIM app, launched on 30 December 2016, is used for => paying from a bank account by phone => BHIM
+In which year was the NPCI, which runs UPI and RuPay, founded? => 2008 => National Payments Corporation of India
+A customer’s complaint against a bank is not settled by the bank. Who can hear it free of charge? => The RBI Ombudsman => Reserve Bank Integrated Ombudsman Scheme, 2026
+The New Development Bank, started by the BRICS countries, has its head office in => Shanghai => New Development Bank
+What does the Financial Action Task Force (FATF), formed in 1989, work against? => Money laundering => Financial Action Task Force
+How does an investor earn on a treasury bill, which pays no interest? => It is bought below its face value => Treasury bill
