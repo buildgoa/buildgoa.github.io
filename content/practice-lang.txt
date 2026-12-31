@@ -2238,6 +2238,7 @@ Labour laws and social security | श्रम क़ानून और सा�
 Freedom movement and culture | स्वतंत्रता आंदोलन और संस्कृति | स्वातंत्र्यलढा आणि संस्कृती
 Constitution and economy | संविधान और अर्थव्यवस्था | राज्यघटना आणि अर्थव्यवस्था
 General aptitude | सामान्य अभिरुचि | सामान्य अभियोग्यता
+Physics and Chemistry | भौतिकी और रसायन | भौतिकशास्त्र आणि रसायनशास्त्र
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2636,6 +2637,111 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= Railway, SSC and bank exams
+h रेलवे, SSC और बैंक परीक्षाएँ
+m रेल्वे, SSC आणि बँक परीक्षा
+= State exams
+h राज्य परीक्षाएँ
+m राज्य परीक्षा
+= UPSC, defence and police
+h UPSC, रक्षा और पुलिस
+m UPSC, संरक्षण आणि पोलिस
+= SBI PO prelims pattern
+h SBI PO प्रारंभिक पैटर्न
+m SBI PO पूर्व परीक्षा पॅटर्न
+= In the real exam each part is locked to 20 minutes. Here you have one clock, so try to keep to that yourself.
+h असली परीक्षा में हर भाग के लिए ठीक 20 मिनट मिलते हैं। यहाँ एक ही घड़ी है, इसलिए यह सीमा ख़ुद रखने की कोशिश करें।
+m खऱ्या परीक्षेत प्रत्येक भागासाठी ठरलेली 20 मिनिटे असतात. इथे एकच घड्याळ आहे, म्हणून ही मर्यादा स्वतः पाळण्याचा प्रयत्न करा.
+= IBPS PO prelims pattern
+h IBPS PO प्रारंभिक पैटर्न
+m IBPS PO पूर्व परीक्षा पॅटर्न
+= This is the 2026 pattern: maths has 35 questions for 30 marks, and reasoning has 35 questions for 40 marks. In the real exam each part is locked to 20 minutes. Here you have one clock, so try to keep to that yourself.
+h यह 2026 का पैटर्न है: गणित में 35 प्रश्न 30 अंकों के हैं, और तर्कशक्ति में 35 प्रश्न 40 अंकों के। असली परीक्षा में हर भाग के लिए ठीक 20 मिनट मिलते हैं। यहाँ एक ही घड़ी है, इसलिए यह सीमा ख़ुद रखने की कोशिश करें।
+m हा 2026 चा पॅटर्न आहे: गणितात 35 प्रश्न 30 गुणांचे आहेत, आणि तर्कशक्तीत 35 प्रश्न 40 गुणांचे. खऱ्या परीक्षेत प्रत्येक भागासाठी ठरलेली 20 मिनिटे असतात. इथे एकच घड्याळ आहे, म्हणून ही मर्यादा स्वतः पाळण्याचा प्रयत्न करा.
+= IBPS RRB Office Assistant prelims pattern
+h IBPS RRB ऑफ़िस असिस्टेंट प्रारंभिक पैटर्न
+m IBPS RRB ऑफिस असिस्टंट पूर्व परीक्षा पॅटर्न
+= In 2026 reasoning is reported to have 25 minutes and maths 20. The mains also has English or Hindi, computers and general awareness.
+h 2026 में तर्कशक्ति के लिए 25 मिनट और गणित के लिए 20 मिनट बताए गए हैं। मुख्य परीक्षा में अंग्रेज़ी या हिंदी, कंप्यूटर और सामान्य जागरूकता भी होती है।
+m 2026 मध्ये तर्कशक्तीसाठी 25 मिनिटे आणि गणितासाठी 20 मिनिटे असल्याचे सांगितले जाते. मुख्य परीक्षेत इंग्रजी किंवा हिंदी, संगणक आणि सामान्य जागरूकताही असते.
+= IBPS RRB Office Assistant mains pattern
+h IBPS RRB ऑफ़िस असिस्टेंट मुख्य परीक्षा पैटर्न
+m IBPS RRB ऑफिस असिस्टंट मुख्य परीक्षा पॅटर्न
+= The real mains has 40 questions in every part. Computers has 35 here, because that is all we have so far. Banking awareness beyond this is not covered yet.
+h असली मुख्य परीक्षा के हर भाग में 40 प्रश्न होते हैं। यहाँ कंप्यूटर के 35 हैं, क्योंकि अभी हमारे पास इतने ही हैं। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
+m खऱ्या मुख्य परीक्षेच्या प्रत्येक भागात 40 प्रश्न असतात. इथे संगणकाचे 35 आहेत, कारण सध्या आमच्याकडे तेवढेच आहेत. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= RBI Grade A Paper 1 pattern
+h RBI ग्रेड A पेपर 1 पैटर्न
+m RBI ग्रेड A पेपर 1 पॅटर्न
+= In the real exam the parts are reported to be locked to 45, 45, 15 and 30 minutes. Paper 2 is written English, for 30 marks, and is not here. Banking awareness beyond this is not covered yet.
+h असली परीक्षा में भागों के लिए 45, 45, 15 और 30 मिनट तय बताए गए हैं। पेपर 2 लिखित अंग्रेज़ी है, 30 अंकों का, और यहाँ नहीं है। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
+m खऱ्या परीक्षेत भागांसाठी 45, 45, 15 आणि 30 मिनिटे ठरलेली असल्याचे सांगितले जाते. पेपर 2 लेखी इंग्रजीचा आहे, 30 गुणांचा, आणि तो इथे नाही. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= RBI Grade B Phase 1 pattern
+h RBI ग्रेड B चरण 1 पैटर्न
+m RBI ग्रेड B टप्पा 1 पॅटर्न
+= In the real exam the parts are reported to be locked to 25, 45, 25 and 25 minutes. General awareness there leans on banking and finance news of the last months. Banking awareness beyond this is not covered yet.
+h असली परीक्षा में भागों के लिए 25, 45, 25 और 25 मिनट तय बताए गए हैं। वहाँ सामान्य जागरूकता में पिछले महीनों की बैंकिंग और वित्त की ख़बरें ज़्यादा होती हैं। इससे आगे की बैंकिंग जानकारी अभी शामिल नहीं है।
+m खऱ्या परीक्षेत भागांसाठी 25, 45, 25 आणि 25 मिनिटे ठरलेली असल्याचे सांगितले जाते. तिथे सामान्य जागरूकतेत मागील महिन्यांच्या बँकिंग आणि वित्तविषयक बातम्या जास्त असतात. यापुढील बँकिंगची माहिती अजून समाविष्ट नाही.
+= NABARD Grade A prelims: six of the eight parts
+h NABARD ग्रेड A प्रारंभिक: आठ में से छह भाग
+m NABARD ग्रेड A पूर्व परीक्षा: आठपैकी सहा भाग
+= The real prelims has 200 questions in 2 hours. The other 80 are on economic and social issues and on agriculture and rural development. They decide the shortlist with general awareness, and they are not here yet.
+h असली प्रारंभिक परीक्षा में 2 घंटे में 200 प्रश्न होते हैं। बाक़ी 80 प्रश्न आर्थिक और सामाजिक मुद्दों तथा कृषि और ग्रामीण विकास पर हैं। सामान्य जागरूकता के साथ वही शॉर्टलिस्ट तय करते हैं, और वे अभी यहाँ नहीं हैं।
+m खऱ्या पूर्व परीक्षेत 2 तासांत 200 प्रश्न असतात. उरलेले 80 प्रश्न आर्थिक व सामाजिक मुद्दे आणि कृषी व ग्रामीण विकास यांवर असतात. सामान्य जागरूकतेसह तेच पुढील निवड ठरवतात, आणि ते अजून इथे नाहीत.
+= SSC MTS pattern
+h SSC MTS पैटर्न
+m SSC MTS पॅटर्न
+= The real paper has two sessions of 45 minutes: maths and reasoning first, then general awareness and English. You must take both. This is the pattern of the last exam.
+h असली पेपर में 45 मिनट के दो सत्र होते हैं: पहले गणित और तर्कशक्ति, फिर सामान्य जागरूकता और अंग्रेज़ी। दोनों देना ज़रूरी है। यह पिछली परीक्षा का पैटर्न है।
+m खऱ्या पेपरमध्ये 45 मिनिटांची दोन सत्रे असतात: आधी गणित आणि तर्कशक्ती, मग सामान्य जागरूकता आणि इंग्रजी. दोन्ही देणे आवश्यक आहे. हा मागील परीक्षेचा पॅटर्न आहे.
+= SSC CPO Paper 1 pattern
+h SSC CPO पेपर 1 पैटर्न
+m SSC CPO पेपर 1 पॅटर्न
+= This is the new pattern from the 2026 notice. Each part is locked to 15 minutes there. Paper 2 and the physical tests come later.
+h यह 2026 के नोटिस का नया पैटर्न है। वहाँ हर भाग के लिए ठीक 15 मिनट हैं। पेपर 2 और शारीरिक परीक्षाएँ बाद में होती हैं।
+m हा 2026 च्या सूचनेतील नवा पॅटर्न आहे. तिथे प्रत्येक भागासाठी ठरलेली 15 मिनिटे आहेत. पेपर 2 आणि शारीरिक चाचण्या नंतर होतात.
+= RRB ALP CBT-1 pattern
+h RRB ALP CBT-1 पैटर्न
+m RRB ALP CBT-1 पॅटर्न
+= This is the pattern of the last CBT-1. It only picks people for CBT-2, which also has your trade.
+h यह पिछले CBT-1 का पैटर्न है। यह केवल CBT-2 के लिए लोगों को चुनता है, जिसमें आपका ट्रेड भी होता है।
+m हा मागील CBT-1 चा पॅटर्न आहे. तो फक्त CBT-2 साठी लोकांची निवड करतो, ज्यात तुमचा ट्रेडही असतो.
+= RRB Technician Grade 3 pattern
+h RRB तकनीशियन ग्रेड 3 पैटर्न
+m RRB तंत्रज्ञ ग्रेड 3 पॅटर्न
+= This is for Grade 3. The Grade 1 (Signal) paper is different: it has more computers and basic science.
+h यह ग्रेड 3 के लिए है। ग्रेड 1 (सिग्नल) का पेपर अलग है: उसमें कंप्यूटर और बुनियादी विज्ञान ज़्यादा होता है।
+m हे ग्रेड 3 साठी आहे. ग्रेड 1 (सिग्नल) चा पेपर वेगळा असतो: त्यात संगणक आणि मूलभूत विज्ञान जास्त असते.
+= RRB JE CBT-2: the common part
+h RRB JE CBT-2: साझा भाग
+m RRB JE CBT-2: समान भाग
+= The real CBT-2 has 150 questions in 2 hours. The other 100 are on your own branch and are not here, so 40 minutes is a good target.
+h असली CBT-2 में 2 घंटे में 150 प्रश्न होते हैं। बाक़ी 100 आपकी अपनी शाखा पर हैं और यहाँ नहीं हैं, इसलिए 40 मिनट अच्छा लक्ष्य है।
+m खऱ्या CBT-2 मध्ये 2 तासांत 150 प्रश्न असतात. उरलेले 100 तुमच्या स्वतःच्या शाखेवर असतात आणि इथे नाहीत, म्हणून 40 मिनिटे हे चांगले लक्ष्य आहे.
+= RRB JE CBT-1 pattern
+h RRB JE CBT-1 पैटर्न
+m RRB JE CBT-1 पॅटर्न
+= CBT-1 is the same for every branch. In 2026 the subjects were reported to come mixed, not one after the other.
+h CBT-1 हर शाखा के लिए एक जैसा है। 2026 में विषय मिले-जुले आने की ख़बर थी, एक के बाद एक नहीं।
+m CBT-1 प्रत्येक शाखेसाठी सारखाच असतो. 2026 मध्ये विषय एकामागून एक नव्हे, तर मिसळून आल्याचे सांगितले गेले.
+= Goa SSC CBT-1 without Konkani
+h गोवा SSC CBT-1, कोंकणी के बिना
+m गोवा SSC CBT-1, कोंकणीशिवाय
+= The subjects, the marks and the time are from the official advertisement of 14 December 2026. The real CBT-1 has 60 marks in 75 minutes. The real test also has 10 marks of Konkani, and you must score at least 4 of them. Konkani is not here yet. You need 45%, or 40% for OBC and 35% for SC, ST and disabled candidates.
+h विषय, अंक और समय 14 दिसंबर 2026 के आधिकारिक विज्ञापन से हैं। असली CBT-1 में 75 मिनट में 60 अंक होते हैं। असली टेस्ट में कोंकणी के 10 अंक भी होते हैं, और उनमें कम से कम 4 लाना ज़रूरी है। कोंकणी अभी यहाँ नहीं है। 45% चाहिए, OBC के लिए 40%, और SC, ST तथा दिव्यांग उम्मीदवारों के लिए 35%।
+m विषय, गुण आणि वेळ 14 डिसेंबर 2026 च्या अधिकृत जाहिरातीतील आहेत. खऱ्या CBT-1 मध्ये 75 मिनिटांत 60 गुण असतात. खऱ्या चाचणीत कोंकणीचे 10 गुणही असतात, आणि त्यांपैकी किमान 4 मिळवणे आवश्यक आहे. कोंकणी अजून इथे नाही. 45% हवेत, OBC साठी 40%, आणि SC, ST व दिव्यांग उमेदवारांसाठी 35%.
+= Goa SSC CBT-2 with Goa awareness
+h गोवा SSC CBT-2, गोवा की जानकारी के साथ
+m गोवा SSC CBT-2, गोव्याच्या माहितीसह
+= The subjects, the marks and the time are from the official advertisement of 14 December 2026. This CBT-2 is for Barber, Dhobi, Police Constable (Sweeper), Ticket Collector, Ahya, Field Worker, Field Assistant and Assistant Dhobi-cum-Helper. The final list is made from it. You need 45%, or 40% for OBC and 35% for SC, ST and disabled candidates.
+h विषय, अंक और समय 14 दिसंबर 2026 के आधिकारिक विज्ञापन से हैं। यह CBT-2 नाई, धोबी, पुलिस कांस्टेबल (स्वीपर), टिकट कलेक्टर, आया, फ़ील्ड वर्कर, फ़ील्ड असिस्टेंट और असिस्टेंट धोबी-कम-हेल्पर के लिए है। अंतिम सूची इसी से बनती है। 45% चाहिए, OBC के लिए 40%, और SC, ST तथा दिव्यांग उम्मीदवारों के लिए 35%।
+m विषय, गुण आणि वेळ 14 डिसेंबर 2026 च्या अधिकृत जाहिरातीतील आहेत. हा CBT-2 न्हावी, धोबी, पोलिस कॉन्स्टेबल (स्वीपर), तिकीट कलेक्टर, आया, फील्ड वर्कर, फील्ड असिस्टंट आणि असिस्टंट धोबी-कम-हेल्पर यांसाठी आहे. अंतिम यादी यावरूनच बनते. 45% हवेत, OBC साठी 40%, आणि SC, ST व दिव्यांग उमेदवारांसाठी 35%.
+= Goa SSC CBT-2 with computers
+h गोवा SSC CBT-2, कंप्यूटर के साथ
+m गोवा SSC CBT-2, संगणकासह
+= The subjects, the marks and the time are from the official advertisement of 14 December 2026. This CBT-2 is for Multi-Tasking Staff, Bailiff and Court Master. The final list is made from it. You need 45%, or 40% for OBC and 35% for SC, ST and disabled candidates.
+h विषय, अंक और समय 14 दिसंबर 2026 के आधिकारिक विज्ञापन से हैं। यह CBT-2 मल्टी-टास्किंग स्टाफ़, बेलिफ़ और कोर्ट मास्टर के लिए है। अंतिम सूची इसी से बनती है। 45% चाहिए, OBC के लिए 40%, और SC, ST तथा दिव्यांग उम्मीदवारों के लिए 35%।
+m विषय, गुण आणि वेळ 14 डिसेंबर 2026 च्या अधिकृत जाहिरातीतील आहेत. हा CBT-2 मल्टी-टास्किंग स्टाफ, बेलिफ आणि कोर्ट मास्टर यांसाठी आहे. अंतिम यादी यावरूनच बनते. 45% हवेत, OBC साठी 40%, आणि SC, ST व दिव्यांग उमेदवारांसाठी 35%.
 = Account
 h खाता
 m खाते

@@ -276,11 +276,13 @@
   },
   "ssc-mts": {
    "t": "maths reasoning english gk current",
-   "g": "later"
+   "g": "later",
+   "k": "mts"
   },
   "ssc-cpo": {
    "t": "maths reasoning english gk current",
-   "g": "later"
+   "g": "later",
+   "k": "cpo"
   },
   "sbi-clerk": {
    "t": "maths reasoning english",
@@ -294,28 +296,34 @@
   },
   "sbi-po": {
    "t": "maths reasoning english",
-   "g": "bankga descr"
+   "g": "bankga descr",
+   "k": "sbipo"
   },
   "ibps-po": {
    "t": "maths reasoning english",
-   "g": "bankga descr"
+   "g": "bankga descr",
+   "k": "ibpo"
   },
   "ibps-rrb-oa": {
    "t": "maths*3 reasoning*3 english*3 computer current",
    "g": "bankga",
-   "mains": true
+   "mains": true,
+   "k": "rrboa"
   },
   "nabard-grade-a": {
    "t": "maths*3 reasoning*3 english*3 computer current",
-   "g": "esi descr"
+   "g": "esi descr",
+   "k": "nabard"
   },
   "rbi-grade-a": {
-   "t": "maths reasoning english current",
-   "g": "rest"
+   "t": "maths*2 reasoning*2 english economy*2 current*2",
+   "g": "bankga descr",
+   "k": "rbia"
   },
   "rbi-grade-b": {
-   "t": "maths reasoning english current",
-   "g": "fin descr"
+   "t": "economy*2 current*2 polity geography reasoning*2 maths english",
+   "g": "bankga fin descr",
+   "k": "rbib"
   },
   "rrb-ntpc-ug": {
    "t": "maths*3 reasoning*3 gk*4 current",
@@ -329,11 +337,13 @@
   },
   "rrb-alp": {
    "t": "maths reasoning science current",
-   "g": "later"
+   "g": "later",
+   "k": "alp"
   },
   "gssc-group-c": {
-   "t": "goa*3 maths*2 reasoning*2 english*2",
-   "g": "statebud rest"
+   "t": "english*3 reasoning*3 maths*2 goa*2 computer",
+   "g": "tetkon rest",
+   "k": "goa1"
   },
   "afcat-1": {
    "t": "maths reasoning english gk current",
@@ -683,11 +693,13 @@
   },
   "rrb-je": {
    "t": "gk science*2 computer ntenv maths reasoning",
-   "g": "rest"
+   "g": "rest",
+   "k": "rje2"
   },
   "rrb-technician": {
    "t": "science*4 maths*2 reasoning*2 gk current",
-   "g": "later"
+   "g": "later",
+   "k": "rtech"
   },
   "agniveer-army": {
    "t": "maths*3 science*3 gk*3 reasoning",
@@ -942,6 +954,11 @@
    "t": "maths*4 reasoning*4 data*2 dgraph*2 dtable",
    "k": "csira",
    "g": "stetsub"
+  },
+  "gssc-fso-va": {
+   "t": "english*3 reasoning*3 maths*2 goa",
+   "g": "tetkon stetsub",
+   "k": "goa1"
   }
  }
 }

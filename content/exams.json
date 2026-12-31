@@ -617,7 +617,26 @@
    "v": false,
    "aka": [
     "IBPS RRB Clerk"
-   ]
+   ],
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "Reasoning Ability",
+      40,
+      40
+     ],
+     [
+      "Numerical Ability",
+      40,
+      40
+     ]
+    ],
+    "t": "45 minutes",
+    "neg": "a quarter of the marks for a wrong answer",
+    "x": "The mains has five parts of 40 questions in 2 hours, for 200 marks: Reasoning, Computers, General Awareness, English or Hindi, and Numerical Ability.",
+    "ok": false
+   }
   },
   {
    "id": "nabard-grade-a",
@@ -644,7 +663,56 @@
      "d": "2027-03-14"
     }
    ],
-   "v": false
+   "v": false,
+   "pat": {
+    "h": "Prelims paper (2026)",
+    "r": [
+     [
+      "Reasoning",
+      20,
+      20
+     ],
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Computer Knowledge",
+      20,
+      20
+     ],
+     [
+      "Quantitative Aptitude",
+      20,
+      20
+     ],
+     [
+      "Decision Making",
+      10,
+      10
+     ],
+     [
+      "General Awareness",
+      20,
+      20
+     ],
+     [
+      "Economic and Social Issues",
+      40,
+      40
+     ],
+     [
+      "Agriculture and Rural Development",
+      40,
+      40
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "¼ mark for a wrong answer",
+    "x": "The first five parts only need a pass. The last three decide who goes to the mains.",
+    "ok": false
+   }
   },
   {
    "id": "rbi-grade-a",
@@ -662,7 +730,36 @@
     }
    ],
    "note": "Applications closed on 24 December 2026.",
-   "v": false
+   "v": false,
+   "pat": {
+    "h": "Paper 1 (2026)",
+    "r": [
+     [
+      "Reasoning",
+      50,
+      50
+     ],
+     [
+      "Quantitative Aptitude and Data Analysis",
+      50,
+      50
+     ],
+     [
+      "English Language",
+      20,
+      20
+     ],
+     [
+      "General Awareness",
+      50,
+      50
+     ]
+    ],
+    "t": "135 minutes: 45, 45, 15 and 30 minutes for the four parts",
+    "neg": "⅓ mark for a wrong answer",
+    "x": "Paper 2 is written English for 30 marks: two essays and a précis, typed in 45 minutes.",
+    "ok": false
+   }
   },
   {
    "id": "rbi-grade-b",
@@ -685,7 +782,36 @@
     }
    ],
    "note": "RBI gives only months for now.",
-   "v": false
+   "v": false,
+   "pat": {
+    "h": "Phase 1 paper (2026)",
+    "r": [
+     [
+      "General Awareness",
+      80,
+      80
+     ],
+     [
+      "Reasoning",
+      60,
+      60
+     ],
+     [
+      "English Language",
+      30,
+      30
+     ],
+     [
+      "Quantitative Aptitude",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours: 25, 45, 25 and 25 minutes for the four parts",
+    "neg": "¼ mark for a wrong answer",
+    "x": "Phase 2 has three papers: economic and social issues, written English, and finance and management.",
+    "ok": false
+   }
   },
   {
    "id": "rrb-ntpc-ug",
@@ -756,7 +882,37 @@
     }
    ],
    "note": "Apply separately for each post. One common first-stage CBT covers them all; its date will be on the GSSC website and in a local daily.",
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "CBT-1, the same for all posts",
+    "r": [
+     [
+      "English and Comprehension",
+      20,
+      20
+     ],
+     [
+      "Numerical Ability",
+      10,
+      10
+     ],
+     [
+      "Reasoning",
+      20,
+      20
+     ],
+     [
+      "Konkani Language",
+      10,
+      10
+     ]
+    ],
+    "t": "75 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": true,
+    "src": "Advertisement 5 of 2026",
+    "x": "You must score at least 4 of the 10 marks in Konkani. CBT-2 also has 60 marks in 75 minutes: English 20, Numerical Ability 10, Reasoning 10 and 20 on a subject for your post, such as computers or general awareness of Goa. The final list is made from CBT-2."
+   }
   },
   {
    "id": "gssc-fso-va",
