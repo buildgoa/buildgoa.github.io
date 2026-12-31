@@ -2244,6 +2244,17 @@ Maths and reasoning | गणित और तर्कशक्ति | गण�
 History and national movement | इतिहास और राष्ट्रीय आंदोलन | इतिहास आणि राष्ट्रीय चळवळ
 Graphs and tables | ग्राफ़ और तालिकाएँ | आलेख आणि तक्ते
 Jammu and Kashmir and general awareness | जम्मू-कश्मीर और सामान्य जागरूकता | जम्मू-काश्मीर आणि सामान्य जागरूकता
+Algebra | बीजगणित | बीजगणित
+Calculus | कलन | कलन
+Coordinate geometry and vectors | निर्देशांक ज्यामिति और सदिश | निर्देशांक भूमिती आणि सदिश
+Trigonometry and probability | त्रिकोणमिति और प्रायिकता | त्रिकोणमिती आणि संभाव्यता
+Averages and tables | औसत और तालिकाएँ | सरासरी आणि तक्ते
+History and polity | इतिहास और राजव्यवस्था | इतिहास आणि राज्यव्यवस्था
+Vocabulary | शब्द ज्ञान | शब्दसंग्रह
+Intelligence | मानसिक योग्यता | बौद्धिक क्षमता
+Business maths | व्यावसायिक गणित | व्यावसायिक गणित
+Maths and data | गणित और आँकड़े | गणित आणि माहिती
+Analytical reasoning | विश्लेषणात्मक तर्क | विश्लेषणात्मक तर्कशक्ती
 @rel
 # the 12 family patterns, in the order of REL in practice-gen.js: text ^ question ^ answer ^ three wrong (;) ^ why
 # Hindi and Marathi name each relation exactly, so the answers are not word-for-word
@@ -2642,6 +2653,159 @@ m विधान चुकीचे ठरवायला एकच प्र�
 h श्रेणी में पहले देखें कि पद 0 की ओर जाते हैं या नहीं।
 m श्रेणीसाठी आधी पदे 0 कडे जातात का ते पाहा.
 @ui
+= CUET, UGC NET, law and other courses
+h CUET, UGC NET, विधि और दूसरे कोर्स
+m CUET, UGC NET, विधी आणि इतर अभ्यासक्रम
+= School entrance exams
+h स्कूल प्रवेश परीक्षाएँ
+m शाळा प्रवेश परीक्षा
+= UPSC Prelims GS Paper 1 pattern
+h UPSC प्रारंभिक GS पेपर 1 पैटर्न
+m UPSC पूर्व परीक्षा GS पेपर 1 पॅटर्न
+= The split follows published estimates of the paper of May 2026. The real paper has more questions with several statements to judge. Ours are mostly direct. The Geo-Scientist prelims also has a General Studies paper on the same subjects, for 100 marks.
+h बँटवारा मई 2026 के पेपर के प्रकाशित अनुमानों के अनुसार है। असली पेपर में कई कथनों को परखने वाले प्रश्न ज़्यादा होते हैं। हमारे प्रश्न ज़्यादातर सीधे हैं। जियो-साइंटिस्ट प्रारंभिक परीक्षा में भी इन्हीं विषयों पर सामान्य अध्ययन का पेपर होता है, 100 अंकों का।
+m विभागणी मे 2026 च्या पेपरच्या प्रसिद्ध अंदाजांनुसार आहे. खऱ्या पेपरमध्ये अनेक विधाने तपासण्याचे प्रश्न जास्त असतात. आमचे प्रश्न बहुतेक थेट आहेत. जिओ-सायंटिस्ट पूर्व परीक्षेतही याच विषयांवर सामान्य अध्ययनाचा पेपर असतो, 100 गुणांचा.
+= CAPF AC Paper 1 pattern
+h CAPF AC पेपर 1 पैटर्न
+m CAPF AC पेपर 1 पॅटर्न
+= UPSC gives no fixed number of questions for each subject, so the split is ours. Paper 2 is written: essay, précis and comprehension. The real paper has more questions with several statements to judge. Ours are mostly direct.
+h UPSC हर विषय के लिए प्रश्नों की तय संख्या नहीं देता, इसलिए बँटवारा हमारा है। पेपर 2 लिखित है: निबंध, सार-लेखन और गद्यांश। असली पेपर में कई कथनों को परखने वाले प्रश्न ज़्यादा होते हैं। हमारे प्रश्न ज़्यादातर सीधे हैं।
+m UPSC प्रत्येक विषयासाठी प्रश्नांची ठरलेली संख्या देत नाही, म्हणून विभागणी आमची आहे. पेपर 2 लेखी आहे: निबंध, सारांशलेखन आणि आकलन. खऱ्या पेपरमध्ये अनेक विधाने तपासण्याचे प्रश्न जास्त असतात. आमचे प्रश्न बहुतेक थेट आहेत.
+= NDA General Ability Test pattern
+h NDA सामान्य योग्यता परीक्षा पैटर्न
+m NDA सामान्य क्षमता चाचणी पॅटर्न
+= The marks of each subject are as reported for the NDA. You need a minimum in maths and in this paper, and then comes the SSB interview.
+h हर विषय के अंक NDA के लिए जैसा बताया गया वैसे हैं। गणित और इस पेपर, दोनों में न्यूनतम अंक चाहिए, और फिर SSB इंटरव्यू होता है।
+m प्रत्येक विषयाचे गुण NDA साठी सांगितल्याप्रमाणे आहेत. गणित आणि हा पेपर, दोन्हींत किमान गुण हवेत, आणि त्यानंतर SSB मुलाखत असते.
+= NDA Mathematics pattern
+h NDA गणित पैटर्न
+m NDA गणित पॅटर्न
+= You have 75 seconds for a question. Statistics is only touched here. The split between the topics is ours.
+h हर प्रश्न के लिए 75 सेकंड हैं। सांख्यिकी यहाँ बहुत कम है। विषयों के बीच का बँटवारा हमारा है।
+m प्रत्येक प्रश्नासाठी 75 सेकंद आहेत. सांख्यिकी इथे फारच थोडी आहे. विषयांमधील विभागणी आमची आहे.
+= CDS English pattern
+h CDS अंग्रेज़ी पैटर्न
+m CDS इंग्रजी पॅटर्न
+= The number of questions in each subject is our own split. The real paper also asks you to put words and sentences in order. That is not here.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। असली पेपर में शब्दों और वाक्यों को क्रम में लगाने के प्रश्न भी होते हैं। वे यहाँ नहीं हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. खऱ्या पेपरमध्ये शब्द आणि वाक्ये क्रमाने लावण्याचे प्रश्नही असतात. ते इथे नाहीत.
+= CDS General Knowledge pattern
+h CDS सामान्य ज्ञान पैटर्न
+m CDS सामान्य ज्ञान पॅटर्न
+= The number of questions in each subject is our own split. The real paper has more questions with several statements to judge. Ours are mostly direct.
+h हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है। असली पेपर में कई कथनों को परखने वाले प्रश्न ज़्यादा होते हैं। हमारे प्रश्न ज़्यादातर सीधे हैं।
+m प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे. खऱ्या पेपरमध्ये अनेक विधाने तपासण्याचे प्रश्न जास्त असतात. आमचे प्रश्न बहुतेक थेट आहेत.
+= CDS Mathematics pattern
+h CDS गणित पैटर्न
+m CDS गणित पॅटर्न
+= This paper is only for the Army, Navy and Air Force academies, not for the OTA. Geometry proofs are not here yet. The number of questions in each subject is our own split.
+h यह पेपर केवल थल सेना, नौसेना और वायु सेना अकादमी के लिए है, OTA के लिए नहीं। ज्यामिति के प्रमेय अभी यहाँ नहीं हैं। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m हा पेपर फक्त लष्कर, नौदल आणि हवाई दल अकादमींसाठी आहे, OTA साठी नाही. भूमितीची प्रमेये अजून इथे नाहीत. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= AFCAT pattern
+h AFCAT पैटर्न
+m AFCAT पॅटर्न
+= The total, the time and the marks are from the AFCAT 01/2027 notification, as reported. It gives no number for each subject, so the split is ours. The real paper also has defence knowledge and military aptitude.
+h कुल प्रश्न, समय और अंक AFCAT 01/2027 की अधिसूचना के हैं, जैसा बताया गया। उसमें हर विषय की संख्या नहीं है, इसलिए बँटवारा हमारा है। असली पेपर में रक्षा जानकारी और सैन्य अभिरुचि भी होती है।
+m एकूण प्रश्न, वेळ आणि गुण AFCAT 01/2027 च्या अधिसूचनेतील आहेत, असे सांगितले जाते. त्यात प्रत्येक विषयाची संख्या नाही, म्हणून विभागणी आमची आहे. खऱ्या पेपरमध्ये संरक्षणविषयक माहिती आणि लष्करी अभियोग्यताही असते.
+= Agniveer Army GD pattern
+h अग्निवीर थल सेना GD पैटर्न
+m अग्निवीर लष्कर GD पॅटर्न
+= This is the pattern of the last exam. You are reported to need 35 of 100. The papers for Clerk and Tradesman are different.
+h यह पिछली परीक्षा का पैटर्न है। 100 में से 35 ज़रूरी बताए गए हैं। क्लर्क और ट्रेड्समैन के पेपर अलग हैं।
+m हा मागील परीक्षेचा पॅटर्न आहे. 100 पैकी 35 आवश्यक असल्याचे सांगितले जाते. क्लर्क आणि ट्रेड्समनचे पेपर वेगळे असतात.
+= Agniveer Army Technical pattern
+h अग्निवीर थल सेना टेक्निकल पैटर्न
+m अग्निवीर लष्कर टेक्निकल पॅटर्न
+= This is the pattern of the last exam. You are reported to need 80 of 200.
+h यह पिछली परीक्षा का पैटर्न है। 200 में से 80 ज़रूरी बताए गए हैं।
+m हा मागील परीक्षेचा पॅटर्न आहे. 200 पैकी 80 आवश्यक असल्याचे सांगितले जाते.
+= Sainik School Class 6 pattern
+h सैनिक स्कूल कक्षा 6 पैटर्न
+m सैनिक स्कूल इयत्ता 6 पॅटर्न
+= Some of these questions are a little harder than the class level, so do not worry if you miss a few. In the real exam you choose the language of the language part. Here it is English.
+h इनमें से कुछ प्रश्न कक्षा के स्तर से थोड़े कठिन हैं, इसलिए कुछ छूट जाएँ तो चिंता न करें। असली परीक्षा में भाषा वाले भाग की भाषा आप चुनते हैं। यहाँ वह अंग्रेज़ी है।
+m यांपैकी काही प्रश्न इयत्तेच्या पातळीपेक्षा थोडे कठीण आहेत, म्हणून काही चुकले तरी काळजी करू नका. खऱ्या परीक्षेत भाषेच्या भागाची भाषा तुम्ही निवडता. इथे ती इंग्रजी आहे.
+= Sainik School Class 9 pattern
+h सैनिक स्कूल कक्षा 9 पैटर्न
+m सैनिक स्कूल इयत्ता 9 पॅटर्न
+= Some of these questions are a little harder than the class level, so do not worry if you miss a few. The number of questions in each subject is our own split.
+h इनमें से कुछ प्रश्न कक्षा के स्तर से थोड़े कठिन हैं, इसलिए कुछ छूट जाएँ तो चिंता न करें। हर विषय में प्रश्नों की संख्या हमारा अपना बँटवारा है।
+m यांपैकी काही प्रश्न इयत्तेच्या पातळीपेक्षा थोडे कठीण आहेत, म्हणून काही चुकले तरी काळजी करू नका. प्रत्येक विषयातील प्रश्नांची संख्या ही आमची स्वतःची विभागणी आहे.
+= Navodaya Class 9 pattern
+h नवोदय कक्षा 9 पैटर्न
+m नवोदय इयत्ता 9 पॅटर्न
+= Some of these questions are a little harder than the class level, so do not worry if you miss a few. No marks are cut here, so answer every question.
+h इनमें से कुछ प्रश्न कक्षा के स्तर से थोड़े कठिन हैं, इसलिए कुछ छूट जाएँ तो चिंता न करें। यहाँ अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दें।
+m यांपैकी काही प्रश्न इयत्तेच्या पातळीपेक्षा थोडे कठीण आहेत, म्हणून काही चुकले तरी काळजी करू नका. इथे गुण कापले जात नाहीत, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या.
+= Navodaya Class 11 pattern
+h नवोदय कक्षा 11 पैटर्न
+m नवोदय इयत्ता 11 पॅटर्न
+= Five subjects of 20 questions each, as reported. No marks are cut here, so answer every question.
+h पाँच विषय, हर विषय में 20 प्रश्न, जैसा बताया गया। यहाँ अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दें।
+m पाच विषय, प्रत्येकी 20 प्रश्न, सांगितल्याप्रमाणे. इथे गुण कापले जात नाहीत, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या.
+= CA Foundation Paper 3 pattern
+h CA फ़ाउंडेशन पेपर 3 पैटर्न
+m CA फाउंडेशन पेपर 3 पॅटर्न
+= The real Paper 3 has 100 questions in 2 hours. The other 40 are on statistics, and Paper 4 is business economics. They are not here yet.
+h असली पेपर 3 में 2 घंटे में 100 प्रश्न होते हैं। बाक़ी 40 सांख्यिकी पर हैं, और पेपर 4 व्यावसायिक अर्थशास्त्र का है। वे अभी यहाँ नहीं हैं।
+m खऱ्या पेपर 3 मध्ये 2 तासांत 100 प्रश्न असतात. उरलेले 40 सांख्यिकीवर असतात, आणि पेपर 4 व्यावसायिक अर्थशास्त्राचा आहे. ते अजून इथे नाहीत.
+= MAH LLB CET, 5-year course pattern
+h MAH LLB CET, 5 वर्ष का कोर्स पैटर्न
+m MAH LLB CET, 5 वर्षांचा अभ्यासक्रम पॅटर्न
+= This is the pattern of the last exam. No marks are cut here, so answer every question.
+h यह पिछली परीक्षा का पैटर्न है। यहाँ अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दें।
+m हा मागील परीक्षेचा पॅटर्न आहे. इथे गुण कापले जात नाहीत, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या.
+= MAH LLB CET, 3-year course pattern
+h MAH LLB CET, 3 वर्ष का कोर्स पैटर्न
+m MAH LLB CET, 3 वर्षांचा अभ्यासक्रम पॅटर्न
+= MAH BBA and BCA CET pattern
+h MAH BBA और BCA CET पैटर्न
+m MAH BBA आणि BCA CET पॅटर्न
+= MAH B.Ed CET pattern
+h MAH B.Ed CET पैटर्न
+m MAH B.Ed CET पॅटर्न
+= MAH MCA CET pattern
+h MAH MCA CET पैटर्न
+m MAH MCA CET पॅटर्न
+= This is the pattern of the last exam. The computer part of the real paper also has programming in C and data structures. They are not here yet.
+h यह पिछली परीक्षा का पैटर्न है। असली पेपर के कंप्यूटर भाग में C प्रोग्रामिंग और डेटा स्ट्रक्चर भी होते हैं। वे अभी यहाँ नहीं हैं।
+m हा मागील परीक्षेचा पॅटर्न आहे. खऱ्या पेपरच्या संगणक भागात C प्रोग्रामिंग आणि डेटा स्ट्रक्चरही असतात. ते अजून इथे नाहीत.
+= NCHM JEE: four of the five parts
+h NCHM JEE: पाँच में से चार भाग
+m NCHM JEE: पाचपैकी चार भाग
+= The 2026 exam had 120 questions in 2 hours. The other 30 were on aptitude for the service sector, and they are not here yet.
+h 2026 की परीक्षा में 2 घंटे में 120 प्रश्न थे। बाक़ी 30 सेवा क्षेत्र की अभिरुचि पर थे, और वे अभी यहाँ नहीं हैं।
+m 2026 च्या परीक्षेत 2 तासांत 120 प्रश्न होते. उरलेले 30 सेवा क्षेत्राच्या अभियोग्यतेवर होते, आणि ते अजून इथे नाहीत.
+= SRMJEEE pattern
+h SRMJEEE पैटर्न
+m SRMJEEE पॅटर्न
+= This is the pattern of the last exam. Biology students answer biology in place of maths. For that part, use our biology paper.
+h यह पिछली परीक्षा का पैटर्न है। जीवविज्ञान के विद्यार्थी गणित की जगह जीवविज्ञान हल करते हैं। उस भाग के लिए हमारा जीवविज्ञान पेपर लें।
+m हा मागील परीक्षेचा पॅटर्न आहे. जीवशास्त्राचे विद्यार्थी गणिताऐवजी जीवशास्त्र सोडवतात. त्या भागासाठी आमचा जीवशास्त्राचा पेपर घ्या.
+= SNAP: three of the four parts
+h SNAP: चार में से तीन भाग
+m SNAP: चारपैकी तीन भाग
+= SNAP 2026 had 60 questions in 60 minutes. The new part on ethics and values, 10 questions, is not here yet.
+h SNAP 2026 में 60 मिनट में 60 प्रश्न थे। नैतिकता और मूल्यों का नया भाग, 10 प्रश्न, अभी यहाँ नहीं है।
+m SNAP 2026 मध्ये 60 मिनिटांत 60 प्रश्न होते. नीती आणि मूल्यांचा नवा भाग, 10 प्रश्न, अजून इथे नाही.
+= NMAT pattern
+h NMAT पैटर्न
+m NMAT पॅटर्न
+= In the real exam the parts are locked to 28, 52 and 40 minutes, in the order that you choose, and each gives a score from 12 to 120. Here you see how many you got right.
+h असली परीक्षा में भागों के लिए 28, 52 और 40 मिनट तय हैं, जिस क्रम में आप चुनें, और हर भाग का स्कोर 12 से 120 तक होता है। यहाँ आप देखते हैं कि कितने सही हुए।
+m खऱ्या परीक्षेत भागांसाठी 28, 52 आणि 40 मिनिटे ठरलेली असतात, तुम्ही निवडाल त्या क्रमाने, आणि प्रत्येक भागाचा स्कोअर 12 ते 120 असतो. इथे किती बरोबर आले ते दिसते.
+= AILET pattern
+h AILET पैटर्न
+m AILET पॅटर्न
+= This is the paper for the five-year law course. Reasoning has almost half of the marks, so give it the most time.
+h यह पाँच वर्षीय विधि कोर्स का पेपर है। तर्कशक्ति में लगभग आधे अंक हैं, इसलिए उसे सबसे ज़्यादा समय दें।
+m हा पाच वर्षांच्या विधी अभ्यासक्रमाचा पेपर आहे. तर्कशक्तीला जवळपास निम्मे गुण आहेत, म्हणून तिला सर्वात जास्त वेळ द्या.
+= SLAT pattern
+h SLAT पैटर्न
+m SLAT पॅटर्न
+= No marks are cut here, so answer every question. You have one minute for a question, so read the passages fast.
+h यहाँ अंक नहीं कटते, इसलिए हर प्रश्न का उत्तर दें। हर प्रश्न के लिए एक मिनट है, इसलिए गद्यांश तेज़ी से पढ़ें।
+m इथे गुण कापले जात नाहीत, म्हणून प्रत्येक प्रश्नाचे उत्तर द्या. प्रत्येक प्रश्नासाठी एक मिनिट आहे, म्हणून उतारे वेगाने वाचा.
 = UPPSC PCS prelims Paper 1 pattern
 h UPPSC PCS प्रारंभिक पेपर 1 पैटर्न
 m UPPSC PCS पूर्व परीक्षा पेपर 1 पॅटर्न

@@ -381,7 +381,26 @@
    "v": true,
    "aka": [
     "IAS exam"
-   ]
+   ],
+   "pat": {
+    "h": "Prelims papers",
+    "r": [
+     [
+      "Paper 1: General Studies",
+      100,
+      200
+     ],
+     [
+      "Paper 2: CSAT (aptitude)",
+      80,
+      200
+     ]
+    ],
+    "t": "2 hours for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 only needs a pass, which is 33%. Paper 1 decides who goes to the mains.",
+    "ok": false
+   }
   },
   {
    "id": "upsc-ese",
@@ -500,7 +519,26 @@
     }
    ],
    "note": "Applications closed on 22 December 2026.",
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "NDA papers",
+    "r": [
+     [
+      "Mathematics",
+      120,
+      300
+     ],
+     [
+      "General Ability Test",
+      150,
+      600
+     ]
+    ],
+    "t": "2 hours 30 minutes for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "CDS has three papers of 2 hours and 100 marks each: English (120 questions), General Knowledge (120) and Elementary Mathematics (100). The OTA does not need the maths paper.",
+    "ok": false
+   }
   },
   {
    "id": "nda-cds-2",
@@ -527,7 +565,26 @@
      "d": "2027-09-19"
     }
    ],
-   "v": true
+   "v": true,
+   "pat": {
+    "h": "NDA papers",
+    "r": [
+     [
+      "Mathematics",
+      120,
+      300
+     ],
+     [
+      "General Ability Test",
+      150,
+      600
+     ]
+    ],
+    "t": "2 hours 30 minutes for each paper",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "CDS has three papers of 2 hours and 100 marks each: English (120 questions), General Knowledge (120) and Elementary Mathematics (100). The OTA does not need the maths paper.",
+    "ok": false
+   }
   },
   {
    "id": "capf-ac",
@@ -557,7 +614,21 @@
    "v": true,
    "aka": [
     "UPSC CAPF"
-   ]
+   ],
+   "pat": {
+    "h": "Paper 1: General Ability and Intelligence",
+    "r": [
+     [
+      "General Ability and Intelligence",
+      125,
+      250
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "⅓ of the marks for a wrong answer",
+    "x": "Paper 2 is a written paper of 200 marks: General Studies, Essay and Comprehension.",
+    "ok": false
+   }
   },
   {
    "id": "afcat-1",
@@ -580,7 +651,20 @@
     }
    ],
    "note": "Applications closed on 18 December 2026.",
-   "v": false
+   "v": false,
+   "pat": {
+    "h": "The paper",
+    "r": [
+     [
+      "General Awareness, English, Numerical Ability, and Reasoning and Military Aptitude",
+      100,
+      300
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "1 mark for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "bsf-si-ldce",
@@ -4305,7 +4389,35 @@
     "MCA entrance Maharashtra"
    ],
    "v": false,
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Paper (last exam)",
+    "r": [
+     [
+      "Mathematics and Statistics",
+      30,
+      60
+     ],
+     [
+      "Logical and Abstract Reasoning",
+      30,
+      60
+     ],
+     [
+      "English Comprehension and Verbal Ability",
+      20,
+      40
+     ],
+     [
+      "Computer Concepts",
+      20,
+      40
+     ]
+    ],
+    "t": "1 hour 30 minutes",
+    "neg": "No marks are cut for a wrong answer",
+    "ok": false
+   }
   },
   {
    "id": "mah-bed-cet",
@@ -4389,7 +4501,41 @@
     "NCHMCT JEE"
    ],
    "v": false,
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "Paper of 2026",
+    "r": [
+     [
+      "Numerical Ability and Analytical Aptitude",
+      15,
+      60
+     ],
+     [
+      "Reasoning and Logical Deduction",
+      15,
+      60
+     ],
+     [
+      "General Knowledge and Current Affairs",
+      15,
+      60
+     ],
+     [
+      "English Language",
+      45,
+      180
+     ],
+     [
+      "Aptitude for the Service Sector",
+      30,
+      120
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "1 mark for a wrong answer",
+    "x": "Until 2025 the paper had 200 questions in 3 hours, so older mock tests are longer.",
+    "ok": false
+   }
   },
   {
    "id": "srmjeee",
@@ -4593,7 +4739,36 @@
     "Agniveer CEE"
    ],
    "v": false,
-   "ck": "2026-12-29"
+   "ck": "2026-12-29",
+   "pat": {
+    "h": "General Duty (GD) paper, last exam",
+    "r": [
+     [
+      "General Knowledge",
+      15,
+      30
+     ],
+     [
+      "General Science",
+      15,
+      30
+     ],
+     [
+      "Mathematics",
+      15,
+      30
+     ],
+     [
+      "Reasoning",
+      5,
+      10
+     ]
+    ],
+    "t": "60 minutes",
+    "neg": "0.5 mark for a wrong answer",
+    "x": "The Technical paper has 50 questions for 200 marks: General Knowledge 10, Mathematics 15, Physics 15 and Chemistry 10.",
+    "ok": false
+   }
   },
   {
    "id": "upsssc-pet",

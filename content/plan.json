@@ -347,23 +347,28 @@
   },
   "afcat-1": {
    "t": "maths reasoning english gk current",
-   "g": "mil"
+   "g": "mil",
+   "k": "afcat"
   },
   "nda-cds-1": {
-   "t": "english gk*2 current",
-   "g": "ndam descr"
+   "t": "english*3 gk*3 current hmalg hmcalc hmcoord hmtrig phmech phelec chino maths",
+   "g": "descr",
+   "k": "ndag"
   },
   "nda-cds-2": {
-   "t": "english gk*2 current",
-   "g": "ndam descr"
+   "t": "english*3 gk*3 current hmalg hmcalc hmcoord hmtrig phmech phelec chino maths",
+   "g": "descr",
+   "k": "ndag"
   },
   "capf-ac": {
    "t": "maths reasoning gk*4 current",
-   "g": "gsdeep essay"
+   "g": "gsdeep essay",
+   "k": "capf"
   },
   "upsc-cse": {
    "t": "maths reasoning gk*4 current",
-   "g": "gsdeep descr"
+   "g": "gsdeep descr",
+   "k": "cse"
   },
   "cmat": {
    "t": "catq*2 data maths reasoning*2 readset english catv gk current innov*3",
@@ -671,15 +676,18 @@
   },
   "aissee": {
    "t": "maths*3 reasoning*2 english gk science",
-   "g": "rest"
+   "g": "rest",
+   "k": "ais6"
   },
   "jnvst": {
    "t": "maths*3 science*2 english reasoning gk",
-   "g": "rest"
+   "g": "rest",
+   "k": "jnv9"
   },
   "ca-foundation": {
    "t": "maths*3 reasoning*2 economy*2",
-   "g": "rest"
+   "g": "rest",
+   "k": "caf"
   },
   "cseet": {
    "t": "english*2 economy*2 current",
@@ -687,27 +695,33 @@
   },
   "mah-llb-cet": {
    "t": "readlaw*2 reasoning*3 polity*2 current*2 english*2 maths",
-   "g": "rest"
+   "g": "rest",
+   "k": "llb5"
   },
   "mah-bba-cet": {
    "t": "english*4 reasoning*3 gk current computer*2",
-   "g": "rest"
+   "g": "rest",
+   "k": "bba"
   },
   "mah-mca-cet": {
    "t": "hmalg*2 hmtrig maths reasoning*3 english*2 computer*2",
-   "g": "rest"
+   "g": "rest",
+   "k": "mca"
   },
   "mah-bed-cet": {
    "t": "reasoning*4 gk*2 current ntteach*3",
-   "g": "rest"
+   "g": "rest",
+   "k": "bedc"
   },
   "nchm-jee": {
    "t": "english*2 reasoning*2 maths*2 gk current",
-   "g": "rest"
+   "g": "rest",
+   "k": "nchm"
   },
   "srmjeee": {
    "t": "phmech phheat phelec phmod npmech*2 npheat*2 npelec*2 npmod*2 chphy chino chorg nchem*2 hmalg*3 hmcalc*4 hmcoord*3 hmtrig*2 english jphy*2 jche*2 jmat*3 jfig*2",
-   "g": "sciall"
+   "g": "sciall",
+   "k": "srm"
   },
   "rrb-je": {
    "t": "gk science*2 computer ntenv maths reasoning",
@@ -721,7 +735,8 @@
   },
   "agniveer-army": {
    "t": "maths*3 science*3 gk*3 reasoning",
-   "g": "later"
+   "g": "rest",
+   "k": "agni"
   },
   "upsssc-pet": {
    "t": "history*2 polity geography economy science maths reasoning english current*2 up*2 dgraph*2 dtable*2 readhi*2 hindi*3",
@@ -848,19 +863,23 @@
   },
   "snap": {
    "t": "reasoning*4 catq maths*2 data*2 english*2 catv",
-   "g": "rest"
+   "g": "rest",
+   "k": "snap"
   },
   "nmat": {
    "t": "reasoning*4 catq*2 maths*3 data english*2 catv readset",
-   "g": "rest"
+   "g": "rest",
+   "k": "nmat"
   },
   "ailet": {
    "t": "reasoning*5 english*3 readen gk*2 current*2 history polity",
-   "g": "rest"
+   "g": "rest",
+   "k": "ailet"
   },
   "slat": {
    "t": "readlaw*2 readlog reasoning*4 readen gk*2 polity current",
-   "g": "rest"
+   "g": "rest",
+   "k": "slat"
   },
   "tripura-tet": {
    "t": "",
@@ -993,6 +1012,11 @@
    "t": "english*3 reasoning*3 maths*2 goa",
    "g": "tetkon stetsub",
    "k": "goa1"
+  },
+  "upsc-geo": {
+   "t": "gk*4 current*2 science*2",
+   "g": "stetsub descr",
+   "k": "cse"
   }
  }
 }
