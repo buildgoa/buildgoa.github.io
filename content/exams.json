@@ -1702,7 +1702,7 @@
     },
     {
      "k": "exam",
-     "t": "Paper 1 (Classes 1 to 5)",
+     "t": "Paper 1, English and Telugu medium",
      "ds": [
       "2027-01-03",
       "2027-01-05"
@@ -1710,22 +1710,29 @@
     },
     {
      "k": "exam",
-     "t": "Paper 2: Social Studies",
-     "ds": [
-      "2027-01-04",
-      "2027-01-06"
-     ]
+     "t": "Paper 1, other languages",
+     "d": "2027-01-03"
     },
     {
      "k": "exam",
-     "t": "Paper 2: Mathematics and Science",
+     "t": "Paper 2 Social Studies, English and Telugu medium",
+     "d": "2027-01-04"
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2 Mathematics and Science, English and Telugu medium",
      "ds": [
       "2027-01-06",
       "2027-01-07"
      ]
+    },
+    {
+     "k": "exam",
+     "t": "Paper 2 (both subjects), other languages",
+     "d": "2027-01-06"
     }
    ],
-   "note": "Morning session 9:00 to 11:30, afternoon session 2:00 to 4:30. Other languages, such as Hindi, Urdu, Marathi and Kannada, are on 3 January afternoon for Paper 1 and on 6 January morning for Paper 2. Your own day and session are on your hall ticket.",
+   "note": "Morning session 9:00 to 11:30, afternoon session 2:00 to 4:30. The other languages are Hindi, Urdu, Marathi, Kannada, Tamil and Sanskrit: Paper 1 is on 3 January afternoon and Paper 2 on 6 January morning. Your own day and session are on your hall ticket.",
    "pat": {
     "h": "Paper 1 (Classes 1 to 5)",
     "r": [
