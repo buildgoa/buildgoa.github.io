@@ -4040,3 +4040,83 @@ bengal | Which is the oldest museum in India, begun in Kolkata in 1814? | Indian
 bengal | Who founded the Indian Statistical Institute in Kolkata in 1931? | P. C. Mahalanobis | C. V. Raman | Meghnad Saha | Prafulla Chandra Ray | It grew out of his small laboratory at Presidency College.
 bengal | The particles called “bosons” are named after which scientist of Kolkata? | Satyendra Nath Bose | Jagadish Chandra Bose | Subhas Chandra Bose | Raj Chandra Bose | Paul Dirac chose the name. Bose had worked on the idea with Einstein.
 bengal | Mother Teresa began which order in Calcutta in 1950? | Missionaries of Charity | Little Sisters of the Poor | Order of St. Clare | Ramakrishna Mission | She was born in Skopje and won the Nobel Peace Prize in 1979.
+odisha | How many members are elected to the Odisha Legislative Assembly? | 147 | 90 | 126 | 182 | It is the only House of the state. It meets at Bhubaneswar.
+odisha | How many districts does Odisha have? | 30 | 24 | 27 | 38 | They are grouped in three divisions: Cuttack, Sambalpur and Berhampur.
+odisha | Which city was the capital of Odisha before Bhubaneswar? | Cuttack | Puri | Sambalpur | Balasore | The High Court is still there. The old Barabati Fort is there too.
+odisha | How did the Kalinga War of about 261 BCE change Ashoka? | He gave up wars of conquest | He left his throne | He moved his capital to Puri | He attacked Sri Lanka | His edicts speak of his sorrow and of winning people by dharma.
+odisha | For whom were the caves of Udayagiri and Khandagiri cut, in Kharavela’s time? | Jain monks | Roman traders | Palace guards | Temple dancers | The finest is Rani Gumpha, a cave on two floors.
+odisha | Which feature makes the Mukteshvara temple of Bhubaneswar stand out? | A carved stone arch at the front | A roof of pure gold | A tall iron pillar | A tank inside the shrine | The arch is called a torana. The temple is of the 10th century.
+odisha | From what does the Rajarani temple of Bhubaneswar get its name? | Its red and yellow sandstone | A king and queen buried there | A play by Kalidasa | Two rivers beside it | People call the two colours of the stone “raja” and “rani”.
+odisha | The small round temple at Hirapur, near Bhubaneswar, has images of how many yoginis? | 64 | 12 | 27 | 108 | “Chausath” means sixty-four.
+odisha | What happens at Puri during Nabakalebara, every 12 or 19 years? | New wooden images replace the old | The temple is painted white | The sea water is brought inside | The chariots are burnt | The images are carved from neem wood.
+odisha | At the Ratha Yatra of Puri the three chariots are pulled to which temple? | Gundicha | Lingaraja | Konark | Dhauli | The gods stay there for about a week and then come back.
+odisha | Who led the Paika Rebellion of 1817 at Khurda? | Buxi Jagabandhu | Surendra Sai | Laxman Nayak | Madhusudan Das | The Paikas were soldiers who held land free of tax. The Company took the land away.
+odisha | Gangadhar Meher of Barpali is honoured as “Swabhaba Kabi”, the poet of | nature | war | trade | the sea | He came from a family of weavers.
+odisha | Radhanath Ray, called Kabibara, wrote a famous Odia poem about which lake? | Chilika | Wular | Pulicat | Loktak | He brought modern forms into Odia poetry in the 19th century.
+odisha | Who was the first woman elected to the Odisha Legislative Assembly? | Sarala Devi | Malati Choudhury | Nandini Satpathy | Kuntala Kumari Sabat | She was also the first Odia woman to join the Non-cooperation movement.
+odisha | Which freedom fighter of Odisha did people lovingly call “Maa”, mother? | Rama Devi Choudhury | Annie Besant | Aruna Asaf Ali | Sucheta Kripalani | A women’s university in Bhubaneswar has her name.
+odisha | “Utkal Keshari” was the popular name of which Chief Minister? | Harekrushna Mahatab | Biju Patnaik | Nabakrushna Choudhuri | Janaki Ballabh Patnaik | He led the state from 1946 to 1950 and again from 1956 to 1961.
+odisha | The court case of Nandini Satpathy is taught in law because it protects the right to | stay silent when accused | vote at eighteen | own a house | speak in Parliament | She was Chief Minister from 1972 to 1976. The right is in Article 20(3).
+odisha | Droupadi Murmu, born in Mayurbhanj, belongs to which tribal community? | Santal | Gond | Bhil | Munda | She was once a teacher at Rairangpur. In 2022 she became the first President from a tribal community.
+odisha | Odia became the sixth Indian language to be given which status? | Classical | National | Foreign | Secret | The five before it were Tamil, Sanskrit, Kannada, Telugu and Malayalam.
+odisha | Who perform Gotipua, the old dance from which Odissi grew? | Boys dressed as girls | Old temple priests | Women on stilts | Masked soldiers | “Goti” is one and “pua” is boy. The dance has many acrobatic poses.
+odisha | Ghumura, danced with a drum hung from the neck, belongs to which district? | Kalahandi | Puri | Balasore | Kendrapara | The pot-shaped drum is itself called ghumura.
+odisha | What do families of western Odisha do at Nuakhai, the day after Ganesh Chaturthi? | Eat the new rice together | Fly paper kites | Throw coloured powder | Float lamps at sea | “Nua” is new and “khai” is food.
+odisha | In Dhokra metal craft, the shape is first made in which material? | Wax | Ice | Glass | Cotton | Clay is put over it. The wax melts out and hot metal takes its place.
+odisha | Which town is called the “Silk City” of Odisha? | Berhampur | Rourkela | Angul | Jharsuguda | Its silk sari is called Berhampur Patta. The town is in Ganjam district.
+odisha | The handloom cloth of Kotpad in Koraput gets its deep maroon and black from a | tree root dye | factory powder | river stone | sea shell | The dye comes from the aul tree. The weavers are of the Mirgan community.
+odisha | Chhena poda, a sweet of Odisha, is made by doing what to fresh chhena and sugar? | Baking it until brown | Freezing it in ice | Frying it in ghee | Drying it in the sun | The name means “burnt cheese”.
+odisha | The Satkosia Tiger Reserve lies around a long gorge of which river? | Mahanadi | Rushikulya | Subarnarekha | Baitarani | It is in Angul and Nayagarh districts and became a tiger reserve in 2007.
+odisha | Duduma, a waterfall of about 175 metres in Koraput, is on which river? | Machkund | Mahanadi | Brahmani | Kathajodi | A power house there uses the same water.
+odisha | Barehipani, one of the highest waterfalls of India, is inside which park? | Simlipal | Bhitarkanika | Nandankanan | Kanha | It falls in two steps on the Budhabalanga river in Mayurbhanj.
+odisha | The Sankh and the South Koel join near Rourkela to make which river? | Brahmani | Mahanadi | Baitarani | Subarnarekha | It then flows through Angul and Dhenkanal to the sea.
+odisha | What is done on Abdul Kalam Island, once called Wheeler Island? | Missiles are tested | Pearls are farmed | Ships are broken | Oil is refined | The DRDO runs the range. The island got its new name in September 2015.
+odisha | NALCO, with its head office at Bhubaneswar, makes which metal from bauxite? | Aluminium | Copper | Zinc | Tin | The company was formed in 1981.
+odisha | Talcher in Angul district is known as a town of | coal | salt | silk | tea | People call it the city of black diamonds.
+odisha | Daringbadi, a cool hill town at 915 metres, is in which district? | Kandhamal | Puri | Jajpur | Bhadrak | Its turmeric has the GI tag.
+odisha | Dilip Tirkey of Sundargarh played for India at three Olympic Games in | hockey | archery | football | boxing | He played 412 matches for India and later led Hockey India.
+odisha | The largest hockey stadium in the world with all seats is in which city of Odisha? | Rourkela | Cuttack | Puri | Sambalpur | It is named after Birsa Munda and opened in time for the World Cup of January 2023.
+odisha | In which year did the super cyclone, in which nearly 10,000 people died, strike Odisha? | 1999 | 1977 | 2004 | 2013 | It came at the end of October. Most died in the waves from the sea.
+odisha | What is strange about the sea at Chandipur beach near Balasore? | It goes back up to 5 km at low tide | It never has any waves | Its water is sweet to drink | It freezes in the winter | People walk on the sea bed until the water returns.
+odisha | The Bonda people live in the far hills of which district? | Malkangiri | Jagatsinghpur | Khurda | Kendrapara | It is in the south-west corner of the state. The Bonda number about 12,000.
+odisha | The Mahanadi, the great river of Odisha, begins in which state? | Chhattisgarh | Jharkhand | Maharashtra | West Bengal | Its source is near Sihawa in Dhamtari district.
+assam | How many members are elected to the Assam Legislative Assembly? | 126 | 60 | 147 | 294 | It is the only House of the state. It sits at Dispur.
+assam | How many districts does Assam have? | 35 | 22 | 28 | 41 | Bajali, Biswanath and Charaideo are among the newer ones.
+assam | The Bodoland Territorial Region is run from which town? | Kokrajhar | Silchar | Jorhat | Diphu | It lies below the hills of Bhutan and has five districts. The peace agreements were in 2003 and 2020.
+assam | Which Ahom general beat the Mughal army at Saraighat in 1671? | Lachit Borphukan | Badan Borphukan | Chilarai | Momai Tamuli | It was fought in boats on the Brahmaputra. Raja Ram Singh led the Mughal side.
+assam | What is unusual about the Talatal Ghar at Rangpur, near Sivasagar? | It has floors under the ground | It is made only of glass | It floats on a lake | It has no doors | There were three such floors and two tunnels. It began as an army base.
+assam | The Ahom princess Joymoti died under torture because she would not tell | where her husband was hiding | where the gold was kept | the name of a spy | the plan of the fort | Her husband Gadapani later became king. Their son was Rudra Singha.
+assam | The Chutia kingdom, which the Ahoms took over in the 1520s, grew around | Sadiya | Hajo | Goalpara | Karimganj | It is in the far east of Assam. Its kings also built the Ita Fort of Itanagar.
+assam | The old capital of the Kachari kingdom, with its carved stone pillars, is now a city of Nagaland. Which one? | Dimapur | Kohima | Wokha | Mokokchung | The kings later moved to Maibang and then to Khaspur.
+assam | The Koch general Sukladhwaja was called Chilarai because he struck as fast as a | kite | tiger | snake | deer | “Chila” is the kite, the bird. He was the brother of King Nara Narayan.
+assam | The Moamoria rebellion of 1769 to 1805 weakened which kingdom? | Ahom | Koch | Manipur | Jaintia | It was begun by the followers of the Mayamara Satra.
+assam | “Manor Din” in Assam means the hard years of 1817 to 1826 under which invaders? | The Burmese | The Mughals | The French | The Marathas | They came three times, until the British drove them out.
+assam | Which Congress leader of Golaghat was hanged at Jorhat in June 1943? | Kushal Konwar | Maniram Dewan | Bhogeswari Phukanani | Mukunda Kakoti | He was blamed for a train that was derailed at Sarupathar. He followed Gandhiji’s path of non-violence.
+assam | The Congress held its session of 1926 in Assam at which place? | Pandu | Tezpur | Dhubri | Nagaon | Tarun Ram Phukan, called Deshbhakta, looked after the guests.
+assam | What is Hemkosh, the great work of Hemchandra Barua? | A dictionary of Assamese | A map of the Brahmaputra | A book of songs | A tea garden | It was printed in 1900, after his death.
+assam | Orunodoi, printed at Sivasagar from 1846, was the first Assamese | magazine | novel | dictionary | film | The name means sunrise. American Baptist missionaries brought it out.
+assam | Jonaki, the Assamese magazine of 1889, was brought out by students in which city? | Calcutta | Dhaka | Shillong | Madras | Chandra Kumar Agarwala was the first editor. It began the romantic age of Assamese writing.
+assam | Who is called “Kalaguru”, the master of arts, in Assam? | Bishnu Prasad Rabha | Anandaram Dhekial Phukan | Gopinath Bordoloi | Tarun Ram Phukan | He sang, danced, painted, wrote and also fought for the poor.
+assam | Which Assamese writer won the Jnanpith Award for 2000 and helped in peace talks with ULFA? | Mamoni Raisom Goswami | Nirupama Borgohain | Nilmani Phookan | Homen Borgohain | Her real name was Indira Goswami.
+assam | Nilmani Phookan, who got the Jnanpith Award for 2020, was known as a | poet | painter | film maker | playwright | His poems are full of images and symbols.
+assam | What did Jadav Payeng, the “Forest Man of India”, do on a sandbar of the Brahmaputra? | He grew a whole forest | He built a tall tower | He dug a gold mine | He opened a zoo | He began in 1979. It is called the Molai forest and is near Jorhat.
+assam | Hima Das of Dhing was the first Indian to win a track gold at the World | Under-20 Championships | Cup of cricket | Winter Games | Chess Championship | She won the 400 metres in Finland in 2018.
+assam | Lovlina Borgohain of Golaghat won an Olympic bronze at Tokyo in | boxing | shooting | wrestling | swimming | She was the third Indian boxer to win an Olympic medal.
+assam | The Assam Accord, which ended six years of protest, was signed on | 15 August 1985 | 26 January 1950 | 2 October 1979 | 1 November 1956 | Rajiv Gandhi was present. It took 25 March 1971 as the date for finding foreigners.
+assam | Sattriya, named a classical dance of India in 2000, was kept alive in the | satras of Assam | courts of Delhi | tea gardens | boats of Majuli | A satra is a monastery of the faith that Sankardev taught.
+assam | The Ankia Naat, one-act plays begun by Sankardev, are mostly about | Krishna | Alexander | Buddha | Akbar | They are written in Brajavali. A show of such a play is called Bhaona.
+assam | The gamosa, given to guests in Assam, is a white cloth with which border? | Red | Black | Blue | Gold | It got the GI tag in December 2022.
+assam | The jaapi of Assam, used in the field and in Bihu dance, is a | hat of bamboo and palm leaf | drum of deer skin | plate of bell metal | shawl of silk | Farmers wear the plain kind. The coloured kind is given as a mark of respect.
+assam | What is the natural colour of muga, the silk found in Assam? | Golden | White | Green | Purple | Its shine grows with every wash. Once only kings and nobles wore it.
+assam | Whose visit to Kaziranga in 1904 led to its protection for rhinos? | Mary Curzon | Annie Besant | Queen Victoria | Edith Cavell | She could not see a single rhino and asked her husband, the Viceroy, to act.
+assam | The small Pobitora sanctuary in Morigaon is packed with which animal? | One-horned rhinoceros | Snow leopard | Hoolock gibbon | Wild horse | It is only about 39 square km, on the south bank of the Brahmaputra.
+assam | Nameri National Park, near Tezpur, joins a forest of which state on its north? | Arunachal Pradesh | Meghalaya | Tripura | Mizoram | The river Jia Bharali runs through it. In the hills it is called the Kameng.
+assam | The Numaligarh oil refinery is in which district? | Golaghat | Cachar | Dhubri | Barpeta | Work on it was one of the promises of the Assam Accord.
+assam | Which was the first bridge over the Brahmaputra in Assam, used by trains from 1962? | Saraighat | Bogibeel | Koliabhomora | Naranarayan | It is at Guwahati and carries both trains and cars.
+assam | The village of Asharikandi in Dhubri is known for its | terracotta dolls | silver coins | ivory combs | silk carpets | The best known is the Hatima doll, a mother with her child.
+assam | Sarthebari, in Barpeta district, is the old home of which craft? | Bell metal | Glass | Paper | Leather | The xorai, a stand for offering gifts, is made there.
+assam | The town of Hajo near Guwahati is holy to Hindus, Muslims and | Buddhists | Sikhs | Parsis | Jews | The Hayagriva temple and the Poa Mecca shrine stand on its hills.
+assam | At which temple is the Ambubachi Mela held every June? | Kamakhya | Umananda | Navagraha | Mahabhairav | The doors stay closed for three days while the goddess is said to rest.
+assam | At the Jonbeel Mela of the Tiwa people, how do many people still get their goods? | By exchange, without money | By ordering on the phone | By a noisy auction | By paying in gold coins | Hill people and plains people swap what they grow. It is held in January in Morigaon.
+assam | Whom do the Ahoms honour at Me-Dam-Me-Phi on 31 January? | Their ancestors | Their horses | Their teachers | The new moon | “Dam” means the dead and “phi” means god.
+assam | On 19 May 1961 eleven people were killed at Silchar station. They were asking for a place for which language? | Bengali | Bodo | Hindi | Nepali | After this, Bengali was accepted for office work in the Barak Valley.
