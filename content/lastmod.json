@@ -1,6 +1,6 @@
 {
 "": [
-"7ce8aad21d4e",
+"aa9ee36aa687",
 "2027-01-01"
 ],
 "about.html": [
@@ -12,7 +12,7 @@
 "2026-12-28"
 ],
 "exams/": [
-"e2686ff5af2c",
+"d974091a5dd1",
 "2027-01-01"
 ],
 "exams/afcat-1/": [
@@ -36,7 +36,7 @@
 "2027-01-01"
 ],
 "exams/andhra-pradesh-exams/": [
-"9221f7e80925",
+"558f0ea60ccb",
 "2027-01-01"
 ],
 "exams/ap-eapcet/": [
@@ -64,19 +64,19 @@
 "2027-01-01"
 ],
 "exams/april-2027/": [
-"01aa5de59e75",
-"2026-12-31"
+"780d8325c44d",
+"2027-01-01"
 ],
 "exams/apsc-cce/": [
 "34a9370d7575",
 "2027-01-01"
 ],
 "exams/arunachal-pradesh-exams/": [
-"c9c0a002962c",
-"2026-12-31"
+"6adeb9664905",
+"2027-01-01"
 ],
 "exams/assam-exams/": [
-"a13a102d9b01",
+"6706020064db",
 "2027-01-01"
 ],
 "exams/assam-tet/": [
@@ -84,12 +84,12 @@
 "2026-12-29"
 ],
 "exams/bank-exams/": [
-"1f19f130fe28",
-"2026-12-31"
+"015c694b87c8",
+"2027-01-01"
 ],
 "exams/bihar-exams/": [
-"ee0d6d673d6a",
-"2026-12-29"
+"89e37f0c3625",
+"2027-01-01"
 ],
 "exams/bihar-police-constable/": [
 "0090e0d3a29d",
@@ -136,8 +136,8 @@
 "2026-12-31"
 ],
 "exams/chhattisgarh-exams/": [
-"11de89dcbd83",
-"2026-12-31"
+"ac441c1731bc",
+"2027-01-01"
 ],
 "exams/clat/": [
 "9188e21795dc",
@@ -148,8 +148,8 @@
 "2026-12-29"
 ],
 "exams/college-entrance-exams/": [
-"b06736915a7e",
-"2026-12-31"
+"2f2c96bea097",
+"2027-01-01"
 ],
 "exams/comedk/": [
 "afa2547f7369",
@@ -176,16 +176,16 @@
 "2026-12-31"
 ],
 "exams/cusat-cat/": [
-"44039cd8e6af",
-"2026-12-31"
+"dd9b89ae9aa2",
+"2027-01-01"
 ],
 "exams/defence-police-exams/": [
-"c875f14ded5f",
-"2026-12-31"
+"88c1d781086f",
+"2027-01-01"
 ],
 "exams/delhi-exams/": [
-"c72c1422d6c3",
-"2026-12-31"
+"dfbf50ce7ea5",
+"2027-01-01"
 ],
 "exams/delhi-police-constable/": [
 "6e1b4fac1cf5",
@@ -196,19 +196,19 @@
 "2026-12-31"
 ],
 "exams/engineering-entrance-exams/": [
-"ad0f9a874afe",
-"2026-12-31"
+"eeefc10dc10f",
+"2027-01-01"
 ],
 "exams/february-2027/": [
-"027b5089c7bb",
-"2026-12-31"
+"614cdf596072",
+"2027-01-01"
 ],
 "exams/gate/": [
 "48b2271f02fb",
 "2026-12-29"
 ],
 "exams/goa-exams/": [
-"094b6b6eee72",
+"fb2ce6169eef",
 "2027-01-01"
 ],
 "exams/gpsc-class-1-2/": [
@@ -228,7 +228,7 @@
 "2026-12-29"
 ],
 "exams/gujarat-exams/": [
-"b6f73c6cc1d3",
+"0687e1cabc3c",
 "2027-01-01"
 ],
 "exams/gujarat-tet-1/": [
@@ -240,11 +240,11 @@
 "2026-12-29"
 ],
 "exams/haryana-exams/": [
-"78a8cec370bb",
-"2026-12-31"
+"db871d8dbfc2",
+"2027-01-01"
 ],
 "exams/hi/": [
-"492873039d5c",
+"39dec6d224ec",
 "2027-01-01"
 ],
 "exams/hi/afcat-1/": [
@@ -268,7 +268,7 @@
 "2027-01-01"
 ],
 "exams/hi/andhra-pradesh-exams/": [
-"d18108437f5b",
+"a3422eff7cdf",
 "2027-01-01"
 ],
 "exams/hi/ap-eapcet/": [
@@ -296,19 +296,19 @@
 "2027-01-01"
 ],
 "exams/hi/april-2027/": [
-"826c33eb5359",
-"2026-12-31"
+"ea63cab26ead",
+"2027-01-01"
 ],
 "exams/hi/apsc-cce/": [
 "bfed29c4f2de",
 "2027-01-01"
 ],
 "exams/hi/arunachal-pradesh-exams/": [
-"21d36890d00c",
-"2026-12-31"
+"08ce9612a876",
+"2027-01-01"
 ],
 "exams/hi/assam-exams/": [
-"b193216e3dd9",
+"8be04d9e9d44",
 "2027-01-01"
 ],
 "exams/hi/assam-tet/": [
@@ -316,12 +316,12 @@
 "2026-12-29"
 ],
 "exams/hi/bank-exams/": [
-"74dcfb4bd521",
-"2026-12-31"
+"38f6381da9af",
+"2027-01-01"
 ],
 "exams/hi/bihar-exams/": [
-"88ab35eb2fab",
-"2026-12-29"
+"cd0f976663d3",
+"2027-01-01"
 ],
 "exams/hi/bihar-police-constable/": [
 "77cfb3732db4",
@@ -368,8 +368,8 @@
 "2026-12-31"
 ],
 "exams/hi/chhattisgarh-exams/": [
-"bf6e44a7fc99",
-"2026-12-31"
+"93f746a778bf",
+"2027-01-01"
 ],
 "exams/hi/clat/": [
 "82fa6ea4ecb3",
@@ -380,8 +380,8 @@
 "2026-12-29"
 ],
 "exams/hi/college-entrance-exams/": [
-"022cb049864a",
-"2026-12-31"
+"38d641ea21b5",
+"2027-01-01"
 ],
 "exams/hi/comedk/": [
 "9b4652271cce",
@@ -408,16 +408,16 @@
 "2026-12-31"
 ],
 "exams/hi/cusat-cat/": [
-"d78ea3ad7cd7",
-"2026-12-31"
+"8208710a289f",
+"2027-01-01"
 ],
 "exams/hi/defence-police-exams/": [
-"d758c6005d65",
-"2026-12-31"
+"1f7cb9f4d0f3",
+"2027-01-01"
 ],
 "exams/hi/delhi-exams/": [
-"db2dbb2db394",
-"2026-12-31"
+"64d9c53c2687",
+"2027-01-01"
 ],
 "exams/hi/delhi-police-constable/": [
 "bc257f257a2f",
@@ -428,19 +428,19 @@
 "2026-12-31"
 ],
 "exams/hi/engineering-entrance-exams/": [
-"2addfc38b643",
-"2026-12-31"
+"4f491947e2a9",
+"2027-01-01"
 ],
 "exams/hi/february-2027/": [
-"7004d7680ede",
-"2026-12-31"
+"f12beb08d0c7",
+"2027-01-01"
 ],
 "exams/hi/gate/": [
 "89ee1f3e7335",
 "2026-12-29"
 ],
 "exams/hi/goa-exams/": [
-"c706a8feb739",
+"356034046b94",
 "2027-01-01"
 ],
 "exams/hi/gpsc-class-1-2/": [
@@ -460,7 +460,7 @@
 "2026-12-29"
 ],
 "exams/hi/gujarat-exams/": [
-"318a87ae3584",
+"e8afc5ecde08",
 "2027-01-01"
 ],
 "exams/hi/gujarat-tet-1/": [
@@ -472,12 +472,12 @@
 "2026-12-29"
 ],
 "exams/hi/haryana-exams/": [
-"f7b60917ae9a",
-"2026-12-31"
+"e30a4aa58849",
+"2027-01-01"
 ],
 "exams/hi/himachal-pradesh-exams/": [
-"79cba598249c",
-"2026-12-31"
+"7ecbcb0b0869",
+"2027-01-01"
 ],
 "exams/hi/hp-allied/": [
 "39f4249eda98",
@@ -536,11 +536,11 @@
 "2026-12-31"
 ],
 "exams/hi/jammu-and-kashmir-exams/": [
-"34251c055d07",
-"2026-12-31"
+"81c549706381",
+"2027-01-01"
 ],
 "exams/hi/january-2027/": [
-"4015b8c4c4a9",
+"7ef1afe6ac53",
 "2027-01-01"
 ],
 "exams/hi/jee-advanced/": [
@@ -552,8 +552,8 @@
 "2026-12-29"
 ],
 "exams/hi/jharkhand-exams/": [
-"62ed3410bec7",
-"2026-12-31"
+"98c5ac168f20",
+"2027-01-01"
 ],
 "exams/hi/jk-police/": [
 "ba748580a78d",
@@ -584,12 +584,12 @@
 "2026-12-29"
 ],
 "exams/hi/june-2027/": [
-"135ed885f48a",
-"2026-12-31"
+"6a6d43ac5e59",
+"2027-01-01"
 ],
 "exams/hi/karnataka-exams/": [
-"51c1b782c176",
-"2026-12-31"
+"1f0e5f24ec7d",
+"2027-01-01"
 ],
 "exams/hi/kartet/": [
 "ad7c9a02fdee",
@@ -600,15 +600,15 @@
 "2026-12-31"
 ],
 "exams/hi/keam/": [
-"8452a0462fe6",
-"2026-12-29"
+"375b1b46ed09",
+"2027-01-01"
 ],
 "exams/hi/kerala-exams/": [
-"c9717ff5ed6e",
+"8eaea6a0a6d8",
 "2027-01-01"
 ],
 "exams/hi/kerala-psc/": [
-"ea1f6ab7f3c1",
+"07520134d3a7",
 "2027-01-01"
 ],
 "exams/hi/kpsc-kas/": [
@@ -616,8 +616,8 @@
 "2026-12-31"
 ],
 "exams/hi/ktet/": [
-"530b3c4d3872",
-"2026-12-29"
+"3156bedeff64",
+"2027-01-01"
 ],
 "exams/hi/kvs-nvs/": [
 "0b2999da586d",
@@ -628,8 +628,8 @@
 "2026-12-31"
 ],
 "exams/hi/madhya-pradesh-exams/": [
-"de47a99fdfd6",
-"2026-12-29"
+"39eb58dff783",
+"2027-01-01"
 ],
 "exams/hi/mah-bba-cet/": [
 "7f23e9118118",
@@ -652,36 +652,36 @@
 "2026-12-31"
 ],
 "exams/hi/maharashtra-exams/": [
-"5aa9a9979853",
-"2026-12-31"
+"146b3b5a0308",
+"2027-01-01"
 ],
 "exams/hi/mahatet/": [
 "e24566235895",
 "2026-12-29"
 ],
 "exams/hi/manipur-exams/": [
-"f8d5c2a3129a",
-"2026-12-31"
+"0bf71ab52945",
+"2027-01-01"
 ],
 "exams/hi/manipur-mcs/": [
 "b082e0e5937f",
 "2026-12-31"
 ],
 "exams/hi/march-2027/": [
-"45cbb2356146",
-"2026-12-31"
+"120aff8dca92",
+"2027-01-01"
 ],
 "exams/hi/may-2027/": [
-"6e107a14a161",
-"2026-12-31"
+"bec051060ceb",
+"2027-01-01"
 ],
 "exams/hi/mba-entrance-exams/": [
-"38866fa58810",
-"2026-12-31"
+"7bc99b12fa66",
+"2027-01-01"
 ],
 "exams/hi/meghalaya-exams/": [
-"6666c18c2537",
-"2026-12-31"
+"86efa094d567",
+"2027-01-01"
 ],
 "exams/hi/meghalaya-mcs/": [
 "a3adbad576c8",
@@ -692,8 +692,8 @@
 "2026-12-31"
 ],
 "exams/hi/mizoram-exams/": [
-"5abde2f48948",
-"2026-12-31"
+"ff4f5ed78417",
+"2027-01-01"
 ],
 "exams/hi/mizoram-mcs/": [
 "c9120c2b6d0e",
@@ -724,8 +724,8 @@
 "2026-12-31"
 ],
 "exams/hi/nagaland-exams/": [
-"61eb7dc33ebb",
-"2026-12-31"
+"da89c80e1a0c",
+"2027-01-01"
 ],
 "exams/hi/nagaland-ncs/": [
 "ef62c46fd24b",
@@ -768,7 +768,7 @@
 "2026-12-31"
 ],
 "exams/hi/odisha-exams/": [
-"f271eb5e1e1a",
+"8d06ce41c8c5",
 "2027-01-01"
 ],
 "exams/hi/opsc-ocs/": [
@@ -784,7 +784,7 @@
 "2026-12-29"
 ],
 "exams/hi/punjab-exams/": [
-"47e1edc51ac8",
+"6a36d8aa4179",
 "2027-01-01"
 ],
 "exams/hi/punjab-pcs/": [
@@ -792,16 +792,16 @@
 "2027-01-01"
 ],
 "exams/hi/railway-exams/": [
-"16c58e9c7565",
-"2026-12-31"
+"104f9a99d5be",
+"2027-01-01"
 ],
 "exams/hi/raj-cet/": [
 "e94d5148c776",
 "2026-12-29"
 ],
 "exams/hi/rajasthan-exams/": [
-"6a32299e3a12",
-"2026-12-31"
+"c093ab6fe907",
+"2027-01-01"
 ],
 "exams/hi/rajasthan-police-constable/": [
 "0217155c2eec",
@@ -860,8 +860,8 @@
 "2026-12-31"
 ],
 "exams/hi/sikkim-exams/": [
-"082f2f147c48",
-"2026-12-31"
+"011567940c6a",
+"2027-01-01"
 ],
 "exams/hi/sikkim-spsc/": [
 "a4df7c42d182",
@@ -892,8 +892,8 @@
 "2026-12-31"
 ],
 "exams/hi/ssc-exams/": [
-"98141e1389b3",
-"2026-12-31"
+"fa818bb2a5bc",
+"2027-01-01"
 ],
 "exams/hi/ssc-gd/": [
 "defef159d29e",
@@ -912,19 +912,19 @@
 "2026-12-29"
 ],
 "exams/hi/state-psc-exams/": [
-"e5c442b07b13",
-"2026-12-31"
+"72b3b878bf5f",
+"2027-01-01"
 ],
 "exams/hi/tamil-nadu-exams/": [
-"5dd9ce4655f2",
+"e2ca5ecc26c1",
 "2027-01-01"
 ],
 "exams/hi/telangana-exams/": [
-"2201cc711324",
+"82ce37fc2ad3",
 "2027-01-01"
 ],
 "exams/hi/tet/": [
-"337159902f65",
+"38708f5a4165",
 "2027-01-01"
 ],
 "exams/hi/tg-eapcet/": [
@@ -952,8 +952,8 @@
 "2026-12-29"
 ],
 "exams/hi/tripura-exams/": [
-"2641e6262172",
-"2026-12-31"
+"6a3e2c615cc3",
+"2027-01-01"
 ],
 "exams/hi/tripura-tcs/": [
 "295fc8a484f0",
@@ -1004,8 +1004,8 @@
 "2026-12-31"
 ],
 "exams/hi/upsc-exams/": [
-"c738a65845a7",
-"2026-12-31"
+"80ee4cb75686",
+"2027-01-01"
 ],
 "exams/hi/upsc-geo/": [
 "087bf241aa89",
@@ -1028,12 +1028,12 @@
 "2026-12-29"
 ],
 "exams/hi/uttar-pradesh-exams/": [
-"a2aca0f4b17b",
-"2026-12-31"
+"8cb19c964d2d",
+"2027-01-01"
 ],
 "exams/hi/uttarakhand-exams/": [
-"6e338d8406d1",
-"2026-12-31"
+"868565b0faed",
+"2027-01-01"
 ],
 "exams/hi/viteee/": [
 "e13032e592ff",
@@ -1052,7 +1052,7 @@
 "2026-12-31"
 ],
 "exams/hi/west-bengal-exams/": [
-"a739164784dd",
+"3da70cce9602",
 "2027-01-01"
 ],
 "exams/hi/xat/": [
@@ -1060,8 +1060,8 @@
 "2026-12-29"
 ],
 "exams/himachal-pradesh-exams/": [
-"8cc91c2f51d0",
-"2026-12-31"
+"3b13dfb31342",
+"2027-01-01"
 ],
 "exams/hp-allied/": [
 "3cbb7f5459e3",
@@ -1120,11 +1120,11 @@
 "2026-12-31"
 ],
 "exams/jammu-and-kashmir-exams/": [
-"840775d9b60f",
-"2026-12-31"
+"287100176798",
+"2027-01-01"
 ],
 "exams/january-2027/": [
-"e1eb2409133e",
+"06109457eb4f",
 "2027-01-01"
 ],
 "exams/jee-advanced/": [
@@ -1136,8 +1136,8 @@
 "2026-12-29"
 ],
 "exams/jharkhand-exams/": [
-"7e5a68f64cbc",
-"2026-12-31"
+"ffdb309a1402",
+"2027-01-01"
 ],
 "exams/jk-police/": [
 "047505d0b364",
@@ -1168,12 +1168,12 @@
 "2026-12-29"
 ],
 "exams/june-2027/": [
-"3bd8c977060f",
-"2026-12-31"
+"8b5480cf6100",
+"2027-01-01"
 ],
 "exams/karnataka-exams/": [
-"9e337f2c3223",
-"2026-12-31"
+"8e1aa896c95b",
+"2027-01-01"
 ],
 "exams/kartet/": [
 "ff7d0df52b0e",
@@ -1184,15 +1184,15 @@
 "2026-12-31"
 ],
 "exams/keam/": [
-"a811cda33453",
-"2026-12-29"
+"8c44b90b0c78",
+"2027-01-01"
 ],
 "exams/kerala-exams/": [
-"5970d054bdb1",
+"6c2e2475e9b9",
 "2027-01-01"
 ],
 "exams/kerala-psc/": [
-"b7e636701c29",
+"e654741aa4c7",
 "2027-01-01"
 ],
 "exams/kpsc-kas/": [
@@ -1200,8 +1200,8 @@
 "2026-12-31"
 ],
 "exams/ktet/": [
-"00bba82d8852",
-"2026-12-29"
+"ac8583787d64",
+"2027-01-01"
 ],
 "exams/kvs-nvs/": [
 "5a0d878215ee",
@@ -1212,8 +1212,8 @@
 "2026-12-31"
 ],
 "exams/madhya-pradesh-exams/": [
-"8f5f84dcdddb",
-"2026-12-29"
+"b2ba269b73c1",
+"2027-01-01"
 ],
 "exams/mah-bba-cet/": [
 "c7e7f4a93efc",
@@ -1236,36 +1236,36 @@
 "2026-12-31"
 ],
 "exams/maharashtra-exams/": [
-"ac5ad0c4613d",
-"2026-12-31"
+"8c7f0ede2546",
+"2027-01-01"
 ],
 "exams/mahatet/": [
 "a0dd0c02e221",
 "2026-12-29"
 ],
 "exams/manipur-exams/": [
-"305650d5b33a",
-"2026-12-31"
+"ed61e46bdd94",
+"2027-01-01"
 ],
 "exams/manipur-mcs/": [
 "949214c7d057",
 "2026-12-31"
 ],
 "exams/march-2027/": [
-"addf63032434",
-"2026-12-31"
+"0ae153741bd3",
+"2027-01-01"
 ],
 "exams/may-2027/": [
-"6562e440553f",
-"2026-12-31"
+"2e478464ab09",
+"2027-01-01"
 ],
 "exams/mba-entrance-exams/": [
-"430dbbd9e8bd",
-"2026-12-31"
+"61d237ea61d6",
+"2027-01-01"
 ],
 "exams/meghalaya-exams/": [
-"c2ae64811948",
-"2026-12-31"
+"12f1489d7985",
+"2027-01-01"
 ],
 "exams/meghalaya-mcs/": [
 "88a89fc5cd0a",
@@ -1276,8 +1276,8 @@
 "2026-12-31"
 ],
 "exams/mizoram-exams/": [
-"bcdc1d6300b0",
-"2026-12-31"
+"818a5b8778ec",
+"2027-01-01"
 ],
 "exams/mizoram-mcs/": [
 "510bcfb05411",
@@ -1304,7 +1304,7 @@
 "2026-12-31"
 ],
 "exams/mr/": [
-"32cc8ff41a49",
+"05048b9b09a0",
 "2027-01-01"
 ],
 "exams/mr/afcat-1/": [
@@ -1328,7 +1328,7 @@
 "2027-01-01"
 ],
 "exams/mr/andhra-pradesh-exams/": [
-"37cd4631f07e",
+"f7b50a0ff1eb",
 "2027-01-01"
 ],
 "exams/mr/ap-eapcet/": [
@@ -1356,19 +1356,19 @@
 "2027-01-01"
 ],
 "exams/mr/april-2027/": [
-"31f59f8754c2",
-"2026-12-31"
+"f7de73381761",
+"2027-01-01"
 ],
 "exams/mr/apsc-cce/": [
 "e30142e69a83",
 "2027-01-01"
 ],
 "exams/mr/arunachal-pradesh-exams/": [
-"02626af2935b",
-"2026-12-31"
+"49d03e91a4f4",
+"2027-01-01"
 ],
 "exams/mr/assam-exams/": [
-"97f72c7ed21b",
+"adda857e6b6d",
 "2027-01-01"
 ],
 "exams/mr/assam-tet/": [
@@ -1376,12 +1376,12 @@
 "2026-12-29"
 ],
 "exams/mr/bank-exams/": [
-"35c5ae4c5870",
-"2026-12-31"
+"6cc609db6b82",
+"2027-01-01"
 ],
 "exams/mr/bihar-exams/": [
-"cf73d850b27b",
-"2026-12-29"
+"53c55980a712",
+"2027-01-01"
 ],
 "exams/mr/bihar-police-constable/": [
 "927494a49ccd",
@@ -1428,8 +1428,8 @@
 "2026-12-31"
 ],
 "exams/mr/chhattisgarh-exams/": [
-"a2a5c575dc16",
-"2026-12-31"
+"795aede5b3fc",
+"2027-01-01"
 ],
 "exams/mr/clat/": [
 "9064341b6b1b",
@@ -1440,8 +1440,8 @@
 "2026-12-29"
 ],
 "exams/mr/college-entrance-exams/": [
-"581c1e8f7891",
-"2026-12-31"
+"d85fa097b6c7",
+"2027-01-01"
 ],
 "exams/mr/comedk/": [
 "102676554d0a",
@@ -1468,16 +1468,16 @@
 "2026-12-31"
 ],
 "exams/mr/cusat-cat/": [
-"b7e935102347",
-"2026-12-31"
+"42fec023617c",
+"2027-01-01"
 ],
 "exams/mr/defence-police-exams/": [
-"19cc182acc23",
-"2026-12-31"
+"c42cc77d8b11",
+"2027-01-01"
 ],
 "exams/mr/delhi-exams/": [
-"e2d5052abf64",
-"2026-12-31"
+"166f5dfd0f47",
+"2027-01-01"
 ],
 "exams/mr/delhi-police-constable/": [
 "d3550722e0fa",
@@ -1488,19 +1488,19 @@
 "2026-12-31"
 ],
 "exams/mr/engineering-entrance-exams/": [
-"fda5d4a1e9ab",
-"2026-12-31"
+"462b72868a4d",
+"2027-01-01"
 ],
 "exams/mr/february-2027/": [
-"3ab1bb5bbc31",
-"2026-12-31"
+"ed297d4fe7ab",
+"2027-01-01"
 ],
 "exams/mr/gate/": [
 "217027a1f122",
 "2026-12-29"
 ],
 "exams/mr/goa-exams/": [
-"0a147703c7c8",
+"cc052f0a341f",
 "2027-01-01"
 ],
 "exams/mr/gpsc-class-1-2/": [
@@ -1520,7 +1520,7 @@
 "2026-12-29"
 ],
 "exams/mr/gujarat-exams/": [
-"2dacead3f8bb",
+"869300454a6d",
 "2027-01-01"
 ],
 "exams/mr/gujarat-tet-1/": [
@@ -1532,12 +1532,12 @@
 "2026-12-29"
 ],
 "exams/mr/haryana-exams/": [
-"6cc6d7724fed",
-"2026-12-31"
+"aa6c2c1524c1",
+"2027-01-01"
 ],
 "exams/mr/himachal-pradesh-exams/": [
-"68380d3b1d5b",
-"2026-12-31"
+"8eec6eae9c74",
+"2027-01-01"
 ],
 "exams/mr/hp-allied/": [
 "c7e0d83726f8",
@@ -1596,11 +1596,11 @@
 "2026-12-31"
 ],
 "exams/mr/jammu-and-kashmir-exams/": [
-"9fc3862efd24",
-"2026-12-31"
+"c40e1aebf100",
+"2027-01-01"
 ],
 "exams/mr/january-2027/": [
-"31f4d97b3432",
+"2f58a25557b3",
 "2027-01-01"
 ],
 "exams/mr/jee-advanced/": [
@@ -1612,8 +1612,8 @@
 "2026-12-29"
 ],
 "exams/mr/jharkhand-exams/": [
-"d19bb974badb",
-"2026-12-31"
+"e88d95ee7b8d",
+"2027-01-01"
 ],
 "exams/mr/jk-police/": [
 "e8262e9fad69",
@@ -1644,12 +1644,12 @@
 "2026-12-29"
 ],
 "exams/mr/june-2027/": [
-"b1b1abcccaee",
-"2026-12-31"
+"c48ba7ef9a6a",
+"2027-01-01"
 ],
 "exams/mr/karnataka-exams/": [
-"8f501739fcec",
-"2026-12-31"
+"5abb1194df68",
+"2027-01-01"
 ],
 "exams/mr/kartet/": [
 "6abba7d7cb26",
@@ -1660,15 +1660,15 @@
 "2026-12-31"
 ],
 "exams/mr/keam/": [
-"aca8662aef06",
-"2026-12-29"
+"d2fc09841a45",
+"2027-01-01"
 ],
 "exams/mr/kerala-exams/": [
-"3d2ce19ff397",
+"9bbdacb07a68",
 "2027-01-01"
 ],
 "exams/mr/kerala-psc/": [
-"72f43b183f9c",
+"e0d914f07a96",
 "2027-01-01"
 ],
 "exams/mr/kpsc-kas/": [
@@ -1676,8 +1676,8 @@
 "2026-12-31"
 ],
 "exams/mr/ktet/": [
-"d5b830959a20",
-"2026-12-29"
+"11a44e583009",
+"2027-01-01"
 ],
 "exams/mr/kvs-nvs/": [
 "b8bcb54871e3",
@@ -1688,8 +1688,8 @@
 "2026-12-31"
 ],
 "exams/mr/madhya-pradesh-exams/": [
-"cfa653a64bce",
-"2026-12-29"
+"956a499ed140",
+"2027-01-01"
 ],
 "exams/mr/mah-bba-cet/": [
 "74e073f2b382",
@@ -1712,36 +1712,36 @@
 "2026-12-31"
 ],
 "exams/mr/maharashtra-exams/": [
-"9764e7ecd8e8",
-"2026-12-31"
+"bbabc404b841",
+"2027-01-01"
 ],
 "exams/mr/mahatet/": [
 "93a9dae6e1fb",
 "2026-12-29"
 ],
 "exams/mr/manipur-exams/": [
-"fe858e54a26f",
-"2026-12-31"
+"d627a8cfa179",
+"2027-01-01"
 ],
 "exams/mr/manipur-mcs/": [
 "a4f09e722894",
 "2026-12-31"
 ],
 "exams/mr/march-2027/": [
-"98a11b800fd7",
-"2026-12-31"
+"25e63e78feb1",
+"2027-01-01"
 ],
 "exams/mr/may-2027/": [
-"9823689db883",
-"2026-12-31"
+"93e09ac765d8",
+"2027-01-01"
 ],
 "exams/mr/mba-entrance-exams/": [
-"356a4defac12",
-"2026-12-31"
+"e48e318f1ad1",
+"2027-01-01"
 ],
 "exams/mr/meghalaya-exams/": [
-"0c9b0064fa9b",
-"2026-12-31"
+"e92f46b47409",
+"2027-01-01"
 ],
 "exams/mr/meghalaya-mcs/": [
 "b98147fe95e0",
@@ -1752,8 +1752,8 @@
 "2026-12-31"
 ],
 "exams/mr/mizoram-exams/": [
-"78543c516c00",
-"2026-12-31"
+"ffd8e4ef97de",
+"2027-01-01"
 ],
 "exams/mr/mizoram-mcs/": [
 "c630fee06bbc",
@@ -1784,8 +1784,8 @@
 "2026-12-31"
 ],
 "exams/mr/nagaland-exams/": [
-"5598698d5ff1",
-"2026-12-31"
+"d144da187469",
+"2027-01-01"
 ],
 "exams/mr/nagaland-ncs/": [
 "8c587061217d",
@@ -1828,7 +1828,7 @@
 "2026-12-31"
 ],
 "exams/mr/odisha-exams/": [
-"56de5e3fbbff",
+"33c4ab259cd3",
 "2027-01-01"
 ],
 "exams/mr/opsc-ocs/": [
@@ -1844,7 +1844,7 @@
 "2026-12-29"
 ],
 "exams/mr/punjab-exams/": [
-"67e91a662ec5",
+"6feba7d0e401",
 "2027-01-01"
 ],
 "exams/mr/punjab-pcs/": [
@@ -1852,16 +1852,16 @@
 "2027-01-01"
 ],
 "exams/mr/railway-exams/": [
-"007c46492c70",
-"2026-12-31"
+"cdf6467442ad",
+"2027-01-01"
 ],
 "exams/mr/raj-cet/": [
 "10bc2ad469e0",
 "2026-12-29"
 ],
 "exams/mr/rajasthan-exams/": [
-"e4ae42785214",
-"2026-12-31"
+"9f8c4437b5ef",
+"2027-01-01"
 ],
 "exams/mr/rajasthan-police-constable/": [
 "8a1e76ee0f8d",
@@ -1920,8 +1920,8 @@
 "2026-12-31"
 ],
 "exams/mr/sikkim-exams/": [
-"66fb2a3c4a77",
-"2026-12-31"
+"3f43daca6edb",
+"2027-01-01"
 ],
 "exams/mr/sikkim-spsc/": [
 "cc349cceaa5b",
@@ -1952,8 +1952,8 @@
 "2026-12-31"
 ],
 "exams/mr/ssc-exams/": [
-"1e20438f1cc5",
-"2026-12-31"
+"f55bc5f22174",
+"2027-01-01"
 ],
 "exams/mr/ssc-gd/": [
 "03ba0588b7a3",
@@ -1972,19 +1972,19 @@
 "2026-12-29"
 ],
 "exams/mr/state-psc-exams/": [
-"cdfa59d5bdd9",
-"2026-12-31"
+"9da1c6377e56",
+"2027-01-01"
 ],
 "exams/mr/tamil-nadu-exams/": [
-"6d242bdb9b75",
+"7dacd541c443",
 "2027-01-01"
 ],
 "exams/mr/telangana-exams/": [
-"a96d7e5fbbd3",
+"603a56b8b6f7",
 "2027-01-01"
 ],
 "exams/mr/tet/": [
-"c71830d7e618",
+"4812549a8991",
 "2027-01-01"
 ],
 "exams/mr/tg-eapcet/": [
@@ -2012,8 +2012,8 @@
 "2026-12-29"
 ],
 "exams/mr/tripura-exams/": [
-"199cd3467ab3",
-"2026-12-31"
+"8b0aabeba531",
+"2027-01-01"
 ],
 "exams/mr/tripura-tcs/": [
 "be2a55ec1876",
@@ -2064,8 +2064,8 @@
 "2026-12-31"
 ],
 "exams/mr/upsc-exams/": [
-"808f449415f0",
-"2026-12-31"
+"a769e904ee8a",
+"2027-01-01"
 ],
 "exams/mr/upsc-geo/": [
 "657ffe9a6b59",
@@ -2088,12 +2088,12 @@
 "2026-12-29"
 ],
 "exams/mr/uttar-pradesh-exams/": [
-"3a75559582e0",
-"2026-12-31"
+"d9b9f182f767",
+"2027-01-01"
 ],
 "exams/mr/uttarakhand-exams/": [
-"847516a63984",
-"2026-12-31"
+"68e0a7976578",
+"2027-01-01"
 ],
 "exams/mr/viteee/": [
 "0480617eb6c6",
@@ -2112,7 +2112,7 @@
 "2026-12-31"
 ],
 "exams/mr/west-bengal-exams/": [
-"8007e5a9b425",
+"fad6c0834452",
 "2027-01-01"
 ],
 "exams/mr/xat/": [
@@ -2124,8 +2124,8 @@
 "2026-12-31"
 ],
 "exams/nagaland-exams/": [
-"4873df28fbfd",
-"2026-12-31"
+"da6d51d8b4a9",
+"2027-01-01"
 ],
 "exams/nagaland-ncs/": [
 "7561cbd0734b",
@@ -2168,7 +2168,7 @@
 "2026-12-31"
 ],
 "exams/odisha-exams/": [
-"cc34ce7f6165",
+"28a34f8ff4cf",
 "2027-01-01"
 ],
 "exams/opsc-ocs/": [
@@ -2184,7 +2184,7 @@
 "2026-12-29"
 ],
 "exams/punjab-exams/": [
-"2b6adaaaa514",
+"d78f3f560dd3",
 "2027-01-01"
 ],
 "exams/punjab-pcs/": [
@@ -2192,16 +2192,16 @@
 "2027-01-01"
 ],
 "exams/railway-exams/": [
-"2e2de873857f",
-"2026-12-31"
+"55ee44297d1f",
+"2027-01-01"
 ],
 "exams/raj-cet/": [
 "8cc07ccac780",
 "2026-12-29"
 ],
 "exams/rajasthan-exams/": [
-"0a2e5748fd50",
-"2026-12-31"
+"a0d70ba4bce8",
+"2027-01-01"
 ],
 "exams/rajasthan-police-constable/": [
 "bd9d2cb5a428",
@@ -2260,8 +2260,8 @@
 "2026-12-31"
 ],
 "exams/sikkim-exams/": [
-"38ad46ef31cb",
-"2026-12-31"
+"153c6c61e8fd",
+"2027-01-01"
 ],
 "exams/sikkim-spsc/": [
 "afd80e672ae9",
@@ -2292,8 +2292,8 @@
 "2026-12-31"
 ],
 "exams/ssc-exams/": [
-"3af6ff3be1df",
-"2026-12-31"
+"1dbec01aaa8f",
+"2027-01-01"
 ],
 "exams/ssc-gd/": [
 "928e3fe1ad9c",
@@ -2312,19 +2312,19 @@
 "2026-12-29"
 ],
 "exams/state-psc-exams/": [
-"cd99863f32b7",
-"2026-12-31"
+"5f4f6f46de96",
+"2027-01-01"
 ],
 "exams/tamil-nadu-exams/": [
-"b4e11c8a6b3c",
+"79391563f346",
 "2027-01-01"
 ],
 "exams/telangana-exams/": [
-"e75a06b79799",
+"27b02de320ff",
 "2027-01-01"
 ],
 "exams/tet/": [
-"f8c4fcea126b",
+"f0d579bed6f2",
 "2027-01-01"
 ],
 "exams/tg-eapcet/": [
@@ -2352,8 +2352,8 @@
 "2026-12-29"
 ],
 "exams/tripura-exams/": [
-"12e5dd22295f",
-"2026-12-31"
+"5b9831b7e41c",
+"2027-01-01"
 ],
 "exams/tripura-tcs/": [
 "da0901f0260c",
@@ -2404,8 +2404,8 @@
 "2026-12-31"
 ],
 "exams/upsc-exams/": [
-"6ac6beb8798d",
-"2026-12-31"
+"8736e7c513f0",
+"2027-01-01"
 ],
 "exams/upsc-geo/": [
 "77d826c96d9c",
@@ -2428,12 +2428,12 @@
 "2026-12-29"
 ],
 "exams/uttar-pradesh-exams/": [
-"352224bbf760",
-"2026-12-31"
+"fed2c4d26596",
+"2027-01-01"
 ],
 "exams/uttarakhand-exams/": [
-"8b27af095113",
-"2026-12-31"
+"128b9fe2e3dc",
+"2027-01-01"
 ],
 "exams/viteee/": [
 "9c6cb5b5c9ee",
@@ -2452,7 +2452,7 @@
 "2026-12-31"
 ],
 "exams/west-bengal-exams/": [
-"46cf2d2ae70d",
+"c1a6c8b0ea12",
 "2027-01-01"
 ],
 "exams/xat/": [
@@ -2656,7 +2656,7 @@
 "2026-12-29"
 ],
 "practice/": [
-"62ece6181edb",
+"9280f7a1deff",
 "2027-01-01"
 ],
 "practice/algebra/": [
@@ -2680,8 +2680,8 @@
 "2026-12-31"
 ],
 "practice/assam-gk/": [
-"de330509f7b2",
-"2026-12-29"
+"92d3049858d5",
+"2027-01-01"
 ],
 "practice/average/": [
 "f1d718c34a96",
@@ -2828,7 +2828,7 @@
 "2026-12-29"
 ],
 "practice/hi/": [
-"5158c72e43f5",
+"e6fa6f38b908",
 "2027-01-01"
 ],
 "practice/hi/algebra/": [
@@ -2852,8 +2852,8 @@
 "2026-12-31"
 ],
 "practice/hi/assam-gk/": [
-"86f572972719",
-"2026-12-29"
+"ca04e51c5039",
+"2027-01-01"
 ],
 "practice/hi/average/": [
 "2a9d04f2f8c9",
@@ -3124,8 +3124,8 @@
 "2026-12-29"
 ],
 "practice/hi/kerala-gk/": [
-"4f2ed6f0bc12",
-"2026-12-29"
+"50b78f505fb0",
+"2027-01-01"
 ],
 "practice/hi/labour-laws-and-social-security/": [
 "ba17038cb37e",
@@ -3248,8 +3248,8 @@
 "2026-12-31"
 ],
 "practice/hi/punjab-gk/": [
-"3861b064da42",
-"2026-12-29"
+"f3baf0d52fc5",
+"2027-01-01"
 ],
 "practice/hi/rajasthan-gk/": [
 "aaa54342c36b",
@@ -3560,8 +3560,8 @@
 "2026-12-29"
 ],
 "practice/kerala-gk/": [
-"7d90729d83cd",
-"2026-12-29"
+"3c882d99db6a",
+"2027-01-01"
 ],
 "practice/labour-laws-and-social-security/": [
 "76b9edef57eb",
@@ -3588,7 +3588,7 @@
 "2026-12-29"
 ],
 "practice/mr/": [
-"23d04026e142",
+"2d661ac571b0",
 "2027-01-01"
 ],
 "practice/mr/algebra/": [
@@ -3612,8 +3612,8 @@
 "2026-12-31"
 ],
 "practice/mr/assam-gk/": [
-"8e8769ec5518",
-"2026-12-29"
+"cba6d395e2c6",
+"2027-01-01"
 ],
 "practice/mr/average/": [
 "5e922c74a5ce",
@@ -3884,8 +3884,8 @@
 "2026-12-29"
 ],
 "practice/mr/kerala-gk/": [
-"a135ba2f23b8",
-"2026-12-29"
+"90c5d0db96c1",
+"2027-01-01"
 ],
 "practice/mr/labour-laws-and-social-security/": [
 "6beb4507f901",
@@ -4008,8 +4008,8 @@
 "2026-12-31"
 ],
 "practice/mr/punjab-gk/": [
-"a60d1629c369",
-"2026-12-29"
+"f7844499611e",
+"2027-01-01"
 ],
 "practice/mr/rajasthan-gk/": [
 "e67ab3f345dd",
@@ -4292,8 +4292,8 @@
 "2026-12-31"
 ],
 "practice/punjab-gk/": [
-"02ebdec2bb2e",
-"2026-12-29"
+"44084b6f83c4",
+"2027-01-01"
 ],
 "practice/rajasthan-gk/": [
 "87f0750fe75c",

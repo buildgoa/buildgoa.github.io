@@ -3244,9 +3244,9 @@ Chhattisgarh Teacher Eligibility Test
 छत्तीसगढ़ शिक्षक पात्रता परीक्षा
 छत्तीसगड शिक्षक पात्रता परीक्षा
 
-Class 12 science students, for engineering and pharmacy courses in Kerala.
-कक्षा 12 के विज्ञान के विद्यार्थी, केरल में इंजीनियरिंग और फ़ार्मेसी कोर्स के लिए।
-बारावी विज्ञानाचे विद्यार्थी, केरळमधील अभियांत्रिकी आणि फार्मसी अभ्यासक्रमांसाठी.
+Class 12 science students, for engineering and pharmacy courses in Keralam (Kerala).
+कक्षा 12 के विज्ञान के विद्यार्थी, केरलम (केरल) में इंजीनियरिंग और फ़ार्मेसी कोर्स के लिए।
+बारावी विज्ञानाचे विद्यार्थी, केरळम (केरळ)मधील अभियांत्रिकी आणि फार्मसी अभ्यासक्रमांसाठी.
 
 Commissioner for Entrance Examinations, Kerala
 प्रवेश परीक्षा आयुक्त, केरल
@@ -3356,9 +3356,9 @@ Jharkhand Teacher Eligibility Test
 झारखंड शिक्षक पात्रता परीक्षा
 झारखंड शिक्षक पात्रता परीक्षा
 
-Kerala
-केरल
-केरळ
+Keralam (Kerala)
+केरलम (केरल)
+केरळम (केरळ)
 
 Kerala Pareeksha Bhavan
 केरल परीक्षा भवन
@@ -3452,9 +3452,9 @@ People who want to teach in schools in Haryana. Level 1 is for Classes 1 to 5, L
 जो हरियाणा के स्कूलों में पढ़ाना चाहते हैं। लेवल 1 कक्षा 1 से 5 के लिए, लेवल 2 कक्षा 6 से 8 के लिए और लेवल 3 लेक्चरर (PGT) के लिए है।
 ज्यांना हरियाणातील शाळांत शिकवायचे आहे. लेव्हल 1 इयत्ता 1 ते 5 साठी, लेव्हल 2 इयत्ता 6 ते 8 साठी आणि लेव्हल 3 व्याख्याता (PGT) पदासाठी आहे.
 
-People who want to teach in schools in Kerala. It has four categories, from lower primary to high school and language teachers.
-जो केरल के स्कूलों में पढ़ाना चाहते हैं। इसकी चार श्रेणियाँ हैं, निम्न प्राथमिक से हाई स्कूल और भाषा शिक्षकों तक।
-ज्यांना केरळमधील शाळांत शिकवायचे आहे. तिच्या चार श्रेणी आहेत, निम्न प्राथमिकपासून हायस्कूल आणि भाषा शिक्षकांपर्यंत.
+People who want to teach in schools in Keralam (Kerala). It has four categories, from lower primary to high school and language teachers.
+जो केरलम (केरल) के स्कूलों में पढ़ाना चाहते हैं। इसकी चार श्रेणियाँ हैं, निम्न प्राथमिक से हाई स्कूल और भाषा शिक्षकों तक।
+ज्यांना केरळम (केरळ)मधील शाळांत शिकवायचे आहे. तिच्या चार श्रेणी आहेत, निम्न प्राथमिकपासून हायस्कूल आणि भाषा शिक्षकांपर्यंत.
 
 Postponed, no new date yet
 टल गई है, नई तारीख़ अभी नहीं आई
@@ -3564,9 +3564,9 @@ Most one-paper exams
 एक पेपर वाली अधिकतर परीक्षाएँ
 एका पेपरच्या बहुतेक परीक्षा
 
-People who want a job in the Kerala government. Class 10, Plus Two and degree level posts have their own exams.
-जो केरल सरकार में नौकरी चाहते हैं। 10वीं, प्लस टू और डिग्री स्तर के पदों की अलग-अलग परीक्षाएँ होती हैं।
-ज्यांना केरळ सरकारमध्ये नोकरी हवी आहे. 10वी, प्लस टू आणि पदवी स्तरावरील पदांच्या वेगवेगळ्या परीक्षा असतात.
+People who want a job in the government of Keralam (Kerala). Class 10, Plus Two and degree level posts have their own exams.
+जो केरलम (केरल) सरकार में नौकरी चाहते हैं। 10वीं, प्लस टू और डिग्री स्तर के पदों की अलग-अलग परीक्षाएँ होती हैं।
+ज्यांना केरळम (केरळ) सरकारमध्ये नोकरी हवी आहे. 10वी, प्लस टू आणि पदवी स्तरावरील पदांच्या वेगवेगळ्या परीक्षा असतात.
 
 Subjects are in the syllabus of your post
 विषय आपके पद के पाठ्यक्रम में दिए हैं
@@ -6459,3 +6459,7 @@ Paper 2 Mathematics and Science, English and Telugu medium
 Paper 2 Social Studies, English and Telugu medium
 पेपर 2 सामाजिक अध्ययन, अंग्रेज़ी और तेलुगु माध्यम
 पेपर 2 सामाजिक अभ्यास, इंग्रजी आणि तेलुगू माध्यम
+
+The official name of the state is Keralam since 25 August 2026.
+25 अगस्त 2026 से राज्य का आधिकारिक नाम केरलम है।
+25 ऑगस्ट 2026 पासून राज्याचे अधिकृत नाव केरळम आहे.

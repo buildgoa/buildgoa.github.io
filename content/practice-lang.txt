@@ -2015,7 +2015,7 @@ Haryana | हरियाणा | हरियाणा
 Jharkhand | झारखंड | झारखंड
 Chhattisgarh | छत्तीसगढ़ | छत्तीसगड
 Assam | असम | आसाम
-Kerala | केरल | केरळ
+Keralam (Kerala) | केरलम (केरल) | केरळम (केरळ)
 Punjab | पंजाब | पंजाब
 Goa | गोवा | गोवा
 Maharashtra | महाराष्ट्र | महाराष्ट्र
@@ -2039,7 +2039,7 @@ Haryana general knowledge | हरियाणा सामान्य ज्�
 Jharkhand general knowledge | झारखंड सामान्य ज्ञान | झारखंड सामान्य ज्ञान
 Chhattisgarh general knowledge | छत्तीसगढ़ सामान्य ज्ञान | छत्तीसगड सामान्य ज्ञान
 Assam general knowledge | असम सामान्य ज्ञान | आसाम सामान्य ज्ञान
-Kerala general knowledge | केरल सामान्य ज्ञान | केरळ सामान्य ज्ञान
+Keralam (Kerala) general knowledge | केरलम (केरल) सामान्य ज्ञान | केरळम (केरळ) सामान्य ज्ञान
 Punjab general knowledge | पंजाब सामान्य ज्ञान | पंजाब सामान्य ज्ञान
 Goa general knowledge | गोवा सामान्य ज्ञान | गोवा सामान्य ज्ञान
 Maharashtra general knowledge | महाराष्ट्र सामान्य ज्ञान | महाराष्ट्र सामान्य ज्ञान
