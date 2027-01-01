@@ -1037,6 +1037,31 @@
    "t": "reasoning*3 english*3 maths*3 gk*2 current",
    "g": "rest",
    "k": "ldce"
+  },
+  "agniveer-vayu": {
+   "t": "phmech phheat phelec phmod npmech npheat npelec npmod hmalg*2 hmcalc*2 hmcoord hmtrig english*3 reasoning gk defgk current",
+   "g": "rest",
+   "k": "afsci"
+  },
+  "agniveer-navy": {
+   "t": "science*3 phmech phelec hmalg hmcalc hmcoord hmtrig maths*2 english*3 gk*2 defgk current",
+   "g": "rest",
+   "k": "navssr"
+  },
+  "coast-guard-cgept": {
+   "t": "hmalg*2 hmcalc hmcoord hmtrig maths*3 phmech phheat phelec phmod science english*2 reasoning gk defgk",
+   "g": "rest",
+   "k": "cggd"
+  },
+  "wb-police-constable": {
+   "t": "maths*3 reasoning*3 bengal*2 gk*2 english*2 current",
+   "g": "statebud rest",
+   "k": "wbpol"
+  },
+  "mp-police-constable": {
+   "t": "reasoning*4 science*2 maths*2 mp*2 gk*2 current",
+   "g": "statebud rest",
+   "k": "mppol"
   }
  }
 }

@@ -2234,6 +2234,14 @@ Social science | सामाजिक विज्ञान | सामाज�
 Shapes and space | आकृतियाँ और स्थान | आकृत्या आणि अवकाश
 Architecture and design | वास्तुकला और डिज़ाइन | वास्तुकला आणि डिझाइन
 Teacher tests and teacher jobs | शिक्षक परीक्षाएँ और शिक्षक भर्ती | शिक्षक परीक्षा आणि शिक्षक भरती
+Defence: Army, Navy and Air Force | रक्षा: थल सेना, नौसेना और वायु सेना | संरक्षण: लष्कर, नौदल आणि हवाई दल
+Defence GK: Army, Navy and Air Force | रक्षा सामान्य ज्ञान: थल सेना, नौसेना और वायु सेना | संरक्षण सामान्य ज्ञान: लष्कर, नौदल आणि हवाई दल
+Science and maths | विज्ञान और गणित | विज्ञान आणि गणित
+Reasoning and general awareness | तर्कशक्ति और सामान्य जागरूकता | बुद्धिमत्ता आणि सामान्य जागरूकता
+General awareness and West Bengal | सामान्य जागरूकता और पश्चिम बंगाल | सामान्य जागरूकता आणि पश्चिम बंगाल
+General knowledge and reasoning | सामान्य ज्ञान और तर्कशक्ति | सामान्य ज्ञान आणि बुद्धिमत्ता
+Mental ability and aptitude | बौद्धिक क्षमता और मानसिक अभिरुचि | बौद्धिक क्षमता आणि मानसिक अभिरुची
+Science and simple arithmetic | विज्ञान और सरल अंकगणित | विज्ञान आणि सोपे अंकगणित
 Banking awareness | बैंकिंग जागरूकता | बँकिंग ज्ञान
 Labour laws and social security | श्रम क़ानून और सामाजिक सुरक्षा | कामगार कायदे आणि सामाजिक सुरक्षा
 Freedom movement and culture | स्वतंत्रता आंदोलन और संस्कृति | स्वातंत्र्यलढा आणि संस्कृती
@@ -2734,9 +2742,9 @@ m हा पेपर फक्त लष्कर, नौदल आणि ह�
 = AFCAT pattern
 h AFCAT पैटर्न
 m AFCAT पॅटर्न
-= The total, the time and the marks are from the AFCAT 01/2027 notification, as reported. It gives no number for each subject, so the split is ours. The real paper also has defence knowledge and military aptitude.
-h कुल प्रश्न, समय और अंक AFCAT 01/2027 की अधिसूचना के हैं, जैसा बताया गया। उसमें हर विषय की संख्या नहीं है, इसलिए बँटवारा हमारा है। असली पेपर में रक्षा जानकारी और सैन्य अभिरुचि भी होती है।
-m एकूण प्रश्न, वेळ आणि गुण AFCAT 01/2027 च्या अधिसूचनेतील आहेत, असे सांगितले जाते. त्यात प्रत्येक विषयाची संख्या नाही, म्हणून विभागणी आमची आहे. खऱ्या पेपरमध्ये संरक्षणविषयक माहिती आणि लष्करी अभियोग्यताही असते.
+= The total, the time and the marks are from the AFCAT 01/2027 notification, as reported. It gives no number for each subject, so the split is ours. The real paper also has defence news and military aptitude.
+h कुल प्रश्न, समय और अंक AFCAT 01/2027 की अधिसूचना के हैं, जैसा बताया गया। उसमें हर विषय की संख्या नहीं है, इसलिए बँटवारा हमारा है। असली पेपर में रक्षा की ख़बरें और सैन्य अभिरुचि भी होती है।
+m एकूण प्रश्न, वेळ आणि गुण AFCAT 01/2027 च्या अधिसूचनेतील आहेत, असे सांगितले जाते. त्यात प्रत्येक विषयाची संख्या नाही, म्हणून विभागणी आमची आहे. खऱ्या पेपरमध्ये संरक्षणाच्या बातम्या आणि लष्करी अभियोग्यताही असते.
 = Agniveer Army GD pattern
 h अग्निवीर थल सेना GD पैटर्न
 m अग्निवीर लष्कर GD पॅटर्न
@@ -4537,3 +4545,57 @@ m {1} बरोबर, {2} चूक · सराव
 = Learn more
 h और सीखें
 m आणखी शिका
+= Agniveervayu pattern: science subjects
+h अग्निवीरवायु पैटर्न: विज्ञान विषय
+m अग्निवीरवायु पॅटर्न: विज्ञान विषय
+= Agniveervayu pattern: other than science
+h अग्निवीरवायु पैटर्न: विज्ञान के अलावा
+m अग्निवीरवायु पॅटर्न: विज्ञान सोडून इतर
+= Agniveervayu pattern: both groups
+h अग्निवीरवायु पैटर्न: दोनों समूह
+m अग्निवीरवायु पॅटर्न: दोन्ही गट
+= Navy Agniveer SSR pattern (INET)
+h नौसेना अग्निवीर SSR पैटर्न (INET)
+m नौदल अग्निवीर SSR पॅटर्न (INET)
+= Navy Agniveer MR pattern (INET)
+h नौसेना अग्निवीर MR पैटर्न (INET)
+m नौदल अग्निवीर MR पॅटर्न (INET)
+= Coast Guard Navik (GD) pattern
+h तटरक्षक नाविक (GD) पैटर्न
+m तटरक्षक नाविक (GD) पॅटर्न
+= Coast Guard Navik (DB) pattern
+h तटरक्षक नाविक (DB) पैटर्न
+m तटरक्षक नाविक (DB) पॅटर्न
+= West Bengal Police Constable pattern
+h पश्चिम बंगाल पुलिस कांस्टेबल पैटर्न
+m पश्चिम बंगाल पोलिस कॉन्स्टेबल पॅटर्न
+= MP Police Constable pattern
+h MP पुलिस कांस्टेबल पैटर्न
+m MP पोलिस कॉन्स्टेबल पॅटर्न
+= In the real exam each subject is locked to 20 minutes, and you cannot go back to it. You have to pass in each subject.
+h असली परीक्षा में हर विषय के लिए ठीक 20 मिनट मिलते हैं, और आप उस पर लौट नहीं सकते। हर विषय में पास होना ज़रूरी है।
+m खऱ्या परीक्षेत प्रत्येक विषयासाठी ठरलेली 20 मिनिटे असतात, आणि तुम्ही त्या विषयाकडे परत जाऊ शकत नाही. प्रत्येक विषयात उत्तीर्ण व्हावे लागते.
+= In the real exam English is locked to 20 minutes and the second part to 25. You have to pass in both.
+h असली परीक्षा में अंग्रेज़ी के लिए 20 और दूसरे भाग के लिए 25 मिनट तय हैं। दोनों में पास होना ज़रूरी है।
+m खऱ्या परीक्षेत इंग्रजीसाठी 20 आणि दुसऱ्या भागासाठी 25 मिनिटे ठरलेली असतात. दोन्हींत उत्तीर्ण व्हावे लागते.
+= This is for those who apply for science and also for other than science. In the real exam the parts are locked to 20, 20, 20 and 25 minutes.
+h यह उनके लिए है जो विज्ञान और विज्ञान के अलावा, दोनों के लिए आवेदन करते हैं। असली परीक्षा में भागों के लिए 20, 20, 20 और 25 मिनट तय हैं।
+m हे त्यांच्यासाठी आहे जे विज्ञान आणि विज्ञान सोडून इतर, अशा दोन्हींसाठी अर्ज करतात. खऱ्या परीक्षेत भागांसाठी 20, 20, 20 आणि 25 मिनिटे ठरलेली असतात.
+= The Navy names the four parts. 25 questions in each is as reported. You have to pass in each part and in the total.
+h चारों भाग नौसेना ने बताए हैं। हर भाग में 25 प्रश्न, जैसा बताया गया। हर भाग में और कुल में पास होना ज़रूरी है।
+m चार भाग नौदलाने सांगितले आहेत. प्रत्येकात 25 प्रश्न असल्याचे सांगितले जाते. प्रत्येक भागात आणि एकूणात उत्तीर्ण व्हावे लागते.
+= This is for those who have passed Class 10. The Navy names the two parts. The split of 25 and 25 is ours.
+h यह कक्षा 10 पास लोगों के लिए है। दोनों भाग नौसेना ने बताए हैं। 25 और 25 का बँटवारा हमारा है।
+m हे इयत्ता 10 उत्तीर्ण झालेल्यांसाठी आहे. दोन भाग नौदलाने सांगितले आहेत. 25 आणि 25 ही विभागणी आमची आहे.
+= This is the new pattern: one paper of 100 questions. The notice gives no number for each subject, so we keep the weight of the old paper. You need 40, or 35 for SC and ST.
+h यह नया पैटर्न है: 100 प्रश्नों का एक पेपर। सूचना में हर विषय की संख्या नहीं है, इसलिए हमने पुराने पेपर का अनुपात रखा है। 40 अंक चाहिए, SC और ST के लिए 35।
+m हा नवा पॅटर्न आहे: 100 प्रश्नांचा एक पेपर. सूचनेत प्रत्येक विषयाची संख्या नाही, म्हणून आम्ही जुन्या पेपरचे प्रमाण ठेवले आहे. 40 गुण हवेत, SC आणि ST साठी 35.
+= This is for those who have passed Class 10. The notice gives no number for each subject, so we keep the weight of the old paper. You need 40, or 35 for SC and ST.
+h यह कक्षा 10 पास लोगों के लिए है। सूचना में हर विषय की संख्या नहीं है, इसलिए हमने पुराने पेपर का अनुपात रखा है। 40 अंक चाहिए, SC और ST के लिए 35।
+m हे इयत्ता 10 उत्तीर्ण झालेल्यांसाठी आहे. सूचनेत प्रत्येक विषयाची संख्या नाही, म्हणून आम्ही जुन्या पेपरचे प्रमाण ठेवले आहे. 40 गुण हवेत, SC आणि ST साठी 35.
+= This is the new pattern of 31 December 2026. The old one had 85 questions, and many websites still show it. The real paper is in Bengali and Nepali.
+h यह 31 दिसंबर 2026 का नया पैटर्न है। पुराने में 85 प्रश्न थे, और कई वेबसाइटें अब भी वही दिखाती हैं। असली पेपर बांग्ला और नेपाली में होता है।
+m हा 31 डिसेंबर 2026 चा नवा पॅटर्न आहे. जुन्यात 85 प्रश्न होते, आणि अनेक वेबसाइट अजूनही तेच दाखवतात. खरा पेपर बंगाली आणि नेपाळीत असतो.
+= The GD and the Driver tests have the same pattern. The real paper is in Hindi, so take this test on our Hindi page. The split inside each part is ours.
+h GD और चालक परीक्षा का पैटर्न एक ही है। असली पेपर हिंदी में होता है, इसलिए यह टेस्ट हमारे हिंदी पेज पर दें। हर भाग के भीतर का बँटवारा हमारा है।
+m GD आणि चालक परीक्षेचा पॅटर्न एकच आहे. खरा पेपर हिंदीत असतो, म्हणून ही टेस्ट आमच्या हिंदी पानावर द्या. प्रत्येक भागातील विभागणी आमची आहे.

@@ -3640,6 +3640,7 @@ banking | A customer’s complaint against a bank is not settled by the bank. Wh
 banking | The New Development Bank, started by the BRICS countries, has its head office in | Shanghai | Manila | Washington | Geneva | India proposed the bank at the BRICS summit of 2012 in New Delhi.
 banking | What does the Financial Action Task Force (FATF), formed in 1989, work against? | Money laundering | Air pollution | Child labour | Bank strikes | Money laundering means making money from crime look honest. Its office is in Paris.
 banking | How does an investor earn on a treasury bill, which pays no interest? | It is bought below its face value | It is bought above its face value | It gives a yearly bonus | It gives free shares | On the last day the full face value is paid. The difference is the gain.
+@state
 jharkhand | In which year did the Santhal rebellion begin? | 1855 | 1757 | 1831 | 1900 | It began on 30 June and was put down by January 1856.
 jharkhand | Which brothers were the main leaders of the Santhal rebellion? | Sidhu and Kanhu | Nilambar and Pitambar | Budhu and Jatra | Tilka and Telanga | Their brothers Chand and Bhairav were with them. A university at Dumka has their name.
 jharkhand | Damin-i-koh, set apart by the British in 1832 for the Santhals to settle, lay around which hills? | Rajmahal Hills | Dalma Hills | Parasnath Hill | Netarhat Hills | It covered parts of today’s Sahibganj, Pakur and Godda districts.
@@ -4400,3 +4401,44 @@ northeast | Which is the largest river of Sikkim, which also flows through North
 northeast | Gurudongmar, one of the highest lakes in India, is holy to Buddhists and named after | Padmasambhava | Ashoka | Milarepa | Nagarjuna | He is also called Guru Rinpoche. The lake is at about 5,430 metres in Sikkim.
 northeast | Which footballer from Sikkim was the first Indian to sign for a club in Europe? | Bhaichung Bhutia | Sunil Chhetri | I. M. Vijayan | Jeje Lalpekhlua | He joined Bury in England in 1999. He is called the Sikkimese Sniper.
 northeast | The airport of Agartala is named after which king, the maker of modern Tripura? | Bir Bikram Manikya | Gulab Singh | Lalitaditya | Gambhir Singh | He had it built in 1942. He ruled from 1923 to 1947.
+@gk
+defgk | Who is the Supreme Commander of the Indian Armed Forces? | The President of India | The Prime Minister | The Chief of Defence Staff | The Defence Minister | The real decisions are taken by the Government, led by the Prime Minister.
+defgk | Army Day is kept every year on which date? | 15 January | 4 December | 8 October | 26 July | On that day in 1949 K. M. Cariappa became the first Indian to command the Army.
+defgk | Navy Day, 4 December, recalls the attack of 1971 on which port? | Karachi | Chittagong | Colombo | Gwadar | It was Operation Trident. Missile boats struck at night and no Indian ship was lost.
+defgk | The Indian Air Force was set up on 8 October of which year? | 1932 | 1947 | 1950 | 1911 | Air Force Day is on 8 October.
+defgk | The Indian Coast Guard works under which ministry? | Ministry of Defence | Ministry of Home Affairs | Ministry of Ports and Shipping | Ministry of Fisheries | It began in February 1977. The Coast Guard Act came in 1978.
+defgk | “Vayam Rakshamah”, which means “We protect”, is the motto of the | Indian Coast Guard | Indian Army | Indian Navy | National Cadet Corps | It saves people at sea, stops smugglers and guards the sea from oil spills.
+defgk | “Sham No Varunah” is the motto of the Indian Navy. Who is Varuna? | God of the waters | God of the wind | God of fire | God of war | The words ask him to be kind to us.
+defgk | From which book does the motto of the Indian Air Force, “Nabhah Sprisham Deeptam”, come? | Bhagavad Gita | Ramayana | Panchatantra | Arthashastra | It is put in English as “Touch the sky with glory”.
+defgk | Who became the first Chief of Defence Staff of India, in January 2020? | General Bipin Rawat | General V. K. Singh | Admiral Sunil Lanba | General Dalbir Singh | He died in a helicopter crash in December 2021.
+defgk | Who was the first Indian Army officer to become a Field Marshal? | Sam Manekshaw | K. M. Cariappa | J. S. Arora | K. S. Thimayya | He led the Army in the war of 1971. Cariappa got the rank later, in 1986.
+defgk | Who is the only officer to hold the rank of Marshal of the Indian Air Force? | Arjan Singh | Subroto Mukerjee | P. C. Lal | Nirmal Jit Singh Sekhon | He led the Air Force in the war of 1965. The rank equals that of Field Marshal.
+defgk | A Colonel in the Army is equal in rank to which officer of the Navy? | Captain | Commander | Lieutenant | Rear Admiral | In the Air Force the equal rank is Group Captain.
+defgk | Which rank of the Air Force is equal to a Major of the Army? | Squadron Leader | Wing Commander | Flying Officer | Air Commodore | In the Navy it is Lieutenant Commander.
+defgk | Who designed the medal of the Param Vir Chakra? | Savitri Khanolkar | Satyajit Ray | Pingali Venkayya | Nandalal Bose | She was born in Europe and married an Indian Army officer.
+defgk | Who is the only Param Vir Chakra winner from the Air Force? | Nirmal Jit Singh Sekhon | Arjan Singh | Rakesh Sharma | Arun Khetarpal | Flying a Gnat, he defended Srinagar airfield alone in December 1971.
+defgk | Which is the highest award of India for bravery in peace time? | Ashoka Chakra | Maha Vir Chakra | Vir Chakra | Padma Vibhushan | After it come the Kirti Chakra and the Shaurya Chakra. In war the highest is the Param Vir Chakra.
+defgk | At the NDA in Khadakwasla, near Pune, whose cadets train together? | Army, Navy and Air Force | Army only | Police and railways | Coast Guard and customs | It is called the first academy of three services in the world.
+defgk | The Indian Naval Academy, where officers of the Navy train, is at | Ezhimala, Kerala | Khadakwasla, Maharashtra | Dundigal, Telangana | Karwar, Karnataka | Officers of the Coast Guard train there too.
+defgk | The Air Force Academy at Dundigal is near which city? | Hyderabad | Bengaluru | Pune | Nagpur | Officers of the flying, technical and ground branches train there.
+defgk | In which state is INS Chilka, where Agniveers of the Navy and sailors of the Coast Guard are trained? | Odisha | Goa | Gujarat | Kerala | It stands beside the Chilika lake.
+defgk | Where is the head office of the Western Naval Command? | Mumbai | Kochi | Visakhapatnam | Karwar | Kochi has the Southern Command, which trains sailors and officers.
+defgk | What is special about the Andaman and Nicobar Command, set up in 2001? | The three services work as one | It has only submarines | It trains only pilots | It is run by the police | It was the first joint command. The Coast Guard is part of it too.
+defgk | INS Vikramaditya, in the Navy since 2013, was bought from which country? | Russia | France | Britain | United States | Its old name was Admiral Gorshkov. Aircraft take off from its deck.
+defgk | INS Arihant, built at Visakhapatnam, is a | nuclear submarine | hospital ship | sailing ship | radar aircraft | It can fire ballistic missiles from under the sea.
+defgk | The Kalvari class submarines, built at Mazagon Dock in Mumbai, follow the design of which country? | France | Japan | Israel | Italy | The design is called Scorpene.
+defgk | The Rafale fighter aircraft of the Indian Air Force was made in | France | Russia | Sweden | Germany | Dassault makes it. It has two engines and can do many kinds of work.
+defgk | Tejas, the light fighter aircraft designed in India, is made by | Hindustan Aeronautics Limited | Bharat Electronics Limited | Air India | Mazagon Dock | HAL has its head office in Bengaluru. “Tejas” means radiance.
+defgk | The name of the BrahMos missile is made from the names of two | rivers | scientists | mountains | cities | They are the Brahmaputra of India and the Moskva of Russia. It flies faster than sound.
+defgk | What is the Nag missile made to destroy? | Tanks | Submarines | Satellites | Bridges | Its improved form can hit from up to 20 km.
+defgk | From where is the Akash missile fired, and at what? | From the ground at aircraft | From a submarine at ships | From a plane at tanks | From space at cities | It guards an area from air attack. Astra, in turn, is fired from aircraft at aircraft.
+defgk | Pinaka, a rocket launcher of the Indian Army, is named after the bow of | Shiva | Arjuna | Rama | Karna | One launcher can fire 12 rockets one after another.
+defgk | The Agni missiles of India can carry nuclear weapons. What kind of missiles are they? | Ballistic | Anti-tank | Air-to-air | Torpedo | The first Agni test was in 1989. Agni-5 can go beyond 5,000 km.
+defgk | What is the main work of the DRDO, formed in 1958? | Research for weapons and defence | Training of police dogs | Selling old ships | Building rural roads | A. P. J. Abdul Kalam led its missile work and is called the Missile Man.
+defgk | Kargil Vijay Diwas, on 26 July, recalls the end of which operation of 1999? | Operation Vijay | Operation Meghdoot | Operation Trident | Operation Polo | Indian soldiers took back the high posts above the Srinagar to Leh road.
+defgk | By Operation Meghdoot, begun on 13 April 1984, India took control of which place? | Siachen Glacier | Hajipir Pass | Dras | Goa | It is often called the highest battlefield in the world.
+defgk | Operation Sindoor, of 7 May 2025, was the answer of India to an attack at | Pahalgam | Pathankot | Uri | Pulwama | 26 people had been killed there on 22 April 2025.
+defgk | Besides India, which countries take part in the naval exercise Malabar? | USA, Japan and Australia | Russia, China and Iran | Nepal, Bhutan and Sri Lanka | France, Italy and Spain | India and the USA began it in 1992.
+defgk | The MARCOS are the special commandos of the Navy. What are those of the Air Force called? | Garud | Cobra | Black Cat | Greyhound | The Garud force was formed in 2004 and the MARCOS in 1987.
+defgk | Which force guards the borders of India with Nepal and Bhutan? | Sashastra Seema Bal | Border Security Force | Assam Rifles | Coast Guard | BSF guards Pakistan and Bangladesh, ITBP the border with Tibet, and Assam Rifles Myanmar.
+defgk | In 2016 Avani Chaturvedi, Bhawana Kanth and Mohana Singh became the first Indian women to be | fighter pilots | submarine captains | army chaplains | tank drivers | They joined the Air Force in June 2016. Avani flew a fighter alone in 2018.

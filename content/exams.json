@@ -4802,6 +4802,285 @@
    }
   },
   {
+   "id": "agniveer-vayu",
+   "n": "Agniveer Air Force (Agniveervayu) 01/2028",
+   "by": "Indian Air Force",
+   "cat": "defence",
+   "for": "Unmarried young men and women born from 1 January 2006 to 1 July 2010, who passed Class 12 with at least 50% in all and 50% in English.",
+   "url": "https://iafrecruitment.edcil.co.in/agniveervayu/",
+   "src": "Advertisement for Agniveervayu Intake 01/2028, on the Air Force recruitment website",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Form opens",
+     "d": "2027-01-12"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-02-01"
+    },
+    {
+     "k": "exam",
+     "t": "Online exam",
+     "ds": [
+      "2027-03-27",
+      "2027-03-28",
+      "2027-03-29",
+      "2027-03-30"
+     ]
+    }
+   ],
+   "note": "The form opens at 11 am on 12 January and closes at 11 pm on 1 February. For the science group you need Physics and Maths in Class 12, or a three-year engineering diploma. Students of any stream can apply for other than science. If you have Physics and Maths, you can sit for both. After the exam come a run of 1.6 km, adaptability tests and a medical check.",
+   "pat": {
+    "h": "Science subjects",
+    "r": [
+     [
+      "Physics",
+      25,
+      25
+     ],
+     [
+      "Maths",
+      25,
+      25
+     ],
+     [
+      "English",
+      20,
+      20
+     ]
+    ],
+    "t": "60 minutes, with 20 minutes locked for each subject",
+    "neg": "0.25 mark for a wrong answer",
+    "x": "Other than science: English 20 questions in 20 minutes, and Reasoning and General Awareness 30 questions in 25 minutes. Both groups: all four parts, 100 questions in 85 minutes. The number of questions is from the instructions of an earlier intake on the same website.",
+    "ok": true,
+    "src": "Intake 01/2028 advertisement and the exam instructions of the Air Force"
+   },
+   "v": true,
+   "ck": "2027-01-01",
+   "aka": [
+    "Airforce Agniveer",
+    "IAF Agniveer",
+    "Agniveer Vayu",
+    "Airforce X Y group"
+   ]
+  },
+  {
+   "id": "agniveer-navy",
+   "n": "Agniveer Navy SSR and MR (INET)",
+   "by": "Indian Navy",
+   "cat": "defence",
+   "for": "Unmarried young men and women. SSR: Class 12 with Maths and Physics and 50% marks. MR: Class 10 with 50% marks.",
+   "url": "https://www.joinindiannavy.gov.in/",
+   "src": "Navy advertisements for Agniveer SSR and MR, 01/2027 and 02/2027 batches",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Form for the next batches",
+     "m": "2027-03"
+    },
+    {
+     "k": "exam",
+     "t": "INET, the online exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "No form is open now. In 2026 it was open from 14 March to 6 April, with the exam in May. March is our guess for 2027. If you passed INET 2026 for the 02/2027 batch, the Navy plans the call-up letters for February 2027, and the run, written exam and medical for March.",
+   "pat": {
+    "h": "SSR paper in INET 2026",
+    "r": [
+     [
+      "English, Science, Maths and General Awareness",
+      100,
+      100
+     ]
+    ],
+    "t": "1 hour",
+    "neg": "0.25 mark for a wrong answer",
+    "x": "MR: 50 questions in 30 minutes on Science and Maths, and General Awareness, at Class 10 level. In both you have to pass in each part and in the total.",
+    "ok": true,
+    "src": "Navy advertisements of March 2026"
+   },
+   "v": false,
+   "ck": "2027-01-01",
+   "chk": "✅ We read the last advertisements on the Navy’s website on 1 January 2027. March is only our guess",
+   "aka": [
+    "Navy SSR",
+    "Navy MR",
+    "Agniveer SSR",
+    "Agniveer MR",
+    "INET"
+   ]
+  },
+  {
+   "id": "coast-guard-cgept",
+   "n": "Coast Guard Navik and Yantrik (CGEPT)",
+   "by": "Indian Coast Guard, exam by the Staff Selection Commission (SSC)",
+   "cat": "defence",
+   "for": "Navik (GD): Class 12 with Maths and Physics. Navik (DB): Class 10. Yantrik: an engineering diploma.",
+   "url": "https://joinindiancoastguard.cdac.in/",
+   "src": "a copy of the CGEPT 01/2027 and 02/2027 advertisement, and news reports",
+   "ev": [
+    {
+     "k": "result",
+     "t": "Result of Stage 1",
+     "w": "Not announced yet"
+    },
+    {
+     "k": "notice",
+     "t": "Form for the next batches",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "Stage 1 for the 01/2027 and 02/2027 batches was held on 17 and 18 November 2026. Stage 2, with the run and the medical, is planned for the end of February 2027. The SSC took the forms this time, for 365 posts.",
+   "pat": {
+    "h": "Stage 1, new pattern",
+    "r": [
+     [
+      "One paper on the syllabus of your post",
+      100,
+      100
+     ]
+    ],
+    "t": "1 hour",
+    "neg": "No marks are cut",
+    "x": "You need 40 marks, or 35 for SC and ST. The old pattern had sections of 60 and 50 questions, and many websites still show it.",
+    "ok": false
+   },
+   "v": false,
+   "ck": "2027-01-01",
+   "aka": [
+    "Indian Coast Guard",
+    "ICG",
+    "Navik GD",
+    "Navik DB",
+    "Yantrik"
+   ]
+  },
+  {
+   "id": "wb-police-constable",
+   "n": "West Bengal Police Constable 2026",
+   "by": "West Bengal Police Recruitment Board (WBPRB)",
+   "cat": "defence",
+   "st": "West Bengal",
+   "for": "Men, women and transgender persons from 18 to 35 years old on 1 January 2026, who passed Madhyamik (Class 10) and can speak, read and write Bengali.",
+   "url": "https://prb.wb.gov.in/",
+   "src": "WBPRB notices 38 and 41 of 30 and 31 December 2026",
+   "ev": [
+    {
+     "k": "notice",
+     "t": "Form opens",
+     "d": "2027-01-15"
+    },
+    {
+     "k": "apply",
+     "t": "Last date to apply",
+     "d": "2027-02-15"
+    },
+    {
+     "k": "exam",
+     "t": "Written exam",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "There are 9,281 posts for all, and 1,775 more for women in the SPRF battalions and women police stations. The language rule is different for the hill areas of Darjeeling and Kalimpong. Order of steps: written exam, height and weight, run and long jump, interview. SC, ST, OBC and some others get more years of age.",
+   "pat": {
+    "h": "Written exam, new pattern",
+    "r": [
+     [
+      "General Awareness and General Knowledge",
+      25,
+      25
+     ],
+     [
+      "English",
+      15,
+      15
+     ],
+     [
+      "Elementary Mathematics",
+      25,
+      25
+     ],
+     [
+      "Reasoning and Logical Analysis",
+      25,
+      25
+     ]
+    ],
+    "t": "1 hour",
+    "neg": "¼ mark for a wrong answer",
+    "x": "The interview has 10 marks. The paper is in Bengali and Nepali. The old pattern had 85 questions, and many websites still show it.",
+    "ok": true,
+    "src": "WBPRB notice 41 of 31 December 2026"
+   },
+   "v": true,
+   "ck": "2027-01-01",
+   "aka": [
+    "WBP Constable",
+    "WB Police",
+    "Bengal Police"
+   ]
+  },
+  {
+   "id": "mp-police-constable",
+   "n": "MP Police Constable (GD and Driver) 2026",
+   "by": "Madhya Pradesh Employees Selection Board (MPESB)",
+   "cat": "defence",
+   "st": "Madhya Pradesh",
+   "for": "People who filled the form for Constable (GD) or Constable (Driver) posts in the Madhya Pradesh Police.",
+   "url": "https://esb.mp.gov.in/",
+   "src": "MPESB rulebooks for Constable (GD) and Constable (Driver) 2026",
+   "ev": [
+    {
+     "k": "exam",
+     "t": "Constable (Driver) test begins",
+     "d": "2027-01-04"
+    },
+    {
+     "k": "result",
+     "t": "Constable (GD) result",
+     "w": "Not announced yet"
+    }
+   ],
+   "note": "The forms are closed. The Driver test has two shifts a day: 10 am to 12 noon, and 3 pm to 5 pm. Your day is on your admit card. The GD test, for 7,500 posts, began on 9 December 2026, as reported.",
+   "pat": {
+    "h": "Written test",
+    "r": [
+     [
+      "General Knowledge and Reasoning",
+      40,
+      40
+     ],
+     [
+      "Mental Ability and Aptitude",
+      30,
+      30
+     ],
+     [
+      "Science and Simple Arithmetic",
+      30,
+      30
+     ]
+    ],
+    "t": "2 hours",
+    "neg": "No marks are cut",
+    "x": "The questions are in Hindi. The pattern is the same for GD and Driver.",
+    "ok": true,
+    "src": "MPESB rulebooks 2026"
+   },
+   "v": true,
+   "ck": "2027-01-01",
+   "aka": [
+    "MP Police",
+    "MPESB Constable",
+    "MP Police Driver",
+    "MP Police GD",
+    "Vyapam Police"
+   ]
+  },
+  {
    "id": "upsssc-pet",
    "n": "UPSSSC PET (Uttar Pradesh)",
    "by": "Uttar Pradesh Subordinate Services Selection Commission",
