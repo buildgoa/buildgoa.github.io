@@ -936,7 +936,7 @@
 "2026-12-31"
 ],
 "exams/hi/tgtet/": [
-"36a8879e7dfa",
+"887e90f7795b",
 "2027-01-01"
 ],
 "exams/hi/tnpsc-group-1/": [
@@ -1996,7 +1996,7 @@
 "2026-12-31"
 ],
 "exams/mr/tgtet/": [
-"5a5fb88e149c",
+"91bdd053d7d0",
 "2027-01-01"
 ],
 "exams/mr/tnpsc-group-1/": [
@@ -2336,7 +2336,7 @@
 "2026-12-31"
 ],
 "exams/tgtet/": [
-"368d6ffbfdf6",
+"e2c2df4e9310",
 "2027-01-01"
 ],
 "exams/tnpsc-group-1/": [
@@ -4342,6 +4342,10 @@
 "practice/tamil-nadu-gk/": [
 "86f83226c7ad",
 "2026-12-29"
+],
+"practice/te/": [
+"527dfb8374f4",
+"2027-01-01"
 ],
 "practice/telangana-gk/": [
 "c7645ecfd9e2",

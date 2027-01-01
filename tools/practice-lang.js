@@ -20,4 +20,11 @@ for (const L of ['hi', 'mr']) {
     const N = s => (s.replace(/(\d),(\d)/g, '$1$2').match(/\d+/g) || []).join(); b.o.forEach((o, k) => { if (N(o) !== N(p[1 + k] || '')) { bad++; console.log(L, i, 'numbers differ:', o, '/', p[1 + k]); } }); return p; });
   fs.writeFileSync(dir + 'js/practice-' + L + '.js', '/* made by tools/practice-lang.js from content/practice-lang.txt */\n(typeof window!=="undefined"?window:module.exports).VVL=' + JSON.stringify(P[L]) + ';\n');
 }
+// Telugu: only the topics in content/practice-bank.te.txt and the screens they need (content/practice-ui.te.txt)
+{
+  const T = { lang: 'te', q: [], ui: [], tips: [], w: {}, rel: [], bank: B.map(() => null) }, N = s => (s.replace(/(\d),(\d)/g, '$1$2').match(/\d+/g) || []).sort().join(); let s = '', en = '';
+  fs.readFileSync(dir + 'content/practice-ui.te.txt', 'utf8').split('\n').forEach((l, i) => { l = l.trim(); if (!l || l[0] === '#') return; if (l[0] === '@') { s = l.slice(1); return; } if (s === 'w') { const p = l.split('|').map(z => z.trim()); if (p.length !== 2) { bad++; console.log('te ui', i + 1, l); } T.w[p[0]] = p[1]; return; } if (l.slice(0, 2) === '= ') en = l.slice(2); else { const n = (en.match(/\{(n|o|M|)\}/g) || []).length; for (let k = 1; k <= n; k++) if (l.indexOf('{' + k) < 0) { bad++; console.log('te ui', i + 1, 'part missing', l); } T.ui.push([en, l]); } });
+  fs.readFileSync(dir + 'content/practice-bank.te.txt', 'utf8').split('\n').forEach(l => { if (!l.trim() || l[0] === '#') return; const k = l.indexOf(' ~ '), i = +l.slice(0, k), p = l.slice(k + 3).split('|').map(z => z.trim()), b = B[i]; if (!b || p.length !== 6 || p.some(z => !z) || new Set(p.slice(1, 5)).size !== 4 || b.o.some((o, j) => N(o) !== N(p[1 + j])) || N(b.q) !== N(p[0])) { bad++; console.log('te', i, l.slice(0, 90)); } T.bank[i] = p; });
+  fs.writeFileSync(dir + 'js/practice-te.js', '/* made by tools/practice-lang.js from content/practice-bank.te.txt */\n(typeof window!=="undefined"?window:module.exports).VVL=' + JSON.stringify(T) + ';\n'); console.log('Telugu questions', T.bank.filter(Boolean).length);
+}
 console.log('rules', P.hi.q.length, 'screen', P.hi.ui.length, 'tips', P.hi.tips.length, 'words', Object.keys(P.hi.w).length, 'relations', P.hi.rel.length, P.mr.rel.length, 'problems', bad); process.exit(bad ? 1 : 0);

@@ -1,0 +1,255 @@
+# Telugu words for the screens of /practice/te/ (the English side must be the same as in content/practice-lang.txt)
+@ui
+= TG TET Paper 2: Social Studies pattern
+TG TET పేపర్ 2: సాంఘిక శాస్త్రం మాక్ టెస్ట్
+= ⏱ Mock tests
+⏱ మాక్ టెస్టులు
+= Mock tests
+మాక్ టెస్టులు
+= 120 questions
+120 ప్రశ్నలు
+= 2 hours
+2 గంటలు
+= no negative marking
+నెగెటివ్ మార్కులు లేవు
+= best {}/{n}
+ఉత్తమ స్కోరు {1}/{2}
+= 📚 Practise a topic
+📚 అంశం వారీగా సాధన
+= My mistakes: {n}
+నా తప్పులు: {1}
+= My mistakes
+నా తప్పులు
+= ⏸ You have a mock test in progress
+⏸ మీ మాక్ టెస్ట్ ఒకటి మధ్యలో ఉంది
+= Continue
+కొనసాగించండి
+= Throw it away
+వదిలేయండి
+= Your progress is kept only on this phone. Clearing the browser’s data will erase it.
+మీ ప్రగతి ఈ ఫోన్‌లో మాత్రమే ఉంటుంది. బ్రౌజర్ డేటా తొలగిస్తే అది పోతుంది.
+= Your progress is saved in your account.
+మీ ప్రగతి మీ ఖాతాలో భద్రంగా ఉంది.
+= ← All practice
+← మొత్తం సాధన
+= All practice
+మొత్తం సాధన
+= 📖 Read the short notes first
+📖 ముందు చిన్న నోట్స్ చదవండి (ఇంగ్లిష్)
+= Remember
+గుర్తుంచుకోండి
+= ✕ Stop
+✕ ఆపండి
+= Show answers
+జవాబులు చూపడం
+= After each question
+ప్రతి ప్రశ్న తర్వాత
+= At the end
+చివరలో
+= I don’t know, show me
+నాకు తెలియదు, చూపించండి
+= Skip
+వదిలేయండి
+= ✗ Not this one
+✗ ఇది కాదు
+= ✓ Correct
+✓ సరైనది
+= Right answer: <b>{}</b>
+సరైన జవాబు: <b>{1}</b>
+= Right answer:
+సరైన జవాబు:
+= You chose <b>{}</b>. Right answer: <b>{}</b>
+మీరు ఎంచుకున్నది <b>{1}</b>. సరైన జవాబు: <b>{2}</b>
+= You chose <b>{}</b>.
+మీరు ఎంచుకున్నది <b>{1}</b>.
+= Explanation
+వివరణ
+= 🔁 Saved. It will come back tomorrow.
+🔁 దాచి ఉంచాం. ఇది రేపు మళ్లీ వస్తుంది.
+= aim for under {n} seconds
+{1} సెకన్ల లోపు ప్రయత్నించండి
+= Next
+తర్వాత
+= Next ›
+తర్వాత ›
+= ‹ Back
+‹ వెనక్కి
+= See my result
+నా ఫలితం చూడండి
+= Learn more
+మరింత తెలుసుకోండి
+= Something wrong with this question?
+ఈ ప్రశ్నలో ఏదైనా తప్పు ఉందా?
+= Exams also ask
+పరీక్షల్లో ఇవీ అడుగుతారు
+= Two more on this
+దీనిపై మరో రెండు
+= Ask Vina AI
+వీణా AIని అడగండి
+= 2 free answers a day without sign-in
+లాగిన్ లేకుండా రోజుకు 2 ఉచిత జవాబులు
+= Explain it simply
+సులభంగా వివరించు
+= Help me remember it
+గుర్తుంచుకోవడానికి సహాయం చెయ్యి
+= Give me an example
+ఒక ఉదాహరణ ఇవ్వు
+= Why was my answer wrong?
+నా జవాబు ఎందుకు తప్పు?
+= Ask
+అడగండి
+= Vina is an AI and can make mistakes. Check important facts.
+వీణా ఒక AI, తప్పులు చేయవచ్చు. ముఖ్యమైన విషయాలను సరిచూసుకోండి.
+= Every one right. Try a harder mix or a mock test next.
+అన్నీ సరైనవే. తర్వాత మాక్ టెస్ట్ ప్రయత్నించండి.
+= Good work. Read the ones you missed once more below.
+బాగా చేశారు. తప్పిన వాటిని కింద మరోసారి చదవండి.
+= You are building it. Going over the misses below is where marks come from.
+మీరు మెరుగవుతున్నారు. కింది తప్పులను మళ్లీ చూస్తేనే మార్కులు పెరుగుతాయి.
+= This is new ground, and that is fine. Read the steps below slowly, then try a few more.
+ఇది మీకు కొత్త అంశం, పరవాలేదు. కింది వివరణలను నెమ్మదిగా చదివి, మరికొన్ని ప్రయత్నించండి.
+= 🌿 {n} questions today.
+🌿 ఈ రోజు {1} ప్రశ్నలు.
+= That is a full day’s practice. Rest and sleep help it stay in your memory.
+ఈ రోజుకు ఇది చాలు. విశ్రాంతి, నిద్ర దీన్ని గుర్తుంచుకోవడానికి సహాయపడతాయి.
+= Another round
+మరోసారి
+= ⚔️ Challenge a friend
+⚔️ స్నేహితునికి సవాలు
+= Go over these
+వీటిని మళ్లీ చూడండి
+= Show the ones I got right too
+సరైన జవాబులు కూడా చూపించండి
+= You got these right
+ఇవి మీరు సరిగా చెప్పారు
+= Correct
+సరైనది
+= Your answer
+మీ జవాబు
+= Right answer
+సరైన జవాబు
+= {n} questions, {n} marks
+{1} ప్రశ్నలు, {2} మార్కులు
+= {n} questions in {n} minutes.
+{2} నిమిషాల్లో {1} ప్రశ్నలు.
+= No marks are cut for a wrong answer, so answer every question.
+తప్పు జవాబుకు మార్కులు తగ్గవు, కాబట్టి ప్రతి ప్రశ్నకూ జవాబు ఇవ్వండి.
+= You can move around, mark a question to come back to, and change answers.
+ఏ ప్రశ్నకైనా వెళ్లవచ్చు, తర్వాత చూడటానికి గుర్తు పెట్టవచ్చు, జవాబులు మార్చవచ్చు.
+= If you close the page, the test waits for you.
+పేజీ మూసేసినా టెస్ట్ మీ కోసం అక్కడే ఆగి ఉంటుంది.
+= The number of content and teaching questions in each part is from the official syllabus of the Telangana TET. Language 1, such as Telugu, has 30 questions in the real paper. It is not here, so this test has 120 questions in 2 hours.
+ప్రతి భాగంలో విషయం, బోధన ప్రశ్నల సంఖ్య తెలంగాణ TET అధికారిక సిలబస్ ప్రకారం ఉంది. భాష 1 (తెలుగు వంటిది)కు అసలు పరీక్షలో 30 ప్రశ్నలు ఉంటాయి. అది ఇక్కడ లేదు, కాబట్టి ఈ టెస్ట్‌లో 2 గంటల్లో 120 ప్రశ్నలు ఉన్నాయి.
+= The pattern is as reported for this exam’s latest cycle, so check your official notice. The questions are Vidyavana’s own, not past papers. Real papers also ask longer and harder problems.
+ప్రశ్నలు విద్యావన సొంతంగా తయారు చేసినవి, పాత ప్రశ్నపత్రాలు కావు. అసలు పరీక్షలో ఇంకా పొడవైన, కష్టమైన ప్రశ్నలు కూడా రావచ్చు. అధికారిక ప్రకటనను చూసుకోండి.
+= These questions are in English for now.
+ఇంగ్లిష్ భాగంలోని ప్రశ్నలు పరీక్షలో లాగే ఇంగ్లిష్‌లో ఉంటాయి.
+= These questions are in English, as in the exam.
+ఈ ప్రశ్నలు పరీక్షలో లాగే ఇంగ్లిష్‌లో ఉంటాయి.
+= The real exam shows answers only at the end. If you see them after each question, the clock waits while you read, and the score is kept as practice, not as a mock score.
+అసలు పరీక్షలో జవాబులు చివరలోనే తెలుస్తాయి. ప్రతి ప్రశ్న తర్వాత చూస్తే, మీరు చదివేటప్పుడు గడియారం ఆగుతుంది. ఆ స్కోరును మాక్ స్కోరుగా కాక, సాధనగా నమోదు చేస్తాం.
+= Start the test
+టెస్ట్ ప్రారంభించండి
+= Finish
+ముగించండి
+= Finish the test?
+టెస్ట్ ముగించాలా?
+= Finish and see marks
+ముగించి మార్కులు చూడండి
+= Go back
+వెనక్కి వెళ్లండి
+= ☆ Mark
+☆ గుర్తు పెట్టండి
+= ★ Marked
+★ గుర్తు పెట్టారు
+= All questions
+అన్ని ప్రశ్నలు
+= {n} of {n} answered
+{2}లో {1}కి జవాబు ఇచ్చారు
+= Green: answered. Orange: seen, not answered. Star colour: marked.
+ఆకుపచ్చ: జవాబు ఇచ్చారు. నారింజ: చూశారు, జవాబు ఇవ్వలేదు. నక్షత్రం రంగు: గుర్తు పెట్టారు.
+= {n} questions are still blank. {} left.
+ఇంకా {1} ప్రశ్నలు ఖాళీగా ఉన్నాయి. {2} మిగిలి ఉంది.
+= You have answered everything. {} left.
+అన్నింటికీ జవాబు ఇచ్చారు. {1} మిగిలి ఉంది.
+= {} left
+{1} మిగిలి ఉంది
+= Time is up. Your marks
+సమయం ముగిసింది. మీ మార్కులు
+= Your marks
+మీ మార్కులు
+= last time {}
+గతసారి {1}
+= {n} right · {n} wrong · {n} blank
+{1} సరైనవి · {2} తప్పు · {3} ఖాళీ
+= {n} right
+{1} సరైనవి
+= {n} wrong
+{1} తప్పు
+= {n} blank
+{1} ఖాళీ
+= Subject
+విభాగం
+= Right
+సరైనవి
+= Wrong
+తప్పు
+= Time
+సమయం
+= {n} of {n}
+{2}లో {1}
+= What would raise your marks
+మీ మార్కులను పెంచేది ఏది
+= You left <b>{n} blank</b>. With this marking, a guess gains more than it loses on average, so answer every question before time ends.
+మీరు <b>{1}</b> ప్రశ్నలు ఖాళీగా వదిలారు. తప్పు జవాబుకు మార్కులు తగ్గవు, కాబట్టి సమయం ముగిసేలోపు ప్రతి ప్రశ్నకూ జవాబు ఇవ్వండి.
+= <b>{n}</b> wrong answer{s} took more than double the usual time. Mark such questions and come back at the end.
+<b>{1}</b> తప్పు జవాబులకు మామూలు కంటే రెట్టింపు సమయం పట్టింది. అలాంటి ప్రశ్నలకు గుర్తు పెట్టి, చివరలో మళ్లీ చూడండి.
+= <b>{}</b> was your weakest part: {n} of {n}. Practise it before the next mock.
+<b>{1}</b> మీ బలహీనమైన భాగం: {3}లో {2}. తర్వాతి మాక్ టెస్ట్‌కు ముందు దీన్ని సాధన చేయండి.
+= My report
+నా నివేదిక
+= Keep this score
+ఈ స్కోరును దాచుకోండి
+= Sign in free, once. You will not lose your scores and mistakes if you change your phone or clear the browser.
+ఒకసారి ఉచితంగా లాగిన్ అవ్వండి. ఫోన్ మార్చినా, బ్రౌజర్ శుభ్రం చేసినా మీ స్కోర్లు, తప్పులు పోవు.
+= Save my progress
+నా ప్రగతిని దాచండి
+= Not now
+ఇప్పుడు కాదు
+= Take a short break before you go over the answers.
+జవాబులు చూడటానికి ముందు కాస్త విరామం తీసుకోండి.
+= Loading the questions…
+ప్రశ్నలు వస్తున్నాయి…
+= Loading…
+వస్తోంది…
+= {n}%
+{1}%
+= {n} questions
+{1} ప్రశ్నలు
+= {n} minutes
+{1} నిమిషాలు
+= {}: {n} questions, {n} marks
+{1}: {2} ప్రశ్నలు, {3} మార్కులు
+@w
+Constitution and polity | రాజ్యాంగం, రాజనీతి
+History | చరిత్ర
+Geography | భూగోళశాస్త్రం
+Economy | ఆర్థిక వ్యవస్థ
+Telangana | తెలంగాణ
+Child development | శిశు వికాసం
+How children learn | పిల్లలు ఎలా నేర్చుకుంటారు
+Curriculum and evaluation | కరికులం, మూల్యాంకనం
+Inclusive education | సమ్మిళిత విద్య
+Teaching social studies | సాంఘిక శాస్త్ర బోధన
+Social and political life | సామాజిక, రాజకీయ జీవనం
+Teaching (TET) | బోధన (TET)
+General knowledge | సాధారణ జ్ఞానం
+State general knowledge | రాష్ట్ర సాధారణ జ్ఞానం
+Child Development and Pedagogy | శిశు వికాసం, బోధనాశాస్త్రం
+Social Studies | సాంఘిక శాస్త్రం
+English | ఇంగ్లిష్
+Teaching English and languages | ఇంగ్లిష్, భాషల బోధన
+Strong | బలంగా ఉంది
+Getting there | మెరుగవుతోంది
+Needs work | సాధన కావాలి
+Not enough answers yet | ఇంకా తగినన్ని జవాబులు లేవు
