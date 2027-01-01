@@ -232,7 +232,7 @@
   function passSeen(p) { return passIds(p).filter(function (i) { return D.seen.indexOf(+i.slice(2)) >= 0; }).length; }
   function readIds(k, n) { if (k === 'readhi5') return mix(Object.keys(PASS).filter(function (p) { return PASS[p].t === 'readhi' && PASS[p].k === 'prose'; })).sort(function (a, b) { return passLast(a) - passLast(b); }).slice(0, Math.ceil(n / 5)).reduce(function (o, p) { return o.concat(passIds(p).slice(0, 5)); }, []).slice(0, n); // PET: two Hindi passages, five questions on each
     // whole passages, the ones not read yet first; more than 10 questions: one story or article and one poem
-    var l = mix(Object.keys(PASS).filter(function (p) { return k === 'readprose' ? PASS[p].t === 'readen' && PASS[p].k === 'prose' : PASS[p].t === k; })).sort(function (a, b) { return passLast(a) - passLast(b); }), pr = l.filter(function (p) { return PASS[p].k === 'prose'; })[0], po = l.filter(function (p) { return PASS[p].k === 'poem'; })[0];
+    var l = mix(Object.keys(PASS).filter(function (p) { return k === 'readprose' ? PASS[p].t === 'readen' && PASS[p].k === 'prose' : PASS[p].t === k; })).sort(function (a, b) { return passLast(a) - passLast(b); }), pr = l.filter(function (p) { return PASS[p].k === 'prose' && (n <= 10 || passIds(p).length > 5); })[0], po = l.filter(function (p) { return PASS[p].k === 'poem'; })[0];
     if (l.length && !po) { var o = []; l.forEach(function (p) { if (o.length < n) o = o.concat(passIds(p)); }); return o.slice(0, n); }
     return !l.length ? [] : n > 10 ? passIds(pr).concat(passIds(po)) : passIds(l[0]);
   }

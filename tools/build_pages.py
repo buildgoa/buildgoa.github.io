@@ -926,7 +926,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=71" defer></script>'}<script src="{up}js/practice.js?v=82" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=71" defer></script>'}<script src="{up}js/practice.js?v=83" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # the Telugu edition: one page for the TG TET (questions: content/practice-bank.te.txt, screen words: content/practice-ui.te.txt)
 _teb = [l for l in open('content/practice-bank.te.txt', encoding='utf-8') if ' ~ ' in l]; up = '../../'
@@ -941,7 +941,7 @@ page('practice/te/', 'TG TET పేపర్ 2 సాంఘిక శాస్�
 <h2>పేపర్ 2 విధానం</h2><ul><li>శిశు వికాసం, బోధనాశాస్త్రం: 30 ప్రశ్నలు</li><li>భాష 1: 30 ప్రశ్నలు (ఇక్కడ లేదు)</li><li>భాష 2, ఇంగ్లిష్: 30 ప్రశ్నలు</li><li>సాంఘిక శాస్త్రం: 60 ప్రశ్నలు (విషయం 48, బోధనా పద్ధతులు 12)</li></ul>
 <p>సమయం 2 గంటల 30 నిమిషాలు. తప్పు జవాబుకు మార్కులు తగ్గవు, కాబట్టి ప్రతి ప్రశ్నకూ జవాబు రాయండి.</p>
 <p class="note">ఈ ప్రశ్నలు విద్యావన సొంతంగా తయారు చేసినవి, పాత ప్రశ్నపత్రాలు కావు. తెలుగు అనువాదాన్ని తెలుగు ఉపాధ్యాయులు ఇంకా పరిశీలించలేదు. ఏదైనా పదం సరిగా లేకపోతే <a href="mailto:contact@vidyavanagurukul.in">contact@vidyavanagurukul.in</a>కు రాయండి. ప్రతి ప్రశ్నను ఇంగ్లిష్‌లో కూడా చూడవచ్చు.</p></div></article>
-<script src="{up}js/practice-gen.js?v=12" defer></script><script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-te.js?v=1" defer></script><script src="{up}js/practice.js?v=82" defer></script>""", kind='CollectionPage', lang='te')
+<script src="{up}js/practice-gen.js?v=12" defer></script><script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-te.js?v=1" defer></script><script src="{up}js/practice.js?v=83" defer></script>""", kind='CollectionPage', lang='te')
 
 # ================= Teacher tests in one place: exams/tet/ =================
 TX = [x for x in EX['exams'] if x['cat'] == 'teach']
