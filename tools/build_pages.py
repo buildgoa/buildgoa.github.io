@@ -981,7 +981,7 @@ for l, w in PW.items():
 <h2>{w['how']}</h2><p>{w['how1']}</p>
 <p>{w['how2']}</p>
 <p><a href="{up}{xb(l)}all/">{w['dates']}</a></p></div></article>
-<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=86" defer></script>'}<script src="{up}js/practice.js?v=100" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
+<script src="{up}js/practice-gen.js?v=12" defer></script>{'' if l == 'en' else f'<script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-{l}.js?v=87" defer></script>'}<script src="{up}js/practice.js?v=101" defer></script>""", kind='CollectionPage', lang=l, alts=[(q, pbase(q)) for q in PW])
 
 # the Telugu edition: practice page and one exam page for each of the two states (questions: content/practice-bank.te.txt, screen words: content/practice-ui.te.txt)
 _teb = {int(l.split(' ~ ')[0]): [z.strip() for z in l.split(' ~ ', 1)[1].split('|')] for l in open('content/practice-bank.te.txt', encoding='utf-8') if l[0].isdigit()}
@@ -998,7 +998,7 @@ page('practice/te/', 'తెలుగులో ఉచిత మాక్ టె�
 <h2>TG TET పేపర్ 2, సాంఘిక శాస్త్రం: విధానం</h2><ul><li>శిశు వికాసం, బోధనాశాస్త్రం: 30 ప్రశ్నలు</li><li>భాష 1: 30 ప్రశ్నలు (ఇక్కడ లేదు)</li><li>భాష 2, ఇంగ్లిష్: 30 ప్రశ్నలు (పరీక్షలో లాగే ఇంగ్లిష్‌లో)</li><li>సాంఘిక శాస్త్రం: 60 ప్రశ్నలు (విషయం 48, బోధనా పద్ధతులు 12)</li></ul>
 <p>సమయం 2 గంటల 30 నిమిషాలు. తప్పు జవాబుకు మార్కులు తగ్గవు, కాబట్టి ప్రతి ప్రశ్నకూ జవాబు రాయండి.</p>
 <p class="note">ఈ ప్రశ్నలు విద్యావన సొంతంగా తయారు చేసినవి, పాత ప్రశ్నపత్రాలు కావు. {TENOTE}</p></div></article>
-<script src="{up}js/practice-gen.js?v=12" defer></script><script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-te.js?v=3" defer></script><script src="{up}js/practice.js?v=100" defer></script>""", kind='CollectionPage', lang='te')
+<script src="{up}js/practice-gen.js?v=12" defer></script><script src="{up}js/practice-tr.js?v=7" defer></script><script src="{up}js/practice-te.js?v=3" defer></script><script src="{up}js/practice.js?v=101" defer></script>""", kind='CollectionPage', lang='te')
 TESB = [q['t'] for q in json.load(open('data/practice-bank.json', encoding='utf-8'))]
 GS = 'జనరల్ స్టడీస్ మాక్ టెస్ట్'
 TES = {
@@ -1087,8 +1087,8 @@ for l, w in PW.items():
 <div id="pm"><p class="note">{c['js']}</p></div>
 <h2>{c['h']}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in c['p'])}</ul>
 <p class="pn"><a href="../">{w['all']}</a></p></article>
-<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=7', 'lang': {x: f'/js/practice-{x}.js?v=86' for x in ('hi', 'mr')}})}</script>
-<script src="{n2}js/practice-gen.js?v=12" defer></script><script src="{n2}js/paper.js?v=41" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
+<script>window.VVP={j({'t': PQT, 'quick': PQ['quick'], 'w': PQ['w'], 'tr': '/js/practice-tr.js?v=7', 'lang': {x: f'/js/practice-{x}.js?v=87' for x in ('hi', 'mr')}})}</script>
+<script src="{n2}js/practice-gen.js?v=12" defer></script><script src="{n2}js/paper.js?v=42" defer></script>""", kind='WebApplication', lang=l, alts=[(q, f'{pbase(q)}paper/') for q in PW])
 # what Vina can do and what is free (the same numbers as worker/vidya-mitra.js; checked below)
 VW = json.load(open('content/vina-page.json', encoding='utf-8')); _w = open('worker/vidya-mitra.js', encoding='utf-8').read(); _wn = lambda k: int(re.search(r'const ' + k + r' = (\d+);', _w)[1])
 VN = {'g': _wn('GUEST_DAILY'), 'd': _wn('DAILY'), 'b': _wn('BEST_MONTH'), 'm': _wn('BEST_A_DAY')}; assert VN == {'g': 2, 'd': 10, 'b': 5, 'm': 2}, 'Vina limits changed: change app.js and content/vina-page.json too'
@@ -1195,7 +1195,7 @@ def _ov(u):
 def _links(f): return ['/' + os.path.normpath(os.path.join(os.path.dirname(f), h.split('?')[0])).lstrip('/').replace('../', '') + ('?' + h.split('?')[1] if '?' in h else '') if not h.startswith('/') else h for h in re.findall(r'(?:src|href)="([^"#]+\.(?:js|css|png)(?:\?v=\d+)?)"', open(f, encoding='utf-8').read())]
 OFF = {}
 for L in ('en', 'hi', 'mr'):
-    l = '' if L == 'en' else L + '/'; core = [f'/exams/{l}', f'/exams/{l}all/', f'/exams/{l}tet/', f'/practice/{l}', f'/practice/{l}current-affairs/', f'/practice/{l}paper/', '/exams/offline/', '/exams.webmanifest', '/data/exam-index.json', '/js/learn.js?v=37', f'/data/learn-{L}.json?v=33'] + sorted(set(re.findall(r"fetch\('(/data/[^']+)'", open('js/practice.js', encoding='utf-8').read())))
+    l = '' if L == 'en' else L + '/'; core = [f'/exams/{l}', f'/exams/{l}all/', f'/exams/{l}tet/', f'/practice/{l}', f'/practice/{l}current-affairs/', f'/practice/{l}paper/', '/exams/offline/', '/exams.webmanifest', '/data/exam-index.json', '/js/learn.js?v=38', f'/data/learn-{L}.json?v=34'] + sorted(set(re.findall(r"fetch\('(/data/[^']+)'", open('js/practice.js', encoding='utf-8').read())))
     for f in (f'practice/{l}index.html', f'exams/{l}gtet/index.html', f'exams/{l}index.html'): core += [z for z in _links(f) if 'og-image' not in z]
     core += [f'/css/fonts/{z}' for z in sorted(os.listdir('css/fonts')) if 'latin' in z or L != 'en']; core = list(dict.fromkeys(core))
     al = sorted('/' + u for u, _ in set(URLS) if re.match(r'(exams|practice)/' + (l if l else r'(?!hi/|mr/)'), u) and '/' + u not in core)

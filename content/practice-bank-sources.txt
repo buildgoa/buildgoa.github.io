@@ -2442,3 +2442,87 @@ Besides India, which countries take part in the naval exercise Malabar? => USA, 
 The MARCOS are the special commandos of the Navy. What are those of the Air Force called? => Garud => Garud Commando Force
 Which force guards the borders of India with Nepal and Bhutan? => Sashastra Seema Bal => Sashastra Seema Bal
 In 2016 Avani Chaturvedi, Bhawana Kanth and Mohana Singh became the first Indian women to be => fighter pilots => Avani Chaturvedi
+# NEET biology and GTET Paper 2, 2 January 2027: 83 questions: question => answer => Wikipedia article
+For each ATP used, the sodium-potassium pump of a cell moves => 3 Na⁺ out and 2 K⁺ in => Sodium–potassium pump; NCERT Biology 11
+In which phase does a cell spend most of its cell cycle? => Interphase => NCERT Biology 11, Cell cycle
+Which amino acid has only a hydrogen atom as its side group? => Glycine => NCERT Biology 11, Biomolecules
+Who showed with a bell jar, a candle and a mouse that plants put back into the air what burning takes away? => Joseph Priestley => NCERT Biology 11, Photosynthesis
+Which metal is at the centre of the chlorophyll molecule? => Magnesium => Chlorophyll
+The opening and closing of stomata is controlled by => guard cells => NCERT Biology 11
+In which form is most of the sugar carried in the phloem? => Sucrose => NCERT Biology 11; Phloem
+Which bacteria fix nitrogen in the root nodules of the pea plant? => Rhizobium => NCERT Biology 11; Root nodule
+The petals of a pea flower, with one large standard, two wings and a keel, show which arrangement? => Vexillary => NCERT Biology 11, Morphology
+Photorespiration begins when the enzyme RuBisCO joins with => oxygen => NCERT Biology 11, Photosynthesis
+Which were the first land plants to have xylem and phloem? => Pteridophytes => NCERT Biology 11, Plant kingdom
+About how much blood does a healthy heart at rest pump out in one minute? => 5 litres => NCERT Biology 11, Body fluids
+The first heart sound, “lub”, is heard when => the tricuspid and bicuspid valves close => NCERT Biology 11, Body fluids
+Which kind of joint does the human knee mainly have? => Hinge joint => NCERT Biology 11, Locomotion
+Which hormone raises the calcium level of the blood? => Parathyroid hormone => NCERT Biology 11, Chemical coordination
+In which layer does the human embryo implant itself? => Endometrium => NCERT Biology 12, Human reproduction; Implantation
+Which feature do all chordates have at some stage of life? => A notochord => NCERT Biology 11, Animal kingdom
+How many pairs of contrasting traits did Mendel study in the pea plant? => 7 => NCERT Biology 12, Inheritance
+Who worked out linkage and recombination by breeding the fruit fly Drosophila? => T. H. Morgan => NCERT Biology 12, Inheritance
+Which sex chromosomes does a man with Klinefelter’s syndrome have? => XXY => NCERT Biology 12, Inheritance
+RNA breaks down more easily than DNA mainly because each of its sugars has => an extra –OH group => NCERT Biology 12, Molecular basis
+In the common form of DNA, how far apart are two base pairs that follow each other? => 0.34 nm => NCERT Biology 12, Molecular basis
+Of the 64 codons, how many stand for an amino acid? => 61 => NCERT Biology 12, Molecular basis
+The many kinds of finches that Darwin saw on the Galapagos Islands are an example of => adaptive radiation => NCERT Biology 12, Evolution
+Filariasis, in which the legs may swell badly, is caused by => Wuchereria => NCERT Biology 12, Human health
+Which kind of antibody takes part in allergies such as hay fever? => IgE => NCERT Biology 12, Human health
+Penicillin was first found in a culture of => a mould => NCERT Biology 12, Microbes; Penicillin
+Which enzyme is used in PCR because it is not spoiled by great heat? => Taq polymerase => NCERT Biology 12, Biotechnology
+An orchid growing on a branch of a mango tree is an example of => commensalism => NCERT Biology 12, Organisms and populations
+A high BOD value tells us that the water => has much organic waste => NCERT Biology 12, Microbes
+Which of these protects animals in their own natural home? => National park => NCERT Biology 12, Biodiversity
+Drinking too much alcohol for years can cause cirrhosis, a disease of the => liver => NCERT Biology 12, Human health; Cirrhosis
+A teacher has one period to introduce a large chapter to 60 pupils. Which method saves the most time? => Lecture method => GTET syllabus, methods of social studies
+Who described the project method in an essay of 1918? => W. H. Kilpatrick => William Heard Kilpatrick; Project method
+What is the right order of the steps of a project? => Choose, plan, do, judge => Project method
+In the source method of teaching history, pupils mainly work with => old letters, coins and records => Source method in history teaching
+A class will discuss “Should our village have a plastic ban?” What should the teacher do first? => Give facts to read before the day => GTET syllabus, discussion method
+In every discussion the same five pupils speak. What helps the others most? => Talking in small groups first => GTET syllabus, discussion method
+On a map, 1 cm stands for 5 km. Two towns are 4 cm apart on it. How far apart are they really? => 20 km => Map scale
+Besides a title, which three things does a good map need? => Scale, direction and key => NCERT Class 6, Maps
+Which instrument in the geography room measures the pressure of the air? => Barometer => Barometer
+For a month pupils note the rain, the wind and the heat of each day. Which method is this? => Observation method => GTET syllabus, observation method
+Pupils study the land, climate, work and people of the Konkan as one whole. Which method is this? => Regional method => GTET syllabus, regional method
+A teacher teaches the reform movement through the life of Savitribai Phule. Which method is this? => Biographical method => Biographical method in history teaching
+In a concentric plan of the syllabus, a topic such as “local government” => returns in later classes with more depth => Concentric approach, curriculum
+“From near to far” in geography means that we begin with => the pupil’s own village or town => Maxims of teaching
+Which chart shows best, step by step, how a bill becomes a law? => Flow chart => Flowchart
+Which aid shows best what share of a state’s farmland each crop covers? => Pie chart => Pie chart
+How do newspapers of 1947 help a history class? => They show how people saw events at that time => Primary source
+What is the main use of a diagnostic test in map work? => To find the step where a pupil goes wrong => GTET syllabus, diagnostic test
+A test shows that eight pupils cannot use the scale of a map. What is good remedial teaching? => Short practice on scale with those eight => GTET syllabus, remedial teaching
+What shows best that a pupil has understood democracy? => She uses it to judge how class rules are made => Bloom’s taxonomy, application
+Which topic joins social studies with science best? => Why floods come and how people face them => GTET syllabus, correlation
+Reading a poem of the freedom movement in a history lesson joins history with => literature => GTET syllabus, correlation
+Two pupils argue about whose religion is better. What should the teacher do? => Teach respect for all and return to the facts => Constitution of India, Article 25
+A clay model of a fort helps pupils mainly because it => shows how all the parts fit together => GTET syllabus, teaching resources
+What turns a picture in the textbook into a real learning aid? => Questions that send pupils to look for clues in it => Visual sources in history teaching
+In a school exhibition on the history of the village, who should do most of the work? => The pupils => GTET syllabus, exhibition
+Before a project, the teacher gives pupils a rubric. What is it for? => They know how the work will be judged => Rubric (academic)
+It is noon at 75° E. What is the local time at 90° E? => 1 pm => Longitude and time
+A teacher asks pupils to find out how their own street got its name. What does this bring into the class? => Local history => GTET syllabus, infusion of local history
+In the SQ3R way of reading, what does the S stand for? => Survey => SQ3R
+Which of these is a productive skill? => Writing => Language skills
+Reading a news report quickly, only to get the main idea, is called => skimming => Skimming (reading)
+“You are coming.” and “You are coming?” have the same words. What makes the second a question in speech? => Intonation => Intonation (linguistics)
+How many syllables are there in the word “banana”? => 3 => Syllable
+In the bilingual method of teaching English, the teacher uses the mother tongue => only to give the meaning when needed => Bilingual method
+What does a dictation test most of all? => Listening and spelling => Dictation (exercise)
+A pupil writes, “I am go to school.” Which feedback helps most? => Show the right form and give a little practice with it => GTET syllabus, remedial teaching
+Which task calls for creative writing? => Write your own ending for a story => Creative writing
+Remedial teaching in English should begin with => finding the pupil’s exact difficulty => GTET syllabus, remedial teaching
+Which is the best way for pupils to learn new words? => Meet them in a story and then use them => Vocabulary learning
+Why is grammar best taught inside a story or a talk? => Pupils see what the form is used for => Teaching grammar in context
+A class has no good recording and the teacher is unsure of a word’s sound. What should she do? => Check it in a dictionary with audio => Pronunciation teaching
+In the lecture-cum-demonstration method, pupils => watch an experiment while the teacher explains it => GTET syllabus, methods of science
+Which of these is a process skill of science? => Classifying => Science process skills
+What must a school laboratory keep ready for an accident? => A first-aid box => Laboratory safety
+Pupils heat iron, copper and brass, see each one grow longer, and then state a rule. Which approach is this? => Inductive => GTET syllabus, inductive-deductive
+Which aid shows best how the particles of a gas move? => An animation => GTET syllabus, use of ICT
+Why should pupils repeat a measurement three times? => To be more sure of the result => Repeatability
+Pupils read the electricity meter at home for two weeks and find ways to use less. What is the main gain? => They join science with daily life => GTET syllabus, aims of teaching science
+Which test shows best whether a pupil can use a thermometer? => Watching her measure the heat of water => Practical assessment
+Pupils have just role-played a gram sabha. What should come next? => A talk about what they noticed => GTET syllabus, dramatisation
