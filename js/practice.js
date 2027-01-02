@@ -212,7 +212,7 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} if (SAVE) SAVE.touch(); }
   // "Save my progress" (js/exam-save.js) is fetched only for students who use it
   var SAVE = null; function kept() { try { return JSON.parse(localStorage.getItem('vv2-sv')); } catch (e) { return null; } }
-  function saver(f) { return import('/js/exam-save.js?v=3').then(function (m) { SAVE = m; return f && f(m); }).catch(function () { if (f) show('<button class="pback" data-go="home">← All practice</button><p>This needs the internet. Please check your connection and try again.</p>'), on('[data-go]', function () { nav(''); }); }); }
+  function saver(f) { return import('/js/exam-save.js?v=4').then(function (m) { SAVE = m; return f && f(m); }).catch(function () { if (f) show('<button class="pback" data-go="home">← All practice</button><p>This needs the internet. Please check your connection and try again.</p>'), on('[data-go]', function () { nav(''); }); }); }
   function saveCard(why) { // only after something worth keeping, and quiet for two weeks once they say no
     if (kept() || !Object.keys(D.top).length || (D.sno || 0) > today()) return ''; return '<div class="pcard psave"><b>' + why + '</b><p>Sign in free, once. You will not lose your scores and mistakes if you change your phone or clear the browser.</p><p><button class="btn" data-go="save">Save my progress</button> <button class="btn ghost" data-nosave="1">Not now</button></p></div>'; }
   function noSave() { on('[data-nosave]', function (b) { D.sno = today() + 14; save(); var c = b.closest('.psave'); if (c) c.remove(); }); }
@@ -223,7 +223,7 @@
   function mix(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = rnd(i + 1), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
   function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function two(x) { return String(Math.round(x * 100) / 100).replace('-', '−'); }
-  function stat(e, n) { try { if (localStorage.getItem('vv2-staff') || !/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)) return; var c = {}; c[e] = Math.min(20, n || 1); navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} } // only a count, nothing about the person
+  function stat(e, n) { try { if ((window.VV_OFF ? window.VV_OFF() : localStorage.getItem('vv2-staff')) || !/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)) return; var c = {}; c[e] = Math.min(20, n || 1); navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} } // only a count, nothing about the person
   // recent form: accuracy over the last 20 answers in a topic
   function acc(k) { var t = D.top[k]; if (!t || !t.r) return null; var n = t.r.length, c = t.r.split('1').length - 1; return { n: n, p: Math.round(c / n * 100), t: t.n ? t.t / t.n / 1000 : 0, all: t.n }; }
   function level(k) { var a = acc(k); return !a || a.n < 6 ? 'new' : a.p >= 80 ? 'strong' : a.p >= 60 ? 'fair' : 'weak'; }
@@ -365,7 +365,7 @@
     var id = q.id, T = top(q.topic), E = G.make(id), go2 = function () { var c = { id: core(id), topic: q.topic, ok: right(q, j), lang: TR ? LANG : 'en', name: T ? L(T.n) : '', base: '/practice/' + LP, text: plainTxt(q.q) + (q.nat != null ? '' : '\n' + q.o.map(function (o, z) { return 'ABCD'[z] + '. ' + plainTxt(o); }).join('\n')), right: q.nat != null ? plainTxt(q.o[q.a]) : sayTxt(q, q.r || q.a), said: sayTxt(q, j), why: plainTxt(q.s.join(' ')).slice(0, 700),
         related: function (n) { return related(id, n).map(function (i) { var z = TR ? TR.q(G.make(i)) : G.make(i); return { q: z.q, a: eo(z.o[z.a]) }; }); }, more: more, stat: stat, signIn: function () { nav('save'); } }; window.VVLearn.open(box, c); };
     if (pid(id)) { var p = PASS[pid(id)]; go2 = (function (f) { return function () { q = Object.assign({}, q, { q: (p ? p.x.slice(0, 2200) + '\n\n' : '') + q.q }); f(); }; })(go2); }
-    box.innerHTML = ''; stat('learn-open'); if (window.VVLearn) return go2(); var s = document.createElement('script'); s.src = '/js/learn.js?v=36'; s.onload = go2; s.onerror = function () { box.innerHTML = '<p class="note">' + L('This needs the internet. Please check your connection and try again.') + '</p>'; }; document.head.appendChild(s);
+    box.innerHTML = ''; stat('learn-open'); if (window.VVLearn) return go2(); var s = document.createElement('script'); s.src = '/js/learn.js?v=37'; s.onload = go2; s.onerror = function () { box.innerHTML = '<p class="note">' + L('This needs the internet. Please check your connection and try again.') + '</p>'; }; document.head.appendChild(s);
   }
   function canLearn(q) { return !/<svg|<table|<img/.test(q.q); }
   function onLearn(root, q, j, more) { var b = root.querySelector('[data-lm]'); if (b) b.onclick = function () { var d = document.createElement('div'); b.parentNode.parentNode.insertBefore(d, b.parentNode.nextSibling); b.remove(); learn(d, q, j, more); }; }

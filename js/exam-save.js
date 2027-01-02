@@ -31,7 +31,7 @@ export function boot() {
     const app = a.initializeApp(C.firebase); if (ac && C.appCheckKey) { try { ac.initializeAppCheck(app, { provider: new ac.ReCaptchaEnterpriseProvider(C.appCheckKey), isTokenAutoRefreshEnabled: true }); } catch (e) {} }
     A = au; F = f; auth = A.getAuth(app); fs = F.getFirestore(app); try { auth.languageCode = X.lang || 'en'; } catch (e) {}
     try { await A.getRedirectResult(auth); } catch (e) {}
-    await new Promise(r => { A.onAuthStateChanged(auth, u => { user = u; if (u) LS.set('vv-auth', 1); r(); }); });
+    await new Promise(r => { A.onAuthStateChanged(auth, u => { user = u; if (u) { LS.set('vv-auth', 1); if (u.emailVerified && (C.admins || []).some(m => m.toLowerCase() === String(u.email || '').toLowerCase())) LS.set('vv2-staff', 1); } r(); }); });
   })().catch(e => { ready = null; throw e; }));
 }
 const st = () => LS.get(SV) || {};

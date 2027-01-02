@@ -10,15 +10,30 @@ const VV_KEYS=['pp-day','pp-new','pp-back','pp-wk','pp-mo','visit','visit-new','
  'riddle','pj-card','pj-learn','pj-quiz','pj-myloc','sl-story','sl-riddle','sl-shloka','sl-pj','sl-learn',
  'pf-start','pf-finish','enroll-start','enroll-finish','signin-open','recite-try','sadhana','fnd','mins','stay-1','stay-3','stay-10','stay-30']
  .concat(...['want','int','not'].map(p=>['veda','sanskrit','jyotisha','ganita','ayurveda','yoga','dhanurveda','artha','dharma','itihasa','darshana','kavya','sangeeta','natya','vastu','vrikshayurveda','rasashastra','chitrakala','pakashastra','nauka'].map(x=>p+'-'+x)));
-let vvQ={},vvT=null;
+/* Our own phones and computers: opening any page once with ?mine=1 stops counting that browser, ?mine=0 starts it again.
+   Robots and test browsers are never counted. window.VV_OFF() is true when this browser must not be counted. */
+window.VV_OFF = function () { try { if (window.VV_STATS_TEST) return !!localStorage.getItem('vv2-staff'); return !!localStorage.getItem('vv2-staff') || !!navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent); } catch (e) { return false; } };
+(function () { try {
+  var u = new URL(location.href), m = u.searchParams.get('mine'); if (m !== '1' && m !== '0') return;
+  if (m === '1') localStorage.setItem('vv2-staff', '1'); else localStorage.removeItem('vv2-staff');
+  u.searchParams.delete('mine'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+  var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = m === '1' ? 'Done. Your visits from this browser are not counted now.' : 'Visits from this browser are counted again.';
+  d.style.cssText = 'position:fixed;left:16px;right:16px;top:84px;z-index:9999;max-width:440px;margin:auto;padding:16px 18px;border-radius:14px;background:#112A22;color:#fff;font:600 17px/1.45 Mukta,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)';
+  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 9000);
+} catch (e) {} })();
+let vvQ={},vvT=null,vvKnown=!window.VV_CLOUD_READY; // vvKnown: we know if this is the Acharya or a guru (set in connect)
+try{const o=JSON.parse(localStorage.getItem('vv2-q')||'null');if(o){localStorage.removeItem('vv2-q');vvQ=o}}catch(e){}
 // each count is also kept per age group (c = children, t = teens, a = adults), never per person
 const vvGrp=()=>{try{const g=(JSON.parse(localStorage.getItem('vv2-prof'))||{}).grp||'';return /^Child/.test(g)?'c':/^Teen/.test(g)?'t':/^Adult/.test(g)?'a':''}catch(e){return ''}};
 function vvStat(k){if(!VV_KEYS.includes(k))return;const g=vvGrp();[k].concat(g?[k+'@'+g]:[]).forEach(x=>vvQ[x]=Math.min(20,(vvQ[x]||0)+1));if(!vvT)vvT=setTimeout(vvFlush,8000)}
 // active time: one count per minute the page is open and visible; milestones once per visit
 setInterval(()=>{if(document.visibilityState!=='visible')return;let m=0;try{m=(+sessionStorage.getItem('vv2-m')||0)+1;sessionStorage.setItem('vv2-m',m)}catch(e){return}
  vvStat('mins');if([1,3,10,30].includes(m))vvStat('stay-'+m)},60000);
-function vvFlush(){clearTimeout(vvT);vvT=null;const ks=Object.keys(vvQ);if(!ks.length)return;const q=vvQ;vvQ={};
- try{if(typeof staff==='function'&&staff()){localStorage.setItem('vv2-staff','1');return}if(localStorage.getItem('vv2-staff'))return}catch(e){}
+function vvFlush(){clearTimeout(vvT);vvT=null;const ks=Object.keys(vvQ);if(!ks.length)return;
+ // someone is signed in but we do not know who yet: wait, or keep the counts for the next visit, so the Acharya is never counted
+ try{if(!vvKnown&&localStorage.getItem('vv-auth')&&!localStorage.getItem('vv2-staff')){localStorage.setItem('vv2-q',JSON.stringify(vvQ));if(document.visibilityState!=='hidden')vvT=setTimeout(vvFlush,12000);return}localStorage.removeItem('vv2-q')}catch(e){}
+ const q=vvQ;vvQ={};
+ try{if(typeof staff==='function'&&staff()){localStorage.setItem('vv2-staff','1');return}if(VV_OFF())return}catch(e){}
  if(!/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)&&!window.VV_STATS_TEST)return;
  // sent to Vina's server (Cloudflare), not straight to Firestore, so the database can require App Check
  const U=((window.VV_CONFIG||{}).ai||{}).url;if(!U)return;const url=U.replace(/\/+$/,'')+'/stat',body=JSON.stringify({c:q});
@@ -595,6 +610,7 @@ async function connect(){
   acS.textContent='Connecting…';
   let cl=null;try{cl=await window.VV_CLOUD_READY}catch(e){}
   if(cl){cloudMode=!!cl.cloud;myEmail=cl.email||'';guru=cl.guru||null}
+  try{vvKnown=!!cl||!localStorage.getItem('vv-auth')}catch(e){vvKnown=true}if(cl&&(cl.admin||guru))try{localStorage.setItem('vv2-staff','1')}catch(e){}
   if(!cl||!(cl.admin||guru)){if(ac)ac.hidden=true;if(acL)acL.hidden=true}
   else{if(ac)ac.hidden=false;if(acL)acL.hidden=false}
   if(cl&&!cl.admin&&guru){document.getElementById('acHead').textContent='Guru desk: your batches';if(acL)acL.textContent='Guru desk';document.getElementById('acNote').textContent='Students in the batches you teach appear here. Tap a student to see their progress and send feedback. Below, schedule live classes and add video lessons.'}
@@ -730,8 +746,10 @@ function vdDraw(){vdBarDraw();if(vdE.hidden)return;if(vdB.contains(document.acti
   if(mocks.length)h+=`<h3>Mock tests they chose</h3>${rank(mocks.map(x=>[vdName[x[0]]||x[0],x[1]]))}`;if(subs.length)h+=`<h3>Gurukul subjects they opened</h3>${rank(subs)}`;if(src.length)h+=`<h3>How they found us</h3>${rank(src)}`;}
  h+=`<h3>Exams people asked for${op?` <em>${op}</em>`:''}</h3>${wishBox()}`;
  if(intDocs)h+=`<h3>Visits in the last 14 days</h3><p class="vdn">One person can visit more than once.</p><div class="vdg">${days.map(d=>{const v=(D[d]||{}).visit||0;return `<span><b>${v||''}</b><i style="height:${Math.round(v/dm*100)}%"></i><small>${+d.slice(8)}</small></span>`}).join('')}</div>`;
- h+=`<div class="vdf">${fold('w','What do these words mean?',`<dl><dt>Person</dt><dd>One phone or computer browser. If someone uses a phone and a computer, they count as two.</dd><dt>Visit</dt><dd>Each time someone opens the website. One person can make many visits.</dd><dt>Came for the first time</dt><dd>That phone had never opened Vidyavana before.</dd><dt>Came back again</dt><dd>That phone had opened Vidyavana on an earlier day. When this number grows, people like what we make.</dd><dt>Exam section</dt><dd>Vidyavana Exams: dates, practice and mock tests.</dd><dt>Not counted</dt><dd>You and your gurus are not counted, on any phone where you have signed in. No names are saved, so we only know how many came, not who.</dd></dl>`)}${fold('c','Live class requests',ciAdmin())}${intDocs?fold('a','All numbers, for a closer look',deskInt()):''}</div><button type="button" class="ghost vdre" data-re>Refresh the numbers</button>`;
+ h+=`<h3>Your own visits</h3><p class="vdn">${VV_OFF()?'This browser is <strong>not counted</strong>.':'This browser is counted.'} Another phone, computer or browser where you are not signed in is counted like a visitor. Open this link there once, and it stops.</p><button type="button" class="ghost" data-mine>Copy the link</button>`;
+ h+=`<div class="vdf">${fold('w','What do these words mean?',`<dl><dt>Person</dt><dd>One phone or computer browser. If someone uses a phone and a computer, they count as two.</dd><dt>Visit</dt><dd>Each time someone opens the website. One person can make many visits.</dd><dt>Came for the first time</dt><dd>That phone had never opened Vidyavana before.</dd><dt>Came back again</dt><dd>That phone had opened Vidyavana on an earlier day. When this number grows, people like what we make.</dd><dt>Exam section</dt><dd>Vidyavana Exams: dates, practice and mock tests.</dd><dt>Not counted</dt><dd>You and your gurus are not counted, on any phone where you have signed in on the home page, or where the link under “Your own visits” was opened once. No names are saved, so we only know how many came, not who.</dd></dl>`)}${fold('c','Live class requests',ciAdmin())}${intDocs?fold('a','All numbers, for a closer look',deskInt()):''}</div><button type="button" class="ghost vdre" data-re>Refresh the numbers</button>`;
  vdB.innerHTML=h;vdB.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{vdP=b.dataset.p;vdDraw();const z=vdB.querySelector(`[data-p="${vdP}"]`);if(z)z.focus({preventScroll:true})});vdB.querySelectorAll('details[data-f]').forEach(d=>d.ontoggle=()=>{vdF[d.dataset.f]=d.open});
+ {const b=vdB.querySelector('[data-mine]'),u='https://vidyavanagurukul.in/?mine=1';if(b)b.onclick=async()=>{try{await navigator.clipboard.writeText(u);b.textContent='Copied. Open it once on the other phone.'}catch(e){b.textContent=u}}}
  vdB.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{intDays=+b.dataset.id;vdDraw()});
  vdB.querySelector('[data-re]').onclick=e=>{e.target.disabled=true;e.target.textContent='Refreshing…';Promise.all([intAgain&&intAgain(),wishGet()]).then(()=>vdDraw())};
  vdB.querySelectorAll('[data-ws]').forEach(b=>b.onchange=()=>{if(b.value){b.disabled=true;b.blur();wishGet({k:b.dataset.ws,done:b.value})}});vdB.querySelectorAll('[data-wh]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wh,done:'-'})});vdB.querySelectorAll('[data-wo]').forEach(b=>b.onclick=()=>{b.disabled=true;wishGet({k:b.dataset.wo,done:''})});vdB.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{wishAll=!wishAll;vdDraw()});ciAdminWire(vdB)}
@@ -2320,7 +2338,7 @@ body.vvprinting>#vvPrint{display:block!important;position:static!important;font:
 /* ---- updates reach the installed app by themselves ----
    When the app comes back to the screen (and every 30 minutes while open), it quietly checks for a newer version.
    If nothing is open it refreshes at once; if a lesson, chat or form is open it shows a small "Update" bar instead. */
-{const APPV=141;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
+{const APPV=142;const curV=[...document.scripts].some(x=>/\/app\.js\?v=\d+/.test(x.src))?APPV:0; // the version of this file itself, so an old copy beside a new page is noticed (tools/build_pages.py checks the number)
  let hidAt=0,lastChk=0,bar=null,newV=0;
  const busyNow=()=>!!document.querySelector('.sheet:not([hidden]),#reader:not([hidden]),.vmzoom,dialog[open]')||(()=>{const e=document.activeElement;return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!!e.value})();
  const reload=()=>{try{sessionStorage.setItem('vv2-upd',String(newV))}catch(e){}location.reload()};

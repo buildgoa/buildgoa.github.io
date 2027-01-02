@@ -2,6 +2,17 @@
    Adds anonymous day totals to the same counters the app uses (kept on Vina's server):
    no names, no device IDs, no cookies. One visit per browser tab session, shared with the app,
    so moving from these pages into the app is not counted twice. Visits by the Acharya and gurus are skipped. */
+/* Our own phones and computers: opening any page once with ?mine=1 stops counting that browser, ?mine=0 starts it again.
+   Robots and test browsers are never counted. window.VV_OFF() is true when this browser must not be counted. */
+window.VV_OFF = function () { try { if (window.VV_STATS_TEST) return !!localStorage.getItem('vv2-staff'); return !!localStorage.getItem('vv2-staff') || !!navigator.webdriver || /bot|crawl|spider|headless|lighthouse/i.test(navigator.userAgent); } catch (e) { return false; } };
+(function () { try {
+  var u = new URL(location.href), m = u.searchParams.get('mine'); if (m !== '1' && m !== '0') return;
+  if (m === '1') localStorage.setItem('vv2-staff', '1'); else localStorage.removeItem('vv2-staff');
+  u.searchParams.delete('mine'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+  var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = m === '1' ? 'Done. Your visits from this browser are not counted now.' : 'Visits from this browser are counted again.';
+  d.style.cssText = 'position:fixed;left:16px;right:16px;top:84px;z-index:9999;max-width:440px;margin:auto;padding:16px 18px;border-radius:14px;background:#112A22;color:#fff;font:600 17px/1.45 Mukta,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)';
+  document.body.appendChild(d); setTimeout(function () { d.remove(); }, 9000);
+} catch (e) {} })();
 /* How many people: one phone or browser counts once a day, once a week (from Monday) and once a month.
    The browser itself remembers "already counted today"; we receive only a +1, never an ID. Exam pages are counted separately too. */
 window.VV_PEOPLE = function (area) { // area: 'pp' = whole site, 'ex' = exam section
@@ -14,7 +25,7 @@ window.VV_PEOPLE = function (area) { // area: 'pp' = whole site, 'ex' = exam sec
   var ex = /^\/(exams|practice)\//.test(location.pathname), q = {}, first = false;
   try {
     if (!/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)) return;
-    if (localStorage.getItem('vv2-staff')) return;
+    if (window.VV_OFF()) return;
     q = Object.assign(window.VV_PEOPLE('pp'), ex ? window.VV_PEOPLE('ex') : {});
     first = !sessionStorage.getItem('vv2-v'); sessionStorage.setItem('vv2-v', '1');
   } catch (e) { return; }

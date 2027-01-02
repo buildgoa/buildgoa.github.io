@@ -16,7 +16,7 @@
   function f(s, a) { return s.replace(/\{(\d)\}/g, function (_, i) { return a[i]; }); }
   function topic(k) { return C.t.filter(function (t) { return t.k === k; })[0]; }
   function has(k) { return k === 'current' ? CUR.filter(function (c) { return !c.t; }).length : k === 'biharnow' ? CUR.filter(function (c) { return c.t === k; }).length : topic(k).m ? 100 : BANK.filter(function (q) { return q.t === k; }).length; }
-  function stat(e) { try { var c = {}; c[e] = 1; navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} }
+  function stat(e) { try { if ((window.VV_OFF ? window.VV_OFF() : localStorage.getItem('vv2-staff')) || !/(^|\.)vidyavanagurukul\.in$/.test(location.hostname)) return; var c = {}; c[e] = 1; navigator.sendBeacon('https://vidya.vidyavana.workers.dev/stat', new Blob([JSON.stringify({ c: c })], { type: 'text/plain' })); } catch (x) {} }
 
   /* ---------- choosing questions ---------- */
   function text(id) { return G.make(id).q; }
