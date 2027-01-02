@@ -40,7 +40,7 @@
 "2027-01-01"
 ],
 "exams/aissee/": [
-"e9a64b68a58c",
+"08d0366539fd",
 "2027-01-02"
 ],
 "exams/all/": [
@@ -68,11 +68,11 @@
 "2027-01-02"
 ],
 "exams/appsc-group-1/": [
-"c59427710197",
+"e4f067aa0dbd",
 "2027-01-02"
 ],
 "exams/appsc-group-2/": [
-"374f69197f22",
+"d377195fcf1c",
 "2027-01-02"
 ],
 "exams/april-2027/": [
@@ -116,7 +116,7 @@
 "2027-01-02"
 ],
 "exams/bpsc-72/": [
-"01b075ba6885",
+"1eb1e9771199",
 "2027-01-02"
 ],
 "exams/bpsc-tre-4/": [
@@ -132,7 +132,7 @@
 "2027-01-02"
 ],
 "exams/capf-ac/": [
-"dfc8b22cfd0b",
+"929452151ead",
 "2027-01-02"
 ],
 "exams/cat/": [
@@ -156,8 +156,8 @@
 "2026-12-31"
 ],
 "exams/cmat/": [
-"a70387ea6547",
-"2026-12-29"
+"aa37d22f65b6",
+"2027-01-02"
 ],
 "exams/coast-guard-cgept/": [
 "bc29b111996a",
@@ -176,23 +176,23 @@
 "2026-12-31"
 ],
 "exams/csir-net/": [
-"df84d13cd707",
+"8de63dee5a65",
 "2027-01-02"
 ],
 "exams/ctet/": [
-"4f02934d99e3",
+"2e12b2670487",
 "2027-01-02"
 ],
 "exams/cuet-pg/": [
-"82e3fa3fdc74",
+"5732022287fe",
 "2027-01-02"
 ],
 "exams/cuet-ug/": [
-"87897bbce857",
+"f66ad4247ec2",
 "2027-01-02"
 ],
 "exams/cusat-cat/": [
-"f1df406927b7",
+"5364708e02f1",
 "2027-01-02"
 ],
 "exams/defence-police-exams/": [
@@ -220,7 +220,7 @@
 "2027-01-02"
 ],
 "exams/gate/": [
-"c3292bb12d86",
+"154a956e4697",
 "2027-01-02"
 ],
 "exams/goa-exams/": [
@@ -228,7 +228,7 @@
 "2027-01-01"
 ],
 "exams/gpsc-class-1-2/": [
-"8e427b4986a3",
+"e20308b159fa",
 "2027-01-02"
 ],
 "exams/gssc-fso-va/": [
@@ -292,7 +292,7 @@
 "2027-01-01"
 ],
 "exams/hi/aissee/": [
-"c47eeb2f2f0d",
+"fa3fd1373f7c",
 "2027-01-02"
 ],
 "exams/hi/all/": [
@@ -320,11 +320,11 @@
 "2027-01-02"
 ],
 "exams/hi/appsc-group-1/": [
-"881d690318b5",
+"b856325851b4",
 "2027-01-02"
 ],
 "exams/hi/appsc-group-2/": [
-"c48e52be6351",
+"c2e59994be7a",
 "2027-01-02"
 ],
 "exams/hi/april-2027/": [
@@ -368,7 +368,7 @@
 "2027-01-02"
 ],
 "exams/hi/bpsc-72/": [
-"ae6505eb8113",
+"ec3536793394",
 "2027-01-02"
 ],
 "exams/hi/bpsc-tre-4/": [
@@ -384,7 +384,7 @@
 "2027-01-02"
 ],
 "exams/hi/capf-ac/": [
-"afb9f6330075",
+"cdf8cb6bffb0",
 "2027-01-02"
 ],
 "exams/hi/cat/": [
@@ -408,8 +408,8 @@
 "2026-12-31"
 ],
 "exams/hi/cmat/": [
-"c5bc652edb74",
-"2026-12-29"
+"f747efde7a16",
+"2027-01-02"
 ],
 "exams/hi/coast-guard-cgept/": [
 "0cf0d3e945c9",
@@ -428,23 +428,23 @@
 "2026-12-31"
 ],
 "exams/hi/csir-net/": [
-"2c5739bc6220",
+"7dca2fbd6ced",
 "2027-01-02"
 ],
 "exams/hi/ctet/": [
-"8ae4d54212c7",
+"7953f069f00e",
 "2027-01-02"
 ],
 "exams/hi/cuet-pg/": [
-"6a0b6826a993",
+"04a181e88048",
 "2027-01-02"
 ],
 "exams/hi/cuet-ug/": [
-"5d6cbed8e1ac",
+"08cb69e40574",
 "2027-01-02"
 ],
 "exams/hi/cusat-cat/": [
-"5987e314c6aa",
+"fa1871f1e10b",
 "2027-01-02"
 ],
 "exams/hi/defence-police-exams/": [
@@ -472,7 +472,7 @@
 "2027-01-02"
 ],
 "exams/hi/gate/": [
-"2f7402f899e6",
+"b6c12d37d7a8",
 "2027-01-02"
 ],
 "exams/hi/goa-exams/": [
@@ -480,7 +480,7 @@
 "2027-01-01"
 ],
 "exams/hi/gpsc-class-1-2/": [
-"ad2c476ebd43",
+"7497d6fba794",
 "2027-01-02"
 ],
 "exams/hi/gssc-fso-va/": [
@@ -532,7 +532,7 @@
 "2027-01-02"
 ],
 "exams/hi/hpsc-hcs/": [
-"99ad2d2a9e5e",
+"54f65b97920d",
 "2027-01-02"
 ],
 "exams/hi/hptet/": [
@@ -568,7 +568,7 @@
 "2027-01-02"
 ],
 "exams/hi/iit-jam/": [
-"80eb771be62b",
+"1f645f0d3d19",
 "2027-01-02"
 ],
 "exams/hi/ipmat/": [
@@ -584,11 +584,11 @@
 "2027-01-01"
 ],
 "exams/hi/jee-advanced/": [
-"29d9e733c3f6",
+"14c903fd6722",
 "2027-01-02"
 ],
 "exams/hi/jee-main/": [
-"fa80d717fc24",
+"ec00c4592b4b",
 "2027-01-02"
 ],
 "exams/hi/jharkhand-exams/": [
@@ -604,7 +604,7 @@
 "2027-01-02"
 ],
 "exams/hi/jkpsc-cce/": [
-"acd49fd5f477",
+"f2a5ec451eee",
 "2027-01-02"
 ],
 "exams/hi/jkssb-ja/": [
@@ -616,7 +616,7 @@
 "2027-01-02"
 ],
 "exams/hi/jpsc-ccs/": [
-"f0895c03465c",
+"29a3571572b7",
 "2027-01-02"
 ],
 "exams/hi/jtet/": [
@@ -648,11 +648,11 @@
 "2027-01-01"
 ],
 "exams/hi/kerala-psc/": [
-"8ed281e661e4",
+"cb894c928f6c",
 "2027-01-02"
 ],
 "exams/hi/kpsc-kas/": [
-"c661d20152a2",
+"cbc777ea6eab",
 "2027-01-02"
 ],
 "exams/hi/ktet/": [
@@ -752,15 +752,15 @@
 "2027-01-02"
 ],
 "exams/hi/mppsc-sse/": [
-"e6a8cf004ef2",
+"1bf0741276db",
 "2027-01-02"
 ],
 "exams/hi/mpsc-group-c/": [
-"1b43e606b644",
+"47cdac564f0d",
 "2027-01-02"
 ],
 "exams/hi/mpsc-rajyaseva/": [
-"8b22e3289981",
+"6c47eb2de408",
 "2027-01-02"
 ],
 "exams/hi/nabard-grade-a/": [
@@ -780,15 +780,15 @@
 "2027-01-02"
 ],
 "exams/hi/nchm-jee/": [
-"1e04ec56cede",
+"c080cb872b96",
 "2027-01-02"
 ],
 "exams/hi/nda-cds-1/": [
-"5be937f6773c",
+"93017af008c5",
 "2027-01-02"
 ],
 "exams/hi/nda-cds-2/": [
-"270a5532771e",
+"a17cbf6b6cd8",
 "2027-01-02"
 ],
 "exams/hi/neet-pg/": [
@@ -796,7 +796,7 @@
 "2026-12-29"
 ],
 "exams/hi/neet-ug/": [
-"0340ff32b9a3",
+"722838478ca5",
 "2027-01-02"
 ],
 "exams/hi/nest/": [
@@ -804,7 +804,7 @@
 "2027-01-02"
 ],
 "exams/hi/nift/": [
-"2a78cec9f9d1",
+"c15efa0bdced",
 "2027-01-02"
 ],
 "exams/hi/nmat/": [
@@ -816,7 +816,7 @@
 "2027-01-01"
 ],
 "exams/hi/opsc-ocs/": [
-"49809871c56e",
+"9e3784795e53",
 "2027-01-02"
 ],
 "exams/hi/otet/": [
@@ -872,8 +872,8 @@
 "2027-01-02"
 ],
 "exams/hi/rpsc-ras/": [
-"b2f6c0a75da2",
-"2026-12-31"
+"a62026931a21",
+"2027-01-02"
 ],
 "exams/hi/rrb-alp/": [
 "5b7046408729",
@@ -968,7 +968,7 @@
 "2027-01-01"
 ],
 "exams/hi/tet/": [
-"e5e364f7c550",
+"2b475d1f3eec",
 "2027-01-02"
 ],
 "exams/hi/tg-eapcet/": [
@@ -984,11 +984,11 @@
 "2027-01-02"
 ],
 "exams/hi/tnpsc-group-1/": [
-"d37457fa31e3",
+"bc43b79b8585",
 "2027-01-02"
 ],
 "exams/hi/tnpsc-group-4/": [
-"c50379d8d065",
+"8099c5760581",
 "2027-01-02"
 ],
 "exams/hi/tntet/": [
@@ -1008,15 +1008,15 @@
 "2027-01-02"
 ],
 "exams/hi/uceed-ceed/": [
-"35b2af8e06e6",
-"2026-12-29"
+"6c417061c12a",
+"2027-01-02"
 ],
 "exams/hi/ugc-net/": [
-"7cd707f950ea",
+"5208abf285af",
 "2027-01-02"
 ],
 "exams/hi/ukpsc-pcs/": [
-"94ae53e6f266",
+"6dbda7099a60",
 "2027-01-02"
 ],
 "exams/hi/up-police-constable/": [
@@ -1028,23 +1028,23 @@
 "2027-01-02"
 ],
 "exams/hi/uppsc-pcs/": [
-"9c04ed095408",
+"5cebc13df234",
 "2027-01-02"
 ],
 "exams/hi/upsc-cms/": [
-"2427c40f5db4",
-"2026-12-29"
+"2afea369c8d8",
+"2027-01-02"
 ],
 "exams/hi/upsc-cse/": [
-"83e44236a30d",
+"72c4c57480cd",
 "2027-01-02"
 ],
 "exams/hi/upsc-epfo/": [
-"321feb3c43f8",
-"2027-01-01"
+"cb9e7e263f5c",
+"2027-01-02"
 ],
 "exams/hi/upsc-ese/": [
-"e574c13ede0e",
+"34d3a7abbb96",
 "2027-01-02"
 ],
 "exams/hi/upsc-exams/": [
@@ -1052,12 +1052,12 @@
 "2027-01-01"
 ],
 "exams/hi/upsc-geo/": [
-"07efc63babd3",
+"49feb50bded2",
 "2027-01-02"
 ],
 "exams/hi/upsc-ies-iss/": [
-"3962592adefd",
-"2026-12-29"
+"ae285bc8f0d1",
+"2027-01-02"
 ],
 "exams/hi/upsssc-pet/": [
 "56bbcabb1653",
@@ -1096,11 +1096,11 @@
 "2027-01-02"
 ],
 "exams/hi/wbcs/": [
-"9f1b65dd5739",
-"2027-01-01"
+"e611bb5f0a71",
+"2027-01-02"
 ],
 "exams/hi/wbjee/": [
-"2619a403a6a7",
+"fff5a44813da",
 "2027-01-02"
 ],
 "exams/hi/west-bengal-exams/": [
@@ -1128,7 +1128,7 @@
 "2027-01-02"
 ],
 "exams/hpsc-hcs/": [
-"2adeb917a35f",
+"f2b18d69eaa0",
 "2027-01-02"
 ],
 "exams/hptet/": [
@@ -1164,7 +1164,7 @@
 "2027-01-02"
 ],
 "exams/iit-jam/": [
-"cce9e85a08b5",
+"f5855156ac3f",
 "2027-01-02"
 ],
 "exams/ipmat/": [
@@ -1180,11 +1180,11 @@
 "2027-01-01"
 ],
 "exams/jee-advanced/": [
-"e1b3e0a050d4",
+"51affb43de38",
 "2027-01-02"
 ],
 "exams/jee-main/": [
-"edfe6e810015",
+"024614ba60c2",
 "2027-01-02"
 ],
 "exams/jharkhand-exams/": [
@@ -1200,7 +1200,7 @@
 "2027-01-02"
 ],
 "exams/jkpsc-cce/": [
-"06985f7a2174",
+"99e4e4dbcd53",
 "2027-01-02"
 ],
 "exams/jkssb-ja/": [
@@ -1212,7 +1212,7 @@
 "2027-01-02"
 ],
 "exams/jpsc-ccs/": [
-"853059b9b353",
+"cde42344e4f8",
 "2027-01-02"
 ],
 "exams/jtet/": [
@@ -1244,11 +1244,11 @@
 "2027-01-01"
 ],
 "exams/kerala-psc/": [
-"5a6d5c3835fa",
+"30be7d168086",
 "2027-01-02"
 ],
 "exams/kpsc-kas/": [
-"261b3ba71eb1",
+"192bb15639f4",
 "2027-01-02"
 ],
 "exams/ktet/": [
@@ -1348,15 +1348,15 @@
 "2027-01-02"
 ],
 "exams/mppsc-sse/": [
-"bd7ca7bc6c51",
+"c2d661db84c1",
 "2027-01-02"
 ],
 "exams/mpsc-group-c/": [
-"38dfbe360f28",
+"9c09e5a15187",
 "2027-01-02"
 ],
 "exams/mpsc-rajyaseva/": [
-"a8786b5f18ed",
+"ef0036be263f",
 "2027-01-02"
 ],
 "exams/mr/": [
@@ -1388,7 +1388,7 @@
 "2027-01-01"
 ],
 "exams/mr/aissee/": [
-"3af53b20be8b",
+"3a2b889c829d",
 "2027-01-02"
 ],
 "exams/mr/all/": [
@@ -1416,11 +1416,11 @@
 "2027-01-02"
 ],
 "exams/mr/appsc-group-1/": [
-"83d2f41dda97",
+"9c15e73ac7d2",
 "2027-01-02"
 ],
 "exams/mr/appsc-group-2/": [
-"9766baa89ab5",
+"f3f912a7e71a",
 "2027-01-02"
 ],
 "exams/mr/april-2027/": [
@@ -1464,7 +1464,7 @@
 "2027-01-02"
 ],
 "exams/mr/bpsc-72/": [
-"7f128d37068e",
+"a493450ea66b",
 "2027-01-02"
 ],
 "exams/mr/bpsc-tre-4/": [
@@ -1480,7 +1480,7 @@
 "2027-01-02"
 ],
 "exams/mr/capf-ac/": [
-"93cb9cc638a6",
+"c7fe8acb3824",
 "2027-01-02"
 ],
 "exams/mr/cat/": [
@@ -1504,8 +1504,8 @@
 "2026-12-31"
 ],
 "exams/mr/cmat/": [
-"c12698236650",
-"2026-12-29"
+"c1410d85fd7b",
+"2027-01-02"
 ],
 "exams/mr/coast-guard-cgept/": [
 "ddcd5e51c412",
@@ -1524,23 +1524,23 @@
 "2026-12-31"
 ],
 "exams/mr/csir-net/": [
-"b8dcc1e12812",
+"23c05a66f485",
 "2027-01-02"
 ],
 "exams/mr/ctet/": [
-"9d7ef15815a3",
+"9751c6e37763",
 "2027-01-02"
 ],
 "exams/mr/cuet-pg/": [
-"7636699dafa3",
+"fb00c0ce8992",
 "2027-01-02"
 ],
 "exams/mr/cuet-ug/": [
-"9bbc05ee5362",
+"9a192d3010f4",
 "2027-01-02"
 ],
 "exams/mr/cusat-cat/": [
-"1905ca26c9a8",
+"1e7d0623b07b",
 "2027-01-02"
 ],
 "exams/mr/defence-police-exams/": [
@@ -1568,7 +1568,7 @@
 "2027-01-02"
 ],
 "exams/mr/gate/": [
-"6bb3b1759492",
+"a2820a15a05a",
 "2027-01-02"
 ],
 "exams/mr/goa-exams/": [
@@ -1576,7 +1576,7 @@
 "2027-01-01"
 ],
 "exams/mr/gpsc-class-1-2/": [
-"f65adc50a654",
+"a7227bb0775d",
 "2027-01-02"
 ],
 "exams/mr/gssc-fso-va/": [
@@ -1628,7 +1628,7 @@
 "2027-01-02"
 ],
 "exams/mr/hpsc-hcs/": [
-"d1ad28cfcd5e",
+"79d36bb128f0",
 "2027-01-02"
 ],
 "exams/mr/hptet/": [
@@ -1664,7 +1664,7 @@
 "2027-01-02"
 ],
 "exams/mr/iit-jam/": [
-"799682c86de6",
+"88922ff33452",
 "2027-01-02"
 ],
 "exams/mr/ipmat/": [
@@ -1680,11 +1680,11 @@
 "2027-01-01"
 ],
 "exams/mr/jee-advanced/": [
-"9f465b32e59e",
+"aa6ec9a5c1dc",
 "2027-01-02"
 ],
 "exams/mr/jee-main/": [
-"413eb0a8b432",
+"eeecbda89b75",
 "2027-01-02"
 ],
 "exams/mr/jharkhand-exams/": [
@@ -1700,7 +1700,7 @@
 "2027-01-02"
 ],
 "exams/mr/jkpsc-cce/": [
-"e0b707306e10",
+"af61c7935282",
 "2027-01-02"
 ],
 "exams/mr/jkssb-ja/": [
@@ -1712,7 +1712,7 @@
 "2027-01-02"
 ],
 "exams/mr/jpsc-ccs/": [
-"7bd715b1a4b0",
+"1ff4faf8a45d",
 "2027-01-02"
 ],
 "exams/mr/jtet/": [
@@ -1744,11 +1744,11 @@
 "2027-01-01"
 ],
 "exams/mr/kerala-psc/": [
-"dbc35f91bdd3",
+"0cc59d8fdf30",
 "2027-01-02"
 ],
 "exams/mr/kpsc-kas/": [
-"de0ca67c4e75",
+"d60b1305fb50",
 "2027-01-02"
 ],
 "exams/mr/ktet/": [
@@ -1848,15 +1848,15 @@
 "2027-01-02"
 ],
 "exams/mr/mppsc-sse/": [
-"9d4da992c586",
+"7be39cecb22d",
 "2027-01-02"
 ],
 "exams/mr/mpsc-group-c/": [
-"4ca6cc48df37",
+"cd2e0c893d74",
 "2027-01-02"
 ],
 "exams/mr/mpsc-rajyaseva/": [
-"4573ec683aed",
+"69dc9b1d930f",
 "2027-01-02"
 ],
 "exams/mr/nabard-grade-a/": [
@@ -1876,15 +1876,15 @@
 "2027-01-02"
 ],
 "exams/mr/nchm-jee/": [
-"e2cf55ea3875",
+"d0f5d38d58b8",
 "2027-01-02"
 ],
 "exams/mr/nda-cds-1/": [
-"d7e52e54230b",
+"27a32914fb66",
 "2027-01-02"
 ],
 "exams/mr/nda-cds-2/": [
-"684ed39fc7b4",
+"ab8deb2097ee",
 "2027-01-02"
 ],
 "exams/mr/neet-pg/": [
@@ -1892,7 +1892,7 @@
 "2026-12-29"
 ],
 "exams/mr/neet-ug/": [
-"c695b348f096",
+"d3eec55142f9",
 "2027-01-02"
 ],
 "exams/mr/nest/": [
@@ -1900,7 +1900,7 @@
 "2027-01-02"
 ],
 "exams/mr/nift/": [
-"f8708018c46b",
+"af6f2c0bea0c",
 "2027-01-02"
 ],
 "exams/mr/nmat/": [
@@ -1912,7 +1912,7 @@
 "2027-01-01"
 ],
 "exams/mr/opsc-ocs/": [
-"48505d68dd16",
+"6a558730017d",
 "2027-01-02"
 ],
 "exams/mr/otet/": [
@@ -1968,8 +1968,8 @@
 "2027-01-02"
 ],
 "exams/mr/rpsc-ras/": [
-"c87357fdd22b",
-"2026-12-31"
+"0a2ab5aa79be",
+"2027-01-02"
 ],
 "exams/mr/rrb-alp/": [
 "00ddcaf98a80",
@@ -2064,7 +2064,7 @@
 "2027-01-01"
 ],
 "exams/mr/tet/": [
-"499667cc6134",
+"ff47b169069e",
 "2027-01-02"
 ],
 "exams/mr/tg-eapcet/": [
@@ -2080,11 +2080,11 @@
 "2027-01-02"
 ],
 "exams/mr/tnpsc-group-1/": [
-"d65661b95cdd",
+"36f2f9279fde",
 "2027-01-02"
 ],
 "exams/mr/tnpsc-group-4/": [
-"081d44a5ecee",
+"56920404431d",
 "2027-01-02"
 ],
 "exams/mr/tntet/": [
@@ -2104,15 +2104,15 @@
 "2027-01-02"
 ],
 "exams/mr/uceed-ceed/": [
-"8623e1a23e23",
-"2026-12-29"
+"eac8285b8d1a",
+"2027-01-02"
 ],
 "exams/mr/ugc-net/": [
-"c79635bde52a",
+"d9418fc6b9a5",
 "2027-01-02"
 ],
 "exams/mr/ukpsc-pcs/": [
-"8ba138b2279b",
+"4cfe8d804013",
 "2027-01-02"
 ],
 "exams/mr/up-police-constable/": [
@@ -2124,23 +2124,23 @@
 "2027-01-02"
 ],
 "exams/mr/uppsc-pcs/": [
-"22b304e6232d",
+"ac826dbca59a",
 "2027-01-02"
 ],
 "exams/mr/upsc-cms/": [
-"8f6d9b347508",
-"2026-12-29"
+"da75f30e924a",
+"2027-01-02"
 ],
 "exams/mr/upsc-cse/": [
-"cd6db714ae09",
+"3ca7e10af20f",
 "2027-01-02"
 ],
 "exams/mr/upsc-epfo/": [
-"29a7e146ca59",
-"2027-01-01"
+"f9defd178798",
+"2027-01-02"
 ],
 "exams/mr/upsc-ese/": [
-"db5c4186dfb3",
+"6046466cc141",
 "2027-01-02"
 ],
 "exams/mr/upsc-exams/": [
@@ -2148,12 +2148,12 @@
 "2027-01-01"
 ],
 "exams/mr/upsc-geo/": [
-"b431256dafe7",
+"7232fb586f72",
 "2027-01-02"
 ],
 "exams/mr/upsc-ies-iss/": [
-"6b772ee4c4e6",
-"2026-12-29"
+"f758798e650f",
+"2027-01-02"
 ],
 "exams/mr/upsssc-pet/": [
 "3c3be287bc22",
@@ -2192,11 +2192,11 @@
 "2027-01-02"
 ],
 "exams/mr/wbcs/": [
-"c5f3740a76e3",
-"2027-01-01"
+"ce2ea015baf9",
+"2027-01-02"
 ],
 "exams/mr/wbjee/": [
-"01b3982f3f5e",
+"80d7a3246869",
 "2027-01-02"
 ],
 "exams/mr/west-bengal-exams/": [
@@ -2224,15 +2224,15 @@
 "2027-01-02"
 ],
 "exams/nchm-jee/": [
-"145d7a2fa860",
+"96bd783c452c",
 "2027-01-02"
 ],
 "exams/nda-cds-1/": [
-"0fd5b4c2ea90",
+"59e745c2335b",
 "2027-01-02"
 ],
 "exams/nda-cds-2/": [
-"d9879e8e4cd4",
+"3b456f34963d",
 "2027-01-02"
 ],
 "exams/neet-pg/": [
@@ -2240,7 +2240,7 @@
 "2026-12-29"
 ],
 "exams/neet-ug/": [
-"633a53306498",
+"27224de1f47b",
 "2027-01-02"
 ],
 "exams/nest/": [
@@ -2248,7 +2248,7 @@
 "2027-01-02"
 ],
 "exams/nift/": [
-"97420338e555",
+"6e4b81379b24",
 "2027-01-02"
 ],
 "exams/nmat/": [
@@ -2260,7 +2260,7 @@
 "2027-01-01"
 ],
 "exams/opsc-ocs/": [
-"8447195d08ef",
+"2562bde91f1d",
 "2027-01-02"
 ],
 "exams/otet/": [
@@ -2316,8 +2316,8 @@
 "2027-01-02"
 ],
 "exams/rpsc-ras/": [
-"e7af57910175",
-"2026-12-31"
+"48eb0ee237d7",
+"2027-01-02"
 ],
 "exams/rrb-alp/": [
 "cb9ce05a1e62",
@@ -2420,7 +2420,7 @@
 "2027-01-01"
 ],
 "exams/tet/": [
-"961667adda60",
+"425d926122e2",
 "2027-01-02"
 ],
 "exams/tg-eapcet/": [
@@ -2436,11 +2436,11 @@
 "2027-01-02"
 ],
 "exams/tnpsc-group-1/": [
-"616c72b6dee0",
+"ae4a8ae15233",
 "2027-01-02"
 ],
 "exams/tnpsc-group-4/": [
-"948fe807b3c1",
+"1dc7bc294dfd",
 "2027-01-02"
 ],
 "exams/tntet/": [
@@ -2460,15 +2460,15 @@
 "2027-01-02"
 ],
 "exams/uceed-ceed/": [
-"7a4717a9a93e",
-"2026-12-29"
+"277a6cf3ccb9",
+"2027-01-02"
 ],
 "exams/ugc-net/": [
-"81b47953ffdc",
+"691e7649e9c2",
 "2027-01-02"
 ],
 "exams/ukpsc-pcs/": [
-"b9222bbe8884",
+"bbc1c5194905",
 "2027-01-02"
 ],
 "exams/up-police-constable/": [
@@ -2480,23 +2480,23 @@
 "2027-01-02"
 ],
 "exams/uppsc-pcs/": [
-"74ad231fd583",
+"76d64ef38f3d",
 "2027-01-02"
 ],
 "exams/upsc-cms/": [
-"f38d2e09f97a",
-"2026-12-29"
+"0a584c3fb0ca",
+"2027-01-02"
 ],
 "exams/upsc-cse/": [
-"8e86034fb5d5",
+"12fe432ada50",
 "2027-01-02"
 ],
 "exams/upsc-epfo/": [
-"f2267b43f994",
-"2027-01-01"
+"f5ff7b386aaa",
+"2027-01-02"
 ],
 "exams/upsc-ese/": [
-"661e4519c4fa",
+"600a7ce586d6",
 "2027-01-02"
 ],
 "exams/upsc-exams/": [
@@ -2504,12 +2504,12 @@
 "2027-01-01"
 ],
 "exams/upsc-geo/": [
-"e22dc47fb13a",
+"837d18695315",
 "2027-01-02"
 ],
 "exams/upsc-ies-iss/": [
-"d6bf3d5f3bfd",
-"2026-12-29"
+"8eea3003d42d",
+"2027-01-02"
 ],
 "exams/upsssc-pet/": [
 "7f71522b1198",
@@ -2548,11 +2548,11 @@
 "2027-01-02"
 ],
 "exams/wbcs/": [
-"750480c755c7",
-"2027-01-01"
+"502d85bdfb14",
+"2027-01-02"
 ],
 "exams/wbjee/": [
-"44db4c925509",
+"7007c2a72ec7",
 "2027-01-02"
 ],
 "exams/west-bengal-exams/": [

@@ -752,9 +752,9 @@ No exam matches. Try another word.
 कोई परीक्षा नहीं मिली। दूसरा शब्द लिखकर देखें।
 कोणतीही परीक्षा सापडली नाही. दुसरा शब्द लिहून पाहा.
 
-No. We wrote the questions, passages and poems ourselves, on the topics in the official syllabus. For past papers, look on the website of your exam board.
-नहीं। प्रश्न, गद्यांश और कविताएँ हमने आधिकारिक पाठ्यक्रम के विषयों पर खुद लिखी हैं। पिछले पेपर अपनी परीक्षा के बोर्ड की वेबसाइट पर देखें।
-नाही. प्रश्न, उतारे आणि कविता आम्ही अधिकृत अभ्यासक्रमातील विषयांवर स्वतः लिहिल्या आहेत. मागील पेपर तुमच्या परीक्षा मंडळाच्या संकेतस्थळावर पाहा.
+No. We wrote the questions, passages and poems ourselves, on the topics in the official syllabus. For past papers, use the link on your exam page if it is there, or look on the website of your exam board.
+नहीं। प्रश्न, गद्यांश और कविताएँ हमने आधिकारिक पाठ्यक्रम के विषयों पर खुद लिखी हैं। पिछले पेपर के लिए अपनी परीक्षा के पेज पर दी गई लिंक खोलें, या परीक्षा बोर्ड की वेबसाइट देखें।
+नाही. प्रश्न, उतारे आणि कविता आम्ही अधिकृत अभ्यासक्रमातील विषयांवर स्वतः लिहिल्या आहेत. मागील पेपरसाठी तुमच्या परीक्षेच्या पानावरील लिंक उघडा, किंवा परीक्षा मंडळाचे संकेतस्थळ पाहा.
 
 Not announced yet
 अभी घोषित नहीं
@@ -8175,3 +8175,19 @@ Test {n}
 Tests
 टेस्ट
 टेस्ट
+
+Past papers
+पिछले पेपर
+मागील पेपर
+
+Past papers, {n}
+पिछले पेपर, {n}
+मागील पेपर, {n}
+
+Real papers on the official website
+आधिकारिक वेबसाइट पर असली पेपर
+अधिकृत संकेतस्थळावर खरे पेपर
+
+Real papers on the official website. Choose your exam there.
+आधिकारिक वेबसाइट पर असली पेपर। वहाँ अपनी परीक्षा चुनें।
+अधिकृत संकेतस्थळावर खरे पेपर. तिथे तुमची परीक्षा निवडा.
