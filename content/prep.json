@@ -1,5 +1,372 @@
 [
  {
+  "id": "gtet",
+  "slug": "how-to-prepare",
+  "n": "GTET",
+  "h": "How to prepare for GTET January 2027",
+  "title": "GTET January 2027 preparation: 21-day plan for Paper 1 and Paper 2",
+  "row": "A plan for each day until the exam, for both papers",
+  "kw": "goa tet paper 1 paper 2 social studies maths science day timetable",
+  "desc": "A free day-by-day plan for GTET Paper 1 (23 January) and Paper 2 (24 January 2027): what to study, full mock tests, child development in two tables, and exam day rules.",
+  "lead": "Paper 1 is on Saturday, 23 January and Paper 2 is on Sunday, 24 January 2027. This plan has a line for each of the 21 days from 4 January. Choose your paper, do the line for today, and tick it.",
+  "know": [
+   "In Paper 2, 80 of the 150 marks are about children and how to teach them. In Paper 1 it is 90. Begin with these, because they help in every subject.",
+   "You need 90 marks out of 150, or 83 if you are SC, ST, OBC or have a disability. The total counts, not each subject. In our mocks, aim for 100 or more.",
+   "The whole paper is in English, except the second language. If you teach in Marathi or Konkani, learn the words of your subject in English too.",
+   "No marks are cut for a wrong answer. Never leave a question empty."
+  ],
+  "groups": [
+   [
+    "one",
+    "Paper 1"
+   ],
+   [
+    "soc",
+    "Paper 2: Social Studies"
+   ],
+   [
+    "sci",
+    "Paper 2: Maths and Science"
+   ]
+  ],
+  "gq": "Which paper do you write?",
+  "gall": "All papers",
+  "gpa": {
+   "1": "one",
+   "2s": "soc",
+   "2m": "sci"
+  },
+  "tick": "{n} of {t} days done",
+  "start": "2027-01-04",
+  "weeks": [
+   {
+    "t": "Learn the big chapters",
+    "d": "Before you begin, take one full mock test, even if you know little. It shows you where you stand. Then give about two hours a day: one hour for the first line and one hour for your subject.",
+    "days": [
+     {
+      "c": "How children grow: growth, development and the four stages of Piaget",
+      "one": "Adding, taking away, multiplying and dividing",
+      "soc": "The first cities, early kingdoms and empires",
+      "sci": "Whole numbers, negative numbers and fractions",
+      "k": "cddev numbers:one,sci simplify:one,sci history:soc"
+     },
+     {
+      "c": "Intelligence, personality, and why children differ",
+      "one": "Shapes, solids and patterns",
+      "soc": "The Sultans of Delhi, the Mughals and their buildings",
+      "sci": "Ratio, proportion and first steps in algebra",
+      "k": "cddev area:one series:one history:soc ratio:sci algebra:sci"
+     },
+     {
+      "c": "English: one prose passage and one poem, with a clock",
+      "one": "Weight, time, volume and money",
+      "soc": "Company rule, tribal societies and the Revolt of 1857",
+      "sci": "Shapes, symmetry, area and volume",
+      "k": "readen clock:one area:one,sci history:soc"
+     },
+     {
+      "c": "How children learn: Pavlov, Thorndike, Skinner, Köhler and Bandura",
+      "one": "Family, friends, work, play and animals",
+      "soc": "Women and reform, caste, the freedom movement, and India after Independence",
+      "sci": "Food, materials and living things",
+      "k": "cdlearn evsfacts:one history:soc science:sci"
+     },
+     {
+      "c": "Marathi or Konkani: one prose passage and one poem",
+      "one": "Plants, food, shelter, water and travel",
+      "soc": "The Earth, the globe, air and water",
+      "sci": "Electric current, magnets and moving things",
+      "k": "readmr evsfacts:one geography:soc science:sci"
+     },
+     {
+      "c": "Teaching English: listening, speaking, reading, writing and grammar",
+      "one": "Teaching maths: aims, methods and aids",
+      "soc": "Teaching social studies: aims and methods",
+      "sci": "Teaching maths: aims, methods and aids",
+      "k": "pedlang pedmath:one,sci edusoc:soc"
+     },
+     {
+      "c": "Full mock test. Sit for 2 hours 30 minutes. Then read the reason for every answer you got wrong.",
+      "mk": "tet1:one tet2s:soc tet2m:sci"
+     }
+    ]
+   },
+   {
+    "t": "Teaching questions and weak topics",
+    "days": [
+     {
+      "c": "Curriculum and evaluation: kinds of tests, the blueprint, item analysis",
+      "one": "Teaching EVS: observation, projects, role play and stories",
+      "soc": "Settlement, transport, resources and farming",
+      "sci": "Teaching science: experiments, the science club and scientific attitude",
+      "k": "cdeval pedevs:one geography:soc edusci:sci"
+     },
+     {
+      "c": "Inclusive education: gifted children, slow learners and disability",
+      "one": "Reading tables and simple data",
+      "soc": "Diversity, government, local government and gender",
+      "sci": "Data handling, and area once more",
+      "k": "cdincl data:one,sci civic:soc"
+     },
+     {
+      "c": "Teaching Marathi or Konkani: methods, skills and aids",
+      "one": "Finding a child’s mistakes in maths, and putting them right",
+      "soc": "The Constitution, Parliament, the judges and social justice",
+      "sci": "Finding a child’s mistakes in maths, and putting them right",
+      "k": "pedmr pedmath:one,sci polity:soc civic:soc"
+     },
+     {
+      "c": "How children learn, once more: Vygotsky, Bruner, motivation and memory",
+      "one": "The EVS facts that you got wrong",
+      "soc": "Museums, field trips, maps and local history in class",
+      "sci": "Natural resources and events in nature",
+      "k": "cdlearn evsfacts:one edusoc:soc science:sci"
+     },
+     {
+      "c": "Makar Sankranti, so a light day. Read the two short tables on this page, the names and the pairs.",
+      "k": "cddev"
+     },
+     {
+      "c": "Child Development mock, 30 minutes. Then one passage in English and one in your second language.",
+      "k": "readen readmr",
+      "mk": "tetcdp"
+     },
+     {
+      "c": "Second full mock test. Compare it with the first one.",
+      "mk": "tet1:one tet2s:soc tet2m:sci"
+     }
+    ]
+   },
+   {
+    "t": "Fingerprint day, last mock and the exam",
+    "d": "On 19, 20 or 21 January you give your fingerprint at your own exam centre. Without it you cannot write the exam. The Board sends your time by e-mail or phone.",
+    "days": [
+     {
+      "c": "Only the questions you got wrong in the second mock"
+     },
+     {
+      "c": "Child Development: all four parts, ten questions from each",
+      "k": "cddev cdlearn cdeval cdincl"
+     },
+     {
+      "c": "Teaching methods: English, your second language and your subject",
+      "k": "pedlang pedmr pedmath:one,sci pedevs:one edusoc:soc edusci:sci"
+     },
+     {
+      "c": "Last full mock test. Take it at the same time of the day as your exam.",
+      "mk": "tet1:one tet2s:soc tet2m:sci"
+     },
+     {
+      "c": "Read only your short notes. Keep your admit card and photo ID ready, and sleep early."
+     },
+     {
+      "one": "Paper 1 is today. All the best!",
+      "soc": "One hour of light reading. Look up the road to your centre.",
+      "sci": "One hour of light reading. Look up the road to your centre."
+     },
+     {
+      "c": "Paper 2 is today. All the best!"
+     }
+    ]
+   }
+  ],
+  "plann": "We do not have Konkani passages yet. For Konkani, read the school books of Classes 6 to 8 and answer the questions after each lesson and poem.",
+  "timeh": [
+   "Subject",
+   "Questions",
+   "A good time limit"
+  ],
+  "time": [
+   [
+    "Child Development",
+    "30",
+    "25 minutes, 50 seconds each"
+   ],
+   [
+    "English",
+    "30",
+    "30 minutes, 60 seconds each"
+   ],
+   [
+    "Marathi or Konkani",
+    "30",
+    "30 minutes, 60 seconds each"
+   ],
+   [
+    "Your subjects",
+    "60",
+    "55 minutes, 55 seconds each"
+   ],
+   [
+    "Check your answers",
+    "all",
+    "10 minutes"
+   ]
+  ],
+  "tables": [
+   {
+    "id": "marks",
+    "b": "Marks",
+    "h": "Where the marks are",
+    "head": [
+     "Part",
+     "Paper 1",
+     "Paper 2"
+    ],
+    "rows": [
+     [
+      "Child Development",
+      "30",
+      "30"
+     ],
+     [
+      "How to teach each subject",
+      "60",
+      "50"
+     ],
+     [
+      "Passages and poems in two languages",
+      "30",
+      "30"
+     ],
+     [
+      "Your subjects",
+      "30",
+      "40"
+     ]
+    ]
+   },
+   {
+    "id": "names",
+    "b": "Names",
+    "h": "Names to remember",
+    "p": "Questions often tell a small story from a class and ask whose idea it is. Look for the word that gives it away.",
+    "head": [
+     "Name",
+     "The idea"
+    ],
+    "rows": [
+     [
+      "Piaget",
+      "Thinking grows in four stages: senses and movement (0 to 2), before logic (2 to 7), logic with real things (7 to 11), logic with ideas (from 11)"
+     ],
+     [
+      "Vygotsky",
+      "We learn with the help of others. The gap between what a child can do alone and with help is the zone of proximal development"
+     ],
+     [
+      "Bruner",
+      "We know things by doing, by pictures and by symbols. Discovery learning"
+     ],
+     [
+      "Pavlov",
+      "Classical conditioning: the dog and the bell"
+     ],
+     [
+      "Thorndike",
+      "Trial and error. Laws of readiness, exercise and effect"
+     ],
+     [
+      "Skinner",
+      "Operant conditioning: reward and reinforcement"
+     ],
+     [
+      "Köhler",
+      "Insight: the answer comes all at once. The chimpanzee"
+     ],
+     [
+      "Bandura",
+      "We learn by watching others"
+     ],
+     [
+      "Kohlberg",
+      "Right and wrong: three levels, six stages"
+     ],
+     [
+      "Erikson",
+      "Eight stages of life, each with its own conflict. In the teens it is identity"
+     ],
+     [
+      "Spearman",
+      "Two factors of intelligence: general (g) and special (s)"
+     ],
+     [
+      "Gardner",
+      "Multiple intelligences: a child can be clever in many ways"
+     ],
+     [
+      "Goleman",
+      "Emotional intelligence: to know and manage feelings"
+     ],
+     [
+      "Bloom",
+      "Six levels, as revised: remember, understand, apply, analyse, evaluate, create"
+     ]
+    ]
+   },
+   {
+    "id": "pairs",
+    "b": "Pairs",
+    "h": "Pairs that are easy to mix up",
+    "head": [
+     "One",
+     "The other"
+    ],
+    "rows": [
+     [
+      "Growth: the body gets bigger, and we can measure it",
+      "Development: the whole child changes, all through life"
+     ],
+     [
+      "Assimilation: a new thing fits into an old idea",
+      "Accommodation: the old idea has to change"
+     ],
+     [
+      "Formative: during teaching, to help the child improve",
+      "Summative: at the end, to give marks"
+     ],
+     [
+      "Achievement test: how much has the child learned?",
+      "Diagnostic test: where and why does the child go wrong?"
+     ],
+     [
+      "Validity: the test measures what it should",
+      "Reliability: the test gives the same result again"
+     ],
+     [
+      "Inductive: from examples to the rule",
+      "Deductive: from the rule to examples"
+     ],
+     [
+      "Acquisition: a language picked up by living with it",
+      "Learning: a language studied with its rules"
+     ],
+     [
+      "Integration: the child has to fit the school",
+      "Inclusion: the school changes to fit the child"
+     ]
+    ]
+   }
+  ],
+  "formh": "Keep these ready",
+  "form": [
+   "A printed copy of your admit card. Log in on the GTET website, and look for “Admit Cards” at the end of your dashboard.",
+   "A valid photo ID, such as your Aadhaar card, passport or driving licence.",
+   "You need both on the fingerprint day and on the exam day."
+  ],
+  "formn": "Look at your name, photo, paper, subject and second language on the admit card. If something is wrong, write at once to support@gtet.co.in or call 1800 102 5012.",
+  "dayh": "On the exam day",
+  "dayn": "Exam day",
+  "day": [
+   "Reach the centre 60 minutes early. The gate closes 30 minutes before the exam, and nobody can enter after that.",
+   "Leave your phone, watch, wallet, bag, calculator, papers and food at home. The centre does not keep anything for you.",
+   "The bulletin does not say clearly if you need a pen. Read your admit card for this.",
+   "First answer what you know. Then come back to the long passages.",
+   "Candidates with a disability may get 30 minutes more. Ask about it on the fingerprint day."
+  ],
+  "src": "GTET January 2027 information bulletin and circular 97 of 21 December 2026, read on the Goa Board website on 2 January 2027. The plan for each day and the time limits are our own advice."
+ },
+ {
   "id": "agniveer-vayu",
   "slug": "how-to-prepare",
   "n": "Agniveer Air Force",
