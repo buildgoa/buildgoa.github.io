@@ -129,7 +129,7 @@ def page(path, title, desc, crumbs, body, kind='Article', image='img/og-image.jp
 <link rel="icon" type="image/png" sizes="32x32" href="{up}img/favicon-32.png?v=3"><link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta:wght@400;500;600&family=Tiro+Devanagari+Sanskrit{fam}&display=swap">
-<link rel="stylesheet" href="{up}library/lib.css?v=6">
+<link rel="stylesheet" href="{up}library/lib.css?v=7">
 {sty}<link rel="stylesheet" href="{up}css/watermark.css?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{up}js/vc.js?v=5" defer></script>
@@ -367,6 +367,14 @@ FEST_VIDS = {
  'makar-sankranti': ('GG4s_MLFEeA', 'Makar Sankranti & Haldi-Kumkum · The Festival of the Sun and Sweet Words'),
 }
 
+# the video sits at the top of the page: a picture with a play button; YouTube itself loads only after the tap, so the page stays fast
+def fest_vid(k):
+    if k not in FEST_VIDS: return ''
+    i, ft = FEST_VIDS[k][0], E(FEST_VIDS[k][1])
+    return f"""<figure class="fvid"><div class="vid"><button type="button" data-yt="{i}" data-t="{ft}" aria-label="Play the video: {ft}"><img src="https://i.ytimg.com/vi/{i}/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div><figcaption>{ft}</figcaption></figure>
+"""
+FVJS = """<script>document.querySelectorAll('.fvid [data-yt]').forEach(function(b){b.onclick=function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=b.dataset.t;f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus()}})</script>"""
+
 upcoming = sorted(((k, v) for k, v in FD.items() if v['dates']), key=lambda kv: kv[1]['dates'][0]['date'])
 for i, (k, v) in enumerate(upcoming):
     t, nx = FT[k], v['dates'][0]
@@ -378,21 +386,18 @@ for i, (k, v) in enumerate(upcoming):
             f'{t["t"]} follows the Sun: it is kept on the day the Sun enters Makara (sidereal Capricorn). When that happens after sunset, as it often does, the festival moves to the next day.' if v['moment'] == 'sun' else
             f'{t["t"]} falls on {v["tithi"]} of {v["masa"]} (the lunar month named the amanta way, as in Goa, Maharashtra, Gujarat and the south). It is kept on {RULE[v["moment"]]}.')
     any_diff = any(x['differs'] for x in v['dates'])
-    fvid = ''
-    if k in FEST_VIDS:
-        ft = E(FEST_VIDS[k][1])
-        fvid = '<h2>Watch: ' + ft + '</h2><div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/' + FEST_VIDS[k][0] + '" title="' + ft + '" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>' + '\n'
+    fvid = fest_vid(k)
     prevk, nextk = upcoming[i - 1][0], upcoming[(i + 1) % len(upcoming)][0]
     body = f"""<article class="lesson">
 <p class="eyebrow">{'Solar festival · ' + E(nx['masa']) if v['moment'] == 'sun' else 'Festival · ' + E(v['masa'])}</p>
 <h1>{E(v['icon'])} {E(t['t'])} {yr}</h1>
 <p class="dv">{E(t['dv'])}</p>
-<div class="callout"><p><b>{E(t['t'])} {yr}: {dfmt(nx['date'])}</b></p>
+{f'<p class="fday">{dfmt(nx["date"])}</p>' + fvid if fvid else ''}<div class="callout"><p><b>{E(t['t'])} {yr}: {dfmt(nx['date'])}</b></p>
 {f"<p>{E(nx['tithi'])} runs from <b>{E(tfmt(sp['start']))}</b> to <b>{E(tfmt(sp['end']))}</b> (Indian time, the same moment everywhere in India).</p>" if sp else ""}{f"<p>The Sun enters Makara at <b>{E(tfmt(nx['sankranti']))}</b> (Indian time).</p>" if nx.get('sankranti') else ""}
 <div class="rmb"><button type="button" class="btn" id="greetBtn" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{dfmt(nx['date'])}">🖼️ WhatsApp greeting</button><div id="remind" data-slug="{k}" data-name="{E(t['t'])}" data-icon="{E(v['icon'])}" data-date="{nx['date']}"></div></div>
 {"<p>" + E('Date by city: ' + '; '.join(f'{c}: {dfmt(d, False)}' for c, d in nx['differs'])) + ". Other cities follow Panaji's date.</p>" if nx['differs'] else "<p>The date is the same in Delhi, Mumbai, Kolkata, Chennai, Bengaluru and Panaji.</p>"}</div>
 <h2>What is {E(t['t'])}?</h2><p>{E(t['what'])}</p>
-{fvid}<h2>How it is celebrated</h2><p>{E(t['how'])}</p>
+<h2>How it is celebrated</h2><p>{E(t['how'])}</p>
 {f"<h2>In Goa</h2><p>{E(t['goa'])}</p>" if t['goa'] else ""}
 <h2>{E(t['t'])} dates up to 2029</h2>
 <div class="tw"><table><thead><tr><th>Date</th><th>Tithi and month</th><th>Tithi runs (IST)</th><th>Other cities</th></tr></thead><tbody>{''.join(frow(x) for x in v['dates'])}</tbody></table></div>
@@ -401,20 +406,21 @@ for i, (k, v) in enumerate(upcoming):
 {cta("../../#panchang-calendar", "📅 See the full panchang calendar", "Every date, tithi, festival and fast, for your own town with 📍 Use my location. Free, and printable.")}
 <p>Have a question about {E(t['t'])}? <a href="../../vina-ai/">Ask Vina AI ✨</a></p>
 <script src="../../js/greet.js?v=5" defer></script><script src="../../js/remind.js?v=2" defer></script><script>document.addEventListener('DOMContentLoaded',function(){{var b=document.getElementById('greetBtn');if(b)b.onclick=function(){{VVGreet.share({{slug:b.dataset.slug,name:b.dataset.name,icon:b.dataset.icon,date:b.dataset.date}},b)}};VVRemind.mount(document.getElementById('remind'))}})</script>
-<p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
+{FVJS if fvid else ''}<p class="pn"><a href="../{prevk}/">← {E(FT[prevk]['t'])}</a> · <a href="../">All festivals</a> · <a href="../{nextk}/">{E(FT[nextk]['t'])} →</a></p>
 </article>"""
     page(f'festivals/{k}/', title, desc, [('Home', ''), ('Festivals', 'festivals/'), (t['t'], f'festivals/{k}/')], body)
 # a small list of coming festival days for the home-page countdown (app.js reads /data/fest-next.json)
 _nx = sorted((x['date'], k) for k, v in FD.items() for x in v['dates'])
 json.dump([{'s': k, 'n': FT[k]['t'], 'i': FD[k]['icon'], 'd': d} for d, k in _nx], open('data/fest-next.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 # the festivals list, in the order they come next
-rows = ''.join(f'<li><a href="{k}/"><b>{E(v["icon"])} {E(FT[k]["t"])}</b></a> <span class="note">{dfmt(v["dates"][0]["date"])}</span></li>' for k, v in upcoming)
+rows = ''.join(f'<li><a href="{k}/"><b>{E(v["icon"])} {E(FT[k]["t"])}</b></a> <span class="note">{dfmt(v["dates"][0]["date"])}{" · ▶ Video" if k in FEST_VIDS else ""}</span></li>' for k, v in upcoming)
+fvs = ''.join(fest_vid(k) for k, v in upcoming if k in FEST_VIDS)  # on the list page too, the coming festival first
 page('festivals/', 'Hindu Festival Dates and Tithi Timings | Vidyavana',
      'Dates and tithi timings for Gudi Padwa, Ganesh Chaturthi, Navaratri, Diwali, Holi and more, worked out from the panchang for India, with meanings and how each is celebrated.',
      [('Home', ''), ('Festivals', 'festivals/')],
-     f"""<article class="lesson"><h1>Festival dates</h1><p>The next date of each festival, worked out from the Sun and Moon the traditional way and checked for six big Indian cities. Tap a festival for its tithi timings, its meaning and how it is celebrated.</p>
+     f"""<article class="lesson"><h1>Festival dates</h1>{fvs}<p>The next date of each festival, worked out from the Sun and Moon the traditional way and checked for six big Indian cities. Tap a festival for its tithi timings, its meaning and how it is celebrated.</p>
 <ul class="links">{rows}</ul>
-{cta("../#panchang-calendar", "📅 Open the panchang calendar", "Month view with every festival, Purnima, Amavasya and Ekadashi. Print it for your wall.")}</article>""", kind='CollectionPage')
+{cta("../#panchang-calendar", "📅 Open the panchang calendar", "Month view with every festival, Purnima, Amavasya and Ekadashi. Print it for your wall.")}{FVJS if fvs else ""}</article>""", kind='CollectionPage')
 
 # ================= Tithis (text from content/tithis.json, dates from data/tithis.json via tools/tithidates.js) =================
 TT = json.load(open('content/tithis.json', encoding='utf-8'))
