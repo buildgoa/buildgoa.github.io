@@ -7,7 +7,7 @@ const SV = 'vv2-sv', BASE = 'vv2-sv-b'; // SV: {u, at, who, dirty}; BASE: what t
 let A, F, auth, fs, user = null, ready = null, busy = null, timer = 0;
 
 /* ---------- putting two copies together ---------- */
-const PICK = ['top', 'mis', 'mocks', 'daily', 'seen', 'cs', 'day', 'plan', 'l2'];
+const PICK = ['top', 'mis', 'mocks', 'daily', 'seen', 'cs', 'day', 'plan', 'l2', 'nt'];
 export const slim = D => { const o = {}; PICK.forEach(k => { if (D[k] !== undefined) o[k] = D[k]; }); return JSON.parse(JSON.stringify(o)); };
 export const baseOf = D => ({ top: Object.fromEntries(Object.entries(D.top || {}).map(([k, t]) => [k, [t.n, t.c, t.t]])), mis: Object.keys(D.mis || {}), plan: JSON.stringify(D.plan || null), daily: Object.keys(D.daily || {}) });
 export function merge(L, C, base) { // L: this phone, C: the account, base: the last agreed copy (empty for a phone that never saved)
@@ -20,7 +20,7 @@ export function merge(L, C, base) { // L: this phone, C: the account, base: the 
   o.daily = Object.assign({}, C.daily); Object.entries(L.daily || {}).forEach(([d, s]) => { o.daily[d] = Math.max(s, o.daily[d] == null ? -1 : o.daily[d]); });
   const join = (a, b, n) => { const s = new Set(b); return (a || []).filter(x => !s.has(x)).concat(b || []).slice(-n); }; o.seen = join(C.seen, L.seen || [], 2500); o.cs = join(C.cs, L.cs || [], 800);
   const a = L.day || {}, b = C.day || {}; o.day = (a.d || 0) > (b.d || 0) ? a : (b.d || 0) > (a.d || 0) ? b : { d: a.d, n: Math.max(a.n || 0, b.n || 0) }; if (!o.day.d) o.day = {};
-  if (L.plan && (!C.plan || JSON.stringify(L.plan) !== base.plan)) o.plan = L.plan; if (L.l2 && !o.l2) o.l2 = L.l2; return JSON.parse(JSON.stringify(o));
+  if (L.plan && (!C.plan || JSON.stringify(L.plan) !== base.plan)) o.plan = L.plan; if (L.l2 && !o.l2) o.l2 = L.l2; o.nt = Object.assign({}, C.nt); Object.entries(L.nt || {}).forEach(([k, z]) => { if (!o.nt[k] || z[0] > o.nt[k][0]) o.nt[k] = z; }); return JSON.parse(JSON.stringify(o));
 }
 
 /* ---------- account ---------- */

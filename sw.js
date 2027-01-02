@@ -3,7 +3,7 @@
    Vidyavana Exams (/exams/ and /practice/) goes further: the page asks for a "pack" (data/offline.json, built by tools/build_pages.py),
    so practice, mock tests and dates work with no internet, and on a weak signal the kept copy opens after 3 seconds. */
 const C = 'vv-app-2', X = 'vv-exams-1', META = '/__kept';
-const EXAM = /^\/(exams|practice)\/|^\/(js|css|data)\/(exam|practice|current|plan|passages|offline)|^\/css\/fonts\//;
+const EXAM = /^\/(exams|practice)\/|^\/(js|css|data)\/(exam|practice|current|plan|passages|offline|sets)|^\/css\/fonts\//;
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/manifest.webmanifest', '/img/logo-192.png'])).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== X).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const keptCopy = (r, any) => caches.open(X).then(c => c.match(r)).then(h => h || caches.match(r)).then(h => h || (any ? caches.match(r, { ignoreSearch: true }) : undefined));

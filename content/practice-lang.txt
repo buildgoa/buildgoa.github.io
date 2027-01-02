@@ -4599,3 +4599,28 @@ m हा 31 डिसेंबर 2026 चा नवा पॅटर्न आ�
 = The GD and the Driver tests have the same pattern. The real paper is in Hindi, so take this test on our Hindi page. The split inside each part is ours.
 h GD और चालक परीक्षा का पैटर्न एक ही है। असली पेपर हिंदी में होता है, इसलिए यह टेस्ट हमारे हिंदी पेज पर दें। हर भाग के भीतर का बँटवारा हमारा है।
 m GD आणि चालक परीक्षेचा पॅटर्न एकच आहे. खरा पेपर हिंदीत असतो, म्हणून ही टेस्ट आमच्या हिंदी पानावर द्या. प्रत्येक भागातील विभागणी आमची आहे.
+
+= Test {n}
+h टेस्ट {1}
+m टेस्ट {1}
+= New mix
+h नया मिश्रण
+m नवे मिश्रण
+= different each time
+h हर बार अलग
+m प्रत्येक वेळी वेगळे
+= Choose a test
+h टेस्ट चुनें
+m टेस्ट निवडा
+= New
+h नया
+m नवी
+= Next: Test {n}
+h अगला: टेस्ट {1}
+m पुढे: टेस्ट {1}
+= Everyone gets the same questions in this test, so you can compare your marks with friends.
+h इस टेस्ट में सबको वही सवाल मिलते हैं, इसलिए आप दोस्तों से अंकों की तुलना कर सकते हैं।
+m या टेस्टमध्ये सर्वांना तेच प्रश्न मिळतात, म्हणून तुम्ही मित्रांशी गुणांची तुलना करू शकता.
+= A new paper each time. Questions you have not seen come first.
+h हर बार नया पेपर। जो सवाल आपने नहीं देखे, वे पहले आते हैं।
+m प्रत्येक वेळी नवा पेपर. तुम्ही न पाहिलेले प्रश्न आधी येतात.
