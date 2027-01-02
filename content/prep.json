@@ -1,0 +1,422 @@
+[
+ {
+  "id": "agniveer-vayu",
+  "slug": "how-to-prepare",
+  "n": "Agniveer Air Force",
+  "h": "How to prepare for the Agniveer Air Force exam",
+  "title": "How to prepare for Agniveer Air Force (Agniveervayu) 01/2028: 12-week plan",
+  "desc": "A free 12-week study plan for the Agniveervayu exam of 27 to 30 March 2027: what to study each week, mock tests, the run and the papers for the form.",
+  "lead": "The exam is on 27 to 30 March 2027. This plan has 12 weeks, from 4 January. Plan for about two hours on most days. If you start late, begin with the week you are in and use Sundays for the weeks you missed.",
+  "know": [
+   "You have to pass in each subject, so do not leave any subject out.",
+   "In the real exam each subject has its own time. When the time is over, you cannot go back.",
+   "If you have Physics and Maths in Class 12, you can sit for both groups. That gives you two chances.",
+   "A wrong answer costs only a quarter of a mark. If you can rule out even one choice, mark an answer."
+  ],
+  "groups": [
+   [
+    "sci",
+    "Science group"
+   ],
+   [
+    "oth",
+    "Other than science"
+   ]
+  ],
+  "timeh": [
+   "Subject",
+   "Questions",
+   "Time"
+  ],
+  "time": [
+   [
+    "Physics",
+    "25",
+    "20 minutes, 48 seconds each"
+   ],
+   [
+    "Maths",
+    "25",
+    "20 minutes, 48 seconds each"
+   ],
+   [
+    "English",
+    "20",
+    "20 minutes, 60 seconds each"
+   ],
+   [
+    "Reasoning and general awareness",
+    "30",
+    "25 minutes, 50 seconds each"
+   ]
+  ],
+  "lines": [
+   [
+    "p",
+    "Physics",
+    "sci"
+   ],
+   [
+    "m",
+    "Maths",
+    "sci"
+   ],
+   [
+    "e",
+    "English",
+    ""
+   ],
+   [
+    "r",
+    "Reasoning and general awareness",
+    "oth"
+   ]
+  ],
+  "start": "2027-01-04",
+  "weeks": [
+   {
+    "t": "Find your level",
+    "d": "Take one full mock first, even if you know little. It shows you where to begin.",
+    "p": "Units, motion in a line and in a plane",
+    "m": "Sets, relations, functions and trigonometry",
+    "e": "Tenses, and subject with verb",
+    "r": "Number series and coding; Indian history",
+    "k": "phmech hmtrig grammar series history",
+    "mk": "afsci afoth"
+   },
+   {
+    "t": "Forces and equations",
+    "d": "The form opens on 12 January. Fill it in early.",
+    "p": "Laws of motion; work, energy and power",
+    "m": "Quadratic equations, complex numbers, sequences",
+    "e": "Articles and prepositions",
+    "r": "Directions and blood relations; the Constitution",
+    "k": "npmech hmalg grammar direction relations polity"
+   },
+   {
+    "t": "Rotation and counting",
+    "p": "Rotation and gravitation",
+    "m": "Permutations, combinations and the binomial theorem",
+    "e": "Synonyms and opposites",
+    "r": "Ranking and odd one out; geography",
+    "k": "phmech hmalg synonym antonym ranking odd geography"
+   },
+   {
+    "t": "Heat and curves",
+    "d": "1 February is the last day for the form. Do not wait for it.",
+    "p": "Solids, liquids and heat",
+    "m": "Straight lines, circles and conics",
+    "e": "Active and passive, direct and indirect speech",
+    "r": "Percentages, ratio and averages; general science",
+    "k": "phheat npheat hmcoord grammar percent ratio science"
+   },
+   {
+    "t": "Waves and limits",
+    "d": "Take your second full mock this week and compare it with the first.",
+    "p": "Thermodynamics, oscillations and waves",
+    "m": "Limits and derivatives",
+    "e": "Idioms and one word for many",
+    "r": "Speed and time; the Army, Navy and Air Force",
+    "k": "phheat hmcalc idiom oneword speed defgk",
+    "mk": "afsci afoth"
+   },
+   {
+    "t": "Charge and matrices",
+    "p": "Electric charge, potential and capacitors",
+    "m": "Matrices and determinants",
+    "e": "Reading a passage and answering fast",
+    "r": "Statements and conclusions; news of the last six months",
+    "k": "phelec hmalg readen syllogism current"
+   },
+   {
+    "t": "Current and change",
+    "p": "Current electricity and magnetism",
+    "m": "Continuity and the uses of derivatives",
+    "e": "Spelling and finding the mistake",
+    "r": "Simple and compound interest; economy",
+    "k": "npelec hmcalc spelling interest economy"
+   },
+   {
+    "t": "Induction and area",
+    "d": "Take your third full mock this week.",
+    "p": "Electromagnetic induction and alternating current",
+    "m": "Integrals and areas",
+    "e": "Reading, one passage a day",
+    "r": "Coding and series again, now with a clock; culture and sport",
+    "k": "phelec npelec hmcalc readen coding culture",
+    "mk": "afsci afoth afboth"
+   },
+   {
+    "t": "Light and space",
+    "p": "Light: mirrors, lenses and waves",
+    "m": "Differential equations, vectors and lines in space",
+    "e": "Words you got wrong, once more",
+    "r": "Directions, relations and ranking together; history and geography again",
+    "k": "phmod npmod hmcoord synonym direction history"
+   },
+   {
+    "t": "Atoms and chance",
+    "p": "Atoms, nuclei and semiconductors",
+    "m": "Probability and statistics",
+    "e": "Grammar you got wrong, once more",
+    "r": "Mixed reasoning; defence and science again",
+    "k": "phmod hmtrig grammar syllogism defgk science"
+   },
+   {
+    "t": "Mocks and mistakes",
+    "d": "Take two full mocks. After each one, spend double the time on the questions you got wrong. Learn no new chapter now.",
+    "k": "current defgk",
+    "mk": "afsci afoth afboth"
+   },
+   {
+    "t": "Exam week",
+    "d": "Your admit card comes by e-mail 48 to 72 hours before your exam. Print it in colour. Read only your short notes, and sleep well.",
+    "k": "current"
+   }
+  ],
+  "fith": "Train for the run as well",
+  "fitp": "These are the limits in the official notice. The run comes after the online exam, but the body needs months, not days. Run or walk fast on three or four days a week, and go a little further each week.",
+  "fitn": "After the run you get a break of 10 minutes, and then the exercises begin. If you have chest pain, breathing trouble or an old injury, ask a doctor before you start.",
+  "fith2": [
+   "Test",
+   "Men",
+   "Women"
+  ],
+  "fit": [
+   [
+    "Run of 1.6 km",
+    "within 7 minutes",
+    "within 8 minutes"
+   ],
+   [
+    "Push-ups",
+    "10 in 1 minute",
+    "none"
+   ],
+   [
+    "Sit-ups",
+    "10 in 1 minute",
+    "10 in 1 minute 30 seconds"
+   ],
+   [
+    "Squats",
+    "20 in 1 minute",
+    "15 in 1 minute"
+   ],
+   [
+    "Least height",
+    "152 cm",
+    "152 cm"
+   ]
+  ],
+  "fitx": "Women from the North East and the hills of Uttarakhand can be 147 cm tall, and from Lakshadweep 150 cm.",
+  "formh": "Keep these ready before the form",
+  "form": [
+   "Your own e-mail and mobile number. They must work until the end of the selection.",
+   "A colour photo not older than one month, 100 to 200 KB, in JPG.",
+   "Your signature in black ink on white paper, 80 to 150 KB.",
+   "Your left thumb mark, 50 to 100 KB.",
+   "The signature of a parent or guardian, 80 to 150 KB, if you are below 18.",
+   "A phone or computer with a camera, because the form takes a live photo of you.",
+   "The fee: ₹550 and 18% GST. It does not come back."
+  ],
+  "formn": "Marks are not rounded up: 49.99% is taken as 49%. Choose your home state with care, because it cannot be changed later.",
+  "dayh": "On the exam day",
+  "dayn": "Exam day",
+  "day": [
+   "Carry the colour print of your admit card, your original Aadhaar card and a blue or black pen.",
+   "Leave your phone and watch outside. Anyone found with a phone is barred for good.",
+   "In each subject, answer the easy ones first. Mark the long ones and come back to them before the time of that subject ends."
+  ],
+  "src": "Advertisement for Agniveervayu Intake 01/2028, read on the official website on 2 January 2027. The time for each subject is from the instructions of an earlier intake. The weekly plan is our own advice."
+ },
+ {
+  "id": "wb-police-constable",
+  "slug": "how-to-prepare",
+  "n": "West Bengal Police Constable",
+  "h": "How to prepare for the West Bengal Police Constable exam",
+  "title": "How to prepare for West Bengal Police Constable 2026: 8-week plan, new pattern",
+  "desc": "A free 8-week study plan for the West Bengal Police Constable exam with the new 90-question pattern: weekly topics, mock tests, run, long jump and interview marks.",
+  "lead": "The exam date is not announced yet. This plan has 8 weeks, and you can start it on any day. After week 8, take one full mock every week until the exam.",
+  "know": [
+   "This is the new pattern: 90 questions in 60 minutes. Books and videos for the old paper of 85 questions have a different weight.",
+   "English now has 15 marks, one in every six. Do not leave it out.",
+   "A wrong answer costs a quarter of a mark. If you can rule out even one choice, mark an answer.",
+   "The paper is in Bengali and Nepali. Our mocks are in English, Hindi and Marathi, so learn the names and words in Bengali as well."
+  ],
+  "groups": [],
+  "timeh": [
+   "Subject",
+   "Questions",
+   "A good time limit"
+  ],
+  "time": [
+   [
+    "General awareness and general knowledge",
+    "25",
+    "10 minutes, 24 seconds each"
+   ],
+   [
+    "English",
+    "15",
+    "8 minutes, 32 seconds each"
+   ],
+   [
+    "Reasoning",
+    "25",
+    "18 minutes, 43 seconds each"
+   ],
+   [
+    "Maths",
+    "25",
+    "24 minutes, 58 seconds each"
+   ]
+  ],
+  "lines": [
+   [
+    "m",
+    "Maths",
+    ""
+   ],
+   [
+    "r",
+    "Reasoning",
+    ""
+   ],
+   [
+    "g",
+    "General knowledge",
+    ""
+   ],
+   [
+    "e",
+    "English",
+    ""
+   ]
+  ],
+  "start": "",
+  "weeks": [
+   {
+    "t": "Find your level",
+    "d": "Take one full mock first, even if you know little. It shows you where to begin.",
+    "m": "Percentages, profit and loss",
+    "r": "Number series and coding",
+    "g": "West Bengal: rivers, districts and history",
+    "e": "Tenses, and subject with verb",
+    "k": "percent profit series coding bengal grammar",
+    "mk": "wbpol"
+   },
+   {
+    "t": "Ratio and relations",
+    "m": "Ratio, averages and ages",
+    "r": "Blood relations and directions",
+    "g": "Indian history and the freedom struggle",
+    "e": "Articles and prepositions",
+    "k": "ratio average relations direction history grammar"
+   },
+   {
+    "t": "Interest and order",
+    "m": "Simple and compound interest",
+    "r": "Ranking and odd one out",
+    "g": "Geography of India and of Bengal",
+    "e": "Synonyms and opposites",
+    "k": "interest ranking odd geography synonym antonym"
+   },
+   {
+    "t": "Work and speed",
+    "d": "Take your second full mock this week and compare it with the first.",
+    "m": "Time and work, speed and trains",
+    "r": "Statements and conclusions",
+    "g": "The Constitution and how the country is run",
+    "e": "Idioms and one word for many",
+    "k": "work speed syllogism polity idiom oneword",
+    "mk": "wbpol"
+   },
+   {
+    "t": "Shapes and science",
+    "m": "Area and volume",
+    "r": "Clocks and calendars",
+    "g": "Science of daily life",
+    "e": "Spelling and finding the mistake",
+    "k": "area clock science spelling"
+   },
+   {
+    "t": "Numbers and culture",
+    "m": "Number system, HCF and LCM, simplification",
+    "r": "Mixed reasoning, 25 questions in 18 minutes",
+    "g": "Economy; Bengal: writers, festivals and sport",
+    "e": "Grammar you got wrong, once more",
+    "k": "numbers simplify economy bengal grammar"
+   },
+   {
+    "t": "Mocks and mistakes",
+    "d": "Take two full mocks. After each one, spend double the time on the questions you got wrong.",
+    "g": "News of the last six months",
+    "k": "current bengal",
+    "mk": "wbpol"
+   },
+   {
+    "t": "Speed",
+    "d": "Take two full mocks and try to finish five minutes early. Read all your short notes once.",
+    "g": "West Bengal and the news, once more",
+    "k": "current bengal",
+    "mk": "wbpol"
+   }
+  ],
+  "fith": "Train for the run and the jump as well",
+  "fitp": "These are the limits in the official notice. They come after the written exam, but the body needs months, not days. Run or walk fast on three or four days a week, and go a little further each week.",
+  "fitn": "You get three tries for the long jump. If you have chest pain, breathing trouble or an old injury, ask a doctor before you start.",
+  "fith2": [
+   "Test",
+   "Men",
+   "Women",
+   "Transgender"
+  ],
+  "fit": [
+   [
+    "Run",
+    "3,200 m in 15 min",
+    "1,600 m in 8 min",
+    "1,600 m in 7½ min"
+   ],
+   [
+    "Long jump",
+    "13 feet",
+    "9 feet",
+    "11 feet"
+   ],
+   [
+    "Least height",
+    "167 cm",
+    "157 cm",
+    "163 cm"
+   ],
+   [
+    "Least weight",
+    "57 kg",
+    "48 kg",
+    "52 kg"
+   ]
+  ],
+  "fitx": "Men also need a chest of 78 cm, and 83 cm with a deep breath. Gorkha, Garhwali, Rajbanshi and Scheduled Tribe candidates have lower limits. Men: 160 cm, 53 kg, chest 76 and 81 cm. Women: 150 cm, 44 kg. Transgender: 155 cm, 48 kg. Ex-Agniveers do not take these tests.",
+  "formh": "Keep these ready before the form",
+  "form": [
+   "A recent passport-size colour photo with the date and time on it.",
+   "Your full signature, scanned.",
+   "Your Madhyamik admit card or certificate, for your age.",
+   "Your Madhyamik mark sheet or pass certificate.",
+   "SC, ST, OBC or EWS certificate, if you have one. Old certificates that say OBC-A or OBC-B are not valid now.",
+   "NCC certificate, driving licence and proof of computer knowledge, if you have them."
+  ],
+  "formn": "The two notices do not give the fee. For the last recruitment ₹170 was reported, and ₹20 for SC and ST of West Bengal. Your category and other details cannot be changed after you send the form.",
+  "dayh": "Ten marks for the interview",
+  "dayn": "Interview",
+  "day": [
+   "NCC: 1 mark for an A or B certificate, 2 marks for C.",
+   "Computer knowledge: 1 mark.",
+   "Driving licence: 1 mark for a light vehicle, 2 marks for a heavy vehicle.",
+   "Talk with the board: up to 5 marks. They also test how you speak, read and write Bengali or Nepali."
+  ],
+  "src": "WBPRB notices 38 and 41 of 30 and 31 December 2026, on the official website. The time limits for each subject and the weekly plan are our own advice."
+ }
+]
