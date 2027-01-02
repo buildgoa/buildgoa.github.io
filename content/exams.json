@@ -5795,7 +5795,7 @@
    "st": "Andhra Pradesh",
    "for": "People who filled the form for Constable, Fireman, Warder, Sub-Inspector and similar posts in Andhra Pradesh.",
    "url": "https://slprb.ap.gov.in/",
-   "src": "SLPRB press note of 21 December 2026, read on 29 December 2026",
+   "src": "SLPRB Constable notification of 16 September 2026 and press note of 21 December 2026, read on 2 January 2027",
    "ev": [
     {
      "k": "exam",
@@ -5819,8 +5819,10 @@
      ]
     ],
     "t": "3 hours",
-    "neg": "No marks are cut, as reported",
-    "ok": false
+    "neg": "The notice does not speak of any cut for a wrong answer",
+    "ok": true,
+    "src": "SLPRB Constable notification of 16 September 2026",
+    "x": "The paper comes in English, Telugu and Urdu, but the English questions are only in English. To pass the prelims you need 40%, or 35% for BC and 30% for SC and ST. These marks do not count in the final selection. You mark the answers on paper with a blue or black ball pen."
    },
    "aka": [
     "SLPRB",
@@ -5828,7 +5830,7 @@
     "AP SI",
     "Andhra Pradesh Police"
    ],
-   "ck": "2026-12-29"
+   "ck": "2027-01-02"
   },
   {
    "id": "dsssb",

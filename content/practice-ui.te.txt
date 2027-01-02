@@ -230,7 +230,18 @@ TG TET పేపర్ 2: సాంఘిక శాస్త్రం మాక�
 {1} నిమిషాలు
 = {}: {n} questions, {n} marks
 {1}: {2} ప్రశ్నలు, {3} మార్కులు
+= General studies mock: Andhra Pradesh
+జనరల్ స్టడీస్ మాక్ టెస్ట్: ఆంధ్రప్రదేశ్
+= General studies mock: Telangana
+జనరల్ స్టడీస్ మాక్ టెస్ట్: తెలంగాణ
+= 75 questions
+75 ప్రశ్నలు
+= 60 minutes
+60 నిమిషాలు
+= General knowledge only. It has no maths, reasoning, English or current affairs, which the real exams also ask.
+ఇందులో జనరల్ నాలెడ్జ్ మాత్రమే ఉంది. అసలు పరీక్షల్లో అడిగే గణితం, రీజనింగ్, ఇంగ్లిష్, వర్తమాన వ్యవహారాలు ఇందులో లేవు.
 @w
+Andhra Pradesh | ఆంధ్రప్రదేశ్
 Constitution and polity | రాజ్యాంగం, రాజనీతి
 History | చరిత్ర
 Geography | భూగోళశాస్త్రం

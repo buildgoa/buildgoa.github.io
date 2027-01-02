@@ -8159,3 +8159,11 @@ all
 {n} of {t} days done
 {t} में से {n} दिन पूरे
 {t} पैकी {n} दिवस पूर्ण
+
+The notice does not speak of any cut for a wrong answer
+सूचना में ग़लत जवाब पर अंक कटने की कोई बात नहीं है
+चुकीच्या उत्तराला गुण कापण्याबद्दल अधिसूचनेत काही लिहिलेले नाही
+
+The paper comes in English, Telugu and Urdu, but the English questions are only in English. To pass the prelims you need 40%, or 35% for BC and 30% for SC and ST. These marks do not count in the final selection. You mark the answers on paper with a blue or black ball pen.
+पेपर अंग्रेज़ी, तेलुगु और उर्दू में आता है, पर अंग्रेज़ी विषय के सवाल सिर्फ़ अंग्रेज़ी में होते हैं। प्रीलिम्स पास करने के लिए 40% चाहिए, BC को 35%, और SC तथा ST को 30%। ये अंक अंतिम चयन में नहीं गिने जाते। जवाब काग़ज़ पर नीले या काले बॉल पेन से भरने होते हैं।
+पेपर इंग्रजी, तेलुगू आणि उर्दूत येतो, पण इंग्रजी विषयाचे प्रश्न फक्त इंग्रजीत असतात. पूर्व परीक्षा उत्तीर्ण होण्यासाठी 40% हवेत, BC ला 35%, आणि SC व ST ला 30%. हे गुण अंतिम निवडीत मोजले जात नाहीत. उत्तरे कागदावर निळ्या किंवा काळ्या बॉल पेनने भरायची असतात.
